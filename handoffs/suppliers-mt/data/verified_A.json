@@ -1,0 +1,786 @@
+[
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "ABC Supply",
+  "hours": "Mon-Fri 7:00 AM-4:00 PM (branch page: 'Summer hours until mid-November'; Missoula branch moved to winter hours 8-4 on Oct 5, so expect similar here)",
+  "logoFile": null,
+  "logoReuse": "abc-supply-missoula.svg",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "abc-supply-kalispell",
+  "name": "ABC Supply Co. - Kalispell",
+  "address": "2301 US Highway 2 E",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 755-3388",
+  "website": "https://www.abcsupply.com/locations/location/?id=1285",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.abcsupply.com/locations/location/?id=1285",
+    "note": "Official ABC branch page (redirects to /location/kalispell-mt-59901-2835/, title 'ABC Supply - Kalispell, MT'). Not bot-walled; page data comes from the site's own public API https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285 (branch 1285, 2301 US Highway 2 E, Kalispell 59901-2835, (406) 755-3388, manager Craig Metzler)."
+   },
+   {
+    "url": "https://www.abcsupply.com/news-events/new-location-in-kalispell-montana-brings-resources-to-a-growing-market/",
+    "note": "ABC press release: Thermal Tech site at 2301 Highway 2E became an ABC branch on 2023-03-13."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+   "note": "Branch product list: asphalt shingles (Malarkey, Owens Corning, GAF), composite shingles, slate, siding (vinyl, James Hardie, LP, steel), roofing accessories; services include Rooftop Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil."
+  },
+  "notes": "Hint confirmed. Branch #1285; ZIP+4 59901-2835 on the official page."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Northwest Drywall & Roofing Supply",
+  "hours": "Mon-Fri 7:00 AM-4:00 PM",
+  "logoFile": "nw-drywall-roofing-kalispell.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://nw-drywall.com/wp-content/uploads/2021/03/header-logo-w-tagline.png",
+  "state": "MT",
+  "id": "nw-drywall-roofing-kalispell",
+  "name": "Northwest Drywall & Roofing Supply - Kalispell",
+  "address": "1105 E Oregon St",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 752-2644",
+  "website": "https://nw-drywall.com",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://nw-drywall.com/contact/",
+    "note": "Official contact page (redirects to /contact-us/) lists Kalispell store AND corporate office at 1105 E Oregon St, Kalispell, MT 59901, 406.752.2644, M-F 7am-4pm; footer (c) 2026."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://nw-drywall.com/roofing-products/",
+   "note": "Official roofing page: metal roofing (Metal Sales, Tamko, CertainTeed Presidio...), asphalt shingles (GAF, Tamko, Malarkey, Owens Corning), cedar shakes, low-slope, underlayments/vents/flashing, roofing tools."
+  },
+  "notes": "Address resolved: 1105 E Oregon St is correct. '91 Oregon St' on Built for Home belongs to the company's BELGRADE store (91 Oregon Street, Belgrade MT 59714), not Kalispell. Same site also serves as the company's corporate office."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Northwest Drywall & Roofing Supply",
+  "hours": "Mon-Fri 7:00 AM-4:00 PM",
+  "logoFile": "nw-drywall-roofing-helena.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://nw-drywall.com/wp-content/uploads/2021/03/header-logo-w-tagline.png",
+  "state": "MT",
+  "id": "nw-drywall-roofing-helena",
+  "name": "Northwest Drywall & Roofing Supply - Helena",
+  "address": "2500 Phoenix Ave",
+  "city": "Helena",
+  "zip": "59601",
+  "phone": "(406) 443-7663",
+  "website": "https://nw-drywall.com",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://nw-drywall.com/contact/",
+    "note": "Official contact page lists Helena store at 2500 Phoenix Avenue, Helena, MT 59601, 406.443.7663, 7am-4pm M-F; site (c) 2026."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://nw-drywall.com/roofing-products/",
+   "note": "Official roofing page: metal roofing (Metal Sales, Tamko, CertainTeed Presidio...), asphalt shingles (GAF, Tamko, Malarkey, Owens Corning), cedar shakes, low-slope, underlayments/vents/flashing, roofing tools."
+  },
+  "notes": "Hint (address and hours) confirmed on official page. Logo file is a copy of the Kalispell one (same company header logo)."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Convoy Supply",
+  "hours": "Mon-Fri 7:00 AM-3:30 PM",
+  "logoFile": "convoy-supply-helena.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://www.convoy-supply.com/img/logo.png",
+  "state": "MT",
+  "id": "convoy-supply-helena",
+  "name": "Convoy Supply - Helena",
+  "address": "3000 Bozeman Ave",
+  "city": "Helena",
+  "zip": "59601",
+  "phone": "(406) 422-5829",
+  "website": "https://www.convoy-supply.com",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.convoy-supply.com/our-locations/location-details/helena",
+    "note": "Official Convoy branch page: 3000 Bozeman Ave, Helena, MT 59601, M-F 7:00 AM-3:30 PM, 406-422-5829; site footer (c) 2026 Convoy Supply Ltd. (page itself undated)."
+   },
+   {
+    "url": "https://www.rooferscoffeeshop.com/post/convoy-supply-arrives-pasco-helena",
+    "note": "2018 trade post announcing the Helena branch (3000 Bozeman Ave) - original source of hint; its 509-850-5501 phone is outdated (WA area code)."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.convoy-supply.com/our-locations/location-details/helena",
+   "note": "Branch text: residential and commercial roofing and siding products, GAF shingles, SOPREMA membranes, insulation, waterproofing, fencing; roofing distributor."
+  },
+  "notes": "Hint confirmed. Branch serves MT/WY/ND/southern ID; Convoy's own map/locations page is JS-rendered so the per-branch detail URL was used. Contractor-focused distributor (check walk-in policy)."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Glacier Steel",
+  "hours": null,
+  "logoFile": "glacier-steel-kalispell.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://www.glaciersteel.com/templates/rt_reflex/images/logo/style3/logo.png",
+  "state": "MT",
+  "id": "glacier-steel-kalispell",
+  "name": "Glacier Steel Roofing Products",
+  "address": "139 Alder Dr",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 892-7525",
+  "website": "https://www.glaciersteel.com",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.glaciersteel.com/templates/rt_reflex/images/logo/style3/logo.png",
+    "note": "Official site header image shows '139 Alder Dr. Kalispell, MT 59901, 406-892-7525, Fax 406-892-7526'."
+   },
+   {
+    "url": "https://www.glaciersteel.com/",
+    "note": "Official site live on 2026-12-08, service-area list; no dated content or copyright year found. Directories (D&B, BBB, Daily Interlake) repeat 139 Alder Dr / 406-892-7525."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.glaciersteel.com/about-glacier-steel.html",
+   "note": "Manufacturer/supplier of steel roofing and siding panels, trim and accessories (flashing, screws); delivers to DIY and contractor customers in 24-48 h / 3 business days."
+  },
+  "notes": "Metal panel manufacturer with direct sales, not a branch of a chain. Site text says 'located in Columbia Falls' (and one directory gives a Hwy 40 Columbia Falls plant) but the header address is Kalispell - hint's 'maybe Columbia Falls plant' remains unresolved. Logo cropped from the header image (left 275 px, address text removed); no 2025-2026 dated source found so confidence is medium."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Protech Steel",
+  "hours": "Mon-Fri 7:30 AM-5:00 PM (site header, company-wide)",
+  "logoFile": "protech-steel-helena.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://protechsteel.com/wp-content/uploads/2024/09/logo-1BLK.png",
+  "state": "MT",
+  "id": "protech-steel-helena",
+  "name": "Protech Steel - Helena",
+  "address": "6940 N Montana Ave",
+  "city": "Helena",
+  "zip": "59602",
+  "phone": "(406) 430-0999",
+  "website": "https://protechsteel.com",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://protechsteel.com/helena/",
+    "note": "Official Helena branch page: 6940 N Montana Ave, Helena MT 59602, +1 (406) 430-0999; schema datePublished 2026-01-11, dateModified 2026-10-08."
+   },
+   {
+    "url": "https://protechsteel.com/contact/",
+    "note": "Official contact page lists Great Falls (673 Vaughn S. Frontage Rd), Billings (3280 Clearwater Dr) and Helena (6940 N Montana Ave)."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://protechsteel.com/",
+   "note": "Montana-made steel roofing panels, siding and trim; helps homeowners and contractors compare panel profiles and quote (Helena page)."
+  },
+  "notes": "Hint answered: Helena branch exists (OSM point near 46.684,-112.024 not needed). Logo is the schema.org logo (black on transparent). Site contains odd template filler ('Port Annabelport', an og:image hosted on quantumvibe.org) - looks like a sloppy web build, not evidence of a different company; footer (c) 2025."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "MaCon Supply",
+  "hours": "Mon-Fri 8:00 AM-5:00 PM (site-wide header next to Billings HQ phone; not branch-specific)",
+  "logoFile": null,
+  "logoReuse": "macon-supply-missoula.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "macon-supply-kalispell",
+  "name": "MaCon Supply - Kalispell",
+  "address": "2890 US Hwy 2 E",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 756-8033",
+  "website": "https://www.maconsupply.net/kalispell",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.maconsupply.net/kalispell",
+    "note": "Official branch page: 2890 U.S. Hwy 2 E, Kalispell, MT 59901 | 406-756-8033; 'Now Hiring' banner; page tagged 'Concrete Curb Forming Supplier'."
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": {
+   "url": "https://www.maconsupply.net/products",
+   "note": "Products page lists a 'Commercial Roofing' category (EPDM, PVC, metal roofing, shingles, single-ply, roof drains, fasteners) but the company describes itself as 'Specializing in All Aspects of Concrete Forming and Finishing Products'; branch pages are concrete/forming focused."
+  },
+  "notes": "Mainly a concrete forming/chemicals supplier; roofing is a commercial/low-slope side line only. Do not list as a residential shingle supplier without a call."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "MaCon Supply",
+  "hours": "Mon-Fri 8:00 AM-5:00 PM (site-wide header next to Billings HQ phone; not branch-specific)",
+  "logoFile": null,
+  "logoReuse": "macon-supply-missoula.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "macon-supply-helena",
+  "name": "MaCon Supply - Helena",
+  "address": "2650 N Montana Ave",
+  "city": "Helena",
+  "zip": "59601",
+  "phone": "(406) 443-3312",
+  "website": "https://www.maconsupply.net/helena",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.maconsupply.net/helena",
+    "note": "Official branch page: 2650 N Montana Ave, Helena, MT 59601 | 406-443-3312; 'Building Materials Near Helena' - concrete accessories, rebar, formwork; mentions roofing solutions in passing."
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": {
+   "url": "https://www.maconsupply.net/products",
+   "note": "Products page lists a 'Commercial Roofing' category (EPDM, PVC, metal roofing, shingles, single-ply, roof drains, fasteners) but the company describes itself as 'Specializing in All Aspects of Concrete Forming and Finishing Products'; branch pages are concrete/forming focused."
+  },
+  "notes": "Concrete-centred; commercial roofing category appears on the company products page only."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Western Building Center",
+  "hours": "Mon-Fri 7:00 AM-5:30 PM; Sat 8:00 AM-4:00 PM; Sun closed",
+  "logoFile": null,
+  "logoReuse": "western-building-center.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "wbc-polson",
+  "name": "Western Building Center - Polson",
+  "address": "905 1st Street East",
+  "city": "Polson",
+  "zip": "59860",
+  "phone": "(406) 883-5284",
+  "website": "https://www.westernbuildingcenter.com/locations/polson/",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.westernbuildingcenter.com/locations/polson/",
+    "note": "Official store page with address, phone, weekly hours; site (c) 2026."
+   },
+   {
+    "url": "https://www.westernbuildingcenter.com/locations/",
+    "note": "Official 13-location list shows 905 1st Street East, Polson, (406) 883-5284."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.westernbuildingcenter.com/products/roofing/",
+   "note": "WBC roofing page: 'We carry metal roofing and a full line of residential roofing shingles'; the store has its own page https://www.westernbuildingcenter.com/locations/polson/roofing/"
+  },
+  "notes": "Hint confirmed."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Western Building Center",
+  "hours": "Mon-Fri 7:30 AM-5:30 PM; Sat 9:00 AM-3:00 PM; Sun closed",
+  "logoFile": null,
+  "logoReuse": "western-building-center.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "wbc-ronan",
+  "name": "Western Building Center - Ronan",
+  "address": "36203 Round Butte Road",
+  "city": "Ronan",
+  "zip": "59864",
+  "phone": "(406) 676-5726",
+  "website": "https://www.westernbuildingcenter.com/locations/ronan/",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.westernbuildingcenter.com/locations/ronan/",
+    "note": "Official store page: 36203 Round Butte Road, Ronan, MT 59864, hours; site (c) 2026."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.westernbuildingcenter.com/products/roofing/",
+   "note": "WBC roofing page: 'We carry metal roofing and a full line of residential roofing shingles'; the store has its own page https://www.westernbuildingcenter.com/locations/ronan/roofing/"
+  },
+  "notes": "Official address has no 'W' suffix (hint said 'Round Butte Road W'). Boom-truck/Moffett delivery and truss design offered."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Western Building Center",
+  "hours": "Mon-Fri 7:00 AM-5:30 PM; Sat 8:00 AM-5:00 PM; Sun closed",
+  "logoFile": null,
+  "logoReuse": "western-building-center.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "wbc-kalispell",
+  "name": "Western Building Center - Kalispell",
+  "address": "1745 3rd Ave E",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 755-6411",
+  "website": "https://www.westernbuildingcenter.com/locations/kalispell/",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.westernbuildingcenter.com/locations/kalispell/",
+    "note": "Official store page; WBC corporate headquarters, 22,000 sq ft; hours; site (c) 2026."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.westernbuildingcenter.com/products/roofing/",
+   "note": "WBC roofing page: 'We carry metal roofing and a full line of residential roofing shingles'; the store has its own page https://www.westernbuildingcenter.com/locations/kalispell/roofing/"
+  },
+  "notes": "Distinct from the Evergreen store (different address) - not a duplicate."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Western Building Center",
+  "hours": "Mon-Fri 7:00 AM-5:00 PM; Sat-Sun closed",
+  "logoFile": null,
+  "logoReuse": "western-building-center.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "wbc-evergreen-kalispell",
+  "name": "Western Building Center - Evergreen (Kalispell)",
+  "address": "1019 East Idaho Street",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 755-9444",
+  "website": "https://www.westernbuildingcenter.com/locations/evergreen/",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.westernbuildingcenter.com/locations/evergreen/",
+    "note": "Official store page; weekday-only store in the Evergreen area; site (c) 2026."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.westernbuildingcenter.com/products/roofing/",
+   "note": "WBC roofing page: 'We carry metal roofing and a full line of residential roofing shingles'; the store has its own page https://www.westernbuildingcenter.com/locations/evergreen/roofing/"
+  },
+  "notes": "Separate store from WBC Kalispell (1745 3rd Ave E); not a duplicate."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Badger Building Center (TAL Building Centers)",
+  "hours": "Mon-Fri 7:30 AM-4:00 PM; Sat 8:00 AM-1:00 PM; Sun closed",
+  "logoFile": "badger-building-center-kalispell.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://badgerbuilding.com/wp-content/uploads/2020/01/Badger-Building-Center-Logo-150.png",
+  "state": "MT",
+  "id": "badger-building-center-kalispell",
+  "name": "Badger Building Center - Kalispell",
+  "address": "2930 U.S. Hwy 2 E",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 755-3820",
+  "website": "https://badgerbuilding.com/kalispell-montana",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://badgerbuilding.com/kalispell-montana",
+    "note": "Official store page: 2930 U.S. Hwy 2 E, Kalispell MT 59901, (406) 755-3820, hours. Footer says Copyright 2024 but the site's favicons were uploaded 2026/06."
+   },
+   {
+    "url": "https://talbuildingcenters.com/our-brands/",
+    "note": "Owner TAL Building Centers (site (c) 2026) lists Badger Building Center: Bonners Ferry, Post Falls, Sagle ID; Kalispell MT."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://badgerbuilding.com/locations",
+   "note": "Badger 'carries a full line of building materials specializing in pole buildings, metal and composition roofing, decking, siding'; site menu has Roofing (Metal, Composition) and Siding departments."
+  },
+  "notes": "Hint 'Do it Best member' is wrong: Badger is owned by TAL Building Centers (Vancouver WA) and is not in Do it Best's Montana store list. Old domain badgerbuildingcenter.com is a dead cPanel placeholder; real site is badgerbuilding.com. A BBB listing with 1019/2390 Hwy 2 E is stale/mistaken."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Builders FirstSource",
+  "hours": "Mon-Fri 7:30 AM-5:00 PM; Sat-Sun closed",
+  "logoFile": null,
+  "logoReuse": "builders-firstsource-missoula.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "bfs-kalispell",
+  "name": "Builders FirstSource - Kalispell Lumber Yard",
+  "address": "41 W Reserve Dr",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 752-9663",
+  "website": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+    "note": "Official BFS location page KALIMTYD: 41 W Reserve Dr, Kalispell MT 59901, (406) 752-9663, hours; site (c) 2026."
+   },
+   {
+    "url": "https://www.bldr.com/montana",
+    "note": "BFS Montana page lists Kalispell Lumber Yard among 7 MT locations."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+   "note": "Location page product list includes Roofing and Siding & Exterior Building Materials; facility types include Lumber & Building Materials, Design Center, Pro Retail, Mill Shop. Pro-oriented yard."
+  },
+  "notes": "Address on the hint was 'see bldr.com/montana'; resolved from the location page. Other Kalispell BFS listing 'KALIMTMW' (millwork) exists separately."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Builders FirstSource",
+  "hours": "Mon-Fri 8:00 AM-5:00 PM; Sat-Sun closed",
+  "logoFile": null,
+  "logoReuse": "builders-firstsource-missoula.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "bfs-butte",
+  "name": "Builders FirstSource - Butte Lumber Yard",
+  "address": "2805 Lexington Ave",
+  "city": "Butte",
+  "zip": "59701",
+  "phone": "(406) 494-7600",
+  "website": "https://www.bldr.com/location/butte-mt-lumber-yard/BUTEMTYD",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.bldr.com/location/butte-mt-lumber-yard/BUTEMTYD",
+    "note": "Official BFS location page BUTEMTYD: 2805 Lexington Ave, Butte MT 59701, (406) 494-7600, hours; (c) 2026."
+   },
+   {
+    "url": "https://www.bldr.com/montana",
+    "note": "BFS Montana page lists Butte Lumber Yard."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.bldr.com/location/butte-mt-lumber-yard/BUTEMTYD",
+   "note": "Location page product categories include Roofing and Siding & Exterior Building Materials, though the description stresses framing lumber."
+  },
+  "notes": "The 113 N Parkmont St Suite A, Butte listing (BUTEMTDC, (406) 494-3309) is a separate distribution-center page, not this yard; it was not added as a candidate."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Builders FirstSource",
+  "hours": "Mon-Fri 7:00 AM-5:00 PM; Sat-Sun closed",
+  "logoFile": null,
+  "logoReuse": "builders-firstsource-missoula.png",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "bfs-east-helena",
+  "name": "Builders FirstSource - Helena (East Helena) Lumber Yard",
+  "address": "2300 Bompart Lane Unit A",
+  "city": "Helena",
+  "zip": "59602",
+  "phone": "(406) 449-6927",
+  "website": "https://www.bldr.com/location/helena-mt-lumber-yard/HLNAMTYD",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.bldr.com/location/helena-mt-lumber-yard/HLNAMTYD",
+    "note": "Official BFS location page HLNAMTYD (some search snippets title it 'East Helena MT Lumber Yard'): 2300 Bompart Lane Unit A, Helena MT 59602, (406) 449-6927, 'Walk-In Customers Welcome'; (c) 2026."
+   },
+   {
+    "url": "https://www.bldr.com/location/helena-mt-truss/HELEMTMF",
+    "note": "Helena truss plant HELEMTMF at the same site, 2300 Bompart Lane, (406) 449-5553."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.bldr.com/location/helena-mt-lumber-yard/HLNAMTYD",
+   "note": "Product list includes Roofing, Siding & Exterior Building Materials, Decking, Insulation; walk-in pro retail."
+  },
+  "notes": "bldr.com/montana (7 locations) does NOT list Helena, but the Helena yard page is live. The truss plant shares the Bompart Lane site; the 'BMC Design & Display Center in Helena (OSM)' is plausibly the legacy BMC West site of this same company but this was not confirmed. Not treated as a duplicate of another candidate."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Mead Lumber",
+  "hours": "Mon-Fri 7:00 AM-5:00 PM; Sat 8:00 AM-1:00 PM; Sun closed",
+  "logoFile": "mead-lumber-butte.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://meadlumber.com/wp-content/uploads/2022/10/cropped-Mead-Lumber-Logo-2022.png",
+  "state": "MT",
+  "id": "mead-lumber-butte",
+  "name": "Mead Lumber of Butte",
+  "address": "100 Front St",
+  "city": "Butte",
+  "zip": "59701",
+  "phone": "(406) 496-3900",
+  "website": "https://meadlumber.com/locations/mead-lumber-of-butte/",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://meadlumber.com/locations/mead-lumber-of-butte/",
+    "note": "Official location page: 100 Front St, Butte MT 59701, (406) 496-3900, manager Adam Zahn, hours; (c) 2026."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://meadlumber.com/building-materials/roofing/",
+   "note": "Mead Lumber roofing department page (company-wide); Butte location menu lists Roofing and Siding & Stone departments."
+  },
+  "notes": "Official page says '100 Front St' (hint '100 E Front St'). Logo downloaded from the 768 px size variant and resized to 400 px. Also Do it Best affiliated."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Power Townsend",
+  "hours": "Mon-Fri 7:00 AM-7:00 PM; Sat 7:00 AM-6:00 PM; Sun 9:00 AM-5:00 PM",
+  "logoFile": "power-townsend-helena.jpg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://doitbest.scene7.com/is/image/doitbest/750x262-power-townsend-logo",
+  "state": "MT",
+  "id": "power-townsend-helena",
+  "name": "Power Townsend (Do it Best) - Helena",
+  "address": "1387 E Custer Ave",
+  "city": "Helena",
+  "zip": "59602",
+  "phone": "(406) 442-2770",
+  "website": "https://www.doitbest.com/power-townsend/",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/1470-power-townsend/",
+    "note": "Official Do it Best store page (#1470) with structured opening hours; Do it Best MT locator lists 1387 E Custer Ave, Helena MT 59602, 406-442-2770."
+   },
+   {
+    "url": "https://www.doitbest.com/power-townsend/",
+    "note": "Store's own microsite (powertownsend.com redirects here); no copyright year, so freshness undated - hence listed as high on official-page grounds only."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.doitbest.com/power-townsend/roofing/",
+   "note": "Store microsite roofing page ('premier destination for roofing materials') with roofing shingles, underlayments, flashing categories - template-driven, in-store stock not confirmed."
+  },
+  "notes": "Hint address confirmed. 1973 history page mentions 3085 N Montana Ave, an old location. Roofing stock is likely limited to a Do it Best catalog/special-order selection."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Timberline Building Materials",
+  "hours": "Mon-Fri 8:00 AM-5:00 PM; Sat 10:00 AM-2:00 PM (third-party directories only; official page shows none)",
+  "logoFile": null,
+  "logoReuse": null,
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "timberline-building-materials-seeley-lake",
+  "name": "Timberline Building Materials - Seeley Lake",
+  "address": "3096 Hwy 83 South",
+  "city": "Seeley Lake",
+  "zip": "59868",
+  "phone": "(406) 677-2595",
+  "website": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+  "openConfidence": "low",
+  "openEvidence": [
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+    "note": "Do it Best store page #0305 still lists 3096 Hwy 83 South, Seeley Lake MT 59868, 406-677-2595 (undated)."
+   },
+   {
+    "url": "https://loopnet.com/Listing/3096-Highway-83-Seeley-Lake-MT/24542147",
+    "note": "Search-indexed LoopNet/Crexi/Realmo listings offer 3096 Hwy 83 (business + real estate, 'independent building supply center') for sale at $1.49M, market date 2021-11, ~1,666 days on market in the snapshot; listing sites 403 to bots so not re-read."
+   },
+   {
+    "url": "https://reviews.birdeye.com/timberline-building-materials-167482823847531",
+    "note": "Birdeye shows 7 reviews, the visible ones 4-5 years old."
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": {
+   "url": "https://reviews.birdeye.com/timberline-building-materials-167482823847531",
+   "note": "Only evidence: a Google review (~4-5 years old) 'Ordered roofing metal. Took a week and he delivered'; Do it Best store page carries the generic Do it Best department list."
+  },
+  "notes": "Contradictory: still in Do it Best locator, but the real estate and business were listed for sale and no 2025-2026 activity was found. No own website (timberlinebuilding.com is an unrelated parked domain). No official logo found (store page only has the generic Do it Best logo). Recommend dropping or a phone check before use."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Anaconda Building Center",
+  "hours": "Mon-Fri 7:30 AM-5:00 PM; Sat 8:00 AM-5:00 PM; Sun closed",
+  "logoFile": "anaconda-building-center.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://static.wixstatic.com/media/1a830c_e83829d4192b4585957a7fc4bff38b8d~mv2.png",
+  "state": "MT",
+  "id": "anaconda-building-center",
+  "name": "Anaconda Building Center",
+  "address": "5 N Main Street",
+  "city": "Anaconda",
+  "zip": "59711",
+  "phone": "(406) 563-5265",
+  "website": "https://www.anacondabuilding.com",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.anacondabuilding.com/contact",
+    "note": "Official Wix site live: 5 N Main Street, Anaconda MT 59711, (406) 563-5265, hours; footer says (c) 2021 so undated."
+   },
+   {
+    "url": "https://www.yellowpages.com/anaconda-mt/lumber",
+    "note": "Yellow Pages lists it (49 years in business) with the same address/phone and the official site link."
+   },
+   {
+    "url": "https://ecohome.co/business/anaconda-building-center",
+    "note": "Directory with 28 reviews, same address/phone."
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": {
+   "url": "https://www.anacondabuilding.com/specialties",
+   "note": "Specialties page lists siding, windows, doors, molding, insulation, Trex decking, lumber, paint; roofing is not mentioned."
+  },
+  "notes": "Hint found its official site (was 'directories only'). A Goodworks Evergreen portfolio page reportedly says it bought the store in Jan 2020 (not fetched; site unreachable through proxy). Sells siding; shingles/metal roofing not shown - ask before listing as a roofing supplier. Logo is a tall black-and-white mark."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "The Home Depot",
+  "hours": "Mon-Sat 6:00 AM-9:00 PM; Sun 7:00 AM-8:00 PM (Pro desk (406) 758-3404)",
+  "logoFile": null,
+  "logoReuse": "home-depot-missoula.jpg",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "hd-kalispell",
+  "name": "The Home Depot - Kalispell #3105",
+  "address": "2455 Hwy 93 N",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 755-5333",
+  "website": "https://www.homedepot.com/l/Kalispell/MT/Kalispell/59901/3105",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.homedepot.com/l/Kalispell/MT/Kalispell/59901/3105",
+    "note": "Official store page #3105: 2455 Hwy 93 N, Kalispell MT 59901, (406)755-5333, hours, Pro Service Desk."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.homedepot.com/l/Helena/MT/Helena/59602/3106",
+   "note": "Store page links to Roofing Shingles, Metal Roofing and Vinyl Siding categories (homedepot.com/b/Building-Materials-Roofing-Roof-Shingles/N-5yc1vZc5rb)."
+  },
+  "notes": "Hint confirmed. Big box: retail shingles, metal panels, underlayment, gutters; Pro desk for contractors."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "The Home Depot",
+  "hours": "Mon-Sat 6:00 AM-9:00 PM; Sun 7:00 AM-8:00 PM (Pro desk (406) 495-9712; rental (406) 495-9718)",
+  "logoFile": null,
+  "logoReuse": "home-depot-missoula.jpg",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "hd-helena",
+  "name": "The Home Depot - Helena #3106",
+  "address": "1801 E Custer Ave",
+  "city": "Helena",
+  "zip": "59602",
+  "phone": "(406) 442-7311",
+  "website": "https://www.homedepot.com/l/Helena/MT/Helena/59602/3106",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.homedepot.com/l/Helena/MT/Helena/59602/3106",
+    "note": "Official store page #3106: 1801 E Custer Ave, Helena MT 59602, (406)442-7311, hours, Rental Center."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.homedepot.com/l/Helena/MT/Helena/59602/3106",
+   "note": "Store page links to Roofing Shingles, Metal Roofing and Vinyl Siding categories (homedepot.com/b/Building-Materials-Roofing-Roof-Shingles/N-5yc1vZc5rb)."
+  },
+  "notes": "Hint confirmed."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Lowe's",
+  "hours": "Mon-Thu & Sat 6:00 AM-10:00 PM; Sun 7:00 AM-9:00 PM (Friday not shown in snapshot)",
+  "logoFile": null,
+  "logoReuse": "lowes-missoula.svg",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "lowes-kalispell",
+  "name": "Lowe's Home Improvement - Kalispell #1904",
+  "address": "2360 Highway 93 North",
+  "city": "Kalispell",
+  "zip": "59901",
+  "phone": "(406) 758-3030",
+  "website": "https://www.lowes.com/store/MT-Kalispell/1904",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.lowes.com/store/MT-Kalispell/1904",
+    "note": "Official Lowe's store page indexed in search ('Open until 10PM', 2360 Highway 93 North, Kalispell, MT 59901); direct fetch 403."
+   },
+   {
+    "url": "https://www.toro.com/en/toro-location/1087944",
+    "note": "Third-party locator gives (406) 758-3030 for this store."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.lowes.com/store/1904-kalispell-mt/roofing-supply",
+   "note": "Official store sub-page 'Roofing Supply in Kalispell, MT, 59901' (search-indexed; direct fetch 403)."
+  },
+  "notes": "Hint confirmed. lowes.com returns Akamai 403 to scripted fetches (not bypassed). Facts come from search-engine snapshots of the official store pages plus a third-party locator (Toro) for the phone."
+ },
+ {
+  "exclude": false,
+  "excludeReason": null,
+  "brand": "Lowe's",
+  "hours": "Mon-Sat 6:00 AM-10:00 PM; Sun 7:00 AM-9:00 PM",
+  "logoFile": null,
+  "logoReuse": "lowes-missoula.svg",
+  "logoSourceUrl": null,
+  "state": "MT",
+  "id": "lowes-helena",
+  "name": "Lowe's Home Improvement - Helena #2277",
+  "address": "3291 North Sanders St",
+  "city": "Helena",
+  "zip": "59602",
+  "phone": "(406) 495-9750",
+  "website": "https://www.lowes.com/store/MT-Helena/2277",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.lowes.com/store/MT-Helena/2277",
+    "note": "Official Lowe's store page indexed in search ('Open until 10PM'; 3291 North Sanders Street, Helena MT 59602); direct fetch 403."
+   },
+   {
+    "url": "https://www.toro.com/en/toro-location/1097103",
+    "note": "Third-party locator confirms (406) 495-9750."
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": {
+   "url": "https://www.lowes.com/store/2277-helena-mt/roofing-supply",
+   "note": "Official store sub-pages 'Roofing Supply' and 'Siding Supply' in Helena, MT 59602 (search-indexed; direct fetch 403)."
+  },
+  "notes": "Hint confirmed. lowes.com returns Akamai 403 to scripted fetches (not bypassed). Facts come from search-engine snapshots of the official store pages plus a third-party locator (Toro) for the phone."
+ }
+]

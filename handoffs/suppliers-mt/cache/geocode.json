@@ -1,0 +1,374 @@
+{
+ "100 Front St, Butte, MT 59701": {
+  "lat": 45.998019,
+  "lon": -112.535624,
+  "matched": "100 W FRONT ST, BUTTE, MT, 59701",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1019 East Idaho Street, Kalispell, MT 59901": {
+  "lat": 48.205296,
+  "lon": -114.296604,
+  "matched": "1019 E IDAHO ST, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "103 S Hubbard St, Plains, MT 59859": {
+  "lat": 47.456715,
+  "lon": -114.879776,
+  "matched": "103 HUBBARD ST, PLAINS, MT, 59859",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "104 S Main St, Boulder, MT 59632": {
+  "lat": 46.23626,
+  "lon": -112.119222,
+  "matched": "104 S MAIN ST, BOULDER, MT, 59632",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "110 E Railroad Ave, Plains, MT 59859": {
+  "lat": 47.459528,
+  "lon": -114.882457,
+  "matched": "110 RAILROAD AVE, PLAINS, MT, 59859",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1105 E Oregon St, Kalispell, MT 59901": {
+  "lat": 48.206472,
+  "lon": -114.30178,
+  "matched": "1105 E OREGON ST, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "111 S Main St, Darby, MT 59829": {
+  "lat": 46.020658,
+  "lon": -114.178299,
+  "matched": "111 S MAIN ST, DARBY, MT, 59829",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1189 S 1st Street, Hamilton, MT 59840": {
+  "lat": 46.230076,
+  "lon": -114.155317,
+  "matched": "1189 S 1ST ST, HAMILTON, MT, 59840",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "121 N Main St, Boulder, MT 59632": {
+  "lat": 46.236631,
+  "lon": -112.119254,
+  "matched": "121 N MAIN ST, BOULDER, MT, 59632",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1269 Meridian Rd, Victor, MT 59875": {
+  "lat": 46.336732,
+  "lon": -114.15541,
+  "matched": "1269 MERIDIAN RD, VICTOR, MT, 59875",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "130 N Meridian Rd, Kalispell, MT 59901": {
+  "lat": 48.198034,
+  "lon": -114.330497,
+  "matched": "130 N MERIDIAN RD, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1301 Harrison Ave, Butte, MT 59701": {
+  "lat": 46.001995,
+  "lon": -112.521438,
+  "matched": "1301 HARRISON AVE, BUTTE, MT, 59701",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1308 Eastside Hwy, Corvallis, MT 59828": {
+  "lat": 46.328438,
+  "lon": -114.113633,
+  "matched": "1308 EASTSIDE HWY, CORVALLIS, MT, 59828",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1310 E Commercial Ave, Anaconda, MT 59711": {
+  "lat": 46.127397,
+  "lon": -112.93528,
+  "matched": "1310 E COMMERCIAL AVE, ANACONDA, MT, 59711",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1387 E Custer Ave, Helena, MT 59602": {
+  "lat": 46.616477,
+  "lon": -112.015226,
+  "matched": "1387 E CUSTER AVE, HELENA, MT, 59601",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "139 Alder Dr, Kalispell, MT 59901": {
+  "lat": 48.123256,
+  "lon": -114.254439,
+  "matched": "139 ALDER DR, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1600 N 1st St, Hamilton, MT 59840": {
+  "lat": 46.266412,
+  "lon": -114.157112,
+  "matched": "1600 N 1ST ST, HAMILTON, MT, 59840",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "170 Heritage Lane, Polson, MT 59860": {
+  "lat": 47.685699,
+  "lon": -114.121143,
+  "matched": "170 HERITAGE LN, POLSON, MT, 59860",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1704 Main St E, Thompson Falls, MT 59873": {
+  "lat": 47.588408,
+  "lon": -115.319012,
+  "matched": "1704 E MAIN ST, THOMPSON FALLS, MT, 59873",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1745 3rd Ave E, Kalispell, MT 59901": {
+  "lat": 48.183877,
+  "lon": -114.303443,
+  "matched": "1745 3RD AVE E, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "1801 E Custer Ave, Helena, MT 59602": {
+  "lat": 46.616533,
+  "lon": -112.01003,
+  "matched": "1801 E CUSTER AVE, HELENA, MT, 59602",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2024 US Highway 2 E, Kalispell, MT 59901": {
+  "lat": 48.214182,
+  "lon": -114.277485,
+  "matched": "2024 US HWY 2 E, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "212 Cottonwood St, Anaconda, MT 59711": {
+  "lat": 46.132114,
+  "lon": -112.973165,
+  "matched": "212 COTTONWOOD ST, ANACONDA, MT, 59711",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2148 US Highway 2 E, Kalispell, MT 59901": {
+  "lat": 48.221827,
+  "lon": -114.277316,
+  "matched": "2148 US HWY 2 E, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "218 Main St, Hot Springs, MT 59845": {
+  "lat": 47.608526,
+  "lon": -114.670146,
+  "matched": "218 MAIN ST, HOT SPRINGS, MT, 59845",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2300 Bompart Lane Unit A, Helena, MT 59602": {
+  "lat": 46.614211,
+  "lon": -111.978287,
+  "matched": "2300 BOMPART LN, HELENA, MT, 59602",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2301 US Highway 2 E, Kalispell, MT 59901": {
+  "lat": 48.229716,
+  "lon": -114.27594,
+  "matched": "2301 US HWY 2 E, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2330 US Highway 93 S, Kalispell, MT 59901": {
+  "lat": 48.176175,
+  "lon": -114.299247,
+  "matched": "2330 US HWY 93 S, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2345 Shorthorn Ave, Helena, MT 59602": {
+  "lat": 46.616913,
+  "lon": -111.996482,
+  "matched": "Shorthorn Avenue, Helena, Lewis and Clark County, Montana, 59620, United States",
+  "source": "OpenStreetMap Nominatim"
+ },
+ "2360 Highway 93 North, Kalispell, MT 59901": {
+  "lat": 48.23639,
+  "lon": -114.330557,
+  "matched": "2360 US HWY 93 N, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2414 N Montana Ave, Helena, MT 59601": {
+  "lat": 46.608869,
+  "lon": -112.020857,
+  "matched": "2414 N MONTANA AVE, HELENA, MT, 59601",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2455 Hwy 93 N, Kalispell, MT 59901": {
+  "lat": 48.238315,
+  "lon": -114.330381,
+  "matched": "2455 US HWY 93 N, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2500 Phoenix Ave, Helena, MT 59601": {
+  "lat": 46.602023,
+  "lon": -112.002361,
+  "matched": "2500 PHOENIX AVE, HELENA, MT, 59601",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2607 Harrison Ave, Butte, MT 59701": {
+  "lat": 45.987073,
+  "lon": -112.508319,
+  "matched": "2607 HARRISON AVE, BUTTE, MT, 59701",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2650 N Montana Ave, Helena, MT 59601": {
+  "lat": 46.610967,
+  "lon": -112.020895,
+  "matched": "2650 N MONTANA AVE, HELENA, MT, 59601",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2805 Lexington Ave, Butte, MT 59701": {
+  "lat": 45.982591,
+  "lon": -112.529108,
+  "matched": "2805 LEXINGTON AVE, BUTTE, MT, 59701",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2890 US Hwy 2 E, Kalispell, MT 59901": {
+  "lat": 48.257591,
+  "lon": -114.272126,
+  "matched": "2890 US HWY 2 E, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "2930 U.S. Hwy 2 E, Kalispell, MT 59901": {
+  "lat": 48.258757,
+  "lon": -114.271543,
+  "matched": "2930 US HWY 2 E, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "3000 Bozeman Ave, Helena, MT 59601": {
+  "lat": 46.600075,
+  "lon": -111.985899,
+  "matched": "3000 BOZEMAN AVE, HELENA, MT, 59601",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "301 River St, Superior, MT 59872": {
+  "lat": 47.199453,
+  "lon": -114.890787,
+  "matched": "301, River Street, Riverview Trailer Park, Superior, Mineral County, Montana, 59872, United States",
+  "source": "OpenStreetMap Nominatim"
+ },
+ "3050 N Montana Ave, Helena, MT 59601": {
+  "lat": 46.615723,
+  "lon": -112.020937,
+  "matched": "3050 N MONTANA AVE, HELENA, MT, 59601",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "3096 Hwy 83 South, Seeley Lake, MT 59868": {
+  "lat": 47.167875,
+  "lon": -113.477254,
+  "matched": "3096 STATE HWY 83, SEELEY LAKE, MT, 59868",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "3182 Highway 83, Seeley Lake, MT 59868": {
+  "lat": 47.176964,
+  "lon": -113.482173,
+  "matched": "3182 STATE HWY 83, SEELEY LAKE, MT, 59868",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "3277 Old Darby Rd, Darby, MT 59829": {
+  "lat": 46.039958,
+  "lon": -114.178343,
+  "matched": "3277 OLD DARBY RD, DARBY, MT, 59829",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "3291 North Sanders St, Helena, MT 59602": {
+  "lat": 46.620097,
+  "lon": -112.015591,
+  "matched": "3291 N SANDERS ST, HELENA, MT, 59602",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "36203 Round Butte Road, Ronan, MT 59864": {
+  "lat": 47.529701,
+  "lon": -114.115949,
+  "matched": "36203 ROUND BUTTE RD W, RONAN, MT, 59864",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "3655 Harrison Ave, Butte, MT 59701": {
+  "lat": 45.971293,
+  "lon": -112.508237,
+  "matched": "3655 HARRISON AVE, BUTTE, MT, 59701",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "3939 Harrison Ave, Butte, MT 59701": {
+  "lat": 45.962626,
+  "lon": -112.508113,
+  "matched": "3939 HARRISON AVE, BUTTE, MT, 59701",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "401 Milwaukee Ave, Deer Lodge, MT 59722": {
+  "lat": 46.397885,
+  "lon": -112.733597,
+  "matched": "401 MILWAUKEE AVE, DEER LODGE, MT, 59722",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "41 W Reserve Dr, Kalispell, MT 59901": {
+  "lat": 48.240465,
+  "lon": -114.281445,
+  "matched": "41 W RESERVE DR, KALISPELL, MT, 59901",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "4879 MT Highway 200, Thompson Falls, MT 59873": {
+  "lat": 47.606284,
+  "lon": -115.384758,
+  "matched": "4879 STATE HWY 200, THOMPSON FALLS, MT, 59873",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "5 N Main Street, Anaconda, MT 59711": {
+  "lat": 46.131938,
+  "lon": -112.95267,
+  "matched": "5 N MAIN ST, ANACONDA, MT, 59711",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "50393 US Highway 93, Polson, MT 59860": {
+  "lat": 47.692737,
+  "lon": -114.142815,
+  "matched": "50393 US HWY 93, POLSON, MT, 59860",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "506 2nd St, Deer Lodge, MT 59722": {
+  "lat": 46.397827,
+  "lon": -112.73696,
+  "matched": "506 N 2ND ST, DEER LODGE, MT, 59722",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "628 Main St (Hwy 200), Lincoln, MT 59639": {
+  "lat": 46.955205,
+  "lon": -112.676893,
+  "matched": "628 STATE HWY 200, LINCOLN, MT, 59639",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "63540 US Highway 93, Ronan, MT 59864": {
+  "lat": 47.524234,
+  "lon": -114.097003,
+  "matched": "63540 US HWY 93, RONAN, MT, 59864",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "6940 N Montana Ave, Helena, MT 59602": {
+  "lat": 46.684466,
+  "lon": -112.021275,
+  "matched": "6940 N MONTANA AVE, HELENA, MT, 59602",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "714 N 1st St, Hamilton, MT 59840": {
+  "lat": 46.254347,
+  "lon": -114.156497,
+  "matched": "714 N 1ST ST, HAMILTON, MT, 59840",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "716 Bank St, Wallace, ID 83873": {
+  "lat": 47.471556,
+  "lon": -115.921632,
+  "matched": "716 BANK ST, WALLACE, ID, 83873",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "7515 N Montana Ave, Helena, MT 59602": {
+  "lat": 46.704722,
+  "lon": -112.020854,
+  "matched": "7515 N MONTANA AVE, HELENA, MT, 59602",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "776 US-93 N, Hamilton, MT 59840": {
+  "lat": 46.304209,
+  "lon": -114.157683,
+  "matched": "776 US HWY 93 N, HAMILTON, MT, 59840",
+  "source": "US Census geocoder (address-range interpolation)"
+ },
+ "905 1st Street East, Polson, MT 59860": {
+  "lat": 47.687191,
+  "lon": -114.16175,
+  "matched": "905 1ST ST E, POLSON, MT, 59860",
+  "source": "US Census geocoder (address-range interpolation)"
+ }
+}

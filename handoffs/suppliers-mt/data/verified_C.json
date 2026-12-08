@@ -1,0 +1,502 @@
+[
+ {
+  "id": "montana-ace-polson",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Montana Ace - Polson",
+  "brand": "Montana Ace (Ace Hardware)",
+  "address": "50393 US Highway 93",
+  "city": "Polson",
+  "state": "MT",
+  "zip": "59860",
+  "phone": "(406) 883-6884",
+  "website": "https://www.acehardware.com/store-details/10848",
+  "hours": null,
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://storelocators.com/store-lists/ace_hardware/montana",
+    "note": "StoreLocators mirror 'Last updated December 7, 2026' lists 50393 US Highway 93, Polson 59860, (406) 883-6884, Sun-Sat 7AM-10PM"
+   },
+   {
+    "url": "https://www.acehardware.com/store-details/10848",
+    "note": "Official Ace store page appears in search index with this address; direct fetch returns 403 bot wall (store id taken from search results, not opened)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "No roofing evidence found; Ace store; generic DIY hardware, roofing stock not confirmed (roofing cement, flashing, fasteners likely but unverified).",
+  "logoFile": null,
+  "logoReuse": "montana-ace.svg",
+  "logoSourceUrl": null,
+  "notes": "Montana Ace group (Weis family; Polson, Ronan, Kalispell Meridian, Missoula stores): 2005 Daily Inter Lake https://dailyinterlake.com/news/2005/apr/03/ace-returns-to-kalispell-6 and NBC Montana 20-year story. acehardware.com and montanaace.com return 403 (Cloudflare) to bots, so the official store page could not be opened directly. Hours seen only on mirror (Sun-Sat 7AM-10PM), not on an official page I could open."
+ },
+ {
+  "id": "montana-ace-ronan",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Montana Ace - Ronan",
+  "brand": "Montana Ace (Ace Hardware)",
+  "address": "63597 US Highway 93",
+  "city": "Ronan",
+  "state": "MT",
+  "zip": "59864",
+  "phone": "(406) 676-6000",
+  "website": "https://www.acehardware.com/store-details/10846",
+  "hours": null,
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://storelocators.com/store-lists/ace_hardware/montana",
+    "note": "StoreLocators mirror 'Last updated December 7, 2026' lists 63597 US Highway 93, Ronan 59864, (406) 676-6000, Sun-Sat 7AM-10PM"
+   },
+   {
+    "url": "https://www.acehardware.com/store-details/10846",
+    "note": "Official Ace store page appears in search index with this address; direct fetch returns 403 bot wall (store id taken from search results, not opened)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "No roofing evidence found; Ace store; generic DIY hardware, roofing stock not confirmed (roofing cement, flashing, fasteners likely but unverified).",
+  "logoFile": null,
+  "logoReuse": "montana-ace.svg",
+  "logoSourceUrl": null,
+  "notes": "Montana Ace group (Weis family; Polson, Ronan, Kalispell Meridian, Missoula stores): 2005 Daily Inter Lake https://dailyinterlake.com/news/2005/apr/03/ace-returns-to-kalispell-6 and NBC Montana 20-year story. acehardware.com and montanaace.com return 403 (Cloudflare) to bots, so the official store page could not be opened directly. Hours seen only on mirror (Sun-Sat 7AM-10PM), not on an official page I could open."
+ },
+ {
+  "id": "ronan-true-value",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Ronan True Value",
+  "brand": "True Value",
+  "address": "63540 US Highway 93",
+  "city": "Ronan",
+  "state": "MT",
+  "zip": "59864",
+  "phone": "(406) 676-2740",
+  "website": "https://www.truevalue.com/find-a-store/montana/8718-ronan-true-value/",
+  "hours": "Mon-Fri 7:30AM-6:30PM, Sat 8AM-6PM, Sun 9AM-5PM",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.truevalue.com/find-a-store/montana/8718-ronan-true-value/",
+    "note": "Official True Value store page live 2026-12-08 (fetched HTTP 200) with address, phone and hours; site footer 'True Value Hardware. All rights reserved.'"
+   },
+   {
+    "url": "https://www.truevalue.com/find-a-store/montana/",
+    "note": "Montana store directory lists Ronan True Value, 63540 US Highway 93, 406-676-2740"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "https://www.truevalue.com/category/building-materials/roofing-materials/ (corporate catalog has roofing, flashing, corrugated panels categories) but local stock not confirmed; store page lists paint, tools, plants, appliances only.",
+  "logoFile": "ronan-true-value.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://doitbest.scene7.com/is/image/doitbest/truevalue-header-logo?fmt=png-alpha",
+  "notes": "Address is 63540 US Hwy 93 (candidate had only lat/long); this is a different store from Montana Ace Ronan at 63597 US Hwy 93, not a duplicate. Logo is the True Value brand logo from truevalue.com (281x117 PNG)."
+ },
+ {
+  "id": "murdochs-polson",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Murdoch's Ranch & Home Supply - Polson",
+  "brand": "Murdoch's Ranch & Home Supply",
+  "address": "170 Heritage Lane",
+  "city": "Polson",
+  "state": "MT",
+  "zip": "59860",
+  "phone": "(406) 883-2140",
+  "website": "https://www.murdochs.com/stores/polson/",
+  "hours": "Mon-Sat 7:30AM-7:00PM, Sun 9AM-6PM (closed New Year's Day, Easter, July 4, Thanksgiving, Christmas)",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.murdochs.com/stores/polson/",
+    "note": "Official store page live 2026-12-08 (HTTP 200) with address, phone, hours; footer '(c) 2026 Ranch & Home Supply, LLC'"
+   },
+   {
+    "url": "https://www.murdochs.com/stores/",
+    "note": "Official store locator lists this store, not marked comingSoon"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/screws/big-timber-10-x-1-white-metal-roofing-screws/ (metal roofing screws sold); official category tree has Hardware > Metal Stock but no roofing or building-materials department; metal roofing panels not confirmed",
+  "logoFile": null,
+  "logoReuse": "murdochs-missoula.png",
+  "logoSourceUrl": null,
+  "notes": "Address on official page is '170 Heritage Lane' (= Heritage Ln). Reuse existing Murdoch's logo."
+ },
+ {
+  "id": "ace-kalispell-meridian",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Montana Ace - Kalispell (Meridian Rd)",
+  "brand": "Montana Ace (Ace Hardware)",
+  "address": "130 N Meridian Rd",
+  "city": "Kalispell",
+  "state": "MT",
+  "zip": "59901",
+  "phone": "(406) 755-9701",
+  "website": "https://www.acehardware.com/store-details/11940",
+  "hours": null,
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://storelocators.com/store-lists/ace_hardware/montana",
+    "note": "StoreLocators mirror 'Last updated December 7, 2026' lists 130 N Meridian Rd, Kalispell 59901, (406) 755-9701, Sun-Sat 7AM-10PM"
+   },
+   {
+    "url": "https://www.acehardware.com/store-details/11940",
+    "note": "Official Ace store page appears in search index with this address; direct fetch returns 403 bot wall (store id taken from search results, not opened)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "No roofing evidence found; Ace store; generic DIY hardware, roofing stock not confirmed (roofing cement, flashing, fasteners likely but unverified).",
+  "logoFile": null,
+  "logoReuse": "montana-ace.svg",
+  "logoSourceUrl": null,
+  "notes": "Montana Ace group (Weis family; Polson, Ronan, Kalispell Meridian, Missoula stores): 2005 Daily Inter Lake https://dailyinterlake.com/news/2005/apr/03/ace-returns-to-kalispell-6 and NBC Montana 20-year story. acehardware.com and montanaace.com return 403 (Cloudflare) to bots, so the official store page could not be opened directly. Hours seen only on mirror (Sun-Sat 7AM-10PM), not on an official page I could open."
+ },
+ {
+  "id": "glacier-ace-kalispell",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Glacier Ace Hardware - Kalispell (Evergreen)",
+  "brand": "Glacier Ace Hardware (Ace Hardware, independent owners)",
+  "address": "2148 US Highway 2 E",
+  "city": "Kalispell",
+  "state": "MT",
+  "zip": "59901",
+  "phone": "(406) 752-4221",
+  "website": "https://www.acehardware.com/store-locator",
+  "hours": "Mon-Fri 7AM-7PM, Sat 8AM-7PM, Sun 9AM-5PM (StoreLocators mirror; 2022 Daily Inter Lake gave 8-7 weekdays, Sat to 6, Sun 9-5)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://storelocators.com/store-lists/ace_hardware/montana",
+    "note": "StoreLocators mirror dated December 7, 2026 lists 2148 US Highway 2 E, Kalispell 59901, (406) 752-4221"
+   },
+   {
+    "url": "https://dailyinterlake.com/news/2022/apr/24/glacier-ace-hardware-looks-revitalize-store",
+    "note": "2022 Daily Inter Lake (via search snippet; page 403 to bots): Glacier Ace at 2148 U.S. 2 E, store being revitalized; owners converted The Hardware Store in Evergreen to Glacier Ace in 2020"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "No roofing evidence found; Ace store; generic DIY hardware, roofing stock not confirmed (roofing cement, flashing, fasteners likely but unverified).",
+  "logoFile": null,
+  "logoReuse": "ace-hardware.ico",
+  "logoSourceUrl": null,
+  "notes": "Different ownership from Montana Ace (owners Matt Dowdell and Tom Shellenberg, Glacier Ace brand, converted 2020), so do not use montana-ace.svg. No store website found; no official logo obtainable (acehardware.com 403, news.acehardware.com unreachable); only the 16px ace-hardware.ico fallback exists. A Mall Gang listing says 'Westbrook Square', unverified."
+ },
+ {
+  "id": "murdochs-kalispell",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Murdoch's Ranch & Home Supply - Kalispell",
+  "brand": "Murdoch's Ranch & Home Supply",
+  "address": "2330 US Highway 93 S",
+  "city": "Kalispell",
+  "state": "MT",
+  "zip": "59901",
+  "phone": "(406) 755-4747",
+  "website": "https://www.murdochs.com/stores/kalispell/",
+  "hours": "Mon-Sat 7:30AM-7:00PM, Sun 9AM-6PM (closed New Year's Day, Easter, July 4, Thanksgiving, Christmas)",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.murdochs.com/stores/kalispell/",
+    "note": "Official store page live 2026-12-08 (HTTP 200) with address, phone, hours; footer '(c) 2026 Ranch & Home Supply, LLC'"
+   },
+   {
+    "url": "https://www.murdochs.com/stores/",
+    "note": "Official store locator lists this store, not marked comingSoon"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/screws/big-timber-10-x-1-white-metal-roofing-screws/ (metal roofing screws sold); official category tree has Hardware > Metal Stock but no roofing or building-materials department; metal roofing panels not confirmed",
+  "logoFile": null,
+  "logoReuse": "murdochs-missoula.png",
+  "logoSourceUrl": null,
+  "notes": "Official ZIP shown as 59901-7531. Reuse existing Murdoch's logo."
+ },
+ {
+  "id": "tsc-kalispell",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Tractor Supply Co. - Kalispell #2760",
+  "brand": "Tractor Supply Co.",
+  "address": "2024 US Highway 2 E",
+  "city": "Kalispell",
+  "state": "MT",
+  "zip": "59901",
+  "phone": "(406) 314-4192",
+  "website": "https://www.tractorsupply.com/tsc/store_Kalispell-MT-59901_2760",
+  "hours": "Mon-Sat 8AM-9PM, Sun 9AM-7PM",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.tractorsupply.com/tsc/store_Kalispell-MT-59901_2760",
+    "note": "Official store page #2760 with this address and phone seen via search index (tractorsupply.com blocked by the proxy for direct fetch)"
+   },
+   {
+    "url": "https://storelocators.com/store-lists/tractor_supply_co/montana",
+    "note": "StoreLocators mirror dated December 7, 2026 lists 2024 US Highway 2 E, (406) 314-4192, Mon-Sat 8AM-9PM, Sun 9AM-7PM"
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": "https://www.tractorsupply.com/tsc/catalog/shelter-roofing (official catalog: Arrow galvanized corrugated steel roof panels, Suntuf polycarbonate, Ondura asphalt panels); light-duty shed/garage panels, some online-only, so local stock varies",
+  "logoFile": "tsc-kalispell.jpg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://media.tractorsupply.com/is/image/TractorSupplyCompany/tsc-logo",
+  "notes": "Store opened after a 2023 Daily Inter Lake announcement (lease began 2023). Logo is the official TSC logo from media.tractorsupply.com (400x98 JPEG, saved unmodified; same file for all three TSC ids)."
+ },
+ {
+  "id": "tsc-helena",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Tractor Supply Co. - Helena #3036",
+  "brand": "Tractor Supply Co.",
+  "address": "2345 Shorthorn Ave",
+  "city": "Helena",
+  "state": "MT",
+  "zip": "59602",
+  "phone": "(406) 224-9088",
+  "website": "https://www.tractorsupply.com/tsc/store_Helena-MT-59602_3036",
+  "hours": "Mon-Sat 8AM-9PM, Sun 9AM-7PM",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.tractorsupply.com/tsc/store_Helena-MT-59602_3036",
+    "note": "Official store page #3036 with this address and phone seen via search index (tractorsupply.com blocked by the proxy for direct fetch)"
+   },
+   {
+    "url": "https://storelocators.com/store-lists/tractor_supply_co/montana",
+    "note": "StoreLocators mirror dated December 7, 2026 lists 2345 Shorthorn Ave, (406) 224-9088, Mon-Sat 8AM-9PM, Sun 9AM-7PM"
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": "https://www.tractorsupply.com/tsc/catalog/shelter-roofing (official catalog: Arrow galvanized corrugated steel roof panels, Suntuf polycarbonate, Ondura asphalt panels); light-duty shed/garage panels, some online-only, so local stock varies",
+  "logoFile": "tsc-helena.jpg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://media.tractorsupply.com/is/image/TractorSupplyCompany/tsc-logo",
+  "notes": "Store number is 3036 (candidate had none). Logo is the official TSC logo from media.tractorsupply.com (400x98 JPEG, saved unmodified; same file for all three TSC ids)."
+ },
+ {
+  "id": "tsc-butte",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Tractor Supply Co. - Butte #3037",
+  "brand": "Tractor Supply Co.",
+  "address": "3655 Harrison Ave",
+  "city": "Butte",
+  "state": "MT",
+  "zip": "59701",
+  "phone": "(406) 303-5280",
+  "website": "https://www.tractorsupply.com/tsc/store_Butte-MT-59701_3037",
+  "hours": "Mon-Sat 8AM-9PM, Sun 9AM-7PM",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.tractorsupply.com/tsc/store_Butte-MT-59701_3037",
+    "note": "Official store page #3037 with this address and phone seen via search index (tractorsupply.com blocked by the proxy for direct fetch)"
+   },
+   {
+    "url": "https://storelocators.com/store-lists/tractor_supply_co/montana",
+    "note": "StoreLocators mirror dated December 7, 2026 lists 3655 Harrison Ave, (406) 303-5280, Mon-Sat 8AM-9PM, Sun 9AM-7PM"
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": "https://www.tractorsupply.com/tsc/catalog/shelter-roofing (official catalog: Arrow galvanized corrugated steel roof panels, Suntuf polycarbonate, Ondura asphalt panels); light-duty shed/garage panels, some online-only, so local stock varies",
+  "logoFile": "tsc-butte.jpg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://media.tractorsupply.com/is/image/TractorSupplyCompany/tsc-logo",
+  "notes": "Store number 3037 confirmed. Logo is the official TSC logo from media.tractorsupply.com (400x98 JPEG, saved unmodified; same file for all three TSC ids)."
+ },
+ {
+  "id": "murdochs-helena",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Murdoch's Ranch & Home Supply - Helena",
+  "brand": "Murdoch's Ranch & Home Supply",
+  "address": "3050 N Montana Ave",
+  "city": "Helena",
+  "state": "MT",
+  "zip": "59601",
+  "phone": "(406) 457-1700",
+  "website": "https://www.murdochs.com/stores/helena/",
+  "hours": "Mon-Sat 7:30AM-7:00PM, Sun 9AM-6PM (closed New Year's Day, Easter, July 4, Thanksgiving, Christmas)",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.murdochs.com/stores/helena/",
+    "note": "Official store page live 2026-12-08 (HTTP 200) with address, phone, hours; footer '(c) 2026 Ranch & Home Supply, LLC'"
+   },
+   {
+    "url": "https://www.murdochs.com/stores/",
+    "note": "Official store locator lists this store, not marked comingSoon"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/screws/big-timber-10-x-1-white-metal-roofing-screws/ (metal roofing screws sold); official category tree has Hardware > Metal Stock but no roofing or building-materials department; metal roofing panels not confirmed",
+  "logoFile": null,
+  "logoReuse": "murdochs-missoula.png",
+  "logoSourceUrl": null,
+  "notes": "Official page and store locator both give 3050 N Montana Ave, 59601 (store #4); other Helena addresses seen on BBB are not on the company site and were disregarded. Reuse existing Murdoch's logo."
+ },
+ {
+  "id": "murdochs-butte",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Murdoch's Ranch & Home Supply - Butte",
+  "brand": "Murdoch's Ranch & Home Supply",
+  "address": "3939 Harrison Ave",
+  "city": "Butte",
+  "state": "MT",
+  "zip": "59701",
+  "phone": "(406) 494-6188",
+  "website": "https://www.murdochs.com/stores/butte/",
+  "hours": "Mon-Sat 7:30AM-7:00PM, Sun 9AM-6PM (closed New Year's Day, Easter, July 4, Thanksgiving, Christmas)",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.murdochs.com/stores/butte/",
+    "note": "Official store page live 2026-12-08 (HTTP 200) with address, phone, hours; footer '(c) 2026 Ranch & Home Supply, LLC'"
+   },
+   {
+    "url": "https://www.murdochs.com/stores/",
+    "note": "Official store locator lists this store, not marked comingSoon"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/screws/big-timber-10-x-1-white-metal-roofing-screws/ (metal roofing screws sold); official category tree has Hardware > Metal Stock but no roofing or building-materials department; metal roofing panels not confirmed",
+  "logoFile": null,
+  "logoReuse": "murdochs-missoula.png",
+  "logoSourceUrl": null,
+  "notes": "Official page and store locator both give 3939 Harrison Ave, 59701 (store #8); conflicting directory addresses disregarded. Reuse existing Murdoch's logo."
+ },
+ {
+  "id": "ace-helena-north",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Valley Ace Hardware - Helena (North Valley)",
+  "brand": "Valley Ace (Ace Hardware, independent; owner Steve Bartmess)",
+  "address": "7515 N Montana Ave",
+  "city": "Helena",
+  "state": "MT",
+  "zip": "59602",
+  "phone": "(406) 422-4143",
+  "website": "https://www.acehardware.com/store-details/17625",
+  "hours": "Mon-Sat 7:30AM-7:30PM, Sun 9AM-6PM (KTVH 2021 and StoreLocators mirror agree)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.ktvh.com/news/new-ace-hardware-store-opens-in-helena",
+    "note": "KTVH: Valley Ace grand opening April 22, 2021 at 7515 N Montana Ave, (406) 422-4143, owner Steve Bartmess, next to Bob's Valley Market"
+   },
+   {
+    "url": "https://storelocators.com/store-lists/ace_hardware/montana",
+    "note": "StoreLocators mirror dated December 7, 2026 lists 7515 N Montana Ave, Helena 59602, (406) 422-4143, Mon-Sat 7:30AM-7:30PM, Sun 9AM-6PM"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "No roofing evidence found; Ace store; generic DIY hardware, roofing stock not confirmed (roofing cement, flashing, fasteners likely but unverified). Ace page 08785 'Valley Ace Hardware' mentions contractor services (not opened).",
+  "logoFile": null,
+  "logoReuse": "ace-hardware.ico",
+  "logoSourceUrl": null,
+  "notes": "Independent Ace owner, unrelated to Montana Ace group. acehardware.com store id 17625 comes from search results (page not opened, 403). Not a duplicate of the 2414 N Montana Ave store."
+ },
+ {
+  "id": "ace-helena-central",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Rock Hand Ace Hardware - Helena",
+  "brand": "Rock Hand Ace (Ace Hardware)",
+  "address": "2414 N Montana Ave",
+  "city": "Helena",
+  "state": "MT",
+  "zip": "59601",
+  "phone": "(406) 442-7770",
+  "website": "https://www.acehardware.com/store-details/19788",
+  "hours": "Mon-Fri 7AM-7PM, Sat 7AM-6PM, Sun 9AM-5PM (Ace store page per search index; mirror says Sat 7AM-6PM too)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://storelocators.com/store-lists/ace_hardware/montana",
+    "note": "StoreLocators mirror dated December 7, 2026 lists 2414 N Montana Ave, Helena 59601, (406) 442-7770"
+   },
+   {
+    "url": "https://www.acehardware.com/store-details/19788",
+    "note": "Ace store page 'Rock Hand Ace Hardware' appears in search index with these hours; direct fetch 403"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "No roofing evidence found; Ace store; generic DIY hardware, roofing stock not confirmed (roofing cement, flashing, fasteners likely but unverified).",
+  "logoFile": null,
+  "logoReuse": "ace-hardware.ico",
+  "logoSourceUrl": null,
+  "notes": "Ace also has a second listing 'Rock Hand Hardware' (store-details/08620), probably a legacy duplicate listing of the same store, unconfirmed. Owner not established."
+ },
+ {
+  "id": "ace-butte",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Ace Hardware - Butte",
+  "brand": "Ace Hardware",
+  "address": "2607 Harrison Ave",
+  "city": "Butte",
+  "state": "MT",
+  "zip": "59701",
+  "phone": "(406) 723-3570",
+  "website": "https://www.acehardware.com/store-details/11214",
+  "hours": "Mon-Fri 7AM-7PM, Sat 8AM-6PM, Sun 9AM-5PM (StoreLocators mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://storelocators.com/store-lists/ace_hardware/montana",
+    "note": "StoreLocators mirror dated December 7, 2026 lists 2607 Harrison Ave, Butte 59701, (406) 723-3570"
+   },
+   {
+    "url": "https://news.acehardware.com/stories/660579086-ace-hardware-of-butte-montana-to-hold-ace-s-biggest-block-party-event-june-29",
+    "note": "Ace corporate news story about the Butte store at 2607 Harrison Ave (undated in snippet; page returned 503)"
+   },
+   {
+    "url": "https://nmtccoalition.org/project/butte-ace-hardware/",
+    "note": "NMTC project page: Butte Ace expanding / doubling size (undated in snippet)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "No roofing evidence found; Ace store; generic DIY hardware, roofing stock not confirmed (roofing cement, flashing, fasteners likely but unverified).",
+  "logoFile": null,
+  "logoReuse": "ace-hardware.ico",
+  "logoSourceUrl": null,
+  "notes": "A Toro dealer listing shows 1839 Harrison Ave for this store; all other sources say 2607 Harrison Ave. Store id 11214 from search results (page 403 to bots)."
+ },
+ {
+  "id": "butte-true-value",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Butte True Value",
+  "brand": "True Value",
+  "address": "1301 Harrison Ave",
+  "city": "Butte",
+  "state": "MT",
+  "zip": "59701",
+  "phone": "(406) 782-1688",
+  "website": "https://www.truevalue.com/find-a-store/montana/10007-butte-true-value/",
+  "hours": null,
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.truevalue.com/find-a-store/montana/10007-butte-true-value/",
+    "note": "Official True Value store page live 2026-12-08 (HTTP 200) with address 1301 Harrison Avenue and phone 406-782-1688; no hours shown"
+   },
+   {
+    "url": "https://www.uhaul.com/Locations/Supplies-near-Butte-MT/047552/",
+    "note": "U-Haul lists 'Butte True Value' (formerly Stokes True Value) at the same address, (406) 723-7310, Mon-Sun 8-5"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "https://www.truevalue.com/category/building-materials/roofing-materials/ (corporate catalog category) but local stock not confirmed; store page lists tools, fasteners, plumbing, electrical, paint.",
+  "logoFile": "butte-true-value.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://doitbest.scene7.com/is/image/doitbest/truevalue-header-logo?fmt=png-alpha",
+  "notes": "Phone disputed: True Value says 406-782-1688, U-Haul says (406) 723-7310. A 2019 lease listing mentions True Value at 1305 Harrison Ave (likely same plaza)."
+ }
+]

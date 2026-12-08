@@ -1,0 +1,189 @@
+{
+ "slug": "butte-true-value",
+ "name": "Butte True Value",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock of shingles, ridge caps, starter"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/roofing-materials/roofing-shingles/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain online catalogue lists Roofing Shingles (architectural, 3-tab), Ridge Caps; independent dealer stock unproven",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/roofing-materials/roof-underlayments/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain catalogue lists synthetic, felt, ice & water underlayment types",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/roofing-materials/flashing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain catalogue lists drip edge, step flashing, valley and roof pipe flashing",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/ventilation/roof-ridge-vents-accessories/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain catalogue lists ridge, attic, soffit vents",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock of roofing nails and roof cement"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/roof-driveway-coatings/roofing-flashing-adhesives-sealants-patches/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain catalogue lists roof cement, patching and flashing sealants",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/roofing-materials/corrugated-panels/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain catalogue lists corrugated panels (Ondura, polycarbonate, fiberglass) and zinc strip",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/roof-driveway-coatings/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain catalogue lists roofing membrane and roof coatings",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store-level stock"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/category/building-materials/gutters-downspouts/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chain catalogue lists gutters, siding, soffit/fascia, skylights",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "delivery",
+    "boom-truck loading",
+    "roofing tools stock"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.truevalue.com/find-a-store/montana/10007-butte-true-value/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store page about text: power/hand tools, fasteners, plumbing, electrical, paint; no roofing mentioned",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "any store-level confirmation of roofing stock"
+ ],
+ "basis": {
+  "supplier-catalogue": 4,
+  "supplier-page": 1
+ },
+ "notes": "Independent True Value dealer, also a U-Haul dealer; page names no roofing stock. Search shows differing phone (406-723-7310 on U-Haul page).",
+ "sourcesTried": [
+  "https://www.truevalue.com/find-a-store/montana/10007-butte-true-value/",
+  "https://www.truevalue.com/category/building-materials/roofing-materials/roofing-shingles/",
+  "https://www.truevalue.com/category/building-materials/roofing-materials/roof-underlayments/",
+  "https://www.truevalue.com/category/building-materials/roofing-materials/flashing/",
+  "https://www.truevalue.com/category/building-materials/ventilation/roof-ridge-vents-accessories/",
+  "https://www.truevalue.com/roofing (404)",
+  "WebSearch on store"
+ ]
+}

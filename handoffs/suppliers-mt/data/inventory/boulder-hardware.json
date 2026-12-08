@@ -1,0 +1,201 @@
+{
+ "slug": "boulder-hardware",
+ "name": "Boulder Hardware (Do it Best)",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Steel roofing"
+   ],
+   "missing": [
+    "panel brand/profile",
+    "trim",
+    "screws"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bouldermtchamber.org/directory/boulder-hardware-do-it-best/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chamber member listing: goods include Steel Roofing, paint, carpet, wood stoves, appliances (undated)"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Boulder: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water",
+  "drip edge/flashing",
+  "vents",
+  "roofing nails"
+ ],
+ "basis": {
+  "directory": 2,
+  "supplier-catalogue": 1
+ },
+ "notes": "Boulder Chamber directory lists 'Steel Roofing' among goods (undated). Do it Best catalogue roofing categories not shown as store stock.",
+ "sourcesTried": [
+  "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/ 200",
+  "https://www.doitbest.com/boulder-hardware/services/ 200",
+  "https://www.bouldermtchamber.org/directory/boulder-hardware-do-it-best/ 200"
+ ]
+}

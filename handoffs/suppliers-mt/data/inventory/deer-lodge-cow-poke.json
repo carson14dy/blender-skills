@@ -1,0 +1,194 @@
+{
+ "slug": "deer-lodge-cow-poke",
+ "name": "Cow Poke Ranch Supply - Deer Lodge",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Deer Lodge: blurb copied from the Corvallis store; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "directory": 1,
+  "supplier-catalogue": 1
+ },
+ "notes": "Do it Best page for Deer Lodge repeats the Corvallis blurb; search snippet says lumber and plywood categories but no roofing. Address 401 Milwaukee Ave per own site; some directories say 618 Main St.",
+ "sourcesTried": [
+  "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/ 200",
+  "https://www.cowpokeranchsupply.com/ 200"
+ ]
+}

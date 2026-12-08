@@ -1,0 +1,204 @@
+{
+ "slug": "glacier-steel-kalispell",
+ "name": "Glacier Steel Roofing Products",
+ "categories": {
+  "steepSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "asphalt shingles"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/products.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Primary products: 3' Tuf-Rib 29/28ga, standing seam 26/24ga snap-loc and mechanical, 2.5\" corrugated, copper, Metro stone-coated steel, vented soffit, wood grain fascia, trim and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "not mentioned"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/products.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Primary products: 3' Tuf-Rib 29/28ga, standing seam 26/24ga snap-loc and mechanical, 2.5\" corrugated, copper, Metro stone-coated steel, vented soffit, wood grain fascia, trim and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "trim and accessories (downloadable trim chart)"
+   ],
+   "missing": [
+    "items not named in text; PDF not read"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/trim-accessories.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Trim and accessory components page with PDF charts",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [
+    "vented soffit"
+   ],
+   "missing": [
+    "ridge vent not seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/products.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Primary products: 3' Tuf-Rib 29/28ga, standing seam 26/24ga snap-loc and mechanical, 2.5\" corrugated, copper, Metro stone-coated steel, vented soffit, wood grain fascia, trim and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no screws or sealant named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/products.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Primary products: 3' Tuf-Rib 29/28ga, standing seam 26/24ga snap-loc and mechanical, 2.5\" corrugated, copper, Metro stone-coated steel, vented soffit, wood grain fascia, trim and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Tuf-Rib",
+    "standing seam snap-loc & mechanical lock",
+    "corrugated",
+    "copper",
+    "Metro tile/shake/shingle/Roman stone-coated"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/products.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Primary products: 3' Tuf-Rib 29/28ga, standing seam 26/24ga snap-loc and mechanical, 2.5\" corrugated, copper, Metro stone-coated steel, vented soffit, wood grain fascia, trim and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "TPO, EPDM, mod-bit"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/products.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Primary products: 3' Tuf-Rib 29/28ga, standing seam 26/24ga snap-loc and mechanical, 2.5\" corrugated, copper, Metro stone-coated steel, vented soffit, wood grain fascia, trim and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "metal siding",
+    "vented soffit",
+    "wood grain fascia"
+   ],
+   "missing": [
+    "gutters, skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/products/products.html",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Primary products: 3' Tuf-Rib 29/28ga, standing seam 26/24ga snap-loc and mechanical, 2.5\" corrugated, copper, Metro stone-coated steel, vented soffit, wood grain fascia, trim and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "delivery to your location, within three business days (24-48 h on another line of home text)"
+   ],
+   "missing": [
+    "no radius or boom/rooftop info; no tools or safety gear"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.glaciersteel.com/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Home page: 'We manufacture it, we deliver it'; service area Flathead Valley and NW Montana towns",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "no",
+  "ridgeCaps": "no",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "yes",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "notes": "Manufacturer of metal roofing and siding; nothing for asphalt jobs. Site says it is located in Columbia Falls while directories give 139 Alder Dr Kalispell; delivery area is the Flathead Valley, which may not reach Missoula.",
+ "sourcesTried": [
+  "https://www.glaciersteel.com/ 200",
+  "https://www.glaciersteel.com/products/products.html 200",
+  "https://www.glaciersteel.com/products/trim-accessories.html 200",
+  "https://www.glaciersteel.com/about.html 404",
+  "WebSearch address check: directories give 139 Alder Dr Kalispell"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "supplier-catalogue": 8,
+  "supplier-page": 1
+ }
+}

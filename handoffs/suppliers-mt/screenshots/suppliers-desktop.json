@@ -1,0 +1,178 @@
+{
+ "steps": {
+  "radius30": {
+   "n": 13,
+   "outside": 0,
+   "names": [
+    "MacArthur Co. – Missoula",
+    "The Home Depot – Missoula",
+    "Lowe's – Missoula",
+    "SRS Building Products – Missoula"
+   ],
+   "cards": 13
+  },
+  "radius50": {
+   "n": 16,
+   "outside": 0,
+   "names": [
+    "MacArthur Co. – Missoula",
+    "The Home Depot – Missoula",
+    "Lowe's – Missoula",
+    "SRS Building Products – Missoula"
+   ],
+   "cards": 16
+  },
+  "radius100": {
+   "n": 47,
+   "outside": 0,
+   "names": [
+    "MacArthur Co. – Missoula",
+    "The Home Depot – Missoula",
+    "Lowe's – Missoula",
+    "SRS Building Products – Missoula"
+   ],
+   "cards": 47
+  },
+  "cityCentre100": {
+   "n": 47,
+   "outside": 0,
+   "names": [
+    "MacArthur Co. – Missoula",
+    "Lowe's – Missoula",
+    "The Home Depot – Missoula",
+    "SRS Building Products – Missoula"
+   ],
+   "cards": 47
+  },
+  "totalOnly100": {
+   "n": 10,
+   "outside": 0,
+   "names": [
+    "MacArthur Co. – Missoula",
+    "The Home Depot – Missoula",
+    "Lowe's – Missoula",
+    "SRS Building Products – Missoula"
+   ],
+   "cards": 10
+  },
+  "cityMissoula": {
+   "n": 8,
+   "outside": 3,
+   "names": [
+    "MacArthur Co. – Missoula",
+    "The Home Depot – Missoula",
+    "Lowe's – Missoula",
+    "SRS Building Products – Missoula"
+   ],
+   "cards": 11
+  },
+  "cityLolo": {
+   "n": 1,
+   "outside": 0,
+   "names": [
+    "Tractor Supply Co. – Lolo"
+   ],
+   "cards": 1
+  },
+  "cityHelena": {
+   "n": 8,
+   "outside": 2,
+   "names": [
+    "Lowe's Home Improvement – Helena #2277",
+    "The Home Depot – Helena #3106",
+    "MaCon Supply – Helena",
+    "Murdoch's Ranch & Home Supply – Helena"
+   ],
+   "cards": 10
+  },
+  "typedPoint": {
+   "n": 13,
+   "outside": 0,
+   "names": [
+    "MacArthur Co. – Missoula",
+    "The Home Depot – Missoula",
+    "Lowe's – Missoula",
+    "SRS Building Products – Missoula"
+   ],
+   "cards": 13
+  }
+ },
+ "region": "missoula",
+ "ownerOverrides": {
+  "notes": [
+   "Total per owner; full catalog not online",
+   "Total per owner; full catalog not online",
+   "Total per owner; full catalog not online"
+  ],
+  "lowConfidence": [
+   "Low confidence: chain site unreadable by script; evidence is",
+   "Low confidence: chain site unreadable by script; evidence is",
+   "Low confidence: chain site unreadable by script; evidence is"
+  ]
+ },
+ "cityOptions": [
+  "All places (47)",
+  "Helena (8)",
+  "Missoula (8)",
+  "Kalispell (5)",
+  "Butte (4)",
+  "Evergreen (unincorporated) (4)",
+  "Polson (2)",
+  "Anaconda (1)",
+  "Boulder (1)",
+  "Forest Hill Village (unincorporated) (1)",
+  "Helena Valley Southeast (unincorporated) (1)",
+  "Helena Valley West Central (unincorporated) (1)",
+  "Lolo (unincorporated) (1)",
+  "Ronan (1)",
+  "Wye (unincorporated) (1)"
+ ],
+ "unincorporatedInDropdown": 6,
+ "sat": {
+  "built": true,
+  "pins": 47,
+  "towns": 47,
+  "zoom": 7.2281996362481795,
+  "layers": [
+   "bg",
+   "sat",
+   "sat-hi",
+   "counties",
+   "roads",
+   "states",
+   "ring-fill",
+   "ring-line"
+  ],
+  "workerBlob": 0,
+  "canvas": true,
+  "credit": "Imagery: USGS The National Map, public domain · Boundaries: US Census TIGER"
+ },
+ "pinsVisible": 13,
+ "popup": "MacArthur Co. – Missoula\nTotal\n\n2 mi by road, 6 min · roofing distributor\n\nOpen supplier card\n×",
+ "cardFlash": true,
+ "unverified": "Not verified (7 of 36)",
+ "mapDots": 13,
+ "typedEstimated": "≈ 6 mi by road, 8 min · 5.2 mi straight (estimated road) from Typed point",
+ "card": {
+  "del": "Delivery: estimate $0 to $270 (with rooftop or boom loading). Assumed, not a quote: confirm with the supplier.",
+  "tel": "tel:4063279250",
+  "logo": true,
+  "imgOk": true
+ },
+ "brokenLogos": 0,
+ "siouxFalls": {
+  "region": "sioux-falls",
+  "text": "Select a supplier\nOn roof:\nMenards\nRegion\nMissoula, MT\nSioux Falls, SD\nM\nMenards\nSioux Falls West · 89 products\nHD\nThe Home Depot\nStore #4301 · 364 products\nAll suppliers\nCompare both stores · 453 pro",
+  "dir": false
+ },
+ "siouxProducts": "What are you working on?\n\nRoof\n28 products\nRoof accessories\n40 products\nUnderlayment\n18 products\nGutters\n3 products",
+ "backToMissoula": "missoula",
+ "tabsStillWork": true,
+ "errors": [],
+ "logs": [
+  "[warning] [.WebGL-0x524003c2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x52400fa7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x52400fa7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x52400fa7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ]
+}

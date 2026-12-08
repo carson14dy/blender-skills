@@ -1,0 +1,370 @@
+{
+ "slug": "srs-building-products-missoula",
+ "name": "SRS Building Products – Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Asphalt Shingles (store category)",
+    "Cedar Shakes",
+    "brands on chain list: GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, TAMKO",
+    "chain (TopShield): Starter Strip + shingle starter"
+   ],
+   "missing": [
+    "hip/ridge caps not named in SRS or TopShield catalogues; branch-stocked shingle brands unknown"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/brand/topshield/category/shingle-starter",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Shingle Starter: Starter Strip +",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "chain (TopShield private label): synthetic TS20, TS85, TS96, SecureGrip 30, TopShield 30",
+    "chain: TopShield ice & water Defender, G300, GS PRO, SecureGrip"
+   ],
+   "missing": [
+    "felt not itemised; branch stock of TopShield unconfirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/topshield/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "SRS page: TopShield is 'an exclusive brand' of SRS; product solutions span synthetic underlayments, Ice and Water protection, roof ventilation, nails, roof repair, coatings, caulk",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/brand/topshield/category/roofing-underlayment",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Roofing Underlayment category: TS20, TS85, TS96, SecureGrip 30, TopShield 30 (synthetic), Defender HT, Defender TU, PS MAX HT 2.0, TS600 I&W HT (self-adhered)",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/brand/topshield/category/ice-water",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Ice & Water category: Defender Ice & Water, G300, GS PRO, SecureGrip Ice & Water",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "chain (TopShield): drip edge, step/roll flashing, W-valley, roll valley metal, formed valley metal, roof edges"
+   ],
+   "missing": [
+    "pipe boots/jacks not named; TopShield edge-metal catalog lists states that exclude MT"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/product/roofing-siding-accessories-edge-metal",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Roofing & Siding Accessories (edge metal): Drip Edge, Step/Roll Flashing, W-Valley, Gutter Apron, Soffit, Fascia, J&F Channel, Trim Coil",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/product/residential-edge-metal-edge-metal",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Residential Edge Metal: roof edges, gutter apron, roll valley metal, formed valley metal, flashing shingles, W-Valley. Page says catalog available in AR, AZ, CO, IA, KS, MN, MO, ND, NE, OK, SD, TN, TX (Montana not listed)",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "Ventilation Products (store category)",
+    "chain brands Air Vent, Lomanco, Cor-A-Vent, O'Hagin",
+    "chain (TopShield): shingle-over ridge vent, ridge roll vent, turbine/Whirlybird, slant-back static vents, power vent, SmartVent intake"
+   ],
+   "missing": [
+    "soffit vent: SmartVent intake/Deck-Air intake only"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/brand/topshield/category/ventilation",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Ventilation (32 products): TS Shingle Over Ridge Vent, ridge roll vents, TS Braced Turbine, Whirlybird turbines, slant back static (box) vents, TS Power Vent 2000, SmartVent intake",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Coatings & Waterproofing category (store)",
+    "chain (TopShield): coil nails, hand-drive nails, metal and plastic cap nails, roofing staples",
+    "chain: Caulk/Paints category"
+   ],
+   "missing": [
+    "roof cement not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/brand/topshield/category/residential-fasteners",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Residential Fasteners: Coil Nails, Hand Drive Nails, Metal Caps, Plastic Caps (cap nails), Roofing Staples",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/productlines/topshield/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield category list (home page): Caulk/Paints",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Metal Roofing (store category)",
+    "chain: Metal Sales, McElroy, Fabral, Decra"
+   ],
+   "missing": [
+    "trim/screws not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Commercial Roofing (store category)",
+    "Coatings & Waterproofing",
+    "chain: Carlisle, Versico, Polyglass, Soprema, GAF"
+   ],
+   "missing": [
+    "TPO/EPDM not itemised for branch"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Gutter Materials",
+    "Siding and Vinyl",
+    "James Hardie Siding",
+    "Skylights",
+    "Shutters",
+    "Windows",
+    "Doors",
+    "chain (TopShield): aluminum gutters/downspouts, soffit, fascia"
+   ],
+   "missing": [
+    "skylight/window items only on store page"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.topshieldproducts.com/en/products/brand/topshield/category/gutter-and-home-exterior",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "TopShield Gutter and Home Exterior: aluminum gutters, downspouts, elbows, miters; accessories list soffit, fascia, J&F channel",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Tools & Equipment (store category)"
+   ],
+   "missing": [
+    "no delivery radius, boom-truck or rooftop loading text found on branch or SRS Delivers page (brand promise only)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/about/srs-delivers/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Marketing text only; no truck or radius details",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "yes"
+ },
+ "notes": "Branch page (updated 2025-07-27) matches address/phone/hours. A web search could not tie 4480 Expressway to SRS (a directory shows R & S Supply there); the SRS page is authoritative. Brand/stock detail is chain level only. Chain-catalogue re-check 2026-12-08: SRS's exclusive TopShield line (srsdistribution.com/en/products/topshield, catalogue at topshieldproducts.com) names underlayment, ice & water, drip edge, step flashing, valley metal, coil/cap nails and ridge/turbine vents. TopShield's edge-metal page lists availability states that exclude Montana and branch stock is not confirmed; hip/ridge caps still not named anywhere.",
+ "sourcesTried": [
+  "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/ 200",
+  "https://www.srsdistribution.com/en/products/key-suppliers/ 200",
+  "https://www.srsdistribution.com/en/products/ 200",
+  "https://www.srsdistribution.com/en/about/srs-delivers/ 200",
+  "WebSearch SRS Missoula brands: nothing branch-specific",
+  "https://www.srsdistribution.com/en/products/topshield/ 200",
+  "https://www.topshieldproducts.com/en/ 200",
+  "topshieldproducts.com categories roofing-underlayment, ice-water, edge-metal, residential-fasteners, ventilation, shingle-starter, gutter-and-home-exterior 200 (server-rendered lists)",
+  "topshieldproducts.com product pages residential-edge-metal, roofing-siding-accessories 200",
+  "https://www.srsdistribution.com/en/products/key-suppliers/ 200 (re-read; logo/category list only, no item names)"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridgeCaps"
+ ],
+ "basis": {
+  "supplier-page": 10,
+  "supplier-catalogue": 17
+ }
+}

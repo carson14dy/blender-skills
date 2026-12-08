@@ -1,0 +1,319 @@
+{
+ "slug": "home-depot-missoula",
+ "name": "The Home Depot – Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Timberline HDZ (several colors)",
+    "GAF Timberline Natural Shadow",
+    "Owens Corning ProEdge hip and ridge",
+    "GAF Pro-Start starter strip",
+    "GAF QuickStart peel-and-stick starter",
+    "brands filter: GAF, IKO, Owens Corning, Atlas"
+   ],
+   "missing": [
+    "CertainTeed, Malarkey, TAMKO not seen (2 filter brands hidden)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Shingles/N-5yc1vZc5rb",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof Shingles category: 145 results; Architectural, 3-Tab, Hip & Ridge, Starter subcats",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "GAF FeltBuster synthetic",
+    "Everbilt synthetic 4x250",
+    "Warrior Roofing #15/#30 felt",
+    "GAF WeatherWatch and StormGuard leak barrier",
+    "Henry Eaveguard"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Underlayments/N-5yc1vZc5rw",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof Underlayments 70 results; synthetic, felt, peel and stick, ice and water",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Underlayments/Ice-and-Water-Shield/N-5yc1vZc5rwZ1z1t5tc",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ice and Water Shield filter: 15 results, GAF/Henry/Fakro",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "Gibraltar galvanized and aluminum drip edge",
+    "Amerimax drip edge",
+    "Amerimax and Gibraltar roll valley flashing",
+    "Step Flashing subcategory (no product page read)",
+    "Master Flow lead roof boot, Oatey plastic pipe flashing, Gibraltar base vent pipe flashing"
+   ],
+   "missing": [
+    "step flashing product not individually seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Flashing/N-5yc1vZaqp7",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof Flashing 252 results",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing/Drip-Edge/N-5yc1vZaq7mZ1z19xg6",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Drip Edge 19 results",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Cobra ridge vents",
+    "Owens Corning VentSure ridge vent",
+    "Air Vent VenturiVent",
+    "Master Flow slant-back static vent",
+    "Roof Turbines and Power Roof Vents subcats",
+    "Air Vent soffit vents"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Ventilation-Roof-Vents/N-5yc1vZ1z18gjx",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof Vents 486 results; soffit, static, ridge, turbines, power",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Ventilation-Roof-Vents-Ridge-Vents/N-5yc1vZc661",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ridge Vents 25 results",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Grip-Rite 15 degree coil roofing nails",
+    "Stinger collated roofing nail with cap 2000-pack",
+    "Henry 208R/209XR roof cement",
+    "Roofers Choice roof cement",
+    "Henry roof sealants"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Hardware-Fasteners-Collated-Fasteners-Collated-Roofing-Nails/N-5yc1vZc2b6",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Collated Roofing Nails 27 results",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Gutters-Roofing-Commercial-Roofing-Roof-Repair-Sealants-Roof-Cement-Patches/N-5yc1vZ1z18gjy",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof Cement 44 results",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Gibraltar corrugated, SM-Rib, 5V Crimp steel panels 8-16 ft",
+    "Gibraltar 1-1/2 in hex wood screws, butyl tape",
+    "Gibraltar ridge cap and eave flashing in panel combo"
+   ],
+   "missing": [
+    "trim sold mostly as combo/accessory; no Metal Sales/Fabral-class lines seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Panels/N-5yc1vZapwh",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal Roofing 166 results",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roofing-Tools/N-5yc1vZc938",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Tools page lists Gibraltar roof screws and butyl tape",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "EPDM roll roofing",
+    "GAF Liberty SBS self-adhering cap/base sheet",
+    "GAF Tri-Ply APP mod-bit and cap sheet",
+    "mineral-surface roll roofing",
+    "Henry 887 silicone, 587 acrylic, 107 asphalt roof coatings",
+    "EPDM/TPO adhesives (Henry)"
+   ],
+   "missing": [
+    "TPO membrane sheet itself not seen (only adhesives and coatings); commercial roofing says call Pro Desk"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roll-Roofing/N-5yc1vZaqaa",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roll Roofing 18 results",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Commercial-Roofing-Roof-Coatings/N-5yc1vZaqu6",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof Coatings 79 results",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Amerimax aluminum gutters, downspouts, hangers",
+    "Ply Gem vinyl siding, J-channel, starter",
+    "vinyl and aluminum fascia and soffit",
+    "VELUX skylights (fixed, vented, curb mount, flashing kits)"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Gutter-Systems-Downspouts/N-5yc1vZar84",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Downspouts 216 results",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Siding-Siding-Trim/Fascia/N-5yc1vZaq0nZ1z1tnha",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Fascia trim 25 results",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Doors-Windows-Windows-Skylights/VELUX/N-5yc1vZc5eoZ1ka",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "VELUX skylights 137 results",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Roofing Tools category 312 results: Guardian Fall Protection harness/brackets, roof rippers",
+    "Pro Desk at this store: (406) 523-9924",
+    "site filters: Same-Day and Free 1-2 Day Delivery; 'Deliver from Store' feature",
+    "commercial roofing and some items special order via Pro Desk / 1-844-410-5464"
+   ],
+   "missing": [
+    "no US rooftop or boom-truck policy found on homedepot.com (Canada site has one; not applicable)",
+    "delivery radius, equipment and fee not published for this store"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homedepot.com/l/3102",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store #3102 page: Pro Desk (406) 523-9924; No Rental Available",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing/N-5yc1vZaq7m",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing home: commercial roofing pricing via Pro Desk; delivery filters",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.homedepot.com/b/Building-Materials-Roofing-Roofing-Tools/N-5yc1vZc938",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Tools",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "yes",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "yes"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "total",
+ "missingForTotal": [
+  "nothing in catalogue; store-level stock/delivery not confirmed (no store inventory page, no calls)"
+ ],
+ "notes": "Chain catalogue on homedepot.com fetched OK (store page is store scope). Full re-roof set listed online; local shelf stock, delivery radius and rooftop drop not published. Special order and commercial items go through the Pro Desk. Store page says no rental center.",
+ "sourcesTried": [
+  "https://www.homedepot.com/l/3102 (200)",
+  "https://www.homedepot.com/b/Building-Materials-Roofing/N-5yc1vZaq7m (200)",
+  "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Shingles/N-5yc1vZc5rb (200)",
+  "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Underlayments/N-5yc1vZc5rw (200)",
+  "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Flashing/N-5yc1vZaqp7 (200)",
+  "https://www.homedepot.com/b/Building-Materials-Ventilation-Roof-Vents/N-5yc1vZ1z18gjx (200)",
+  "https://www.homedepot.com/b/Hardware-Fasteners-Collated-Fasteners-Collated-Roofing-Nails/N-5yc1vZc2b6 (200)",
+  "https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Panels/N-5yc1vZapwh (200)",
+  "https://www.homedepot.com/b/Building-Materials-Roofing-Roll-Roofing/N-5yc1vZaqaa (200)",
+  "https://www.homedepot.com/b/Doors-Windows-Windows-Skylights/VELUX/N-5yc1vZc5eoZ1ka (200)",
+  "https://www.gaf.com/en-us/where-to-buy (403, locator blocked)",
+  "https://www.owenscorning.com/en-us/roofing/where-to-buy (200, JS app, locator not readable)"
+ ],
+ "basis": {
+  "supplier-catalogue": 18,
+  "supplier-page": 1
+ },
+ "fullReroofNote": "all seven yes from chain catalogue pages"
+}

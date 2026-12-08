@@ -1,0 +1,590 @@
+{
+ "note": "Suppliers removed in step 1b because research found no roofing materials or accessories. Kept so nothing is lost.",
+ "removed": [
+  {
+   "slug": "meridian-supply-victor",
+   "name": "Meridian Supply Company (Meridian Drywall Supply)",
+   "brand": "Meridian Supply Company",
+   "type": "construction supply",
+   "logo": "logos/meridian-supply-victor.png",
+   "logoBackground": "light",
+   "logoSourceUrl": "https://irp.cdn-website.com/50de387c/dms3rep/multi/imgi_1_logo.png",
+   "address": "1269 Meridian Rd",
+   "city": "Victor",
+   "state": "MT",
+   "zip": "59875",
+   "lat": 46.336732,
+   "lon": -114.15541,
+   "geoSource": "US Census geocoder (address-range interpolation) (matched: 1269 MERIDIAN RD, VICTOR, MT, 59875)",
+   "timezone": "America/Denver",
+   "place": null,
+   "placeFull": null,
+   "placeGeoid": null,
+   "inCityLimits": false,
+   "cdp": null,
+   "area": "Victor area (outside city limits)",
+   "straightMi": 34.5,
+   "roadMi": 38.3,
+   "driveMin": 50,
+   "distanceFrom": "office",
+   "distanceSource": "OSRM public demo server (driving), straight line by haversine",
+   "distanceDate": "2026-12-08",
+   "distance": {
+    "office": {
+     "straightMi": 34.5,
+     "roadMi": 38.3,
+     "driveMin": 50
+    },
+    "missoula": {
+     "straightMi": 37.8,
+     "roadMi": 41.7,
+     "driveMin": 53
+    },
+    "anaconda": {
+     "straightMi": 59.8,
+     "roadMi": 86.8,
+     "driveMin": 149
+    },
+    "boulder": {
+     "straightMi": 97.4,
+     "roadMi": 184.8,
+     "driveMin": 203
+    },
+    "butte": {
+     "straightMi": 80.9,
+     "roadMi": 159.0,
+     "driveMin": 167
+    },
+    "darby": {
+     "straightMi": 21.6,
+     "roadMi": 23.2,
+     "driveMin": 34
+    },
+    "deer-lodge": {
+     "straightMi": 68.0,
+     "roadMi": 122.0,
+     "driveMin": 132
+    },
+    "evergreen": {
+     "straightMi": 130.9,
+     "roadMi": 162.9,
+     "driveMin": 211
+    },
+    "florence": {
+     "straightMi": 20.9,
+     "roadMi": 21.7,
+     "driveMin": 28
+    },
+    "forest-hill-village": {
+     "straightMi": 123.3,
+     "roadMi": 157.5,
+     "driveMin": 205
+    },
+    "hamilton": {
+     "straightMi": 5.8,
+     "roadMi": 6.1,
+     "driveMin": 11
+    },
+    "helena": {
+     "straightMi": 103.2,
+     "roadMi": 154.8,
+     "driveMin": 173
+    },
+    "helena-valley-northwest": {
+     "straightMi": 103.3,
+     "roadMi": 161.8,
+     "driveMin": 186
+    },
+    "helena-valley-southeast": {
+     "straightMi": 109.1,
+     "roadMi": 161.1,
+     "driveMin": 185
+    },
+    "helena-valley-west-central": {
+     "straightMi": 102.1,
+     "roadMi": 159.1,
+     "driveMin": 184
+    },
+    "hot-springs": {
+     "straightMi": 91.2,
+     "roadMi": 115.7,
+     "driveMin": 161
+    },
+    "kalispell": {
+     "straightMi": 130.1,
+     "roadMi": 161.6,
+     "driveMin": 209
+    },
+    "lincoln": {
+     "straightMi": 82.3,
+     "roadMi": 119.1,
+     "driveMin": 142
+    },
+    "lolo": {
+     "straightMi": 30.1,
+     "roadMi": 34.2,
+     "driveMin": 53
+    },
+    "plains": {
+     "straightMi": 84.9,
+     "roadMi": 115.1,
+     "driveMin": 156
+    },
+    "polson": {
+     "straightMi": 93.4,
+     "roadMi": 107.7,
+     "driveMin": 139
+    },
+    "ronan": {
+     "straightMi": 82.3,
+     "roadMi": 94.7,
+     "driveMin": 119
+    },
+    "seeley-lake": {
+     "straightMi": 66.4,
+     "roadMi": 93.6,
+     "driveMin": 117
+    },
+    "stevensville": {
+     "straightMi": 12.2,
+     "roadMi": 14.4,
+     "driveMin": 21
+    },
+    "superior": {
+     "straightMi": 69.0,
+     "roadMi": 97.7,
+     "driveMin": 111
+    },
+    "wallace": {
+     "straightMi": 114.6,
+     "roadMi": 157.4,
+     "driveMin": 175
+    },
+    "wye": {
+     "straightMi": 42.6,
+     "roadMi": 48.5,
+     "driveMin": 63
+    }
+   },
+   "openConfidence": "high",
+   "openEvidence": [
+    {
+     "url": "https://www.meridiandrywallsupply.com/",
+     "note": "Official site live 2026-12-08; banner \"Holiday Hours: Thanksgiving closed Nov 26-27, Christmas closed Dec 21-25\" (matches 2026 calendar); address, phone, hours; family-owned since 2002"
+    },
+    {
+     "url": "https://loadwrap.com/company/1455379-meridian-supply-co-inc",
+     "note": "FMCSA-based registry, Meridian Supply Co Inc at same address, active"
+    }
+   ],
+   "sellsRoofing": false,
+   "sellsRoofingEvidence": "Site lists steel studs and metal framing, shaftliner/fire-rated and area-separation wall systems, drywall deliveries and insulation only; no roofing. (A NAICS directory classifies it as roofing/siding/insulation wholesale, but the company site does not support roofing.)",
+   "sellsRoofingConfidence": "low",
+   "checkedOn": "2026-12-08",
+   "checkedHow": "public web pages and directories only; no calls or emails",
+   "phone": "(406) 961-5588",
+   "website": "https://www.meridiandrywallsupply.com/",
+   "hours": "Mon-Fri 7:30-5:00; Sat-Sun closed",
+   "contractorAccount": null,
+   "stocks": null,
+   "delivery": {
+    "status": "not quoted",
+    "quoted": null,
+    "model": "none",
+    "published": null
+   },
+   "notes": "Real location is 46.416,-114.146; the OSM point in the input (46.338,-114.156) was about 5 miles off. Kept as an insulation/drywall supplier, low relevance for roofing. Site has a retail store and also mentions Missoula delivery. About 32.3 mi straight-line from downtown Missoula.",
+   "foundIn": "step 2 (100-mile search)",
+   "basis": null,
+   "classConfidence": null,
+   "classNote": null,
+   "class": "remove",
+   "classBasis": null,
+   "missingForTotal": [
+    "shingles",
+    "ridgeCaps",
+    "underlayment",
+    "iceWater",
+    "dripEdgeFlashing",
+    "vents",
+    "nailsFasteners"
+   ],
+   "inventory": {
+    "steepSlope": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "all roofing items: none on supplier's catalogue pages"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "underlayment": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "all roofing items: none on supplier's catalogue pages"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "metalFlashing": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "all roofing items: none on supplier's catalogue pages"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "ventilation": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "ridge/box/turbine/soffit vents"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "fastenersSealants": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "all roofing items: none on supplier's catalogue pages"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "metalRoofing": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "all roofing items: none on supplier's catalogue pages"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "lowSlope": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "all roofing items: none on supplier's catalogue pages"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "otherExterior": {
+     "status": "no",
+     "confirmed": [],
+     "missing": [
+      "gutters",
+      "siding",
+      "soffit/fascia",
+      "skylights"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Home page: drywall, steel studs, shaftliner, ASW, insulation; no roofing mention"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/retail-store",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Retail store lists drywall tools, sheets, foam board, trims, compounds, screws only"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/insulation-sales",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Fiberglass, Rockwool, Visqueen vapor barrier, baffles; no roofing (baffles are attic insulation baffles, not roof vents)"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/resources",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": "2026-11-14",
+       "fetched": "2026-12-08",
+       "note": "Blog posts about drywall, insulation, studs, ASW"
+      }
+     ]
+    },
+    "service": {
+     "status": "yes",
+     "confirmed": [
+      "Delivery in Victor, Hamilton, Missoula and surrounding areas; same-day when possible; flat service charge, no price published",
+      "Crane truck: site says up to 4th story (home/delivery pages) and up to 6 story (delivery page bullets)",
+      "Drywall tools (taping/sanding/texturing)"
+     ],
+     "missing": [
+      "roofing tools and safety gear"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.meridiandrywallsupply.com/drywall-deliveries",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Crane truck delivery, same-day, service charge"
+      },
+      {
+       "url": "https://www.meridiandrywallsupply.com/faq",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "fetched": "2026-12-08",
+       "note": "Delivery area Bitterroot incl. Missoula"
+      }
+     ]
+    }
+   },
+   "fullReroof": {
+    "shingles": "no",
+    "ridgeCaps": "no",
+    "underlayment": "no",
+    "iceWater": "no",
+    "dripEdgeFlashing": "no",
+    "vents": "no",
+    "nailsFasteners": "no"
+   },
+   "roofingSales": "does-not-sell",
+   "inventoryNotes": "Drywall, steel stud and insulation supplier; every product page checked has no roofing item. Crane-truck delivery could reach roofs but only for items they sell.",
+   "ownerOverride": false,
+   "unverifiedReason": null,
+   "removedReason": "Drywall, steel stud and insulation supplier; every product page checked has no roofing item. Crane-truck delivery could reach roofs but only for items they sell."
+  }
+ ]
+}
