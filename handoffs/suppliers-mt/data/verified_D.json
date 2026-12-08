@@ -1,0 +1,29 @@
+[
+ {
+  "id": "gambles-hardware-plains",
+  "exclude": false,
+  "name": "Gambles Hardware \u2013 Plains",
+  "brand": "Gambles Hardware",
+  "address": "110 E Railroad Ave",
+  "city": "Plains",
+  "state": "MT",
+  "zip": "59859",
+  "phone": "(406) 826-3212",
+  "website": "https://www.doitbest.com/find-a-store/montana/2217-gambles-hardware/",
+  "hours": null,
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/2217-gambles-hardware/",
+    "note": "Do it Best store page, fetched 2026-12-08 (address, phone); group B agent found a 2023 article treating it as a store separate from Stud's"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": null,
+  "logoFile": null,
+  "logoReuse": "do-it-best.png",
+  "logoSourceUrl": "https://www.doitbest.com/",
+  "type": "hardware",
+  "notes": "Do it Best member hardware store. Separate from Stud's Building and Home in Plains (103 S Hubbard St). Roofing stock not confirmed."
+ }
+]

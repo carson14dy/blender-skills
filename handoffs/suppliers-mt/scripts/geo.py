@@ -73,8 +73,18 @@ def geocode(address, city, state, zipc):
                        'source': 'OpenStreetMap Nominatim', 'matched': d[0].get('display_name')}
         except Exception as e:
             print('nominatim failed', key, e)
-    c[key] = res
-    _save(path, c)
+    if not res:  # free-text Nominatim, e.g. when the street is not in structured form
+        try:
+            d = _get('https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(
+                {'q': key, 'countrycodes': 'us', 'format': 'jsonv2', 'limit': 1}), 'nominatim', delay=1.2)
+            if d:
+                res = {'lat': round(float(d[0]['lat']), 6), 'lon': round(float(d[0]['lon']), 6),
+                       'source': 'OpenStreetMap Nominatim (free text)', 'matched': d[0].get('display_name')}
+        except Exception as e:
+            print('nominatim q failed', key, e)
+    if res:  # never cache a miss: a later run should retry
+        c[key] = res
+        _save(path, c)
     return res
 
 

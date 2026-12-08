@@ -35,9 +35,12 @@ for src in srcs:
             im = im.convert('RGBA')
             if im.height > H:
                 im = im.resize((max(1, round(im.width * H / im.height)), H), Image.LANCZOS)
-            im.save(os.path.join(out, base + '.png'), optimize=True)
+            q = im.quantize(colors=128, method=Image.FASTOCTREE)  # logos are flat colour: palette PNG is 3-4x smaller
+            q.save(os.path.join(out, base + '.png'), optimize=True)
 if heavy:
     with open(os.path.join(out, 'needs_raster.txt'), 'w') as f:
         f.write('\n'.join(heavy) + '\n')
     print('heavy svg, rasterise with Chromium:', heavy)
 print('wrote', len(os.listdir(out)), 'files to', out)
+
+# second pass: shrink PNGs written by the Chromium step too

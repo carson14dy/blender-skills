@@ -51,6 +51,22 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 
+BRANDS = [('abc supply', 'ABC Supply'), ('western building center', 'Western Building Center'),
+          ('home depot', 'The Home Depot'), ("lowe's", "Lowe's"), ("murdoch", "Murdoch's"),
+          ('tractor supply', 'Tractor Supply'), ('builders firstsource', 'Builders FirstSource'),
+          ('montana ace', 'Montana Ace'), ('macon supply', 'MaCon Supply'), ('mead lumber', 'Mead Lumber'),
+          ('northwest drywall', 'Northwest Drywall & Roofing Supply'), ('true value', 'True Value'),
+          ('ace hardware', 'Ace Hardware'), ('cow poke', 'Cow Poke Ranch Supply')]
+
+
+def brand_of(name):
+    low = name.lower()
+    for k, v in BRANDS:
+        if k in low:
+            return v
+    return re.split(r' [–-] |, | \(', name)[0]
+
+
 def logo_file(webdir, stem):
     for ext in ('.svg', '.png', '.jpg'):
         if stem and os.path.exists(os.path.join(webdir, stem + ext)):
@@ -60,17 +76,20 @@ def logo_file(webdir, stem):
 
 def main():
     overrides = load('data/overrides.json')
+    cand_type = {c['id']: c['type'] for g in load('data/candidates.json').values() for c in g}
+    cand_type['gambles-hardware-plains'] = 'hardware'
+    alias = load('data/logo_alias.json')
     web = os.path.join(ROOT, 'logos-web')
     recs = []
     for s in load('suppliers-step1.json')['suppliers']:
         recs.append({
             'slug': s['slug'], 'name': s['name'], 'type': s['type'], 'address': s['address'], 'city': s['city'],
-            'state': 'MT', 'zip': None, 'phone': s['phone'], 'website': s['website'], 'hours': None,
+            'state': 'MT', 'zip': None, 'phone': s.get('phone'), 'website': s.get('website'), 'hours': None,
             'lat': s['lat'], 'lon': s['lon'], 'geoSource': 'US Census geocoder (address-range interpolation), step 1',
             'openConfidence': grade(s['confidence']), 'openEvidence': [{'url': s['openStatusEvidence'], 'note': 'step 1'}],
-            'sellsRoofing': s['sellsRoofing'], 'sellsRoofingEvidence': None,
-            'logoStem': os.path.splitext(os.path.basename(s['logoFile'] or ''))[0] or None,
-            'logoSourceUrl': s['logoSourceUrl'], 'notes': s['notes'], 'foundIn': 'step 1'})
+            'sellsRoofing': s.get('sellsRoofing'), 'sellsRoofingEvidence': None,
+            'logoStem': os.path.splitext(os.path.basename(s.get('logoFile') or ''))[0] or None,
+            'logoSourceUrl': s.get('logoSourceUrl'), 'notes': s['notes'], 'foundIn': 'step 1'})
     for fn in sorted(os.listdir(os.path.join(ROOT, 'data'))):
         if not fn.startswith('verified_'):
             continue
@@ -78,8 +97,11 @@ def main():
             if r.get('exclude'):
                 continue
             stem = os.path.splitext(r.get('logoFile') or r.get('logoReuse') or '')[0] or None
+            stem = alias.get(stem, stem)
+            if stem == 'ace-hardware-ico':
+                stem = 'ace-hardware'
             recs.append({
-                'slug': r['id'], 'name': r['name'], 'type': r.get('type', 'hardware'), 'address': r['address'],
+                'slug': r['id'], 'name': r['name'].replace(' - ', ' – '), 'type': cand_type.get(r['id'], r.get('type', 'hardware')), 'address': r['address'],
                 'city': r['city'], 'state': r.get('state') or 'MT', 'zip': r.get('zip'), 'phone': r.get('phone'),
                 'website': r.get('website'), 'hours': r.get('hours'), 'lat': None, 'lon': None,
                 'openConfidence': grade(r.get('openConfidence')), 'openEvidence': r.get('openEvidence') or [],
@@ -97,17 +119,21 @@ def main():
         o = overrides.get('byId', {}).get(r['slug'], {})
         r.update({k: v for k, v in o.items() if k not in ('delivery',)})
         r['type'] = norm_type(r['type'])
-        r['brand'] = r.get('brand') or re.split(r' [–-] |, | \(', r['name'])[0]
+        r['brand'] = brand_of(r['name'])
 
     # geocode + places
+    missing = []
     for r in recs:
         if r['lat'] is None:
             g = geo.geocode(r['address'], r['city'], r['state'], r['zip'] or '')
             if not g:
-                raise SystemExit('no geocode for ' + r['slug'])
+                missing.append(r['slug'])
+                continue
             r['lat'], r['lon'], r['geoSource'] = g['lat'], g['lon'], g['source'] + ' (matched: ' + str(g['matched']) + ')'
         r['straightFromCityCentre'] = geo.haversine_mi(CITY_CENTRE['lat'], CITY_CENTRE['lon'], r['lat'], r['lon'])
         r['straightFromOffice'] = geo.haversine_mi(OFFICE['lat'], OFFICE['lon'], r['lat'], r['lon'])
+    if missing:
+        raise SystemExit('no geocode for: ' + ', '.join(missing) + ' (add lat/lon to data/overrides.json byId)')
     dropped = [r['slug'] + f" ({r['straightFromCityCentre']:.1f} mi)" for r in recs if r['straightFromCityCentre'] > MAX_MI]
     recs = [r for r in recs if r['straightFromCityCentre'] <= MAX_MI]
     for r in recs:
@@ -158,7 +184,10 @@ def main():
         tier = tier_of(r['type'], sells)
         o = overrides.get('byId', {}).get(r['slug'], {})
         model = DELIVERY_MODEL.get(r['type'], 'none')
-        pub = o.get('delivery') or overrides.get('deliveryByBrand', {}).get(r['brand'])
+        pub = o.get('delivery')
+        for d in overrides.get('deliveryByBrand', []):
+            if pub is None and re.search(d['match'], r['name']):
+                pub = d['published']
         area = inc['name'] if inc else f"{r['city']} area (outside city limits)"
         base = r['distance']['office']
         out.append({

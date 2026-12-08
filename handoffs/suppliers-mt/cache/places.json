@@ -1,7 +1,418 @@
 {
+ "45.96263,-112.50811": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3011397",
+   "lat": 45.8962319,
+   "lon": -112.6600714,
+   "name": "Butte-Silver Bow (balance)"
+  }
+ },
+ "45.97129,-112.50824": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3011397",
+   "lat": 45.8962319,
+   "lon": -112.6600714,
+   "name": "Butte-Silver Bow (balance)"
+  }
+ },
+ "45.98259,-112.52911": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3011397",
+   "lat": 45.8962319,
+   "lon": -112.6600714,
+   "name": "Butte-Silver Bow (balance)"
+  }
+ },
+ "45.98707,-112.50832": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3011397",
+   "lat": 45.8962319,
+   "lon": -112.6600714,
+   "name": "Butte-Silver Bow (balance)"
+  }
+ },
+ "45.99802,-112.53562": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3011397",
+   "lat": 45.8962319,
+   "lon": -112.6600714,
+   "name": "Butte-Silver Bow (balance)"
+  }
+ },
+ "46.00200,-112.52144": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3011397",
+   "lat": 45.8962319,
+   "lon": -112.6600714,
+   "name": "Butte-Silver Bow (balance)"
+  }
+ },
+ "46.02066,-114.17830": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3019300",
+   "lat": 46.0245487,
+   "lon": -114.1797445,
+   "name": "Darby"
+  }
+ },
+ "46.03996,-114.17834": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.12740,-112.93528": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3001675",
+   "lat": 46.0947097,
+   "lon": -113.1416677,
+   "name": "Anaconda-Deer Lodge County"
+  }
+ },
+ "46.12850,-112.94200": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3001675",
+   "lat": 46.0947097,
+   "lon": -113.1416677,
+   "name": "Anaconda-Deer Lodge County"
+  }
+ },
+ "46.13194,-112.95267": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3001675",
+   "lat": 46.0947097,
+   "lon": -113.1416677,
+   "name": "Anaconda-Deer Lodge County"
+  }
+ },
+ "46.13211,-112.97316": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3001675",
+   "lat": 46.0947097,
+   "lon": -113.1416677,
+   "name": "Anaconda-Deer Lodge County"
+  }
+ },
+ "46.23008,-114.15532": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.23626,-112.11922": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3008575",
+   "lat": 46.2358396,
+   "lon": -112.1197494,
+   "name": "Boulder"
+  }
+ },
+ "46.23663,-112.11925": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3008575",
+   "lat": 46.2358396,
+   "lon": -112.1197494,
+   "name": "Boulder"
+  }
+ },
+ "46.25435,-114.15650": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3033775",
+   "lat": 46.2526312,
+   "lon": -114.1601231,
+   "name": "Hamilton"
+  }
+ },
+ "46.26641,-114.15711": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3033775",
+   "lat": 46.2526312,
+   "lon": -114.1601231,
+   "name": "Hamilton"
+  }
+ },
+ "46.30421,-114.15768": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.32844,-114.11363": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.33673,-114.15541": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.39783,-112.73696": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3019825",
+   "lat": 46.3984851,
+   "lon": -112.7327368,
+   "name": "Deer Lodge"
+  }
+ },
+ "46.39789,-112.73360": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3019825",
+   "lat": 46.3984851,
+   "lon": -112.7327368,
+   "name": "Deer Lodge"
+  }
+ },
+ "46.50964,-114.09363": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3071200",
+   "lat": 46.507087,
+   "lon": -114.0886633,
+   "name": "Stevensville"
+  }
+ },
  "46.51263,-114.08397": {
   "cdp": null,
   "incorporated": null
+ },
+ "46.52667,-114.11272": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.60007,-111.98590": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.60202,-112.00236": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.60887,-112.02086": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.61097,-112.02089": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.61421,-111.97829": {
+  "cdp": {
+   "geoid": "3035634",
+   "lat": 46.6226896,
+   "lon": -111.9009114,
+   "name": "Helena Valley Southeast"
+  },
+  "incorporated": null
+ },
+ "46.61572,-112.02094": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.61648,-112.01523": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.61653,-112.01003": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.61691,-111.99648": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.62010,-112.01559": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3035600",
+   "lat": 46.5954652,
+   "lon": -112.0187458,
+   "name": "Helena"
+  }
+ },
+ "46.63647,-114.07714": {
+  "cdp": {
+   "geoid": "3026950",
+   "lat": 46.6344855,
+   "lon": -114.081347,
+   "name": "Florence"
+  },
+  "incorporated": null
+ },
+ "46.68447,-112.02128": {
+  "cdp": {
+   "geoid": "3035637",
+   "lat": 46.6612988,
+   "lon": -112.0600589,
+   "name": "Helena Valley West Central"
+  },
+  "incorporated": null
+ },
+ "46.70472,-112.02085": {
+  "cdp": {
+   "geoid": "3035631",
+   "lat": 46.7294876,
+   "lon": -112.0581052,
+   "name": "Helena Valley Northwest"
+  },
+  "incorporated": null
+ },
+ "46.75694,-114.08210": {
+  "cdp": {
+   "geoid": "3044650",
+   "lat": 46.7717997,
+   "lon": -114.1083564,
+   "name": "Lolo"
+  },
+  "incorporated": null
+ },
+ "46.76503,-114.08039": {
+  "cdp": {
+   "geoid": "3044650",
+   "lat": 46.7717997,
+   "lon": -114.1083564,
+   "name": "Lolo"
+  },
+  "incorporated": null
+ },
+ "46.84972,-114.01677": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.85251,-114.02207": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.85824,-114.01854": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.86863,-113.98264": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.87187,-114.01882": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.89007,-114.04138": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.89076,-114.03913": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.89082,-114.02985": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.89099,-114.02997": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ },
+ "46.91277,-114.05911": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
  },
  "46.92917,-114.08656": {
   "cdp": null,
@@ -11,5 +422,272 @@
    "lon": -114.0261362,
    "name": "Missoula"
   }
+ },
+ "46.93394,-114.11056": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.93476,-114.09938": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.95520,-112.67689": {
+  "cdp": {
+   "geoid": "3043675",
+   "lat": 46.9533817,
+   "lon": -112.6714974,
+   "name": "Lincoln"
+  },
+  "incorporated": null
+ },
+ "46.95568,-114.12335": {
+  "cdp": {
+   "geoid": "3081980",
+   "lat": 46.9524045,
+   "lon": -114.1331027,
+   "name": "Wye"
+  },
+  "incorporated": null
+ },
+ "47.16788,-113.47725": {
+  "cdp": {
+   "geoid": "3067150",
+   "lat": 47.1705193,
+   "lon": -113.4585526,
+   "name": "Seeley Lake"
+  },
+  "incorporated": null
+ },
+ "47.17696,-113.48217": {
+  "cdp": {
+   "geoid": "3067150",
+   "lat": 47.1705193,
+   "lon": -113.4585526,
+   "name": "Seeley Lake"
+  },
+  "incorporated": null
+ },
+ "47.19945,-114.89079": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3072625",
+   "lat": 47.1951203,
+   "lon": -114.9013627,
+   "name": "Superior"
+  }
+ },
+ "47.45672,-114.87978": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3058150",
+   "lat": 47.4601956,
+   "lon": -114.8842015,
+   "name": "Plains"
+  }
+ },
+ "47.45953,-114.88246": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3058150",
+   "lat": 47.4601956,
+   "lon": -114.8842015,
+   "name": "Plains"
+  }
+ },
+ "47.47156,-115.92163": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "1684790",
+   "lat": 47.4735785,
+   "lon": -115.9225415,
+   "name": "Wallace"
+  }
+ },
+ "47.52290,-114.09790": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3064150",
+   "lat": 47.5273978,
+   "lon": -114.0996801,
+   "name": "Ronan"
+  }
+ },
+ "47.52423,-114.09700": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3064150",
+   "lat": 47.5273978,
+   "lon": -114.0996801,
+   "name": "Ronan"
+  }
+ },
+ "47.52970,-114.11595": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3064150",
+   "lat": 47.5273978,
+   "lon": -114.0996801,
+   "name": "Ronan"
+  }
+ },
+ "47.58841,-115.31901": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "47.60628,-115.38476": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "47.60853,-114.67015": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3037825",
+   "lat": 47.6088613,
+   "lon": -114.6688788,
+   "name": "Hot Springs"
+  }
+ },
+ "47.68570,-114.12114": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3058750",
+   "lat": 47.6884632,
+   "lon": -114.1407432,
+   "name": "Polson"
+  }
+ },
+ "47.68719,-114.16175": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3058750",
+   "lat": 47.6884632,
+   "lon": -114.1407432,
+   "name": "Polson"
+  }
+ },
+ "47.69274,-114.14281": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3058750",
+   "lat": 47.6884632,
+   "lon": -114.1407432,
+   "name": "Polson"
+  }
+ },
+ "48.12326,-114.25444": {
+  "cdp": {
+   "geoid": "3027595",
+   "lat": 48.1189963,
+   "lon": -114.2671599,
+   "name": "Forest Hill Village"
+  },
+  "incorporated": null
+ },
+ "48.17618,-114.29925": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3040075",
+   "lat": 48.216152,
+   "lon": -114.3276448,
+   "name": "Kalispell"
+  }
+ },
+ "48.18388,-114.30344": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3040075",
+   "lat": 48.216152,
+   "lon": -114.3276448,
+   "name": "Kalispell"
+  }
+ },
+ "48.19803,-114.33050": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3040075",
+   "lat": 48.216152,
+   "lon": -114.3276448,
+   "name": "Kalispell"
+  }
+ },
+ "48.20530,-114.29660": {
+  "cdp": {
+   "geoid": "3025075",
+   "lat": 48.2292055,
+   "lon": -114.2716547,
+   "name": "Evergreen"
+  },
+  "incorporated": null
+ },
+ "48.20647,-114.30178": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3040075",
+   "lat": 48.216152,
+   "lon": -114.3276448,
+   "name": "Kalispell"
+  }
+ },
+ "48.21418,-114.27748": {
+  "cdp": {
+   "geoid": "3025075",
+   "lat": 48.2292055,
+   "lon": -114.2716547,
+   "name": "Evergreen"
+  },
+  "incorporated": null
+ },
+ "48.22183,-114.27732": {
+  "cdp": {
+   "geoid": "3025075",
+   "lat": 48.2292055,
+   "lon": -114.2716547,
+   "name": "Evergreen"
+  },
+  "incorporated": null
+ },
+ "48.22972,-114.27594": {
+  "cdp": {
+   "geoid": "3025075",
+   "lat": 48.2292055,
+   "lon": -114.2716547,
+   "name": "Evergreen"
+  },
+  "incorporated": null
+ },
+ "48.23639,-114.33056": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3040075",
+   "lat": 48.216152,
+   "lon": -114.3276448,
+   "name": "Kalispell"
+  }
+ },
+ "48.23832,-114.33038": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3040075",
+   "lat": 48.216152,
+   "lon": -114.3276448,
+   "name": "Kalispell"
+  }
+ },
+ "48.24047,-114.28145": {
+  "cdp": {
+   "geoid": "3025075",
+   "lat": 48.2292055,
+   "lon": -114.2716547,
+   "name": "Evergreen"
+  },
+  "incorporated": null
+ },
+ "48.25759,-114.27213": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "48.25876,-114.27154": {
+  "cdp": null,
+  "incorporated": null
  }
 }
