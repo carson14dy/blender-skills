@@ -58,7 +58,7 @@ Read `references/testing.md` before trusting a number from it: the headless GPU 
 - `scripts/align_house.py`, `build_tileset.py`, `build_splat.py`, `pack_json.py`: data builders.
 - `scripts/common.py`, `ept.py`, `naip.py`, `glb.py`, `gltf_read.py`: shared helpers. They import the
   rooftec-roof-measure skill's `scripts/roofmeasure` (found next to this skill, or set `ROOF_MEASURE_SCRIPTS`).
-- `scripts/sun/`: the sun and solar data builders and tests (`locate.py`, `horizon.py`, `clearsky_ref.py`, `weather.py`, `gridconv.py`, `run_tests.sh`; read `references/sun.md`).
+- `scripts/sun/`: the sun and solar data builders and tests (`locate.py`, `horizon.py`, `clearsky_ref.py`, `weather.py`, `pvwatts.py`, `export_faces.js`, `gridconv.py`, `run_tests.sh`; read `references/sun.md`).
 - `scripts/merge_studio.sh`: the 3-way merge of a newer studio build.
 - `scripts/test/serve.py`, `skeleton-head.html`, `lib.js`, `run_all.js`: the CSP test harness.
 - `references/tools.md`, `data.md`, `merge.md`, `publish.md`, `testing.md`, `sun.md`: read the one that matches the task.

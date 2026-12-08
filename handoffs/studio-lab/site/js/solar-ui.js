@@ -68,6 +68,10 @@ export function createSolarUI({ $, S, scene, getPlanes, trueFacing, invalidate }
       shade: shading ? (id, m) => shading.faces[id]?.[m] ?? 1 : null,
     });
     faces.forEach((f, i) => { f.res = res[i]; });
+    if (S.sun.horizon) { // the same faces on open ground: the ratio is the terrain's effect, used by the solar estimate
+      const flat = faceIrradiation(faces, { lat: S.sun.lat, lon: S.sun.lon, elevationM: tb.elev, tl: tb.tl, horizon: null, albedo: 0.2, shade: shading ? (id, m) => shading.faces[id]?.[m] ?? 1 : null });
+      faces.forEach((f, i) => { f.resFlat = flat[i]; });
+    }
     const ranked = [...faces].sort((a, b) => b.res.annual - a.res.annual);
     return { faces, ranked, tb, shading, best: ranked[0].res.annual, worst: ranked[ranked.length - 1].res.annual };
   }

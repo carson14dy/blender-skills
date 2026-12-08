@@ -18,7 +18,7 @@ const fmt0 = (n) => Math.round(n).toLocaleString('en-US');
 export const ESTIMATE_LABEL = 'Estimate only, confirmed on site';
 
 /** Grouped bar chart (one bar per series per month) with optional min-max whiskers on the last series. */
-function barChart({ series, whiskers = null, top, unit, label, step = 1 }) {
+export function barChart({ series, whiskers = null, top, unit, label, step = 1 }) {
   const W = 320, H = 124, L = 30, R = 6, T = 8, B = 18;
   const svg = sv('svg', { class: 'sun-chart', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label });
   const gw = (W - L - R) / 12, n = series.length, bw = (gw - 4) / n;
@@ -39,6 +39,15 @@ function barChart({ series, whiskers = null, top, unit, label, step = 1 }) {
   return svg;
 }
 
+/** NSRDB first, NASA POWER otherwise: { main, other } monthly means (see render). */
+export function pickSource(wx) {
+  const n = wx.nsrdb, p = wx.power, c = p?.climatology;
+  const span = c ? c.period.match(/(\d{4})\D+(\d{4})/) : null;
+  const power = c ? { name: 'NASA POWER', ghi: c.ghi, dhi: c.dhi, dni: c.dni, csGhi: c.csGhi, nYears: span ? Number(span[2]) - Number(span[1]) + 1 : 25, period: c.period, cell: p.grid } : null;
+  const nsrdb = n ? { name: 'NSRDB', ghi: n.mean.ghi, dhi: n.mean.dhi, dni: n.mean.dni, csGhi: n.mean.csGhi, nYears: n.years.length, period: `${n.years[0]}-${n.years[n.years.length - 1]}`, cell: `${n.version}, cell ${n.cell.lat.toFixed(3)}, ${n.cell.lon.toFixed(3)}` } : null;
+  return { main: nsrdb || power, other: nsrdb ? power : null };
+}
+
 export function createWeatherUI({ $, S, getFaces, getHouseId }) {
   const body = $('wxBody');
   let cache = { id: null, data: null, error: null }, key = '', last = null;
@@ -54,14 +63,7 @@ export function createWeatherUI({ $, S, getFaces, getHouseId }) {
     return cache;
   }
 
-  /** NSRDB first, NASA POWER otherwise: the monthly means everything below is built from. */
-  function pick(wx) {
-    const n = wx.nsrdb, p = wx.power, c = p?.climatology;
-    const span = c ? c.period.match(/(\d{4})\D+(\d{4})/) : null;
-    const power = c ? { name: 'NASA POWER', ghi: c.ghi, dhi: c.dhi, dni: c.dni, csGhi: c.csGhi, nYears: span ? Number(span[2]) - Number(span[1]) + 1 : 25, period: c.period, cell: p.grid } : null;
-    const nsrdb = n ? { name: 'NSRDB', ghi: n.mean.ghi, dhi: n.mean.dhi, dni: n.mean.dni, csGhi: n.mean.csGhi, nYears: n.years.length, period: `${n.years[0]}-${n.years[n.years.length - 1]}`, cell: `${n.version}, cell ${n.cell.lat.toFixed(3)}, ${n.cell.lon.toFixed(3)}` } : null;
-    return { main: nsrdb || power, other: nsrdb ? power : null };
-  }
+  const pick = pickSource;
 
   function yearly(wx, src) {
     if (src.name === 'NSRDB') return wx.nsrdb.annualByYear.years.map((y, i) => [y, wx.nsrdb.annualByYear.ghi[i]]);
@@ -163,5 +165,5 @@ export function createWeatherUI({ $, S, getFaces, getHouseId }) {
     render(c.data);
   }
   $('wxSec').addEventListener('toggle', () => refresh({ force: true }));
-  return { refresh, summary: () => last };
+  return { refresh, summary: () => last, ensure: async (id) => (await load(id)).data };
 }

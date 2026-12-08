@@ -148,3 +148,33 @@ NSRDB GOES Aggregated v4, cell 43.530, -96.820 (457 m, 4 km), 25 full years + it
 24.4 % (NSRDB) vs 23.8 % (POWER); year to year 1,432-1,616. NSRDB's typical year on the five test faces is within
 0.1 % (level) and 0.7-3.0 % (faces) of NREL PVWatts, which uses the same data. The page now uses NSRDB as the main source,
 POWER as the cross-check (the gap is printed), and POWER for UV, cloud and the snow model (NSRDB has none of those).
+
+## Step 5 - solar estimate (PVWatts v8 per face)
+
+```bash
+node .claude/skills/roof-studio-lab/scripts/sun/export_faces.js 1601-s-discovery-ave faces.json   # needs serve.py running (the page's own roof planes)
+python3 .claude/skills/roof-studio-lab/scripts/sun/pvwatts.py --house-id 1601-s-discovery-ave --faces faces.json --site handoffs/studio-lab/site
+```
+
+`pvwatts.py` asks NREL PVWatts v8 (developer.nlr.gov/api/pvwatts/v8; the proxy adds the key, the script sends the placeholder
+`proxy-injected`, and no email or other personal data) for 1 kW of panels in each distinct face orientation (4 requests for
+the demo house's 5 faces) and writes `lab/data/pvwatts-<id>.json`: monthly AC and DC kWh per kW, plane-of-array irradiance,
+capacity factor, the weather file PVWatts used (NSRDB PSM V3 GOES tmy-2020, cell 274 m from the demo house) and every input.
+
+- **Inputs:** standard module, fixed roof mounted, losses 14.08 % (PVWatts' default categories combine multiplicatively to
+  exactly that), DC/AC 1.2, inverter 96 %, nearest NSRDB cell. PVWatts' own models do the transposition, module temperature,
+  inverter curve and losses: the page does not re-implement them.
+- **Page** (`js/pv.js` arithmetic, `js/pv-ui.js`): "Solar estimate" section. A card per face with linked kW and panel-area
+  inputs (default: panels cover 60 % of the face at 190 W per m2 of panel: assumptions, editable), tick the faces to total,
+  annual kWh with a range, a monthly chart with whiskers, an assumptions list, and a cross-check of PVWatts' sunlight on each
+  face against the page's own typical-year number (1-3.4 % apart). Numbers are rounded to 10 kWh.
+- **Ranges:** +-10 % for a year and +-30 % for one month, "PVWatts' typical accuracy" as the project plan states it. The
+  PVWatts v8 API page itself does not state these figures; the screen calls them a planning range, not a guarantee.
+- **Terrain and shading:** the terrain horizon (and a future near-field shading file) multiply PVWatts' open-ground result
+  month by month, using the ratio of this page's typical-year sunlight with and without the horizon. PVWatts' 3 % shading loss
+  is a generic allowance and stays in.
+- **Snow** is context (days at the airport with at least 1 inch), PVWatts' snow loss is set to 0, nothing is subtracted.
+  **UV** for shingle ageing stays in "Real weather history" as a relative comparison between faces, not a shingle-life figure.
+  **No prices, savings or payback** anywhere.
+- **Tests:** `test_pv.mjs` (sizing, ranges, totals, matching, the real file), `test_pvwatts.py` (stubbed requests, no personal
+  data, one request per orientation), browser `test_pv_ui.js`.

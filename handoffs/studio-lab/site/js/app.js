@@ -19,6 +19,7 @@ import * as Solar from './solar.js';
 import { createSunUI } from './sun-ui.js';
 import { createSolarUI } from './solar-ui.js';
 import { createWeatherUI } from './weather-ui.js';
+import { createPvUI } from './pv-ui.js';
 import { pitchLabel, slugify, rgbToHex, clamp } from './util.js';
 import { LabelOverlay, drawCallouts, labelReserve, SCREEN_INSETS } from './labels.js';
 import { createStoreUI } from './supplier-ui.js';
@@ -162,6 +163,7 @@ function lightDir() {
 const sunUI = createSunUI({ $, S, onChange: (o) => updateSun(o) });
 const solarUI = createSolarUI({ $, S, scene, getPlanes: () => layers?.planes, trueFacing, invalidate });
 const weatherUI = createWeatherUI({ $, S, getFaces: () => solarUI.compute()?.faces, getHouseId: () => S.sun.info?.houseId ?? null });
+const pvUI = createPvUI({ $, S, getFaces: () => solarUI.compute()?.faces, getHouseId: () => S.sun.info?.houseId ?? null, weather: weatherUI });
 
 let skyDir = null, lightBox = null;
 /** Relight for the current time. `quick` (slider drag, day animation) only moves the light and refreshes the sky now and then. */
@@ -175,7 +177,7 @@ function updateSun({ quick = false } = {}) {
   const twilight = THREE.MathUtils.smoothstep(pos.elevation, -8, 0);
   sun.intensity = 4.2 * THREE.MathUtils.smoothstep(el, 0.0, 0.3) * unblocked + 0.25 * twilight;
   sun.color.setHSL(0.09, 0.5 * (1 - THREE.MathUtils.smoothstep(el, 0.05, 0.5)) + 0.08, 0.92);
-  if (!quick) { solarUI.refresh(); weatherUI.refresh(); } // sunlight by roof face and the weather history follow the roof and the place, not the time of day
+  if (!quick) { solarUI.refresh(); weatherUI.refresh(); pvUI.refresh(); } // sunlight by roof face and the weather history follow the roof and the place, not the time of day
   if (quick && lightBox) aimSun(sun, lightBox, lightDir());
   else { lightBox = sceneBox(); fitShadow(sun, lightBox, lightDir(), S.quality === 'standard' ? 2048 : 4096); }
   if (S.env === 'sky' && quick && skyDir && skyDir.angleTo(d) < 0.02) { invalidate(); return; }
@@ -1443,8 +1445,14 @@ window.roofStudio = {
   /** Cloudless-day results per roof face (open the Sunlight section first), for tests: [{ label, dir, tiltDeg, azDeg, annual, monthly[12] }]. */
   solar: () => solarUI.results()?.faces.map((f) => ({ label: f.label, dir: f.dir, pitch: f.pitch, tiltDeg: f.tiltDeg, azDeg: f.azDeg, areaFt2: f.areaFt2, annual: f.res.annual, monthly: f.res.monthly, daily: f.res.daily })) ?? null,
   solarOverlay: (on) => solarUI.setOverlay(on),
+  /** The roof faces as the sun feature sees them: [{ index, label, dir, pitch, tiltDeg, azDeg, areaFt2 }] (scripts/sun/export_faces.js uses it). */
+  solarFaces: () => solarUI.compute()?.faces.map((f) => ({ index: f.index, label: f.label, dir: f.dir, pitch: f.pitch, tiltDeg: +f.tiltDeg.toFixed(2), azDeg: +f.azDeg.toFixed(2), areaFt2: +f.areaFt2.toFixed(1) })) ?? null,
   /** The weather history summary after the section has rendered, for tests. */
   weather: () => weatherUI.summary(),
+  /** The solar estimate after the section has rendered, for tests. */
+  pv: () => pvUI.summary(),
+  pvSetFaceKw: (index, kw) => pvUI.setFaceKw(index, kw),
+  pvInclude: (index, on) => pvUI.setIncluded(index, on),
   sunProject: () => ({ site: sunUI.site(), sun: sunUI.save() }),
   three: { THREE, scene, camera, renderer, controls },
   // Lab tab (js/lab.js): the hooks the four tool experiments need
