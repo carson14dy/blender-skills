@@ -1,0 +1,584 @@
+{
+ "slug": "western-building-center-stevensville",
+ "name": "Western Building Center – Stevensville",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "residential shingles (special order, not stocked)",
+    "metal roofing (special order)",
+    "GAF Timberline HDZ (chain catalogue)",
+    "CertainTeed Landmark (chain catalogue)",
+    "Pabco Premier laminated (chain catalogue)",
+    "Pabco Shadow Cap hip & ridge (chain catalogue)",
+    "GAF TimberTex hip & ridge (chain catalogue)",
+    "GAF ProStart starter (chain catalogue)",
+    "Pabco Universal Starter (chain catalogue)"
+   ],
+   "missing": [
+    "Owens Corning line not seen in catalogue (brand listed only)",
+    "branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Chain roofing hub: Metal Roofing; Asphalt Shingles; Underlayment (synthetic, felt, ice and water shield); Ventilation (ridge vents, soffit vents, powered attic ventilation); Flashing & Trim (drip edge, step flashing, valley metal); Gutters & Drainage; brands GAF, Owens Corning, Metal Sales, CertainTeed; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-hdz/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF Timberline HDZ asphalt shingles"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/landmark-30-year/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: CertainTeed Landmark 30 Year shingles"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-timberline-hd-barkwood-hip-and-ridge-20-lf/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF Timberline HD Barkwood hip & ridge cap (20 LF, 12 in)"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/pabco-ridge-driftwood-9-inch-ridge-cap/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: PABCO Shadow Cap Wide ridge cap (also Pewter Gray, Weathered Wood)"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-6-5-prostart-120-lf/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF ProStart starter strip (120 LF)"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/pabco-starter-shingles-101-lf/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: PABCO Universal Starter Shingles (101 LF)"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Tiger Paw synthetic (chain catalogue)",
+    "GAF DeckArmor (chain catalogue)",
+    "15# and 30# felt (chain catalogue)",
+    "Malarkey ice & water (chain catalogue)",
+    "Shark HT ice & water (chain catalogue)",
+    "Titan PSU-30 HT (chain catalogue)",
+    "GAF WeatherWatch (chain catalogue)",
+    "Grip Rite High-Temp ice & water (chain catalogue)"
+   ],
+   "missing": [
+    "branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Chain roofing hub: Metal Roofing; Asphalt Shingles; Underlayment (synthetic, felt, ice and water shield); Ventilation (ridge vents, soffit vents, powered attic ventilation); Flashing & Trim (drip edge, step flashing, valley metal); Gutters & Drainage; brands GAF, Owens Corning, Metal Sales, CertainTeed; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-roofing-felt-underlayment/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Underlayment guide: #15/#30 felt, synthetic, peel-and-stick; 'WBC stocks several ice-and-water options including Malarkey ice/water, Shark HT ice & water, Titan PSU-30 HT'"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-feltbuster-underlayment-10sq/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF FeltBuster synthetic underlayment (10 SQ)"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-deckarmor-roof-ulay-10sq-54/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF Deck-Armor breathable roof deck protection"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-weather-watch-2sq/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF WeatherWatch self-adhered ice and water barrier (2 SQ)"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/grip-rite-high-temp-ice-and-water-shield-underlayment-2sq/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: Grip-Rite High-Temp Ice & Water Shield (2 SQ)"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gap-waterguard-rain-and-ice/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: G.A.P. WaterGuard Rain & Ice self-adhered membrane"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "drip edge (D-flashing 10ft 28ga) (chain catalogue)",
+    "step flashing 4x4x12/14 (chain catalogue)",
+    "rolled valley (chain catalogue)",
+    "gutter apron (chain catalogue)",
+    "Z-flashing (chain catalogue)"
+   ],
+   "missing": [
+    "pipe boots/jacks described in guide but stock not stated",
+    "branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Chain roofing hub: Metal Roofing; Asphalt Shingles; Underlayment (synthetic, felt, ice and water shield); Ventilation (ridge vents, soffit vents, powered attic ventilation); Flashing & Trim (drip edge, step flashing, valley metal); Gutters & Drainage; brands GAF, Owens Corning, Metal Sales, CertainTeed; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-flashings/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Flashing guide: 'WBC carries' drip edge (D-flashing 10 ft, 28 ga, galvanized/black/brown/white), step flashing 4x4x12 and 4x4x14, gutter apron, Z-flashing; pipe and vent boots described but carry statement not made"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-rolled-valley/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Rolled valley guide: 'WBC stocks rolled valley and roll flashing' in galvanized, aluminum, brown, black/gray"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "ridge vents (chain catalogue)",
+    "soffit vents (chain catalogue)",
+    "powered attic ventilation (category text) (chain catalogue)"
+   ],
+   "missing": [
+    "box vents and turbines not named; no vent product pages seen (hub category text only)",
+    "branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Chain roofing hub: Metal Roofing; Asphalt Shingles; Underlayment (synthetic, felt, ice and water shield); Ventilation (ridge vents, soffit vents, powered attic ventilation); Flashing & Trim (drip edge, step flashing, valley metal); Gutters & Drainage; brands GAF, Owens Corning, Metal Sales, CertainTeed; boom trucks 30 ft"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "metal-to-wood roof screws #10/#14 (chain catalogue)",
+    "nails/screws/construction adhesives (general fasteners) (chain catalogue)"
+   ],
+   "missing": [
+    "roofing coil nails, cap nails, roof cement not specifically confirmed",
+    "branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-screws/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Metal roof screws guide: WBC carries metal-to-wood roof screws #10/#14, 1 to 2 in, painted heads"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-closures-mastic/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Closures and mastic guide: butyl mastic 3/8x3/32x45 ft roll, universal closure strip 1x1 25 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/tools/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Tools hub: hard hats, safety glasses, gloves, other safety gear; fasteners 'nails, screws, bolts, anchors, construction adhesives' (roofing nails not named)"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Ruberoid torch mod-bit (chain catalogue)",
+    "GAF GafGlas base sheet (chain catalogue)"
+   ],
+   "missing": [
+    "TPO, EPDM, roll roofing, coatings not seen",
+    "branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-ruberoid-white-granule-torch-membrane-1sq/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF Ruberoid white granule torch-applied mod-bit membrane"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/gaf-gafglas-base-sheet-membrane-3sq/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: GAF GafGlas #75 base sheet (3 SQ)"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "white aluminum K-style gutters, hangers, downspout parts (chain catalogue)",
+    "siding (nav category) (chain catalogue)",
+    "DaVinci composite shake/slate (chain catalogue)",
+    "soffit and fascia (siding hub)"
+   ],
+   "missing": [
+    "skylights not confirmed",
+    "branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-raingutter-metal-white-gutter-lumber/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "White metal gutter guide: K-style gutters, downspouts, fittings"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/siding/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Siding hub: wood, fiber cement and primed lap siding, soffit and fascia stocked"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Chain roofing hub: Metal Roofing; Asphalt Shingles; Underlayment (synthetic, felt, ice and water shield); Ventilation (ridge vents, soffit vents, powered attic ventilation); Flashing & Trim (drip edge, step flashing, valley metal); Gutters & Drainage; brands GAF, Owens Corning, Metal Sales, CertainTeed; boom trucks 30 ft"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal roofing (ordered)",
+    "Metal Sales (chain catalogue)",
+    "Fabral Grandrib/Ultra Loc/SSR (chain catalogue)",
+    "Epic Steel panels and ridge cap (chain catalogue)",
+    "Taylor Metal Products (chain catalogue)",
+    "roof screws (chain catalogue)"
+   ],
+   "missing": [
+    "panel stock at this store not stated; branch caveat: store roofing page says roofing is not stocked here (special order only); chain catalogue evidence recorded per owner ruling"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Chain roofing hub: Metal Roofing; Asphalt Shingles; Underlayment (synthetic, felt, ice and water shield); Ventilation (ridge vents, soffit vents, powered attic ventilation); Flashing & Trim (drip edge, step flashing, valley metal); Gutters & Drainage; brands GAF, Owens Corning, Metal Sales, CertainTeed; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/epic-steel-ridge-cap-bent-to-pitch/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Product guide: Epic Steel metal ridge cap bent to pitch"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-screws/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Metal roof screws guide: WBC carries metal-to-wood roof screws #10/#14, 1 to 2 in, painted heads"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "take-offs from plans, contractor pricing",
+    "ground-level delivery (Stevensville: no boom truck, no rooftop)",
+    "chain local delivery $35",
+    "safety equipment: hard hats, safety glasses, gloves (chain tools hub)"
+   ],
+   "missing": [
+    "delivery radius not published",
+    "tools stocked at store not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/stevensville/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: roofing NOT stocked; metal roofing and shingles by special order; ground-level delivery only, no boom truck"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/services/delivery/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Local delivery $35; boom trucks up to 30 ft reach; Moffett trucks; some exclusions"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/tools/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Tools hub: hard hats, safety glasses, gloves, other safety gear; fasteners 'nails, screws, bolts, anchors, construction adhesives' (roofing nails not named)"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "yes",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "roofing nails/coil nails/cap nails not named (only generic \"nails\" on tools hub, metal roof screws, closures, mastic)",
+  "vents rest on hub category text (ridge vents, soffit vents, powered attic ventilation); no vent product page named",
+  "branch caveat: store roofing page says roofing is not stocked here, ordered per job; chain flags are chain-level only"
+ ],
+ "basis": {
+  "supplier-page": 3,
+  "supplier-catalogue": 23
+ },
+ "notes": "Store page says roofing is not stocked, only ordered; no boom truck, ground delivery only. Chain re-check 2026-12-08: under the owner ruling the chain catalogue (GAF/Pabco/CertainTeed shingles and hip & ridge, GAF starter, FeltBuster/DeckArmor, WeatherWatch/Grip-Rite/GAP ice and water, D-flashing drip edge, step flashing, rolled valley, hub vent categories) turns six flags yes at chain scope; roofing nails still not named.",
+ "sourcesTried": [
+  "https://www.westernbuildingcenter.com/products/roofing/ 200",
+  "https://www.westernbuildingcenter.com/locations/stevensville/roofing/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-flashings/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-roofing-felt-underlayment/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-rolled-valley/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-screws/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-raingutter-metal-white-gutter-lumber/ 200",
+  "https://www.westernbuildingcenter.com/products/tools/ 200",
+  "https://www.westernbuildingcenter.com/services/delivery/ 200",
+  "WebSearch GAF/OC contractor pages only (no dealer listing found)",
+  "https://www.westernbuildingcenter.com/browse/roofing/page/2/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/page/3/ 404 (listing ends at page 2)",
+  "https://www.westernbuildingcenter.com/products/building-materials/ 200",
+  "https://www.westernbuildingcenter.com/products/siding/ 200",
+  "https://www.westernbuildingcenter.com/sitemap.xml 404",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-asphalt-shingles/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-closures-mastic/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-hdz/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/landmark-30-year/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-timberline-hd-barkwood-hip-and-ridge-20-lf/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/pabco-ridge-driftwood-9-inch-ridge-cap/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-6-5-prostart-120-lf/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/pabco-starter-shingles-101-lf/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-feltbuster-underlayment-10sq/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-deckarmor-roof-ulay-10sq-54/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-weather-watch-2sq/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/grip-rite-high-temp-ice-and-water-shield-underlayment-2sq/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gap-waterguard-rain-and-ice/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-ruberoid-white-granule-torch-membrane-1sq/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/gaf-gafglas-base-sheet-membrane-3sq/ 200"
+ ]
+}

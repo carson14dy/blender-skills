@@ -1,0 +1,269 @@
+{
+ "slug": "darby-distribution",
+ "name": "Bloedorns - Darby (formerly Darby Distribution)",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "CertainTeed Landmark",
+    "CertainTeed XT 25 (3-tab)",
+    "CertainTeed NorthGate SBS",
+    "Owens Corning Duration (TruDefinition)",
+    "Owens Corning Oakridge",
+    "Owens Corning WeatherGuard HP",
+    "Malarkey shingles"
+   ],
+   "missing": [
+    "ridge caps",
+    "starter strip (not itemised)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing category lists 3 items: CertainTeed Shingles, Malarkey, Owens Corning; each says stock at each location may vary"
+    },
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/roofing/certainteed-shingles",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Landmark, XT 25 3-tab, NorthGate SBS shingles"
+    },
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/roofing/owens-corning",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Duration (TruDefinition), Oakridge, WeatherGuard HP, Total Protection Roofing System"
+    },
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/roofing/malarkey",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Malarkey shingles"
+    },
+    {
+     "url": "https://www.bloedorns.com/darby-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Darby store page: Roofing and Siding in building-materials menu; contractor sales reps"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no underlayment product itemised; OC page only says OC makes underlayment; CertaWrap is house wrap"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/roofing/owens-corning",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Duration (TruDefinition), Oakridge, WeatherGuard HP, Total Protection Roofing System"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "drip edge",
+    "step flashing",
+    "valley metal",
+    "pipe boots"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing category lists 3 items: CertainTeed Shingles, Malarkey, Owens Corning; each says stock at each location may vary"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "roofing nails",
+    "cap nails",
+    "roof cement"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/darby-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Simpson hangers/fasteners category is framing hardware only"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Edco steel siding and roofing",
+    "metal roofing and siding via pole-barn/metal-building line"
+   ],
+   "missing": [
+    "panel brands/profiles",
+    "trim",
+    "screws"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/siding",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Edco Steel Siding and Roofing listed"
+    },
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/pole-barns/pole-barns-and-metal-roofing-and-siding",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Metal roofing and siding offered with pole barns/metal buildings"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "TPO",
+    "EPDM",
+    "mod-bit",
+    "roll roofing",
+    "coatings"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing category lists 3 items: CertainTeed Shingles, Malarkey, Owens Corning; each says stock at each location may vary"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "James Hardie siding",
+    "LP SmartSide lap siding",
+    "Allura fiber cement",
+    "Diamond Kote siding",
+    "Edco steel siding",
+    "stone veneer (ProVia, Versetta, Eldorado, Evolve)"
+   ],
+   "missing": [
+    "gutters/downspouts",
+    "soffit/fascia",
+    "skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/shop/building-materials/siding",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "9 siding items"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Jobsite delivery and material pickup of unused items (no radius, equipment or price published)",
+    "Rental department",
+    "Estimating and takeoffs",
+    "Designated contractor sales reps at Darby"
+   ],
+   "missing": [
+    "roofing tools/safety gear",
+    "rooftop/boom loading"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bloedorns.com/jobsite-delivery-and-material-pickup",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Delivery service, no details"
+    },
+    {
+     "url": "https://www.bloedorns.com/darby-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Darby store page: Roofing and Siding in building-materials menu; contractor sales reps"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge caps",
+  "underlayment",
+  "ice & water",
+  "drip edge/flashing",
+  "vents",
+  "roofing nails"
+ ],
+ "basis": {
+  "supplier-catalogue": 6,
+  "supplier-page": 2
+ },
+ "notes": "Bloedorns bought Darby Distribution; same address 3277 Old Darby Rd. Roofing page is company-wide and says stock varies by location; Do it Best locator still lists 'Darby Distribution' at this address.",
+ "sourcesTried": [
+  "https://www.bloedorns.com/darby-montana 200",
+  "https://www.bloedorns.com/shop/building-materials/roofing 200",
+  "https://www.bloedorns.com/shop/building-materials/roofing/certainteed-shingles 200",
+  "https://www.bloedorns.com/shop/building-materials/roofing/owens-corning 200",
+  "https://www.bloedorns.com/shop/building-materials/roofing/malarkey 200",
+  "https://www.bloedorns.com/shop/building-materials/siding 200",
+  "https://www.bloedorns.com/shop/building-materials/pole-barns/pole-barns-and-metal-roofing-and-siding 200",
+  "https://www.bloedorns.com/jobsite-delivery-and-material-pickup 200",
+  "https://www.doitbest.com/find-a-store/montana/ 200"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "glacier-ace-kalispell",
+ "name": "Glacier Ace Hardware – Kalispell (Evergreen)",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "dripEdgeFlashing",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "none": 0
+ },
+ "notes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. No Ace store page found for 2148 US Hwy 2 E (input URL is generic locator); name may be 'Glacier and Columbia Falls Ace'. Roofing not confirmed.",
+ "sourcesTried": [
+  "https://www.acehardware.com/store-locator (403 Cloudflare)"
+ ]
+}

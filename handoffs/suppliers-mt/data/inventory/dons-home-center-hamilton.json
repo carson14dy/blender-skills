@@ -1,0 +1,241 @@
+{
+ "slug": "dons-home-center-hamilton",
+ "name": "Don's Home Center",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Pabco shingles (stocked)",
+    "Owens Corning, Malarkey, GAF (special order)"
+   ],
+   "missing": [
+    "hip/ridge caps",
+    "starter strip"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "synthetic",
+    "felt",
+    "ice & water"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "Norwesco flashing (type unspecified)"
+   ],
+   "missing": [
+    "drip edge",
+    "step flashing",
+    "valley metal",
+    "pipe boots"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "ridge vent",
+    "box vent",
+    "turbine",
+    "soffit vent"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Big Stretch",
+    "Titebond",
+    "Lexel",
+    "DAP sealants/caulks",
+    "Hillman, Big Timber screws"
+   ],
+   "missing": [
+    "roofing/coil/cap nails",
+    "roof cement"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Epic Steel",
+    "ASC Building Products",
+    "Metal Sales",
+    "Triad"
+   ],
+   "missing": [
+    "trim/screws not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "TPO",
+    "EPDM",
+    "mod-bit",
+    "roll roofing",
+    "coatings"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "EDCO soffit, fascia, trim",
+    "LP siding",
+    "Hardie siding",
+    "Fir T11 siding"
+   ],
+   "missing": [
+    "gutters/downspouts",
+    "skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/copy-of-paint-stains-2",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026 (site (c) 2026)",
+     "fetched": "2026-12-08",
+     "note": "Building Materials page: roofing 'Pabco shingles'; Metal Roofing Epic Steel, ASC, Metal Sales, Triad; special order Owens Corning, Malarkey, GAF; EDCO soffit/fascia/trim; LP, Hardi siding; Norwesco flashing; sealants."
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [
+    "general tool brands (Milwaukee, Diablo, etc.)",
+    "preferred contractor program (about page)"
+   ],
+   "missing": [
+    "roofing tools/safety gear",
+    "delivery radius/equipment",
+    "boom truck"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.donshomecentermt.com/tools",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Tool brands only"
+    },
+    {
+     "url": "https://www.donshomecentermt.com/about",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "mentions a preferred contractor program, no delivery detail"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "supplier-page": 3
+ },
+ "notes": "Best-documented store in this batch: has a roofing section (Pabco shingles stocked; OC/Malarkey/GAF special order) and four metal roofing makers. Parent Goodworks Evergreen also owns Anaconda Building Center.",
+ "sourcesTried": [
+  "https://www.donshomecentermt.com/ (200)",
+  "https://www.donshomecentermt.com/copy-of-paint-stains-2 (200)",
+  "https://www.donshomecentermt.com/lumber (200)",
+  "https://www.donshomecentermt.com/specialties (200)",
+  "https://www.donshomecentermt.com/tools (200)",
+  "https://www.donshomecentermt.com/about (200)",
+  "https://www.donshomecentermt.com/copy-of-hardware-fasteners-2 (200)",
+  "https://www.donshomecentermt.com/copy-of-electrical-plumbing-2 (200)"
+ ]
+}

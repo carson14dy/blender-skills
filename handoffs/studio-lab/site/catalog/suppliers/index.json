@@ -1,0 +1,17 @@
+{
+ "default": "missoula",
+ "regions": [
+  {
+   "id": "missoula",
+   "name": "Missoula, MT",
+   "file": "missoula.json",
+   "kind": "suppliers"
+  },
+  {
+   "id": "sioux-falls",
+   "name": "Sioux Falls, SD",
+   "file": "sioux-falls.json",
+   "kind": "priced catalog"
+  }
+ ]
+}

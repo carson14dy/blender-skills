@@ -1,0 +1,97 @@
+{
+ "slug": "inland-empire-builders-thompson-falls",
+ "name": "Inland Empire Builders (Ace Hardware)",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.acehardware.com/store-details/04921",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Lumber and building materials department listed; no roofing named."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "dripEdgeFlashing",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "search-snippet": 1,
+  "directory": 1
+ },
+ "notes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: Ace page shows a lumber and building materials department; roofing not named. Toro dealer page (200) lists only lawn equipment.",
+ "sourcesTried": [
+  "https://www.acehardware.com/store-details/04921 (403 Cloudflare)",
+  "https://www.toro.com/en/toro-location/A000004921 (200)"
+ ]
+}

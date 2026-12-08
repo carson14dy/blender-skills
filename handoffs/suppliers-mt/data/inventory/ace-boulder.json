@@ -1,0 +1,96 @@
+{
+ "slug": "ace-boulder",
+ "name": "Ace Hardware – Boulder",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://news.acehardware.com/stories/634359508-ace-hardware-in-boulder-montana-celebrates-grand-opening-we-will-be-bringing-lots-of-new-and-exciting-items",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2022-10-27",
+     "note": "Grand-opening release names brands (Traeger, Weber, Toro, EGO, Scotts); no roofing."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "dripEdgeFlashing",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "search-snippet": 1,
+  "directory": 1
+ },
+ "notes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Opened Oct 27, 2022 at 104 S Main (Ace news release; owners Bridget and Dale Morse); no store website. Separate Do it Best 'Boulder Hardware' at 121 N Main also exists (doitbest.com) and is a different business. Roofing not confirmed.",
+ "sourcesTried": [
+  "https://www.doitbest.com/find-a-store/montana/ (200)"
+ ]
+}

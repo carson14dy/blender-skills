@@ -1,0 +1,793 @@
+[
+ {
+  "id": "dons-home-center-hamilton",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Don's Home Center",
+  "brand": "Independent",
+  "address": "776 US-93 N",
+  "city": "Hamilton",
+  "state": "MT",
+  "zip": "59840",
+  "phone": "(406) 961-4900",
+  "website": "https://www.donshomecentermt.com/",
+  "hours": "Mon-Fri 7:30-5:00; Sat 8:00-5:00; Sun closed",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.donshomecentermt.com/",
+    "note": "Official site live 2026-12-08 with address, phone, hours and \"(c) 2026 Don's Home Center, LLC\""
+   },
+   {
+    "url": "https://reviews.birdeye.com/dons-home-center-149089364710364",
+    "note": "Birdeye listing, same address, 4.5 stars (unclaimed profile)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Official pages list lumber, Trex decking, paint, electrical/plumbing, hardware and a \"Building Materials\" menu item plus a roof-pitch calculator, but no page names roofing products. Hint about \"roofing match\" came from reviews and is unconfirmed.",
+  "logoFile": "dons-home-center-hamilton.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://static.wixstatic.com/media/1a830c_4668ae9778be49d9bbf17c96963eea73~mv2.png",
+  "notes": "Birdeye shows slightly different hours (7:00-5:30) than the official site; official site used. The domain donshomecenter.com is parked, the real site is donshomecentermt.com. About 43.4 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "massa-home-center",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Massa Home Center",
+  "brand": "Independent (LMC member, Andersen window dealer)",
+  "address": "1600 N 1st St",
+  "city": "Hamilton",
+  "state": "MT",
+  "zip": "59840",
+  "phone": "(406) 363-1922",
+  "website": "https://www.massahomecenter.com/",
+  "hours": null,
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://bitterrootstar.com/2026/12/massa-home-center-hosts-15th-annual-angel-tree/",
+    "note": "Bitterroot Star article dated 2026-12-02: store hosting its 15th Angel Tree, gives phone 406-363-1922 and \"the store at 1600 N. 1st St. in Hamilton\"; owner Deana Wolfe quoted"
+   },
+   {
+    "url": "https://reviews.birdeye.com/massa-home-center-166609321969347",
+    "note": "Birdeye listing, same address; recent reviews incl. \"contractors shop here\""
+   },
+   {
+    "url": "https://locations.andersenwindows.com/united-states/mt/hamilton/massa-home-center/56169",
+    "note": "Andersen dealer locator (page blocked to fetch; seen via search snippet), same address"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Locally owned building-materials/lumber dealer (founded 1979) serving contractors; no accessible page confirms roofing stock (official site is bot-walled).",
+  "logoFile": null,
+  "logoReuse": null,
+  "logoSourceUrl": null,
+  "notes": "Official site is behind a bot wall (empty HTTP 202 to curl, 403 to fetch tool), so confidence rests on a dated Dec 2026 news article rather than the company page; hours not taken from an official page (Birdeye shows Mon-Fri 7:30-5:30, Sat 8-5). BBB shows an alternate address 172 Golf Course Rd, which looks stale; OSM point matches 1600 N 1st St. About 42.6 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "meridian-supply-victor",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Meridian Supply Company (Meridian Drywall Supply)",
+  "brand": "Independent",
+  "address": "1269 Meridian Rd",
+  "city": "Victor",
+  "state": "MT",
+  "zip": "59875",
+  "phone": "(406) 961-5588",
+  "website": "https://www.meridiandrywallsupply.com/",
+  "hours": "Mon-Fri 7:30-5:00; Sat-Sun closed",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.meridiandrywallsupply.com/",
+    "note": "Official site live 2026-12-08; banner \"Holiday Hours: Thanksgiving closed Nov 26-27, Christmas closed Dec 21-25\" (matches 2026 calendar); address, phone, hours; family-owned since 2002"
+   },
+   {
+    "url": "https://loadwrap.com/company/1455379-meridian-supply-co-inc",
+    "note": "FMCSA-based registry, Meridian Supply Co Inc at same address, active"
+   }
+  ],
+  "sellsRoofing": false,
+  "sellsRoofingEvidence": "Site lists steel studs and metal framing, shaftliner/fire-rated and area-separation wall systems, drywall deliveries and insulation only; no roofing. (A NAICS directory classifies it as roofing/siding/insulation wholesale, but the company site does not support roofing.)",
+  "logoFile": "meridian-supply-victor.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://irp.cdn-website.com/50de387c/dms3rep/multi/imgi_1_logo.png",
+  "notes": "Real location is 46.416,-114.146; the OSM point in the input (46.338,-114.156) was about 5 miles off. Kept as an insulation/drywall supplier, low relevance for roofing. Site has a retail store and also mentions Missoula delivery. About 32.3 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "evans-ace-hamilton",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Evans Ace Hardware",
+  "brand": "Ace Hardware",
+  "address": "714 N 1st St",
+  "city": "Hamilton",
+  "state": "MT",
+  "zip": "59840",
+  "phone": "(406) 363-3351",
+  "website": "https://www.acehardware.com/store-details/15260",
+  "hours": "Mon-Sat 8:00-7:00; Sun 8:00-5:00 (locator mirror, not an official page)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://www.mallscenters.com/brands/ace-hardware/montana/evans-ace-hardware--hamilton--city",
+    "note": "Mirror page (2023) with same address and phone"
+   },
+   {
+    "url": "https://www.toro.com/en/toro-location/A000015260",
+    "note": "Toro dealer locator page for the same store (undated)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Typical Ace hardware assortment; no source confirms roofing or building-materials stock.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Operating since 1936 per Ace page; David Evans bought it in 2010 (Bitterroot Star). Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About 43.4 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "murdochs-hamilton",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Murdoch's Ranch & Home Supply - Hamilton",
+  "brand": "Murdoch's",
+  "address": "1189 S 1st Street",
+  "city": "Hamilton",
+  "state": "MT",
+  "zip": "59840",
+  "phone": "406-363-7644",
+  "website": "https://www.murdochs.com/stores/hamilton/",
+  "hours": "Mon-Sat 7:30 AM-7:00 PM; Sun 9:00 AM-6:00 PM",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.murdochs.com/stores/hamilton/",
+    "note": "Official store page live 2026-12-08: address, phone, hours, \"(c) 2026 Ranch & Home Supply, LLC\", Christmas-delivery banner"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Site navigation has no roofing or lumber category; only roofing-adjacent items (roof leak sealant, shears, utility blades) and fencing. Not confirmed as a roofing-material seller.",
+  "logoFile": null,
+  "logoReuse": "murdochs-missoula.png",
+  "logoSourceUrl": "https://www.murdochs.com/Images/assets/logo.png",
+  "notes": "Farm and ranch store. About 45.0 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "cow-poke-corvallis",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Cow Poke Ranch Supply - Corvallis",
+  "brand": "Do it Best member",
+  "address": "1308 Eastside Hwy",
+  "city": "Corvallis",
+  "state": "MT",
+  "zip": "59828",
+  "phone": "406-961-4917",
+  "website": "https://www.cowpokeranchsupply.com/",
+  "hours": "Mon-Fri 8:00AM-5:30PM; Sat 9:00AM-4:00PM; Sun closed",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.cowpokeranchsupply.com/",
+    "note": "Official site live 2026-12-08, \"(c) 2026 Cowpoke Ranch Supply Co.\", lists Corvallis and Deer Lodge stores with address, phone, hours"
+   },
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/8314-cow-poke-ranch-supply-corvallis/",
+    "note": "Do it Best store 8314, same address/phone"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Ranch feed, livestock equipment, fencing and Do it Best hardware; roofing stock not confirmed.",
+  "logoFile": "cow-poke-corvallis.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://static.wixstatic.com/media/aac7de_1d2fc1bc84374365bd2e2b782d04889f~mv2.png",
+  "notes": "One company site covers both Cow Poke stores. About 38.0 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "darby-distribution",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Bloedorns - Darby (formerly Darby Distribution)",
+  "brand": "Bloedorns",
+  "address": "3277 Old Darby Rd",
+  "city": "Darby",
+  "state": "MT",
+  "zip": "59829",
+  "phone": "(406) 821-3021",
+  "website": "https://www.bloedorns.com/darby-montana",
+  "hours": "Mon-Fri 7:00-5:30; Sat 8:00-4:00; Sun closed",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.bloedorns.com/darby-montana",
+    "note": "Official Bloedorns page \"Darby, Montana - Formerly Darby Distribution\": address, phone, hours, named GM and 4 contractor sales reps; site \"(c) 2026 Bloedorn Lumber Company\""
+   },
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/5883-darby-distribution/",
+    "note": "Do it Best store 5883 (old name)"
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": "Bloedorns site (company-wide) has Roofing and Metal Roofing & Siding product categories (https://www.bloedorns.com/shop/building-materials/roofing); Darby page cites building products and contractor sales reps. Darby stock itself not itemised.",
+  "logoFile": "darby-distribution.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://www.bloedorns.com/Images/HeaderLogo.svg",
+  "notes": "The official logo is white-on-transparent, so I placed it on a dark navy rounded backdrop (my addition, not the brand colour). Also a truss plant (High Mountain Truss) in Darby. About 58.3 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "mr-ts-mercantile-darby",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Mr T's Mercantile",
+  "brand": "Do it Best member",
+  "address": "111 S Main St",
+  "city": "Darby",
+  "state": "MT",
+  "zip": "59829",
+  "phone": "(406) 821-3840",
+  "website": null,
+  "hours": null,
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/8198-mr-ts-mercantile/",
+    "note": "Do it Best store 8198 listing, address and phone"
+   },
+   {
+    "url": "https://nextdoor.com/pages/mr-ts-mercancile-darby-mt/",
+    "note": "Nextdoor page (undated), same phone"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Appears to be a general store (hardware, gifts, firewood, Carhartt, gas/groceries per aggregators); no building-materials evidence.",
+  "logoFile": "do-it-best.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://doitbest.scene7.com/is/image/doitbest/doitbest-logo",
+  "notes": "No official website and no dated 2025-2026 source found, only the Do it Best locator; some aggregators show 107 or 109 S Main. Logo is the Do it Best co-op logo, not the store's. Likely general store. About 59.5 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "rovero-ace-seeley-lake",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Rovero's Ace Hardware",
+  "brand": "Ace Hardware",
+  "address": "3182 Highway 83",
+  "city": "Seeley Lake",
+  "state": "MT",
+  "zip": "59868",
+  "phone": "(406) 677-2445",
+  "website": "https://www.acehardware.com/store-details/16456",
+  "hours": "Mon-Fri 6AM-8PM; Sat-Sun 7AM-8PM (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://www.locally.com/store/174119/roveros",
+    "note": "Locally listing, same address/phone"
+   },
+   {
+    "url": "https://www.storeopeninghours.com/ace-hardware-seeley-lake-mt",
+    "note": "Hours page showing 2026 holiday hours (seen via search)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Convenience store plus Ace hardware, gas and propane; no building-materials stock confirmed.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Combination convenience/gas/Ace store; owner as of 2016 was Greg Tabish. No dated 2025-2026 news beyond locators. Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About ~32.1 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "darlows-ace-superior",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Darlow's Ace Hardware",
+  "brand": "Ace Hardware",
+  "address": "301 River St",
+  "city": "Superior",
+  "state": "MT",
+  "zip": "59872",
+  "phone": "(406) 822-4801",
+  "website": "https://www.acehardware.com/store-details/17815",
+  "hours": "Daily 7AM-9PM (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://townofsuperiormontana.org/wp-content/uploads/2026/05/summer-2026-newsletter-2.pdf",
+    "note": "Town of Superior summer 2026 newsletter names Darlow's as a public-notice posting place (store operating, hardware not mentioned)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Grocery-hardware combo (shares 301 River St with Darlow's Quality Foods); no building materials known.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Grocery plus Ace hardware, kept per instructions but little relevance for roofing supply. Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About 47.9 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "inland-empire-builders-thompson-falls",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Inland Empire Builders (Ace Hardware)",
+  "brand": "Ace Hardware",
+  "address": "1704 Main St E",
+  "city": "Thompson Falls",
+  "state": "MT",
+  "zip": "59873",
+  "phone": "(406) 827-3519",
+  "website": "https://www.acehardware.com/store-details/04921",
+  "hours": "Mon-Sat 8AM-6PM; Sun 10AM-5PM (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://www.toro.com/en/toro-location/A000004921",
+    "note": "Toro dealer locator page for the same Ace store 04921 (undated)"
+   },
+   {
+    "url": "https://www.locally.com/store/158132/inland-empire-builders",
+    "note": "Locally listing"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Ace store page (seen via search) lists a \"Lumber & Building Mtl\" department alongside hardware, plumbing, electrical and paint; roofing specifically not confirmed.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Possible lumber/building materials department. Competes with Stud's (4879 Hwy 200). Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About ~80.7 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "studs-plains",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Stud's Building and Home - Plains",
+  "brand": "Independent",
+  "address": "103 S Hubbard St",
+  "city": "Plains",
+  "state": "MT",
+  "zip": "59859",
+  "phone": "(406) 826-4240",
+  "website": "https://studsbuilding.com/",
+  "hours": "Mon-Thu 8:00-5:30; Fri 8:00-5:00; Sat 9:00-5:00; Sun closed",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://studsbuilding.com/apps/pages/locations/studs-building-home-plains",
+    "note": "Official location page, address/phone/hours, copyright 2026 (curl gets a JS challenge; read through the fetch tool without any workaround)"
+   },
+   {
+    "url": "https://reviews.birdeye.com/studs-building-and-home-166900550600058",
+    "note": "Birdeye, 4.8 stars, Google reviews 5-6 months old"
+   },
+   {
+    "url": "https://www.scledger.net/story/2021/07/08/news/studs-opens-second-location-in-t-falls/6468.html",
+    "note": "2021 article: still operating Plains at 103 S Hubbard"
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": "Sanders County Ledger 2021 (owner interview) lists \"lumber, tools and hardware, paint, roofing supplies\"; owner said stock is the same at both stores; current site categories show Lumber & Building Materials but no explicit roofing page.",
+  "logoFile": "studs-plains.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://studsbuilding.com/cdn/shop/files/Studs_Logo_Final_Compressed.png",
+  "notes": "NOT a duplicate of Gambles Hardware, 110 E Railroad, Plains, (406) 826-3212 (Do it Best store 2217): a 2023 Valley Press article describes Gambles as a separate long-running Plains store expanding next door. Gambles Plains is not in the candidate list, consider adding it. About 58.0 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "studs-thompson-falls",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Stud's Building and Home - Thompson Falls",
+  "brand": "Independent",
+  "address": "4879 MT Highway 200",
+  "city": "Thompson Falls",
+  "state": "MT",
+  "zip": "59873",
+  "phone": "(406) 827-4001",
+  "website": "https://studsbuilding.com/",
+  "hours": "Mon-Fri 8:00-5:30; Sat 9:00-5:00; Sun closed",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://studsbuilding.com/apps/pages/locations/studs-building-home-thompson-falls",
+    "note": "Official location page, address/phone/hours, copyright 2026"
+   },
+   {
+    "url": "https://www.scledger.net/story/2021/07/08/news/studs-opens-second-location-in-t-falls/6468.html",
+    "note": "Opened July 2021 at 4879 Highway 200, former Les Schwab, ~5,000 sq ft"
+   }
+  ],
+  "sellsRoofing": true,
+  "sellsRoofingEvidence": "Same as Plains: 2021 owner interview lists roofing supplies and says both stores stock the same lines; Thompson Falls page lists Concrete, Drywall, Insulation, Lumber & Building Materials, Outdoor Power Equipment, Rental Equipment (no roofing category).",
+  "logoFile": "studs-thompson-falls.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://studsbuilding.com/cdn/shop/files/Studs_Logo_Final_Compressed.png",
+  "notes": "Address is just west of town on Hwy 200 (input had it as unknown). About ~80.7 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "gambles-hot-springs",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Gambles Store - Hot Springs",
+  "brand": "Do it Best member",
+  "address": "218 Main St",
+  "city": "Hot Springs",
+  "state": "MT",
+  "zip": "59845",
+  "phone": "(406) 741-3345",
+  "website": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+  "hours": null,
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://hotspringsmtchamber.org/businesses",
+    "note": "Hot Springs Chamber directory (page \"(c) 2026\", Gambles hardware-logo image uploaded 2026/10): \"Gambles - all your hardware needs, plus pet items and unique gifts\", links to the Do it Best store page"
+   },
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+    "note": "Do it Best store 2494, address and phone"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "General hardware with pet items and gifts; roofing not confirmed.",
+  "logoFile": "do-it-best.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://doitbest.scene7.com/is/image/doitbest/doitbest-logo",
+  "notes": "No official site. Phone conflict: Do it Best says 741-3345, the Chamber lists 406-471-5316 (possibly a typo). Logo is the Do it Best co-op logo. About 60.0 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "wallace-ace-id",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Wallace Ace Hardware (Idaho)",
+  "brand": "Ace Hardware",
+  "address": "716 Bank St",
+  "city": "Wallace",
+  "state": "ID",
+  "zip": "83873",
+  "phone": "(208) 556-1164",
+  "website": "https://www.acehardware.com/store-details/16859",
+  "hours": "Mon-Fri 7AM-5PM; Sat 8AM-5PM; Sun closed (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/idaho",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://www.mallscenters.com/brands/ace-hardware/idaho/wallace-ace-hardware--wallace--city",
+    "note": "Mirror page, same address/phone"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Ace/mirror listings mention a lumber yard department; roofing not confirmed.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Borderline on distance: 99.5 mi straight line (geocoded at 47.4714,-115.9214), just inside the 100-mile cap.  Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About 99.5 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "deer-lodge-cow-poke",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Cow Poke Ranch Supply - Deer Lodge",
+  "brand": "Do it Best member",
+  "address": "401 Milwaukee Ave",
+  "city": "Deer Lodge",
+  "state": "MT",
+  "zip": "59722",
+  "phone": "406-846-9227",
+  "website": "https://www.cowpokeranchsupply.com/",
+  "hours": "Mon-Fri 9:00AM-5:30PM; Sat 10:00AM-4:00PM; Sun closed",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.cowpokeranchsupply.com/",
+    "note": "Official site live 2026-12-08, \"(c) 2026 Cowpoke Ranch Supply Co.\", lists this store, phone and hours"
+   },
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/8315-cow-poke-ranch-supply-deer-lodge/",
+    "note": "Do it Best store 8315, same address/phone"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Ranch supply and Do it Best hardware; roofing stock not confirmed.",
+  "logoFile": "deer-lodge-cow-poke.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://static.wixstatic.com/media/aac7de_1d2fc1bc84374365bd2e2b782d04889f~mv2.png",
+  "notes": "Cow Poke and Do it Best 8315 are the same store, listed once in the candidates so no duplicate to drop. About 68.2 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "deer-lodge-ace",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Ace Hardware - Deer Lodge (Rome Enterprises)",
+  "brand": "Ace Hardware",
+  "address": "506 2nd St",
+  "city": "Deer Lodge",
+  "state": "MT",
+  "zip": "59722",
+  "phone": "(406) 846-2461",
+  "website": "https://www.acehardware.com/store-details/07545",
+  "hours": "Mon-Sat 8:30AM-5:30PM; Sun closed (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://www.storeopeninghours.com/ace-hardware-deer-lodge-mt",
+    "note": "Hours page, same address and phone (seen via search)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Standard Ace assortment; roofing not confirmed.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Operated by Rome Enterprises per Ace page.  Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About 68.0 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "ace-anaconda",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Ace Hardware - Anaconda",
+  "brand": "Ace Hardware",
+  "address": "1310 E Commercial Ave",
+  "city": "Anaconda",
+  "state": "MT",
+  "zip": "59711",
+  "phone": "(406) 563-6060",
+  "website": "https://www.acehardware.com/store-details/11455",
+  "hours": "Mon-Fri 8AM-7PM; Sat 8AM-6PM; Sun 9AM-5PM (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://www.toro.com/en/toro-location/A000011455",
+    "note": "Toro dealer page, same address/phone (undated)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Standard Ace assortment; roofing not confirmed.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Owners Matt Dowdell and Tom Shellenberg (also Livingston, Butte) per Ace page. Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About 72.0 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "true-value-anaconda",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Stokes True Value Hardware (listed as Stokes Fresh Food Market & True Value - Anaconda)",
+  "brand": "True Value",
+  "address": "212 Cottonwood St",
+  "city": "Anaconda",
+  "state": "MT",
+  "zip": "59711",
+  "phone": "(406) 563-4202",
+  "website": "https://www.truevalue.com/find-a-store/montana/10008-stokes-fresh-food-market-true-value-anaconda/",
+  "hours": "8 am-8 pm daily (U-Haul dealer listing, not an official store page)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.uhaul.com/Locations/Truck-Rentals-near-Anaconda-MT/001431/",
+    "note": "U-Haul dealer \"Stokes True Value Hardware\", 212 Cottonwood St, page build 12.01.2026, copyright 2026"
+   },
+   {
+    "url": "https://www.truevalue.com/find-a-store/montana/10008-stokes-fresh-food-market-true-value-anaconda/",
+    "note": "True Value store 10008: 212 Cottonwood Street, Anaconda 59711, 406-563-4202 (page also shows a stray Alabama address, template glitch)"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "True Value store with grocery tie-in; no roofing stock confirmed.",
+  "logoFile": "true-value.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://doitbest.scene7.com/is/image/doitbest/truevalue-header-logo",
+  "notes": "Phone conflict: truevalue.com 406-563-4202, U-Haul 406-563-7236. Stokes grocery is listed elsewhere at 1525 W Park Ave, so whether the Cottonwood store is physically combined with the grocery is unresolved. Logo is the generic True Value logo (truevalue.com og:image). About 70.5 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "hardware-hank-anaconda",
+  "exclude": true,
+  "excludeReason": "No 2025-2026 evidence: store is now Copper City Hardware (formerly Hardware Hank) at 216 W Park Ave; newest dated mentions are Nov 2023 (Anaconda Stroll article) and 2024 directories, nothing confirming it operates in 2026.",
+  "name": "Copper City Hardware (formerly Hardware Hank)",
+  "brand": "Independent",
+  "address": "216 W Park Ave",
+  "city": "Anaconda",
+  "state": "MT",
+  "zip": "59711",
+  "phone": "(406) 563-7851",
+  "website": null,
+  "hours": null,
+  "openConfidence": "low",
+  "openEvidence": [
+   {
+    "url": "https://gwevergreen.com/companies/",
+    "note": "Goodworks Evergreen says it bought Copper City Hardware in Jan 2021 from Blaine and Janet Messer"
+   },
+   {
+    "url": "https://mtstandard.com/news/local/stroll-through-anaconda/article_dbfdbfb2-8566-11ee-b06a-0bfd7a04e144.html",
+    "note": "Nov 2023 Montana Standard: participates in Anaconda Stroll"
+   },
+   {
+    "url": "https://www.loc8nearme.com/montana/anaconda/hardware-hank/3315155/",
+    "note": "Directory, reviews latest June 2023, 8-5:30 hours"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "General hardware; no roofing evidence.",
+  "logoFile": null,
+  "logoReuse": null,
+  "logoSourceUrl": null,
+  "notes": "Could be re-included if a call or Facebook check shows it open. Discover Anaconda guides were behind a 403. About 71.2 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "murdochs-anaconda",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Murdoch's Ranch & Home Supply - Anaconda",
+  "brand": "Murdoch's",
+  "address": "75 Fillmore Street",
+  "city": "Anaconda",
+  "state": "MT",
+  "zip": "59711",
+  "phone": "(406) 797-2240",
+  "website": "https://www.murdochs.com/stores/anaconda/",
+  "hours": "Mon-Sat 7:30 AM-7:00 PM; Sun 9:00 AM-6:00 PM",
+  "openConfidence": "high",
+  "openEvidence": [
+   {
+    "url": "https://www.murdochs.com/stores/anaconda/",
+    "note": "Official store page live 2026-12-08: address, phone, hours, \"(c) 2026 Ranch & Home Supply, LLC\""
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Same as Hamilton: no roofing or lumber category on murdochs.com navigation.",
+  "logoFile": null,
+  "logoReuse": "murdochs-missoula.png",
+  "logoSourceUrl": "https://www.murdochs.com/Images/assets/logo.png",
+  "notes": "Farm and ranch store. About ~71.4 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "grizzly-home-center-lincoln",
+  "exclude": true,
+  "excludeReason": "Duplicate of ace-lincoln: same storefront, 628 Main St (Hwy 200), Lincoln. Grizzly Home Center was renamed Grizzly Hardware in 2004 and the address is now listed by Ace as Valley Ace Hardware Lincoln.",
+  "name": "Grizzly Hardware (formerly Grizzly Home Center)",
+  "brand": "Independent (now Ace listing)",
+  "address": "628 Main St",
+  "city": "Lincoln",
+  "state": "MT",
+  "zip": "59639",
+  "phone": "(406) 362-4995",
+  "website": null,
+  "hours": null,
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.blackfootvalleydispatch.com/story/2020/07/15/viewpoints/hey-howdy-hey-grizzly-hardware/2035.html",
+    "note": "2020 column: Deane and Verna Foley bought Grizzly Home Center in 2004 and renamed it Grizzly Hardware"
+   },
+   {
+    "url": "https://cdtcoalition.org/community/lincoln/",
+    "note": "Continental Divide Trail Coalition (page \"(c) 2025\") lists Grizzly Hardware, 628 Main St, 406-362-4995"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Hardware store; roofing not confirmed.",
+  "logoFile": null,
+  "logoReuse": null,
+  "logoSourceUrl": null,
+  "notes": "The input name 'Grizzly Home Center' is a pre-2004 name; the data to use is under ace-lincoln. About ~62.4 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "ace-lincoln",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Valley Ace Hardware - Lincoln (formerly Grizzly Hardware / Grizzly Home Center)",
+  "brand": "Ace Hardware",
+  "address": "628 Main St (Hwy 200)",
+  "city": "Lincoln",
+  "state": "MT",
+  "zip": "59639",
+  "phone": "(406) 362-4995",
+  "website": "https://www.acehardware.com/store-details/19695",
+  "hours": "Mon-Sat 8AM-6PM; Sun 9AM-4PM (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://cdtcoalition.org/community/lincoln/",
+    "note": "(c) 2025 trail guide lists Grizzly Hardware at the same address and phone 406-362-4995"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Hardware store; roofing not confirmed.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "The rebrand from Grizzly to Valley Ace is inferred from the matching address, not from an article; the Ace locator shows a placeholder phone (100) 000-0000 and the Ace page a toll-free number, so the Grizzly number is used. Yelp still lists Grizzly and Valley Ace separately. Merges grizzly-home-center-lincoln. Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About ~62.4 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "boulder-hardware",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Boulder Hardware (Do it Best)",
+  "brand": "Do it Best member",
+  "address": "121 N Main St",
+  "city": "Boulder",
+  "state": "MT",
+  "zip": "59632",
+  "phone": "(406) 225-3346",
+  "website": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+  "hours": "Mon-Fri 8am-4pm (U-Haul dealer listing, not an official page)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.uhaul.com/Locations/Supplies-near-Boulder-MT-59632/033672/",
+    "note": "U-Haul dealer \"Boulder Hardware\", 121 N Main St, page build 12.01.2026, 7 reviews"
+   },
+   {
+    "url": "https://www.doitbest.com/find-a-store/montana/2460-boulder-hardware/",
+    "note": "Do it Best store 2460, same address"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "General hardware; roofing not confirmed.",
+  "logoFile": "do-it-best.png",
+  "logoReuse": null,
+  "logoSourceUrl": "https://doitbest.scene7.com/is/image/doitbest/doitbest-logo",
+  "notes": "Phone conflict: Do it Best 406-225-3346, U-Haul 406-512-1023. Separate from Ace Boulder (104 S Main, opened June 2022), though one mirror lists an Ace at 121 N Main; unresolved. Borderline distance (99.3 mi, under the 100-mile cap). Logo is the Do it Best co-op logo. About 99.3 mi straight-line from downtown Missoula."
+ },
+ {
+  "id": "ace-boulder",
+  "exclude": false,
+  "excludeReason": null,
+  "name": "Ace Hardware - Boulder",
+  "brand": "Ace Hardware",
+  "address": "104 S Main St",
+  "city": "Boulder",
+  "state": "MT",
+  "zip": "59632",
+  "phone": "(406) 225-4399",
+  "website": null,
+  "hours": "Mon-Sat 8AM-6:30PM; Sun 11AM-3PM (locator mirror)",
+  "openConfidence": "medium",
+  "openEvidence": [
+   {
+    "url": "https://www.storelocators.com/store-lists/ace_hardware/montana",
+    "note": "Ace Hardware locator mirror dated Dec 2026 (updated daily) lists this store at this address"
+   },
+   {
+    "url": "https://bigskytimes.com/ace-hardware-in-boulder-celebrates-grand-opening-we-will-be-bringing-lots-of-new-and-exciting-items",
+    "note": "Big Sky Times, 2022-10-27: store at 104 S. Main St opened June 2022, grand opening that weekend"
+   }
+  ],
+  "sellsRoofing": "unclear",
+  "sellsRoofingEvidence": "Standard Ace assortment; roofing not confirmed.",
+  "logoFile": "ace-hardware.svg",
+  "logoReuse": null,
+  "logoSourceUrl": "https://cdn-tp3.mozu.com/24645-37138/resources/images/ace/logos/AR_logo_main_ribbon.svg",
+  "notes": "Borderline distance (99.3 mi straight line, under the cap). No store-detail URL confirmed, so website is null.  Logo is the official Ace ribbon logo from careers.acehardware.com, not a store-specific logo. About 99.3 mi straight-line from downtown Missoula."
+ }
+]

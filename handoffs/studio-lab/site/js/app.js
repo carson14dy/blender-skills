@@ -1363,7 +1363,9 @@ const ready = new Promise((r) => { readyResolve = r; });
 
 // Store products, priced list and project files (supplier-ui.js owns S.job).
 const stores = createStoreUI({
-  S, params, catalog: supplierCatalog, layers: () => layers, toast, saveFile, selectTab, renderStack: () => renderStack(),
+  S, params, catalog: supplierCatalog, layers: () => layers,
+  // job point for the supplier directory: the open measured house, when its record in houses/index.json has lat and lon
+  jobLocation: () => { const h = S.measuredHouses.find((x) => `m:${x.id}` === $('pHouse')?.value); return h && Number.isFinite(h.lat) && Number.isFinite(h.lon) ? { lat: h.lat, lon: h.lon, label: h.label } : null; }, toast, saveFile, selectTab, renderStack: () => renderStack(),
   applyProduct: (p, o) => applyProduct(p, o),
   setLayerOptions: (opts) => {
     Object.assign(layers.options, opts);

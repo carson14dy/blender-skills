@@ -1,0 +1,185 @@
+{
+ "slug": "timberline-building-materials-seeley-lake",
+ "name": "Timberline Building Materials - Seeley Lake",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no store product list found"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "delivery policy not published (listing only mentions a delivery truck)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page: address, phone, generic blurb only; no product or roofing list. Site-wide catalogue menu lists roofing categories but that is Do it Best's national online catalogue, not this store's stock."
+    },
+    {
+     "url": "https://www.lakehouse.com/3096-hwy-83-n-seeley-lake-montana-59868-p7657359.html",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "MLS listing offers the business for sale (USD 1.49M) incl. delivery truck, forklift, lumber storage sheds; no roofing detail; listing undated."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "supplier-page": 1,
+  "directory": 1
+ },
+ "notes": "Only a Do it Best store stub plus an undated real-estate listing offering the business (and inventory) for sale; may have changed hands or closed, current status unverified. No roofing evidence either way.",
+ "sourcesTried": [
+  "https://www.doitbest.com/find-a-store/montana/0305-timberline-building-materials/ (200)",
+  "https://www.lakehouse.com/3096-hwy-83-n-seeley-lake-montana-59868-p7657359.html (200)",
+  "https://www.crexi.com/properties/704964/montana-3096-hwy-83-north (403 blocked)",
+  "https://www.seeleylakechamber.com/construction-1 (200, lists Timberline phone only)",
+  "WebSearch Timberline Seeley Lake"
+ ]
+}

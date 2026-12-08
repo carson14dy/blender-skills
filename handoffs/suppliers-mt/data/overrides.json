@@ -1,0 +1,93 @@
+{
+ "byId": {
+  "tractor-supply-lolo": {
+   "logoStem": "tsc-butte",
+   "logoSourceUrl": "https://media.tractorsupply.com/ (same official logo as the other Tractor Supply stores)"
+  },
+  "timberline-building-materials-seeley-lake": {
+   "logoStem": "do-it-best",
+   "notes": "Do it Best locator still lists it, but the building and business were listed for sale and no 2025-26 activity was found. Treat as possibly closed.",
+   "lat": 47.055407,
+   "lon": -113.394017,
+   "geoSource": "Do it Best store page coordinates (Census interpolation was 8.7 mi off)"
+  },
+  "meridian-supply-victor": {
+   "type": "construction supply"
+  },
+  "macon-supply-kalispell": {
+   "type": "construction supply"
+  },
+  "macon-supply-helena": {
+   "type": "construction supply"
+  },
+  "ace-boulder": {},
+  "builders-firstsource-missoula": {
+   "logoBackground": "dark"
+  },
+  "bfs-kalispell": {
+   "logoBackground": "dark"
+  },
+  "bfs-butte": {
+   "logoBackground": "dark"
+  },
+  "bfs-east-helena": {
+   "logoBackground": "dark"
+  },
+  "darby-distribution": {
+   "logoBackground": "dark"
+  },
+  "montana-ace-ronan": {
+   "lat": 47.5229,
+   "lon": -114.0979,
+   "geoSource": "OpenStreetMap point for Ace Hardware, 63597 Highway 93, Ronan (Census geocoder had no match)"
+  },
+  "murdochs-anaconda": {
+   "lat": 46.1285,
+   "lon": -112.942,
+   "geoSource": "APPROXIMATE: Anaconda town centre. 75 Fillmore St is in neither the Census address ranges nor OpenStreetMap; fix when a map pin is available",
+   "geoApproximate": true
+  },
+  "macon-supply-missoula": {
+   "type": "construction supply"
+  }
+ },
+ "deliveryByBrand": [
+  {
+   "match": "^Mead Lumber",
+   "published": {
+    "note": "Delivers within a 90-mile radius; 30-day accounts with approved credit. No price published.",
+    "radiusMi": 90,
+    "url": "https://meadlumber.com/locations/mead-lumber-of-butte"
+   }
+  },
+  {
+   "match": "^Western Building Center",
+   "published": {
+    "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+    "fee": 35,
+    "url": "https://www.westernbuildingcenter.com/services/delivery/"
+   }
+  },
+  {
+   "match": "^The Home Depot",
+   "published": {
+    "note": "Scheduled delivery; the charge varies by order. No price list published.",
+    "url": "https://www.homedepot.com/c/scheduled-delivery"
+   }
+  },
+  {
+   "match": "^Lowe's",
+   "published": {
+    "note": "Truck delivery; no fee published. A third-party 2026 guide puts it at $59 to $199. Lowe's drivers do not place material on a roof.",
+    "url": "https://www.lowes.com/l/truck-delivery"
+   }
+  },
+  {
+   "match": "^(ABC Supply|SRS|MacArthur|Convoy|Northwest Drywall)",
+   "published": {
+    "note": "No delivery price published. Distributor freight notices (for example CertainTeed's $400 per truckload from 2026-04-15) are charges into the branch, not a fee to the job.",
+    "url": "https://www.abcsupply.com/wp-content/uploads/price-increase-announcements/CT%20Freight%20Surcharge%204.15.26.pdf"
+   }
+  }
+ ]
+}

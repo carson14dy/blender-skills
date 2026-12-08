@@ -1,0 +1,229 @@
+{
+ "slug": "epic-steel",
+ "name": "Epic Steel Corp",
+ "categories": {
+  "steepSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "asphalt shingles, hip/ridge, starter"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "Titanium UDL30 synthetic (1000 sqft)",
+    "Titanium PSU30 ice & water shield (200 sqft)"
+   ],
+   "missing": [
+    "felt"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "standard trim per panel profile",
+    "roof boots and specialty boots",
+    "flush wall trim"
+   ],
+   "missing": [
+    "drip edge, step flashing and valley not named as such"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "Snap-Z ridge vent",
+    "foam closure strips",
+    "LP2 / Flex-o-Vent / Versa Vent closures"
+   ],
+   "missing": [
+    "box vents, turbines, soffit vent (soffit panel only)"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "#10 and #14 Woodtite",
+    "#12 TEK",
+    "#12 Woodfast Stitch",
+    "rivets",
+    "Geocel 2300",
+    "Durasil",
+    "Mastix tape"
+   ],
+   "missing": [
+    "roofing nails for asphalt"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "3' Tuf Rib",
+    "7/8 Corrugated",
+    "7.2 Box Rib",
+    "PBR (special order)",
+    "Nail Strip",
+    "Snap Lock",
+    "Mechanical Lock",
+    "Board & Batten",
+    "snow guards S-5, CorGard"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://epicsteelcorp.com/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Homepage: metal roofing & siding manufacturer in Western Montana",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "TPO, EPDM, mod-bit, coatings"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "metal siding and soffit panels"
+   ],
+   "missing": [
+    "gutters, skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Products page: panels, trim, soffit, fasteners, accessories, underlayment, snow retention",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "hand seaming tool, hemming tool, snips, saw blade cleaner",
+    "timely delivery (text only)"
+   ],
+   "missing": [
+    "no delivery radius, boom or rooftop loading info; no safety gear"
+   ],
+   "evidence": [
+    {
+     "url": "https://epicsteelcorp.com/about/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "'timely delivery' wording only",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "no",
+  "ridgeCaps": "no",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "notes": "Metal roll-former/manufacturer: sells panels, trim and accessories, no asphalt shingles. One third-party listing shows 7600 Desmet Rd for the same phone; the site says 6574 US Hwy 10 W.",
+ "sourcesTried": [
+  "https://epicsteelcorp.com/ 200",
+  "https://epicsteelcorp.com/products/ 200",
+  "https://epicsteelcorp.com/about/ 200",
+  "https://epicsteelcorp.com/contact/ 200",
+  "WebSearch Epic Steel: no dealer lists found"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "dripEdgeFlashing",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "supplier-catalogue": 8,
+  "supplier-page": 2
+ }
+}

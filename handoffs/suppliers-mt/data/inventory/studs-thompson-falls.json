@@ -1,0 +1,247 @@
+{
+ "slug": "studs-thompson-falls",
+ "name": "Stud's Building and Home - Thompson Falls",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    },
+    {
+     "url": "https://studsbuilding.com/collections/all",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Online catalogue empty ('no products'); /pages/under-construction-check-back-soon; site search for 'roofing' returns only blog posts."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    },
+    {
+     "url": "https://studsbuilding.com/collections/all",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Online catalogue empty ('no products'); /pages/under-construction-check-back-soon; site search for 'roofing' returns only blog posts."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    },
+    {
+     "url": "https://studsbuilding.com/collections/all",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Online catalogue empty ('no products'); /pages/under-construction-check-back-soon; site search for 'roofing' returns only blog posts."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    },
+    {
+     "url": "https://studsbuilding.com/collections/all",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Online catalogue empty ('no products'); /pages/under-construction-check-back-soon; site search for 'roofing' returns only blog posts."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    },
+    {
+     "url": "https://studsbuilding.com/collections/all",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Online catalogue empty ('no products'); /pages/under-construction-check-back-soon; site search for 'roofing' returns only blog posts."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    },
+    {
+     "url": "https://studsbuilding.com/collections/all",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Online catalogue empty ('no products'); /pages/under-construction-check-back-soon; site search for 'roofing' returns only blog posts."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    },
+    {
+     "url": "https://studsbuilding.com/collections/all",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Online catalogue empty ('no products'); /pages/under-construction-check-back-soon; site search for 'roofing' returns only blog posts."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "siding (type unspecified)"
+   ],
+   "missing": [
+    "gutters",
+    "soffit/fascia",
+    "skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/lumber-building-materials",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lumber & Building Materials page: framing lumber, decking-type wood, siding, drywall, 'essential building supplies'; no roofing named. Covers Plains, Superior, Thompson Falls."
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "delivery to 7 listed ZIP codes (Plains, Thompson Falls, Superior area)",
+    "special ordering",
+    "quotes & estimates"
+   ],
+   "missing": [
+    "roofing tools/safety gear",
+    "boom-truck loading",
+    "delivery fee/equipment"
+   ],
+   "evidence": [
+    {
+     "url": "https://studsbuilding.com/pages/delivery",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Delivery from Plains and Thompson Falls to ZIPs 59859, 59873, 59845, 59866, 59872, 59874, 59853; no equipment, fee or boom truck stated."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "supplier-page": 2,
+  "supplier-catalogue": 1
+ },
+ "notes": "Roofing neither confirmed nor excluded: site names Stihl, Milwaukee, DeWalt, Rodda Paint, Big Timber, Diablo and departments for concrete, drywall, insulation, lumber, no roofing. Online catalogue is empty. Special orders are available. One shared website for Plains, Superior and Thompson Falls.",
+ "sourcesTried": [
+  "https://studsbuilding.com/ (200)",
+  "https://studsbuilding.com/pages/lumber-building-materials (200)",
+  "https://studsbuilding.com/pages/delivery (200)",
+  "https://studsbuilding.com/apps/pages/locations (200)",
+  "https://studsbuilding.com/collections/all (200, empty)",
+  "https://studsbuilding.com/search?q=roofing (200)",
+  "https://studsbuilding.com/products.json (empty)",
+  "https://studsbuilding.com/pages/special-ordering (200)",
+  "WebSearch (no roofing link)"
+ ]
+}
