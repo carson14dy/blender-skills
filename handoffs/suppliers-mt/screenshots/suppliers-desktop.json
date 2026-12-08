@@ -128,6 +128,29 @@
   "Wye (unincorporated) (1)"
  ],
  "unincorporatedInDropdown": 6,
+ "sat": {
+  "built": true,
+  "pins": 47,
+  "towns": 47,
+  "zoom": 7.2281996362481795,
+  "layers": [
+   "bg",
+   "sat",
+   "sat-hi",
+   "counties",
+   "roads",
+   "states",
+   "ring-fill",
+   "ring-line"
+  ],
+  "workerBlob": 0,
+  "canvas": true,
+  "credit": "Imagery: USGS The National Map, public domain · Boundaries: US Census TIGER"
+ },
+ "pinsVisible": 13,
+ "popup": "MacArthur Co. – Missoula\nTotal\n\n2 mi by road, 6 min · roofing distributor\n\nOpen supplier card\n×",
+ "cardFlash": true,
+ "unverified": "Not verified (7 of 36)",
  "mapDots": 13,
  "typedEstimated": "≈ 6 mi by road, 8 min · 5.2 mi straight (estimated road) from Typed point",
  "card": {
@@ -147,9 +170,9 @@
  "tabsStillWork": true,
  "errors": [],
  "logs": [
-  "[warning] [.WebGL-0xb5c003c7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "[warning] [.WebGL-0xb5c003c7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "[warning] [.WebGL-0xb5c003c7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-  "[warning] [.WebGL-0xb5c003c7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  "[warning] [.WebGL-0x524003c2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x52400fa7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x52400fa7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x52400fa7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
  ]
 }
