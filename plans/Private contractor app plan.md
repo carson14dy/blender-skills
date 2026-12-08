@@ -298,6 +298,9 @@ Each phase is a few working days. The coordinator is the main session. Workers a
 | **4. Job tools** (4 days) | Job folder, order list, fall protection and crew-days, presentation mode. | Worker B |
 | | Code sheet, storm history, and the weather task with its scheduled refresh. | Worker A |
 | | Merge, test, publish, weekly backup export. | Coordinator |
+| **5. Local desktop and iPhone app** (later, about 4–6 days) | Make the lab an app that runs on the owner's own computer and iPhone, in three stages, stopping at the first one that is enough. (a) **Installable web app (PWA):** add a web app manifest and an offline cache, host the site for free (for example GitHub Pages from this public repo), and install it from the browser on the computer and with "Add to Home Screen" on the iPhone. $0, no App Store. (b) **Desktop app with Tauri** (MIT/Apache-2.0, free): the same code as a Mac or Windows app that saves job folders and photos to the disk and calls public services directly. (c) **Native iPhone app with Capacitor** (MIT, free), only if the PWA falls short, for example for camera, GPS or offline needs. A free Apple ID installs it on the owner's own phone, but it must be reinstalled every 7 days; a paid Apple Developer account ($99 a year) removes that. Building for iPhone needs a Mac with Xcode. | Worker B (app shell), coordinator (hosting, signing, tests) |
+
+**Why Phase 5 matters.** Outside the claude.ai artifact the strict security policy no longer applies. The app can then call NREL, the weather and storm services, the city and state GIS layers and the routing server directly, so per-house data no longer has to be pre-fetched by scripts and shipped as files. Keep the pre-fetch scripts anyway: they work offline and in the artifact. The NREL key must not be built into a public site; keep it on the device (entered once in the app's settings) or behind a small private proxy.
 
 **Working rules**
 
