@@ -1,0 +1,15 @@
+{
+ "46.51263,-114.08397": {
+  "cdp": null,
+  "incorporated": null
+ },
+ "46.92917,-114.08656": {
+  "cdp": null,
+  "incorporated": {
+   "geoid": "3050200",
+   "lat": 46.8743587,
+   "lon": -114.0261362,
+   "name": "Missoula"
+  }
+ }
+}
