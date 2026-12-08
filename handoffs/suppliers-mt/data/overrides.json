@@ -6,7 +6,10 @@
   },
   "timberline-building-materials-seeley-lake": {
    "logoStem": "do-it-best",
-   "notes": "Do it Best locator still lists it, but the building and business were listed for sale and no 2025-26 activity was found. Treat as possibly closed."
+   "notes": "Do it Best locator still lists it, but the building and business were listed for sale and no 2025-26 activity was found. Treat as possibly closed.",
+   "lat": 47.055407,
+   "lon": -113.394017,
+   "geoSource": "Do it Best store page coordinates (Census interpolation was 8.7 mi off)"
   },
   "meridian-supply-victor": {
    "type": "construction supply"
@@ -43,6 +46,9 @@
    "lon": -112.942,
    "geoSource": "APPROXIMATE: Anaconda town centre. 75 Fillmore St is in neither the Census address ranges nor OpenStreetMap; fix when a map pin is available",
    "geoApproximate": true
+  },
+  "macon-supply-missoula": {
+   "type": "construction supply"
   }
  },
  "deliveryByBrand": [

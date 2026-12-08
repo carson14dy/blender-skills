@@ -25,7 +25,7 @@ const fs = require('fs'), path = require('path');
     const rows = data.suppliers.filter(s => s.logo);
     const cards = data.suppliers.map(s => {
       const dark = s.logoBackground === 'dark';
-      const img = s.logo ? `<img src="data:${s.logo.endsWith('.svg') ? 'image/svg+xml' : s.logo.endsWith('.jpg') ? 'image/jpeg' : 'image/png'};base64,${fs.readFileSync(path.join(dir, s.logo)).toString('base64')}">`
+      const img = s.logo ? `<img src="data:${s.logo.endsWith('.svg') ? 'image/svg+xml' : s.logo.endsWith('.jpg') ? 'image/jpeg' : 'image/png'};base64,${fs.readFileSync(path.join(dir, path.basename(s.logo))).toString('base64')}">`
         : `<div class=tile>${s.name[0]}</div>`;
       return `<div class=c><div class="l ${dark ? 'dark' : ''}">${img}</div><div class=n>${s.name}</div><div class=m>${s.city} · ${s.type} · ${s.tier}</div></div>`;
     }).join('');

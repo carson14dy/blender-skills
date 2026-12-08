@@ -16,6 +16,11 @@ CITY_CENTRE = {'id': 'missoula', 'name': 'Missoula city centre', 'kind': 'city-c
 OFFICE = {'id': 'office', 'name': 'Office', 'kind': 'office', 'lat': 46.829114, 'lon': -114.033440,
           'note': '2238 42nd St, Missoula, MT 59803 (US Census geocoder)'}
 MAX_MI = 100.0
+# consolidated city-counties: Census names them for the whole county; people say the town
+# the Census centroid of a consolidated city-county sits in the countryside: use downtown instead
+CENTRE_FIX = {'butte': (46.0038, -112.5348, 'Uptown Butte (Park St and Main St)'),
+              'anaconda': (46.1285, -112.9420, 'Downtown Anaconda (Park Ave and Main St)')}
+PLACE_NAMES = {'Anaconda-Deer Lodge County': 'Anaconda', 'Butte-Silver Bow (balance)': 'Butte'}
 
 TYPES = ['roofing distributor', 'metal roofing', 'lumber and building centre', 'big box', 'hardware',
          'farm and ranch', 'reuse store', 'construction supply']
@@ -138,6 +143,9 @@ def main():
     recs = [r for r in recs if r['straightFromCityCentre'] <= MAX_MI]
     for r in recs:
         p = geo.place_of(r['lat'], r['lon'])
+        for k in ('incorporated', 'cdp'):
+            if p[k] and p[k]['name'] in PLACE_NAMES:
+                p[k] = dict(p[k], name=PLACE_NAMES[p[k]['name']], full=p[k]['name'])
         r['placeInfo'] = p
 
     # centres: office, city centre, then every place with at least one supplier
@@ -158,6 +166,8 @@ def main():
             t = dict(CITY_CENTRE, geoid=t['geoid'], kind='city', name='Missoula')
             centres[1] = dict(centres[1], geoid=t['geoid'])  # city centre also carries the place id
             continue
+        if t['id'] in CENTRE_FIX:
+            t = dict(t, lat=CENTRE_FIX[t['id']][0], lon=CENTRE_FIX[t['id']][1], note=CENTRE_FIX[t['id']][2])
         centres.append(t)
 
     # distances
@@ -197,7 +207,7 @@ def main():
             'address': r['address'], 'city': r['city'], 'state': r['state'], 'zip': r['zip'],
             'lat': r['lat'], 'lon': r['lon'], 'geoSource': r['geoSource'],
             'timezone': 'America/Los_Angeles' if r['state'] == 'ID' else 'America/Denver',
-            'place': inc['name'] if inc else None, 'placeGeoid': inc['geoid'] if inc else None,
+            'place': inc['name'] if inc else None, 'placeFull': inc.get('full') if inc else None, 'placeGeoid': inc['geoid'] if inc else None,
             'inCityLimits': bool(inc), 'cdp': cdp['name'] if cdp else None, 'area': area,
             'straightMi': base['straightMi'], 'roadMi': base['roadMi'], 'driveMin': base['driveMin'],
             'distanceFrom': 'office', 'distanceSource': 'OSRM public demo server (driving), straight line by haversine',
