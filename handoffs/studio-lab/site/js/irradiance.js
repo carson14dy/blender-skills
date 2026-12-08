@@ -87,7 +87,7 @@ export function planeOfArray(face, sky, sun, { direct = true, albedo = 0.2, svf 
   const circumsolar = direct ? sky.dhi * ai * rb : 0;
   const isotropic = sky.dhi * (1 - ai) * 0.5 * (1 + Math.cos(b)) * svf;
   const ground = sky.ghi * albedo * 0.5 * (1 - Math.cos(b));
-  return { total: beam + circumsolar + isotropic + ground, beam, diffuse: circumsolar + isotropic, ground };
+  return { total: beam + circumsolar + isotropic + ground, beam, circumsolar, isotropic, diffuse: circumsolar + isotropic, ground };
 }
 
 const doyOf = (m, d) => Math.round((Date.UTC(REF_YEAR, m, d) - Date.UTC(REF_YEAR, 0, 0)) / 864e5);
@@ -153,17 +153,19 @@ export function fitTurbidity(refGhi, lat, lon, elevM) {
 export function faceIrradiation(faces, site) {
   const { lat, lon, elevationM = 0, tl = DEFAULT_TL, horizon = null, albedo = 0.2, shade = null } = site;
   const svf = skyViewFactor(horizon);
-  const res = faces.map((f) => ({ id: f.id, daily: [], monthly: [], annual: 0, base: 0, shade: [], parts: { beam: 0, diffuse: 0, ground: 0 } }));
+  const stats = horizontalStats(lat, lon, elevationM, tl); // open-sky clear-sky horizontal beam, diffuse, global and anisotropy per month
+  const res = faces.map((f) => ({ id: f.id, stats, daily: [], monthly: [], annual: 0, base: 0, shade: [], parts: { beam: 0, diffuse: 0, ground: 0 }, partsDaily: { beam: [], circ: [], iso: [], ground: [] } }));
   for (let m = 0; m < 12; m++) {
     const { samples, hours } = daySamples(m, lat, lon, elevationM, tl[m], horizon);
     faces.forEach((f, i) => {
-      let tot = 0, beam = 0, dif = 0, gr = 0;
+      let tot = 0, beam = 0, dif = 0, gr = 0, circ = 0, iso = 0;
       for (const x of samples) {
         const p = planeOfArray(f, x.sky, x.sun, { direct: x.direct, albedo, svf });
-        tot += p.total; beam += p.beam; dif += p.diffuse; gr += p.ground;
+        tot += p.total; beam += p.beam; dif += p.diffuse; gr += p.ground; circ += p.circumsolar; iso += p.isotropic;
       }
       const k = hours / 1000, s = shade ? Math.min(Math.max(shade(f.id, m), 0), 1) : 1;
       const r = res[i];
+      r.partsDaily.beam.push(beam * k); r.partsDaily.circ.push(circ * k); r.partsDaily.iso.push(iso * k); r.partsDaily.ground.push(gr * k); // kWh/m2/day before shading
       r.daily.push(tot * k * s); r.shade.push(s);
       r.monthly.push(tot * k * s * DAYS_IN_MONTH[m]);
       r.base += tot * k * DAYS_IN_MONTH[m];
@@ -183,3 +185,53 @@ export function faceOrientation(n, trueFacingDeg) {
 const tilt0 = (t) => t < 0.5; // a flat roof has no downhill direction: treat as facing south (it makes no difference to a horizontal surface)
 
 export const DAYS = DAYS_IN_MONTH;
+
+/**
+ * Clear-sky horizontal quantities per month on an open horizon (kWh/m2/day): beam (DNI cos z), diffuse, global, and the
+ * diffuse-weighted anisotropy index. They are the base that real weather is scaled from (weatherAdjusted).
+ */
+export function horizontalStats(lat, lon, elevM, tl) {
+  const out = { bhi: [], dhi: [], ghi: [], ai: [] };
+  for (let m = 0; m < 12; m++) {
+    const { samples, hours } = daySamples(m, lat, lon, elevM, tl[m], null);
+    let b = 0, d = 0, g = 0, ad = 0;
+    for (const x of samples) {
+      const cz = Math.sin(rad(x.sun.elevation)), ai = Math.min(Math.max(x.sky.dni / x.sky.i0, 0), 1);
+      b += x.sky.dni * cz; d += x.sky.dhi; g += x.sky.ghi; ad += ai * x.sky.dhi;
+    }
+    const k = hours / 1000;
+    out.bhi.push(b * k); out.dhi.push(d * k); out.ghi.push(g * k); out.ai.push(d > 0 ? ad / d : 0);
+  }
+  return out;
+}
+
+/**
+ * Typical-year sunlight on a face from real weather. The weather gives, per month, the actual horizontal global light
+ * (ghi) and its diffuse part (dhi), kWh/m2/day. The cloudless model is rescaled so its horizontal plane reproduces
+ * both exactly: the beam by (ghi - dhi) / clear-sky beam, the diffuse by dhi / clear-sky diffuse, the anisotropy index
+ * (how much of the sky light comes from near the sun) falls with the beam, and ground reflection follows the global
+ * light. A face inherits those factors on its own beam, circumsolar, isotropic and ground parts. Monthly-mean
+ * approximation, checked against NREL PVWatts in test_irradiance.mjs. Shading (res.shade) multiplies in as before.
+ * @param wx { ghi:[12], dhi:[12] }
+ * @returns {{daily:number[], monthly:number[], annual:number, horizontal:number[]}} kWh/m2 per day, per month, per year
+ */
+export function weatherAdjusted(res, wx) {
+  const pd = res.partsDaily, st = res.stats, daily = [], monthly = [];
+  let annual = 0;
+  for (let m = 0; m < 12; m++) {
+    const kb = st.bhi[m] > 1e-6 ? Math.max(wx.ghi[m] - wx.dhi[m], 0) / st.bhi[m] : 0;
+    const kd = st.dhi[m] > 1e-6 ? wx.dhi[m] / st.dhi[m] : 0;
+    const kg = st.ghi[m] > 1e-6 ? wx.ghi[m] / st.ghi[m] : 0;
+    const aiA = Math.min(st.ai[m] * kb, 0.95);
+    const kIso = st.ai[m] < 0.999 ? kd * (1 - aiA) / (1 - st.ai[m]) : 0;
+    const d = (pd.beam[m] * kb + pd.circ[m] * kd * kb + pd.iso[m] * kIso + pd.ground[m] * kg) * (res.shade?.[m] ?? 1);
+    daily.push(d); monthly.push(d * DAYS_IN_MONTH[m]); annual += d * DAYS_IN_MONTH[m];
+  }
+  return { daily, monthly, annual, horizontal: wx.ghi.slice() };
+}
+
+/** Annual sum of a monthly mean per-day series (kWh/m2/day x days in month). */
+export const yearSum = (daily) => daily.reduce((s, v, m) => s + v * DAYS_IN_MONTH[m], 0);
+
+/** Erythemal UV dose, kJ/m2, of a month from the 24 h mean UV index (UVI = erythemal W/m2 x 40): UVI/40 W/m2 x 86400 s. */
+export const uvDoseKjPerDay = (uviMean) => (uviMean / 40) * 86.4;

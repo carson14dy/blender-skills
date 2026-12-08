@@ -105,5 +105,29 @@ ok('total = beam + sky + ground', F.every((f) => near(f.parts.beam + f.parts.dif
   console.log(`     info: ratios to the south face, mine (cloudless) vs PVWatts (all-sky): flat ${(ann('flat') / ann('S27')).toFixed(2)} vs ${(pv.annualKwhM2.flat / pv.annualKwhM2.S).toFixed(2)}, E ${(ann('E27') / ann('S27')).toFixed(2)} vs ${(pv.annualKwhM2.E / pv.annualKwhM2.S).toFixed(2)}, W ${(ann('W27') / ann('S27')).toFixed(2)} vs ${(pv.annualKwhM2.W / pv.annualKwhM2.S).toFixed(2)}, N ${(ann('N27') / ann('S27')).toFixed(2)} vs ${(pv.annualKwhM2.N / pv.annualKwhM2.S).toFixed(2)}`);
 }
 
+// 7. real weather on a face (typical year) ---------------------------------------------------------------------------
+{
+  const wxFile = JSON.parse(fs.readFileSync(path.join(site, 'lab/data/weather-1601-s-discovery-ave.json'), 'utf8'));
+  const c = wxFile.power.climatology, wx = { ghi: c.ghi, dhi: c.dhi };
+  const pv = JSON.parse(fs.readFileSync(path.join(here, 'reference/pvwatts-sioux-falls.json'), 'utf8'));
+  const faces5 = [mk('flat', 0, 180), mk('S', 26.6, 180), mk('E', 26.6, 90), mk('W', 26.6, 270), mk('N', 26.6, 0)];
+  const G = I.faceIrradiation(faces5, site0), T = Object.fromEntries(G.map((g) => [g.id, I.weatherAdjusted(g, wx)]));
+  const st = G[0].stats;
+  const clearAsWeather = I.weatherAdjusted(G[1], { ghi: st.ghi, dhi: st.dhi });
+  ok('weather = the model\'s own clear sky gives back the cloudless result exactly', near(clearAsWeather.annual, G[1].annual, 1e-6 * G[1].annual), `${clearAsWeather.annual.toFixed(2)} vs ${G[1].annual.toFixed(2)}`);
+  ok('a level face gets the real average GHI to within 0.1 % (it is rescaled to it; the Hay-Davies cap at 5 deg sun makes the last 0.02 %)', near(T.flat.annual, I.yearSum(c.ghi), 1e-3 * T.flat.annual), `${T.flat.annual.toFixed(1)} vs ${I.yearSum(c.ghi).toFixed(1)}`);
+  const worst = Math.max(...['S', 'E', 'W', 'N', 'flat'].map((k) => Math.abs(T[k].annual / pv.annualKwhM2[k] - 1)));
+  ok('typical-year faces within 6 % of NREL PVWatts (NSRDB typical year, Perez transposition)', worst < 0.06, ['S', 'E', 'W', 'N', 'flat'].map((k) => `${k} ${T[k].annual.toFixed(0)} vs ${pv.annualKwhM2[k].toFixed(0)}`).join(' | '));
+  const rr = (k) => T[k].annual / T.S.annual, rp = (k) => pv.annualKwhM2[k] / pv.annualKwhM2.S;
+  ok('face-to-face ratios within 3 % of PVWatts', ['E', 'W', 'N', 'flat'].every((k) => Math.abs(rr(k) / rp(k) - 1) < 0.03), ['E', 'W', 'N', 'flat'].map((k) => `${k} ${rr(k).toFixed(3)} vs ${rp(k).toFixed(3)}`).join(' '));
+  ok('weather only takes sunlight away from every face', faces5.every((f, i) => T[f.id].annual < G[i].annual));
+  ok('the north face loses least to weather, the south face most (cloud removes beam, adds diffuse)', 1 - T.N.annual / G[4].annual < 1 - T.S.annual / G[1].annual);
+  const shaded = I.faceIrradiation([mk('S', 26.6, 180)], { ...site0, shade: () => 0.5 })[0];
+  ok('shading still multiplies into the typical year', near(I.weatherAdjusted(shaded, wx).annual, T.S.annual * 0.5, 1e-6 * T.S.annual));
+  ok('UV dose: UVI 1 all day is 2.16 kJ/m2', near(I.uvDoseKjPerDay(1), 2.16, 1e-9));
+  const uv = c.uv.reduce((s, u, m) => s + I.uvDoseKjPerDay(u) * I.DAYS[m], 0);
+  ok('yearly horizontal UV dose for Sioux Falls is plausible (500-1200 kJ/m2)', uv > 500 && uv < 1200, `${uv.toFixed(0)} kJ/m2`);
+}
+
 console.log(fails ? `\n${fails} FAILURE(S)` : '\nall irradiance tests passed');
 process.exit(fails ? 1 : 0);

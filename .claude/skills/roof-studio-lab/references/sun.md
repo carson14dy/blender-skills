@@ -101,3 +101,41 @@ file.
   plane orientation, and the ratios to NREL PVWatts v8 (`reference/pvwatts-sioux-falls.json`, all-sky: the monthly
   tilted/horizontal ratio matches within 6 % April-September and is higher in winter, as a cloudless sky should be).
   Browser: `test_solar_ui.js`.
+
+## Step 4 - real weather history: `scripts/sun/weather.py`
+
+```bash
+python3 .claude/skills/roof-studio-lab/scripts/sun/weather.py --house-id 1601-s-discovery-ave --site handoffs/studio-lab/site
+```
+
+Writes `lab/data/weather-<house-id>.json` (about 10 KB without NSRDB, a little more with it): monthly numbers only, each
+block with its source, licence and date stamp. Sources, NSRDB first:
+
+| Source | What | Needs |
+|---|---|---|
+| NREL/NLR **NSRDB** GOES Aggregated v4 (4 km) | hourly GHI/DNI/DHI, clear-sky GHI/DNI/DHI, temperature, last N full years (default 25; the service's own data query confirms 1998-2025 exist) + its typical year | the free key (the proxy adds it; send the placeholder `proxy-injected`) **and an `email` parameter** |
+| **NASA POWER** (about 0.5 degree) | 2001-2025 climatology, and daily values for the last 5 full years + year to date: all-sky/clear-sky GHI/DNI/diffuse, cloud amount, UV index, snow depth (model), temperature | nothing |
+| **NOAA GHCN-Daily** | snow depth (SNWD) at the nearest airport station, 2001-now: Sioux Falls USW00014944, Missoula USW00024153 (found by the script's station search) | nothing |
+
+- **The NSRDB email.** The script reads it ONLY from the environment variable `NSRDB_EMAIL`. It never writes the address, or
+  a URL containing it, to a file, the screen or a cache file name (`test_weather.py` checks this with a stand-in
+  address). Without the variable the NSRDB part is skipped and the page uses NASA POWER and says so. The person
+  sets the variable themselves (environment settings); an assistant must not type the address into commands.
+- **Snow:** "days with snow on the ground" = at least 25.4 mm (1 inch) at the airport (`thresholdMm`, documented in the
+  file). It is context for the owner, not a load and not a loss: a pitched roof sheds snow sooner than open ground.
+- **UV:** POWER's UV index is "W m-2 x 40" and its daily value is the 24-hour mean of the hourly index (checked
+  against an hourly day), so a day's erythemal dose is UVI x 2.16 kJ/m2. A face's UV is scaled by its share of the
+  year's sunlight (broadband), which overstates tilted south faces a little, so it is for comparing faces and years
+  only and never a shingle-life figure. The screen says so.
+- **Typical year on a face** (`irradiance.js` `weatherAdjusted`): the cloudless model is rescaled month by month so
+  level ground gets the data's real GHI and diffuse exactly (beam by (GHI - diffuse)/clear beam, diffuse by
+  diffuse/clear diffuse, anisotropy falling with the beam, ground reflection with GHI); a face inherits those factors.
+  A first version that scaled by POWER's clear-sky ratios was 15-22 % low because Ineichen-Perez and POWER split beam
+  and diffuse differently; this one is within 0.9-3.9 % of NREL PVWatts on all five test faces (face ratios within 2 %).
+- **Page:** "Real weather history" under "Sunlight by roof face" (`js/weather-ui.js`): clear-sky vs actual by month,
+  cloud loss, year-to-year spread, the NSRDB/POWER gap when both are loaded, typical-year kWh/m2 per face, snow days,
+  UV index and yearly UV dose per face. Labels: "Estimate from N years of satellite data", "Estimate only, confirmed
+  on site", "Not a forecast".
+- **Tests:** `test_weather.py` (parsers on synthetic data, privacy, station maths), the weather block of
+  `test_irradiance.mjs`, browser `test_weather_ui.js` (also the explode-view rule: the roof overlay hides while the
+  Layers view is on and returns after).

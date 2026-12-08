@@ -31,6 +31,8 @@ const rampColor = (t) => {
 export function createSolarUI({ $, S, scene, getPlanes, trueFacing, invalidate }) {
   const root = $('solarBody');
   let overlay = null, outline = null, key = '', data = null, selected = 0, wasOpen = false;
+  let dataKey = '';
+  let wantOn = false, suspended = false; // the checkbox, and the Layers (explode) view, which hides the overlay while it is on
   const fitCache = { key: '', v: null };
 
   function turbidity(info) {
@@ -89,7 +91,7 @@ export function createSolarUI({ $, S, scene, getPlanes, trueFacing, invalidate }
   }
 
   function render() {
-    const d = data = compute();
+    const d = data = compute(); dataKey = stateKey();
     if (!d) { root.replaceChildren(el('p', { class: 'hint' }, 'No roof planes to measure yet.')); clearOverlay(); return; }
     if (selected >= d.faces.length) selected = 0;
     const kids = [];
@@ -128,7 +130,7 @@ export function createSolarUI({ $, S, scene, getPlanes, trueFacing, invalidate }
     // overlay toggle + legend
     const row = el('label', { class: 'solar-toggle' });
     const cb = el('input', { type: 'checkbox', id: 'solarOverlayOn' });
-    cb.checked = overlay?.visible ?? false;
+    cb.checked = wantOn;
     cb.onchange = () => { setOverlay(cb.checked); };
     row.append(cb, document.createTextNode(' Colour the roof by sunlight'));
     kids.push(row);
@@ -158,9 +160,8 @@ export function createSolarUI({ $, S, scene, getPlanes, trueFacing, invalidate }
   const OFF = 0.06; // metres above the plane, over the top shingle layer
   function clearOverlay() { for (const o of [overlay, outline]) if (o) { scene.remove(o); o.traverse((c) => { c.geometry?.dispose(); c.material?.dispose(); }); } overlay = null; outline = null; }
   function buildOverlay(d) {
-    const was = overlay?.visible ?? false;
     clearOverlay();
-    overlay = new THREE.Group(); overlay.name = 'SolarOverlay'; overlay.visible = was; // not an RT_layer_*: never exported or counted
+    overlay = new THREE.Group(); overlay.name = 'SolarOverlay'; overlay.visible = wantOn && !suspended; // not an RT_layer_*: never exported or counted
     for (const f of d.faces) {
       const p = f.plane, pos = [];
       for (const t of p.tris) for (const [u, v] of t) { const q = p.to3(u, v, OFF); pos.push(q.x, q.y, q.z); }
@@ -184,7 +185,8 @@ export function createSolarUI({ $, S, scene, getPlanes, trueFacing, invalidate }
     scene.add(outline); invalidate();
   }
   function setOverlay(on) {
-    if (overlay) overlay.visible = on;
+    wantOn = on;
+    if (overlay) overlay.visible = wantOn && !suspended;
     if (data) drawOutline(data.faces[selected]);
     invalidate();
   }
@@ -199,10 +201,12 @@ export function createSolarUI({ $, S, scene, getPlanes, trueFacing, invalidate }
     const open = $('solarSec').open;
     const k = stateKey();
     if (!force && k === key && (open === wasOpen)) return;
-    if (!open && !overlay?.visible) { key = ''; wasOpen = open; return; }
+    if (!open && !wantOn) { key = ''; wasOpen = open; return; }
     key = k; wasOpen = open;
     render();
   }
   $('solarSec').addEventListener('toggle', () => refresh({ force: true }));
-  return { refresh, results: () => data, setOverlay: (on) => { const cb = $('solarOverlayOn'); if (cb) cb.checked = on; setOverlay(on); } };
+  /** The Layers (explode) view pulls the roof apart, so the overlay is hidden while it is on and comes back after. */
+  function suspend(on) { suspended = on; if (overlay) overlay.visible = wantOn && !suspended; if (data) drawOutline(data.faces[selected]); invalidate(); }
+  return { refresh, suspend, compute: () => { const k = stateKey(); if (!data || dataKey !== k) { data = compute(); dataKey = k; } return data; }, results: () => data, setOverlay: (on) => { const cb = $('solarOverlayOn'); if (cb) cb.checked = on; setOverlay(on); } };
 }

@@ -18,6 +18,7 @@ import { sunDirection, makeSkyTexture, fitShadow, aimSun, snapshot, PathTraceMod
 import * as Solar from './solar.js';
 import { createSunUI } from './sun-ui.js';
 import { createSolarUI } from './solar-ui.js';
+import { createWeatherUI } from './weather-ui.js';
 import { pitchLabel, slugify, rgbToHex, clamp } from './util.js';
 import { LabelOverlay, drawCallouts, labelReserve, SCREEN_INSETS } from './labels.js';
 import { createStoreUI } from './supplier-ui.js';
@@ -160,6 +161,7 @@ function lightDir() {
 
 const sunUI = createSunUI({ $, S, onChange: (o) => updateSun(o) });
 const solarUI = createSolarUI({ $, S, scene, getPlanes: () => layers?.planes, trueFacing, invalidate });
+const weatherUI = createWeatherUI({ $, S, getFaces: () => solarUI.compute()?.faces, getHouseId: () => S.sun.info?.houseId ?? null });
 
 let skyDir = null, lightBox = null;
 /** Relight for the current time. `quick` (slider drag, day animation) only moves the light and refreshes the sky now and then. */
@@ -173,7 +175,7 @@ function updateSun({ quick = false } = {}) {
   const twilight = THREE.MathUtils.smoothstep(pos.elevation, -8, 0);
   sun.intensity = 4.2 * THREE.MathUtils.smoothstep(el, 0.0, 0.3) * unblocked + 0.25 * twilight;
   sun.color.setHSL(0.09, 0.5 * (1 - THREE.MathUtils.smoothstep(el, 0.05, 0.5)) + 0.08, 0.92);
-  if (!quick) solarUI.refresh(); // sunlight by roof face follows the roof and the place, not the time of day
+  if (!quick) { solarUI.refresh(); weatherUI.refresh(); } // sunlight by roof face and the weather history follow the roof and the place, not the time of day
   if (quick && lightBox) aimSun(sun, lightBox, lightDir());
   else { lightBox = sceneBox(); fitShadow(sun, lightBox, lightDir(), S.quality === 'standard' ? 2048 : 4096); }
   if (S.env === 'sky' && quick && skyDir && skyDir.angleTo(d) < 0.02) { invalidate(); return; }
@@ -1094,6 +1096,7 @@ function setPressed(id, on) { $(id).setAttribute('aria-pressed', String(on)); }
 function setExplode(on) {
   setPressed('tbExplode', on); $('lyExplode').checked = on;
   layers.setExplode(on);
+  solarUI.suspend(on); // the sunlight overlay is hidden while the roof is pulled apart
   frameView(on);
   ptDirty = true;
 }
@@ -1440,6 +1443,8 @@ window.roofStudio = {
   /** Cloudless-day results per roof face (open the Sunlight section first), for tests: [{ label, dir, tiltDeg, azDeg, annual, monthly[12] }]. */
   solar: () => solarUI.results()?.faces.map((f) => ({ label: f.label, dir: f.dir, pitch: f.pitch, tiltDeg: f.tiltDeg, azDeg: f.azDeg, areaFt2: f.areaFt2, annual: f.res.annual, monthly: f.res.monthly, daily: f.res.daily })) ?? null,
   solarOverlay: (on) => solarUI.setOverlay(on),
+  /** The weather history summary after the section has rendered, for tests. */
+  weather: () => weatherUI.summary(),
   sunProject: () => ({ site: sunUI.site(), sun: sunUI.save() }),
   three: { THREE, scene, camera, renderer, controls },
   // Lab tab (js/lab.js): the hooks the four tool experiments need
