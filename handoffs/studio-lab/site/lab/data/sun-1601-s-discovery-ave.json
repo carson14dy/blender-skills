@@ -1,0 +1,51 @@
+{
+ "houseId": "1601-s-discovery-ave",
+ "lat": 43.531517,
+ "lon": -96.822684,
+ "elevationM": 457.33,
+ "elevationDatum": "NAVD88",
+ "timeZone": "America/Chicago",
+ "utcOffsetJanH": -6.0,
+ "utcOffsetJulH": -5.0,
+ "observesDst": true,
+ "generated": "2026-12-08T16:07Z",
+ "sources": {
+  "location": {
+   "name": "US Census Geocoder",
+   "url": "https://geocoding.geo.census.gov/",
+   "license": "public domain",
+   "benchmark": "Public_AR_Current",
+   "matchCount": 1,
+   "tigerLineId": "35012570",
+   "streetSide": "L",
+   "method": "TIGER address-range interpolation along the street centreline (no numeric accuracy is published; typically 10-50 m from the building)"
+  },
+  "elevation": {
+   "name": "USGS Elevation Point Query Service (3DEP)",
+   "url": "https://epqs.nationalmap.gov/",
+   "license": "public domain",
+   "resolutionM": 1,
+   "acquired": "11/2/2020",
+   "datum": "NAVD88"
+  },
+  "timeZone": {
+   "name": "IANA tz database",
+   "how": "fixed table; Dakotas: split at -100.4 deg"
+  }
+ },
+ "matchedAddress": "1601 S DISCOVERY AVE, SIOUX FALLS, SD, 57106",
+ "crossCheck": {
+  "against": "site.json (surveyed model origin: City of Sioux Falls footprint, 3DEP lidar)",
+  "siteLat": 43.531314,
+  "siteLon": -96.822897,
+  "siteElevationM": 457.792,
+  "geocoderToSiteM": 28.4,
+  "epqsAtSiteOriginM": 458.14,
+  "elevationEpqsMinusSiteM": 0.35,
+  "elevationGeocodePointMinusSiteM": -0.46,
+  "modelHeadingDeg": 0.321,
+  "modelTrueNorth": true,
+  "sunDirectionShiftDegMax": 0.00026,
+  "verdict": "ok: geocoder point is 28 m from the surveyed origin, which moves the sun by at most 0.0003 deg"
+ }
+}
