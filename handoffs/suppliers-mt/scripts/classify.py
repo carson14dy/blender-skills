@@ -68,8 +68,20 @@ def main():
                 k = kinds(v)
                 own = {'supplier-page', 'supplier-catalogue'} & k
                 basis['own page' if own else 'manufacturer locator' if 'manufacturer-locator' in k else 'other'] += 1
+        # how well the roofing "yes" answers are backed: store page > chain catalogue > search snippet only
+        ev = [e for c in ROOFING for e in (r.get('categories', {}).get(c, {}).get('evidence') or [])
+              if yes(r['categories'][c].get('status'))]
+        if any(e.get('scope') == 'store' and e.get('kind') in ('supplier-page', 'supplier-catalogue', 'manufacturer-locator') for e in ev):
+            conf = 'store page'
+        elif any(e.get('kind') in ('supplier-page', 'supplier-catalogue', 'manufacturer-locator') for e in ev):
+            conf = 'chain catalogue'
+        elif ev:
+            conf = 'search snippet or directory only'
+        else:
+            conf = 'none'
         rec = dict(s)
         rec.pop('tier', None)
+        rec['classConfidence'] = conf
         rec['class'] = cls
         rec['classBasis'] = dict(basis)
         rec['missingForTotal'] = miss if cls != 'total' else []

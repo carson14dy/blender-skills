@@ -1,0 +1,184 @@
+{
+ "slug": "anaconda-building-center",
+ "name": "Anaconda Building Center",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "siding",
+    "molding"
+   ],
+   "missing": [
+    "gutters",
+    "soffit/fascia",
+    "skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [
+    "Milwaukee, Metabo tools"
+   ],
+   "missing": [
+    "delivery",
+    "roofing tools/safety",
+    "boom truck"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.anacondabuilding.com/specialties",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "(c) 2021",
+     "fetched": "2026-12-08",
+     "note": "Specialties: saws, siding, windows, doors, molding, insulation, Trex decking, Cinch handrails, lumber, paint; no roofing named."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "supplier-page": 1
+ },
+ "notes": "Tiny Wix-style site (c) 2021 with no roofing listing. Sister store of Don's Home Center under Goodworks Evergreen (per Don's about page) but a shared catalogue is not proven, so Don's roofing list is not applied. Not found in BBB building-materials search.",
+ "sourcesTried": [
+  "https://www.anacondabuilding.com/ (200)",
+  "https://www.anacondabuilding.com/specialties (200)",
+  "https://www.anacondabuilding.com/about (200)",
+  "WebSearch (nothing found)"
+ ]
+}

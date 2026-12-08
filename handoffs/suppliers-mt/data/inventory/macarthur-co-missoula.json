@@ -1,0 +1,265 @@
+{
+ "slug": "macarthur-co-missoula",
+ "name": "MacArthur Co. – Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Shingle Asphalt 3-Tab / Standard Laminate / Mid / Heavy / Luxury (category names, no brands)",
+    "Shingle Hip & Ridge",
+    "Shingle Starter Strip",
+    "Composite shingle/shake/slate",
+    "clay & slate tile"
+   ],
+   "missing": [
+    "shingle brands/lines not published"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/residential-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Online catalogue category tree (corporate, not branch stock)",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.macarthurco.com/locations/missoula-mt",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Missoula branch: wholesale low+steep slope roofing; services: Boom/Conveyor Delivery, Semi Delivery MT/ID, Rooftop Delivery for Steep Slope Roofing; Residential Roofing listed as popular product; 7-4 M-F",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "Synthetic Light",
+    "Asphalt 15# and 30# felt",
+    "Ice & Water Shield (standard and Hi-Temp)",
+    "Rosin / kraft slip sheet"
+   ],
+   "missing": [
+    "brands not published"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/residential-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Steep Slope Underlayments categories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "Drip edge aluminum & steel",
+    "Step flashing & tins",
+    "W valley",
+    "Roof-to-wall flashing",
+    "Pipe flashings (aluminum, steel, plastic, lead, split boot)",
+    "Chimney flashing kits"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/residential-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Steep Slope Metal Edge and Pipe Flashings categories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "Roofing ridge vent",
+    "Eave vents",
+    "Turbine vents",
+    "Power vents",
+    "Plastic & metal exhaust vents"
+   ],
+   "missing": [
+    "box vent not named as such (exhaust vents listed)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/residential-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Steep Slope Venting categories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Coil nails",
+    "Plastic and metal cap nails",
+    "Roofing staples",
+    "Caulking (elastomeric, hybrid, polymer, silicone, urethane)",
+    "Roofing flashing cement"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/residential-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Steep Slope Fasteners",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.macarthurco.com/building-products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Sealants; BUR flashing cement in commercial-roofing",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Metal roof panel (exposed fastener)",
+    "Standing seam metal roof",
+    "Colored steel sheets",
+    "Metal screws & clips",
+    "snow stops",
+    "gravel stop edge"
+   ],
+   "missing": [
+    "panel makers not published; commercial-oriented"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/commercial-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal Roof Systems categories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "TPO",
+    "EPDM",
+    "PVC",
+    "Hypalon",
+    "SBS/APP mod-bit cap rolls",
+    "BUR felts/base sheets",
+    "roof coatings (acrylic, silicone, elastomeric)",
+    "polyiso insulation"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/commercial-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Commercial roofing categories",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.macarthurco.com/locations/missoula-mt",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Missoula branch: wholesale low+steep slope roofing; services: Boom/Conveyor Delivery, Semi Delivery MT/ID, Rooftop Delivery for Steep Slope Roofing; Residential Roofing listed as popular product; 7-4 M-F",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Siding trim/gutter/soffit category",
+    "Vinyl, steel/aluminum, fiber-cement siding categories",
+    "Windows & skylights category"
+   ],
+   "missing": [
+    "gutter profiles/brands not published; chain catalogue only"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/building-products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Siding & Decking and Windows, Skylights & Doors categories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Roofing hand tools",
+    "shingle remover/tear-off tools",
+    "nail guns",
+    "fall protection & safety",
+    "delivery: boom/conveyor, semi throughout MT and ID, rooftop delivery for steep slope"
+   ],
+   "missing": [
+    "no delivery radius or price published"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.macarthurco.com/locations/missoula-mt",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Missoula branch: wholesale low+steep slope roofing; services: Boom/Conveyor Delivery, Semi Delivery MT/ID, Rooftop Delivery for Steep Slope Roofing; Residential Roofing listed as popular product; 7-4 M-F",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.macarthurco.com/residential-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Steep Slope Roof Accessories: safety, hand tools",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "yes",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "yes"
+ },
+ "notes": "Seven flags rest on the corporate online catalogue category tree (no brand or stock data), plus the branch page naming steep slope rooftop delivery; branch stock not independently confirmed. Manufacturer locators not useful (contractor-only). Branch address and phone match input.",
+ "sourcesTried": [
+  "https://www.macarthurco.com/locations/missoula-mt 200",
+  "https://www.macarthurco.com/residential-roofing 200 (JS list; nav tree read)",
+  "https://www.macarthurco.com/commercial-roofing 200",
+  "https://www.macarthurco.com/building-products 200",
+  "WebSearch MacArthur Missoula brands: no brand evidence"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "total",
+ "missingForTotal": [],
+ "basis": {
+  "supplier-catalogue": 10,
+  "supplier-page": 3
+ }
+}

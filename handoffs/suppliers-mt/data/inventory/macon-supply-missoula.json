@@ -1,0 +1,288 @@
+{
+ "slug": "macon-supply-missoula",
+ "name": "MaCon Supply - Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "shingles (category)",
+    "GAF",
+    "IKO",
+    "Malarkey",
+    "Owens Corning",
+    "Decra metal shingles"
+   ],
+   "missing": [
+    "lines not named",
+    "ridge caps",
+    "starter strip"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [
+    "waterproofing membranes (category)"
+   ],
+   "missing": [
+    "synthetic",
+    "felt",
+    "ice & water not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [
+    "sheet metal (category)"
+   ],
+   "missing": [
+    "drip edge",
+    "step flashing",
+    "valley",
+    "pipe boots not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "all vent types"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "roofing fasteners",
+    "OMG Fasteners",
+    "Geocel",
+    "Tremco",
+    "Titebond sealants"
+   ],
+   "missing": [
+    "roof cement",
+    "specific nails"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal roofing (category)",
+    "Fabral",
+    "Decra"
+   ],
+   "missing": [
+    "trim/screws not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "EPDM",
+    "Evalon PVC",
+    "single-ply",
+    "Hypalon",
+    "roof coatings",
+    "Mule-Hide",
+    "Gen Flex"
+   ],
+   "missing": [
+    "TPO",
+    "mod-bit",
+    "roll roofing not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "skylights",
+    "Skylites",
+    "Skyline"
+   ],
+   "missing": [
+    "gutters",
+    "siding",
+    "soffit/fascia"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "safety harnesses (roofing category)",
+    "pickup and delivery (no radius)",
+    "snow tarps"
+   ],
+   "missing": [
+    "boom truck",
+    "roofing hand tools"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/snow-tarps-missoula-mt",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "'Concrete and roofing supplies across Montana ... pickup or delivery'; snow tarps."
+    },
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "yes"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents"
+ ],
+ "basis": {
+  "supplier-catalogue": 2,
+  "supplier-page": 1
+ },
+ "notes": "Contractor supply (concrete, forming, commercial roofing). Roofing evidence is company-wide (chain scope), while the Missoula branch page and nav list only concrete chemicals, so Missoula stock is unconfirmed. Mostly commercial and low-slope; shingles are only a category name.",
+ "sourcesTried": [
+  "https://www.maconsupply.net/missoula (200)",
+  "https://www.maconsupply.net/products (200)",
+  "https://www.maconsupply.net/manufacturers (200)",
+  "https://www.maconsupply.net/line-card (200, no content)",
+  "https://www.maconsupply.net/snow-tarps-missoula-mt (200)",
+  "WebSearch (superpages, bbb snippets)"
+ ]
+}

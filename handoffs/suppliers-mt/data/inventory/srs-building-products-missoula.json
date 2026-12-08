@@ -1,0 +1,279 @@
+{
+ "slug": "srs-building-products-missoula",
+ "name": "SRS Building Products – Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Asphalt Shingles (store category)",
+    "Cedar Shakes",
+    "brands on chain list: GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, TAMKO"
+   ],
+   "missing": [
+    "hip/ridge and starter not named; branch-stocked brands unknown"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no underlayment/ice-water item on branch page; chain list names makers (GMC, Epilay, FT Solutions, Henry, Resisto) but not products"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no drip edge/step flashing/boots named; chain list has OMG, Gibraltar, Flashco, Berger, Quality Edge"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "Ventilation Products (store category)",
+    "chain brands Air Vent, Lomanco, Cor-A-Vent, O'Hagin"
+   ],
+   "missing": [
+    "vent types not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [
+    "Coatings & Waterproofing category (store)"
+   ],
+   "missing": [
+    "no nails/cement/sealant item named; chain list has National Nail, OMG, Geocel, Henry"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Metal Roofing (store category)",
+    "chain: Metal Sales, McElroy, Fabral, Decra"
+   ],
+   "missing": [
+    "trim/screws not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Commercial Roofing (store category)",
+    "Coatings & Waterproofing",
+    "chain: Carlisle, Versico, Polyglass, Soprema, GAF"
+   ],
+   "missing": [
+    "TPO/EPDM not itemised for branch"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/products/key-suppliers/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "National key-supplier list (GAF, CertainTeed, Owens Corning, Atlas, IKO, Malarkey, Tamko, Air Vent, Lomanco, Metal Sales, McElroy, OMG, Gibraltar...); not branch-specific",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Gutter Materials",
+    "Siding and Vinyl",
+    "James Hardie Siding",
+    "Skylights",
+    "Shutters",
+    "Windows",
+    "Doors"
+   ],
+   "missing": [
+    "soffit/fascia not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Tools & Equipment (store category)"
+   ],
+   "missing": [
+    "no delivery radius, boom-truck or rooftop loading text found on branch or SRS Delivers page (brand promise only)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2025-07-27",
+     "note": "Branch page: roofing products incl. asphalt shingles, metal roofing, ventilation, gutter materials, siding, skylights, coatings, commercial, tools & equipment",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.srsdistribution.com/en/about/srs-delivers/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Marketing text only; no truck or radius details",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "yes",
+  "nailsFasteners": "unclear"
+ },
+ "notes": "Branch page (updated 2025-07-27) matches address/phone/hours. A web search could not tie 4480 Expressway to SRS (a directory shows R & S Supply there); the SRS page is authoritative. Brand/stock detail is chain level only.",
+ "sourcesTried": [
+  "https://www.srsdistribution.com/en/markets/our-brands/srs-building-products/srs-building-products---missoula/ 200",
+  "https://www.srsdistribution.com/en/products/key-suppliers/ 200",
+  "https://www.srsdistribution.com/en/products/ 200",
+  "https://www.srsdistribution.com/en/about/srs-delivers/ 200",
+  "WebSearch SRS Missoula brands: nothing branch-specific"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "dripEdgeFlashing",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "supplier-page": 10,
+  "supplier-catalogue": 7
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "slug": "wbc-evergreen-kalispell",
+ "name": "Western Building Center – Evergreen (Kalispell)",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Pabco shingles (per-job order)",
+    "CertainTeed shingles (per-job order)",
+    "metal roofing (per-job order)"
+   ],
+   "missing": [
+    "not stocked at this store; ridge caps/starter availability at store unclear"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain stocks these but store page says roofing is not stocked here; store availability not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain stocks these but store page says roofing is not stocked here; store availability not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain stocks these but store page says roofing is not stocked here; store availability not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain stocks these but store page says roofing is not stocked here; store availability not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain stocks these but store page says roofing is not stocked here; store availability not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain stocks these but store page says roofing is not stocked here; store availability not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal roofing (ordered)"
+   ],
+   "missing": [
+    "panel brands for this store not stated; chain brands Metal Sales, Fabral, Epic Steel"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "take-offs from plans, contractor pricing",
+    "boom truck delivery 30 ft reach",
+    "chain local delivery $35"
+   ],
+   "missing": [
+    "delivery radius not published",
+    "tools stocked at store not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/evergreen/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: metal roofing and shingles ordered per job, not stocked; Pabco and CertainTeed shingles; boom trucks 30 ft"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/services/delivery/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Local delivery $35; boom trucks up to 30 ft reach; Moffett trucks; some exclusions"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "store does not stock roofing; everything is special order",
+  "ridge caps, underlayment, ice&water, drip edge, vents, nails not confirmed for this store"
+ ],
+ "basis": {
+  "supplier-page": 3
+ },
+ "notes": "Store page says metal roofing and shingles are ordered per job, not stocked (Pabco, CertainTeed); has boom trucks.",
+ "sourcesTried": [
+  "https://www.westernbuildingcenter.com/products/roofing/ 200",
+  "https://www.westernbuildingcenter.com/locations/evergreen/roofing/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-flashings/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-roofing-felt-underlayment/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-rolled-valley/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-screws/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-raingutter-metal-white-gutter-lumber/ 200",
+  "https://www.westernbuildingcenter.com/products/tools/ 200",
+  "https://www.westernbuildingcenter.com/services/delivery/ 200",
+  "WebSearch GAF/OC contractor pages only (no dealer listing found)"
+ ]
+}

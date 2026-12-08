@@ -1,0 +1,262 @@
+{
+ "slug": "murdochs-helena",
+ "name": "Murdoch's Ranch & Home Supply – Helena",
+ "categories": {
+  "steepSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "asphalt shingles",
+    "hip/ridge caps",
+    "starter strip"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "39,944 product URLs; none for shingles, ridge caps or starter strip",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "Top departments: clothing, lawn-garden, pets-livestock, sporting, tools-hardware; no building-materials/roofing department",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/stores/helena/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store page: hours and features (gun counter/propane/garden center); no roofing department listed",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "synthetic",
+    "felt",
+    "ice & water shield"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "No underlayment/felt/ice-water product in catalogue sitemap",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "drip edge",
+    "step flashing",
+    "valley metal",
+    "pipe boots"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "Only generic Hillman sheet metal/metal stock; no roofing flashing",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "ridge vent",
+    "box vent",
+    "turbine",
+    "soffit vent"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "Only Camco RV roof vent kit; no building roof vents",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "DeWalt 1-1/4 in coil roofing nail DWCR3DGAL",
+    "Big Timber 10x1 and 10x1-1/2 metal roofing screws",
+    "Hillman Power Pro self-drilling roofing screws (barn red, green, white, silver, brown)",
+    "Sashco Through the Roof clear roof leak sealer",
+    "DAP/Lexel/Gorilla caulks and silicone sealants"
+   ],
+   "missing": [
+    "roof cement",
+    "cap nails",
+    "bulk roofing nail boxes"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "Roofing nail, screws and sealant product URLs in fasteners and caulk-sealants categories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Metal roofing screws (Big Timber, Hillman Power Pro)"
+   ],
+   "missing": [
+    "metal roofing panels",
+    "trim",
+    "closures"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "Only screws; sheet-metal category is flat Hillman Steelworks sheet stock, not panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "TPO",
+    "EPDM",
+    "mod-bit",
+    "roll roofing",
+    "roof coatings"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "No low-slope membrane, roll roofing or roof coating product (EPDM only as tarp straps)",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "gutters and downspouts",
+    "siding",
+    "soffit/fascia",
+    "skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "Only RV gutter spouts and Stihl blower gutter kit",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "DeWalt DCN45RNB and Milwaukee 2909-20 coil roofing nailers",
+    "aviation snips",
+    "nail pullers and pry bars",
+    "hard hats",
+    "knee pads",
+    "Louisville/Werner ladders",
+    "Razor-Back asphalt tar rake"
+   ],
+   "missing": [
+    "fall-protection harness (none found)",
+    "published delivery radius or price",
+    "rooftop/boom-truck loading"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "note": "Tool, safety and ladder categories listed",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Site notes online order and delivery cutoff for Christmas only; no local delivery radius published",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/stores/helena/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store page: hours and features (gun counter/propane/garden center); no roofing department listed",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "no",
+  "ridgeCaps": "no",
+  "underlayment": "no",
+  "iceWater": "no",
+  "dripEdgeFlashing": "no",
+  "vents": "no",
+  "nailsFasteners": "yes"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water",
+  "drip edge/flashing",
+  "roof vents"
+ ],
+ "basis": {
+  "supplier-catalogue": 8,
+  "supplier-page": 2
+ },
+ "notes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock.",
+ "sourcesTried": [
+  "https://www.murdochs.com/stores/helena/",
+  "https://www.murdochs.com/",
+  "https://www.murdochs.com/catalog-sitemap.xml",
+  "https://www.murdochs.com/cms-sitemap.xml",
+  "https://www.murdochs.com/robots.txt",
+  "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/"
+ ]
+}

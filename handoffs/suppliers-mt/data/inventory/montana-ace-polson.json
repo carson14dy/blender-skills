@@ -1,0 +1,147 @@
+{
+ "slug": "montana-ace-polson",
+ "name": "Montana Ace – Polson",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "asphalt shingles",
+    "ridge caps",
+    "starter strip"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.montanaace.com/building-supplies",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Building Supplies page lists concrete, cement, masonry, gates/fences, insulation, ladders, tarps, weather stripping 'and more'; no roofing named. Page undated (site (c) 2020)."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [
+    "generic nails, screws, staples (not roofing-specific)"
+   ],
+   "missing": [
+    "roofing/coil/cap nails",
+    "roof cement",
+    "sealants"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.montanaace.com/hardware",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Hardware page lists nuts, bolts, screws, nails, anchors, staples, fasteners; generic, no roofing nails named."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "gutters",
+    "siding",
+    "soffit/fascia",
+    "skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.montanaace.com/building-supplies",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Building Supplies page lists concrete, cement, masonry, gates/fences, insulation, ladders, tarps, weather stripping 'and more'; no roofing named. Page undated (site (c) 2020)."
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [
+    "ladders",
+    "tarps"
+   ],
+   "missing": [
+    "roofing tools",
+    "delivery",
+    "boom truck"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.montanaace.com/in-store-services",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "In-store services list has no delivery or roofing services."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "dripEdgeFlashing",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "supplier-page": 3
+ },
+ "notes": "Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only.",
+ "sourcesTried": [
+  "https://www.montanaace.com/ (200)",
+  "https://www.montanaace.com/building-supplies (200)",
+  "https://www.montanaace.com/hardware (200)",
+  "https://www.montanaace.com/departments (200)",
+  "https://www.montanaace.com/in-store-services (200)",
+  "https://www.montanaace.com/missoula-trempers (200)",
+  "https://www.acehardware.com/store-details/10848 (403 Cloudflare)"
+ ]
+}

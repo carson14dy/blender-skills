@@ -1,0 +1,299 @@
+{
+ "slug": "macon-supply-kalispell",
+ "name": "MaCon Supply - Kalispell",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Shingles (category)",
+    "GAF",
+    "Owens Corning",
+    "Malarkey",
+    "IKO"
+   ],
+   "missing": [
+    "specific shingle lines",
+    "ridge caps",
+    "starter"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Authorized distributor brand list"
+    },
+    {
+     "url": "https://www.maconsupply.net/kalispell",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Kalispell page describes concrete/forming supplies; no store-specific roofing page found"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "synthetic/felt/ice & water not itemised (Protecto Wrap, window and door wrap are wall products)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [
+    "Sheet metal (roofing category, unspecified)"
+   ],
+   "missing": [
+    "drip edge",
+    "step flashing",
+    "valley",
+    "pipe boots"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "ridge/box/turbine/soffit vents"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Roofing fasteners (category)",
+    "OMG Fasteners brand",
+    "Geocel and Tremco sealants",
+    "roof coatings"
+   ],
+   "missing": [
+    "roofing nails/cap nails specifically",
+    "roof cement"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Authorized distributor brand list"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Metal roofing (category)",
+    "Decra metal shingles",
+    "Fabral metal"
+   ],
+   "missing": [
+    "panel profiles",
+    "trim",
+    "screws"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Authorized distributor brand list"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "EPDM",
+    "Evaloy PVC",
+    "single-ply",
+    "Hypalon",
+    "IKO InnoviTPO (TPO)",
+    "Mule-Hide",
+    "Duro-Last",
+    "Gen Flex",
+    "polyiso",
+    "roof coatings",
+    "waterproofing membranes"
+   ],
+   "missing": [
+    "mod-bit",
+    "roll roofing"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Authorized distributor brand list"
+    },
+    {
+     "url": "https://www.maconsupply.net/press-release",
+     "kind": "news",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "'MaCon Supply Roofing Division' adds IKO Commercial InnoviTPO (undated)"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Skylights (category)",
+    "Skylites and Skyline brands",
+    "roof drains",
+    "roof hatches"
+   ],
+   "missing": [
+    "gutters",
+    "siding",
+    "soffit/fascia"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Authorized distributor brand list"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Roof safety harnesses",
+    "Hilti tools distributor",
+    "Snow tarps"
+   ],
+   "missing": [
+    "delivery radius/equipment (not read)",
+    "boom-truck loading"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company products page: Commercial Roofing list"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge caps",
+  "underlayment",
+  "ice & water",
+  "drip edge/flashing",
+  "vents",
+  "roofing nails (only 'roofing fasteners' category)"
+ ],
+ "basis": {
+  "supplier-catalogue": 3,
+  "supplier-page": 1,
+  "news": 1
+ },
+ "notes": "Concrete-focused branch page, but company products/line card are commercial-roofing heavy (low-slope, metal, shingles). Roofing items are company-wide; which branch stocks them is not published. Missoula branch is a separate supplier record.",
+ "sourcesTried": [
+  "https://www.maconsupply.net/kalispell 200",
+  "https://www.maconsupply.net/products 200",
+  "https://www.maconsupply.net/manufacturers 200",
+  "https://www.maconsupply.net/line-card 200 (PDF button only)",
+  "https://www.maconsupply.net/locations 200",
+  "https://www.maconsupply.net/press-release 200",
+  "https://www.roofingcontractor.com/directories/2169-roofing-resource/listing/13514-macon-supply-inc-kalispell-mt 404"
+ ]
+}

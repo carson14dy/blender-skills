@@ -27,7 +27,7 @@ const fs = require('fs'), path = require('path');
       const dark = s.logoBackground === 'dark';
       const img = s.logo ? `<img src="data:${s.logo.endsWith('.svg') ? 'image/svg+xml' : s.logo.endsWith('.jpg') ? 'image/jpeg' : 'image/png'};base64,${fs.readFileSync(path.join(dir, path.basename(s.logo))).toString('base64')}">`
         : `<div class=tile>${s.name[0]}</div>`;
-      return `<div class=c><div class="l ${dark ? 'dark' : ''}">${img}</div><div class=n>${s.name}</div><div class=m>${s.city} · ${s.type} · ${s.tier}</div></div>`;
+      return `<div class=c><div class="l ${dark ? 'dark' : ''}">${img}</div><div class=n>${s.name}</div><div class=m>${s.city} · ${s.type} · ${s.class || s.tier}</div></div>`;
     }).join('');
     const html = `<html><body style="margin:0;font:12px system-ui;background:#f4f4f2"><div style="padding:14px 18px;font:600 16px system-ui">Supplier logos: ${data.suppliers.length} suppliers, ${rows.length} with a logo</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 18px 18px">${cards}</div>
 <style>.c{background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px}.l{height:70px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#fff}.l.dark{background:#2b2b2b}.l img{max-width:150px;max-height:62px}.tile{width:52px;height:52px;border-radius:10px;background:#c9c4b8;color:#fff;font:700 26px/52px system-ui;text-align:center}.n{font-weight:600;margin-top:6px}.m{color:#666;font-size:10.5px}</style></body></html>`;

@@ -1,0 +1,246 @@
+{
+ "slug": "badger-building-center-kalispell",
+ "name": "Badger Building Center – Kalispell",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Pabco Premier composition shingles"
+   ],
+   "missing": [
+    "hip/ridge caps, starter not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/composition-roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Full line of Pabco Premier shingles, 13 colors; 'all accessories, tools and hardware needed'"
+    },
+    {
+     "url": "https://badgerbuilding.com/kalispell-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Kalispell store page: departments Roofing (Metal, Composition), Hardware, Siding; 'if we don't have it in stock we can order it'"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no roof underlayment or ice & water named (Insulation & House Wrap category only)"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/kalispell-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Kalispell store page: departments Roofing (Metal, Composition), Hardware, Siding; 'if we don't have it in stock we can order it'"
+    },
+    {
+     "url": "https://badgerbuilding.com/composition-roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Full line of Pabco Premier shingles, 13 colors; 'all accessories, tools and hardware needed'"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "none named"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/kalispell-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Kalispell store page: departments Roofing (Metal, Composition), Hardware, Siding; 'if we don't have it in stock we can order it'"
+    },
+    {
+     "url": "https://badgerbuilding.com/metal-roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Full line of Fabral metal wall and roofing; 40-yr warranty, 13 colors"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "'Vents' tile on hardware page, not tied to roofing"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/hardware",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Hardware tiles: screws, nails, caulk, stain & sealer, safety, vents, tools (general, not roofing-specific)"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "generic nails, screws, caulk on hardware page; roofing nails and roof cement not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/hardware",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Hardware tiles: screws, nails, caulk, stain & sealer, safety, vents, tools (general, not roofing-specific)"
+    },
+    {
+     "url": "https://badgerbuilding.com/composition-roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Full line of Pabco Premier shingles, 13 colors; 'all accessories, tools and hardware needed'"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Fabral metal roofing and wall panels",
+    "Metal Sales (vendor list)"
+   ],
+   "missing": [
+    "trim and screws not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/metal-roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Full line of Fabral metal wall and roofing; 40-yr warranty, 13 colors"
+    },
+    {
+     "url": "https://badgerbuilding.com/vendors",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Vendor links incl. Fabral, Metal Sales, rsgroof.com, James Hardie, LP-type siding makers"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "none named; roofing category lists only Metal and Composition"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/kalispell-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Kalispell store page: departments Roofing (Metal, Composition), Hardware, Siding; 'if we don't have it in stock we can order it'"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "LP lap siding",
+    "fiber cement siding",
+    "vinyl & metal siding"
+   ],
+   "missing": [
+    "gutters, soffit/fascia, skylights not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/kalispell-montana",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Kalispell store page: departments Roofing (Metal, Composition), Hardware, Siding; 'if we don't have it in stock we can order it'"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "tools and safety (hardware page)",
+    "delivery to western Montana and Flathead Valley (company-wide)"
+   ],
+   "missing": [
+    "delivery radius, equipment, price not published",
+    "boom/rooftop loading not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://badgerbuilding.com/hardware",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Hardware tiles: screws, nails, caulk, stain & sealer, safety, vents, tools (general, not roofing-specific)"
+    },
+    {
+     "url": "https://badgerbuilding.com/about-us",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2024",
+     "fetched": "2026-12-08",
+     "note": "Serves and delivers to northern Idaho, western Montana, Flathead Valley, eastern Washington; no radius or price"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "underlayment, ice&water, drip edge/flashing, vents, ridge caps, roofing nails all unconfirmed"
+ ],
+ "basis": {
+  "supplier-page": 6
+ },
+ "notes": "Roofing is limited to Pabco shingles and Fabral metal; site pages carry 2024 copyright. Based in Idaho, Kalispell is its only Montana store.",
+ "sourcesTried": [
+  "https://badgerbuilding.com/kalispell-montana 200",
+  "https://badgerbuilding.com/composition-roofing 200",
+  "https://badgerbuilding.com/metal-roofing 200",
+  "https://badgerbuilding.com/vendors 200",
+  "https://badgerbuilding.com/hardware 200",
+  "https://badgerbuilding.com/about-us 200"
+ ]
+}

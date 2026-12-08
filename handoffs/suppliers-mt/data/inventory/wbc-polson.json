@@ -1,0 +1,332 @@
+{
+ "slug": "wbc-polson",
+ "name": "Western Building Center – Polson",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Timberline HDZ",
+    "CertainTeed Landmark",
+    "Pabco Premier laminated",
+    "Pabco Shadow Cap hip & ridge",
+    "GAF TimberTex hip & ridge",
+    "GAF ProStart starter",
+    "Pabco Universal Starter"
+   ],
+   "missing": [
+    "Owens Corning product line not seen in catalogue (brand listed only)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/polson/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: carries metal roofing and full line of residential shingles; boom truck 30 ft; take-offs; says ask store what is in stock"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Catalogue guides: GAF Timberline HDZ, ProStart starter, TimberTex hip&ridge, WeatherWatch, Tiger Paw, DeckArmor; Pabco shingles/Shadow Cap/starter; CertainTeed Landmark; Fabral, Epic Steel, Metal Sales, Taylor metal; DaVinci; GAF Ruberoid torch, GafGlas base"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Tiger Paw synthetic",
+    "GAF DeckArmor",
+    "15# and 30# felt",
+    "Malarkey ice & water",
+    "Shark HT ice & water",
+    "Titan PSU-30 HT",
+    "GAF WeatherWatch",
+    "Grip Rite High-Temp ice & water"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-roofing-felt-underlayment/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Carries 15# felt (4sq) and 30# felt (2sq); ice&water: Malarkey 2sq, Shark HT 5sq, Titan PSU-30 HT"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Catalogue guides: GAF Timberline HDZ, ProStart starter, TimberTex hip&ridge, WeatherWatch, Tiger Paw, DeckArmor; Pabco shingles/Shadow Cap/starter; CertainTeed Landmark; Fabral, Epic Steel, Metal Sales, Taylor metal; DaVinci; GAF Ruberoid torch, GafGlas base"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/polson/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: carries metal roofing and full line of residential shingles; boom truck 30 ft; take-offs; says ask store what is in stock"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "drip edge (D-flashing 10ft 28ga)",
+    "step flashing 4x4x12/14",
+    "rolled valley",
+    "gutter apron",
+    "Z-flashing"
+   ],
+   "missing": [
+    "pipe boots/jacks described in guide but stock not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-flashings/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Stocks D-flashing drip edge 10ft 28ga, step flashing 4x4x12/14, gutter apron, Z-flashing; guide also covers valley and pipe boots"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-rolled-valley/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Stocks rolled valley/roll flashing galv, aluminum, brown, black/gray"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "ridge vents",
+    "soffit vents",
+    "powered attic ventilation (category text)"
+   ],
+   "missing": [
+    "box vents and turbines not named; no vent product pages seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "metal-to-wood roof screws #10/#14",
+    "nails/screws/construction adhesives (general fasteners)"
+   ],
+   "missing": [
+    "roofing coil nails, cap nails, roof cement not specifically confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-screws/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Carries metal-to-wood roof screws #10/#14, 1-2in, painted heads"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/tools/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Tools: Milwaukee, Makita, DeWalt; safety gear incl. fall gear; fasteners nails/screws/adhesives (general)"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Metal Sales",
+    "Fabral Grandrib/Ultra Loc/SSR",
+    "Epic Steel panels and ridge cap",
+    "Taylor Metal Products",
+    "roof screws"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/polson/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: carries metal roofing and full line of residential shingles; boom truck 30 ft; take-offs; says ask store what is in stock"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Catalogue guides: GAF Timberline HDZ, ProStart starter, TimberTex hip&ridge, WeatherWatch, Tiger Paw, DeckArmor; Pabco shingles/Shadow Cap/starter; CertainTeed Landmark; Fabral, Epic Steel, Metal Sales, Taylor metal; DaVinci; GAF Ruberoid torch, GafGlas base"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-screws/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Carries metal-to-wood roof screws #10/#14, 1-2in, painted heads"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Ruberoid torch mod-bit",
+    "GAF GafGlas base sheet"
+   ],
+   "missing": [
+    "TPO, EPDM, roll roofing, coatings not seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Catalogue guides: GAF Timberline HDZ, ProStart starter, TimberTex hip&ridge, WeatherWatch, Tiger Paw, DeckArmor; Pabco shingles/Shadow Cap/starter; CertainTeed Landmark; Fabral, Epic Steel, Metal Sales, Taylor metal; DaVinci; GAF Ruberoid torch, GafGlas base"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "white aluminum K-style gutters, hangers, downspout parts",
+    "siding (nav category)",
+    "DaVinci composite shake/slate"
+   ],
+   "missing": [
+    "soffit/fascia and skylights not confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/browse/roofing/commodity-raingutter-metal-white-gutter-lumber/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "White aluminum K-style 5in gutters, hangers, downspout parts"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Roofing hub: brands GAF, Owens Corning, Metal Sales, CertainTeed; categories shingles, underlayment, ventilation, flashing, gutters; boom trucks 30 ft; take-offs"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Milwaukee/Makita/DeWalt tools; safety incl. fall gear",
+    "delivery $35 local, scheduled; boom trucks 30 ft (store page confirms)",
+    "take-offs, House Account 30-day terms"
+   ],
+   "missing": [
+    "delivery radius not published",
+    "rooftop placement beyond 30 ft boom reach not stated"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.westernbuildingcenter.com/services/delivery/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Local delivery $35; boom trucks up to 30 ft reach; Moffett trucks; some exclusions"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/products/tools/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Tools: Milwaukee, Makita, DeWalt; safety gear incl. fall gear; fasteners nails/screws/adhesives (general)"
+    },
+    {
+     "url": "https://www.westernbuildingcenter.com/locations/polson/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2026",
+     "fetched": "2026-12-08",
+     "note": "Store roofing page: carries metal roofing and full line of residential shingles; boom truck 30 ft; take-offs; says ask store what is in stock"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "yes",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "roofing nails/coil/cap nails not confirmed (screws and general fasteners only)",
+  "vent products named only as category text; store stock not itemised"
+ ],
+ "basis": {
+  "supplier-page": 4,
+  "supplier-catalogue": 6
+ },
+ "notes": "Chain catalogue is rich; store page says carries metal and shingles but 'ask what is in stock'. Only gap for total is roofing nails.",
+ "sourcesTried": [
+  "https://www.westernbuildingcenter.com/products/roofing/ 200",
+  "https://www.westernbuildingcenter.com/locations/polson/roofing/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-flashings/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-roofing-felt-underlayment/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-rolled-valley/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-screws/ 200",
+  "https://www.westernbuildingcenter.com/browse/roofing/commodity-raingutter-metal-white-gutter-lumber/ 200",
+  "https://www.westernbuildingcenter.com/products/tools/ 200",
+  "https://www.westernbuildingcenter.com/services/delivery/ 200",
+  "WebSearch GAF/OC contractor pages only (no dealer listing found)"
+ ]
+}

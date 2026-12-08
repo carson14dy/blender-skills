@@ -1,0 +1,275 @@
+{
+ "slug": "convoy-supply-helena",
+ "name": "Convoy Supply – Helena",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "GAF",
+    "CertainTeed",
+    "Malarkey (store, 2018)",
+    "chain page: asphalt shingles, metal, cedar, composite"
+   ],
+   "missing": [
+    "hip/ridge, starter not itemised; commercial focus"
+   ],
+   "evidence": [
+    {
+     "url": "https://rooferscoffeeshop.com/post/convoy-supply-arrives-pasco-helena",
+     "kind": "news",
+     "scope": "store",
+     "pageDate": "2018-06-11",
+     "note": "Helena branch opened at 3000 Bozeman Ave (first in Montana); brands GAF, CertainTeed, Malarkey, James Hardie, Westech/Homeland fencing; trucks serve MT, ID, WY, UT, SD, ND",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing/steep-slope",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Steep slope categories with manufacturer links only",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/our-suppliers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain page has underlayment providers (Interwrap, Fortifiber) as logos; nothing branch specific"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing-overview/accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Accessories: flashings, underlayment, ventilation, fasteners, sealants, skylights",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/our-suppliers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [
+    "'Flashings are made to your specifications' (chain)"
+   ],
+   "missing": [
+    "no drip edge/step flashing/boots named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing-overview/accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Flashings made to spec",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [
+    "chain: Air Vent, Lomanco, Quarrix supplier links"
+   ],
+   "missing": [
+    "branch stock not confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.convoy-supply.com/our-products/our-suppliers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [
+    "chain: TRUFAST, Mule-Hide fasteners/adhesives"
+   ],
+   "missing": [
+    "branch stock not confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.convoy-supply.com/our-products/our-suppliers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [
+    "chain page lists metal roofing makers (Decra, Champion Metal)"
+   ],
+   "missing": [
+    "branch stock not confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing/steep-slope",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal roofing manufacturer links",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "SBS modified, single-ply, BUR, green roof (chain)",
+    "2018: commercial roofing specialist on staff"
+   ],
+   "missing": [
+    "specific branch stock unknown"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing-overview/low-slope",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Low slope categories",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://rooferscoffeeshop.com/post/convoy-supply-arrives-pasco-helena",
+     "kind": "news",
+     "scope": "store",
+     "pageDate": "2018-06-11",
+     "note": "Helena branch opened at 3000 Bozeman Ave (first in Montana); brands GAF, CertainTeed, Malarkey, James Hardie, Westech/Homeland fencing; trucks serve MT, ID, WY, UT, SD, ND",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "James Hardie siding (store, 2018)",
+    "chain: residential siding, skylights (Velux, Columbia)",
+    "fencing (Westech, Homeland)"
+   ],
+   "missing": [
+    "gutters not seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://rooferscoffeeshop.com/post/convoy-supply-arrives-pasco-helena",
+     "kind": "news",
+     "scope": "store",
+     "pageDate": "2018-06-11",
+     "note": "Helena branch opened at 3000 Bozeman Ave (first in Montana); brands GAF, CertainTeed, Malarkey, James Hardie, Westech/Homeland fencing; trucks serve MT, ID, WY, UT, SD, ND",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/our-suppliers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Delivery & Crane Service (chain)",
+    "2018: trucks to MT, ID, WY, UT, SD, ND",
+    "2026 job posts: crane operator, CDL driver (snippet)",
+    "tools: Max, Hitachi, Malco, Werner, AJC (chain)"
+   ],
+   "missing": [
+    "no radius, boom specs or price published; 2018 phone differs from listed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.convoy-supply.com/our-services/delivery-crane-service",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Generic delivery and crane service text",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://rooferscoffeeshop.com/post/convoy-supply-arrives-pasco-helena",
+     "kind": "news",
+     "scope": "store",
+     "pageDate": "2018-06-11",
+     "note": "Helena branch opened at 3000 Bozeman Ave (first in Montana); brands GAF, CertainTeed, Malarkey, James Hardie, Westech/Homeland fencing; trucks serve MT, ID, WY, UT, SD, ND",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.ihireconstruction.com/ppc/dp/24/488585185",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Search result: Convoy Supply Helena MT hiring Class A NCCCO crane operator, CDL delivery driver, customer service (2026); page body not confirmed on fetch",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "notes": "Convoy's locator is a JS map whose JSON handler returned empty, so Helena rests on a 2018 branch-opening post and job-post snippets; no current page confirms the branch is open. Convoy is mainly a commercial and Canadian distributor, and its site never mentions Helena.",
+ "sourcesTried": [
+  "https://www.convoy-supply.com/ 200",
+  "https://www.convoy-supply.com/our-locations?country=usa 200 (map JS; GoogleMapHandler.ashx returned empty)",
+  "https://www.convoy-supply.com/our-products/our-suppliers 200",
+  "https://www.convoy-supply.com/our-services/delivery-crane-service 200",
+  "rooferscoffeeshop.com 2018 post 200",
+  "careerjet.com job page (bot check, blocked)",
+  "tallo.com 200 (no Convoy text)"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "dripEdgeFlashing",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "news": 4,
+  "supplier-catalogue": 10,
+  "supplier-page": 1,
+  "search-snippet": 1
+ }
+}

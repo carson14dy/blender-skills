@@ -1,0 +1,289 @@
+{
+ "slug": "abc-supply-kalispell",
+ "name": "ABC Supply Co. – Kalispell",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Malarkey, Owens Corning, GAF asphalt shingles (store)",
+    "Brava, DaVinci Roofscapes, Decra, F-Wave composite",
+    "Virginia Slate"
+   ],
+   "missing": [
+    "hip/ridge caps and starter not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Partners: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO; 'not available at all locations'",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "'Roofing Accessories' at store; chain underlayment and ice & water partner lists"
+   ],
+   "missing": [
+    "products at this branch not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/underlayment",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Underlayment partners incl. GAF, Owens Corning, TAMKO, Atlas, CertainTeed, ABC Pro Guard 20, Epilay",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ice & water partners incl. Grace, GAF, Owens Corning, CertainTeed, TAMKO, Malarkey, IKO",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "metal roofing accessory brands (OMG, Quality Edge) are chain level; no drip edge/step flashing/boot named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal roofing accessory partners: OMG, Quality Edge, Metal-Era, Berger, Geocel, Nu-Ray",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "chain vent partners (Air Vent, Lomanco, GAF) under store 'Roofing Accessories'"
+   ],
+   "missing": [
+    "vent types not itemised for branch"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/vents",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Vent partners: Air Vent, Lomanco, GAF, CertainTeed, Owens Corning, O'Hagin, Ross",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Caulks/Sealants (store bucket)",
+    "chain: TRUFAST, OMG, GAF fasteners; Henry/APOC cements"
+   ],
+   "missing": [
+    "nails not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Fastener partners: TRUFAST, OMG, GAF, Carlisle, MuleHide, Elevate",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/cements-coatings",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Cements & coatings: APOC, GAF, Henry, Karnak, Mule-Hide, TAMKO, Resisto",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [
+    "Decra metal composite shingles (store)"
+   ],
+   "missing": [
+    "no metal panel category in store feed; chain page lists Metal Sales, McElroy, MBCI but 'not at all locations'"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/steep-slope-roofing/metal-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal roofing partners: Metal Sales, McElroy, MBCI, Fabral, Decra, Sheffield, Union Corrugating",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no low-slope category in store feed; chain page lists single ply, mod-bit, coatings"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/low-slope-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Low slope: single ply, built-up, mod-bit, coating systems, structured metal panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Gutter/Rainware; Cut-To-Length Gutter Coil",
+    "Siding: CertainTeed, Norandex, James Hardie, LP SmartSide, EDCO",
+    "ACM soffit & fascia",
+    "Velux skylights"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Tools & Equipment (bucket)",
+    "Rooftop Delivery",
+    "Two-Man Roof Load",
+    "Next-Day Delivery Available",
+    "Express Pickup",
+    "GAF QuickMeasure",
+    "fleet: knuckleboom/conveyor trucks (chain)"
+   ],
+   "missing": [
+    "no radius or price published"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/services/our-fleet",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Fleet: knuckleboom 24' flatbed (rooftop & ground), 28'/24' flatbed with 36-40' conveyor for rooftop shingle delivery, 103' cable crane; no radius",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "unclear",
+  "vents": "yes",
+  "nailsFasteners": "yes"
+ },
+ "notes": "Best-evidenced ABC branch: the store data feed lists brands and rooftop/two-man load. Ridge caps and drip edge/flashing never named; underlayment, ice & water, vents, fasteners rest on chain partner lists (chain says not all brands at all branches).",
+ "sourcesTried": [
+  "https://www.abcsupply.com/locations/location/?id=1285 200 (JS shell)",
+  "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285 200",
+  "https://www.abcsupply.com/wp-json/abcsupply-api/v1/search-locations 200",
+  "abcsupply.com product and fleet pages 200"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridgeCaps",
+  "dripEdgeFlashing"
+ ],
+ "basis": {
+  "supplier-page": 10,
+  "supplier-catalogue": 9
+ }
+}

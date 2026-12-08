@@ -1,0 +1,171 @@
+{
+ "slug": "massa-home-center",
+ "name": "Massa Home Center",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.lmc.net/News/Massa-Home-Center-Acquires-Two-Idaho-Lumberyards",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2021",
+     "fetched": "2026-12-08",
+     "note": "Trade-news snippet: family-owned, acquired two Idaho lumberyards end of 2020; no roofing detail."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "search-snippet": 1
+ },
+ "notes": "Own site massahomecenter.com answers 202 with an AWS WAF challenge (blocked, not bypassed); searches found only Andersen dealer and news snippets. Large lumber/building centre (acquired two Idaho yards 2020) but roofing not confirmed.",
+ "sourcesTried": [
+  "https://www.massahomecenter.com/ (202 WAF challenge, blocked)",
+  "https://massahomecenter.com/ (202 blocked)",
+  "https://web.archive.org/web/2025/https://www.massahomecenter.com/ (no connection via proxy)",
+  "WebSearch x2 (Andersen dealer page, lmc.net, building-products.com snippets)"
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "slug": "mead-lumber-butte",
+ "name": "Mead Lumber of Butte",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "architectural, dimensional and 3-tab asphalt shingles"
+   ],
+   "missing": [
+    "brands/lines, hip/ridge caps, starter not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    },
+    {
+     "url": "https://meadlumber.com/locations/mead-lumber-of-butte/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Butte store lists Roofing among services; delivery within 90-mile radius; formerly Triple S Building Center, joined Mead April 2022"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "underlayment",
+    "ice & water barriers"
+   ],
+   "missing": [
+    "types/brands not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "flashing (unspecified)"
+   ],
+   "missing": [
+    "drip edge, step flashing, valley, pipe boots not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "ventilation products (unspecified)"
+   ],
+   "missing": [
+    "ridge/box/turbine/soffit not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "fasteners and trim components (unspecified)"
+   ],
+   "missing": [
+    "nails types, roof cement not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal roofing panels"
+   ],
+   "missing": [
+    "profiles, brands, trim, screws not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "none named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "siding & stone category",
+    "windows category"
+   ],
+   "missing": [
+    "gutters, soffit/fascia, skylights not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    },
+    {
+     "url": "https://meadlumber.com/locations/mead-lumber-of-butte/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Butte store lists Roofing among services; delivery within 90-mile radius; formerly Triple S Building Center, joined Mead April 2022"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "tools category",
+    "delivery within 90-mile radius (Butte store)",
+    "boom truck delivery available",
+    "installed services at select locations"
+   ],
+   "missing": [
+    "delivery price not published",
+    "roofing safety gear not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://meadlumber.com/locations/mead-lumber-of-butte/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Butte store lists Roofing among services; delivery within 90-mile radius; formerly Triple S Building Center, joined Mead April 2022"
+    },
+    {
+     "url": "https://meadlumber.com/contractor-services/returns-and-deliveries/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Boom truck delivery service available; job site delivery"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "yes"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge/hip caps and starter not confirmed",
+  "all other flags rest on generic accessory list with no named products"
+ ],
+ "basis": {
+  "supplier-page": 3
+ },
+ "notes": "Roofing text is company-wide, not store-specific, and names no brands. Butte store was Triple S Building Center until April 2022. 90-mile delivery radius covers Missoula only partly (Butte to Missoula is about 120 mi).",
+ "sourcesTried": [
+  "https://meadlumber.com/locations/mead-lumber-of-butte/ 200",
+  "https://meadlumber.com/building-materials/roofing/ 200",
+  "https://meadlumber.com/contractor-services/returns-and-deliveries/ 200"
+ ]
+}

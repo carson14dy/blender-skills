@@ -1,0 +1,258 @@
+{
+ "slug": "bfs-kalispell",
+ "name": "Builders FirstSource – Kalispell Lumber Yard",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "asphalt shingles (brands not named)"
+   ],
+   "missing": [
+    "brands/lines, hip/ridge caps, starter strip not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "felt",
+    "ice and water",
+    "synthetic underlayment"
+   ],
+   "missing": [
+    "brands not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "drip edge",
+    "drip caps",
+    "roof flashing",
+    "roof canals"
+   ],
+   "missing": [
+    "step flashing, valley metal, pipe boots not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "ridge vent",
+    "soffit vent",
+    "gable vent"
+   ],
+   "missing": [
+    "box vent, turbine not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "roofing nails, cap nails, roof cement not seen; Kalispell store lists no hardware category"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal panels and shingles (brands not named)"
+   ],
+   "missing": [
+    "trim and screws not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no TPO/EPDM/mod-bit/roll roofing named on roofing page (residential and commercial mentioned)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Siding & Exterior Building Materials category",
+    "Windows category"
+   ],
+   "missing": [
+    "gutters, soffit/fascia, skylights not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Tools category",
+    "delivery via fleet drivers with scheduling and photo confirmation",
+    "pick-up available"
+   ],
+   "missing": [
+    "delivery radius, price not published",
+    "boom/rooftop loading not stated",
+    "roofing safety gear not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/services/delivery-pickup",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Fleet drivers, scheduling, photo confirmation; no radius, equipment or price; not all services at all locations"
+    },
+    {
+     "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories; no Hardware category listed"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge/hip caps and starter not named",
+  "roofing nails/fasteners not named"
+ ],
+ "basis": {
+  "supplier-page": 3
+ },
+ "notes": "Roofing is listed at this store, but chain text says products vary by location and no brands are named. Kalispell lists fewer categories than other yards.",
+ "sourcesTried": [
+  "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD 200",
+  "https://www.bldr.com/products/roofing 200",
+  "https://www.bldr.com/services/delivery-pickup 200",
+  "https://www.bldr.com/ 200"
+ ]
+}

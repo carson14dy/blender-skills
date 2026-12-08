@@ -1,0 +1,245 @@
+{
+ "slug": "nw-drywall-roofing-kalispell",
+ "name": "Northwest Drywall & Roofing Supply – Kalispell",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "GAF",
+    "TAMKO",
+    "Malarkey",
+    "Owens Corning",
+    "CertainTeed (limited availability)",
+    "Cedar shakes (S&W Forest Products)"
+   ],
+   "missing": [
+    "hip/ridge and starter not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://nw-drywall.com/contact/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store listed: 1105 E Oregon St, Kalispell, Mon-Fri 7am-4pm, 406-752-2644",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "Interwrap",
+    "Gorilla Guard",
+    "Lion Guard (Carlisle)"
+   ],
+   "missing": [
+    "ice & water shield not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [
+    "section titled 'Underlayments, Vents and Flashing' (Benjamin Obdyke listed under cedar)"
+   ],
+   "missing": [
+    "no drip edge, step flashing or boots named"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "Air Vent",
+    "Quarrix",
+    "Duraflo",
+    "Lomanco",
+    "Klauer"
+   ],
+   "missing": [
+    "vent types not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [
+    "roofing nailers only (Max, Bostitch, Hitachi)"
+   ],
+   "missing": [
+    "no nails, cap nails, cement or sealant named"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Metal Sales",
+    "TAMKO Metal Works",
+    "CertainTeed",
+    "Presidio",
+    "Boral",
+    "DaVinci",
+    "Decra",
+    "Symphony"
+   ],
+   "missing": [
+    "trim/screws not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Flintastic",
+    "Genflex",
+    "DensDeck"
+   ],
+   "missing": [
+    "TPO/EPDM brands not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "gutters, siding, soffit/fascia, skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Top-level categories: drywall, roofing, acoustical, steel framing, sound abatement, FRP; no gutters or siding",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Max, Bostitch, Hitachi, Forsthoff nailers",
+    "AJC, Stinger, Werner, Malco",
+    "roof tear-off tools",
+    "fall protection kits",
+    "tarps",
+    "delivery: jobsite delivery"
+   ],
+   "missing": [
+    "no boom-truck or rooftop loading text, no radius or price"
+   ],
+   "evidence": [
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://nw-drywall.com/about-us/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "'Jobsite delivery ... arrives in the room ready to install' (drywall wording)",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "yes",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "yes",
+  "nailsFasteners": "unclear"
+ },
+ "notes": "Same chain catalogue applies to both stores; store pages give only address and hours. Gutters and siding appear to be not sold (category list has none). Ice & water, drip edge and nails not named.",
+ "sourcesTried": [
+  "https://nw-drywall.com 200",
+  "https://nw-drywall.com/roofing-products/ 200",
+  "https://nw-drywall.com/products/ 200",
+  "https://nw-drywall.com/contact/ 200",
+  "https://nw-drywall.com/about-us/ 200"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridgeCaps",
+  "iceWater",
+  "dripEdgeFlashing",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "supplier-catalogue": 9,
+  "supplier-page": 2
+ }
+}

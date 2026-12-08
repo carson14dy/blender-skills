@@ -1,0 +1,294 @@
+{
+ "slug": "abc-supply-missoula",
+ "name": "ABC Supply Co. – Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "chain: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO asphalt shingles"
+   ],
+   "missing": [
+    "branch-stocked brands unknown; store feed lists none"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Partners: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO; 'not available at all locations'",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/media-center/press-release/abc-supply-co-inc-opens-location-in-missoula-montana/",
+     "kind": "news",
+     "scope": "store",
+     "pageDate": "2022-06-21",
+     "note": "Opened June 2022 at 14377 Pulp Mill Rd as roofing, siding distributor; aerial measurement reports offered",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "chain: ABC Pro Guard 20, GAF, OC, TAMKO; Grace ice & water"
+   ],
+   "missing": [
+    "store feed lists nothing"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/underlayment",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Underlayment partners incl. GAF, Owens Corning, TAMKO, Atlas, CertainTeed, ABC Pro Guard 20, Epilay",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ice & water partners incl. Grace, GAF, Owens Corning, CertainTeed, TAMKO, Malarkey, IKO",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no item named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal roofing accessory partners: OMG, Quality Edge, Metal-Era, Berger, Geocel, Nu-Ray",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "chain: Air Vent, Lomanco, GAF, OC vents"
+   ],
+   "missing": [
+    "not branch confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/vents",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Vent partners: Air Vent, Lomanco, GAF, CertainTeed, Owens Corning, O'Hagin, Ross",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "chain: TRUFAST, OMG, GAF fasteners; Henry/APOC cements"
+   ],
+   "missing": [
+    "not branch confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Fastener partners: TRUFAST, OMG, GAF, Carlisle, MuleHide, Elevate",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/cements-coatings",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Cements & coatings: APOC, GAF, Henry, Karnak, Mule-Hide, TAMKO, Resisto",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain page only; 'not at all locations'"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/products/steep-slope-roofing/metal-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal roofing partners: Metal Sales, McElroy, MBCI, Fabral, Decra, Sheffield, Union Corrugating",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "chain page only"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/products/low-slope-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Low slope: single ply, built-up, mod-bit, coating systems, structured metal panels",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "store feed empty; ABC describes itself as roofing and siding distributor"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/media-center/press-release/abc-supply-co-inc-opens-location-in-missoula-montana/",
+     "kind": "news",
+     "scope": "store",
+     "pageDate": "2022-06-21",
+     "note": "Opened June 2022 at 14377 Pulp Mill Rd as roofing, siding distributor; aerial measurement reports offered",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [
+    "chain fleet: knuckleboom and conveyor trucks for rooftop delivery"
+   ],
+   "missing": [
+    "store services list empty; no Missoula-specific delivery text"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.abcsupply.com/services/our-fleet",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Fleet: knuckleboom 24' flatbed (rooftop & ground), 28'/24' flatbed with 36-40' conveyor for rooftop shingle delivery, 103' cable crane; no radius",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "unclear",
+  "vents": "yes",
+  "nailsFasteners": "yes"
+ },
+ "notes": "Store feed lists no products or services, so everything rests on chain pages that say brands are not at all locations. Branch opened 2022 at 14377 Pulp Mill Rd and now lists 5975 Sandpiper Dr (moved; input address matches the feed).",
+ "sourcesTried": [
+  "https://www.abcsupply.com/locations/location/?id=1239 200 (JS shell)",
+  "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239 200",
+  "search-locations radius 100 mi: only Missoula and Kalispell returned",
+  "press release 200",
+  "roofingcontractor.com article 200",
+  "abcsupply.com product pages 200"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridgeCaps",
+  "dripEdgeFlashing"
+ ],
+ "basis": {
+  "supplier-catalogue": 9,
+  "supplier-page": 10,
+  "news": 2
+ }
+}

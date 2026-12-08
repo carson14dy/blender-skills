@@ -1,0 +1,296 @@
+{
+ "slug": "tsc-kalispell",
+ "name": "Tractor Supply Co. – Kalispell #2760",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "asphalt shingles",
+    "hip/ridge caps",
+    "starter strip"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/catalog/shelter-roofing",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Searches for TSC shingles returned only shingle remover shovel, roof patch, polycarbonate and Ondura panels; absence in search is not proof",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "synthetic",
+    "felt",
+    "ice & water shield"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/catalog/shelter-roofing",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "No underlayment/felt/ice-water product surfaced in searches",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [
+    "PelletVent and DuraPlus stove/chimney roof flashing (not roofing pipe boots)",
+    "Ondura, Suntuf, SUNTOP panel ridge caps"
+   ],
+   "missing": [
+    "drip edge",
+    "step flashing",
+    "valley metal",
+    "pipe boots/jacks"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/pelletvent-4-in-diameter-adjustable-roof-flashing-4pvl-f",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Chimney/stove pipe flashing",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/ondura-premium-series-ridge-cap-red",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ridge cap for Ondura corrugated asphalt panels only",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "Lambro 6 in flush-mount round vent (soffit/wall)",
+    "Ventmate roof vent cover"
+   ],
+   "missing": [
+    "ridge vent",
+    "box vent",
+    "turbine vent"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/lambro-plastic-flush-mount-round-vent-with-friction-fit-collar-white-(6-in)",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Soffit/wall round vent",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/ventmate-exterior-mount-roof-vent-cover-with-an-aerodynamic-design-black-67313",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Vent cover; weak for roofing ventilation",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Grip-Rite roofing nails (neo washer 1 lb; galvanized 2 in; EG 1-1/2 in 5 lb)",
+    "Hillman Fas-N-Tite electro-galvanized roofing nails",
+    "Hillman Power Pro self-drilling roofing screws",
+    "Liquid Nails Roof Repair Sealant",
+    "Gardner-Gibson Leak Stopper rubberized roof patch",
+    "EZ on Coat roof shingle sealant"
+   ],
+   "missing": [
+    "named plastic roof cement",
+    "cap nails"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/grip-rite-roofing-nail-with-neo-washer-1-lb-2408382",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing nail product page",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/liquid-nails-roof-repair",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof repair sealant",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/catalog/roof-repair",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof repair category: coatings, sealants, patches",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Arrow set of 8 galvanized corrugated steel roof panels (shed/garage/carport grade) 6026706",
+    "Ondura Premium Series corrugated asphalt panels with ridge caps and closure strips (not for dwellings)",
+    "Palram Suntuf and SUNTOP polycarbonate panels",
+    "Hillman roofing screws"
+   ],
+   "missing": [
+    "residential ribbed steel panels (Tuff-Rib style)",
+    "custom trim"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/arrow-set-of-8-galvanized-corrugated-steel-roof-panels-for-diy-shed-garage-carport-and-mobile-home-projects-anthracite-6026706",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Outbuilding-grade steel panels",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/ondura-premium-series-10-red-38x79-6029477",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ondura listing says not for residential dwellings",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Black Jack Silver-Seal 300 aluminum roof coating",
+    "Black Jack 7-yr white elastomeric coating",
+    "Waterproof/flat-roof coating pages"
+   ],
+   "missing": [
+    "TPO",
+    "EPDM",
+    "mod-bit",
+    "roll roofing"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/black-jack-silverseal-300-alum-roofcoating-475-gal-5175-a-30",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof coating",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/a/roof-coatings-for-flat-roofs",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof coatings for flat roofs page",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Neat 2x3 downspout adapter",
+    "Spectra ground spout extension",
+    "Yardistry PVC gutter kit (gazebo)"
+   ],
+   "missing": [
+    "siding",
+    "soffit/fascia",
+    "skylights",
+    "full gutter runs"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/search/gutter",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Gutter accessories only",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Freeman 15-deg coil roofing nailer",
+    "DeWalt hook blades (roofing)",
+    "Razor-Back shingle remover roof shovel"
+   ],
+   "missing": [
+    "fall protection",
+    "published delivery radius/price",
+    "boom-truck loading"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/freeman-15-deg-1-3-4-in-coil-roofing-nailer-pcn450",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing nailer",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/razor-back-serrated-steel-shingle-remover-roof-shovel-with-fiberglass-handle-and-d-grip",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Shingle remover",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "yes"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "shingles (none found)",
+  "ridge caps for shingles",
+  "underlayment",
+  "ice & water",
+  "drip edge/step flashing",
+  "ridge/box vents"
+ ],
+ "basis": {
+  "search-snippet": 14,
+  "supplier-page": 0
+ },
+ "notes": "tractorsupply.com blocked direct fetch (curl HTTP/2 error, WebFetch 503) so all evidence is chain-wide search snippets, not store stock. Roofing is outbuilding-grade (Ondura, Arrow, polycarbonate) plus repair products; no shingle or underlayment listing found.",
+ "sourcesTried": [
+  "https://www.tractorsupply.com/tsc/store_Kalispell-MT-59901_2760 (blocked: curl no response, WebFetch 503)",
+  "https://www.tractorsupply.com/tsc/catalog/roofing (blocked)",
+  "https://www.tractorsupply.com/tsc/catalog/shelter-roofing (WebFetch 503)",
+  "https://www.tractorsupply.com/tsc/catalog/roof-repair (WebFetch 503)",
+  "https://www.tractorsupply.com/robots.txt (blocked)",
+  "WebSearch x6 on tractorsupply.com roofing terms"
+ ]
+}
