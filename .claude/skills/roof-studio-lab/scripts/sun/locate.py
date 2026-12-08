@@ -16,10 +16,12 @@ Sources, all free and without a key:
     a surveyed site.json is given, the real offset.
   * USGS EPQS (public domain)            epqs.nationalmap.gov     - ground elevation, NAVD88 metres,
     from the 3DEP bare-earth DEM (resolution and acquisition date are recorded).
-  * IANA time zone: `timezonefinder` (MIT, offline) when it is installed, otherwise a small fixed table
-    for SD, ND and MT (documented in tz_from_table). `--tz` overrides both.
+  * IANA time zone: `timezonefinder` (MIT, offline) when it is installed, otherwise the US National
+    Weather Service points API (public domain). There is no longitude table: the Dakotas' Central/Mountain
+    line follows county borders, so a longitude rule is wrong (Minot, Bismarck, Williston are Central).
+    `--tz` overrides both. `test_timezone.py` checks six cities.
 
-Politeness: three requests per house, one second apart, every answer cached in
+Politeness: four requests per house, one second apart, every answer cached in
 $LAB_CACHE (default ~/.cache/roof-studio-lab/sun). The User-Agent names the tool only.
 Privacy: the street address is written to the output only with --keep-address (use it for the
 demo house; leave it off for any real customer, whose address must not reach git).
@@ -35,6 +37,9 @@ import time
 import urllib.parse
 import urllib.request
 import zoneinfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gridconv  # noqa: E402
 
 UA = "roof-studio-lab/1.0 (solar feature; static data build)"
 CACHE = os.environ.get("LAB_CACHE", os.path.expanduser("~/.cache/roof-studio-lab")) + "/sun"
@@ -118,23 +123,22 @@ def epqs_elevation(lat, lon):
 
 # --------------------------------------------------------------------------- time zone
 
-def tz_from_table(lat, lon):
-    """Fixed fallback table for the states this project works in. Returns (zone, note).
+def nws_timezone(lat, lon):
+    """IANA zone from the US National Weather Service points API (public domain, no key).
 
-    Montana is entirely Mountain. North and South Dakota are split between Central and Mountain by
-    county: the table puts the boundary at -100.4 deg (the Missouri River bend) and refuses to guess
-    within 0.35 deg of it. Anything outside 42.4..49.1 N / -116.1..-96.4 E must be given with --tz.
-    """
-    if not (42.4 <= lat <= 49.1 and -116.1 <= lon <= -96.4):
-        raise SystemExit("location is outside the table's area (SD, ND, MT); install timezonefinder or pass --tz")
-    if lon <= -104.05:  # west of the Dakota border: Montana (Mountain; Wyoming and eastern Idaho agree)
-        return "America/Denver", "Montana: Mountain time"
-    if abs(lon + 100.4) < 0.35:
-        raise SystemExit("location is close to the Dakota Central/Mountain boundary; pass --tz")
-    return ("America/Denver" if lon < -100.4 else "America/Chicago"), "Dakotas: split at -100.4 deg"
+    It resolves the point against official county-based time-zone boundaries, so it is right where a
+    longitude rule is not (western North Dakota, the Idaho panhandle, Oregon's Malheur County ...).
+    Build-time only: the page never calls it. Returns None outside the US (HTTP 404)."""
+    url = "https://api.weather.gov/points/%.4f,%.4f" % (lat, lon)
+    try:
+        d = cached_get(url)
+    except SystemExit:
+        return None
+    return (d.get("properties") or {}).get("timeZone")
 
 
 def timezone_for(lat, lon, override=None):
+    """Time zone, in this order: --tz, timezonefinder (MIT, offline, if installed), NWS points API."""
     if override:
         zoneinfo.ZoneInfo(override)  # raises if unknown
         return override, "given with --tz"
@@ -145,8 +149,11 @@ def timezone_for(lat, lon, override=None):
             return z, "timezonefinder (offline boundary polygons)"
     except ImportError:
         pass
-    z, note = tz_from_table(lat, lon)
-    return z, "fixed table; " + note
+    z = nws_timezone(lat, lon)
+    if not z:
+        raise SystemExit("no time zone found for %.4f,%.4f (outside the US?); pass --tz" % (lat, lon))
+    zoneinfo.ZoneInfo(z)
+    return z, "US National Weather Service points API (official time-zone boundaries)"
 
 
 def tz_facts(zone):
@@ -200,6 +207,7 @@ def main():
     ap.add_argument("--tz", help="IANA zone override, e.g. America/Denver")
     ap.add_argument("--site", default="handoffs/studio-lab/site", help="site folder (writes <site>/lab/data/)")
     ap.add_argument("--check-site-json", help="surveyed site.json to cross-check against")
+    ap.add_argument("--grid-crs", help="grid CRS of the roof model's fit, e.g. EPSG:32100 (Montana), UTM:14; records the convergence there")
     ap.add_argument("--keep-address", action="store_true", help="write the address into the output (demo house only)")
     a = ap.parse_args()
 
@@ -228,14 +236,24 @@ def main():
             "timeZone": {"name": "IANA tz database", "how": zone_how},
         },
     }
+    if a.grid_crs:
+        out["grid"] = {"crs": a.grid_crs, "convergenceDeg": round(gridconv.convergence_deg(a.grid_crs, geo["lat"], geo["lon"]), 4),
+                       "note": "positive east of the central meridian; modelHeadingDeg = fitRotationFromGrid - convergence"}
     if a.keep_address and geo.get("matchedAddress"):
         out["matchedAddress"] = geo["matchedAddress"]
     if a.check_site_json:
         out["crossCheck"] = cross_check(a.check_site_json, geo, elev["elevationM"], epqs_elevation)
         log("cross-check:", out["crossCheck"]["verdict"])
+        # How far the roof model's north is turned from true north, taken from the surveyed fit. The page
+        # rotates the sun by it (bearing in the model frame = true bearing + modelHeadingDeg).
+        out["modelHeadingDeg"] = out["crossCheck"]["modelHeadingDeg"]
 
     path = os.path.join(a.site, "lab", "data", "sun-%s.json" % a.house_id)
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path):  # keep blocks that other scripts add (horizon.py ...): this script owns only its own keys
+        with open(path) as f:
+            for k, v in json.load(f).items():
+                out.setdefault(k, v)
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
         f.write("\n")
