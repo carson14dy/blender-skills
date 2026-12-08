@@ -1,0 +1,61 @@
+/* Supplier directory (Missoula region). Uses the page colour variables, so light and dark both work. */
+.dir { display: grid; gap: 10px; min-width: 0; }
+.dir-note { font-size: 12.5px; color: var(--fg-dim); }
+.dir-ctl { display: grid; gap: 8px; }
+.dir-f { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dir-f .sf-k { min-width: 96px; }
+.dir select, .dir input[type="text"], .dir input[type="number"] { min-height: 34px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); max-width: 100%; }
+.dir select { flex: 1 1 160px; min-width: 0; }
+.dir input[type="number"] { width: 96px; }
+.dir-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dir-chips .mat-pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.dir-filters { display: grid; gap: 8px; }
+.dir-filters[open] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.dir-filters summary, .dir-point summary, .dir-settings summary, .dir-inv summary { cursor: pointer; font-weight: 600; font-size: 12.5px; color: var(--fg-dim); padding: 4px 0; }
+.dir-point[open] .sf-line, .dir-settings[open] { margin-top: 4px; }
+.dir-settings { display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.dir-settings[open] > * { margin: 2px 0; }
+.dir-head { font-weight: 650; flex: 1 1 200px; min-width: 0; }
+.dir-map { min-width: 0; }
+.dir-svg { width: 100%; max-height: 300px; display: block; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.dir-ring { fill: none; stroke: var(--line); stroke-width: 1; }
+.dir-ring.on { stroke: var(--accent); stroke-width: 1.6; }
+.dir-rl { font: 9px system-ui, sans-serif; fill: var(--fg-dim); }
+.dir-c { fill: var(--caution); stroke: var(--panel); stroke-width: 1.5; }
+.dir-dot { stroke: var(--panel); stroke-width: 1; cursor: pointer; }
+.dir-dot.total { fill: var(--accent); }
+.dir-dot.semi { fill: var(--fg-dim); }
+.dir-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dir-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dir-h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-dim); padding-top: 6px; }
+.dir-card { border: 1px solid var(--line); border-left: 4px solid var(--fg-dim); border-radius: 10px; background: var(--panel); padding: 10px 12px; display: grid; gap: 5px; min-width: 0; }
+.dir-card.total { border-left-color: var(--accent); }
+.dir-card p { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.dir-top { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.dir-id { min-width: 0; flex: 1; display: grid; }
+.dir-name { font-size: 14.5px; line-height: 1.25; }
+.dir-id small, .dir-dim { color: var(--fg-dim); font-size: 12px; }
+.dir-logo { flex: 0 0 auto; width: 64px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.dir-logo.dark { background: #2b2b2b; border-color: #2b2b2b; }
+.dir-logo img { max-width: 58px; max-height: 38px; object-fit: contain; display: block; }
+.dir-logo.tile { background: var(--panel-2); font: 700 20px system-ui, sans-serif; color: var(--fg-dim); }
+.dir-badge { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); color: var(--fg-dim); }
+.dir-badge.total { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.dir-badge.conf-low { border-style: dashed; }
+.dir-dist b { font-size: 13.5px; }
+.dir-contact { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.dir-contact a, .dir-pub a { color: var(--accent); font-weight: 600; }
+.dir-miss { font-size: 12.5px; }
+.dir-low { font-size: 12px; color: var(--caution); border-left: 3px solid var(--caution); padding-left: 8px; }
+.dir-del { background: var(--panel-2); border-radius: 6px; padding: 5px 8px; }
+.dir-pub { font-size: 12px; color: var(--fg-dim); }
+.dir-haul { font-size: 12.5px; }
+.dir-invl { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
+.dir-invl li { display: grid; grid-template-columns: 112px 1fr; gap: 6px; }
+.dir-invl .st-yes b::before { content: "✓ "; color: var(--ok); }
+.dir-invl .st-no b::before { content: "✕ "; color: var(--caution); }
+.dir-invl .st-unclear b::before { content: "? "; color: var(--fg-dim); }
+.dir-invl span { color: var(--fg-dim); overflow-wrap: anywhere; }
+.reg-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 480px) { .dir-logo { width: 54px; height: 40px; } .dir-invl li { grid-template-columns: 96px 1fr; } .dir-f .sf-k { min-width: 0; width: 100%; } }
+@media (pointer: coarse) { .dir .sf-segb { padding: 9px 12px; } .dir select, .dir input { min-height: 40px; } }

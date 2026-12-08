@@ -195,7 +195,9 @@
    },
    "notes": "Real location is 46.416,-114.146; the OSM point in the input (46.338,-114.156) was about 5 miles off. Kept as an insulation/drywall supplier, low relevance for roofing. Site has a retail store and also mentions Missoula delivery. About 32.3 mi straight-line from downtown Missoula.",
    "foundIn": "step 2 (100-mile search)",
-   "classConfidence": "none",
+   "basis": null,
+   "classConfidence": null,
+   "classNote": null,
    "class": "remove",
    "classBasis": {
     "own page": 1
@@ -582,6 +584,7 @@
    },
    "roofingSales": "does-not-sell",
    "inventoryNotes": "Drywall, steel stud and insulation supplier; every product page checked has no roofing item. Crane-truck delivery could reach roofs but only for items they sell.",
+   "unverifiedReason": null,
    "removedReason": "Drywall, steel stud and insulation supplier; every product page checked has no roofing item. Crane-truck delivery could reach roofs but only for items they sell."
   }
  ]

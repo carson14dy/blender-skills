@@ -47,11 +47,15 @@ def main():
     for fn in sorted(glob.glob(os.path.join(inv_dir, 'result*.json'))):
         for r in json.load(open(fn)):
             inv[r['slug']] = r
+    # chain-catalogue re-check (owner ruling 2026-12-08): v2 records replace the first-pass record
+    for fn in sorted(glob.glob(os.path.join(inv_dir, 'v2', '*.json'))):
+        r = json.load(open(fn))
+        inv[r['slug']] = r
     over = {}
     p = os.path.join(ROOT, 'data', 'inventory_overrides.json')
     if os.path.exists(p):
         over = json.load(open(p))
-    keep, removed, missing = [], [], []
+    keep, removed, unverified, missing = [], [], [], []
     os.makedirs(os.path.join(ROOT, 'data', 'inventory'), exist_ok=True)
     for s in allj['suppliers']:
         r = inv.get(s['slug'])
@@ -71,17 +75,21 @@ def main():
         # how well the roofing "yes" answers are backed: store page > chain catalogue > search snippet only
         ev = [e for c in ROOFING for e in (r.get('categories', {}).get(c, {}).get('evidence') or [])
               if yes(r['categories'][c].get('status'))]
-        if any(e.get('scope') == 'store' and e.get('kind') in ('supplier-page', 'supplier-catalogue', 'manufacturer-locator') for e in ev):
-            conf = 'store page'
-        elif any(e.get('kind') in ('supplier-page', 'supplier-catalogue', 'manufacturer-locator') for e in ev):
-            conf = 'chain catalogue'
+        solid = ('supplier-page', 'supplier-catalogue', 'manufacturer-locator')
+        if any(e.get('scope') == 'store' and e.get('kind') in solid for e in ev):
+            basis_, conf = 'store page', 'high'
+        elif any(e.get('kind') in solid for e in ev):
+            basis_, conf = 'chain catalog', 'medium'
         elif ev:
-            conf = 'search snippet or directory only'
+            basis_, conf = 'snippet', 'low'
         else:
-            conf = 'none'
+            basis_, conf = None, None
         rec = dict(s)
         rec.pop('tier', None)
+        rec['basis'] = basis_
         rec['classConfidence'] = conf
+        rec['classNote'] = ('Low confidence: chain site unreadable by script; evidence is search-snippet text of the '
+                            'store\'s own pages.') if basis_ == 'snippet' else None
         rec['class'] = cls
         rec['classBasis'] = dict(basis)
         rec['missingForTotal'] = miss if cls != 'total' else []
@@ -91,21 +99,30 @@ def main():
         rec['roofingSales'] = r.get('roofingSales')
         rec['inventoryNotes'] = r.get('notes')
         rec['sellsRoofing'] = {'total': True, 'semi': True, 'remove': False, 'unclear': 'unclear'}[cls]
-        (removed if cls == 'remove' else keep).append(rec)
+        rec['unverifiedReason'] = None
+        if cls == 'unclear':
+            rec['unverifiedReason'] = ('No roofing material or accessory confirmed from public pages, and no proof they '
+                                       'do not sell it. ' + (r.get('notes') or ''))
+        (removed if cls == 'remove' else unverified if cls == 'unclear' else keep).append(rec)
     if missing:
         raise SystemExit('no inventory for: ' + ', '.join(missing))
-    order = {'total': 0, 'semi': 1, 'unclear': 2}
+    order = {'total': 0, 'semi': 1}
     keep.sort(key=lambda s: (order[s['class']], s['straightMi']))
-    out = dict(allj, suppliers=keep, classes=['total', 'semi', 'unclear'], classNote=(
+    out = dict(allj, suppliers=keep, classes=['total', 'semi'], classNote=(
         'total: confirmed to supply a whole residential re-roof by itself; semi: sells some roofing materials or '
-        'accessories; unclear: nothing confirmed yet. Suppliers confirmed not to sell roofing are in removed.json.'))
+        'accessories but not the full system (see missingForTotal). Suppliers with nothing confirmed are in '
+        'unverified.json; suppliers confirmed not to sell roofing are in removed.json.'))
     out.pop('types', None)
     out['types'] = allj['types']
     json.dump(out, open(os.path.join(ROOT, 'suppliers.json'), 'w'), indent=1, ensure_ascii=False)
+    unverified.sort(key=lambda s: s['straightMi'])
+    json.dump(dict(allj, suppliers=unverified, note='Not in the main list: no roofing material or accessory could be confirmed from '
+                   'public pages, and nothing proves they do not sell it. Same record shape as suppliers.json.'),
+              open(os.path.join(ROOT, 'unverified.json'), 'w'), indent=1, ensure_ascii=False)
     json.dump({'note': 'Suppliers removed in step 1b because research found no roofing materials or accessories. Kept so nothing is lost.',
                'removed': [dict(s, removedReason=s.get('inventoryNotes') or 'no roofing evidence') for s in removed]},
               open(os.path.join(ROOT, 'removed.json'), 'w'), indent=1, ensure_ascii=False)
-    print({c: sum(1 for s in keep if s['class'] == c) for c in order}, 'removed', len(removed))
+    print({c: sum(1 for s in keep if s['class'] == c) for c in order}, 'unverified', len(unverified), 'removed', len(removed))
 
 
 if __name__ == '__main__':

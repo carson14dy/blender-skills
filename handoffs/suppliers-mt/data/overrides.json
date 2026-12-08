@@ -63,8 +63,9 @@
   {
    "match": "^Western Building Center",
    "published": {
-    "note": "Flatbed, boom truck and Moffett delivery to the jobsite; credit account. No price published.",
-    "url": "https://www.westernbuildingcenter.com/locations"
+    "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+    "fee": 35,
+    "url": "https://www.westernbuildingcenter.com/services/delivery/"
    }
   },
   {

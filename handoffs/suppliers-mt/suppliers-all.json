@@ -3202,8 +3202,9 @@
     "quoted": null,
     "model": "lumberYard",
     "published": {
-     "note": "Flatbed, boom truck and Moffett delivery to the jobsite; credit account. No price published.",
-     "url": "https://www.westernbuildingcenter.com/locations"
+     "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+     "fee": 35,
+     "url": "https://www.westernbuildingcenter.com/services/delivery/"
     }
    },
    "notes": "Newest WBC store; WBC sells metal roofing, asphalt shingles, siding (westernbuildingcenter.com/products/roofing/). Logo is the current 80th-anniversary (1946–2026) header mark, fetched as PNG via f_png; shared with Stevensville. Coordinates: US Census geocoder address-range interpolation (approximate).",
@@ -3397,8 +3398,9 @@
     "quoted": null,
     "model": "lumberYard",
     "published": {
-     "note": "Flatbed, boom truck and Moffett delivery to the jobsite; credit account. No price published.",
-     "url": "https://www.westernbuildingcenter.com/locations"
+     "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+     "fee": 35,
+     "url": "https://www.westernbuildingcenter.com/services/delivery/"
     }
    },
    "notes": "Do it Best member; WBC roofing line as above. Coordinates: US Census geocoder address-range interpolation (approximate).",
@@ -4194,8 +4196,9 @@
     "quoted": null,
     "model": "lumberYard",
     "published": {
-     "note": "Flatbed, boom truck and Moffett delivery to the jobsite; credit account. No price published.",
-     "url": "https://www.westernbuildingcenter.com/locations"
+     "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+     "fee": 35,
+     "url": "https://www.westernbuildingcenter.com/services/delivery/"
     }
    },
    "notes": "Official address has no 'W' suffix (hint said 'Round Butte Road W'). Boom-truck/Moffett delivery and truss design offered.",
@@ -4596,8 +4599,9 @@
     "quoted": null,
     "model": "lumberYard",
     "published": {
-     "note": "Flatbed, boom truck and Moffett delivery to the jobsite; credit account. No price published.",
-     "url": "https://www.westernbuildingcenter.com/locations"
+     "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+     "fee": 35,
+     "url": "https://www.westernbuildingcenter.com/services/delivery/"
     }
    },
    "notes": "Hint confirmed.",
@@ -5591,8 +5595,9 @@
     "quoted": null,
     "model": "lumberYard",
     "published": {
-     "note": "Flatbed, boom truck and Moffett delivery to the jobsite; credit account. No price published.",
-     "url": "https://www.westernbuildingcenter.com/locations"
+     "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+     "fee": 35,
+     "url": "https://www.westernbuildingcenter.com/services/delivery/"
     }
    },
    "notes": "Distinct from the Evergreen store (different address) - not a duplicate.",
@@ -5789,8 +5794,9 @@
     "quoted": null,
     "model": "lumberYard",
     "published": {
-     "note": "Flatbed, boom truck and Moffett delivery to the jobsite; credit account. No price published.",
-     "url": "https://www.westernbuildingcenter.com/locations"
+     "note": "Local delivery $35 (scheduled); boom trucks up to 30 ft reach; Moffett trucks; some exclusions. Stevensville and Evergreen store pages say roofing is special order, ground delivery only.",
+     "fee": 35,
+     "url": "https://www.westernbuildingcenter.com/services/delivery/"
     }
    },
    "notes": "Separate store from WBC Kalispell (1745 3rd Ave E); not a duplicate.",

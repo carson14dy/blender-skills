@@ -8,6 +8,7 @@
 import { buildQuote, quoteCSV, crewView, csvFileName, fmtMoney, fmtDate, LINE_LABELS, SLOTS, STORE_IDS, NOT_INCLUDED } from './quote.js';
 import { PROJECTS, SUPPLIERS, STUDIO_TYPES, DEFAULT_TYPE_FOR_SLOT, SORTS, typeOf, findType, findProject, slotOf, productsFor, countsFor, unitPrice, colourFamily, defaultFilters, activeCount, applyFilters, facets, sortProducts } from './materials-taxonomy.js';
 import { buildProject, parseProject, jobFromProject, compareSnapshot, snapshotNotice, projectFileName, sameProject } from './project-file.js';
+import { createDirectory } from './supplier-directory.js';
 import { findProduct, suggestedSelections, storeName, defaultColor, colorEntry, shortName, specFor, toStudioProduct, layerOptionFor, SUGGESTED } from './supplier-products.js';
 
 /** Slots drawn as their own layer, for the exploded-view label (the covering's label is its product name). */
@@ -201,6 +202,20 @@ export function createStoreUI(ctx) {
   const nav = { level: 1, supplier: null, project: null, type: null, search: null, q: '', find: '', sort: 'recommended', limit: PAGE,
     filters: defaultFilters(), memo: new Map(), scroll: [0, 0, 0, 0, 0], opened: [], expanded: null };
   try { const s = JSON.parse(localStorage.getItem('rls.mat') || '{}'); if (SORTS.some(([id]) => id === s.sort)) nav.sort = s.sort; } catch (_) { /* storage blocked */ }
+  // region switch: Missoula (default, suppliers only) or Sioux Falls (the priced Menards and Home Depot catalog)
+  const REGIONS = [['missoula', 'Missoula, MT'], ['sioux-falls', 'Sioux Falls, SD']];
+  let region = ['missoula', 'sioux-falls'].includes(ctx.params.get('region')) ? ctx.params.get('region') : 'missoula';
+  if (!ctx.params.get('region')) { try { const r = localStorage.getItem('rls.region'); if (r === 'sioux-falls' || r === 'missoula') region = r; } catch (_) { /* storage blocked */ } }
+  const directory = createDirectory({ el, toast: (m) => ctx.toast(m), jobLocation: () => ctx.jobLocation?.() || null });
+  directory.load();
+  function setRegion(r) {
+    if (r === region) return;
+    region = r;
+    try { localStorage.setItem('rls.region', r); } catch (_) { /* storage blocked */ }
+    if (nav.level !== 1) { Object.assign(nav, { level: 1, supplier: null, project: null, type: null, search: null }); }
+    $('matRoof') && ($('matRoof').parentElement.hidden = region === 'missoula');
+    renderNav();
+  }
   let sheetReturn = null;
   let searchTimer = 0;
   const pane = () => document.querySelector('.tabpanes');
@@ -276,7 +291,7 @@ export function createStoreUI(ctx) {
         roof,
         el('div', { class: 'mat-hbar', id: 'matHeadBar' })),
       el('section', { id: 'matBody', class: 'mat-body', 'aria-labelledby': 'matTitle' }));
-    if (!catalog) roof.hidden = true;
+    if (!catalog || region === 'missoula') roof.hidden = true;
     root.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' || (e.altKey && e.key === 'ArrowLeft')) {
         const t = e.target;
@@ -308,7 +323,7 @@ export function createStoreUI(ctx) {
   }
 
   function titleText() {
-    if (nav.level === 1) return 'Select a supplier';
+    if (nav.level === 1) return region === 'missoula' ? 'Suppliers near Missoula' : 'Select a supplier';
     if (nav.level === 2) return supplierName(nav.supplier);
     if (nav.supplier === 'studio') return nav.level === 3 ? 'Studio samples' : STUDIO_TYPES.find((t) => t.id === nav.type)?.label || 'Studio samples';
     if (nav.level === 3) return findProject(nav.project)?.label || '';
@@ -367,8 +382,29 @@ export function createStoreUI(ctx) {
       el('input', { id, type: 'search', class: 'mat-search', placeholder, 'aria-label': placeholder, value, autocomplete: 'off', oninput }));
   }
 
+  function regionSwitch() {
+    return el('div', { class: 'reg-switch' }, el('span', { class: 'sf-k' }, 'Region'),
+      el('div', { class: 'sf-seg', role: 'group', 'aria-label': 'Region' },
+        REGIONS.map(([id, label]) => el('button', { type: 'button', class: 'sf-segb', id: `region-${id}`, 'aria-pressed': String(region === id), onclick: () => setRegion(id) }, label))));
+  }
+
   function renderSuppliers(body) {
-    put(body, 
+    if (region === 'missoula') {
+      const studioCard = SUPPLIERS.find((x) => x.id === 'studio');
+      put(body, regionSwitch(), directory.node,
+        el('p', { class: 'hint' }, 'Prices not yet set for Missoula. The studio samples below draw on the roof without prices.'),
+        el('ul', { id: 'matGrid', class: 'mat-grid', role: 'list' }, studioCard ? el('li', {}, el('button', { type: 'button', class: 'mat-card sup', 'data-key': 'studio',
+          onclick: () => forward('studio', { level: 3, supplier: 'studio', project: null, type: null }) },
+        el('span', { class: 'mat-mono g-' + studioCard.glyph }, svg(ICONS[studioCard.glyph])), el('span', { class: 'mat-ct' }, el('b', {}, studioCard.name), el('small', {}, supplierSub(studioCard))))) : null),
+        el('div', { class: 'mat-add' },
+          el('p', { class: 'mat-addt' }, svg(ICONS.plus), 'Add your own product or photo'),
+          el('div', { class: 'row' },
+            el('button', { type: 'button', class: 'btn', id: 'matImport', onclick: () => $('btnImport')?.click() }, 'Add supplier product'),
+            el('button', { type: 'button', class: 'btn', id: 'matUpload', onclick: () => $('fileSwatch')?.click() }, 'Upload photo'))));
+      directory.render();
+      return;
+    }
+    put(body, regionSwitch(),
       searchBox('matFind', nav.find, 'Search suppliers or products', (e) => { nav.find = e.target.value; renderSupplierGrid(); }),
       el('ul', { id: 'matGrid', class: 'mat-grid', role: 'list' }),
       el('div', { id: 'matFindAll' }),
@@ -1417,6 +1453,8 @@ export function createStoreUI(ctx) {
       },
       blenderCommand: () => blenderCommands(),
       /** Materials browser state for tests: get, or go to { level, supplier, project, type, search }. */
+      region: (r) => { if (r) setRegion(r); return region; },
+      directory: () => directory,
       materialsNav: (patch) => { if (patch) go(patch); return { level: nav.level, supplier: nav.supplier, project: nav.project, type: nav.type, search: nav.search, q: nav.q, sort: nav.sort, filters: JSON.parse(JSON.stringify(nav.filters)) }; },
       listText: (crew) => { ensure(); return listText(currentQuote(), crew); },
     },

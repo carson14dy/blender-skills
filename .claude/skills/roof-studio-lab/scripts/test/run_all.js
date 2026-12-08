@@ -1,5 +1,5 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
-// node run_all.js [part]   parts: tabs, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// node run_all.js [part]   parts: tabs, suppliers, lab, wasm, phone, dark, webgpu, iframe (default: all)
 const fs = require('fs');
 const { open, errors } = require('./lib');
 // LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
@@ -130,8 +130,73 @@ async function webgpu() {
   await browser.close();
 }
 
+
+// Supplier directory (Missoula default, Sioux Falls second): region switch, city dropdown, radius, centre, filters, map.
+async function suppliers() {
+  const res = { steps: {} };
+  const shot = (page, n) => page.screenshot({ path: `${SH}/sup-${n}.png` });
+  const view = (page) => page.evaluate(() => { const v = window.roofStudio.directory().view(); return { n: v.list.length, outside: v.outside.length, names: v.list.slice(0, 4).map((s) => s.name), cards: document.querySelectorAll('#supDir .dir-card').length }; });
+  const { browser, page, logs } = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 1280, height: 900 });
+  page.setDefaultTimeout(120000);
+  await page.waitForSelector('#supDir .dir-card');
+  res.region = await page.evaluate(() => window.roofStudio.region());
+  res.steps.radius30 = await view(page); await shot(page, 'desktop-radius30');
+  await page.click('#supDir .sf-seg button:has-text("50 mi")'); res.steps.radius50 = await view(page);
+  await page.click('#supDir .sf-seg button:has-text("100 mi")'); res.steps.radius100 = await view(page); await shot(page, 'desktop-radius100');
+  await page.selectOption('#dirCentre', 'missoula'); res.steps.cityCentre100 = await view(page);
+  await page.selectOption('#dirCentre', 'office');
+  await page.click('#supDir .sf-seg button:has-text("Total only")'); res.steps.totalOnly100 = await view(page); await shot(page, 'desktop-total-only');
+  await page.click('#supDir .sf-seg button:has-text("Total + semi")');
+  await page.click('#supDir .sf-seg button:has-text("By city")');
+  await page.selectOption('#dirCity', 'Missoula'); res.steps.cityMissoula = await view(page); await shot(page, 'desktop-city-missoula');
+  const opts = await page.evaluate(() => [...document.querySelectorAll('#dirCity option')].map((o) => o.textContent));
+  res.cityOptions = opts; res.unincorporatedInDropdown = opts.filter((o) => /unincorporated/.test(o)).length;
+  await page.selectOption('#dirCity', 'Lolo'); res.steps.cityLolo = await view(page);
+  await page.selectOption('#dirCity', 'Helena'); res.steps.cityHelena = await view(page);
+  await page.click('#supDir .sf-seg button:has-text("Within a radius")');
+  await page.click('#supDir .sf-seg button:has-text("30 mi")');
+  await page.click('#supDir button:has-text("Show map")'); await page.waitForSelector('#supDir .dir-svg');
+  res.mapDots = await page.evaluate(() => document.querySelectorAll('#supDir .dir-dot').length); await shot(page, 'desktop-map');
+  await page.click('#supDir button:has-text("Hide map")');
+  // typed point (a Missoula job address as lat, lon)
+  await page.click('#supDir .dir-point summary'); await page.fill('#dirPoint', '46.80, -114.10'); await page.click('#supDir .dir-point button:has-text("Use this point")');
+  res.steps.typedPoint = await view(page);
+  res.typedEstimated = await page.evaluate(() => document.querySelector('#supDir .dir-dist')?.innerText);
+  await page.selectOption('#dirCentre', 'office');
+  // a card: delivery placeholder is labelled, phone link, logo
+  res.card = await page.evaluate(() => { const c = document.querySelector('#supDir .dir-card'); return { del: c.querySelector('.dir-del')?.innerText, tel: c.querySelector('a[href^="tel:"]')?.getAttribute('href'), logo: !!c.querySelector('.dir-logo img'), imgOk: c.querySelector('.dir-logo img')?.complete && c.querySelector('.dir-logo img').naturalWidth > 0 }; });
+  res.brokenLogos = await page.evaluate(() => [...document.querySelectorAll('#supDir .dir-logo img')].filter((i) => i.complete && i.naturalWidth === 0).length);
+  // switch to Sioux Falls and back
+  await page.click('#region-sioux-falls'); await page.waitForTimeout(300);
+  res.siouxFalls = await page.evaluate(() => ({ region: window.roofStudio.region(), text: document.querySelector('#storePicker').innerText.slice(0, 200), dir: !!document.querySelector('#supDir .dir-card') }));
+  await shot(page, 'desktop-sioux-falls');
+  res.siouxProducts = await page.evaluate(async () => { window.roofStudio.materialsNav({ level: 2, supplier: 'menards' }); await new Promise((r) => setTimeout(r, 200)); return document.querySelector('#matBody').innerText.slice(0, 120); });
+  await page.evaluate(() => window.roofStudio.materialsNav({ level: 1 }));
+  await page.click('#region-missoula'); await page.waitForSelector('#supDir .dir-card');
+  res.backToMissoula = await page.evaluate(() => window.roofStudio.region());
+  res.tabsStillWork = await page.evaluate(() => { document.querySelector('.tab[data-tab="list"]').click(); return !document.querySelector('.pane[data-pane="list"]').hidden; });
+  res.errors = errors(logs); res.logs = logs.slice(0, 40);
+  save('suppliers-desktop', res); console.log('suppliers desktop', JSON.stringify({ steps: res.steps, errors: res.errors }).slice(0, 900));
+  await browser.close();
+  for (const scheme of ['light', 'dark']) {
+    const p = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 390, height: 844, mobile: true, scheme });
+    p.page.setDefaultTimeout(120000);
+    await p.page.waitForSelector('#supDir .dir-card');
+    const o = await p.page.evaluate(() => ({ hscroll: document.documentElement.scrollWidth > window.innerWidth, panelScroll: (() => { const e = document.querySelector('#supDir'); return e.scrollWidth > e.clientWidth; })(), cards: document.querySelectorAll('#supDir .dir-card').length }));
+    await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}.png` });
+    await p.page.evaluate(() => document.querySelector('#supDir .dir-card').scrollIntoView({ block: 'start' })); await p.page.waitForTimeout(300);
+    await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}-card.png` });
+    await p.page.click('#supDir button:has-text("Show map")'); await p.page.waitForTimeout(300);
+    await p.page.evaluate(() => document.querySelector('#supDir .dir-svg').scrollIntoView({ block: 'center' }));
+    await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}-map.png` });
+    o.errors = errors(p.logs); save(`suppliers-phone-${scheme}`, o); console.log('suppliers phone', scheme, JSON.stringify(o));
+    await p.browser.close();
+  }
+}
+
 (async () => {
   if (want('tabs')) await tabs();
+  if (want('suppliers')) await suppliers();
   if (want('lab')) await lab('', 'lab');
   if (want('wasm')) await lab('/wasm', 'lab-wasm');
   if (want('phone')) { await phone('light'); await phone('dark'); }
