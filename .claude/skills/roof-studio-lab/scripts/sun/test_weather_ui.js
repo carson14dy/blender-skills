@@ -27,6 +27,7 @@ const ok = (name, cond, detail = '') => { if (!cond) { fails++; console.log('FAI
   ok('snow is called context, not a loss', text.includes('Context, not a loss figure'));
   ok('UV: dose figure and the plain caveat', w.uvDoseKj > 500 && w.uvDoseKj < 1200 && text.includes('NOT a shingle-life figure'), `${Math.round(w.uvDoseKj)} kJ/m2`);
   ok('every roof face has a typical-year number below its cloudless number', w.faces.length >= 3 && w.faces.every((f) => f.typical < f.cloudless && f.typical > 200), w.faces.map((f) => `${f.label} ${Math.round(f.typical)}/${Math.round(f.cloudless)}`).join(' '));
+  ok('per-face UV is labelled a relative comparison with broadband scaling', text.includes('Relative comparison between faces, broadband scaling'));
   ok('trees still said to be not counted', text.includes('still not counted'));
   const rows = await page.$$eval('#wxBody .solar-table:first-of-type tbody tr', (trs) => trs.map((t) => t.innerText.replace(/\s+/g, ' ')));
   ok('per-face table is ranked best typical year first', rows.length === w.faces.length && rows[0].includes(w.faces[0].label), rows[0]);

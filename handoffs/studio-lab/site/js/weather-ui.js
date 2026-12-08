@@ -134,8 +134,8 @@ export function createWeatherUI({ $, S, getFaces, getHouseId }) {
       return [f, kj];
     });
     const ut = el('table', { class: 'solar-table' });
-    ut.append(el('caption', {}, `Yearly UV dose (erythemal, kJ/m²). Level ground: ${fmt0(dose)}`));
-    const uh = el('tr'); for (const h of ['Face', 'UV dose', 'vs level']) uh.append(el('th', { scope: 'col' }, h));
+    ut.append(el('caption', {}, `Yearly UV dose (erythemal, kJ/m²). Level ground: ${fmt0(dose)}. Relative comparison between faces, broadband scaling: not an absolute dose per face.`));
+    const uh = el('tr'); for (const h of ['Face', 'UV (relative)', 'vs level']) uh.append(el('th', { scope: 'col' }, h));
     const uth = el('thead'); uth.append(uh); ut.append(uth);
     const utb = el('tbody');
     for (const [f, kj] of doseRows) { const tr = el('tr'); tr.append(el('td', {}, `${f.label} · ${f.dir} · ${f.pitch}`), el('td', { class: 'num' }, fmt0(kj)), el('td', { class: 'num' }, `${Math.round((kj / dose) * 100)}%`)); utb.append(tr); }
