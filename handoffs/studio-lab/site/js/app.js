@@ -14,7 +14,12 @@ import { RoofLayers, LAYER_OPTIONS, shadesOf } from './layers.js';
 import { BuildPlayer, autoPlan } from './build.js';
 import { extractRoofPlanes, analyzeRoof, withoutTriangles } from './roof-geometry.js';
 import * as TX from './textures.js';
-import { sunPosition, sunDirection, dayOfYear, makeSkyTexture, fitShadow, snapshot, PathTraceMode } from './render.js';
+import { sunDirection, makeSkyTexture, fitShadow, aimSun, snapshot, PathTraceMode } from './render.js';
+import * as Solar from './solar.js';
+import { createSunUI } from './sun-ui.js';
+import { createSolarUI } from './solar-ui.js';
+import { createWeatherUI } from './weather-ui.js';
+import { createPvUI } from './pv-ui.js';
 import { pitchLabel, slugify, rgbToHex, clamp } from './util.js';
 import { LabelOverlay, drawCallouts, labelReserve, SCREEN_INSETS } from './labels.js';
 import { createStoreUI } from './supplier-ui.js';
@@ -35,7 +40,9 @@ const S = {
   product: null,
   catalog: [],
   server: null,
-  sun: { lat: 43.54, date: new Date(), hour: 15, facing: 180 }, // Sioux Falls, SD: where the jobs are
+  // Sioux Falls, SD: where the jobs are. js/sun-ui.js fills in the day and time; headingDeg and horizon come from
+  // lab/data/sun-<house>.json for a measured house (the model's turn from true north, and the terrain horizon).
+  sun: { lat: 43.54, lon: -96.73, tz: 'America/Chicago', facing: 180, headingDeg: 0, horizon: null, info: null, ymd: null, min: 0 },
   quality: ['standard', 'high', 'ultra'].includes(params.get('quality')) ? params.get('quality')
     : (window.matchMedia?.('(pointer: coarse)').matches ? 'standard' : 'high'),
   cine: true,
@@ -100,7 +107,7 @@ function applyQuality() {
   const pr = { standard: 1, high: Math.min(dpr, 2), ultra: Math.min(dpr * 1.5, 3) }[S.quality];
   renderer.setPixelRatio(pr);
   resize();
-  if (house) fitShadow(sun, sceneBox(), sunDir(), S.quality === 'standard' ? 2048 : 4096);
+  if (house) fitShadow(sun, sceneBox(), lightDir(), S.quality === 'standard' ? 2048 : 4096);
 }
 
 let busy = false, pendingResize = false;
@@ -135,19 +142,48 @@ function sceneBox() {
 // ---------------------------------------------------------------------------
 // sun and sky
 
+/** Compass bearing (true degrees) of the model's front. The studio's "Front faces" assumes the model's north is
+ *  true north; a measured house carries how far it is turned (site.json modelHeadingDeg, grid convergence included). */
+const trueFacing = () => Solar.modelFacing(S.sun.facing, S.sun.headingDeg);
+
+/** The sun's position now: NOAA algorithm at the house's local clock time (js/solar.js, js/sun-ui.js). */
+const sunPos = () => Solar.sunAt(sunUI.instant(), S.sun.lat, S.sun.lon);
+
+/** Unit vector toward the sun in the model's frame; below the horizon the y component is negative (the sky uses it). */
 function sunDir() {
-  const pos = sunPosition(S.sun.lat, dayOfYear(S.sun.date), S.sun.hour);
-  return sunDirection({ azimuth: pos.azimuth, elevation: Math.max(pos.elevation, 2) }, S.sun.facing);
+  const pos = sunPos();
+  return sunDirection({ azimuth: pos.azimuth, elevation: pos.elevation }, trueFacing());
+}
+/** Where the light sits: the sun, but never below the ground, so shadows stay sane at dusk. */
+function lightDir() {
+  const pos = sunPos();
+  return sunDirection({ azimuth: pos.azimuth, elevation: Math.max(pos.elevation, 2) }, trueFacing());
 }
 
-function updateSun() {
+const sunUI = createSunUI({ $, S, onChange: (o) => updateSun(o) });
+const solarUI = createSolarUI({ $, S, scene, getPlanes: () => layers?.planes, trueFacing, invalidate });
+const weatherUI = createWeatherUI({ $, S, getFaces: () => solarUI.compute()?.faces, getHouseId: () => S.sun.info?.houseId ?? null });
+const pvUI = createPvUI({ $, S, getFaces: () => solarUI.compute()?.faces, getHouseId: () => S.sun.info?.houseId ?? null, weather: weatherUI });
+
+let skyDir = null, lightBox = null;
+/** Relight for the current time. `quick` (slider drag, day animation) only moves the light and refreshes the sky now and then. */
+function updateSun({ quick = false } = {}) {
+  const pos = sunPos();
+  const vis = Solar.sunVisibility(pos, S.sun.horizon);
   const d = sunDir();
   const el = Math.asin(d.y);
-  sun.intensity = 4.2 * THREE.MathUtils.smoothstep(el, 0.0, 0.3) + 0.25;
+  // direct sun fades in over the first 17 degrees (low sun is dim), and is cut when terrain hides it
+  const unblocked = THREE.MathUtils.smoothstep(vis.margin, 0, 0.8);
+  const twilight = THREE.MathUtils.smoothstep(pos.elevation, -8, 0);
+  sun.intensity = 4.2 * THREE.MathUtils.smoothstep(el, 0.0, 0.3) * unblocked + 0.25 * twilight;
   sun.color.setHSL(0.09, 0.5 * (1 - THREE.MathUtils.smoothstep(el, 0.05, 0.5)) + 0.08, 0.92);
-  fitShadow(sun, sceneBox(), d, S.quality === 'standard' ? 2048 : 4096);
+  if (!quick) { solarUI.refresh(); weatherUI.refresh(); pvUI.refresh(); } // sunlight by roof face and the weather history follow the roof and the place, not the time of day
+  if (quick && lightBox) aimSun(sun, lightBox, lightDir());
+  else { lightBox = sceneBox(); fitShadow(sun, lightBox, lightDir(), S.quality === 'standard' ? 2048 : 4096); }
+  if (S.env === 'sky' && quick && skyDir && skyDir.angleTo(d) < 0.02) { invalidate(); return; }
   if (S.env === 'sky') {
     skyTex?.dispose();
+    skyDir = d.clone();
     skyTex = makeSkyTexture(d);
     // light the scene from a less saturated copy so shaded slopes are not tinted blue
     const lightSky = makeSkyTexture(d, { width: 256, height: 128, saturation: 0.45 });
@@ -269,10 +305,10 @@ function frameView(exploded = false, instant = false) {
 /**
  * A project's saved view: the camera's compass bearing from the house (0 = north, 90 = east), how far it
  * looks down, framed on the house (roof and walls) rather than the whole yard. The model's +z axis points to
- * compass S.sun.facing ("Front faces"), so bearings convert to model directions through it.
+ * compass trueFacing() ("Front faces", allowing for the model's turn from true north), so bearings convert to model directions through it.
  */
 function houseViewDir(bearing, elevation) {
-  const d = THREE.MathUtils.degToRad(bearing - S.sun.facing), e = THREE.MathUtils.degToRad(elevation);
+  const d = THREE.MathUtils.degToRad(bearing - trueFacing()), e = THREE.MathUtils.degToRad(elevation);
   return new THREE.Vector3(-Math.sin(d) * Math.cos(e), Math.sin(e), Math.cos(d) * Math.cos(e));
 }
 
@@ -934,11 +970,13 @@ async function openMeasuredHouse(id, { instant = false } = {}) {
   let detail = {};
   try { if (h.detail) detail = await (await fetch(h.detail, { cache: 'no-store' })).json(); } catch (_) { /* summary only */ }
   $('pUnits').value = '1';
-  if (Number.isFinite(h.lat)) {
-    S.sun.lat = h.lat; $('pLat').value = h.lat;
-    $('pLoc').value = [...$('pLoc').options].some((o) => Math.abs(Number(o.value) - h.lat) < 0.05) ? $('pLoc').options[0].value : 'custom';
-  }
   if (h.facing != null) { S.sun.facing = Number(h.facing); $('pFacing').value = String(S.sun.facing); }
+  // exact location, time zone, the model's turn from true north and the terrain horizon (lab/data/sun-<id>.json, built by scripts/sun)
+  let sunFile = null;
+  try { const r = await fetch(`lab/data/sun-${h.id}.json`, { cache: 'no-store' }); if (r.ok) sunFile = await r.json(); } catch (_) { /* city centre values stay */ }
+  if (sunFile && Number.isFinite(sunFile.lat) && Number.isFinite(sunFile.lon) && sunFile.timeZone) {
+    sunUI.setLocation({ lat: sunFile.lat, lon: sunFile.lon, tz: sunFile.timeZone, headingDeg: Number(sunFile.modelHeadingDeg) || 0, horizon: sunFile.horizon || null, info: sunFile });
+  } else if (Number.isFinite(h.lat)) sunUI.setLocation({ lat: h.lat, lon: S.sun.lon, tz: S.sun.tz });
   $('pHouse').value = `m:${h.id}`;
   document.querySelectorAll('.measured-card').forEach((c) => c.classList.toggle('active', c.dataset.id === h.id));
   await loadHouseModel(h.glb, { verified: detail.verified || h.verified || null, label: h.label });
@@ -1060,6 +1098,7 @@ function setPressed(id, on) { $(id).setAttribute('aria-pressed', String(on)); }
 function setExplode(on) {
   setPressed('tbExplode', on); $('lyExplode').checked = on;
   layers.setExplode(on);
+  solarUI.suspend(on); // the sunlight overlay is hidden while the roof is pulled apart
   frameView(on);
   ptDirty = true;
 }
@@ -1154,22 +1193,13 @@ function bindUI() {
     if (layers) layers.root.visible = !e.target.checked;
     ptDirty = true;
   };
-  $('pDate').valueAsDate = S.sun.date;
-  $('pLat').onchange = (e) => {
-    S.sun.lat = Number(e.target.value);
-    $('pLoc').value = [...$('pLoc').options].some((o) => Number(o.value) === S.sun.lat) ? String(S.sun.lat) : 'custom';
-    updateSun();
-  };
-  $('pLoc').onchange = (e) => { if (e.target.value !== 'custom') { $('pLat').value = e.target.value; S.sun.lat = Number(e.target.value); updateSun(); } };
   supplierCatalog().then((c) => {
     if (!c) { $('pPrices').textContent = 'Store prices: the supplier catalog did not load.'; return; }
     const priced = c.products.filter((p) => p.price?.shelf).length;
     const stores = Object.values(c.stores).map((s) => `${s.name} (${s.captured})`).join(' and ');
     $('pPrices').textContent = `Store prices: ${c.products.length} roof products, ${priced} with a price, from ${stores}. These are snapshots: check them before quoting.`;
   });
-  $('pDate').onchange = (e) => { if (e.target.valueAsDate) { S.sun.date = e.target.valueAsDate; updateSun(); } };
-  $('pHour').oninput = (e) => { S.sun.hour = Number(e.target.value); const h = Math.floor(S.sun.hour), m = Math.round((S.sun.hour - h) * 60); $('pHourV').textContent = `${h}:${String(m).padStart(2, '0')}`; updateSun(); };
-  $('pFacing').onchange = (e) => { S.sun.facing = Number(e.target.value); updateSun(); };
+  $('pFacing').onchange = (e) => { S.sun.facing = Number(e.target.value); sunUI.render(); updateSun(); };
   $('btnGlb').onclick = exportGlb;
   // keyboard
   window.addEventListener('keydown', (e) => {
@@ -1349,26 +1379,23 @@ const stores = createStoreUI({
   builtinThumbs: (id) => S.catalog.filter((p) => inCatalogFilter(p, id)).slice(0, 4).map(thumbFor),
   glbName: () => S.glb?.fileName ?? null,
   projectState: () => ({
-    site: { location: $('pLoc').value === 'custom' ? null : $('pLoc').selectedOptions[0]?.textContent ?? null, lat: S.sun.lat },
+    site: { location: $('pLoc').value === 'custom' ? null : $('pLoc').selectedOptions[0]?.textContent ?? null, ...sunUI.site() },
     house: S.glb ? { source: 'glb', fileName: S.glb.fileName ?? null, units: Number($('pUnits').value) || 1 } : { source: 'preset', presetId: S.presetId, pitch: S.pitch },
-    sun: { date: $('pDate').value || null, hour: S.sun.hour, facing: S.sun.facing },
+    sun: sunUI.save(),
     layers: { options: { ...layers.options }, custom: layers.custom.map(({ texSet, ...c }) => c), hidden: [...layers.layers.values()].filter((r) => !r.userVisible).map((r) => r.id) },
   }),
   applyProjectState: (p, o) => applyProjectState(p, o),
 });
 
 // Tap a roof plane: its area, pitch, facing and covering (read-only).
-const tapper = createTap({ dom: renderer.domElement, stage, camera, scene, layers: () => layers, facing: () => S.sun.facing, invalidate,
+const tapper = createTap({ dom: renderer.domElement, stage, camera, scene, layers: () => layers, facing: () => trueFacing(), invalidate,
   covering: () => (S.product ? `${S.product.name} (${S.product.supplier || 'Built-in'})` : 'default shingles'), onChange: () => stores.openPicker('covering') });
 
 /** Open a project (or start a new one): site, sun, house and layer options here, then the store job in supplier-ui.js. */
 async function applyProjectState(p, { fresh = false } = {}) {
   player.pause();
-  const lat = Number(p.job?.lat);
-  if (Number.isFinite(lat)) { S.sun.lat = lat; $('pLat').value = lat; $('pLoc').value = [...$('pLoc').options].some((o) => Number(o.value) === lat) ? String(lat) : 'custom'; }
-  if (p.sun?.date) { $('pDate').value = p.sun.date; S.sun.date = $('pDate').valueAsDate || S.sun.date; }
-  if (p.sun?.hour != null) { $('pHour').value = p.sun.hour; $('pHour').dispatchEvent(new Event('input')); }
   if (p.sun?.facing != null) { S.sun.facing = Number(p.sun.facing); $('pFacing').value = String(S.sun.facing); }
+  sunUI.load(p.sun, p.job);
   // makeLayers copies these onto the new stack; keys not in the file keep their defaults
   layers.options = { ...(p.layers?.options || {}) };
   layers.custom = (p.layers?.custom || []).map((c) => ({ ...c }));
@@ -1405,6 +1432,28 @@ window.roofStudio = {
   suppliers: () => supplierCatalog(),
   ...stores.api,
   tapRoof: (x, y) => tapper.tapAt(x, y),
+  /** The sun now, for tests and Claude skills: true azimuth and elevation, light strength, whether terrain hides it. */
+  sunState: () => {
+    const pos = sunPos(), vis = Solar.sunVisibility(pos, S.sun.horizon), w = Solar.formatLocal(sunUI.instant(), S.sun.tz), d = sunDir();
+    return { azimuth: pos.azimuth, elevation: pos.elevation, visible: vis.visible, margin: vis.margin, intensity: sun.intensity, local: `${w.hhmm} ${w.abbr}`, utc: new Date(sunUI.instant()).toISOString(),
+      lat: S.sun.lat, lon: S.sun.lon, tz: S.sun.tz, headingDeg: S.sun.headingDeg, facing: S.sun.facing, trueFacing: trueFacing(), horizonLoaded: !!S.sun.horizon,
+      modelDir: [d.x, d.y, d.z], lightPos: sun.position.toArray() };
+  },
+  /** What a saved project would hold for the place, day and time. */
+  /** Move the sun's place for tests and skills: { lat, lon, tz, headingDeg, horizon: { stepDeg, elevDeg[] } }. */
+  setSunLocation: (o) => sunUI.setLocation(o),
+  /** Cloudless-day results per roof face (open the Sunlight section first), for tests: [{ label, dir, tiltDeg, azDeg, annual, monthly[12] }]. */
+  solar: () => solarUI.results()?.faces.map((f) => ({ label: f.label, dir: f.dir, pitch: f.pitch, tiltDeg: f.tiltDeg, azDeg: f.azDeg, areaFt2: f.areaFt2, annual: f.res.annual, monthly: f.res.monthly, daily: f.res.daily })) ?? null,
+  solarOverlay: (on) => solarUI.setOverlay(on),
+  /** The roof faces as the sun feature sees them: [{ index, label, dir, pitch, tiltDeg, azDeg, areaFt2 }] (scripts/sun/export_faces.js uses it). */
+  solarFaces: () => solarUI.compute()?.faces.map((f) => ({ index: f.index, label: f.label, dir: f.dir, pitch: f.pitch, tiltDeg: +f.tiltDeg.toFixed(2), azDeg: +f.azDeg.toFixed(2), areaFt2: +f.areaFt2.toFixed(1) })) ?? null,
+  /** The weather history summary after the section has rendered, for tests. */
+  weather: () => weatherUI.summary(),
+  /** The solar estimate after the section has rendered, for tests. */
+  pv: () => pvUI.summary(),
+  pvSetFaceKw: (index, kw) => pvUI.setFaceKw(index, kw),
+  pvInclude: (index, on) => pvUI.setIncluded(index, on),
+  sunProject: () => ({ site: sunUI.site(), sun: sunUI.save() }),
   three: { THREE, scene, camera, renderer, controls },
   // Lab tab (js/lab.js): the hooks the four tool experiments need
   lab: {

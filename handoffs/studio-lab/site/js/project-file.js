@@ -91,9 +91,9 @@ export function buildProject({ job = {}, site = {}, house = {}, sun = {}, layers
   const p = {
     format: PROJECT_FORMAT, version: PROJECT_VERSION,
     name: job.name ?? 'Untitled roof', savedAt: at,
-    job: { location: site.location ?? null, lat: site.lat ?? null },
+    job: { location: site.location ?? null, lat: site.lat ?? null, lon: site.lon ?? null, tz: site.tz ?? null },
     house: houseEntry(house),
-    sun: { date: sun.date ?? null, hour: sun.hour ?? null, facing: sun.facing ?? null },
+    sun: { date: sun.date ?? null, hour: sun.hour ?? null, clock: sun.clock ?? null, facing: sun.facing ?? null }, // clock 'local' = hour is the house's wall-clock time; absent = old solar time
     layers: { options: layers.options ?? {}, custom: layers.custom ?? [], hidden: layers.hidden ?? [] },
     roof: roofEntry(roof),
     waste: { pct: job.waste?.pct ?? null, source: job.waste?.source ?? 'suggested' },

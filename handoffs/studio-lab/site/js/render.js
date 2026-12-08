@@ -6,32 +6,14 @@ import * as THREE from 'three';
 
 const DEG = Math.PI / 180;
 
-/**
- * Sun position from latitude, day of year and local *solar* time.
- * @returns {{azimuth:number, elevation:number}} degrees; azimuth clockwise from north
- */
-export function sunPosition(latDeg, dayOfYear, solarHour) {
-  const g = (2 * Math.PI / 365) * (dayOfYear - 1 + (solarHour - 12) / 24);
-  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g)
-    + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-  const lat = latDeg * DEG;
-  const ha = (solarHour - 12) * 15 * DEG;
-  const sinEl = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha);
-  const el = Math.asin(Math.max(-1, Math.min(1, sinEl)));
-  const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(decl) * Math.cos(lat)) + Math.PI;
-  return { azimuth: (az / DEG + 360) % 360, elevation: el / DEG };
-}
+// The sun's position comes from js/solar.js (NOAA algorithm, real clock time); this file only turns a
+// compass azimuth and elevation into a direction in the model's frame.
 
 /** World direction (unit vector toward the sun). House front (+Z) faces compass bearing `facingDeg`. */
 export function sunDirection({ azimuth, elevation }, facingDeg = 180) {
   const th = (azimuth - facingDeg) * DEG;
   const el = elevation * DEG;
   return new THREE.Vector3(-Math.sin(th) * Math.cos(el), Math.sin(el), Math.cos(th) * Math.cos(el)).normalize();
-}
-
-export function dayOfYear(date = new Date()) {
-  const start = Date.UTC(date.getFullYear(), 0, 0);
-  return Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 864e5);
 }
 
 /**
@@ -91,6 +73,14 @@ export function fitShadow(light, box, sunDir, mapSize = 4096) {
   light.shadow.bias = -0.00015;
   light.shadow.normalBias = 0.015;
   light.shadow.map?.dispose(); light.shadow.map = null;
+}
+
+/** Move the sun light without rebuilding its shadow map (cheap: used while the time slider or the day animation runs). */
+export function aimSun(light, box, sunDir) {
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = box.getSize(new THREE.Vector3()).length() / 2;
+  light.position.copy(center).addScaledVector(sunDir, radius * 3);
+  light.target.position.copy(center);
 }
 
 // ---------------------------------------------------------------------------

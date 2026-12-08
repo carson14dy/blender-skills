@@ -223,6 +223,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
 </style>
 <link rel="stylesheet" href="css/suppliers.css">
 <link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/sun.css">
 <script type="importmap">
 {
   "imports": {
@@ -414,7 +415,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
         <div class="sec sf" id="projectFile"></div>
         <div class="sec">
           <h3>Job</h3>
-          <div class="row"><label for="pLoc">Location</label><select id="pLoc" class="grow"><option value="43.54">Sioux Falls, SD</option><option value="custom">Somewhere else (set the latitude under Sun)</option></select></div>
+          <div class="row"><label for="pLoc">Location</label><select id="pLoc" class="grow"><option value="43.54" data-lon="-96.73" data-tz="America/Chicago">Sioux Falls, SD</option><option value="46.87" data-lon="-113.99" data-tz="America/Denver">Missoula, MT</option><option value="custom">Somewhere else (set it under Sun)</option></select></div>
           <p class="hint" id="pPrices">Store prices: not loaded yet.</p>
         </div>
         <div class="sec">
@@ -426,12 +427,29 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
           <div class="row" id="origRow" hidden><label for="pOrig">Original roof</label><input id="pOrig" type="checkbox"><span class="hint">show the scanned roof for comparison</span></div>
           <p class="hint">Roof planes are found by name (roof, shingle) or by slope, then every layer is rebuilt on them at real scale.</p>
         </div>
-        <div class="sec">
+        <div class="sec sunsec" id="sunSec">
           <h3>Sun</h3>
-          <div class="row"><label for="pLat">Latitude</label><input id="pLat" type="number" min="-66" max="66" step="0.01" value="43.54" style="width:90px"><label for="pDate" style="min-width:0">Date</label><input id="pDate" type="date"></div>
-          <div class="row"><label for="pHour">Solar time</label><input class="grow" id="pHour" type="range" min="6" max="19" step="0.05" value="15"><span class="mono" id="pHourV">15:00</span></div>
+          <div class="row"><label for="pLat">Latitude</label><input id="pLat" type="number" min="-66" max="66" step="0.0001" value="43.54" style="width:110px"><span class="hint">north +</span></div>
+          <div class="row"><label for="pLon">Longitude</label><input id="pLon" type="number" min="-180" max="180" step="0.0001" value="-96.73" style="width:110px"><span class="hint">east +</span></div>
+          <div class="row"><label for="pTz">Time zone</label><select id="pTz" class="grow"><option value="America/New_York">Eastern (New York)</option><option value="America/Chicago" selected>Central (Chicago)</option><option value="America/Denver">Mountain (Denver)</option><option value="America/Boise">Mountain (Boise)</option><option value="America/Phoenix">Mountain, no DST (Phoenix)</option><option value="America/Los_Angeles">Pacific (Los Angeles)</option><option value="America/Anchorage">Alaska</option><option value="Pacific/Honolulu">Hawaii</option></select></div>
+          <div class="row"><label for="pDate">Date</label><input id="pDate" type="date" class="grow"><button class="btn" id="pNow" type="button" title="Today, at this moment, in the house's time zone">Now</button></div>
+          <div class="row"><label for="pHour">Local time</label><input class="grow" id="pHour" type="range" min="0" max="1440" step="5" value="900" aria-describedby="pHourV"><span class="mono sun-clock" id="pHourV" aria-live="off">3:00 PM CDT</span></div>
+          <div class="row"><button class="btn" id="pPlay" type="button" aria-pressed="false">&#9654; Play the day</button><span class="hint" id="pSunNote"></span></div>
           <div class="row"><label for="pFacing">Front faces</label><select id="pFacing" class="grow"><option value="0">North</option><option value="45">North-east</option><option value="90">East</option><option value="135">South-east</option><option value="180" selected>South</option><option value="225">South-west</option><option value="270">West</option><option value="315">North-west</option></select></div>
+          <div class="sun-readout" id="sunReadout" aria-live="polite"></div>
         </div>
+        <details class="sec solarsec" id="solarSec">
+          <summary class="solar-sum">Sunlight by roof face</summary>
+          <div id="solarBody" class="solar-body"></div>
+        </details>
+        <details class="sec solarsec" id="wxSec">
+          <summary class="solar-sum">Real weather history</summary>
+          <div id="wxBody" class="solar-body"></div>
+        </details>
+        <details class="sec solarsec" id="pvSec">
+          <summary class="solar-sum">Solar estimate</summary>
+          <div id="pvBody" class="solar-body"></div>
+        </details>
         <div class="sec">
           <h3>Export</h3>
           <div class="row"><button class="btn" id="btnGlb">Download layers (.glb)</button></div>
