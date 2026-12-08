@@ -22,7 +22,7 @@ const near = (a, b, t) => Math.abs(a - b) <= t;
   ok('labels: estimate not a quote; estimate only; PVWatts', ['Estimate, not a quote or a guarantee', 'Estimate only, confirmed on site', 'NREL PVWatts v8'].every((t) => text.includes(t)));
   ok('ranges stated: about +-10 % for a year and +-30 % for a month', text.includes('±10%') && text.includes('±30%') && s.rangeAnnualPct === 10 && s.rangeMonthlyPct === 30);
   ok('a card per roof face (5), each with kW and panel-area inputs', (await page.$$('#pvBody .pv-card')).length === 5 && (await page.$$('#pvBody .pv-sizes input')).length === 10);
-  ok('default: the better faces are ticked, the north face is not', s.faces.find((f) => f.label === 'Plane 5').included && !s.faces.find((f) => f.label === 'Plane 4').included);
+  ok('default (owner): only the south face is ticked', s.faces.find((f) => f.label === 'Plane 5').included && s.faces.filter((f) => f.included).length === 1);
   const f5 = s.faces.find((f) => f.label === 'Plane 5');
   ok('south face default size is 60 % of 217 ft2 at 190 W/m2 = 2.3 kW and makes about 3,260 kWh', near(f5.kw, 2.30, 0.02) && near(f5.annual, 2.3 * 1418, 60), `${f5.kw.toFixed(2)} kW, ${Math.round(f5.annual)} kWh`);
   ok('each face shows its own range of -10 % to +10 %', s.faces.every((f) => near(f.annualLo / f.annual, 0.9, 1e-6) && near(f.annualHi / f.annual, 1.1, 1e-6)));

@@ -94,7 +94,9 @@ export function createPvUI({ $, S, getFaces, getHouseId, weather }) {
       if (!pv) { card.append(el('p', { class: 'hint' }, `${f.label}: no PVWatts result for this orientation (the roof has changed since the file was built). Rebuild it with scripts/sun/pvwatts.py.`)); list.append(card); continue; }
       const { factor, terrainLossPct } = factorFor(f, wx);
       const cb = el('input', { type: 'checkbox', id: `pvcb${f.index}` });
-      cb.checked = included.has(f.index) ? included.get(f.index) : pv.acAnnualKwhPerKw >= 0.75 * bestPerKw;
+      // Owner default: only the best-yielding face (south in the northern hemisphere) is ticked;
+      // faces within 2 % of it (for example two south planes) are ticked too. Others are added by hand.
+      cb.checked = included.has(f.index) ? included.get(f.index) : pv.acAnnualKwhPerKw >= 0.98 * bestPerKw;
       cb.onchange = () => { included.set(f.index, cb.checked); recalc(); };
       const head = el('label', { class: 'pv-head', for: `pvcb${f.index}` }); head.append(cb, document.createTextNode(` ${f.label} · ${f.dir} · ${f.pitch} · ${n0(f.areaFt2)} ft² of roof`));
       const kwIn = el('input', { type: 'number', min: 0, step: 0.1, 'aria-label': `${f.label}: kW of panels` });
