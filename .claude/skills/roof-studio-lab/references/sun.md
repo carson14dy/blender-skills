@@ -139,3 +139,12 @@ block with its source, licence and date stamp. Sources, NSRDB first:
 - **Tests:** `test_weather.py` (parsers on synthetic data, privacy, station maths), the weather block of
   `test_irradiance.mjs`, browser `test_weather_ui.js` (also the explode-view rule: the roof overlay hides while the
   Layers view is on and returns after).
+
+### NSRDB, first real run (demo house, 2001-2025)
+
+Run in a separate session that had `NSRDB_EMAIL` (commit c29a49b); the parser was checked on the real files afterwards.
+NSRDB GOES Aggregated v4, cell 43.530, -96.820 (457 m, 4 km), 25 full years + its typical year. Annual horizontal sunlight
+1,512 kWh/m2 (NSRDB) vs 1,502 (NASA POWER): +0.7 %; NSRDB is 13 % lower in Jan-Feb and 3-4 % higher in summer. Cloud loss
+24.4 % (NSRDB) vs 23.8 % (POWER); year to year 1,432-1,616. NSRDB's typical year on the five test faces is within
+0.1 % (level) and 0.7-3.0 % (faces) of NREL PVWatts, which uses the same data. The page now uses NSRDB as the main source,
+POWER as the cross-check (the gap is printed), and POWER for UV, cloud and the snow model (NSRDB has none of those).

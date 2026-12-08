@@ -129,5 +129,24 @@ ok('total = beam + sky + ground', F.every((f) => near(f.parts.beam + f.parts.dif
   ok('yearly horizontal UV dose for Sioux Falls is plausible (500-1200 kJ/m2)', uv > 500 && uv < 1200, `${uv.toFixed(0)} kJ/m2`);
 }
 
+// 8. the real NSRDB data (25 years, 4 km) now in the weather file --------------------------------------------------------
+{
+  const wxFile = JSON.parse(fs.readFileSync(path.join(site, 'lab/data/weather-1601-s-discovery-ave.json'), 'utf8'));
+  const n = wxFile.nsrdb;
+  ok('NSRDB block is present, 20+ years, no email or URL in the file', !!n && n.years.length >= 20 && !/@|https?:\/\/[^"]*email/i.test(JSON.stringify(n).replace(/https:\/\/nsrdb\.nlr\.gov\//, '')), n ? `${n.years[0]}-${n.years[n.years.length - 1]}, ${n.years.length} years` : 'missing');
+  if (n) {
+    const c = wxFile.power.climatology, pv = JSON.parse(fs.readFileSync(path.join(here, 'reference/pvwatts-sioux-falls.json'), 'utf8'));
+    const gap = I.yearSum(n.mean.ghi) / I.yearSum(c.ghi) - 1;
+    ok('NSRDB and NASA POWER agree on annual horizontal sunlight within 3 %', Math.abs(gap) < 0.03, `NSRDB ${I.yearSum(n.mean.ghi).toFixed(0)} vs POWER ${I.yearSum(c.ghi).toFixed(0)} kWh/m2 (${(gap * 100).toFixed(2)}%)`);
+    ok('every NSRDB month is clear sky above actual, and monthly GHI within 15 % of POWER', n.mean.ghi.every((v, m) => v < n.mean.csGhi[m] && Math.abs(v / c.ghi[m] - 1) < 0.15));
+    ok('NSRDB year-to-year spread is plausible (+-12 % of the mean)', n.annualByYear.ghi.every((v) => Math.abs(v / (n.annualByYear.ghi.reduce((a, b) => a + b) / n.annualByYear.ghi.length) - 1) < 0.12), `${Math.min(...n.annualByYear.ghi)}..${Math.max(...n.annualByYear.ghi)}`);
+    ok('NSRDB typical year ("tmy") is within 3 % of the multi-year mean', Math.abs(I.yearSum(n.tmy.ghi) / I.yearSum(n.mean.ghi) - 1) < 0.03);
+    const faces5 = [mk('flat', 0, 180), mk('S', 26.6, 180), mk('E', 26.6, 90), mk('W', 26.6, 270), mk('N', 26.6, 0)];
+    const G = I.faceIrradiation(faces5, site0);
+    const T = Object.fromEntries(G.map((g) => [g.id, I.weatherAdjusted(g, { ghi: n.tmy.ghi, dhi: n.tmy.dhi }).annual]));
+    ok('NSRDB typical year on faces: level ground within 1 % and every face within 4 % of PVWatts (same data)', Math.abs(T.flat / pv.annualKwhM2.flat - 1) < 0.01 && ['S', 'E', 'W', 'N'].every((k) => Math.abs(T[k] / pv.annualKwhM2[k] - 1) < 0.04), ['flat', 'S', 'E', 'W', 'N'].map((k) => `${k} ${T[k].toFixed(0)} vs ${pv.annualKwhM2[k].toFixed(0)}`).join(' | '));
+  }
+}
+
 console.log(fails ? `\n${fails} FAILURE(S)` : '\nall irradiance tests passed');
 process.exit(fails ? 1 : 0);

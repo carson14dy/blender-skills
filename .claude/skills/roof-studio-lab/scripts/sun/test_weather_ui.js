@@ -20,7 +20,7 @@ const ok = (name, cond, detail = '') => { if (!cond) { fails++; console.log('FAI
   console.log('     ' + JSON.stringify({ source: w.source, nYears: w.nYears, cloudLossPct: +w.cloudLossPct.toFixed(1), snowDays: +w.snowDays.toFixed(0), uvDoseKj: Math.round(w.uvDoseKj), station: w.station, gap: w.gapPct }));
   ok('labels: estimate from N years of satellite data, estimate only, not a forecast', /Estimate from \d+ years of satellite data/.test(text) && text.includes('Estimate only, confirmed on site') && text.includes('Not a forecast'));
   ok('source and date stamp', /NASA POWER|NSRDB/.test(text) && /Data fetched \d{4}-\d{2}-\d{2}/.test(text));
-  ok('says when NSRDB is missing and POWER is the fallback', w.source === 'NSRDB' || text.includes('NSRDB (4 km) is not loaded for this house yet'));
+  ok('NSRDB is the main source, 20+ years, and the page shows the gap to NASA POWER', w.source === 'NSRDB' && w.nYears >= 20 && w.gapPct != null && Math.abs(w.gapPct) < 3 && /Two sources: NSRDB says [\d,]+, NASA POWER says [\d,]+ kWh\/m² a year \(gap -?\d/.test(text), `${w.source} ${w.nYears} years, gap ${w.gapPct}`);
   ok('cloud loss is a sensible percentage (15-40 % at Sioux Falls)', w.cloudLossPct > 15 && w.cloudLossPct < 40, w.cloudLossPct.toFixed(1));
   ok('clear sky vs actual chart is there', (await page.$$('#wxBody svg.sun-chart')).length >= 3);
   ok('snow: days a year with at least 1 inch (Sioux Falls: 50-80)', w.snowDays > 50 && w.snowDays < 80 && text.includes('at least 1 inch') && w.station === 'USW00014944', `${w.snowDays.toFixed(0)} days, ${w.station}`);
