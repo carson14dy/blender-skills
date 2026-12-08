@@ -459,7 +459,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -590,6 +590,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only. Search snippet: Missoula SRS Building Products lists shingles/metal; Ace not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only. Search snippet: Missoula SRS Building Products lists shingles/metal; Ace not confirmed."
   },
   {
@@ -786,7 +787,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -966,6 +967,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Nonprofit reuse store, not a roofing supplier: stock is donated, random and changes daily; acceptance policy takes metal roofing and some shingles but no stock list exists. Practically a 'remove' candidate for a re-roof supplier list; marked unclear because absence is not proven.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Nonprofit reuse store, not a roofing supplier: stock is donated, random and changes daily; acceptance policy takes metal roofing and some shingles but no stock list exists. Practically a 'remove' candidate for a re-roof supplier list; marked unclear because absence is not proven."
   },
   {
@@ -1162,7 +1164,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -1293,6 +1295,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only."
   },
   {
@@ -1489,7 +1492,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -1657,6 +1660,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Small Do it Best hardware store; chain about page (undated) still says Lolo was to open 'this summer', so it is new. No roofing evidence; a hardware store, so sealants or fasteners likely but unconfirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Small Do it Best hardware store; chain about page (undated) still says Lolo was to open 'this summer', so it is new. No roofing evidence; a hardware store, so sealants or fasteners likely but unconfirmed."
   },
   {
@@ -1853,7 +1857,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -1930,6 +1934,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. No roofing info found.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. No roofing info found."
   },
   {
@@ -2126,7 +2131,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -2211,6 +2216,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: BBB lists 'Ace Home and Ranch Center' at 4054 Eastside Hwy in hardware and lumber store categories; Quality Truss & Design BBB entry shares the address (data conflict). Roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: BBB lists 'Ace Home and Ranch Center' at 4054 Eastside Hwy in hardware and lumber store categories; Quality Truss & Design BBB entry shares the address (data conflict). Roofing not confirmed."
   },
   {
@@ -2407,7 +2413,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -2575,6 +2581,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Small Do it Best hardware store; search snippets list hardware, plumbing, electrical, paint, power equipment and no lumber or roofing. Not enough for a 'no'.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Small Do it Best hardware store; search snippets list hardware, plumbing, electrical, paint, power equipment and no lumber or roofing. Not enough for a 'no'."
   },
   {
@@ -2782,7 +2789,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -2952,6 +2959,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Only a Do it Best store stub plus an undated real-estate listing offering the business (and inventory) for sale; may have changed hands or closed, current status unverified. No roofing evidence either way.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Only a Do it Best store stub plus an undated real-estate listing offering the business (and inventory) for sale; may have changed hands or closed, current status unverified. No roofing evidence either way."
   },
   {
@@ -3152,7 +3160,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -3339,6 +3347,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Ranch supply (feed, livestock, fencing) and Do it Best hardware store; own site (cowpokeranchsupply.com) shows no building-materials or roofing pages. Not enough to say roofing is absent.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Ranch supply (feed, livestock, fencing) and Do it Best hardware store; own site (cowpokeranchsupply.com) shows no building-materials or roofing pages. Not enough to say roofing is absent."
   },
   {
@@ -3543,7 +3552,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -3620,6 +3629,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet describes Rovero's as hardware plus convenience/gas store; no roofing info.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet describes Rovero's as hardware plus convenience/gas store; no roofing info."
   },
   {
@@ -3824,7 +3834,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -3982,6 +3992,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Own site massahomecenter.com answers 202 with an AWS WAF challenge (blocked, not bypassed); searches found only Andersen dealer and news snippets. Large lumber/building centre (acquired two Idaho yards 2020) but roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Own site massahomecenter.com answers 202 with an AWS WAF challenge (blocked, not bypassed); searches found only Andersen dealer and news snippets. Large lumber/building centre (acquired two Idaho yards 2020) but roofing not confirmed."
   },
   {
@@ -4186,7 +4197,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -4263,6 +4274,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Serving Bitterroot since 1936 per snippet; no roofing info.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Serving Bitterroot since 1936 per snippet; no roofing info."
   },
   {
@@ -4463,7 +4475,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -4540,6 +4552,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Ace page address 301 River St is shared with Darlow's Quality Foods (grocery); likely a small hardware section. No lumber/roofing info found.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Ace page address 301 River St is shared with Darlow's Quality Foods (grocery); likely a small hardware section. No lumber/roofing info found."
   },
   {
@@ -4740,7 +4753,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -4871,6 +4884,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only."
   },
   {
@@ -5071,7 +5085,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -5249,6 +5263,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Independent True Value dealer; chain online catalogue lists a full roofing range but store page names no roofing or lumber stock.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Independent True Value dealer; chain online catalogue lists a full roofing range but store page names no roofing or lumber stock."
   },
   {
@@ -5449,7 +5464,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -5631,6 +5646,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "General store (gifts, gas, firewood per directories) and Do it Best member; no website; street number differs across directories (111 S Main per Do it Best).",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. General store (gifts, gas, firewood per directories) and Do it Best member; no website; street number differs across directories (111 S Main per Do it Best)."
   },
   {
@@ -5835,9 +5851,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {
-    "own page": 2
-   },
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -6065,6 +6079,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Roofing neither confirmed nor excluded: site names Stihl, Milwaukee, DeWalt, Rodda Paint, Big Timber, Diablo and departments for concrete, drywall, insulation, lumber, no roofing. Online catalogue is empty. Special orders are available. One shared website for Plains, Superior and Thompson Falls.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Roofing neither confirmed nor excluded: site names Stihl, Milwaukee, DeWalt, Rodda Paint, Big Timber, Diablo and departments for concrete, drywall, insulation, lumber, no roofing. Online catalogue is empty. Special orders are available. One shared website for Plains, Superior and Thompson Falls."
   },
   {
@@ -6261,7 +6276,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -6443,6 +6458,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Do it Best store, 110 E Railroad. Do not confuse with Gambles Hardware in St. Ignatius (gambleshardware.net, different store). Contractor directories mention roofing but are unverified and likely generic.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Do it Best store, 110 E Railroad. Do not confuse with Gambles Hardware in St. Ignatius (gambleshardware.net, different store). Contractor directories mention roofing but are unverified and likely generic."
   },
   {
@@ -6643,7 +6659,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -6774,6 +6790,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only."
   },
   {
@@ -6974,7 +6991,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -7156,6 +7173,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Do it Best store, 218 Main St. Search snippet lists gutters, siding, deck boards, dimensional lumber; no roofing item seen. Yellow Pages open/closed status conflicts.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Do it Best store, 218 Main St. Search snippet lists gutters, siding, deck boards, dimensional lumber; no roofing item seen. Yellow Pages open/closed status conflicts."
   },
   {
@@ -7356,7 +7374,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -7441,6 +7459,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Listing name says formerly Grizzly Hardware/Home Center (Blackfoot Valley Dispatch 2020 column: Foleys bought Grizzly Home Center 2004); Ace page title now 'Valley Ace Hardware Lincoln'. Roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Listing name says formerly Grizzly Hardware/Home Center (Blackfoot Valley Dispatch 2020 column: Foleys bought Grizzly Home Center 2004); Ace page title now 'Valley Ace Hardware Lincoln'. Roofing not confirmed."
   },
   {
@@ -7641,7 +7660,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -7726,6 +7745,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: departments are automotive, cleaning, electrical, tools, hardware, housewares, paint, plumbing, sporting goods; no building materials/roofing listed (not proof of absence). Run by Rome Enterprises Inc.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: departments are automotive, cleaning, electrical, tools, hardware, housewares, paint, plumbing, sporting goods; no building materials/roofing listed (not proof of absence). Run by Rome Enterprises Inc."
   },
   {
@@ -7926,7 +7946,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -8108,6 +8128,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Do it Best page for Deer Lodge repeats the Corvallis blurb; search snippet says lumber and plywood categories but no roofing. Address 401 Milwaukee Ave per own site; some directories say 618 Main St.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Do it Best page for Deer Lodge repeats the Corvallis blurb; search snippet says lumber and plywood categories but no roofing. Address 401 Milwaukee Ave per own site; some directories say 618 Main St."
   },
   {
@@ -8308,7 +8329,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -8486,6 +8507,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "DISPUTED: truevalue.com page for 212 Cottonwood shows Burley, ID text; search (discoveranaconda.com) lists Stokes True Value Hardware at 1525 W Park Ave, 406-563-5383, so address/phone may be outdated. Roofing stock unknown.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. DISPUTED: truevalue.com page for 212 Cottonwood shows Burley, ID text; search (discoveranaconda.com) lists Stokes True Value Hardware at 1525 W Park Ave, 406-563-5383, so address/phone may be outdated. Roofing stock unknown."
   },
   {
@@ -8693,9 +8715,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {
-    "own page": 1
-   },
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -8866,6 +8886,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Tiny Wix-style site (c) 2021 with no roofing listing. Sister store of Don's Home Center under Goodworks Evergreen (per Don's about page) but a shared catalogue is not proven, so Don's roofing list is not applied. Not found in BBB building-materials search.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Tiny Wix-style site (c) 2021 with no roofing listing. Sister store of Don's Home Center under Goodworks Evergreen (per Don's about page) but a shared catalogue is not proven, so Don's roofing list is not applied. Not found in BBB building-materials search."
   },
   {
@@ -9066,7 +9087,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -9143,6 +9164,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Owned by Dowdell and Shellenberg per Ace page snippet. Roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Owned by Dowdell and Shellenberg per Ace page snippet. Roofing not confirmed."
   },
   {
@@ -9347,7 +9369,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -9432,6 +9454,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: Ace page shows a lumber and building materials department; roofing not named. Toro dealer page (200) lists only lawn equipment.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: Ace page shows a lumber and building materials department; roofing not named. Toro dealer page (200) lists only lawn equipment."
   },
   {
@@ -9632,9 +9655,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {
-    "own page": 2
-   },
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -9862,6 +9883,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Roofing neither confirmed nor excluded: site names Stihl, Milwaukee, DeWalt, Rodda Paint, Big Timber, Diablo and departments for concrete, drywall, insulation, lumber, no roofing. Online catalogue is empty. Special orders are available. One shared website for Plains, Superior and Thompson Falls.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Roofing neither confirmed nor excluded: site names Stihl, Milwaukee, DeWalt, Rodda Paint, Big Timber, Diablo and departments for concrete, drywall, insulation, lumber, no roofing. Online catalogue is empty. Special orders are available. One shared website for Plains, Superior and Thompson Falls."
   },
   {
@@ -10062,7 +10084,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -10240,6 +10262,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Independent True Value dealer, also a U-Haul dealer; page names no roofing stock. Search shows differing phone (406-723-7310 on U-Haul page).",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Independent True Value dealer, also a U-Haul dealer; page names no roofing stock. Search shows differing phone (406-723-7310 on U-Haul page)."
   },
   {
@@ -10444,7 +10467,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -10521,6 +10544,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Toro listing gives 1839 Harrison Ave for same phone (address conflict with 2607 Harrison). Roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Toro listing gives 1839 Harrison Ave for same phone (address conflict with 2607 Harrison). Roofing not confirmed."
   },
   {
@@ -10721,7 +10745,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -10852,6 +10876,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. Montana Ace site (employee-owned, 8 stores) lists no roofing department; building-supplies list ends 'and More' so absence is not proven. Chain-level evidence only."
   },
   {
@@ -11052,7 +11077,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -11137,6 +11162,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Valley Ace Helena opened April (Bartmess family's first Ace store; KRTV). Roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Valley Ace Helena opened April (Bartmess family's first Ace store; KRTV). Roofing not confirmed."
   },
   {
@@ -11337,7 +11363,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -11422,6 +11448,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: Ace page lists departments hardware, cleaning, auto, lawn/garden, plumbing, paint, tools, electrical (no building materials/roofing). Also listed as 'Rock Hand Hardware', store since 1939 per directory.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: Ace page lists departments hardware, cleaning, auto, lawn/garden, plumbing, paint, tools, electrical (no building materials/roofing). Also listed as 'Rock Hand Hardware', store since 1939 per directory."
   },
   {
@@ -11622,7 +11649,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -11699,6 +11726,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. No Ace store page found for 2148 US Hwy 2 E (input URL is generic locator); name may be 'Glacier and Columbia Falls Ace'. Roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. No Ace store page found for 2148 US Hwy 2 E (input URL is generic locator); name may be 'Glacier and Columbia Falls Ace'. Roofing not confirmed."
   },
   {
@@ -11899,7 +11927,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -11984,6 +12012,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: Ace page lists a lumber yard department; roofing not named. Wallace ID is ~100+ mi from Missoula, likely outside radius.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Search snippet: Ace page lists a lumber yard department; roofing not named. Wallace ID is ~100+ mi from Missoula, likely outside radius."
   },
   {
@@ -12184,7 +12213,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "unclear",
-   "classBasis": {},
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -12269,6 +12298,7 @@
    },
    "roofingSales": "unknown",
    "inventoryNotes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Opened Oct 27, 2022 at 104 S Main (Ace news release; owners Bridget and Dale Morse); no store website. Separate Do it Best 'Boulder Hardware' at 121 N Main also exists (doitbest.com) and is a different business. Roofing not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": "No roofing material or accessory confirmed from public pages, and no proof they do not sell it. acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Opened Oct 27, 2022 at 104 S Main (Ace news release; owners Bridget and Dale Morse); no store website. Separate Do it Best 'Boulder Hardware' at 121 N Main also exists (doitbest.com) and is a different business. Roofing not confirmed."
   }
  ]

@@ -59,3 +59,5 @@
 .reg-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 480px) { .dir-logo { width: 54px; height: 40px; } .dir-invl li { grid-template-columns: 96px 1fr; } .dir-f .sf-k { min-width: 0; width: 100%; } }
 @media (pointer: coarse) { .dir .sf-segb { padding: 9px 12px; } .dir select, .dir input { min-height: 40px; } }
+.dir-own { font-size: 12px; color: var(--accent); border-left: 3px solid var(--accent); padding-left: 8px; }
+.dir-badge.own { border-style: dotted; }

@@ -55,6 +55,10 @@ def main():
     p = os.path.join(ROOT, 'data', 'inventory_overrides.json')
     if os.path.exists(p):
         over = json.load(open(p))
+    class_over = {}
+    p2 = os.path.join(ROOT, 'data', 'class_overrides.json')
+    if os.path.exists(p2):
+        class_over = {k: v for k, v in json.load(open(p2)).items() if isinstance(v, dict)}
     keep, removed, unverified, missing = [], [], [], []
     os.makedirs(os.path.join(ROOT, 'data', 'inventory'), exist_ok=True)
     for s in allj['suppliers']:
@@ -99,6 +103,15 @@ def main():
         rec['roofingSales'] = r.get('roofingSales')
         rec['inventoryNotes'] = r.get('notes')
         rec['sellsRoofing'] = {'total': True, 'semi': True, 'remove': False, 'unclear': 'unclear'}[cls]
+        rec['classBasis'] = rec['basis']
+        rec['ownerOverride'] = False
+        ov = class_over.get(s['slug'])
+        if ov:  # the owner knows better than the online catalogue
+            rec['unconfirmedOnline'] = rec['missingForTotal']
+            rec.update({'class': ov['class'], 'classConfidence': ov['classConfidence'], 'basis': ov['basis'], 'classBasis': ov['basis'],
+                        'classNote': ov['classNote'], 'ownerOverride': True, 'ownerOverrideDate': ov['ownerOverrideDate'],
+                        'missingForTotal': [], 'sellsRoofing': True})
+            cls = ov['class']
         rec['unverifiedReason'] = None
         if cls == 'unclear':
             rec['unverifiedReason'] = ('No roofing material or accessory confirmed from public pages, and no proof they '

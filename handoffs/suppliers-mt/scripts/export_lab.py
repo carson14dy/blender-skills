@@ -27,7 +27,7 @@ for s in d['suppliers']:
         shutil.copy(os.path.join(ROOT, 'logos-web', logo), os.path.join(out, 'logos', logo))
     rec.append({
         'id': s['slug'], 'name': s['name'], 'brand': s['brand'], 'type': s['type'], 'cls': s['class'], 'basis': s['basis'],
-        'conf': s['classConfidence'], 'note': s['classNote'], 'miss': s['missingForTotal'],
+        'conf': s['classConfidence'], 'note': s['classNote'], 'miss': s['missingForTotal'], 'own': s['ownerOverride'], 'unconf': s.get('unconfirmedOnline', []),
         'logo': ('logos/' + logo) if logo else None, 'dark': s['logoBackground'] == 'dark',
         'addr': s['address'], 'city': s['city'], 'st': s['state'], 'zip': s['zip'], 'lat': s['lat'], 'lon': s['lon'],
         'place': s['place'], 'cdp': s['cdp'], 'inCity': s['inCityLimits'],

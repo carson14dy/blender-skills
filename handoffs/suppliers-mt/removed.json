@@ -199,9 +199,7 @@
    "classConfidence": null,
    "classNote": null,
    "class": "remove",
-   "classBasis": {
-    "own page": 1
-   },
+   "classBasis": null,
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -584,6 +582,7 @@
    },
    "roofingSales": "does-not-sell",
    "inventoryNotes": "Drywall, steel stud and insulation supplier; every product page checked has no roofing item. Crane-truck delivery could reach roofs but only for items they sell.",
+   "ownerOverride": false,
    "unverifiedReason": null,
    "removedReason": "Drywall, steel stud and insulation supplier; every product page checked has no roofing item. Crane-truck delivery could reach roofs but only for items they sell."
   }

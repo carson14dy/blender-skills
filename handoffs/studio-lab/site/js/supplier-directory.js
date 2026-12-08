@@ -226,7 +226,7 @@ export function createDirectory(ctx) {
   const basisText = { 'store page': 'backed by the store\'s own page', 'chain catalog': 'backed by the chain\'s online catalog', snippet: 'low confidence: chain site unreadable, search text only' };
 
   function badge(s) {
-    const b = el('span', { class: `dir-badge ${s.cls} conf-${s.conf || 'none'}`, title: basisText[s.basis] || '' }, CLASS_LABEL[s.cls]);
+    const b = el('span', { class: `dir-badge ${s.cls} conf-${s.conf || 'none'}${s.own ? ' own' : ''}`, title: s.own ? 'Owner override' : basisText[s.basis] || '' }, CLASS_LABEL[s.cls] + (s.own ? ' · owner' : ''));
     return b;
   }
 
@@ -246,8 +246,8 @@ export function createDirectory(ctx) {
       grid.append(el('li', { class: `st-${status}` }, el('b', {}, label), el('span', {}, status === 'yes' ? (items.length ? items.join(', ') : 'yes') : status === 'no' ? 'no' : 'not confirmed')));
     }
     put(inv, grid, el('p', { class: 'hint' }, `Checked ${s.checked} from public pages only; nobody was called. Open: ${s.open}. Sells roofing: ${s.sells}.`));
-    const flags = s.miss?.length ? el('p', { class: 'dir-miss' }, el('b', {}, s.cls === 'total' ? '' : 'Not confirmed for a whole re-roof: '), s.cls === 'total' ? 'All seven re-roof items confirmed.' : s.miss.map((f) => FLAG_LABEL[f] || f).join(', ')) : el('p', { class: 'dir-miss' }, 'All seven re-roof items confirmed.');
-    const lowNote = s.note ? el('p', { class: 'dir-low' }, s.note) : null;
+    const flags = s.own ? el('p', { class: 'dir-miss' }, el('b', {}, 'Owner override: '), `total, though its online pages do not show: ${(s.unconf || []).map((f) => FLAG_LABEL[f] || f).join(', ') || 'nothing missing'}.`) : s.miss?.length ? el('p', { class: 'dir-miss' }, el('b', {}, s.cls === 'total' ? '' : 'Not confirmed for a whole re-roof: '), s.cls === 'total' ? 'All seven re-roof items confirmed.' : s.miss.map((f) => FLAG_LABEL[f] || f).join(', ')) : el('p', { class: 'dir-miss' }, 'All seven re-roof items confirmed.');
+    const lowNote = s.note ? el('p', { class: s.own ? 'dir-own' : 'dir-low' }, s.note) : null;
     const place = s.inCity ? `${s.place} city limits` : s.cdp ? `${s.cdp} (unincorporated)` : `${s.city} area, outside city limits`;
     const root = el('li', { class: `dir-card ${s.cls}`, 'data-slug': s.id },
       el('div', { class: 'dir-top' }, logo(s),

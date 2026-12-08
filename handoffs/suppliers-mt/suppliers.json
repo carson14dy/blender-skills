@@ -452,9 +452,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "total",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [],
    "inventory": {
     "steepSlope": {
@@ -704,6 +702,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Seven flags rest on the corporate online catalogue category tree (no brand or stock data), plus the branch page naming steep slope rooftop delivery; branch stock not independently confirmed. Manufacturer locators not useful (contractor-only). Branch address and phone match input. Chain-catalogue re-check 2026-12-08: no change; all seven flags were already yes from the corporate catalogue category tree (macarthurco.com/residential-roofing lists Shingle Hip & Ridge, Drip Edge Aluminum/Steel, Ice & Water Shield, coil and cap nails).",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -903,9 +902,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "total",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [],
    "inventory": {
     "steepSlope": {
@@ -1199,6 +1196,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Chain catalogue on homedepot.com fetched OK (store page is store scope). Full re-roof set listed online; local shelf stock, delivery radius and rooftop drop not published. Special order and commercial items go through the Pro Desk. Store page says no rental center.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -1398,9 +1396,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "total",
-   "classBasis": {
-    "other": 8
-   },
+   "classBasis": "snippet",
    "missingForTotal": [],
    "inventory": {
     "steepSlope": {
@@ -1686,6 +1682,510 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "lowes.com blocked (403) for store, category and product pages; evidence is search-index text only (weak). Store roofing-supply page for this store says it carries shingles, underlayment, ridge vents and roof flashing. One Lowe's listing shows a different Missoula address (901 Appleway Ave); others show 3100 N Reserve St.",
+   "ownerOverride": false,
+   "unverifiedReason": null
+  },
+  {
+   "slug": "abc-supply-missoula",
+   "name": "ABC Supply Co. – Missoula",
+   "brand": "ABC Supply",
+   "type": "roofing distributor",
+   "logo": "logos/abc-supply-missoula.svg",
+   "logoBackground": "light",
+   "logoSourceUrl": "https://www.abcsupply.com/wp-content/uploads/2026/03/ABC-US-Exteriors-Logo.svg",
+   "address": "5975 Sandpiper Dr",
+   "city": "Missoula",
+   "state": "MT",
+   "zip": null,
+   "lat": 46.929174,
+   "lon": -114.08656,
+   "geoSource": "US Census geocoder (address-range interpolation), step 1",
+   "timezone": "America/Denver",
+   "place": "Missoula",
+   "placeFull": null,
+   "placeGeoid": "3050200",
+   "inCityLimits": true,
+   "cdp": null,
+   "area": "Missoula",
+   "straightMi": 7.4,
+   "roadMi": 8.6,
+   "driveMin": 17,
+   "distanceFrom": "office",
+   "distanceSource": "OSRM public demo server (driving), straight line by haversine",
+   "distanceDate": "2026-12-08",
+   "distance": {
+    "office": {
+     "straightMi": 7.4,
+     "roadMi": 8.6,
+     "driveMin": 17
+    },
+    "missoula": {
+     "straightMi": 5.9,
+     "roadMi": 6.9,
+     "driveMin": 11
+    },
+    "anaconda": {
+     "straightMi": 77.6,
+     "roadMi": 111.8,
+     "driveMin": 115
+    },
+    "boulder": {
+     "straightMi": 105.0,
+     "roadMi": 150.1,
+     "driveMin": 160
+    },
+    "butte": {
+     "straightMi": 97.7,
+     "roadMi": 124.3,
+     "driveMin": 123
+    },
+    "darby": {
+     "straightMi": 62.7,
+     "roadMi": 68.3,
+     "driveMin": 93
+    },
+    "deer-lodge": {
+     "straightMi": 73.9,
+     "roadMi": 87.3,
+     "driveMin": 89
+    },
+    "evergreen": {
+     "straightMi": 90.2,
+     "roadMi": 118.1,
+     "driveMin": 152
+    },
+    "florence": {
+     "straightMi": 20.4,
+     "roadMi": 24.5,
+     "driveMin": 37
+    },
+    "forest-hill-village": {
+     "straightMi": 82.6,
+     "roadMi": 112.7,
+     "driveMin": 147
+    },
+    "hamilton": {
+     "straightMi": 46.9,
+     "roadMi": 51.3,
+     "driveMin": 70
+    },
+    "helena": {
+     "straightMi": 100.5,
+     "roadMi": 120.1,
+     "driveMin": 129
+    },
+    "helena-valley-northwest": {
+     "straightMi": 96.9,
+     "roadMi": 127.1,
+     "driveMin": 143
+    },
+    "helena-valley-southeast": {
+     "straightMi": 105.6,
+     "roadMi": 126.4,
+     "driveMin": 142
+    },
+    "helena-valley-west-central": {
+     "straightMi": 97.6,
+     "roadMi": 124.4,
+     "driveMin": 141
+    },
+    "hot-springs": {
+     "straightMi": 54.3,
+     "roadMi": 70.9,
+     "driveMin": 103
+    },
+    "kalispell": {
+     "straightMi": 89.6,
+     "roadMi": 116.8,
+     "driveMin": 150
+    },
+    "lincoln": {
+     "straightMi": 66.8,
+     "roadMi": 84.4,
+     "driveMin": 99
+    },
+    "lolo": {
+     "straightMi": 10.9,
+     "roadMi": 14.9,
+     "driveMin": 34
+    },
+    "plains": {
+     "straightMi": 52.4,
+     "roadMi": 70.3,
+     "driveMin": 97
+    },
+    "polson": {
+     "straightMi": 52.5,
+     "roadMi": 62.9,
+     "driveMin": 80
+    },
+    "ronan": {
+     "straightMi": 41.3,
+     "roadMi": 49.9,
+     "driveMin": 61
+    },
+    "seeley-lake": {
+     "straightMi": 33.9,
+     "roadMi": 58.9,
+     "driveMin": 74
+    },
+    "stevensville": {
+     "straightMi": 29.2,
+     "roadMi": 34.0,
+     "driveMin": 50
+    },
+    "superior": {
+     "straightMi": 42.5,
+     "roadMi": 52.5,
+     "driveMin": 54
+    },
+    "wallace": {
+     "straightMi": 94.0,
+     "roadMi": 112.2,
+     "driveMin": 118
+    },
+    "wye": {
+     "straightMi": 2.7,
+     "roadMi": 5.0,
+     "driveMin": 7
+    }
+   },
+   "openConfidence": "high",
+   "openEvidence": [
+    {
+     "url": "https://www.abcsupply.com/locations/location/?id=1239",
+     "note": "step 1"
+    }
+   ],
+   "sellsRoofing": true,
+   "sellsRoofingEvidence": null,
+   "sellsRoofingConfidence": "high",
+   "checkedOn": "2026-12-08",
+   "checkedHow": "public web pages and directories only; no calls or emails",
+   "phone": "(406) 317-0200",
+   "website": "https://www.abcsupply.com/locations/location/?id=1239",
+   "hours": null,
+   "contractorAccount": null,
+   "stocks": null,
+   "delivery": {
+    "status": "not quoted",
+    "quoted": null,
+    "model": "distributor",
+    "published": {
+     "note": "No delivery price published. Distributor freight notices (for example CertainTeed's $400 per truckload from 2026-04-15) are charges into the branch, not a fee to the job.",
+     "url": "https://www.abcsupply.com/wp-content/uploads/price-increase-announcements/CT%20Freight%20Surcharge%204.15.26.pdf"
+    }
+   },
+   "notes": "Wholesale roofing/siding/gutter distributor. 2022 press release gave 14377 Pulp Mill Rd; current directory listings (2026) and the same phone show 5975 Sandpiper Dr, so the branch appears to have moved. Branch page itself is bot-protected; address from listings. Logo = header logo on abcsupply.com (alt \"ABC Supply\"). Coordinates: US Census geocoder address-range interpolation (approximate).",
+   "foundIn": "step 1",
+   "basis": "owner knowledge + chain pages",
+   "classConfidence": "medium",
+   "classNote": "Total per owner; full catalog not online",
+   "class": "total",
+   "classBasis": "owner knowledge + chain pages",
+   "missingForTotal": [],
+   "inventory": {
+    "steepSlope": {
+     "status": "yes",
+     "confirmed": [
+      "chain: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO asphalt shingles"
+     ],
+     "missing": [
+      "hip/ridge caps and starter strip not named on chain pages; branch-stocked brands unknown"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Partners: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO; 'not available at all locations'",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/media-center/press-release/abc-supply-co-inc-opens-location-in-missoula-montana/",
+       "kind": "news",
+       "scope": "store",
+       "pageDate": "2022-06-21",
+       "note": "Opened June 2022 at 14377 Pulp Mill Rd as roofing, siding distributor; aerial measurement reports offered",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/steep-slope-roofing",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Steep slope category tree: asphalt shingles, tile, cedar, metal, composite, slate; no hip/ridge cap or starter product named on any steep slope page",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "underlayment": {
+     "status": "yes",
+     "confirmed": [
+      "chain: ABC Pro Guard 20, GAF, OC, TAMKO; Grace ice & water"
+     ],
+     "missing": [
+      "store feed lists nothing"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/underlayment",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Underlayment partners incl. GAF, Owens Corning, TAMKO, Atlas, CertainTeed, ABC Pro Guard 20, Epilay",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Ice & water partners incl. Grace, GAF, Owens Corning, CertainTeed, TAMKO, Malarkey, IKO",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "metalFlashing": {
+     "status": "unclear",
+     "confirmed": [],
+     "missing": [
+      "no drip edge/step flashing/valley/pipe boot named; flashing makers listed as brands only (Metal-Era, OMG, Quality Edge, Berger, Petersen, Southeastern Metals)"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Metal roofing accessory partners: OMG, Quality Edge, Metal-Era, Berger, Geocel, Nu-Ray",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Re-checked 2026-12-08: partner brands only (American Construction Metals, Metal-Era, OMG, Quality Edge, Berger, Petersen, etc.); page names no drip edge, step flashing, valley or boot item",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "ventilation": {
+     "status": "yes",
+     "confirmed": [
+      "chain: Air Vent, Lomanco, GAF, OC vents"
+     ],
+     "missing": [
+      "not branch confirmed"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/vents",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Vent partners: Air Vent, Lomanco, GAF, CertainTeed, Owens Corning, O'Hagin, Ross",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "fastenersSealants": {
+     "status": "yes",
+     "confirmed": [
+      "chain: TRUFAST, OMG, GAF fasteners; Henry/APOC cements"
+     ],
+     "missing": [
+      "not branch confirmed"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Fastener partners: TRUFAST, OMG, GAF, Carlisle, MuleHide, Elevate",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/cements-coatings",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Cements & coatings: APOC, GAF, Henry, Karnak, Mule-Hide, TAMKO, Resisto",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Fasteners partners: Carlisle, Elevate, GAF, MuleHide, OMG Roofing Products, TRUFAST; nails not itemised",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "metalRoofing": {
+     "status": "unclear",
+     "confirmed": [],
+     "missing": [
+      "chain page only; 'not at all locations'"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/products/steep-slope-roofing/metal-roofing",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Metal roofing partners: Metal Sales, McElroy, MBCI, Fabral, Decra, Sheffield, Union Corrugating",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "lowSlope": {
+     "status": "unclear",
+     "confirmed": [],
+     "missing": [
+      "chain page only"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/products/low-slope-roofing",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Low slope: single ply, built-up, mod-bit, coating systems, structured metal panels",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "otherExterior": {
+     "status": "unclear",
+     "confirmed": [],
+     "missing": [
+      "store feed empty; ABC describes itself as roofing and siding distributor"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/media-center/press-release/abc-supply-co-inc-opens-location-in-missoula-montana/",
+       "kind": "news",
+       "scope": "store",
+       "pageDate": "2022-06-21",
+       "note": "Opened June 2022 at 14377 Pulp Mill Rd as roofing, siding distributor; aerial measurement reports offered",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "service": {
+     "status": "unclear",
+     "confirmed": [
+      "chain fleet: knuckleboom and conveyor trucks for rooftop delivery"
+     ],
+     "missing": [
+      "store services list empty; no Missoula-specific delivery text"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/services/our-fleet",
+       "kind": "supplier-page",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Fleet: knuckleboom 24' flatbed (rooftop & ground), 28'/24' flatbed with 36-40' conveyor for rooftop shingle delivery, 103' cable crane; no radius",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+       "fetched": "2026-12-08"
+      }
+     ]
+    }
+   },
+   "fullReroof": {
+    "shingles": "yes",
+    "ridgeCaps": "unclear",
+    "underlayment": "yes",
+    "iceWater": "yes",
+    "dripEdgeFlashing": "unclear",
+    "vents": "yes",
+    "nailsFasteners": "yes"
+   },
+   "roofingSales": "sells",
+   "inventoryNotes": "Store feed lists no products or services, so everything rests on chain pages that say brands are not at all locations. Branch opened 2022 at 14377 Pulp Mill Rd and now lists 5975 Sandpiper Dr (moved; input address matches the feed). Chain-catalogue re-check 2026-12-08: abcsupply.com product pages are brand-partner lists only and say brands are 'not available at all locations'; no hip/ridge cap, drip edge, step flashing or valley item is named anywhere, so ridgeCaps and dripEdgeFlashing stay unclear (no flag changed).",
+   "ownerOverride": true,
+   "unconfirmedOnline": [
+    "ridgeCaps",
+    "dripEdgeFlashing"
+   ],
+   "ownerOverrideDate": "2026-12-08",
    "unverifiedReason": null
   },
   {
@@ -1892,9 +2392,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "total",
-   "classBasis": {
-    "other": 8
-   },
+   "classBasis": "snippet",
    "missingForTotal": [],
    "inventory": {
     "steepSlope": {
@@ -2180,6 +2678,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "lowes.com blocked (403) for store, category and product pages; evidence is search-index text only (weak). Store roofing-supply page for this store says it carries shingles, underlayment, ridge vents and roof flashing.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -2382,9 +2881,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "total",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [],
    "inventory": {
     "steepSlope": {
@@ -2678,6 +3175,515 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Chain catalogue on homedepot.com fetched OK (store page is store scope). Full re-roof set listed online; local shelf stock, delivery radius and rooftop drop not published. Special order and commercial items go through the Pro Desk.",
+   "ownerOverride": false,
+   "unverifiedReason": null
+  },
+  {
+   "slug": "abc-supply-kalispell",
+   "name": "ABC Supply Co. – Kalispell",
+   "brand": "ABC Supply",
+   "type": "roofing distributor",
+   "logo": "logos/abc-supply-missoula.svg",
+   "logoBackground": "light",
+   "logoSourceUrl": null,
+   "address": "2301 US Highway 2 E",
+   "city": "Kalispell",
+   "state": "MT",
+   "zip": "59901",
+   "lat": 48.229716,
+   "lon": -114.27594,
+   "geoSource": "US Census geocoder (address-range interpolation) (matched: 2301 US HWY 2 E, KALISPELL, MT, 59901)",
+   "timezone": "America/Denver",
+   "place": null,
+   "placeFull": null,
+   "placeGeoid": null,
+   "inCityLimits": false,
+   "cdp": "Evergreen",
+   "area": "Kalispell area (outside city limits)",
+   "straightMi": 97.4,
+   "roadMi": 128.7,
+   "driveMin": 164,
+   "distanceFrom": "office",
+   "distanceSource": "OSRM public demo server (driving), straight line by haversine",
+   "distanceDate": "2026-12-08",
+   "distance": {
+    "office": {
+     "straightMi": 97.4,
+     "roadMi": 128.7,
+     "driveMin": 164
+    },
+    "missoula": {
+     "straightMi": 94.7,
+     "roadMi": 124.1,
+     "driveMin": 157
+    },
+    "anaconda": {
+     "straightMi": 158.1,
+     "roadMi": 213.5,
+     "driveMin": 241
+    },
+    "boulder": {
+     "straightMi": 170.9,
+     "roadMi": 225.7,
+     "driveMin": 256
+    },
+    "butte": {
+     "straightMi": 174.2,
+     "roadMi": 226.0,
+     "driveMin": 249
+    },
+    "darby": {
+     "straightMi": 152.4,
+     "roadMi": 186.1,
+     "driveMin": 240
+    },
+    "deer-lodge": {
+     "straightMi": 145.7,
+     "roadMi": 189.0,
+     "driveMin": 214
+    },
+    "evergreen": {
+     "straightMi": 0.2,
+     "roadMi": 0.3,
+     "driveMin": 1
+    },
+    "florence": {
+     "straightMi": 110.6,
+     "roadMi": 142.3,
+     "driveMin": 184
+    },
+    "forest-hill-village": {
+     "straightMi": 7.7,
+     "roadMi": 9.8,
+     "driveMin": 23
+    },
+    "hamilton": {
+     "straightMi": 136.7,
+     "roadMi": 169.1,
+     "driveMin": 217
+    },
+    "helena": {
+     "straightMi": 154.5,
+     "roadMi": 195.8,
+     "driveMin": 225
+    },
+    "helena-valley-northwest": {
+     "straightMi": 146.5,
+     "roadMi": 197.8,
+     "driveMin": 231
+    },
+    "helena-valley-southeast": {
+     "straightMi": 157.0,
+     "roadMi": 202.1,
+     "driveMin": 238
+    },
+    "helena-valley-west-central": {
+     "straightMi": 149.9,
+     "roadMi": 199.4,
+     "driveMin": 235
+    },
+    "hot-springs": {
+     "straightMi": 46.6,
+     "roadMi": 67.7,
+     "driveMin": 96
+    },
+    "kalispell": {
+     "straightMi": 2.6,
+     "roadMi": 5.2,
+     "driveMin": 10
+    },
+    "lincoln": {
+     "straightMi": 115.6,
+     "roadMi": 148.6,
+     "driveMin": 173
+    },
+    "lolo": {
+     "straightMi": 101.0,
+     "roadMi": 132.7,
+     "driveMin": 181
+    },
+    "plains": {
+     "straightMi": 60.2,
+     "roadMi": 85.5,
+     "driveMin": 122
+    },
+    "polson": {
+     "straightMi": 37.9,
+     "roadMi": 55.8,
+     "driveMin": 76
+    },
+    "ronan": {
+     "straightMi": 49.2,
+     "roadMi": 68.5,
+     "driveMin": 92
+    },
+    "seeley-lake": {
+     "straightMi": 82.5,
+     "roadMi": 95.8,
+     "driveMin": 115
+    },
+    "stevensville": {
+     "straightMi": 119.3,
+     "roadMi": 151.8,
+     "driveMin": 197
+    },
+    "superior": {
+     "straightMi": 77.2,
+     "roadMi": 128.5,
+     "driveMin": 181
+    },
+    "wallace": {
+     "straightMi": 92.5,
+     "roadMi": 161.4,
+     "driveMin": 219
+    },
+    "wye": {
+     "straightMi": 88.5,
+     "roadMi": 122.3,
+     "driveMin": 154
+    }
+   },
+   "openConfidence": "high",
+   "openEvidence": [
+    {
+     "url": "https://www.abcsupply.com/locations/location/?id=1285",
+     "note": "Official ABC branch page (redirects to /location/kalispell-mt-59901-2835/, title 'ABC Supply - Kalispell, MT'). Not bot-walled; page data comes from the site's own public API https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285 (branch 1285, 2301 US Highway 2 E, Kalispell 59901-2835, (406) 755-3388, manager Craig Metzler)."
+    },
+    {
+     "url": "https://www.abcsupply.com/news-events/new-location-in-kalispell-montana-brings-resources-to-a-growing-market/",
+     "note": "ABC press release: Thermal Tech site at 2301 Highway 2E became an ABC branch on 2023-03-13."
+    }
+   ],
+   "sellsRoofing": true,
+   "sellsRoofingEvidence": {
+    "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+    "note": "Branch product list: asphalt shingles (Malarkey, Owens Corning, GAF), composite shingles, slate, siding (vinyl, James Hardie, LP, steel), roofing accessories; services include Rooftop Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil."
+   },
+   "sellsRoofingConfidence": "high",
+   "checkedOn": "2026-12-08",
+   "checkedHow": "public web pages and directories only; no calls or emails",
+   "phone": "(406) 755-3388",
+   "website": "https://www.abcsupply.com/locations/location/?id=1285",
+   "hours": "Mon-Fri 7:00 AM-4:00 PM (branch page: 'Summer hours until mid-November'; Missoula branch moved to winter hours 8-4 on Oct 5, so expect similar here)",
+   "contractorAccount": null,
+   "stocks": null,
+   "delivery": {
+    "status": "not quoted",
+    "quoted": null,
+    "model": "distributor",
+    "published": {
+     "note": "No delivery price published. Distributor freight notices (for example CertainTeed's $400 per truckload from 2026-04-15) are charges into the branch, not a fee to the job.",
+     "url": "https://www.abcsupply.com/wp-content/uploads/price-increase-announcements/CT%20Freight%20Surcharge%204.15.26.pdf"
+    }
+   },
+   "notes": "Hint confirmed. Branch #1285; ZIP+4 59901-2835 on the official page.",
+   "foundIn": "step 2 (100-mile search)",
+   "basis": "owner knowledge + chain pages",
+   "classConfidence": "medium",
+   "classNote": "Total per owner; full catalog not online",
+   "class": "total",
+   "classBasis": "owner knowledge + chain pages",
+   "missingForTotal": [],
+   "inventory": {
+    "steepSlope": {
+     "status": "yes",
+     "confirmed": [
+      "Malarkey, Owens Corning, GAF asphalt shingles (store)",
+      "Brava, DaVinci Roofscapes, Decra, F-Wave composite",
+      "Virginia Slate"
+     ],
+     "missing": [
+      "hip/ridge caps and starter strip not named on chain pages; branch-stocked brands unknown"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Partners: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO; 'not available at all locations'",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/steep-slope-roofing",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Steep slope category tree: asphalt shingles, tile, cedar, metal, composite, slate; no hip/ridge cap or starter product named on any steep slope page",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "underlayment": {
+     "status": "yes",
+     "confirmed": [
+      "'Roofing Accessories' at store; chain underlayment and ice & water partner lists"
+     ],
+     "missing": [
+      "products at this branch not itemised"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/underlayment",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Underlayment partners incl. GAF, Owens Corning, TAMKO, Atlas, CertainTeed, ABC Pro Guard 20, Epilay",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Ice & water partners incl. Grace, GAF, Owens Corning, CertainTeed, TAMKO, Malarkey, IKO",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "metalFlashing": {
+     "status": "unclear",
+     "confirmed": [],
+     "missing": [
+      "no drip edge/step flashing/valley/pipe boot named; flashing makers listed as brands only (Metal-Era, OMG, Quality Edge, Berger, Petersen, Southeastern Metals)"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Metal roofing accessory partners: OMG, Quality Edge, Metal-Era, Berger, Geocel, Nu-Ray",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Re-checked 2026-12-08: partner brands only (American Construction Metals, Metal-Era, OMG, Quality Edge, Berger, Petersen, etc.); page names no drip edge, step flashing, valley or boot item",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "ventilation": {
+     "status": "yes",
+     "confirmed": [
+      "chain vent partners (Air Vent, Lomanco, GAF) under store 'Roofing Accessories'"
+     ],
+     "missing": [
+      "vent types not itemised for branch"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/vents",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Vent partners: Air Vent, Lomanco, GAF, CertainTeed, Owens Corning, O'Hagin, Ross",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "fastenersSealants": {
+     "status": "yes",
+     "confirmed": [
+      "Caulks/Sealants (store bucket)",
+      "chain: TRUFAST, OMG, GAF fasteners; Henry/APOC cements"
+     ],
+     "missing": [
+      "nails not itemised"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Fastener partners: TRUFAST, OMG, GAF, Carlisle, MuleHide, Elevate",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/cements-coatings",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Cements & coatings: APOC, GAF, Henry, Karnak, Mule-Hide, TAMKO, Resisto",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Fasteners partners: Carlisle, Elevate, GAF, MuleHide, OMG Roofing Products, TRUFAST; nails not itemised",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "metalRoofing": {
+     "status": "unclear",
+     "confirmed": [
+      "Decra metal composite shingles (store)"
+     ],
+     "missing": [
+      "no metal panel category in store feed; chain page lists Metal Sales, McElroy, MBCI but 'not at all locations'"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/steep-slope-roofing/metal-roofing",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Metal roofing partners: Metal Sales, McElroy, MBCI, Fabral, Decra, Sheffield, Union Corrugating",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "lowSlope": {
+     "status": "unclear",
+     "confirmed": [],
+     "missing": [
+      "no low-slope category in store feed; chain page lists single ply, mod-bit, coatings"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/products/low-slope-roofing",
+       "kind": "supplier-catalogue",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Low slope: single ply, built-up, mod-bit, coating systems, structured metal panels",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "otherExterior": {
+     "status": "yes",
+     "confirmed": [
+      "Gutter/Rainware; Cut-To-Length Gutter Coil",
+      "Siding: CertainTeed, Norandex, James Hardie, LP SmartSide, EDCO",
+      "ACM soffit & fascia",
+      "Velux skylights"
+     ],
+     "missing": [],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      }
+     ]
+    },
+    "service": {
+     "status": "yes",
+     "confirmed": [
+      "Tools & Equipment (bucket)",
+      "Rooftop Delivery",
+      "Two-Man Roof Load",
+      "Next-Day Delivery Available",
+      "Express Pickup",
+      "GAF QuickMeasure",
+      "fleet: knuckleboom/conveyor trucks (chain)"
+     ],
+     "missing": [
+      "no radius or price published"
+     ],
+     "evidence": [
+      {
+       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
+       "kind": "supplier-page",
+       "scope": "store",
+       "pageDate": null,
+       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
+       "fetched": "2026-12-08"
+      },
+      {
+       "url": "https://www.abcsupply.com/services/our-fleet",
+       "kind": "supplier-page",
+       "scope": "chain",
+       "pageDate": null,
+       "note": "Fleet: knuckleboom 24' flatbed (rooftop & ground), 28'/24' flatbed with 36-40' conveyor for rooftop shingle delivery, 103' cable crane; no radius",
+       "fetched": "2026-12-08"
+      }
+     ]
+    }
+   },
+   "fullReroof": {
+    "shingles": "yes",
+    "ridgeCaps": "unclear",
+    "underlayment": "yes",
+    "iceWater": "yes",
+    "dripEdgeFlashing": "unclear",
+    "vents": "yes",
+    "nailsFasteners": "yes"
+   },
+   "roofingSales": "sells",
+   "inventoryNotes": "Best-evidenced ABC branch: the store data feed lists brands and rooftop/two-man load. Ridge caps and drip edge/flashing never named; underlayment, ice & water, vents, fasteners rest on chain partner lists (chain says not all brands at all branches). Chain-catalogue re-check 2026-12-08: abcsupply.com product pages are brand-partner lists only and say brands are 'not available at all locations'; no hip/ridge cap, drip edge, step flashing or valley item is named anywhere, so ridgeCaps and dripEdgeFlashing stay unclear (no flag changed).",
+   "ownerOverride": true,
+   "unconfirmedOnline": [
+    "ridgeCaps",
+    "dripEdgeFlashing"
+   ],
+   "ownerOverrideDate": "2026-12-08",
    "unverifiedReason": null
   },
   {
@@ -2884,9 +3890,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "total",
-   "classBasis": {
-    "other": 8
-   },
+   "classBasis": "snippet",
    "missingForTotal": [],
    "inventory": {
     "steepSlope": {
@@ -3172,6 +4176,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "lowes.com blocked (403) for store, category and product pages; evidence is search-index text only (weak). Store roofing-supply page for this store says it carries shingles, underlayment, ridge vents and roof flashing.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -3374,9 +4379,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "total",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [],
    "inventory": {
     "steepSlope": {
@@ -3670,6 +4673,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Chain catalogue on homedepot.com fetched OK (store page is store scope). Full re-roof set listed online; local shelf stock, delivery radius and rooftop drop not published. Special order and commercial items go through the Pro Desk. Store page says no rental center.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -3866,9 +4870,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 4
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -4065,6 +5067,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Roofing page is short and brand evidence is logo images only (2024 edit date). Web search found no dealer listing; a different business, Boyce Roofing & Construction, also exists in Missoula.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -4261,9 +5264,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 6
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -4644,6 +5645,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Contractor supply (concrete, forming, commercial roofing). Roofing evidence is company-wide (chain scope), while the Missoula branch page and nav list only concrete chemicals, so Missoula stock is unconfirmed. Mostly commercial and low-slope; shingles are only a category name. Chain-catalogue re-check 2026-12-08 (products page, manufacturers page, line-card PDF, sitemap, blog): only SHINGLES (category, brands GAF/IKO/Malarkey/Owens Corning/Decra) and ROOFING FASTENERS are named for a steep-slope re-roof; ridge caps, underlayment, ice & water, drip edge/flashing and roof vents are not named anywhere, so they stay unclear. Chain catalogue is not split by branch; branch stock unpublished.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -4840,9 +5842,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 3
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -5146,6 +6146,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -5342,9 +6343,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "semi",
-   "classBasis": {
-    "other": 6
-   },
+   "classBasis": "snippet",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -5734,6 +6733,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "tractorsupply.com is blocked to scripts (curl HTTP/2 INTERNAL_ERROR, WebFetch 503), so every chain-catalogue item is a search-result listing of a TSC page, not a fetched page; the sitemap and robots.txt are also unreadable. Chain catalogue re-check 2026-12-08: vents turned yes on a soffit vent (Lambro under-eave vent; no ridge, box or turbine vent found), cap roofing nails confirmed. Shingles, shingle ridge caps, underlayment, ice & water and drip edge/step flashing/valley/pipe boots are not found in any TSC listing (unclear, not no, because the category pages could not be read). Roofing is outbuilding-grade (Ondura corrugated asphalt panels, Arrow steel panels, polycarbonate) plus repair products and fasteners. Branch store page also unreadable; store stock unknown.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -5933,9 +6933,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps"
    ],
@@ -6285,508 +7283,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Branch page (updated 2025-07-27) matches address/phone/hours. A web search could not tie 4480 Expressway to SRS (a directory shows R & S Supply there); the SRS page is authoritative. Brand/stock detail is chain level only. Chain-catalogue re-check 2026-12-08: SRS's exclusive TopShield line (srsdistribution.com/en/products/topshield, catalogue at topshieldproducts.com) names underlayment, ice & water, drip edge, step flashing, valley metal, coil/cap nails and ridge/turbine vents. TopShield's edge-metal page lists availability states that exclude Montana and branch stock is not confirmed; hip/ridge caps still not named anywhere.",
-   "unverifiedReason": null
-  },
-  {
-   "slug": "abc-supply-missoula",
-   "name": "ABC Supply Co. – Missoula",
-   "brand": "ABC Supply",
-   "type": "roofing distributor",
-   "logo": "logos/abc-supply-missoula.svg",
-   "logoBackground": "light",
-   "logoSourceUrl": "https://www.abcsupply.com/wp-content/uploads/2026/03/ABC-US-Exteriors-Logo.svg",
-   "address": "5975 Sandpiper Dr",
-   "city": "Missoula",
-   "state": "MT",
-   "zip": null,
-   "lat": 46.929174,
-   "lon": -114.08656,
-   "geoSource": "US Census geocoder (address-range interpolation), step 1",
-   "timezone": "America/Denver",
-   "place": "Missoula",
-   "placeFull": null,
-   "placeGeoid": "3050200",
-   "inCityLimits": true,
-   "cdp": null,
-   "area": "Missoula",
-   "straightMi": 7.4,
-   "roadMi": 8.6,
-   "driveMin": 17,
-   "distanceFrom": "office",
-   "distanceSource": "OSRM public demo server (driving), straight line by haversine",
-   "distanceDate": "2026-12-08",
-   "distance": {
-    "office": {
-     "straightMi": 7.4,
-     "roadMi": 8.6,
-     "driveMin": 17
-    },
-    "missoula": {
-     "straightMi": 5.9,
-     "roadMi": 6.9,
-     "driveMin": 11
-    },
-    "anaconda": {
-     "straightMi": 77.6,
-     "roadMi": 111.8,
-     "driveMin": 115
-    },
-    "boulder": {
-     "straightMi": 105.0,
-     "roadMi": 150.1,
-     "driveMin": 160
-    },
-    "butte": {
-     "straightMi": 97.7,
-     "roadMi": 124.3,
-     "driveMin": 123
-    },
-    "darby": {
-     "straightMi": 62.7,
-     "roadMi": 68.3,
-     "driveMin": 93
-    },
-    "deer-lodge": {
-     "straightMi": 73.9,
-     "roadMi": 87.3,
-     "driveMin": 89
-    },
-    "evergreen": {
-     "straightMi": 90.2,
-     "roadMi": 118.1,
-     "driveMin": 152
-    },
-    "florence": {
-     "straightMi": 20.4,
-     "roadMi": 24.5,
-     "driveMin": 37
-    },
-    "forest-hill-village": {
-     "straightMi": 82.6,
-     "roadMi": 112.7,
-     "driveMin": 147
-    },
-    "hamilton": {
-     "straightMi": 46.9,
-     "roadMi": 51.3,
-     "driveMin": 70
-    },
-    "helena": {
-     "straightMi": 100.5,
-     "roadMi": 120.1,
-     "driveMin": 129
-    },
-    "helena-valley-northwest": {
-     "straightMi": 96.9,
-     "roadMi": 127.1,
-     "driveMin": 143
-    },
-    "helena-valley-southeast": {
-     "straightMi": 105.6,
-     "roadMi": 126.4,
-     "driveMin": 142
-    },
-    "helena-valley-west-central": {
-     "straightMi": 97.6,
-     "roadMi": 124.4,
-     "driveMin": 141
-    },
-    "hot-springs": {
-     "straightMi": 54.3,
-     "roadMi": 70.9,
-     "driveMin": 103
-    },
-    "kalispell": {
-     "straightMi": 89.6,
-     "roadMi": 116.8,
-     "driveMin": 150
-    },
-    "lincoln": {
-     "straightMi": 66.8,
-     "roadMi": 84.4,
-     "driveMin": 99
-    },
-    "lolo": {
-     "straightMi": 10.9,
-     "roadMi": 14.9,
-     "driveMin": 34
-    },
-    "plains": {
-     "straightMi": 52.4,
-     "roadMi": 70.3,
-     "driveMin": 97
-    },
-    "polson": {
-     "straightMi": 52.5,
-     "roadMi": 62.9,
-     "driveMin": 80
-    },
-    "ronan": {
-     "straightMi": 41.3,
-     "roadMi": 49.9,
-     "driveMin": 61
-    },
-    "seeley-lake": {
-     "straightMi": 33.9,
-     "roadMi": 58.9,
-     "driveMin": 74
-    },
-    "stevensville": {
-     "straightMi": 29.2,
-     "roadMi": 34.0,
-     "driveMin": 50
-    },
-    "superior": {
-     "straightMi": 42.5,
-     "roadMi": 52.5,
-     "driveMin": 54
-    },
-    "wallace": {
-     "straightMi": 94.0,
-     "roadMi": 112.2,
-     "driveMin": 118
-    },
-    "wye": {
-     "straightMi": 2.7,
-     "roadMi": 5.0,
-     "driveMin": 7
-    }
-   },
-   "openConfidence": "high",
-   "openEvidence": [
-    {
-     "url": "https://www.abcsupply.com/locations/location/?id=1239",
-     "note": "step 1"
-    }
-   ],
-   "sellsRoofing": true,
-   "sellsRoofingEvidence": null,
-   "sellsRoofingConfidence": "high",
-   "checkedOn": "2026-12-08",
-   "checkedHow": "public web pages and directories only; no calls or emails",
-   "phone": "(406) 317-0200",
-   "website": "https://www.abcsupply.com/locations/location/?id=1239",
-   "hours": null,
-   "contractorAccount": null,
-   "stocks": null,
-   "delivery": {
-    "status": "not quoted",
-    "quoted": null,
-    "model": "distributor",
-    "published": {
-     "note": "No delivery price published. Distributor freight notices (for example CertainTeed's $400 per truckload from 2026-04-15) are charges into the branch, not a fee to the job.",
-     "url": "https://www.abcsupply.com/wp-content/uploads/price-increase-announcements/CT%20Freight%20Surcharge%204.15.26.pdf"
-    }
-   },
-   "notes": "Wholesale roofing/siding/gutter distributor. 2022 press release gave 14377 Pulp Mill Rd; current directory listings (2026) and the same phone show 5975 Sandpiper Dr, so the branch appears to have moved. Branch page itself is bot-protected; address from listings. Logo = header logo on abcsupply.com (alt \"ABC Supply\"). Coordinates: US Census geocoder address-range interpolation (approximate).",
-   "foundIn": "step 1",
-   "basis": "store page",
-   "classConfidence": "high",
-   "classNote": null,
-   "class": "semi",
-   "classBasis": {
-    "own page": 4
-   },
-   "missingForTotal": [
-    "ridgeCaps",
-    "dripEdgeFlashing"
-   ],
-   "inventory": {
-    "steepSlope": {
-     "status": "yes",
-     "confirmed": [
-      "chain: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO asphalt shingles"
-     ],
-     "missing": [
-      "hip/ridge caps and starter strip not named on chain pages; branch-stocked brands unknown"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Partners: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO; 'not available at all locations'",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/media-center/press-release/abc-supply-co-inc-opens-location-in-missoula-montana/",
-       "kind": "news",
-       "scope": "store",
-       "pageDate": "2022-06-21",
-       "note": "Opened June 2022 at 14377 Pulp Mill Rd as roofing, siding distributor; aerial measurement reports offered",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/steep-slope-roofing",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Steep slope category tree: asphalt shingles, tile, cedar, metal, composite, slate; no hip/ridge cap or starter product named on any steep slope page",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "underlayment": {
-     "status": "yes",
-     "confirmed": [
-      "chain: ABC Pro Guard 20, GAF, OC, TAMKO; Grace ice & water"
-     ],
-     "missing": [
-      "store feed lists nothing"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/underlayment",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Underlayment partners incl. GAF, Owens Corning, TAMKO, Atlas, CertainTeed, ABC Pro Guard 20, Epilay",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Ice & water partners incl. Grace, GAF, Owens Corning, CertainTeed, TAMKO, Malarkey, IKO",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "metalFlashing": {
-     "status": "unclear",
-     "confirmed": [],
-     "missing": [
-      "no drip edge/step flashing/valley/pipe boot named; flashing makers listed as brands only (Metal-Era, OMG, Quality Edge, Berger, Petersen, Southeastern Metals)"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Metal roofing accessory partners: OMG, Quality Edge, Metal-Era, Berger, Geocel, Nu-Ray",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Re-checked 2026-12-08: partner brands only (American Construction Metals, Metal-Era, OMG, Quality Edge, Berger, Petersen, etc.); page names no drip edge, step flashing, valley or boot item",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "ventilation": {
-     "status": "yes",
-     "confirmed": [
-      "chain: Air Vent, Lomanco, GAF, OC vents"
-     ],
-     "missing": [
-      "not branch confirmed"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/vents",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Vent partners: Air Vent, Lomanco, GAF, CertainTeed, Owens Corning, O'Hagin, Ross",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "fastenersSealants": {
-     "status": "yes",
-     "confirmed": [
-      "chain: TRUFAST, OMG, GAF fasteners; Henry/APOC cements"
-     ],
-     "missing": [
-      "not branch confirmed"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Fastener partners: TRUFAST, OMG, GAF, Carlisle, MuleHide, Elevate",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/cements-coatings",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Cements & coatings: APOC, GAF, Henry, Karnak, Mule-Hide, TAMKO, Resisto",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Fasteners partners: Carlisle, Elevate, GAF, MuleHide, OMG Roofing Products, TRUFAST; nails not itemised",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "metalRoofing": {
-     "status": "unclear",
-     "confirmed": [],
-     "missing": [
-      "chain page only; 'not at all locations'"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/products/steep-slope-roofing/metal-roofing",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Metal roofing partners: Metal Sales, McElroy, MBCI, Fabral, Decra, Sheffield, Union Corrugating",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "lowSlope": {
-     "status": "unclear",
-     "confirmed": [],
-     "missing": [
-      "chain page only"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/products/low-slope-roofing",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Low slope: single ply, built-up, mod-bit, coating systems, structured metal panels",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "otherExterior": {
-     "status": "unclear",
-     "confirmed": [],
-     "missing": [
-      "store feed empty; ABC describes itself as roofing and siding distributor"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/media-center/press-release/abc-supply-co-inc-opens-location-in-missoula-montana/",
-       "kind": "news",
-       "scope": "store",
-       "pageDate": "2022-06-21",
-       "note": "Opened June 2022 at 14377 Pulp Mill Rd as roofing, siding distributor; aerial measurement reports offered",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "service": {
-     "status": "unclear",
-     "confirmed": [
-      "chain fleet: knuckleboom and conveyor trucks for rooftop delivery"
-     ],
-     "missing": [
-      "store services list empty; no Missoula-specific delivery text"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/services/our-fleet",
-       "kind": "supplier-page",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Fleet: knuckleboom 24' flatbed (rooftop & ground), 28'/24' flatbed with 36-40' conveyor for rooftop shingle delivery, 103' cable crane; no radius",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
-       "fetched": "2026-12-08"
-      }
-     ]
-    }
-   },
-   "fullReroof": {
-    "shingles": "yes",
-    "ridgeCaps": "unclear",
-    "underlayment": "yes",
-    "iceWater": "yes",
-    "dripEdgeFlashing": "unclear",
-    "vents": "yes",
-    "nailsFasteners": "yes"
-   },
-   "roofingSales": "sells",
-   "inventoryNotes": "Store feed lists no products or services, so everything rests on chain pages that say brands are not at all locations. Branch opened 2022 at 14377 Pulp Mill Rd and now lists 5975 Sandpiper Dr (moved; input address matches the feed). Chain-catalogue re-check 2026-12-08: abcsupply.com product pages are brand-partner lists only and say brands are 'not available at all locations'; no hip/ridge cap, drip edge, step flashing or valley item is named anywhere, so ridgeCaps and dripEdgeFlashing stay unclear (no flag changed).",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -6983,9 +7480,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 8
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "nailsFasteners"
@@ -7327,6 +7822,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Roofing is listed at this store, but chain text says products vary by location and no brands are named. Store lists Install Services. Chain re-check 2026-12-08: bldr.com roofing, hardware, exterior and tools category pages name no roofing brand, ridge cap or roofing nail; every category page says products vary by location, so catalogue evidence is chain-level only.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -7523,9 +8019,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 7
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -7739,6 +8233,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Metal roll-former/manufacturer: sells panels, trim and accessories, no asphalt shingles. One third-party listing shows 7600 Desmet Rd for the same phone; the site says 6574 US Hwy 10 W.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -7939,9 +8434,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "nailsFasteners"
    ],
@@ -8492,6 +8985,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Chain catalogue is rich; store page says carries metal and shingles but 'ask what is in stock'. Only gap for total is roofing nails. Missoula store opened recently ('newest store'); its own page lists only general building materials. Chain re-check 2026-12-08: no flag changed; product-level evidence added (GAF HDZ, Timberline HD hip & ridge, Pabco ridge cap, ProStart, ice and water lines, D-flashing, step flashing); roofing nails still not named.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -8692,9 +9186,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "nailsFasteners"
    ],
@@ -9235,6 +9727,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Store page says roofing is not stocked, only ordered; no boom truck, ground delivery only. Chain re-check 2026-12-08: under the owner ruling the chain catalogue (GAF/Pabco/CertainTeed shingles and hip & ridge, GAF starter, FeltBuster/DeckArmor, WeatherWatch/Grip-Rite/GAP ice and water, D-flashing drip edge, step flashing, rolled valley, hub vent categories) turns six flags yes at chain scope; roofing nails still not named.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -9435,9 +9928,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 5
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -9661,6 +10152,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Best-documented store in this batch: has a roofing section (Pabco shingles stocked; OC/Malarkey/GAF special order) and four metal roofing makers. Parent Goodworks Evergreen also owns Anaconda Building Center.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -9857,9 +10349,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 3
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -10163,6 +10653,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -10366,9 +10857,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "nailsFasteners"
    ],
@@ -10919,6 +11408,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Chain catalogue is rich; store page says carries metal and shingles but 'ask what is in stock'. Only gap for total is roofing nails. Chain re-check 2026-12-08: no flag changed; product-level evidence added (GAF HDZ, Timberline HD hip & ridge, Pabco ridge cap, ProStart, ice and water lines, D-flashing, step flashing); roofing nails still not named.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -11119,9 +11609,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 4
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -11371,6 +11859,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Bloedorns bought Darby Distribution; same address 3277 Old Darby Rd. Roofing page is company-wide and says stock varies by location; Do it Best locator still lists 'Darby Distribution' at this address.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -11571,9 +12060,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 3
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -11877,6 +12364,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -12084,9 +12572,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "nailsFasteners"
    ],
@@ -12637,6 +13123,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Chain catalogue is rich; store page says carries metal and shingles but 'ask what is in stock'. Only gap for total is roofing nails. Chain re-check 2026-12-08: no flag changed; product-level evidence added (GAF HDZ, Timberline HD hip & ridge, Pabco ridge cap, ProStart, ice and water lines, D-flashing, step flashing); roofing nails still not named.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -12833,9 +13320,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 3
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -13139,6 +13624,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -13342,9 +13828,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 4
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -13533,6 +14017,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Manufacturer of metal roofing and siding; nothing for asphalt jobs. Site says it is located in Columbia Falls while directories give 139 Alder Dr Kalispell; delivery area is the Flathead Valley, which may not reach Missoula.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -13736,9 +14221,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 8
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps"
    ],
@@ -14044,6 +14527,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Roofing text is company-wide, not store-specific, and names no brands. Butte store was Triple S Building Center until April 2022. 90-mile delivery radius covers Missoula only partly (Butte to Missoula is about 120 mi). Chain re-check 2026-12-08: roofing page now gives named shingle (GAF, CertainTeed, Malarkey, TAMKO) and metal (Central States, Metal Sales) lines company-wide; accessories still generic and no ridge cap named; page says 'harsh Midwest weather', so Butte stock of these lines is not confirmed.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -14247,9 +14731,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 8
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "nailsFasteners"
@@ -14591,6 +15073,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Roofing is listed at this store, but chain text says products vary by location and no brands are named. Chain re-check 2026-12-08: bldr.com roofing, hardware, exterior and tools category pages name no roofing brand, ridge cap or roofing nail; every category page says products vary by location, so catalogue evidence is chain-level only.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -14791,9 +15274,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "semi",
-   "classBasis": {
-    "other": 6
-   },
+   "classBasis": "snippet",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -15183,6 +15664,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "tractorsupply.com is blocked to scripts (curl HTTP/2 INTERNAL_ERROR, WebFetch 503), so every chain-catalogue item is a search-result listing of a TSC page, not a fetched page; the sitemap and robots.txt are also unreadable. Chain catalogue re-check 2026-12-08: vents turned yes on a soffit vent (Lambro under-eave vent; no ridge, box or turbine vent found), cap roofing nails confirmed. Shingles, shingle ridge caps, underlayment, ice & water and drip edge/step flashing/valley/pipe boots are not found in any TSC listing (unclear, not no, because the category pages could not be read). Roofing is outbuilding-grade (Ondura corrugated asphalt panels, Arrow steel panels, polycarbonate) plus repair products and fasteners. Branch store page also unreadable; store stock unknown.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -15383,9 +15865,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 3
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -15689,6 +16169,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -15889,9 +16370,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 3
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -16195,6 +16674,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -16398,9 +16878,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "nailsFasteners"
    ],
@@ -16951,6 +17429,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Chain catalogue is rich; store page says carries metal and shingles but 'ask what is in stock'. Only gap for total is roofing nails. Chain re-check 2026-12-08: no flag changed; product-level evidence added (GAF HDZ, Timberline HD hip & ridge, Pabco ridge cap, ProStart, ice and water lines, D-flashing, step flashing); roofing nails still not named.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -17154,9 +17633,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 4
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -17364,6 +17841,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Montana metal panel maker with Great Falls, Billings and Helena branches; metal only. Helena branch address and page confirmed. Delivery text names run-on-site and roofline delivery.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -17567,9 +18045,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "nailsFasteners"
    ],
@@ -18111,6 +18587,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Store page says metal roofing and shingles are ordered per job, not stocked (Pabco, CertainTeed); has boom trucks. Chain re-check 2026-12-08: under the owner ruling the chain catalogue (GAF/Pabco/CertainTeed shingles and hip & ridge, GAF starter, FeltBuster/DeckArmor, WeatherWatch/Grip-Rite/GAP ice and water, D-flashing drip edge, step flashing, rolled valley, hub vent categories) turns six flags yes at chain scope; roofing nails still not named.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -18313,9 +18790,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 7
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "nailsFasteners"
@@ -18561,6 +19036,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Same chain catalogue applies to both stores; store pages give only address and hours. Gutters and siding appear to be not sold (category list has none). Ice & water, drip edge and nails not named. Chain-catalogue re-check 2026-12-08: iceWater yes rests only on the Lion Guard (Carlisle) link slug 'ice-and-water-guard' (target 404) and dripEdgeFlashing yes only on the category heading 'Flashing' - both weak, no product itemised. Roofing nails/cap nails still not named (nailers only); hip/ridge caps not named. Catalogue does not say products vary by branch.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -18761,9 +19237,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "semi",
-   "classBasis": {
-    "other": 6
-   },
+   "classBasis": "snippet",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -19153,6 +19627,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "tractorsupply.com is blocked to scripts (curl HTTP/2 INTERNAL_ERROR, WebFetch 503), so every chain-catalogue item is a search-result listing of a TSC page, not a fetched page; the sitemap and robots.txt are also unreadable. Chain catalogue re-check 2026-12-08: vents turned yes on a soffit vent (Lambro under-eave vent; no ridge, box or turbine vent found), cap roofing nails confirmed. Shingles, shingle ridge caps, underlayment, ice & water and drip edge/step flashing/valley/pipe boots are not found in any TSC listing (unclear, not no, because the category pages could not be read). Roofing is outbuilding-grade (Ondura corrugated asphalt panels, Arrow steel panels, polycarbonate) plus repair products and fasteners. Branch store page also unreadable; store stock unknown.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -19352,9 +19827,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 6
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -19748,6 +20221,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Concrete-focused branch page, but company products/line card are commercial-roofing heavy (low-slope, metal, shingles). Roofing items are company-wide; which branch stocks them is not published. Missoula branch is a separate supplier record. Chain-catalogue re-check 2026-12-08 (products page, manufacturers page, line-card PDF, sitemap, blog): only SHINGLES (category, brands GAF/IKO/Malarkey/Owens Corning/Decra) and ROOFING FASTENERS are named for a steep-slope re-roof; ridge caps, underlayment, ice & water, drip edge/flashing and roof vents are not named anywhere, so they stay unclear. Chain catalogue is not split by branch; branch stock unpublished. nailsFasteners set yes on the company-wide 'Roofing Fasteners' category only (no nail product named), matching the Missoula record.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -19948,9 +20422,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 3
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -20254,6 +20726,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -20457,9 +20930,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 4
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -20657,513 +21128,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Only store in this batch with its own roofing page naming brands (Malarkey, IKO, Owens Corning, three metal-panel makers). Accessories (underlayment, ridge caps, flashing) appear as category links into the Do it Best catalogue, so not counted as in stock.",
-   "unverifiedReason": null
-  },
-  {
-   "slug": "abc-supply-kalispell",
-   "name": "ABC Supply Co. – Kalispell",
-   "brand": "ABC Supply",
-   "type": "roofing distributor",
-   "logo": "logos/abc-supply-missoula.svg",
-   "logoBackground": "light",
-   "logoSourceUrl": null,
-   "address": "2301 US Highway 2 E",
-   "city": "Kalispell",
-   "state": "MT",
-   "zip": "59901",
-   "lat": 48.229716,
-   "lon": -114.27594,
-   "geoSource": "US Census geocoder (address-range interpolation) (matched: 2301 US HWY 2 E, KALISPELL, MT, 59901)",
-   "timezone": "America/Denver",
-   "place": null,
-   "placeFull": null,
-   "placeGeoid": null,
-   "inCityLimits": false,
-   "cdp": "Evergreen",
-   "area": "Kalispell area (outside city limits)",
-   "straightMi": 97.4,
-   "roadMi": 128.7,
-   "driveMin": 164,
-   "distanceFrom": "office",
-   "distanceSource": "OSRM public demo server (driving), straight line by haversine",
-   "distanceDate": "2026-12-08",
-   "distance": {
-    "office": {
-     "straightMi": 97.4,
-     "roadMi": 128.7,
-     "driveMin": 164
-    },
-    "missoula": {
-     "straightMi": 94.7,
-     "roadMi": 124.1,
-     "driveMin": 157
-    },
-    "anaconda": {
-     "straightMi": 158.1,
-     "roadMi": 213.5,
-     "driveMin": 241
-    },
-    "boulder": {
-     "straightMi": 170.9,
-     "roadMi": 225.7,
-     "driveMin": 256
-    },
-    "butte": {
-     "straightMi": 174.2,
-     "roadMi": 226.0,
-     "driveMin": 249
-    },
-    "darby": {
-     "straightMi": 152.4,
-     "roadMi": 186.1,
-     "driveMin": 240
-    },
-    "deer-lodge": {
-     "straightMi": 145.7,
-     "roadMi": 189.0,
-     "driveMin": 214
-    },
-    "evergreen": {
-     "straightMi": 0.2,
-     "roadMi": 0.3,
-     "driveMin": 1
-    },
-    "florence": {
-     "straightMi": 110.6,
-     "roadMi": 142.3,
-     "driveMin": 184
-    },
-    "forest-hill-village": {
-     "straightMi": 7.7,
-     "roadMi": 9.8,
-     "driveMin": 23
-    },
-    "hamilton": {
-     "straightMi": 136.7,
-     "roadMi": 169.1,
-     "driveMin": 217
-    },
-    "helena": {
-     "straightMi": 154.5,
-     "roadMi": 195.8,
-     "driveMin": 225
-    },
-    "helena-valley-northwest": {
-     "straightMi": 146.5,
-     "roadMi": 197.8,
-     "driveMin": 231
-    },
-    "helena-valley-southeast": {
-     "straightMi": 157.0,
-     "roadMi": 202.1,
-     "driveMin": 238
-    },
-    "helena-valley-west-central": {
-     "straightMi": 149.9,
-     "roadMi": 199.4,
-     "driveMin": 235
-    },
-    "hot-springs": {
-     "straightMi": 46.6,
-     "roadMi": 67.7,
-     "driveMin": 96
-    },
-    "kalispell": {
-     "straightMi": 2.6,
-     "roadMi": 5.2,
-     "driveMin": 10
-    },
-    "lincoln": {
-     "straightMi": 115.6,
-     "roadMi": 148.6,
-     "driveMin": 173
-    },
-    "lolo": {
-     "straightMi": 101.0,
-     "roadMi": 132.7,
-     "driveMin": 181
-    },
-    "plains": {
-     "straightMi": 60.2,
-     "roadMi": 85.5,
-     "driveMin": 122
-    },
-    "polson": {
-     "straightMi": 37.9,
-     "roadMi": 55.8,
-     "driveMin": 76
-    },
-    "ronan": {
-     "straightMi": 49.2,
-     "roadMi": 68.5,
-     "driveMin": 92
-    },
-    "seeley-lake": {
-     "straightMi": 82.5,
-     "roadMi": 95.8,
-     "driveMin": 115
-    },
-    "stevensville": {
-     "straightMi": 119.3,
-     "roadMi": 151.8,
-     "driveMin": 197
-    },
-    "superior": {
-     "straightMi": 77.2,
-     "roadMi": 128.5,
-     "driveMin": 181
-    },
-    "wallace": {
-     "straightMi": 92.5,
-     "roadMi": 161.4,
-     "driveMin": 219
-    },
-    "wye": {
-     "straightMi": 88.5,
-     "roadMi": 122.3,
-     "driveMin": 154
-    }
-   },
-   "openConfidence": "high",
-   "openEvidence": [
-    {
-     "url": "https://www.abcsupply.com/locations/location/?id=1285",
-     "note": "Official ABC branch page (redirects to /location/kalispell-mt-59901-2835/, title 'ABC Supply - Kalispell, MT'). Not bot-walled; page data comes from the site's own public API https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285 (branch 1285, 2301 US Highway 2 E, Kalispell 59901-2835, (406) 755-3388, manager Craig Metzler)."
-    },
-    {
-     "url": "https://www.abcsupply.com/news-events/new-location-in-kalispell-montana-brings-resources-to-a-growing-market/",
-     "note": "ABC press release: Thermal Tech site at 2301 Highway 2E became an ABC branch on 2023-03-13."
-    }
-   ],
-   "sellsRoofing": true,
-   "sellsRoofingEvidence": {
-    "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-    "note": "Branch product list: asphalt shingles (Malarkey, Owens Corning, GAF), composite shingles, slate, siding (vinyl, James Hardie, LP, steel), roofing accessories; services include Rooftop Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil."
-   },
-   "sellsRoofingConfidence": "high",
-   "checkedOn": "2026-12-08",
-   "checkedHow": "public web pages and directories only; no calls or emails",
-   "phone": "(406) 755-3388",
-   "website": "https://www.abcsupply.com/locations/location/?id=1285",
-   "hours": "Mon-Fri 7:00 AM-4:00 PM (branch page: 'Summer hours until mid-November'; Missoula branch moved to winter hours 8-4 on Oct 5, so expect similar here)",
-   "contractorAccount": null,
-   "stocks": null,
-   "delivery": {
-    "status": "not quoted",
-    "quoted": null,
-    "model": "distributor",
-    "published": {
-     "note": "No delivery price published. Distributor freight notices (for example CertainTeed's $400 per truckload from 2026-04-15) are charges into the branch, not a fee to the job.",
-     "url": "https://www.abcsupply.com/wp-content/uploads/price-increase-announcements/CT%20Freight%20Surcharge%204.15.26.pdf"
-    }
-   },
-   "notes": "Hint confirmed. Branch #1285; ZIP+4 59901-2835 on the official page.",
-   "foundIn": "step 2 (100-mile search)",
-   "basis": "store page",
-   "classConfidence": "high",
-   "classNote": null,
-   "class": "semi",
-   "classBasis": {
-    "own page": 6
-   },
-   "missingForTotal": [
-    "ridgeCaps",
-    "dripEdgeFlashing"
-   ],
-   "inventory": {
-    "steepSlope": {
-     "status": "yes",
-     "confirmed": [
-      "Malarkey, Owens Corning, GAF asphalt shingles (store)",
-      "Brava, DaVinci Roofscapes, Decra, F-Wave composite",
-      "Virginia Slate"
-     ],
-     "missing": [
-      "hip/ridge caps and starter strip not named on chain pages; branch-stocked brands unknown"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Partners: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO; 'not available at all locations'",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/steep-slope-roofing",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Steep slope category tree: asphalt shingles, tile, cedar, metal, composite, slate; no hip/ridge cap or starter product named on any steep slope page",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "underlayment": {
-     "status": "yes",
-     "confirmed": [
-      "'Roofing Accessories' at store; chain underlayment and ice & water partner lists"
-     ],
-     "missing": [
-      "products at this branch not itemised"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/underlayment",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Underlayment partners incl. GAF, Owens Corning, TAMKO, Atlas, CertainTeed, ABC Pro Guard 20, Epilay",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Ice & water partners incl. Grace, GAF, Owens Corning, CertainTeed, TAMKO, Malarkey, IKO",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "metalFlashing": {
-     "status": "unclear",
-     "confirmed": [],
-     "missing": [
-      "no drip edge/step flashing/valley/pipe boot named; flashing makers listed as brands only (Metal-Era, OMG, Quality Edge, Berger, Petersen, Southeastern Metals)"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Metal roofing accessory partners: OMG, Quality Edge, Metal-Era, Berger, Geocel, Nu-Ray",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Re-checked 2026-12-08: partner brands only (American Construction Metals, Metal-Era, OMG, Quality Edge, Berger, Petersen, etc.); page names no drip edge, step flashing, valley or boot item",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "ventilation": {
-     "status": "yes",
-     "confirmed": [
-      "chain vent partners (Air Vent, Lomanco, GAF) under store 'Roofing Accessories'"
-     ],
-     "missing": [
-      "vent types not itemised for branch"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/vents",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Vent partners: Air Vent, Lomanco, GAF, CertainTeed, Owens Corning, O'Hagin, Ross",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "fastenersSealants": {
-     "status": "yes",
-     "confirmed": [
-      "Caulks/Sealants (store bucket)",
-      "chain: TRUFAST, OMG, GAF fasteners; Henry/APOC cements"
-     ],
-     "missing": [
-      "nails not itemised"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Fastener partners: TRUFAST, OMG, GAF, Carlisle, MuleHide, Elevate",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/cements-coatings",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Cements & coatings: APOC, GAF, Henry, Karnak, Mule-Hide, TAMKO, Resisto",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Fasteners partners: Carlisle, Elevate, GAF, MuleHide, OMG Roofing Products, TRUFAST; nails not itemised",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "metalRoofing": {
-     "status": "unclear",
-     "confirmed": [
-      "Decra metal composite shingles (store)"
-     ],
-     "missing": [
-      "no metal panel category in store feed; chain page lists Metal Sales, McElroy, MBCI but 'not at all locations'"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/steep-slope-roofing/metal-roofing",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Metal roofing partners: Metal Sales, McElroy, MBCI, Fabral, Decra, Sheffield, Union Corrugating",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "lowSlope": {
-     "status": "unclear",
-     "confirmed": [],
-     "missing": [
-      "no low-slope category in store feed; chain page lists single ply, mod-bit, coatings"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/products/low-slope-roofing",
-       "kind": "supplier-catalogue",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Low slope: single ply, built-up, mod-bit, coating systems, structured metal panels",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "otherExterior": {
-     "status": "yes",
-     "confirmed": [
-      "Gutter/Rainware; Cut-To-Length Gutter Coil",
-      "Siding: CertainTeed, Norandex, James Hardie, LP SmartSide, EDCO",
-      "ACM soffit & fascia",
-      "Velux skylights"
-     ],
-     "missing": [],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      }
-     ]
-    },
-    "service": {
-     "status": "yes",
-     "confirmed": [
-      "Tools & Equipment (bucket)",
-      "Rooftop Delivery",
-      "Two-Man Roof Load",
-      "Next-Day Delivery Available",
-      "Express Pickup",
-      "GAF QuickMeasure",
-      "fleet: knuckleboom/conveyor trucks (chain)"
-     ],
-     "missing": [
-      "no radius or price published"
-     ],
-     "evidence": [
-      {
-       "url": "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1285",
-       "kind": "supplier-page",
-       "scope": "store",
-       "pageDate": null,
-       "note": "Branch data feed used by the store page: brands Malarkey, Owens Corning, GAF; composites Brava, DaVinci, Decra, F-Wave; Velux skylights; services Rooftop Delivery, Next-Day Delivery, Two-Man Roof Load, Cut-To-Length Gutter Coil, Express Pickup, GAF QuickMeasure; 'Roofing Accessories', 'Caulks/Sealants', 'Gutter/Rainware', 'Tools & Equipment' brand buckets; summer hours Mon-Fri 7-4",
-       "fetched": "2026-12-08"
-      },
-      {
-       "url": "https://www.abcsupply.com/services/our-fleet",
-       "kind": "supplier-page",
-       "scope": "chain",
-       "pageDate": null,
-       "note": "Fleet: knuckleboom 24' flatbed (rooftop & ground), 28'/24' flatbed with 36-40' conveyor for rooftop shingle delivery, 103' cable crane; no radius",
-       "fetched": "2026-12-08"
-      }
-     ]
-    }
-   },
-   "fullReroof": {
-    "shingles": "yes",
-    "ridgeCaps": "unclear",
-    "underlayment": "yes",
-    "iceWater": "yes",
-    "dripEdgeFlashing": "unclear",
-    "vents": "yes",
-    "nailsFasteners": "yes"
-   },
-   "roofingSales": "sells",
-   "inventoryNotes": "Best-evidenced ABC branch: the store data feed lists brands and rooftop/two-man load. Ridge caps and drip edge/flashing never named; underlayment, ice & water, vents, fasteners rest on chain partner lists (chain says not all brands at all branches). Chain-catalogue re-check 2026-12-08: abcsupply.com product pages are brand-partner lists only and say brands are 'not available at all locations'; no hip/ridge cap, drip edge, step flashing or valley item is named anywhere, so ridgeCaps and dripEdgeFlashing stay unclear (no flag changed).",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -21366,9 +21331,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 7
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "nailsFasteners"
@@ -21614,6 +21577,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Same chain catalogue applies to both stores; store pages give only address and hours. Gutters and siding appear to be not sold (category list has none). Ice & water, drip edge and nails not named. Chain-catalogue re-check 2026-12-08: iceWater yes rests only on the Lion Guard (Carlisle) link slug 'ice-and-water-guard' (target 404) and dripEdgeFlashing yes only on the category heading 'Flashing' - both weak, no product itemised. Roofing nails/cap nails still not named (nailers only); hip/ridge caps not named. Catalogue does not say products vary by branch.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -21814,9 +21778,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "semi",
-   "classBasis": {
-    "other": 6
-   },
+   "classBasis": "snippet",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -22206,6 +22168,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "tractorsupply.com is blocked to scripts (curl HTTP/2 INTERNAL_ERROR, WebFetch 503), so every chain-catalogue item is a search-result listing of a TSC page, not a fetched page; the sitemap and robots.txt are also unreadable. Chain catalogue re-check 2026-12-08: vents turned yes on a soffit vent (Lambro under-eave vent; no ridge, box or turbine vent found), cap roofing nails confirmed. Shingles, shingle ridge caps, underlayment, ice & water and drip edge/step flashing/valley/pipe boots are not found in any TSC listing (unclear, not no, because the category pages could not be read). Roofing is outbuilding-grade (Ondura corrugated asphalt panels, Arrow steel panels, polycarbonate) plus repair products and fasteners. Branch store page also unreadable; store stock unknown.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -22409,9 +22372,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 8
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "nailsFasteners"
@@ -22753,6 +22714,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Roofing is listed at this store, but chain text says products vary by location and no brands are named. Kalispell lists fewer categories than other yards. Chain re-check 2026-12-08: bldr.com roofing, hardware, exterior and tools category pages name no roofing brand, ridge cap or roofing nail; every category page says products vary by location, so catalogue evidence is chain-level only.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -22959,9 +22921,7 @@
    "classConfidence": "medium",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 9
-   },
+   "classBasis": "chain catalog",
    "missingForTotal": [
     "ridgeCaps",
     "iceWater"
@@ -23267,6 +23227,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Convoy's locator is a JS map whose JSON handler returned empty, so Helena rests on a 2018 branch-opening post and job-post snippets; no current page confirms the branch is open. Convoy is mainly a commercial and Canadian distributor, and its site never mentions Helena. Chain-catalogue re-check 2026-12-08: convoy-supply.com is a Canada-led site (.ca supplier links, Canadian credit app) whose pages say manufacturers 'may not be available at all locations'. Underlayment, flashings, ventilation and fasteners are named only as categories with maker logos, no itemised products; ice & water and hip/ridge caps are not named. Helena branch still not confirmed by Convoy's own pages.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -23470,9 +23431,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 8
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "nailsFasteners"
@@ -23814,6 +23773,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Roofing is listed at this store, but chain text says products vary by location and no brands are named. Helena page address is Helena 59602 (not East Helena) and its service-area sentence is blank. Chain re-check 2026-12-08: bldr.com roofing, hardware, exterior and tools category pages name no roofing brand, ridge cap or roofing nail; every category page says products vary by location, so catalogue evidence is chain-level only.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -24013,9 +23973,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 6
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -24409,6 +24367,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Concrete-focused branch page, but company products/line card are commercial-roofing heavy (low-slope, metal, shingles). Roofing items are company-wide; which branch stocks them is not published. Missoula branch is a separate supplier record. Chain-catalogue re-check 2026-12-08 (products page, manufacturers page, line-card PDF, sitemap, blog): only SHINGLES (category, brands GAF/IKO/Malarkey/Owens Corning/Decra) and ROOFING FASTENERS are named for a steep-slope re-roof; ridge caps, underlayment, ice & water, drip edge/flashing and roof vents are not named anywhere, so they stay unclear. Chain catalogue is not split by branch; branch stock unpublished. nailsFasteners set yes on the company-wide 'Roofing Fasteners' category only (no nail product named), matching the Missoula record.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -24612,9 +24571,7 @@
    "classConfidence": "high",
    "classNote": null,
    "class": "semi",
-   "classBasis": {
-    "own page": 4
-   },
+   "classBasis": "store page",
    "missingForTotal": [
     "ridgeCaps",
     "underlayment",
@@ -24850,6 +24807,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Roofing is limited to Pabco shingles and Fabral metal; site pages carry 2024 copyright. Based in Idaho, Kalispell is its only Montana store.",
+   "ownerOverride": false,
    "unverifiedReason": null
   },
   {
@@ -25050,9 +25008,7 @@
    "classConfidence": "low",
    "classNote": "Low confidence: chain site unreadable by script; evidence is search-snippet text of the store's own pages.",
    "class": "semi",
-   "classBasis": {
-    "other": 1
-   },
+   "classBasis": "snippet",
    "missingForTotal": [
     "shingles",
     "ridgeCaps",
@@ -25240,6 +25196,7 @@
    },
    "roofingSales": "sells",
    "inventoryNotes": "Boulder Chamber directory lists 'Steel Roofing' among goods (undated). Do it Best catalogue roofing categories not shown as store stock.",
+   "ownerOverride": false,
    "unverifiedReason": null
   }
  ],
