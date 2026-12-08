@@ -147,6 +147,7 @@ async function suppliers() {
   await page.selectOption('#dirCentre', 'office');
   await page.click('#supDir .dir-filters summary'); // filters and sort sit in a closed details
   await page.click('#supDir .sf-seg button:has-text("Total only")'); res.steps.totalOnly100 = await view(page); await shot(page, 'desktop-total-only');
+  res.ownerOverrides = await page.evaluate(() => ({ notes: [...document.querySelectorAll('#supDir .dir-own')].map((e) => e.innerText), lowConfidence: [...document.querySelectorAll('#supDir .dir-low')].map((e) => e.innerText.slice(0, 60)) }));
   await page.click('#supDir .sf-seg button:has-text("Total + semi")');
   await page.click('#supDir .sf-seg button:has-text("By city")');
   await page.selectOption('#dirCity', 'Missoula'); res.steps.cityMissoula = await view(page); await shot(page, 'desktop-city-missoula');

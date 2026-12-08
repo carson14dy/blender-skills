@@ -1,0 +1,450 @@
+{
+ "readyMs": 4131,
+ "mvTest": {
+  "tool": "model-viewer 4.4.0 (module build, shares three 0.186.1)",
+  "importMs": 118.89999999990687,
+  "exportLayersOnly": {
+   "bytes": 21788120,
+   "ms": 769.5,
+   "images": 9,
+   "imageBytes": 21457740,
+   "geometryBytes": 318000,
+   "meshes": 6,
+   "materials": 6,
+   "nodes": 9
+  },
+  "viewerLoadMs": 1529.4000000000233,
+  "loaded": true,
+  "arGlbBytes": 2923668,
+  "arGlb": {
+   "images": 9,
+   "imageBytes": 1801616,
+   "geometryBytes": 797908,
+   "meshes": 471,
+   "materials": 36,
+   "nodes": 475
+  },
+  "arTextureMax": 1024,
+  "arJpeg": true,
+  "canActivateAR": false,
+  "inIframe": false,
+  "platform": "desktop",
+  "webxrApi": true,
+  "xrPolicy": true,
+  "immersiveAr": false,
+  "quickLookAnchor": false,
+  "sceneViewer": "Android only",
+  "bundle": {
+   "files": 1,
+   "transfer": 120043,
+   "encoded": 119743,
+   "decoded": 475465,
+   "cors": false
+  },
+  "threeRevision": "186",
+  "meshoptWasmBlocked": false,
+  "multipleThree": false,
+  "mvWarnings": [
+   "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+   "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+   "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+   "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+   "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures."
+  ],
+  "totalMs": 2659.8000000000466
+ },
+ "mvTestWallMs": 4126,
+ "compareTest": {
+  "navigatorGpu": true,
+  "adapter": "none (no usable WebGPU adapter)",
+  "backend": "WebGL2 fallback",
+  "initMs": 15.400000000023283,
+  "importMs": 100.70000000006985,
+  "sharedCore": true,
+  "webgl": {
+   "compileMs": 478.5999999999767,
+   "firstMs": 697,
+   "cpuMs": 3.5199999999953433,
+   "frameMs": 71.36666666666666,
+   "fps": 13.799448022079751,
+   "drawCalls": 905,
+   "triangles": 128796
+  },
+  "webgpu": {
+   "compileMs": 638.5999999999767,
+   "firstMs": 901.0999999999767,
+   "cpuMs": 4.72666666667598,
+   "frameMs": 52.33666666666977,
+   "fps": 11.826953003423592,
+   "drawCalls": 906,
+   "triangles": 130769
+  },
+  "diff": {
+   "meanAbs": 1.3906047197641025,
+   "pctOver16": 0.30586283185840707,
+   "blankWebGL": false,
+   "blankWebGPU": false
+  },
+  "bundle": {
+   "files": 1,
+   "transfer": 323633,
+   "encoded": 323333,
+   "decoded": 2284850,
+   "cors": false
+  },
+  "warnings": [
+   "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+   "THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+   "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ]
+ },
+ "compareTestWallMs": 9976,
+ "tilesTest": {
+  "importMs": 147.30000000004657,
+  "rootTilesetMs": 1595.7000000000698,
+  "allTilesMs": 4272.300000000047,
+  "tilesLoaded": 7,
+  "activeTiles": 6,
+  "visibleTiles": 5,
+  "activeUris": [
+   "ground.glb",
+   "q0.glb",
+   "q1.glb",
+   "q2.glb",
+   "q3.glb",
+   "subject.glb"
+  ],
+  "triangles": 41160,
+  "drawCallsWith": 1154,
+  "drawCallsWithout": 967,
+  "fpsWith": 2.264877413510024,
+  "fpsWithout": 2.343429609233081,
+  "frameMsWith": 439.0999999999767,
+  "frameMsWithout": 392.0999999999767,
+  "trianglesDrawnWith": 169662,
+  "trianglesDrawnWithout": 129690,
+  "fileBytes": 1433212,
+  "fetched": {
+   "files": 8,
+   "transfer": 1913347,
+   "encoded": 1910947,
+   "decoded": 1910947,
+   "cors": false
+  },
+  "buildings": 97,
+  "errors": [],
+  "alignBrowser": {
+   "dx": -0.0000856143815961552,
+   "dz": -0.03565275080040653,
+   "dTop": -0.07610501360308675,
+   "planM": 0.03565285359488388,
+   "sizeCity": [
+    15.86,
+    7.61,
+    16.42
+   ],
+   "sizeModel": [
+    15.83,
+    4.16,
+    16.38
+   ]
+  },
+  "alignFit": {
+   "planIoU": 0.9866,
+   "outlineDistance": {
+    "meanM": 0.041,
+    "p95M": 0.15,
+    "maxM": 0.2
+   },
+   "groundPoints": 19155,
+   "groundRobustSdM": 0.014,
+   "roofPoints": 930,
+   "roofMedianM": 0.018,
+   "roofRobustSdM": 0.103,
+   "cityTopMinusModelTopM": -0.076
+  },
+  "headingDeg": 0.321
+ },
+ "tilesTestWallMs": 16406,
+ "splatTest": {
+  "importMs": 317.70000000006985,
+  "loadMs": 65.29999999993015,
+  "splats": 95677,
+  "error": null,
+  "file": {
+   "file": "lab/splat/surroundings.spz.json",
+   "format": "SPZ v2 (gzip), SH degree 0",
+   "bytes": 799066,
+   "rawBytes": 1817879,
+   "splats": 95677,
+   "radiusM": 70,
+   "groundSplats": 79265,
+   "aboveGroundSplats": 16412,
+   "flatSplats": 88211,
+   "droppedHouseReturns": 1011,
+   "groundGridM": 0.35,
+   "groundGridSplats": 79265,
+   "droppedGroundInStudioTerrain": 18614,
+   "splatsPerM2": 6.22,
+   "lidarAboveGroundMedianSpacingM": 0.521,
+   "lidar": "USGS 3DEP SD_EasternSD_3_2020 (flown Dec 2020, leaf-off), classes: 1 unclassified, 2 ground",
+   "imagery": "USDA NAIP sd_m_4309626_sw_14_030_20250728 (2025-07-28, 0.3 m)",
+   "frame": "studio model frame (x east, y up from model y=0, z = -north); add the studio's model offset",
+   "attribution": "Contains data from the City of Sioux Falls, CC BY 4.0. Lidar: USGS 3DEP (public domain). Imagery: USDA NAIP (public domain).",
+   "packedBytes": 1065573
+  },
+  "wasmAllowed": true,
+  "firstSortMs": 2850.0999999999767,
+  "fpsWith": 1.699697453853241,
+  "fpsWithout": 2.5414037019780342,
+  "frameMsWith": 681.7000000000698,
+  "frameMsWithout": 593.5,
+  "p95With": 600.6000000000931,
+  "drawCallsWith": 1155,
+  "drawCallsWithout": 1154,
+  "bundle": {
+   "files": 1,
+   "transfer": 886141,
+   "encoded": 885841,
+   "decoded": 2997944,
+   "cors": false
+  },
+  "fetched": {
+   "files": 1,
+   "transfer": 1065873,
+   "encoded": 1065573,
+   "decoded": 1065573,
+   "cors": false
+  },
+  "wasm": true
+ },
+ "splatTestWallMs": 20125,
+ "resultsJson": {
+  "modelViewer": {
+   "tool": "model-viewer 4.4.0 (module build, shares three 0.186.1)",
+   "importMs": 118.89999999990687,
+   "exportLayersOnly": {
+    "bytes": 21788120,
+    "ms": 769.5,
+    "images": 9,
+    "imageBytes": 21457740,
+    "geometryBytes": 318000,
+    "meshes": 6,
+    "materials": 6,
+    "nodes": 9
+   },
+   "viewerLoadMs": 1529.4000000000233,
+   "loaded": true,
+   "arGlbBytes": 2923668,
+   "arGlb": {
+    "images": 9,
+    "imageBytes": 1801616,
+    "geometryBytes": 797908,
+    "meshes": 471,
+    "materials": 36,
+    "nodes": 475
+   },
+   "arTextureMax": 1024,
+   "arJpeg": true,
+   "canActivateAR": false,
+   "inIframe": false,
+   "platform": "desktop",
+   "webxrApi": true,
+   "xrPolicy": true,
+   "immersiveAr": false,
+   "quickLookAnchor": false,
+   "sceneViewer": "Android only",
+   "bundle": {
+    "files": 1,
+    "transfer": 120043,
+    "encoded": 119743,
+    "decoded": 475465,
+    "cors": false
+   },
+   "threeRevision": "186",
+   "meshoptWasmBlocked": false,
+   "multipleThree": false,
+   "mvWarnings": [
+    "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+    "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+    "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+    "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+    "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures."
+   ],
+   "totalMs": 2659.8000000000466
+  },
+  "webgpu": {
+   "navigatorGpu": true,
+   "adapter": "none (no usable WebGPU adapter)",
+   "backend": "WebGL2 fallback",
+   "initMs": 15.400000000023283,
+   "importMs": 100.70000000006985,
+   "sharedCore": true,
+   "webgl": {
+    "compileMs": 478.5999999999767,
+    "firstMs": 697,
+    "cpuMs": 3.5199999999953433,
+    "frameMs": 71.36666666666666,
+    "fps": 13.799448022079751,
+    "drawCalls": 905,
+    "triangles": 128796
+   },
+   "webgpu": {
+    "compileMs": 638.5999999999767,
+    "firstMs": 901.0999999999767,
+    "cpuMs": 4.72666666667598,
+    "frameMs": 52.33666666666977,
+    "fps": 11.826953003423592,
+    "drawCalls": 906,
+    "triangles": 130769
+   },
+   "diff": {
+    "meanAbs": 1.3906047197641025,
+    "pctOver16": 0.30586283185840707,
+    "blankWebGL": false,
+    "blankWebGPU": false
+   },
+   "bundle": {
+    "files": 1,
+    "transfer": 323633,
+    "encoded": 323333,
+    "decoded": 2284850,
+    "cors": false
+   },
+   "warnings": [
+    "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+    "THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+   ]
+  },
+  "tiles": {
+   "importMs": 147.30000000004657,
+   "rootTilesetMs": 1595.7000000000698,
+   "allTilesMs": 4272.300000000047,
+   "tilesLoaded": 7,
+   "activeTiles": 6,
+   "visibleTiles": 5,
+   "activeUris": [
+    "ground.glb",
+    "q0.glb",
+    "q1.glb",
+    "q2.glb",
+    "q3.glb",
+    "subject.glb"
+   ],
+   "triangles": 41160,
+   "drawCallsWith": 1154,
+   "drawCallsWithout": 967,
+   "fpsWith": 2.264877413510024,
+   "fpsWithout": 2.343429609233081,
+   "frameMsWith": 439.0999999999767,
+   "frameMsWithout": 392.0999999999767,
+   "trianglesDrawnWith": 169662,
+   "trianglesDrawnWithout": 129690,
+   "fileBytes": 1433212,
+   "fetched": {
+    "files": 8,
+    "transfer": 1913347,
+    "encoded": 1910947,
+    "decoded": 1910947,
+    "cors": false
+   },
+   "buildings": 97,
+   "errors": [],
+   "alignBrowser": {
+    "dx": -0.0000856143815961552,
+    "dz": -0.03565275080040653,
+    "dTop": -0.07610501360308675,
+    "planM": 0.03565285359488388,
+    "sizeCity": [
+     15.86,
+     7.61,
+     16.42
+    ],
+    "sizeModel": [
+     15.83,
+     4.16,
+     16.38
+    ]
+   },
+   "alignFit": {
+    "planIoU": 0.9866,
+    "outlineDistance": {
+     "meanM": 0.041,
+     "p95M": 0.15,
+     "maxM": 0.2
+    },
+    "groundPoints": 19155,
+    "groundRobustSdM": 0.014,
+    "roofPoints": 930,
+    "roofMedianM": 0.018,
+    "roofRobustSdM": 0.103,
+    "cityTopMinusModelTopM": -0.076
+   },
+   "headingDeg": 0.321
+  },
+  "splat": {
+   "importMs": 317.70000000006985,
+   "loadMs": 65.29999999993015,
+   "splats": 95677,
+   "error": null,
+   "file": {
+    "file": "lab/splat/surroundings.spz.json",
+    "format": "SPZ v2 (gzip), SH degree 0",
+    "bytes": 799066,
+    "rawBytes": 1817879,
+    "splats": 95677,
+    "radiusM": 70,
+    "groundSplats": 79265,
+    "aboveGroundSplats": 16412,
+    "flatSplats": 88211,
+    "droppedHouseReturns": 1011,
+    "groundGridM": 0.35,
+    "groundGridSplats": 79265,
+    "droppedGroundInStudioTerrain": 18614,
+    "splatsPerM2": 6.22,
+    "lidarAboveGroundMedianSpacingM": 0.521,
+    "lidar": "USGS 3DEP SD_EasternSD_3_2020 (flown Dec 2020, leaf-off), classes: 1 unclassified, 2 ground",
+    "imagery": "USDA NAIP sd_m_4309626_sw_14_030_20250728 (2025-07-28, 0.3 m)",
+    "frame": "studio model frame (x east, y up from model y=0, z = -north); add the studio's model offset",
+    "attribution": "Contains data from the City of Sioux Falls, CC BY 4.0. Lidar: USGS 3DEP (public domain). Imagery: USDA NAIP (public domain).",
+    "packedBytes": 1065573
+   },
+   "wasmAllowed": true,
+   "firstSortMs": 2850.0999999999767,
+   "fpsWith": 1.699697453853241,
+   "fpsWithout": 2.5414037019780342,
+   "frameMsWith": 681.7000000000698,
+   "frameMsWithout": 593.5,
+   "p95With": 600.6000000000931,
+   "drawCallsWith": 1155,
+   "drawCallsWithout": 1154,
+   "bundle": {
+    "files": 1,
+    "transfer": 886141,
+    "encoded": 885841,
+    "decoded": 2997944,
+    "cors": false
+   },
+   "fetched": {
+    "files": 1,
+    "transfer": 1065873,
+    "encoded": 1065573,
+    "decoded": 1065573,
+    "cors": false
+   },
+   "wasm": true
+  }
+ },
+ "errors": [],
+ "logs": [
+  "[warning] [.WebGL-0x8c003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x8c003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x8c00f44200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x8c003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+  "[warning] No available adapters.",
+  "[warning] THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+  "[warning] THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.",
+  "[warning] TilesRenderer: tiles versions at 1.1 or higher have limited support. Some new extensions and features may not be supported."
+ ]
+}

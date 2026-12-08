@@ -1,0 +1,45 @@
+{
+ "tabs": [
+  {
+   "t": "Materials",
+   "w": 55.703125,
+   "clipped": false
+  },
+  {
+   "t": "Layers",
+   "w": 55.71875,
+   "clipped": false
+  },
+  {
+   "t": "List",
+   "w": 55.71875,
+   "clipped": false
+  },
+  {
+   "t": "Build",
+   "w": 55.703125,
+   "clipped": false
+  },
+  {
+   "t": "Render",
+   "w": 55.71875,
+   "clipped": false
+  },
+  {
+   "t": "Project",
+   "w": 55.71875,
+   "clipped": false
+  },
+  {
+   "t": "Lab",
+   "w": 55.71875,
+   "clipped": false
+  }
+ ],
+ "hscroll": false,
+ "drawer": {
+  "hidden": true,
+  "shown": true
+ },
+ "errors": []
+}
