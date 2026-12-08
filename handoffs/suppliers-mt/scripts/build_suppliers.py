@@ -232,7 +232,7 @@ def main():
         'centres': centres, 'defaultCentre': 'office', 'types': TYPES,
         'roadToStraight': {'median': round(statistics.median(ratios), 2), 'p25': q(0.25), 'p75': q(0.75), 'n': len(ratios)},
         'droppedOver100mi': dropped, 'suppliers': out}
-    with open(os.path.join(ROOT, 'suppliers.json'), 'w') as f:
+    with open(os.path.join(ROOT, 'suppliers-all.json'), 'w') as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
     print(len(out), 'suppliers;', len(centres), 'centres; ratio', doc['roadToStraight'], 'dropped', dropped)
 
