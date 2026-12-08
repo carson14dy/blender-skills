@@ -5,10 +5,15 @@
   "steepSlope": {
    "status": "yes",
    "confirmed": [
-    "architectural, dimensional and 3-tab asphalt shingles"
+    "architectural, dimensional and 3-tab asphalt shingles",
+    "GAF Timberline HDZ, AH, CS",
+    "CertainTeed Landmark, Northgate",
+    "Malarkey Highlander AR, Vista AR, Legacy Scotchgard",
+    "TAMKO Heritage, Elite Glass-Seal, Titan XT, StormFighter Flex",
+    "wood shakes and shingles"
    ],
    "missing": [
-    "brands/lines, hip/ridge caps, starter not named"
+    "hip/ridge caps and starter strip not named in chain catalogue"
    ],
    "evidence": [
     {
@@ -26,6 +31,14 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Butte store lists Roofing among services; delivery within 90-mile radius; formerly Triple S Building Center, joined Mead April 2022"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain roofing page, 'Mead Lumber Roofing Suppliers' block: GAF Timberline HDZ/AH/CS, CertainTeed Landmark and Northgate, Malarkey Highlander AR/Vista AR/Legacy Scotchgard, TAMKO Heritage/Elite Glass-Seal/Titan XT/StormFighter Flex; Central States (Panel-Loc Plus, 5V, M-Loc, Horizon-Loc, Central Snap) and Metal Sales (Classic Rib, Pro Panel II, Image II); also wood shakes and shingles; accessories list 'underlayment and ice & water barriers, flashing and ventilation products, fasteners and trim components'. Page text is company-wide and mentions Midwest weather"
     }
    ]
   },
@@ -36,7 +49,7 @@
     "ice & water barriers"
    ],
    "missing": [
-    "types/brands not named"
+    "felt vs synthetic and brands not named (only \"underlayment and ice & water barriers\")"
    ],
    "evidence": [
     {
@@ -46,6 +59,14 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain roofing page, 'Mead Lumber Roofing Suppliers' block: GAF Timberline HDZ/AH/CS, CertainTeed Landmark and Northgate, Malarkey Highlander AR/Vista AR/Legacy Scotchgard, TAMKO Heritage/Elite Glass-Seal/Titan XT/StormFighter Flex; Central States (Panel-Loc Plus, 5V, M-Loc, Horizon-Loc, Central Snap) and Metal Sales (Classic Rib, Pro Panel II, Image II); also wood shakes and shingles; accessories list 'underlayment and ice & water barriers, flashing and ventilation products, fasteners and trim components'. Page text is company-wide and mentions Midwest weather"
     }
    ]
   },
@@ -55,7 +76,7 @@
     "flashing (unspecified)"
    ],
    "missing": [
-    "drip edge, step flashing, valley, pipe boots not named"
+    "drip edge, step flashing, valley metal, pipe boots not named (only \"flashing\")"
    ],
    "evidence": [
     {
@@ -65,6 +86,14 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain roofing page, 'Mead Lumber Roofing Suppliers' block: GAF Timberline HDZ/AH/CS, CertainTeed Landmark and Northgate, Malarkey Highlander AR/Vista AR/Legacy Scotchgard, TAMKO Heritage/Elite Glass-Seal/Titan XT/StormFighter Flex; Central States (Panel-Loc Plus, 5V, M-Loc, Horizon-Loc, Central Snap) and Metal Sales (Classic Rib, Pro Panel II, Image II); also wood shakes and shingles; accessories list 'underlayment and ice & water barriers, flashing and ventilation products, fasteners and trim components'. Page text is company-wide and mentions Midwest weather"
     }
    ]
   },
@@ -74,7 +103,7 @@
     "ventilation products (unspecified)"
    ],
    "missing": [
-    "ridge/box/turbine/soffit not named"
+    "ridge/box/turbine/soffit vents not named (only \"ventilation products\")"
    ],
    "evidence": [
     {
@@ -84,16 +113,25 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain roofing page, 'Mead Lumber Roofing Suppliers' block: GAF Timberline HDZ/AH/CS, CertainTeed Landmark and Northgate, Malarkey Highlander AR/Vista AR/Legacy Scotchgard, TAMKO Heritage/Elite Glass-Seal/Titan XT/StormFighter Flex; Central States (Panel-Loc Plus, 5V, M-Loc, Horizon-Loc, Central Snap) and Metal Sales (Classic Rib, Pro Panel II, Image II); also wood shakes and shingles; accessories list 'underlayment and ice & water barriers, flashing and ventilation products, fasteners and trim components'. Page text is company-wide and mentions Midwest weather"
     }
    ]
   },
   "fastenersSealants": {
    "status": "yes",
    "confirmed": [
-    "fasteners and trim components (unspecified)"
+    "fasteners and trim components (unspecified)",
+    "nails (hardware page, generic)"
    ],
    "missing": [
-    "nails types, roof cement not named"
+    "roofing coil nails, cap nails, roof cement not specifically named"
    ],
    "evidence": [
     {
@@ -103,16 +141,42 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain roofing page, 'Mead Lumber Roofing Suppliers' block: GAF Timberline HDZ/AH/CS, CertainTeed Landmark and Northgate, Malarkey Highlander AR/Vista AR/Legacy Scotchgard, TAMKO Heritage/Elite Glass-Seal/Titan XT/StormFighter Flex; Central States (Panel-Loc Plus, 5V, M-Loc, Horizon-Loc, Central Snap) and Metal Sales (Classic Rib, Pro Panel II, Image II); also wood shakes and shingles; accessories list 'underlayment and ice & water barriers, flashing and ventilation products, fasteners and trim components'. Page text is company-wide and mentions Midwest weather"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/hardware/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain hardware page: fasteners including nails (Hillman, construction fasteners); roofing nails not specifically named"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/tools/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain tools page: Bostitch, Paslode, Senco, Metabo HPT nailers/staplers and fasteners"
     }
    ]
   },
   "metalRoofing": {
    "status": "yes",
    "confirmed": [
-    "metal roofing panels"
+    "metal roofing panels",
+    "Central States Panel-Loc Plus, 5V, M-Loc, Horizon-Loc, Central Snap",
+    "Metal Sales Classic Rib, Pro Panel II, Image II (exposed and concealed fastened)"
    ],
    "missing": [
-    "profiles, brands, trim, screws not named"
+    "trim and screws not named"
    ],
    "evidence": [
     {
@@ -122,6 +186,14 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Roofing: architectural/dimensional/3-tab asphalt, metal panels, wood shakes; accessories: underlayment and ice & water barriers, flashing, ventilation, fasteners and trim. Copy mentions 'Midwest weather' (generic chain text)"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/roofing/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain roofing page, 'Mead Lumber Roofing Suppliers' block: GAF Timberline HDZ/AH/CS, CertainTeed Landmark and Northgate, Malarkey Highlander AR/Vista AR/Legacy Scotchgard, TAMKO Heritage/Elite Glass-Seal/Titan XT/StormFighter Flex; Central States (Panel-Loc Plus, 5V, M-Loc, Horizon-Loc, Central Snap) and Metal Sales (Classic Rib, Pro Panel II, Image II); also wood shakes and shingles; accessories list 'underlayment and ice & water barriers, flashing and ventilation products, fasteners and trim components'. Page text is company-wide and mentions Midwest weather"
     }
    ]
   },
@@ -146,10 +218,12 @@
    "status": "yes",
    "confirmed": [
     "siding & stone category",
-    "windows category"
+    "windows category",
+    "soffit panels",
+    "trim and fascia"
    ],
    "missing": [
-    "gutters, soffit/fascia, skylights not named"
+    "gutters/downspouts, skylights not named"
    ],
    "evidence": [
     {
@@ -167,6 +241,14 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Butte store lists Roofing among services; delivery within 90-mile radius; formerly Triple S Building Center, joined Mead April 2022"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/siding/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain siding page: soffit panels, trim & fascia, soffit"
     }
    ]
   },
@@ -198,6 +280,14 @@
      "pageDate": null,
      "fetched": "2026-12-08",
      "note": "Boom truck delivery service available; job site delivery"
+    },
+    {
+     "url": "https://meadlumber.com/building-materials/tools/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain tools page: Bostitch, Paslode, Senco, Metabo HPT nailers/staplers and fasteners"
     }
    ]
   }
@@ -214,16 +304,21 @@
  "roofingSales": "sells",
  "suggestedClass": "semi",
  "missingForTotal": [
-  "ridge/hip caps and starter not confirmed",
-  "all other flags rest on generic accessory list with no named products"
+  "ridge/hip caps and starter not named",
+  "other yes flags rest on generic accessory list (underlayment, ice & water barriers, flashing, ventilation, fasteners) with no named products, so confirm detail"
  ],
  "basis": {
-  "supplier-page": 3
+  "supplier-page": 3,
+  "supplier-catalogue": 4
  },
- "notes": "Roofing text is company-wide, not store-specific, and names no brands. Butte store was Triple S Building Center until April 2022. 90-mile delivery radius covers Missoula only partly (Butte to Missoula is about 120 mi).",
+ "notes": "Roofing text is company-wide, not store-specific, and names no brands. Butte store was Triple S Building Center until April 2022. 90-mile delivery radius covers Missoula only partly (Butte to Missoula is about 120 mi). Chain re-check 2026-12-08: roofing page now gives named shingle (GAF, CertainTeed, Malarkey, TAMKO) and metal (Central States, Metal Sales) lines company-wide; accessories still generic and no ridge cap named; page says 'harsh Midwest weather', so Butte stock of these lines is not confirmed.",
  "sourcesTried": [
   "https://meadlumber.com/locations/mead-lumber-of-butte/ 200",
   "https://meadlumber.com/building-materials/roofing/ 200",
-  "https://meadlumber.com/contractor-services/returns-and-deliveries/ 200"
+  "https://meadlumber.com/contractor-services/returns-and-deliveries/ 200",
+  "https://meadlumber.com/building-materials/siding-stone/ 404 (wrong path)",
+  "https://meadlumber.com/building-materials/siding/ 200",
+  "https://meadlumber.com/building-materials/hardware/ 200",
+  "https://meadlumber.com/building-materials/tools/ 200"
  ]
 }

@@ -259,7 +259,7 @@ export function createDirectory(ctx) {
         s.phone ? el('a', { href: `tel:${s.phone.replace(/[^\d+]/g, '')}` }, s.phone) : null,
         s.web ? el('a', { href: s.web, target: '_blank', rel: 'noopener noreferrer' }, 'Website') : null,
         s.hours ? el('span', { class: 'dir-dim' }, s.hours) : null),
-      flags, lowNote, delivery, pub,
+      flags, el('p', { class: 'dir-basis dir-dim' }, `Class basis: ${s.basis}${s.conf ? ` (${s.conf} confidence)` : ''}`), lowNote, delivery, pub,
       el('p', { class: 'dir-haul' }, el('b', {}, 'Self-haul: '), `${approx}${haul.miles.toFixed(0)} mi round trip, about ${usd(haul.cost)} at $${st.cfg.perMile.toFixed(2)} a mile, ${haul.hours.toFixed(1)} h driving`),
       inv);
     return root;

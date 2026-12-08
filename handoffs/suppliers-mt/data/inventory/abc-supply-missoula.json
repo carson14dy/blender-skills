@@ -8,7 +8,7 @@
     "chain: Atlas, CertainTeed, GAF, IKO, Malarkey, Owens Corning, TAMKO asphalt shingles"
    ],
    "missing": [
-    "branch-stocked brands unknown; store feed lists none"
+    "hip/ridge caps and starter strip not named on chain pages; branch-stocked brands unknown"
    ],
    "evidence": [
     {
@@ -33,6 +33,14 @@
      "scope": "store",
      "pageDate": "2022-06-21",
      "note": "Opened June 2022 at 14377 Pulp Mill Rd as roofing, siding distributor; aerial measurement reports offered",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/steep-slope-roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Steep slope category tree: asphalt shingles, tile, cedar, metal, composite, slate; no hip/ridge cap or starter product named on any steep slope page",
      "fetched": "2026-12-08"
     }
    ]
@@ -76,7 +84,7 @@
    "status": "unclear",
    "confirmed": [],
    "missing": [
-    "no item named"
+    "no drip edge/step flashing/valley/pipe boot named; flashing makers listed as brands only (Metal-Era, OMG, Quality Edge, Berger, Petersen, Southeastern Metals)"
    ],
    "evidence": [
     {
@@ -93,6 +101,14 @@
      "scope": "store",
      "pageDate": null,
      "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Re-checked 2026-12-08: partner brands only (American Construction Metals, Metal-Era, OMG, Quality Edge, Berger, Petersen, etc.); page names no drip edge, step flashing, valley or boot item",
      "fetched": "2026-12-08"
     }
    ]
@@ -155,6 +171,14 @@
      "scope": "store",
      "pageDate": null,
      "note": "Branch data feed: 5975 Sandpiper Dr, Mon-Fri 8-4 from 2026-10-05; servicesOffered and productCategories are EMPTY",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.abcsupply.com/products/roofing-accessories/fasteners",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Fasteners partners: Carlisle, Elevate, GAF, MuleHide, OMG Roofing Products, TRUFAST; nails not itemised",
      "fetched": "2026-12-08"
     }
    ]
@@ -271,14 +295,20 @@
   "vents": "yes",
   "nailsFasteners": "yes"
  },
- "notes": "Store feed lists no products or services, so everything rests on chain pages that say brands are not at all locations. Branch opened 2022 at 14377 Pulp Mill Rd and now lists 5975 Sandpiper Dr (moved; input address matches the feed).",
+ "notes": "Store feed lists no products or services, so everything rests on chain pages that say brands are not at all locations. Branch opened 2022 at 14377 Pulp Mill Rd and now lists 5975 Sandpiper Dr (moved; input address matches the feed). Chain-catalogue re-check 2026-12-08: abcsupply.com product pages are brand-partner lists only and say brands are 'not available at all locations'; no hip/ridge cap, drip edge, step flashing or valley item is named anywhere, so ridgeCaps and dripEdgeFlashing stay unclear (no flag changed).",
  "sourcesTried": [
   "https://www.abcsupply.com/locations/location/?id=1239 200 (JS shell)",
   "https://www.abcsupply.com/wp-json/abcsupply-api/v1/locations/1239 200",
   "search-locations radius 100 mi: only Missoula and Kalispell returned",
   "press release 200",
   "roofingcontractor.com article 200",
-  "abcsupply.com product pages 200"
+  "abcsupply.com product pages 200",
+  "abcsupply.com/products/steep-slope-roofing 200",
+  "abcsupply.com/products/roofing-accessories 200 (category tree only)",
+  "abcsupply.com/products/roofing-accessories/metal-roofing-accessories 200 (re-read)",
+  "abcsupply.com/products/roofing-accessories/fasteners 200 (re-read)",
+  "abcsupply.com/products/roofing-accessories/vents 200 (re-read)",
+  "WebSearch abcsupply drip edge ridge cap: no abcsupply.com item pages"
  ],
  "roofingSales": "sells",
  "suggestedClass": "semi",
@@ -287,7 +317,7 @@
   "dripEdgeFlashing"
  ],
  "basis": {
-  "supplier-catalogue": 9,
+  "supplier-catalogue": 12,
   "supplier-page": 10,
   "news": 2
  }

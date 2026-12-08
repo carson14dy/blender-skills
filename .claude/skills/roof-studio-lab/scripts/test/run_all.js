@@ -145,6 +145,7 @@ async function suppliers() {
   await page.click('#supDir .sf-seg button:has-text("100 mi")'); res.steps.radius100 = await view(page); await shot(page, 'desktop-radius100');
   await page.selectOption('#dirCentre', 'missoula'); res.steps.cityCentre100 = await view(page);
   await page.selectOption('#dirCentre', 'office');
+  await page.click('#supDir .dir-filters summary'); // filters and sort sit in a closed details
   await page.click('#supDir .sf-seg button:has-text("Total only")'); res.steps.totalOnly100 = await view(page); await shot(page, 'desktop-total-only');
   await page.click('#supDir .sf-seg button:has-text("Total + semi")');
   await page.click('#supDir .sf-seg button:has-text("By city")');
@@ -170,7 +171,7 @@ async function suppliers() {
   await page.click('#region-sioux-falls'); await page.waitForTimeout(300);
   res.siouxFalls = await page.evaluate(() => ({ region: window.roofStudio.region(), text: document.querySelector('#storePicker').innerText.slice(0, 200), dir: !!document.querySelector('#supDir .dir-card') }));
   await shot(page, 'desktop-sioux-falls');
-  res.siouxProducts = await page.evaluate(async () => { window.roofStudio.materialsNav({ level: 2, supplier: 'menards' }); await new Promise((r) => setTimeout(r, 200)); return document.querySelector('#matBody').innerText.slice(0, 120); });
+  res.siouxProducts = await page.evaluate(async () => { window.roofStudio.materialsNav({ level: 2, supplier: 'menards-3064' }); await new Promise((r) => setTimeout(r, 200)); return document.querySelector('#matBody').innerText.slice(0, 120); });
   await page.evaluate(() => window.roofStudio.materialsNav({ level: 1 }));
   await page.click('#region-missoula'); await page.waitForSelector('#supDir .dir-card');
   res.backToMissoula = await page.evaluate(() => window.roofStudio.region());

@@ -39,10 +39,11 @@
    "confirmed": [
     "Interwrap",
     "Gorilla Guard",
-    "Lion Guard (Carlisle)"
+    "Lion Guard (Carlisle)",
+    "Lion Guard (Carlisle) - link slug 'ice-and-water-guard'; Gorilla Guard (Atlas Everfelt 30 felt)"
    ],
    "missing": [
-    "ice & water shield not named"
+    "ice & water inferred from link slug only; target page 404"
    ],
    "evidence": [
     {
@@ -52,16 +53,25 @@
      "pageDate": null,
      "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Underlayments, Vents and Flashing list includes 'Lion Guard (Carlisle)' linked to lionguard.info/content/ice-and-water-guard (link target now 404); Gorilla Guard (Atlas) linked to everfelt-30 felt",
+     "fetched": "2026-12-08"
     }
    ]
   },
   "metalFlashing": {
-   "status": "unclear",
+   "status": "yes",
    "confirmed": [
-    "section titled 'Underlayments, Vents and Flashing' (Benjamin Obdyke listed under cedar)"
+    "section titled 'Underlayments, Vents and Flashing' (Benjamin Obdyke listed under cedar)",
+    "category heading 'Flashing' (Underlayments, Vents and Flashing)"
    ],
    "missing": [
-    "no drip edge, step flashing or boots named"
+    "no drip edge, step flashing, valley or boot product/brand itemised"
    ],
    "evidence": [
     {
@@ -70,6 +80,14 @@
      "scope": "chain",
      "pageDate": null,
      "note": "Roofing Products page; one catalogue for Belgrade, Great Falls, Helena, Kalispell stores",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://nw-drywall.com/roofing-products/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Category heading 'Underlayments, Vents and Flashing' names flashing, but the brand list under it is underlayment and vent makers only (Klauer link points to a soffit page, now 404)",
      "fetched": "2026-12-08"
     }
    ]
@@ -217,29 +235,30 @@
   "shingles": "yes",
   "ridgeCaps": "unclear",
   "underlayment": "yes",
-  "iceWater": "unclear",
-  "dripEdgeFlashing": "unclear",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
   "vents": "yes",
   "nailsFasteners": "unclear"
  },
- "notes": "Same chain catalogue applies to both stores; store pages give only address and hours. Gutters and siding appear to be not sold (category list has none). Ice & water, drip edge and nails not named.",
+ "notes": "Same chain catalogue applies to both stores; store pages give only address and hours. Gutters and siding appear to be not sold (category list has none). Ice & water, drip edge and nails not named. Chain-catalogue re-check 2026-12-08: iceWater yes rests only on the Lion Guard (Carlisle) link slug 'ice-and-water-guard' (target 404) and dripEdgeFlashing yes only on the category heading 'Flashing' - both weak, no product itemised. Roofing nails/cap nails still not named (nailers only); hip/ridge caps not named. Catalogue does not say products vary by branch.",
  "sourcesTried": [
   "https://nw-drywall.com 200",
   "https://nw-drywall.com/roofing-products/ 200",
   "https://nw-drywall.com/products/ 200",
   "https://nw-drywall.com/contact/ 200",
-  "https://nw-drywall.com/about-us/ 200"
+  "https://nw-drywall.com/about-us/ 200",
+  "nw-drywall.com/roofing-products/ 200 (re-read, link targets read)",
+  "http://www.lionguard.info/content/ice-and-water-guard 404",
+  "http://www.klauer.com/soffits 404"
  ],
  "roofingSales": "sells",
  "suggestedClass": "semi",
  "missingForTotal": [
   "ridgeCaps",
-  "iceWater",
-  "dripEdgeFlashing",
   "nailsFasteners"
  ],
  "basis": {
-  "supplier-catalogue": 9,
+  "supplier-catalogue": 11,
   "supplier-page": 2
  }
 }

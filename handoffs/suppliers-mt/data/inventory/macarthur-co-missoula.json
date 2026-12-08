@@ -247,13 +247,14 @@
   "vents": "yes",
   "nailsFasteners": "yes"
  },
- "notes": "Seven flags rest on the corporate online catalogue category tree (no brand or stock data), plus the branch page naming steep slope rooftop delivery; branch stock not independently confirmed. Manufacturer locators not useful (contractor-only). Branch address and phone match input.",
+ "notes": "Seven flags rest on the corporate online catalogue category tree (no brand or stock data), plus the branch page naming steep slope rooftop delivery; branch stock not independently confirmed. Manufacturer locators not useful (contractor-only). Branch address and phone match input. Chain-catalogue re-check 2026-12-08: no change; all seven flags were already yes from the corporate catalogue category tree (macarthurco.com/residential-roofing lists Shingle Hip & Ridge, Drip Edge Aluminum/Steel, Ice & Water Shield, coil and cap nails).",
  "sourcesTried": [
   "https://www.macarthurco.com/locations/missoula-mt 200",
   "https://www.macarthurco.com/residential-roofing 200 (JS list; nav tree read)",
   "https://www.macarthurco.com/commercial-roofing 200",
   "https://www.macarthurco.com/building-products 200",
-  "WebSearch MacArthur Missoula brands: no brand evidence"
+  "WebSearch MacArthur Missoula brands: no brand evidence",
+  "https://www.macarthurco.com/residential-roofing 200 (re-read; category names confirmed)"
  ],
  "roofingSales": "sells",
  "suggestedClass": "total",

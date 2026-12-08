@@ -18,6 +18,30 @@
      "pageDate": null,
      "note": "Searches for TSC shingles returned only shingle remover shovel, roof patch, polycarbonate and Ondura panels; absence in search is not proof",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/catalog/shelter-roofing",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Shelter Roofing category (search result only; page blocked). Searches 2026-12-08 for asphalt shingles, roofing felt, drip edge, ice & water shield returned no TSC product listing; absence in search is not proof."
+    },
+    {
+     "url": "https://www.tractorsupply.com/a/corrugated-asphalt-roofing-panels",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Corrugated asphalt roofing panels page (Ondura-type, outbuilding grade), not shingles."
+    },
+    {
+     "url": "https://media.tractorsupply.com/is/content/TractorSupplyCompany/tsc/product/1/65/70/94/1657094_Man1.pdf",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Readable TSC-hosted shed-kit manual (Backyard Products) lists 3-tab shingles, 1 in roofing nails and drip edge as 'additional materials you will need'; this is the kit maker's instruction, not proof TSC sells them."
     }
    ]
   },
@@ -37,6 +61,22 @@
      "pageDate": null,
      "note": "No underlayment/felt/ice-water product surfaced in searches",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/catalog/shelter-roofing",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "No underlayment/roofing felt/synthetic/ice & water product surfaced in 3 further searches; only SEALTECH reflective insulation rolls and roof coatings."
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/sealtech-heavy-duty-16-ft-x-25-ft-5mm-thick-reflective-insulation-roll-for-soundproofing-thermal-shield-use",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "SEALTECH reflective insulation roll: insulation, not roofing underlayment."
     }
    ]
   },
@@ -44,7 +84,9 @@
    "status": "unclear",
    "confirmed": [
     "PelletVent and DuraPlus stove/chimney roof flashing (not roofing pipe boots)",
-    "Ondura, Suntuf, SUNTOP panel ridge caps"
+    "Ondura, Suntuf, SUNTOP panel ridge caps",
+    "Hillman SteelWorks aluminum sheet 6x24 and 12x18 in (flat stock sold for flashing repair)",
+    "DuraVent DuraPlus 6/8 in chimney flashing"
    ],
    "missing": [
     "drip edge",
@@ -68,6 +110,22 @@
      "pageDate": null,
      "note": "Ridge cap for Ondura corrugated asphalt panels only",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/national-hardware-4215bc-24-in-x-6-in-aluminum-sheet-mill-yellow",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Hillman SteelWorks 6x24 in and 12x18 in aluminum sheets (flat flashing/gutter-repair stock); not drip edge, step flashing, valley metal or pipe boots."
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/duraplus-6-in-diameter-flashing-7-12-12-12-dsa-6dp-f12dsa",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "DuraVent DuraPlus chimney/stove flashing by roof pitch; chimney flashing, not roofing pipe boot."
     }
    ]
   },
@@ -75,12 +133,15 @@
    "status": "yes",
    "confirmed": [
     "Lambro 6 in flush-mount round vent (soffit/wall)",
-    "Ventmate roof vent cover"
+    "Ventmate roof vent cover",
+    "Lambro 4 in plastic under-eave (soffit) vent",
+    "Ventamatic gable-mount attic ventilator"
    ],
    "missing": [
     "ridge vent",
     "box vent",
-    "turbine vent"
+    "turbine vent",
+    "roof-mounted vents: ridge, box and turbine not found (soffit/gable only)"
    ],
    "evidence": [
     {
@@ -98,6 +159,22 @@
      "pageDate": null,
      "note": "Vent cover; weak for roofing ventilation",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/lambro-4-in-plastic-under-eave-vent",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Lambro 4 in plastic under-eave (soffit) vent. Also Lambro 6 in flush-mount round vent, Ventamatic gable-mount attic fan, solar attic fan page /a/solar-attic-fan. No ridge, box or turbine vent found."
+    },
+    {
+     "url": "https://www.tractorsupply.com/a/home-ventilation-systems",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Home Ventilation Systems page (search result): attic/gable fans, vent covers."
     }
    ]
   },
@@ -109,11 +186,13 @@
     "Hillman Power Pro self-drilling roofing screws",
     "Liquid Nails Roof Repair Sealant",
     "Gardner-Gibson Leak Stopper rubberized roof patch",
-    "EZ on Coat roof shingle sealant"
+    "EZ on Coat roof shingle sealant",
+    "Hillman Fas-N-Tite plastic cap roofing nails 1-1/2 in",
+    "Grip-Rite 1 lb roofing nail EG 1 in",
+    "galvanized steel roofing nails (category page)"
    ],
    "missing": [
-    "named plastic roof cement",
-    "cap nails"
+    "named plastic roof cement"
    ],
    "evidence": [
     {
@@ -139,6 +218,22 @@
      "pageDate": null,
      "note": "Roof repair category: coatings, sealants, patches",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/tsc/product/hillman-fas-n-tite-electro-galvanized-plastic-cap-roofing-nails-(1-1-2-in)-185-pc",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Hillman Fas-N-Tite electro-galvanized plastic cap roofing nails 1-1/2 in, 185 pc (described for securing felt/underlayment). Also Grip-Rite 1 lb roofing nail EG 1 in, Grip-Rite 1/4 in EG RFG nail."
+    },
+    {
+     "url": "https://www.tractorsupply.com/a/galvanized-steel-roofing-nails",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Galvanized Steel Roofing Nails page: roofing nails for shingles, felt and synthetic underlayment."
     }
    ]
   },
@@ -170,6 +265,14 @@
      "pageDate": null,
      "note": "Ondura listing says not for residential dwellings",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/a/corrugated-polycarbonate-roofing-sheets",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Corrugated polycarbonate roofing sheets page; also /a/plastic-roof-panels."
     }
    ]
   },
@@ -202,6 +305,14 @@
      "pageDate": null,
      "note": "Roof coatings for flat roofs page",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.tractorsupply.com/a/waterproof-roof-coatings",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Waterproof Roof Coatings page: silicone, acrylic, Flex Seal liquid coatings."
     }
    ]
   },
@@ -267,30 +378,33 @@
   "underlayment": "unclear",
   "iceWater": "unclear",
   "dripEdgeFlashing": "unclear",
-  "vents": "unclear",
+  "vents": "yes",
   "nailsFasteners": "yes"
  },
  "roofingSales": "sells",
  "suggestedClass": "semi",
  "missingForTotal": [
-  "shingles (none found)",
-  "ridge caps for shingles",
+  "shingles",
+  "ridge caps",
   "underlayment",
-  "ice & water",
-  "drip edge/step flashing",
-  "ridge/box vents"
+  "ice & water shield",
+  "drip edge/flashing"
  ],
  "basis": {
-  "search-snippet": 14,
-  "supplier-page": 0
+  "search-snippet": 29
  },
- "notes": "tractorsupply.com blocked direct fetch (curl HTTP/2 error, WebFetch 503) so all evidence is chain-wide search snippets, not store stock. Roofing is outbuilding-grade (Ondura, Arrow, polycarbonate) plus repair products; no shingle or underlayment listing found.",
+ "notes": "tractorsupply.com is blocked to scripts (curl HTTP/2 INTERNAL_ERROR, WebFetch 503), so every chain-catalogue item is a search-result listing of a TSC page, not a fetched page; the sitemap and robots.txt are also unreadable. Chain catalogue re-check 2026-12-08: vents turned yes on a soffit vent (Lambro under-eave vent; no ridge, box or turbine vent found), cap roofing nails confirmed. Shingles, shingle ridge caps, underlayment, ice & water and drip edge/step flashing/valley/pipe boots are not found in any TSC listing (unclear, not no, because the category pages could not be read). Roofing is outbuilding-grade (Ondura corrugated asphalt panels, Arrow steel panels, polycarbonate) plus repair products and fasteners. Branch store page also unreadable; store stock unknown.",
  "sourcesTried": [
   "https://www.tractorsupply.com/tsc/store_Butte-MT-59701_3037 (blocked: curl no response, WebFetch 503)",
   "https://www.tractorsupply.com/tsc/catalog/roofing (blocked)",
   "https://www.tractorsupply.com/tsc/catalog/shelter-roofing (WebFetch 503)",
   "https://www.tractorsupply.com/tsc/catalog/roof-repair (WebFetch 503)",
   "https://www.tractorsupply.com/robots.txt (blocked)",
-  "WebSearch x6 on tractorsupply.com roofing terms"
+  "WebSearch x6 on tractorsupply.com roofing terms",
+  "https://www.tractorsupply.com/robots.txt (re-tried, curl HTTP/2 INTERNAL_ERROR)",
+  "https://www.tractorsupply.com/sitemap.xml (blocked)",
+  "https://www.tractorsupply.com/tsc/catalog/roofing (re-tried, curl no response; WebFetch 503)",
+  "WebSearch x6 more (site tractorsupply.com: shingles/felt, drip edge/flashing, ice & water, vents, nails)",
+  "https://media.tractorsupply.com/is/content/TractorSupplyCompany/tsc/product/1/65/70/94/1657094_Man1.pdf (200, shed-kit manual)"
  ]
 }

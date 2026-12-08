@@ -37,14 +37,24 @@
      "pageDate": null,
      "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing/steep-slope",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Asphalt Shingles section logos: BP Canada, CertainTeed, GAF, Malarkey, Pabco; also cedar (Watkins) and composite (Boral, DaVinci, Ludowici, Eco Star); not available at all locations",
+     "fetched": "2026-12-08"
     }
    ]
   },
   "underlayment": {
-   "status": "unclear",
-   "confirmed": [],
+   "status": "yes",
+   "confirmed": [
+    "chain: underlayment makers Interwrap, FT Synthetics, Epilay, GAF, CertainTeed, Malarkey, BP, Atlantic, Soprema (no product names)"
+   ],
    "missing": [
-    "chain page has underlayment providers (Interwrap, Fortifiber) as logos; nothing branch specific"
+    "ice & water not named as a product; branch stock unknown"
    ],
    "evidence": [
     {
@@ -62,16 +72,25 @@
      "pageDate": null,
      "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing-overview/accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Underlayment section (logos): Soprema, Atlantic, BP, CertainTeed, Epilay, FT Synthetics, GAF, HAL, Interwrap, Malarkey, Sentry; 'Some of the manufacturers listed may not be available at all locations'",
+     "fetched": "2026-12-08"
     }
    ]
   },
   "metalFlashing": {
-   "status": "unclear",
+   "status": "yes",
    "confirmed": [
-    "'Flashings are made to your specifications' (chain)"
+    "'Flashings are made to your specifications' (chain)",
+    "chain: Flashings category (FlashCo, Metal-Era; custom-made to spec)"
    ],
    "missing": [
-    "no drip edge/step flashing/boots named"
+    "category-level only; drip edge, step flashing, valley, pipe boots not itemised"
    ],
    "evidence": [
     {
@@ -81,16 +100,25 @@
      "pageDate": null,
      "note": "Flashings made to spec",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing-overview/accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Flashings section: 'Flashings are made to your specifications' with FlashCo and Metal-Era logos; category-level, no drip edge/step flashing/valley/boot item named",
+     "fetched": "2026-12-08"
     }
    ]
   },
   "ventilation": {
-   "status": "unclear",
+   "status": "yes",
    "confirmed": [
-    "chain: Air Vent, Lomanco, Quarrix supplier links"
+    "chain: Air Vent, Lomanco, Quarrix supplier links",
+    "chain: Ventilation category - Air Vent, Lomanco, GAF, CertainTeed, Cor-A-Vent, O'Hagin, Master Flow"
    ],
    "missing": [
-    "branch stock not confirmed"
+    "vent types (ridge/box/turbine) not itemised; branch stock unknown"
    ],
    "evidence": [
     {
@@ -99,17 +127,26 @@
      "scope": "chain",
      "pageDate": null,
      "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing-overview/accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ventilation section logos: Air Vent, Lomanco, GAF, CertainTeed, Cor-A-Vent, O'Hagin, Master Flow, Oatey, Menzies, Norwesco",
      "fetched": "2026-12-08"
     }
    ]
   },
   "fastenersSealants": {
-   "status": "unclear",
+   "status": "yes",
    "confirmed": [
-    "chain: TRUFAST, Mule-Hide fasteners/adhesives"
+    "chain: TRUFAST, Mule-Hide fasteners/adhesives",
+    "chain: Fasteners category (OMG, SFS Intec, TRUFAST); Caulking & Adhesives (Henkel, Tremco, Karnak, GACO)"
    ],
    "missing": [
-    "branch stock not confirmed"
+    "roofing nails/coil/cap nails not itemised; fastener brands lean commercial"
    ],
    "evidence": [
     {
@@ -119,16 +156,25 @@
      "pageDate": null,
      "note": "Supplier logos/links: GAF, Malarkey, CertainTeed, Atlas, Air Vent, Lomanco, Quarrix, O'Hagin, Interwrap, Fortifiber, Flashco, OMG, TRUFAST, Mule-Hide, Carlisle, Versico, Polyglass, Soprema, Tarco, Decra, DaVinci, Velux, James Hardie; 'may not be available at all locations'",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing-overview/accessories",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Fasteners section: 'high-performing fasteners in any size and specification for your commercial or residential project' (OMG, SFS Intec, TRUFAST); Caulking & Adhesives (Henkel, Tremco, Karnak, GACO, ChemLink)",
+     "fetched": "2026-12-08"
     }
    ]
   },
   "metalRoofing": {
-   "status": "unclear",
+   "status": "yes",
    "confirmed": [
-    "chain page lists metal roofing makers (Decra, Champion Metal)"
+    "chain page lists metal roofing makers (Decra, Champion Metal)",
+    "chain: Decra, CertainTeed, EDCO, Nu-Ray, Vicwest, Westform, Westman Steel"
    ],
    "missing": [
-    "branch stock not confirmed"
+    "trim/screws not itemised; branch stock unknown"
    ],
    "evidence": [
     {
@@ -137,6 +183,14 @@
      "scope": "chain",
      "pageDate": null,
      "note": "Metal roofing manufacturer links",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.convoy-supply.com/our-products/roofing/steep-slope",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Metal Roofing section logos: CertainTeed, Decra, EDCO, Nu-Ray Metals, Vicwest, Westform, Westman Steel",
      "fetched": "2026-12-08"
     }
    ]
@@ -240,13 +294,13 @@
  "fullReroof": {
   "shingles": "yes",
   "ridgeCaps": "unclear",
-  "underlayment": "unclear",
+  "underlayment": "yes",
   "iceWater": "unclear",
-  "dripEdgeFlashing": "unclear",
-  "vents": "unclear",
-  "nailsFasteners": "unclear"
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "yes"
  },
- "notes": "Convoy's locator is a JS map whose JSON handler returned empty, so Helena rests on a 2018 branch-opening post and job-post snippets; no current page confirms the branch is open. Convoy is mainly a commercial and Canadian distributor, and its site never mentions Helena.",
+ "notes": "Convoy's locator is a JS map whose JSON handler returned empty, so Helena rests on a 2018 branch-opening post and job-post snippets; no current page confirms the branch is open. Convoy is mainly a commercial and Canadian distributor, and its site never mentions Helena. Chain-catalogue re-check 2026-12-08: convoy-supply.com is a Canada-led site (.ca supplier links, Canadian credit app) whose pages say manufacturers 'may not be available at all locations'. Underlayment, flashings, ventilation and fasteners are named only as categories with maker logos, no itemised products; ice & water and hip/ridge caps are not named. Helena branch still not confirmed by Convoy's own pages.",
  "sourcesTried": [
   "https://www.convoy-supply.com/ 200",
   "https://www.convoy-supply.com/our-locations?country=usa 200 (map JS; GoogleMapHandler.ashx returned empty)",
@@ -254,21 +308,21 @@
   "https://www.convoy-supply.com/our-services/delivery-crane-service 200",
   "rooferscoffeeshop.com 2018 post 200",
   "careerjet.com job page (bot check, blocked)",
-  "tallo.com 200 (no Convoy text)"
+  "tallo.com 200 (no Convoy text)",
+  "convoy-supply.com/our-products/roofing-overview/accessories 200 (re-read, logo alt/links parsed)",
+  "convoy-supply.com/our-products/roofing/steep-slope 200 (re-read)",
+  "convoy-supply.com/our-products/walls-facades/residential-siding, accessories-trim, accessories-supplies 200",
+  "convoy-supply.com/our-services/delivery-crane-service 200"
  ],
  "roofingSales": "sells",
  "suggestedClass": "semi",
  "missingForTotal": [
   "ridgeCaps",
-  "underlayment",
-  "iceWater",
-  "dripEdgeFlashing",
-  "vents",
-  "nailsFasteners"
+  "iceWater"
  ],
  "basis": {
   "news": 4,
-  "supplier-catalogue": 10,
+  "supplier-catalogue": 16,
   "supplier-page": 1,
   "search-snippet": 1
  }

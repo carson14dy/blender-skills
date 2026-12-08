@@ -34,6 +34,14 @@
      "pageDate": null,
      "note": "Store page: hours and features (gun counter/propane/garden center); no roofing department listed",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "fetched": "2026-12-08",
+     "note": "Re-checked 2026-12-08 against the full catalogue sitemap (39,944 URLs, lastmod 2026-12-08), no building-materials category exists (top-level: tools-hardware, farm-ranch, lawn-garden, auto-towing, pets-livestock, home-goods-decor, sporting-goods, clothing, toys). Zero product URLs for asphalt/roofing shingles, ridge caps or starter strip."
     }
    ]
   },
@@ -53,6 +61,14 @@
      "pageDate": "2026-12-08",
      "note": "No underlayment/felt/ice-water product in catalogue sitemap",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "fetched": "2026-12-08",
+     "note": "Re-checked 2026-12-08 against the full catalogue sitemap (39,944 URLs, lastmod 2026-12-08), no building-materials category exists (top-level: tools-hardware, farm-ranch, lawn-garden, auto-towing, pets-livestock, home-goods-decor, sporting-goods, clothing, toys). Zero product URLs for roofing felt, synthetic underlayment or ice & water shield (only saddle-pad felt, RV roof sealants)."
     }
    ]
   },
@@ -73,6 +89,14 @@
      "pageDate": "2026-12-08",
      "note": "Only generic Hillman sheet metal/metal stock; no roofing flashing",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "fetched": "2026-12-08",
+     "note": "Re-checked 2026-12-08 against the full catalogue sitemap (39,944 URLs, lastmod 2026-12-08), no building-materials category exists (top-level: tools-hardware, farm-ranch, lawn-garden, auto-towing, pets-livestock, home-goods-decor, sporting-goods, clothing, toys). Zero product URLs for drip edge, step/valley flashing or pipe boots; sheet-metal category is Hillman SteelWorks flat stock only."
     }
    ]
   },
@@ -93,6 +117,14 @@
      "pageDate": "2026-12-08",
      "note": "Only Camco RV roof vent kit; no building roof vents",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "fetched": "2026-12-08",
+     "note": "Re-checked 2026-12-08 against the full catalogue sitemap (39,944 URLs, lastmod 2026-12-08), no building-materials category exists (top-level: tools-hardware, farm-ranch, lawn-garden, auto-towing, pets-livestock, home-goods-decor, sporting-goods, clothing, toys). Zero product URLs for ridge, box, turbine or soffit roof vents (only an RV roof vent kit and fuel-cap vents)."
     }
    ]
   },
@@ -108,7 +140,9 @@
    "missing": [
     "roof cement",
     "cap nails",
-    "bulk roofing nail boxes"
+    "bulk roofing nail boxes",
+    "hand-drive roofing nails",
+    "plastic cap nails"
    ],
    "evidence": [
     {
@@ -118,6 +152,14 @@
      "pageDate": "2026-12-08",
      "note": "Roofing nail, screws and sealant product URLs in fasteners and caulk-sealants categories",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/collated-fasteners/dewalt-1-1-4-coil-roofing-nail-dwcr3dgal/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Product page read (HTTP 200): DeWalt 1-1/4 in coil roofing nail DWCR3DGAL. No hand-drive roofing nail or cap nail product exists in the nails category (common, sinker, brad, spikes only)."
     }
    ]
   },
@@ -160,6 +202,14 @@
      "pageDate": "2026-12-08",
      "note": "No low-slope membrane, roll roofing or roof coating product (EPDM only as tarp straps)",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "fetched": "2026-12-08",
+     "note": "Re-checked 2026-12-08 against the full catalogue sitemap (39,944 URLs, lastmod 2026-12-08), no building-materials category exists (top-level: tools-hardware, farm-ranch, lawn-garden, auto-towing, pets-livestock, home-goods-decor, sporting-goods, clothing, toys). Zero product URLs for TPO, EPDM, mod-bit, roll roofing or roof coatings."
     }
    ]
   },
@@ -180,6 +230,14 @@
      "pageDate": "2026-12-08",
      "note": "Only RV gutter spouts and Stihl blower gutter kit",
      "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.murdochs.com/catalog-sitemap.xml",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": "2026-12-08",
+     "fetched": "2026-12-08",
+     "note": "Re-checked 2026-12-08 against the full catalogue sitemap (39,944 URLs, lastmod 2026-12-08), no building-materials category exists (top-level: tools-hardware, farm-ranch, lawn-garden, auto-towing, pets-livestock, home-goods-decor, sporting-goods, clothing, toys). No house gutter, siding, soffit/fascia or skylight products (only RV gutter spouts and Stihl blower gutter kit)."
     }
    ]
   },
@@ -242,21 +300,23 @@
   "shingles",
   "ridge caps",
   "underlayment",
-  "ice & water",
+  "ice & water shield",
   "drip edge/flashing",
   "roof vents"
  ],
  "basis": {
-  "supplier-catalogue": 8,
-  "supplier-page": 2
+  "supplier-catalogue": 16,
+  "supplier-page": 3
  },
- "notes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock.",
+ "notes": "Farm/ranch store, no building-materials department. Online catalogue shows only roofing nails/screws, sealant and roofing tools; a catalogue listing does not prove local shelf stock. Chain-catalogue re-check 2026-12-08: the national online catalogue itself has no shingles, underlayment, ice & water, drip edge/flashing, ridge caps or roof vents (positive absence, so the six 'no' flags stand); only coil roofing nails (DeWalt DWCR3DGAL) and roofing screws/sealants/tools are listed. Online catalogue availability may vary by store.",
  "sourcesTried": [
   "https://www.murdochs.com/stores/kalispell/",
   "https://www.murdochs.com/",
   "https://www.murdochs.com/catalog-sitemap.xml",
   "https://www.murdochs.com/cms-sitemap.xml",
   "https://www.murdochs.com/robots.txt",
-  "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/"
+  "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/",
+  "https://www.murdochs.com/catalog-sitemap.xml (200, 10 MB, 39,944 URLs searched by pattern)",
+  "https://www.murdochs.com/products/tools-hardware/hardware/fasteners/collated-fasteners/dewalt-1-1-4-coil-roofing-nail-dwcr3dgal/ (200)"
  ]
 }
