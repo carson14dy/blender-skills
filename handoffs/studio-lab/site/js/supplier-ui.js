@@ -206,7 +206,7 @@ export function createStoreUI(ctx) {
   const REGIONS = [['missoula', 'Missoula, MT'], ['sioux-falls', 'Sioux Falls, SD']];
   let region = ['missoula', 'sioux-falls'].includes(ctx.params.get('region')) ? ctx.params.get('region') : 'missoula';
   if (!ctx.params.get('region')) { try { const r = localStorage.getItem('rls.region'); if (r === 'sioux-falls' || r === 'missoula') region = r; } catch (_) { /* storage blocked */ } }
-  const directory = createDirectory({ el, toast: (m) => ctx.toast(m), jobLocation: () => ctx.jobLocation?.() || null });
+  const directory = createDirectory({ el, toast: (m) => ctx.toast(m), saveFile: ctx.saveFile, jobLocation: () => ctx.jobLocation?.() || null });
   directory.load();
   function setRegion(r) {
     if (r === region) return;

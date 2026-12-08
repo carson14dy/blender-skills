@@ -59,10 +59,10 @@ export function createDirectory(ctx) {
   let data = null;
   let unver = [];
   let failed = false;
-  const st = { mode: 'radius', radius: 30, centre: 'office', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: true, mapStyle: 'sat' };
+  const st = { mode: 'radius', radius: 30, centre: 'office', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: true, mapStyle: 'sat', mapTall: false };
   try { Object.assign(st, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (_) { /* storage blocked */ }
   st.cfg = { ...defaultSettings(), ...(st.cfg || {}) };
-  const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ mode: st.mode, radius: st.radius, centre: st.centre, city: st.city, classes: st.classes, types: st.types, sort: st.sort, custom: st.custom, cfg: st.cfg, map: st.map, mapStyle: st.mapStyle })); } catch (_) { /* ignore */ } };
+  const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ mode: st.mode, radius: st.radius, centre: st.centre, city: st.city, classes: st.classes, types: st.types, sort: st.sort, custom: st.custom, cfg: st.cfg, map: st.map, mapStyle: st.mapStyle, mapTall: st.mapTall })); } catch (_) { /* ignore */ } };
   const node = el('div', { class: 'dir', id: 'supDir' });
 
   // ---- data helpers -----------------------------------------------------------------------------------------------
@@ -291,6 +291,8 @@ export function createDirectory(ctx) {
       return;
     }
     mapEl.append(satHost);
+    satHost.classList.toggle('tall', !!st.mapTall);
+    if (!satHost.querySelector('.dir-tall')) satHost.append(el('button', { type: 'button', class: 'dir-tall mat-pill', onclick: () => { st.mapTall = !st.mapTall; save(); satHost.classList.toggle('tall', st.mapTall); satCtl?.resize(); } }, 'Bigger map'));
     const visible = new Set([...v.list, ...v.outside].map((x) => x.id));
     const key = `${v.centre.id}|${st.mode}|${st.radius}|${st.city}|${[...visible].sort().join(',')}`;
     const fit = key === fitKey ? null : (st.mode === 'radius' ? 'ring' : 'visible');
@@ -351,9 +353,14 @@ export function createDirectory(ctx) {
     const mapBtn = el('button', { type: 'button', class: 'mat-pill', 'aria-pressed': String(st.map), onclick: () => { st.map = !st.map; save(); render(); } }, st.map ? 'Hide map' : 'Show map');
     const styleSw = st.map ? seg([['sat', 'Satellite'], ['dots', 'Dots']], () => st.mapStyle, (x) => { st.mapStyle = x; }, 'Map style') : null;
     unverEl = el('details', { class: 'dir-unver', id: 'dirUnver' });
+    const geo = el('p', { class: 'hint dir-geolibre', id: 'dirGeolibre' }, 'Open in GeoLibre (live satellite basemaps and 1,000+ tools): save the file, then in https://web.geolibre.app choose File > Open project. ',
+      el('button', { type: 'button', class: 'btn', onclick: async () => {
+        try { const r = await fetch('geolibre/missoula-suppliers.geolibre.json'); if (!r.ok) throw new Error(String(r.status)); await ctx.saveFile?.('missoula-suppliers.geolibre.json', await r.blob()); if (!ctx.saveFile) ctx.toast('Saving is not available here.'); }
+        catch (_) { ctx.toast('The GeoLibre file did not load.'); }
+      } }, 'Save GeoLibre file'));
     put(node,
       el('p', { class: 'dir-note' }, `Checked ${data.generated} from public pages. Prices are not set for Missoula yet; the materials list still uses the Sioux Falls snapshots.`),
-      controls(), settingsBox(), el('div', { class: 'sf-line' }, headEl, mapBtn), styleSw, mapEl, listEl, unverEl);
+      controls(), settingsBox(), el('div', { class: 'sf-line' }, headEl, mapBtn), styleSw, mapEl, geo, listEl, unverEl);
     renderList();
   }
 

@@ -9,6 +9,9 @@
 export const MAP_CONFIG = {
   maplibre: 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js',
   css: 'css/maplibre-gl.css',
+  // opengeos' MapLibre add-on (MIT), pinned: layer visibility and opacity panel. Its stylesheet is a local copy for the CSP.
+  layerControl: 'https://cdn.jsdelivr.net/npm/maplibre-gl-layer-control@0.18.3/dist/index.mjs',
+  layerControlCss: 'css/maplibre-gl-layer-control.css',
   // 'bundled' = the tiles packed in the site (needed inside the artifact). When the app runs locally with open internet
   // (plan Phase 5) this is the one line to change: a live tile URL template, for example the same USGS service
   //   'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'
@@ -23,9 +26,11 @@ let libPromise = null;
 export function loadMapLib() {
   libPromise ??= new Promise((resolve, reject) => {
     if (window.maplibregl) { resolve(window.maplibregl); return; }
-    const link = document.createElement('link');
-    link.rel = 'stylesheet'; link.href = MAP_CONFIG.css;
-    document.head.append(link);
+    for (const href of [MAP_CONFIG.css, MAP_CONFIG.layerControlCss]) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = href;
+      document.head.append(link);
+    }
     const s = document.createElement('script');
     s.src = MAP_CONFIG.maplibre; s.crossOrigin = 'anonymous';
     s.onload = () => (window.maplibregl ? resolve(window.maplibregl) : reject(new Error('MapLibre did not define maplibregl')));
@@ -47,6 +52,16 @@ function b64ToBuffer(b64) {
   const u = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u.buffer;
+}
+
+class LegendControl {
+  onAdd() {
+    this.el = document.createElement('div');
+    this.el.className = 'maplibregl-ctrl dir-legend';
+    this.el.innerHTML = '<span><i class="lg total"></i>Total</span><span><i class="lg semi"></i>Semi</span><span><i class="lg own"></i>Owner</span><span><i class="lg centre"></i>Centre</span>';
+    return this.el;
+  }
+  onRemove() { this.el?.remove(); }
 }
 
 const rad = (d) => (d * Math.PI) / 180;
@@ -112,6 +127,19 @@ export function createSatMap(host, opts) {
     map.addSource('ring', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'ring-fill', type: 'fill', source: 'ring', paint: { 'fill-color': '#4c9cff', 'fill-opacity': 0.07 } });
     map.addLayer({ id: 'ring-line', type: 'line', source: 'ring', paint: { 'line-color': '#4c9cff', 'line-width': 2.4 } });
+    map.addControl(new LegendControl(), 'bottom-left');
+    try { // the add-on is optional: the map works without it
+      const { LayerControl } = await import(MAP_CONFIG.layerControl);
+      map.addControl(new LayerControl({
+        collapsed: true, layers: ['sat', 'counties', 'roads', 'states', 'ring-line'], panelWidth: 300, showStyleEditor: false,
+        layerStates: { sat: { name: 'USGS satellite' }, counties: { name: 'County lines' }, roads: { name: 'Interstates and US highways' }, states: { name: 'State border' }, 'ring-line': { name: 'Radius ring' } },
+      }), 'top-left');
+      map.on('styledata', () => { // the high-zoom tiles follow the satellite switch
+        if (!map.getLayer('sat-hi')) return;
+        const v = map.getLayoutProperty('sat', 'visibility') || 'visible';
+        if ((map.getLayoutProperty('sat-hi', 'visibility') || 'visible') !== v) map.setLayoutProperty('sat-hi', 'visibility', v);
+      });
+    } catch (e) { console.warn('layer control add-on not loaded:', e.message); }
     const places = await (await fetch('map/places.json')).json();
     for (const p of places) {
       const e = document.createElement('div');
