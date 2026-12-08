@@ -814,5 +814,63 @@
    ]
   },
   "notes": "Terrain only: trees, buildings and neighbours are not in a bare-earth DEM. Floored at 0 deg (open ground)."
+ },
+ "clearSkyRef": {
+  "source": "NASA POWER climatology, CLRSKY_SFC_SW_DWN / _DNI / _DIFF",
+  "url": "https://power.larc.nasa.gov/",
+  "license": "public domain",
+  "period": "January 2001 - December 2025",
+  "units": "kWh/m2/day, mean of each month",
+  "gridCell": {
+   "lonLatElevationM": [
+    -96.823,
+    43.532,
+    442.8
+   ],
+   "sizeDeg": "0.5 x 0.625 (MERRA-2 / CERES SYN1deg based)"
+  },
+  "ghi": [
+   2.683,
+   3.934,
+   5.432,
+   6.962,
+   7.968,
+   8.239,
+   7.889,
+   6.854,
+   5.539,
+   4.111,
+   2.825,
+   2.273
+  ],
+  "dni": [
+   6.712,
+   7.725,
+   8.183,
+   9.111,
+   9.593,
+   9.495,
+   9.165,
+   8.152,
+   7.778,
+   7.437,
+   6.623,
+   6.148
+  ],
+  "dhi": [
+   0.57,
+   0.853,
+   1.256,
+   1.484,
+   1.697,
+   1.819,
+   1.746,
+   1.693,
+   1.271,
+   0.834,
+   0.584,
+   0.504
+  ],
+  "fetched": "2026-12-08"
  }
 }

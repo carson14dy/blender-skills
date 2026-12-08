@@ -70,3 +70,34 @@ Bare earth only: trees, buildings and neighbours are not in it (the demo house, 
 0.23 deg at most). `test_horizon.py` checks the geometry on synthetic terrain. The page blocks the direct sun
 when the sun's upper limb is below the profile (a flat horizon keeps NOAA's 0.833 deg convention exactly).
 Re-running `locate.py` keeps the horizon block. The ImageServer answers 502 now and then; the script retries.
+
+## Step 3 - sunlight per roof face (cloudless day)
+
+Page code: `js/irradiance.js` (maths, no dependencies, node-testable) and `js/solar-ui.js` (the "Sunlight by roof
+face" section under Sun: ranking, monthly chart, optional roof colour overlay). Data: `scripts/sun/clearsky_ref.py`
+adds `clearSkyRef` (NASA POWER's monthly clear-sky GHI, DNI and diffuse climatology, 2001-2025, 1 request) to the sun
+file.
+
+- **Clear sky:** Ineichen-Perez (2002) with Perez's enhancement, Kasten-Young airmass, pressure from the site's
+  elevation. The monthly Linke turbidity is **fitted in the browser** so the modelled daily clear-sky GHI equals POWER's
+  (at POWER's own grid-cell elevation, then used at the house's elevation: Missoula's valley floor comes out 2-5 %
+  below the mountain-average cell). POWER's DNI and diffuse are then compared, not fitted: Sioux Falls direct beam
+  +3 % on average (-3 to +11 % by month); diffuse is 7-38 % lower than POWER's, so the sun/sky split is uncertain.
+  Without `clearSkyRef` a typical turbidity table is used and the screen says "not calibrated".
+- **On a face:** Hay-Davies transposition, ground albedo 0.2, no incidence-angle loss. A face's tilt and true bearing
+  come from its RoofPlane normal, the model's front bearing and `modelHeadingDeg` (true north). Direct sun and its
+  circumsolar part are cut while the sun is behind the terrain horizon; sky diffuse is scaled by the horizon's
+  sky-view factor.
+- **Time:** 12 Klein representative days x 10-minute steps, monthly kWh/m2 = daily x days in month (within 0.4 % of
+  summing all 365 days). Every figure is "Cloudless day, not a forecast"; the yearly sum is an upper limit and is
+  labelled so. Weather comes in step 4.
+- **Near-field shading hook (later step):** each face carries a per-month `shade` multiplier (1 = none) and keeps the
+  unshaded `base`. When the sun file gets `shading: { source, year, faces: { "<plane index>": [12 factors] } }`, the
+  factors multiply in and the label becomes "Includes tree shading (lidar, <year>)". Until then the screen says trees and
+  neighbours are NOT counted. The 3D view stays clean: the overlay is an optional toggle, off by default, and is not an
+  `RT_layer_*` mesh (never exported or counted).
+- **Tests:** `test_irradiance.mjs` (in `run_tests.sh`): airmass and extraterrestrial values, GHI = DNI cos z + DHI,
+  calibration fit, Haurwitz cross-check (1.5 %), symmetry, best tilt 30-40 deg, Klein vs all days, terrain, shading hook,
+  plane orientation, and the ratios to NREL PVWatts v8 (`reference/pvwatts-sioux-falls.json`, all-sky: the monthly
+  tilted/horizontal ratio matches within 6 % April-September and is higher in winter, as a cloudless sky should be).
+  Browser: `test_solar_ui.js`.

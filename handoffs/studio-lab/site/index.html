@@ -438,6 +438,10 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
           <div class="row"><label for="pFacing">Front faces</label><select id="pFacing" class="grow"><option value="0">North</option><option value="45">North-east</option><option value="90">East</option><option value="135">South-east</option><option value="180" selected>South</option><option value="225">South-west</option><option value="270">West</option><option value="315">North-west</option></select></div>
           <div class="sun-readout" id="sunReadout" aria-live="polite"></div>
         </div>
+        <details class="sec solarsec" id="solarSec">
+          <summary class="solar-sum">Sunlight by roof face</summary>
+          <div id="solarBody" class="solar-body"></div>
+        </details>
         <div class="sec">
           <h3>Export</h3>
           <div class="row"><button class="btn" id="btnGlb">Download layers (.glb)</button></div>

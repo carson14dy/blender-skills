@@ -4,6 +4,7 @@
 cd "$(dirname "$0")" || exit 1
 set -e
 node test_solar.mjs
+node test_irradiance.mjs
 python3 test_horizon.py | grep -v '^\[horizon\]'
 python3 test_timezone.py
 python3 gridconv.py EPSG:32100 46.87 -113.99   # Montana State Plane at Missoula: about -3.28
