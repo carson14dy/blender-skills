@@ -205,6 +205,12 @@ export function offsetLabel(min) {
   return `UTC${min < 0 ? '-' : '+'}${h}${m ? ':' + String(m).padStart(2, '0') : ''}`;
 }
 
+/** Old projects stored "solar time" (12:00 = the sun due south). The UTC instant of a solar hour on a civil date. */
+export function solarHourToUtcMs(y, mo, d, solarHour, lon) {
+  const eq = sunAt(Date.UTC(y, mo - 1, d, 12) - (lon / 15) * 3600000, 0, lon).eqTime;
+  return Date.UTC(y, mo - 1, d) + (solarHour * 60 - 4 * lon - eq) * 60000;
+}
+
 // ---------------------------------------------------------------------------
 // terrain horizon
 

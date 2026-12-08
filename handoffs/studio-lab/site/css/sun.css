@@ -1,0 +1,18 @@
+/* Sun section of the Project tab: readout and day chart. Uses the studio's tokens, so light and dark follow it. */
+.sunsec select.grow, .sunsec input.grow { width: 0; } /* a select is as wide as its longest option unless told it may shrink */
+.sun-clock { min-width: 92px; text-align: right; }
+.sun-readout { display: grid; gap: 8px; min-width: 0; }
+.sun-kv { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 8px; font-size: 13px; line-height: 1.35; }
+.sun-kv > span:nth-child(odd) { color: var(--fg-dim); }
+.sun-kv .warn { color: var(--caution); font-weight: 600; }
+.sun-chart { width: 100%; height: auto; display: block; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; }
+.sun-chart .ground { fill: var(--line); stroke: var(--fg-dim); stroke-width: 1; }
+.sun-chart .path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.sun-chart .path.blocked { stroke: var(--caution); stroke-dasharray: 3 3; }
+.sun-chart .now { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.sun-chart .now.blocked { fill: var(--caution); }
+.sun-chart .axis { stroke: var(--line); stroke-width: 1; }
+.sun-chart text { fill: var(--fg-dim); font: 500 9.5px/1 var(--font-ui); }
+.sun-tag { display: inline-block; justify-self: start; font: 700 10.5px/1 var(--font-ui); letter-spacing: 0.04em; border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; color: var(--fg-dim); background: var(--panel-2); }
+.sun-tag b { color: var(--fg); }
+@media (max-width: 860px) { .sunsec .btn, .sunsec select, .sunsec input { min-height: 40px; } }

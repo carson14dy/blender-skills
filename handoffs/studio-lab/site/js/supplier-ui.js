@@ -1237,9 +1237,9 @@ export function createStoreUI(ctx) {
     const cover = SUGGESTED.covering[MN];
     await ctx.applyProjectState({
       name: 'Untitled roof',
-      job: { location: 'Sioux Falls, SD', lat: 43.54 },
+      job: { location: 'Sioux Falls, SD', lat: 43.54, lon: -96.73, tz: 'America/Chicago' },
       house: { source: 'preset', presetId: 'ranch-hip', pitch: 6 },
-      sun: { date: today, hour: 15, facing: 180 },
+      sun: { date: today, hour: 15, clock: 'local', facing: 180 },
       layers: { options: {}, custom: [], hidden: [] },
       roof: { source: 'store', store: MN, productId: cover.productId, color: cover.color, view: null },
       waste: { pct: null, source: 'suggested' }, shownStore: MN, valleyMetal: false,
