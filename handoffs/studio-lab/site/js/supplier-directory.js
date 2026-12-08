@@ -4,6 +4,8 @@
 // assumed range from the settings below, and every claim about stock names how well it is backed.
 
 const LS_KEY = 'rls.dir';
+import { createSatMap, MAP_CREDIT } from './supplier-map.js';
+
 export const MODEL_LABEL = { distributor: 'Distributor', bigBox: 'Big box', lumberYard: 'Lumber yard', none: 'No delivery expected' };
 const CLASS_LABEL = { total: 'Total', semi: 'Semi' };
 const CAT_LABEL = { steepSlope: 'Shingles', underlayment: 'Underlayment', metalFlashing: 'Flashing', ventilation: 'Vents',
@@ -55,11 +57,12 @@ export function createDirectory(ctx) {
   const { el } = ctx;
   const put = (parent, ...kids) => parent.append(...kids.flat().filter((k) => k != null && k !== false && k !== ''));
   let data = null;
+  let unver = [];
   let failed = false;
-  const st = { mode: 'radius', radius: 30, centre: 'office', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: false };
+  const st = { mode: 'radius', radius: 30, centre: 'office', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: true, mapStyle: 'sat' };
   try { Object.assign(st, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (_) { /* storage blocked */ }
   st.cfg = { ...defaultSettings(), ...(st.cfg || {}) };
-  const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ mode: st.mode, radius: st.radius, centre: st.centre, city: st.city, classes: st.classes, types: st.types, sort: st.sort, custom: st.custom, cfg: st.cfg, map: st.map })); } catch (_) { /* ignore */ } };
+  const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ mode: st.mode, radius: st.radius, centre: st.centre, city: st.city, classes: st.classes, types: st.types, sort: st.sort, custom: st.custom, cfg: st.cfg, map: st.map, mapStyle: st.mapStyle })); } catch (_) { /* ignore */ } };
   const node = el('div', { class: 'dir', id: 'supDir' });
 
   // ---- data helpers -----------------------------------------------------------------------------------------------
@@ -266,7 +269,41 @@ export function createDirectory(ctx) {
   }
 
   // ---- render -------------------------------------------------------------------------------------------------------
-  let listEl = null, headEl = null, mapEl = null;
+  let listEl = null, headEl = null, mapEl = null, unverEl = null;
+  let satCtl = null, satFailed = null, fitKey = '';
+  const satHost = el('div', { class: 'dir-sat', id: 'dirSat' });
+
+  function focusCard(id) {
+    st.openCard = id;
+    const card = node.querySelector(`.dir-card[data-slug="${CSS.escape(id)}"]`);
+    if (!card) return;
+    card.querySelector('details')?.setAttribute('open', '');
+    card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600);
+  }
+
+  /** The satellite map (MapLibre) or, when it cannot run, the dot map. */
+  function drawMap(v) {
+    mapEl.innerHTML = '';
+    if (st.mapStyle === 'dots' || satFailed) {
+      mapEl.append(mapSvg(v));
+      if (satFailed) mapEl.append(el('p', { class: 'hint' }, `Satellite map unavailable (${satFailed}): showing the dot map.`));
+      return;
+    }
+    mapEl.append(satHost);
+    const visible = new Set([...v.list, ...v.outside].map((x) => x.id));
+    const key = `${v.centre.id}|${st.mode}|${st.radius}|${st.city}|${[...visible].sort().join(',')}`;
+    const fit = key === fitKey ? null : (st.mode === 'radius' ? 'ring' : 'visible');
+    const args = { centre: v.centre, ringMiles: st.mode === 'radius' ? st.radius : null, visible, fit };
+    if (!satCtl) {
+      satCtl = createSatMap(satHost, {
+        suppliers: data.suppliers, logoUrl: (x) => (x.logo ? `catalog/suppliers/${x.logo}` : null),
+        describe: (x) => { const d = dist(x, centre()); return { line: `${d[1].toFixed(0)} mi by road, ${Math.round(d[2])} min${d[3] ? ' (estimated)' : ''} · ${x.type}` }; },
+        onPick: focusCard,
+      });
+      satCtl.ready.then(() => { fitKey = key; satCtl.update(args); }).catch((e) => { satFailed = e.message || 'error'; satCtl = null; if (listEl) renderList(); });
+    } else satCtl.ready.then(() => { satCtl.update(args); if (fit) fitKey = key; }).catch(() => {});
+  }
   function renderList() {
     if (!listEl) return;
     const v = view();
@@ -274,7 +311,7 @@ export function createDirectory(ctx) {
     const sentence = st.mode === 'radius' ? `${v.list.length} within ${st.radius} miles (straight line) of ${v.centre.kind === 'office' ? 'the office' : v.centre.id === 'missoula' ? 'Missoula city centre' : v.centre.name}`
       : st.city === 'all' ? `${v.list.length} suppliers` : `${v.list.length} inside ${st.city} city limits${data.suppliers.find((s) => s.cdp === st.city && !s.place) ? ' (unincorporated)' : ''}`;
     headEl.textContent = `${sentence}${st.classes === 'total' ? ', total distributors only' : ''}`;
-    if (mapEl) { mapEl.innerHTML = ''; if (st.map) mapEl.append(mapSvg(v)); }
+    if (mapEl) { mapEl.innerHTML = ''; if (st.map) drawMap(v); }
     if (!v.list.length) listEl.append(el('li', { class: 'hint' }, 'No suppliers match. Try a larger radius, another place, or clear the type filters.'));
     let last = null;
     for (const s of v.list) {
@@ -285,6 +322,24 @@ export function createDirectory(ctx) {
       listEl.append(el('li', { class: 'dir-h' }, `${st.city} area, outside city limits (${v.outside.length})`));
       for (const s of v.outside) listEl.append(card(s, v.centre));
     }
+    renderUnverified(v.centre);
+  }
+
+  /** Stores with no roofing item confirmed from public pages. They stay out of the main list until evidence promotes them. */
+  function renderUnverified(c) {
+    if (!unverEl) return;
+    unverEl.innerHTML = '';
+    const list = unver.filter((s) => (st.mode === 'radius' ? dist(s, c)[0] <= st.radius : st.city === 'all' || (s.place || s.cdp) === st.city || s.city === st.city)
+      && (!st.types.length || st.types.includes(s.type))).sort((a, b) => dist(a, c)[0] - dist(b, c)[0]);
+    unverEl.hidden = !unver.length;
+    put(unverEl, el('summary', {}, `Not verified (${list.length}${list.length === unver.length ? '' : ' of ' + unver.length})`));
+    const ul = el('ul', { class: 'dir-ulist' });
+    for (const s of list) {
+      const d = dist(s, c);
+      ul.append(el('li', {}, el('b', {}, s.name), el('span', { class: 'dir-dim' }, ` ${s.type} · ${s.city} · ${d[1].toFixed(0)} mi by road${d[3] ? ' (estimated)' : ''}`),
+        el('div', { class: 'dir-contact' }, s.phone ? el('a', { href: `tel:${s.phone.replace(/[^\d+]/g, '')}` }, s.phone) : null, s.web ? el('a', { href: s.web, target: '_blank', rel: 'noopener noreferrer' }, 'Website') : null)));
+    }
+    put(unverEl, el('p', { class: 'hint' }, 'No roofing material or accessory could be confirmed for these from public pages, and nothing shows they do not sell it. To promote one, add evidence to data/inventory_overrides.json in the supplier data and rebuild.'), ul);
   }
 
   function render() {
@@ -294,9 +349,11 @@ export function createDirectory(ctx) {
     listEl = el('ul', { class: 'dir-list', role: 'list' });
     mapEl = el('div', { class: 'dir-map' });
     const mapBtn = el('button', { type: 'button', class: 'mat-pill', 'aria-pressed': String(st.map), onclick: () => { st.map = !st.map; save(); render(); } }, st.map ? 'Hide map' : 'Show map');
+    const styleSw = st.map ? seg([['sat', 'Satellite'], ['dots', 'Dots']], () => st.mapStyle, (x) => { st.mapStyle = x; }, 'Map style') : null;
+    unverEl = el('details', { class: 'dir-unver', id: 'dirUnver' });
     put(node,
       el('p', { class: 'dir-note' }, `Checked ${data.generated} from public pages. Prices are not set for Missoula yet; the materials list still uses the Sioux Falls snapshots.`),
-      controls(), settingsBox(), el('div', { class: 'sf-line' }, headEl, mapBtn), mapEl, listEl);
+      controls(), settingsBox(), el('div', { class: 'sf-line' }, headEl, mapBtn), styleSw, mapEl, listEl, unverEl);
     renderList();
   }
 
@@ -306,8 +363,9 @@ export function createDirectory(ctx) {
       if (!r.ok) throw new Error(String(r.status));
       data = await r.json();
     } catch (_) { failed = true; }
+    try { const u = await fetch('catalog/suppliers/unverified.json'); if (u.ok) unver = (await u.json()).suppliers; } catch (_) { unver = []; }
     if (data && !centres().some((c) => c.id === st.centre)) st.centre = data.defaultCentre || 'office';
     render();
   }
-  return { node, load, render, state: st, view: () => (data ? view() : null), get data() { return data; } };
+  return { node, load, render, state: st, satStats: () => satCtl?.stats?.() || null, satReady: () => satCtl?.ready, view: () => (data ? view() : null), get data() { return data; } };
 }

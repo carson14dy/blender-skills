@@ -157,9 +157,24 @@ async function suppliers() {
   await page.selectOption('#dirCity', 'Helena'); res.steps.cityHelena = await view(page);
   await page.click('#supDir .sf-seg button:has-text("Within a radius")');
   await page.click('#supDir .sf-seg button:has-text("30 mi")');
-  await page.click('#supDir button:has-text("Show map")'); await page.waitForSelector('#supDir .dir-svg');
+  // satellite map (MapLibre over the packed USGS tiles); the dot map is the fallback
+  await page.waitForSelector('#dirSat .maplibregl-canvas'); await page.waitForTimeout(6000);
+  res.sat = await page.evaluate(() => { const st = window.roofStudio.directory().satStats(); return { ...st, workerBlob: performance.getEntriesByType('resource').filter((r) => /blob:/.test(r.name)).length, canvas: !!document.querySelector('#dirSat canvas'), credit: document.querySelector('#dirSat .maplibregl-ctrl-attrib')?.innerText }; });
+  await shot(page, 'desktop-sat30');
+  await page.click('#supDir .sf-seg button:has-text("100 mi")'); await page.waitForTimeout(5000); await shot(page, 'desktop-sat100');
+  await page.click('#supDir .sf-seg button:has-text("30 mi")'); await page.waitForTimeout(3000);
+  res.pinsVisible = await page.evaluate(() => [...document.querySelectorAll('#dirSat .dir-pin')].filter((p) => p.style.display !== 'none').length);
+  await page.evaluate(() => document.querySelector('#dirSat .dir-pin.total:not([style*="none"])').click()); await page.waitForSelector('.maplibregl-popup');
+  res.popup = await page.evaluate(() => document.querySelector('.maplibregl-popup')?.innerText);
+  await shot(page, 'desktop-sat-popup');
+  await page.click('.maplibregl-popup .btn'); await page.waitForTimeout(800);
+  res.cardFlash = await page.evaluate(() => !!document.querySelector('#supDir .dir-card.flash'));
+  res.unverified = await page.evaluate(() => document.querySelector('#dirUnver summary')?.innerText);
+  await page.evaluate(() => { document.querySelector('#dirUnver').open = true; document.querySelector('#dirUnver').scrollIntoView(); }); await shot(page, 'desktop-unverified');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#supDir .sf-seg button:has-text("Dots")'); await page.waitForSelector('#supDir .dir-svg');
   res.mapDots = await page.evaluate(() => document.querySelectorAll('#supDir .dir-dot').length); await shot(page, 'desktop-map');
-  await page.click('#supDir button:has-text("Hide map")');
+  await page.click('#supDir .sf-seg button:has-text("Satellite")'); await page.waitForSelector('#dirSat .maplibregl-canvas');
   // typed point (a Missoula job address as lat, lon)
   await page.click('#supDir .dir-point summary'); await page.fill('#dirPoint', '46.80, -114.10'); await page.click('#supDir .dir-point button:has-text("Use this point")');
   res.steps.typedPoint = await view(page);
@@ -188,8 +203,9 @@ async function suppliers() {
     await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}.png` });
     await p.page.evaluate(() => document.querySelector('#supDir .dir-card').scrollIntoView({ block: 'start' })); await p.page.waitForTimeout(300);
     await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}-card.png` });
-    await p.page.click('#supDir button:has-text("Show map")'); await p.page.waitForTimeout(300);
-    await p.page.evaluate(() => document.querySelector('#supDir .dir-svg').scrollIntoView({ block: 'center' }));
+    await p.page.waitForSelector('#dirSat .maplibregl-canvas'); await p.page.waitForTimeout(6000);
+    await p.page.evaluate(() => document.querySelector('#dirSat').scrollIntoView({ block: 'center' }));
+    o.pins = await p.page.evaluate(() => document.querySelectorAll('#dirSat .dir-pin').length);
     await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}-map.png` });
     o.errors = errors(p.logs); save(`suppliers-phone-${scheme}`, o); console.log('suppliers phone', scheme, JSON.stringify(o));
     await p.browser.close();

@@ -1,0 +1,47 @@
+{
+ "built": "2026-12-08",
+ "bbox": [
+  45.34,
+  -116.16,
+  48.31,
+  -111.9
+ ],
+ "jpegQuality": 58,
+ "zoom": {
+  "5": {
+   "tiles": 2,
+   "jpegKB": 17
+  },
+  "6": {
+   "tiles": 2,
+   "jpegKB": 18
+  },
+  "7": {
+   "tiles": 6,
+   "jpegKB": 54
+  },
+  "8": {
+   "tiles": 16,
+   "jpegKB": 133
+  },
+  "9": {
+   "tiles": 49,
+   "jpegKB": 611
+  },
+  "10": {
+   "tiles": 169,
+   "jpegKB": 1797
+  },
+  "11": {
+   "tiles": 52,
+   "jpegKB": 453
+  },
+  "12": {
+   "tiles": 20,
+   "jpegKB": 180
+  }
+ },
+ "totalBytes": 4565868,
+ "imagery": "USGS The National Map, USGSImageryOnly (public domain)",
+ "lines": "US Census TIGERweb: states, counties, interstates and US highways, places (public domain)"
+}

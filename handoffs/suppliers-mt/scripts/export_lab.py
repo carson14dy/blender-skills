@@ -44,4 +44,13 @@ json.dump({'default': 'missoula', 'regions': [
     {'id': 'missoula', 'name': 'Missoula, MT', 'file': 'missoula.json', 'kind': 'suppliers'},
     {'id': 'sioux-falls', 'name': 'Sioux Falls, SD', 'file': 'sioux-falls.json', 'kind': 'priced catalog'}]},
     open(os.path.join(out, 'index.json'), 'w'), indent=1)
+# the stores with no roofing item confirmed (collapsed "Not verified" list in the app)
+u = json.load(open(os.path.join(ROOT, 'unverified.json')))
+urec = []
+for s in u['suppliers']:
+    urec.append({'id': s['slug'], 'name': s['name'], 'type': s['type'], 'city': s['city'], 'st': s['state'], 'addr': s['address'],
+                 'lat': s['lat'], 'lon': s['lon'], 'place': s['place'], 'cdp': s['cdp'],
+                 'd': {c: [v['straightMi'], v['roadMi'], v['driveMin']] for c, v in {k: s['distance'][k] for k in ('office', 'missoula')}.items()},
+                 'phone': s['phone'], 'web': s['website']})
+json.dump({'suppliers': urec}, open(os.path.join(out, 'unverified.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(len(rec), 'suppliers,', os.path.getsize(os.path.join(out, 'missoula.json')) // 1024, 'KB')
