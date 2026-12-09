@@ -1,0 +1,1 @@
+{"spatialReference":{"wkid":4326,"latestWkid":4326},"candidates":[{"address":"2238 42nd Street, Missoula, MT, 59803","location":{"x":-114.034806,"y":46.829448},"score":100,"attributes":{"Addr_type":"PointAddress","City":"Missoula","Postal":"59803"},"extent":{"xmin":-114.035806,"ymin":46.828448,"xmax":-114.033806,"ymax":46.830448}}]}

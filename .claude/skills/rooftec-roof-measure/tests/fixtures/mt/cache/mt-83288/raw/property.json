@@ -1,0 +1,28 @@
+{
+ "Residentials": [
+  {
+   "ResType": "SFR",
+   "YearBuilt": 1965.0,
+   "StoryHeight": "1.0",
+   "RoofType": "3",
+   "SFLA": 1288.0
+  }
+ ],
+ "Permits": [
+  {
+   "Type": "DECK",
+   "Status": "Closed",
+   "IssueDate": "2016-05-31T00:00:00",
+   "Description": "SFR REPLACE EXISITNG DECK WITH LARGER DECK"
+  },
+  {
+   "Type": "ROOF",
+   "Status": "Closed",
+   "IssueDate": "2022-01-10T00:00:00",
+   "Description": "REROOF"
+  }
+ ],
+ "TaxYear": 2026,
+ "LivUnits": 1.0,
+ "geocode": "04209306115140000"
+}

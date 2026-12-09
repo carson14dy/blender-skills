@@ -20,7 +20,7 @@ from shapely import affinity  # noqa: E402
 
 from roofmeasure import cityapi, export, mt_desk, mt_export, mt_pipeline, mt_proj, mt_sources as S, planes as PL  # noqa: E402
 
-FIX = os.path.join(HERE, "fixtures", "mt", "out")
+FIX = os.path.join(HERE, "fixtures", "mt", "cache")
 PS = 0.9144
 
 
@@ -218,7 +218,7 @@ class Confidence(unittest.TestCase):
 
 
 class Office(unittest.TestCase):
-    """The Rooftec Missoula office (2238 42nd St), from the cached public answers in tests/fixtures/mt/out."""
+    """The Rooftec Missoula office (2238 42nd St), from the cached public answers in tests/fixtures/mt/cache."""
 
     @classmethod
     def setUpClass(cls):

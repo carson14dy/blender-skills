@@ -54,13 +54,19 @@ def _desk(a):
     from roofmeasure import mt_pipeline
     log = (lambda m: None) if a.quiet else (lambda m: print("  " + m, file=sys.stderr))
     http = cityapi.Http(offline=a.offline, log=log, min_interval=0.4)
+    from roofmeasure import mt_towns
     trace = None
     if a.trace:
         with open(a.trace, encoding="utf-8") as f:
             trace = json.load(f)
     try:
+        where = mt_pipeline.locate(http, a.address, _latlon(a.latlon), os.path.join(a.out, "_probe", "raw"))
+        r = mt_towns.route(where["lon"], where["lat"])
+        if r["path"] != "desk" and not a.force_desk:
+            print(mt_towns.message(r), file=sys.stderr)
+            return 4
         doc, paths = mt_pipeline.run(http, a.out, address=a.address, latlon=_latlon(a.latlon), trace=trace,
-                                     with_property=not a.no_property, log=log)
+                                     with_property=not a.no_property, log=log, route=r)
     except cityapi.LookupError_ as e:
         print("Could not measure: %s" % e, file=sys.stderr)
         return 2
@@ -107,6 +113,7 @@ def main(argv=None):
     p.add_argument("--offline", action="store_true", help="use cached answers only")
     p.add_argument("--trace", help="JSON file with a traced outline to use instead of the state footprint (see references/missoula.md)")
     p.add_argument("--no-property", action="store_true", help="skip the county property record (year built, permits)")
+    p.add_argument("--force-desk", action="store_true", help="run the raster desk estimate in a 3DEP point-cloud town or outside the valley floor")
     p.add_argument("--json", action="store_true", help="print the summary as JSON")
     p.add_argument("--quiet", action="store_true")
     p = sub.add_parser("compare", help="accuracy study: compare a measured roof.json with a truth file")

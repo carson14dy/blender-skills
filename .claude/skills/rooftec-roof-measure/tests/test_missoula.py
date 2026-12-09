@@ -123,3 +123,15 @@ class Footprint(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Towns(unittest.TestCase):
+    def test_route(self):
+        from roofmeasure import mt_towns
+        self.assertEqual(mt_towns.route(*OFFICE)["path"], "desk")
+        self.assertEqual(mt_towns.route(-114.0835, 46.7527)["town"], "Lolo")
+        r = mt_towns.route(-114.1590, 46.2480)
+        self.assertEqual((r["path"], r["town"], r["access"]), ("point-cloud", "Hamilton", "tiles"))
+        self.assertEqual(mt_towns.route(-114.3000, 48.2000)["town"], "Kalispell")
+        self.assertEqual(mt_towns.route(-108.5, 45.8)["path"], "outside")
+        self.assertIn("--force-desk", mt_towns.message(r))

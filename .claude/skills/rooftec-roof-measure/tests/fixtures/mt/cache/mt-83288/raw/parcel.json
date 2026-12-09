@@ -1,0 +1,1 @@
+{"displayFieldName":"name","fieldAliases":{"name":"Name","taxid":"Tax ID"},"fields":[{"name":"name","type":"esriFieldTypeString","alias":"Name","length":255},{"name":"taxid","type":"esriFieldTypeInteger","alias":"Tax ID"}],"features":[{"attributes":{"name":"04209306115140000","taxid":687904}}]}

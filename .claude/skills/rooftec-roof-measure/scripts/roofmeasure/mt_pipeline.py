@@ -54,7 +54,7 @@ def outline_from_trace(trace, frame, aerial_info=None):
     return np.column_stack([x, y])
 
 
-def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0):
+def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0, route=None):
     log = log or (lambda m: None)
     probe_dir = os.path.join(out_root, "_probe")
     where = locate(http, address, latlon, os.path.join(probe_dir, "raw"))
@@ -131,6 +131,9 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
         except Exception as e:   # the county API is a convenience; the estimate stands without it
             rec_err = "%s: %s" % (type(e).__name__, e)
     flags = assess(model, fits, res, F, P, Z, X, Y, inner, fp, record, rec_err, (dx, dy), outline_source, ground, where)
+    if route and route.get("path") != "desk":
+        from . import mt_towns
+        flags.append({"code": "wrong-path-for-area", "severity": "review", "message": mt_towns.message(route)})
     blocked = [f for f in flags if f["severity"] == "site-check"]
     site_check = (blocked[0]["message"] if blocked else
                   "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.")
