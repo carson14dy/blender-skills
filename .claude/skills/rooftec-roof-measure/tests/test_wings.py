@@ -191,8 +191,10 @@ class Geometry(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         try:
             res.write_spec(tmp)
-            spec = json.load(open(os.path.join(tmp, "spec.json")))
-            mj = json.load(open(os.path.join(tmp, "model.json")))
+            with open(os.path.join(tmp, "spec.json"), encoding="utf-8") as f:
+                spec = json.load(f)
+            with open(os.path.join(tmp, "model.json"), encoding="utf-8") as f:
+                mj = json.load(f)
             self.assertEqual({"wings", "free", "ties"} <= set(spec), True)
             again = R.build([R.Wing.from_dict(w) for w in spec["wings"]])
             for k in KINDS:
