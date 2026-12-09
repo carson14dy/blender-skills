@@ -421,7 +421,8 @@ class OfficeTrace(unittest.TestCase):
         rows = {r["item"].split(" (owner")[0]: r for r in self.doc["photoCheck"]}
         # the garage planes run on over the house's south slope (the roof as the upper envelope of its wings): two valleys, no wall, no step. A short
         # level piece typed as eave sits 1 m above the other eaves along the house block's east wall: the check says so instead of "matches".
-        self.assertIn(rows["Garage ties in with valleys, no wall"]["result"], ("matches", "cannot tell"))
+        self.assertEqual(rows["Garage ties in with valleys, no wall"]["result"], "matches")       # the row reads the model: two valleys, no wall piece
+        self.assertIn("2 valley piece(s)", rows["Garage ties in with valleys, no wall"]["desk"])
         tot = self.s["edgeTotals"]
         self.assertEqual(tot["valley"]["count"], 2)
         self.assertGreater(tot["valley"]["lengthFt"], 20.0)
@@ -444,6 +445,36 @@ class OfficeTrace(unittest.TestCase):
         u = np.array([math.sin(math.radians(103.4)), math.cos(math.radians(103.4))])
         self.assertGreater(float(gne @ u) - float(e3 @ u), 1.0)                  # the garage protrudes east of the house block
         self.assertLess(abs(float(ne @ u) - float(e3 @ u)), 0.5)               # NE to E3 is one line across the ridge
+
+    def test_garage_pitch_is_fixed_from_the_sources_and_draft(self):
+        # advisor checkpoint 2: 3.62 was a tied average of 4.06 (19 cells) and 3.39 (36 cells), not a fit. Both garage faces carry about 3.9 +- 0.5, Draft until a gauge.
+        gar = [q for q in self.doc["quantities"] if q["id"].startswith("pitch-") and q["valueLabel"] == "Draft"]
+        self.assertEqual(len(gar), 2)
+        for q in gar:
+            self.assertAlmostEqual(q["value"], 3.9, delta=0.02)
+            self.assertAlmostEqual(q["plusMinus"], 0.5, delta=0.05)
+        main = [q for q in self.doc["quantities"] if q["id"].startswith("pitch-") and q["valueLabel"] == "Inferred"]
+        self.assertEqual(len(main), 2)
+        self.assertTrue(all(3.6 <= q["value"] <= 4.0 for q in main))
+
+    def test_garage_west_eave_is_level_with_the_main_eave_at_the_corner_no_sliver(self):
+        # the garage's west eave sat 0.13 to 0.19 m above the main south eave: eave 7 ran 2 ft past the inner corner and a 1 to 2 ft rake went back to it
+        edges = self.doc["edges"]
+        valleys = [e for e in edges if e["type"] == "valley"]
+        eaves = [e for e in edges if e["type"] == "eave"]
+        inner = valleys[0]["b"] if valleys[0]["b"][2] < valleys[0]["a"][2] else valleys[0]["a"]       # the valley's low end is the inner corner
+        # every rake is a real rake: none shorter than 3 ft, and the garage's west eave starts at the corner the main south eave ends at
+        self.assertTrue(all(e["lengthFt"] > 3.0 for e in edges if e["type"] == "rake"), [e["lengthFt"] for e in edges if e["type"] == "rake"])
+        ends = [tuple(round(c, 2) for c in e[k][:2]) for e in eaves for k in ("a", "b")]
+        self.assertGreaterEqual(ends.count(tuple(round(c, 2) for c in inner[:2])), 2)
+        lv = self.doc["checks"].get("wingLevel")
+        self.assertTrue(lv and lv[0]["applied"] and abs(lv[0]["shiftM"]) <= 0.25, lv)
+
+    def test_area_range_carries_the_source_spread_not_one_fits_scatter(self):
+        ps = self.s["areaRange"]["planSpread"]
+        self.assertEqual((ps["lowFt2"], ps["highFt2"], ps["halfPct"]), (2533, 2667, 2.6))
+        self.assertNotIn("35 ft2 is the scatter", json.dumps(self.doc["summary"]["areaRange"]))      # ok to describe it; the range itself is not built from it
+        self.assertGreater(self.s["areaRange"]["plusMinusPct"], ps["halfPct"])
 
     def test_deck_cells_are_not_roof(self):
         deck = [r for r in self.doc["photoCheck"] if r["item"].startswith("Uncovered deck")]

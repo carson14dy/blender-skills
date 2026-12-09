@@ -601,7 +601,7 @@ def canopy_fill(F, planes, X, Y, Z, min_m2=1.5, max_m2=40.0, max_thick_m=3.0, ca
     return shapely.set_precision(out, 1e-6), filled
 
 
-def estimate(F, P, tie=True, wings=None):
+def estimate(F, P, tie=True, wings=None, wing_pitch=None):
     """F: shapely outline polygon (local m). P: Nx3 raster cell centres inside the outline (local m, z above ground).
     Returns dict(faces, walls, planes, stats, labels, info) or raises ValueError when nothing could be fitted."""
     planes = ransac_planes(P)
@@ -618,12 +618,24 @@ def estimate(F, P, tie=True, wings=None):
     n_tied = tie_symmetric(planes, stats, mt_wings.TIE_MAX_DEG if wings else None) if tie else 0
     if n_tied:
         stats = [dict(plane_stats(pl), tied=bool(pl.get("tied"))) for pl in planes]
+    wing_level = []
+    if wings and wing_pitch:
+        if mt_wings.apply_pitch(planes, stats, wings, wing_pitch):
+            stats = [dict(plane_stats(pl), tied=bool(pl.get("tied")), pitchFixedIn12=pl.get("pitchFixed")) for pl in planes]
+    for w in (wings or []):          # eaves of two wings level at their inner corner: the valley ends at the corner, no sliver of eave and rake past it
+        ic = w.get("innerCorner")
+        if ic:
+            r = mt_wings.level_at_corner(planes, stats, wings, w["name"], ic["otherWing"], ic["xy"])
+            if r:
+                wing_level.append(dict(r, corner=ic["name"]))
+    if any(r.get("applied") for r in wing_level):
+        stats = [dict(plane_stats(pl), tied=bool(pl.get("tied")), pitchFixedIn12=pl.get("pitchFixed"), levelShiftM=pl.get("levelShiftM")) for pl in planes]
     xs, ys, lab, info = label_grid(F, planes, P)
     lab = clean_labels(lab, int(MIN_FACE_M2 / FINE_M ** 2))
     polys = region_polygons(F, xs, ys, lab)
     if wings:       # the roof as the upper envelope of its wings (cross-gable junction): faces from the planes, not from the cell labels
         polys, winfo = mt_wings.envelope_polys(F, planes, stats, wings, use={i for i, _ in polys})
-        info = dict(info, wings=winfo)
+        info = dict(info, wings=dict(winfo, levelled=wing_level))
     faces, walls = build_faces(F, polys, planes)
     return {"faces": faces, "walls": walls, "planes": planes, "stats": stats, "labels": lab, "grid": (xs, ys),
             "polys": polys, "info": dict(info, tied=n_tied, droppedPlaneCells=dropped)}

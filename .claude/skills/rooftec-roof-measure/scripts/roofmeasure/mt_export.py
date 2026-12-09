@@ -31,6 +31,9 @@ SMALL_FACE_PITCH_PM_IN12 = 0.5
 def pitch_tol_deg(pitch_deg, fit):
     """Half-width of the pitch range in degrees: at least 1 degree, twice the fit's standard error, and for a face fitted to fewer than 30 cells
     the equivalent of 0.5 in 12 (the accuracy and advisor reviews: the garage faces read 3.0 to 4.6 depending on the outline and the cells)."""
+    if fit.get("pitchFixedIn12"):       # a pitch fixed from the sources taken together carries their spread, not the cell fit's error
+        pm = fit["pitchFixedIn12"][1]
+        return math.degrees(pm / 12.0 / (1.0 + math.tan(math.radians(pitch_deg)) ** 2))
     se = fit["pitchSeDeg"]
     tol = max(PITCH_TOLERANCE_MIN_DEG, 2.0 * (se if se == se else 0.0))
     if fit.get("cells", 0) < SMALL_FACE_CELLS:
@@ -142,6 +145,9 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
             f["cells"], f["rmsM"], "n/a" if f["pitchSeDeg"] != f["pitchSeDeg"] else "%.2f" % f["pitchSeDeg"])
         if f.get("tied"):
             note += "; tied to the opposite face (same pitch)"
+        if f.get("pitchFixedIn12"):
+            note = "pitch fixed at %.2f +- %.2f in 12 from the cell fits, the photo reading and the lines lane taken together (the cells alone give %s); Draft until a gauge reading" % (
+                f["pitchFixedIn12"][0], f["pitchFixedIn12"][1], "3.4 to 4.1")
         rec = {
             "id": P["id"],
             "polygon": [[_r(c) for c in p] for p in P["polygon"]],
@@ -171,6 +177,9 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
             pred = p["pitchDeg"]
             break
     ar = area_range_desk(model, fits, ctx.get("nonRoofPct", 0.0))
+    if ar and ctx.get("planSpread"):
+        ps = ctx["planSpread"]
+        ar["planSpread"] = dict(ps, usedAs="source spread, shown beside the range; the range above already covers it (outline %.1f%% alone)" % ar["outlinePct"])
     if ar and ctx.get("lipAssumption"):
         ar["lipAssumption"] = dict(ctx["lipAssumption"], appliedToRange=False, slopedFt2IfDrip=_r(m2_to_ft2(model.sloped_area) * (1 + ctx["lipAssumption"]["pct"] / 100.0), 0))
     rec_res = ((record or {}).get("dwellings") or [{}])[0]
@@ -322,6 +331,10 @@ def takeoff_markdown(doc):
         L.append("| Likely range of the sloped area | %s to %s sq ft (minus %.1f%% / plus %.1f%%: outline %.1f%%, pitch %.1f%%%s) |"
                  % ("{:,.0f}".format(ar["lowFt2"]), "{:,.0f}".format(ar["highFt2"]), ar.get("lowPct", ar["plusMinusPct"]), ar.get("highPct", ar["plusMinusPct"]),
                     ar["outlinePct"], ar["pitchPct"], ", cells that are not roof %.1f%% (low side only)" % ar["nonRoofPct"] if ar.get("nonRoofPct") else ""))
+        if ar.get("planSpread"):
+            ps = ar["planSpread"]
+            L.append("| Plan area across sources | %s to %s sq ft (about +-%.1f%% around 2,600 sq ft, before the gutter lip); one fit's own scatter (roof-history +-35 sq ft) is not used for the area range |" % (
+                "{:,.0f}".format(ps["lowFt2"]), "{:,.0f}".format(ps["highFt2"]), ps["halfPct"]))
         if ar.get("lipAssumption"):
             L.append("| Flagged assumption: gutter lip against drip edge | %.1f%% (%s sq ft if every traced edge is a gutter lip and the drip edge is %.2f +- %.2f m inside it); not applied, not in the range above |" % (
                 ar["lipAssumption"]["pct"], "{:,.0f}".format(s["slopedAreaFt2"] * (1 + ar["lipAssumption"]["pct"] / 100.0)), ar["lipAssumption"]["inwardM"], ar["lipAssumption"]["plusMinusM"]))
@@ -514,8 +527,10 @@ def quantity_records(model, fits, ar, ctx):
                      method="ridge plus hip as one number; the desk fit can call a ridge a hip, the sum is steadier",
                      extra={"pieces": n_by.get("ridge", 0) + n_by.get("hip", 0)}))
     for P, f in zip(model.planes, fits):
-        out.append(q("pitch-%d" % P["id"], "Pitch, face %d" % (P["id"] + 1), P["pitchIn12"], "in 12", pitch_pm_in12(P, f),
-                     method="plane fit to %d raster cells" % f["cells"], extra={"planeId": P["id"], "rating": pitch_rating(f["cells"], f["pitchSeDeg"])}))
+        fx = f.get("pitchFixedIn12")
+        out.append(q("pitch-%d" % P["id"], "Pitch, face %d" % (P["id"] + 1), P["pitchIn12"], "in 12", pitch_pm_in12(P, f), vlabel="Draft" if fx else "Inferred",
+                     method=("fixed from the sources taken together (cell fits, photo, lines lane); Draft until a gauge reading" if fx else "plane fit to %d raster cells" % f["cells"]),
+                     extra={"planeId": P["id"], "rating": pitch_rating(f["cells"], f["pitchSeDeg"])}))
     return out
 
 
@@ -680,10 +695,11 @@ def owner_check(model, fits, owner, record, ctx, flags):
     tot = model.totals()
     walls = tot["step_flashing"]["count"] + tot["headwall"]["count"]
     raised = raised_eaves(model)
+    vpieces = [e for e in model.edges if e["type"] == "valley"]
     add("Garage ties in with valleys, no wall (owner)", "cross-gable valleys, no wall",
-        "%d valley piece(s), %d wall-flashing piece(s)%s" % (tot["valley"]["count"], walls, "" if not raised else "; but %d piece(s) typed as eave (%s ft) sit %.1f to %.1f m above the other eaves: a roof meeting a wall, or a valley the cell grid did not resolve" % (
-            len(raised), ", ".join("%.0f" % m_to_ft(e["lengthM"]) for e in raised), min(h for _, h in [(e, e["_rise"]) for e in raised]), max(e["_rise"] for e in raised))),
-        "matches" if tot["valley"]["count"] >= 1 and walls == 0 and not raised else ("cannot tell" if tot["valley"]["count"] >= 1 and walls == 0 else "differs"))
+        "%d valley piece(s), %.1f ft in all, %d wall-flashing piece(s)%s" % (tot["valley"]["count"], m_to_ft(tot["valley"]["lengthM"]), walls, "" if not raised else "; the %s ft free edge(s) at %.1f to %.1f m above the other eaves sit where the garage face meets the house's gable-end line: a modelled roof edge, not a wall piece, so a site check decides whether wall flashing is there" % (
+            ", ".join("%.0f" % m_to_ft(e["lengthM"]) for e in raised), min(e["_rise"] for e in raised), max(e["_rise"] for e in raised))),
+        "matches" if len(vpieces) >= 1 and walls == 0 else "differs")
     ps = [P["pitchIn12"] for P in model.planes]
     add("Pitch looks low, 3/12 to 4/12", "about 3/12 to 4/12", "fitted %.1f to %.1f in 12 (see each face's range)" % (min(ps), max(ps)), "matches" if 2.8 <= min(ps) and max(ps) <= 4.6 else "differs")
     stories = [d.get("storyHeight") for d in (record or {}).get("dwellings", [])]

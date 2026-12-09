@@ -1,233 +1,240 @@
 {
-  "source": "owner",
-  "about": "Rooftec Missoula office, facts from the owner and one street-level photo (Aug 2025). Inputs, not measurements: they tag roof parts, add counted penetrations and feed the owner photo check. Never fetch or commit street imagery.",
-  "photoDate": "2025-08",
-  "frontFacesDeg": 180,
-  "garageAttached": true,
-  "garageGableFacesStreet": true,
-  "garageRoofLowerThanHouse": true,
-  "garageTiesInWithValleys": true,
-  "mainRidgeParallelToStreet": true,
-  "chimneys": 2,
-  "chimneySizesFt": [
-    "2x2",
-    "2x3"
-  ],
-  "flues": 1,
-  "plumbingVents": 3,
-  "reroofYear": 2022,
-  "notes": "Footprint 2,721 sq ft includes the attached garage; the county's 1,288 sq ft is living area only. Pitch looks about 3/12 to 4/12 by eye.",
-  "facts": [
-    {
-      "id": "F5",
-      "text": "The back (north) of the house is one flat wall, 2 stories: a walkout basement. Expect one straight north eave line.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F6",
-      "text": "A large uncovered deck is on the back (county record: 320 sq ft). It is not roof: footprint or DSM cells on it come out of the roof area.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F7",
-      "text": "Two sliders, nearly centred (upper floor and basement). Not used for the roof; they confirm the walkout and the north wall position.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F8",
-      "text": "East side: the house wall runs straight with no jogs or bump-outs from the deck part to the garage.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F9",
-      "text": "East side, at ground level: concrete steps go around and behind the garage to the basement level, and a door is at the back of the garage near the house and garage corner. Not roof.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F10",
-      "text": "The A/C condenser is on the east side. Not roof. Job-site note: cover or protect it at tear-off and keep debris off it.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F11",
-      "text": "No solar panels on the roof yet. The 2026-08 electrical permit is not panels on the roof.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F13",
-      "text": "The garage sticks out east past the house, with steps behind it. The owner does not know the distance; it stays a measured value from imagery.",
-      "source": "owner, 2026-12-09"
-    },
-    {
-      "id": "F14",
-      "text": "Both chimneys are on the north slope near the ridge (red brick with a light cap, centre-east; a wider box with a metal top, centre-west), with a vent cluster east of them. Qualitative: slope assignment only, not positions; the roof-history lane gives plan positions with a plus-minus.",
-      "source": "owner photo (3D view from the back), 2026-12-09"
-    }
-  ],
-  "backWallFlat": true,
-  "backStories": 2,
-  "deckOnBack": true,
-  "eastWallStraight": true,
-  "solarPanelsOnRoof": false,
-  "jobSiteNotes": [
-    "A/C condenser on the east side: cover or protect it at tear-off, no debris there.",
-    "Concrete steps and a door at the back of the garage (east side, ground level): keep clear."
-  ],
-  "chimneyHeightAboveRoof": {
-    "valueM": 1.4,
-    "plusMinusM": 0.5,
-    "source": "shadow method on the City of Missoula aerials (alt-sources lane: 1.27 +- 0.35 m on the 2023 aerial, 1.4 +- 0.5 m from the coordinator's reading)"
+ "source": "owner",
+ "about": "Rooftec Missoula office, facts from the owner and one street-level photo (Aug 2025). Inputs, not measurements: they tag roof parts, add counted penetrations and feed the owner photo check. Never fetch or commit street imagery.",
+ "photoDate": "2025-08",
+ "frontFacesDeg": 180,
+ "garageAttached": true,
+ "garageGableFacesStreet": true,
+ "garageRoofLowerThanHouse": true,
+ "garageTiesInWithValleys": true,
+ "mainRidgeParallelToStreet": true,
+ "chimneys": 2,
+ "chimneySizesFt": [
+  "2x2",
+  "2x3"
+ ],
+ "flues": 1,
+ "plumbingVents": 3,
+ "reroofYear": 2022,
+ "notes": "Footprint 2,721 sq ft includes the attached garage; the county's 1,288 sq ft is living area only. Pitch looks about 3/12 to 4/12 by eye.",
+ "facts": [
+  {
+   "id": "F5",
+   "text": "The back (north) of the house is one flat wall, 2 stories: a walkout basement. Expect one straight north eave line.",
+   "source": "owner, 2026-12-09"
   },
-  "garageSticksOutEast": true,
-  "reroofPermit": {
-    "applied": "2021-12-17",
-    "final": "2022-03-10",
-    "source": "City of Missoula permit layer, read by the alt-sources lane"
+  {
+   "id": "F6",
+   "text": "A large uncovered deck is on the back (county record: 320 sq ft). It is not roof: footprint or DSM cells on it come out of the roof area.",
+   "source": "owner, 2026-12-09"
   },
-  "otherReadings": [
-    {
-      "what": "pitch",
-      "faces": "main",
-      "source": "street photo, photo-measure lane, joint mode",
-      "valueIn12": 3.49,
-      "sigmaIn12": 0.4
-    },
-    {
-      "what": "pitch",
-      "faces": "garage",
-      "source": "street photo, photo-measure lane, joint mode",
-      "valueIn12": 4.57,
-      "sigmaIn12": 0.6
-    },
-    {
-      "what": "plan area",
-      "source": "Microsoft Global ML Building Footprints, 2026-02-03 (alt-sources lane)",
-      "valueFt2": 2555,
-      "sigmaFt2": 255
-    },
-    {
-      "what": "plan area",
-      "source": "FEMA / ORNL USA Structures with about 130 sq ft of deck masked out (alt-sources lane)",
-      "valueFt2": 2461,
-      "sigmaFt2": 260
-    },
-    {
-      "what": "plan area",
-      "source": "Overture / OSM, 2020 (alt-sources lane)",
-      "valueFt2": 2796,
-      "sigmaFt2": 280
-    }
-  ],
-  "chimneysOnSlope": "north",
-  "penetrationPositions": [
-    {
-      "kind": "chimney",
-      "name": "chimney 1: north cap of the east brick structure",
-      "xyM": [
-        1.74,
-        3.49
-      ],
-      "topHeightAboveGroundM": 6.5,
-      "sdReadingM": 0.15,
-      "sdCommonLeanM": 0.57,
-      "confidence": 0.55,
-      "plane": "north"
-    },
-    {
-      "kind": "chimney",
-      "name": "chimney 2: south cap of the east brick structure",
-      "xyM": [
-        1.58,
-        2.93
-      ],
-      "topHeightAboveGroundM": 6.66,
-      "sdReadingM": 0.15,
-      "sdCommonLeanM": 0.58,
-      "confidence": 0.55,
-      "plane": "north",
-      "note": "the two caps are the same size (0.41 x 0.51 m lit tops, structure 0.8 x 1.4 m): which is the 2x2 and which the 2x3 cannot be told from the air; alternative (confidence 0.40): one stack with two flue caps (county: 1 stack, 2 openings). On-site check: one crown with two flue liners = one stack, two crowns with a joint = two chimneys."
-    },
-    {
-      "kind": "flue",
-      "name": "flue: tall pipe A on the main south slope (1.1 m above the roof by shadow)",
-      "xyM": [
-        -3.68,
-        -0.65
-      ],
-      "topHeightAboveGroundM": 5.24,
-      "sdReadingM": 0.15,
-      "sdCommonLeanM": 0.45,
-      "confidence": 0.6,
-      "plane": "south"
-    },
-    {
-      "kind": "pipe",
-      "name": "pipe boot B",
-      "xyM": [
-        -1.87,
-        -1.53
-      ],
-      "topHeightAboveGroundM": 4.98,
-      "sdReadingM": 0.15,
-      "sdCommonLeanM": 0.43,
-      "confidence": 0.7,
-      "plane": "south"
-    },
-    {
-      "kind": "pipe",
-      "name": "pipe boot C (garage east plane)",
-      "xyM": [
-        5.33,
-        -8.88
-      ],
-      "topHeightAboveGroundM": 5.0,
-      "sdReadingM": 0.15,
-      "sdCommonLeanM": 0.43,
-      "confidence": 0.8,
-      "plane": "garage east"
-    },
-    {
-      "kind": "pipe",
-      "name": "pipe boot D candidate (dark 2 px spot)",
-      "xyM": [
-        -2.98,
-        -1.05
-      ],
-      "topHeightAboveGroundM": null,
-      "sdReadingM": 0.15,
-      "sdCommonLeanM": 0.45,
-      "confidence": 0.35,
-      "plane": "south"
-    }
-  ],
-  "penetrationPositionsSource": "roof-history lane (claude/roof-history 174675f; handoffs/roof-history/office/penetrations.json, garage_ridge.json); local frame identical to the roof.json frame (vertices differ by 0.002 m, scatter 5 mm)",
-  "penetrationPositionsNote": "Positions of the tops in the roof.json local frame, Inferred. The 2020-only white box with a round metal cap at (-2.30, 4.41) was removed in the 2022 re-roof and is not one of the present chimneys. The given counts (2 chimneys, 1 flue, 3 boots) override.",
-  "garageRidgeHistory": {
-    "southEndXY": [
-      4.31,
-      -12.29
-    ],
-    "northEndXY": [
-      7.08,
-      -0.58
-    ],
-    "directionDegEastOfSouth": 13.3,
-    "lengthM": 12.03,
-    "fractionFromWestCorner": 0.51,
-    "fractionSd": 0.05,
-    "sdAcrossM": 0.46,
-    "source": "roof-history lane, City 2026 lit/unlit boundary"
+  {
+   "id": "F7",
+   "text": "Two sliders, nearly centred (upper floor and basement). Not used for the roof; they confirm the walkout and the north wall position.",
+   "source": "owner, 2026-12-09"
   },
-  "valleyCrossChecks": [
-    {
-      "source": "roof-history lane, lidar planes",
-      "lengthFt": 25.2,
-      "text": "one valley from the garage west eave (1.33, -4.11) up to the main ridge line (8.29, -0.86). It runs the valley on to the main ridge; this estimate stops where the garage ridge meets the house's south slope, about 0.65 m short of the ridge line, because the garage ridge is 0.7 ft lower than the house ridge (given fact), so the two valleys add to less."
-    },
-    {
-      "source": "lines lane (wings fit on the state footprint), fc0ac3c",
-      "lengthFt": 29.2,
-      "text": "26.1 ft west plus 2.2 ft east, +-4.6 ft: it uses the state footprint outline and a different pitch tie."
-    }
-  ]
+  {
+   "id": "F8",
+   "text": "East side: the house wall runs straight with no jogs or bump-outs from the deck part to the garage.",
+   "source": "owner, 2026-12-09"
+  },
+  {
+   "id": "F9",
+   "text": "East side, at ground level: concrete steps go around and behind the garage to the basement level, and a door is at the back of the garage near the house and garage corner. Not roof.",
+   "source": "owner, 2026-12-09"
+  },
+  {
+   "id": "F10",
+   "text": "The A/C condenser is on the east side. Not roof. Job-site note: cover or protect it at tear-off and keep debris off it.",
+   "source": "owner, 2026-12-09"
+  },
+  {
+   "id": "F11",
+   "text": "No solar panels on the roof yet. The 2026-08 electrical permit is not panels on the roof.",
+   "source": "owner, 2026-12-09"
+  },
+  {
+   "id": "F13",
+   "text": "The garage sticks out east past the house, with steps behind it. The owner does not know the distance; it stays a measured value from imagery.",
+   "source": "owner, 2026-12-09"
+  },
+  {
+   "id": "F14",
+   "text": "Both chimneys are on the north slope near the ridge (red brick with a light cap, centre-east; a wider box with a metal top, centre-west), with a vent cluster east of them. Qualitative: slope assignment only, not positions; the roof-history lane gives plan positions with a plus-minus.",
+   "source": "owner photo (3D view from the back), 2026-12-09"
+  }
+ ],
+ "backWallFlat": true,
+ "backStories": 2,
+ "deckOnBack": true,
+ "eastWallStraight": true,
+ "solarPanelsOnRoof": false,
+ "jobSiteNotes": [
+  "A/C condenser on the east side: cover or protect it at tear-off, no debris there.",
+  "Concrete steps and a door at the back of the garage (east side, ground level): keep clear."
+ ],
+ "chimneyHeightAboveRoof": {
+  "valueM": 1.4,
+  "plusMinusM": 0.5,
+  "source": "shadow method on the City of Missoula aerials (alt-sources lane: 1.27 +- 0.35 m on the 2023 aerial, 1.4 +- 0.5 m from the coordinator's reading)"
+ },
+ "garageSticksOutEast": true,
+ "reroofPermit": {
+  "applied": "2021-12-17",
+  "final": "2022-03-10",
+  "source": "City of Missoula permit layer, read by the alt-sources lane"
+ },
+ "otherReadings": [
+  {
+   "what": "pitch",
+   "faces": "main",
+   "source": "street photo, photo-measure lane, joint mode",
+   "valueIn12": 3.49,
+   "sigmaIn12": 0.4
+  },
+  {
+   "what": "pitch",
+   "faces": "garage",
+   "source": "street photo, photo-measure lane, joint mode",
+   "valueIn12": 4.57,
+   "sigmaIn12": 0.6
+  },
+  {
+   "what": "plan area",
+   "source": "Microsoft Global ML Building Footprints, 2026-02-03 (alt-sources lane)",
+   "valueFt2": 2555,
+   "sigmaFt2": 255
+  },
+  {
+   "what": "plan area",
+   "source": "FEMA / ORNL USA Structures with about 130 sq ft of deck masked out (alt-sources lane)",
+   "valueFt2": 2461,
+   "sigmaFt2": 260
+  },
+  {
+   "what": "plan area",
+   "source": "Overture / OSM, 2020 (alt-sources lane)",
+   "valueFt2": 2796,
+   "sigmaFt2": 280
+  }
+ ],
+ "chimneysOnSlope": "north",
+ "penetrationPositions": [
+  {
+   "kind": "chimney",
+   "name": "chimney 1: north cap of the east brick structure",
+   "xyM": [
+    1.74,
+    3.49
+   ],
+   "topHeightAboveGroundM": 6.5,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.57,
+   "confidence": 0.55,
+   "plane": "north"
+  },
+  {
+   "kind": "chimney",
+   "name": "chimney 2: south cap of the east brick structure",
+   "xyM": [
+    1.58,
+    2.93
+   ],
+   "topHeightAboveGroundM": 6.66,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.58,
+   "confidence": 0.55,
+   "plane": "north",
+   "note": "the two caps are the same size (0.41 x 0.51 m lit tops, structure 0.8 x 1.4 m): which is the 2x2 and which the 2x3 cannot be told from the air; alternative (confidence 0.40): one stack with two flue caps (county: 1 stack, 2 openings). On-site check: one crown with two flue liners = one stack, two crowns with a joint = two chimneys."
+  },
+  {
+   "kind": "flue",
+   "name": "flue: tall pipe A on the main south slope (1.1 m above the roof by shadow)",
+   "xyM": [
+    -3.68,
+    -0.65
+   ],
+   "topHeightAboveGroundM": 5.24,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.45,
+   "confidence": 0.6,
+   "plane": "south"
+  },
+  {
+   "kind": "pipe",
+   "name": "pipe boot B",
+   "xyM": [
+    -1.87,
+    -1.53
+   ],
+   "topHeightAboveGroundM": 4.98,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.43,
+   "confidence": 0.7,
+   "plane": "south"
+  },
+  {
+   "kind": "pipe",
+   "name": "pipe boot C (garage east plane)",
+   "xyM": [
+    5.33,
+    -8.88
+   ],
+   "topHeightAboveGroundM": 5.0,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.43,
+   "confidence": 0.8,
+   "plane": "garage east"
+  },
+  {
+   "kind": "pipe",
+   "name": "pipe boot D candidate (dark 2 px spot)",
+   "xyM": [
+    -2.98,
+    -1.05
+   ],
+   "topHeightAboveGroundM": null,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.45,
+   "confidence": 0.35,
+   "plane": "south"
+  }
+ ],
+ "penetrationPositionsSource": "roof-history lane (claude/roof-history 174675f; handoffs/roof-history/office/penetrations.json, garage_ridge.json); local frame identical to the roof.json frame (vertices differ by 0.002 m, scatter 5 mm)",
+ "penetrationPositionsNote": "Positions of the tops in the roof.json local frame, Inferred. The 2020-only white box with a round metal cap at (-2.30, 4.41) was removed in the 2022 re-roof and is not one of the present chimneys. The given counts (2 chimneys, 1 flue, 3 boots) override.",
+ "garageRidgeHistory": {
+  "southEndXY": [
+   4.31,
+   -12.29
+  ],
+  "northEndXY": [
+   7.08,
+   -0.58
+  ],
+  "directionDegEastOfSouth": 13.3,
+  "lengthM": 12.03,
+  "fractionFromWestCorner": 0.51,
+  "fractionSd": 0.05,
+  "sdAcrossM": 0.46,
+  "source": "roof-history lane, City 2026 lit/unlit boundary"
+ },
+ "valleyCrossChecks": [
+  {
+   "source": "roof-history lane, lidar planes",
+   "lengthFt": 25.2,
+   "text": "one valley from the garage west eave (1.33, -4.11) up to the main ridge line (8.29, -0.86). It runs the valley on to the main ridge; this estimate stops where the garage ridge meets the house's south slope, about 0.65 m short of the ridge line, because the garage ridge is 0.7 ft lower than the house ridge (given fact), so the two valleys add to less."
+  },
+  {
+   "source": "lines lane (wings fit on the state footprint), fc0ac3c",
+   "lengthFt": 29.2,
+   "text": "26.1 ft west plus 2.2 ft east, +-4.6 ft: it uses the state footprint outline and a different pitch tie."
+  }
+ ],
+ "wingPitch": {
+  "attached garage": {
+   "in12": 3.9,
+   "pmIn12": 0.5,
+   "basis": "cell fits untied 4.06 (19 cells) and 3.39 (36 cells), interior cells 4.06 and 4.07 (advisor), lines lane 3.92, photo 4.57 +- 0.60: about 3.9 with the spread of the readings; Draft until a gauge reading"
+  }
+ }
 }

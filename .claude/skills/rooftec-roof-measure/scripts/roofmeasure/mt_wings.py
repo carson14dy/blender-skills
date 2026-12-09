@@ -17,6 +17,60 @@ from shapely.ops import unary_union
 TIE_MAX_DEG = 4.0          # a gable's two faces share one pitch when the fit has them within 4 degrees (the office garage: 2 to 3.3 degrees apart by outline; a gable is symmetric)
 
 
+def apply_pitch(planes, stats, supports, wing_pitch):
+    """Fix the pitch of every plane of the named wings: {wing name: (rise in 12, plus-minus in 12)}. The plane is turned about its own cell centroid
+    with its azimuth kept (the same turn the tie makes). Used where the cells cannot decide a small face: the office garage reads 3.39 to 4.07 depending
+    on which cells count, so the value comes from the sources taken together and carries their spread. Returns the plane indices changed."""
+    done = []
+    for i, (pl, st) in enumerate(zip(planes, stats)):
+        if st["azimuthDeg"] is None:
+            continue
+        k = _wing_of(st["azimuthDeg"], supports)
+        if k is None or supports[k]["name"] not in wing_pitch:
+            continue
+        rise, pm = wing_pitch[supports[k]["name"]]
+        a, b, c = pl["abc"]
+        f = (rise / 12.0) / max(math.hypot(a, b), 1e-9)
+        cx, cy, cz = pl["centroid"]
+        pl["abc"] = np.array([a * f, b * f, cz - a * f * cx - b * f * cy])
+        pl["pitchFixed"] = (float(rise), float(pm))
+        done.append(i)
+    return done
+
+
+def level_at_corner(planes, stats, supports, wing, other, corner, max_shift_m=0.25):
+    """Level two wings' eaves at an inner corner. At `corner` (x, y) the roof of `wing` (its lowest plane there) and of `other` meet: when the wing's plane
+    sits higher or lower than the other wing's roof by at most `max_shift_m` the wing's plane is moved straight up or down so the two are level and the
+    valley ends at the corner (an eave that crosses the corner at a different height leaves a sliver of eave and rake past it). The plane moved is the one
+    fitted to fewer cells. Returns {"plane", "shiftM", ...} or None."""
+    names = [s["name"] for s in supports]
+    cx, cy = corner
+
+    def z(pl):
+        a, b, c = pl["abc"]
+        return a * cx + b * cy + c
+    idx = {n: [] for n in (wing, other)}
+    for i, st in enumerate(stats):
+        if st["azimuthDeg"] is None:
+            continue
+        k = _wing_of(st["azimuthDeg"], supports)
+        if k is not None and names[k] in idx:
+            idx[names[k]].append(i)
+    if not idx[wing] or not idx[other]:
+        return None
+    iw = min(idx[wing], key=lambda i: z(planes[i]))          # the wing's own roof at the corner is its lowest plane
+    io = min(idx[other], key=lambda i: z(planes[i]))
+    shift = z(planes[io]) - z(planes[iw])
+    if abs(shift) > max_shift_m or abs(shift) < 1e-4:
+        return {"plane": None, "shiftM": round(float(shift), 3), "applied": False}
+    pick = iw if stats[iw]["cells"] <= stats[io]["cells"] else io
+    sign = 1.0 if pick == iw else -1.0
+    a, b, c = planes[pick]["abc"]
+    planes[pick]["abc"] = np.array([a, b, c + sign * shift])
+    planes[pick]["levelShiftM"] = round(float(sign * shift), 3)
+    return {"plane": int(pick), "shiftM": round(float(sign * shift), 3), "applied": True, "wing": wing if pick == iw else other, "gapM": round(float(shift), 3)}
+
+
 def _halfplane(a, b, c, R=500.0):
     """The region a x + b y + c > 0 as a big polygon."""
     n = np.array([a, b], float)
@@ -146,5 +200,7 @@ def office_supports(v):
     d_h = (NE - NW) / np.hypot(*(NE - NW))
     az_main = (math.degrees(math.atan2(d_h[0], d_h[1])) % 360.0)            # the house ridge direction; faces look 90 degrees either side
     az_g = math.degrees(math.atan2(ga[0], ga[1])) % 360.0
+    garage_pt = [float(J7[0]), float(J7[1])]
     return [{"name": "house block", "polygon": [list(map(float, p)) for p in house], "azimuths": [(az_main + 90.0) % 360.0, (az_main - 90.0) % 360.0]},
-            {"name": "attached garage", "polygon": [list(map(float, p)) for p in garage], "azimuths": [(az_g + 90.0) % 360.0, (az_g - 90.0) % 360.0]}]
+            {"name": "attached garage", "polygon": [list(map(float, p)) for p in garage], "azimuths": [(az_g + 90.0) % 360.0, (az_g - 90.0) % 360.0],
+             "innerCorner": {"xy": garage_pt, "otherWing": "house block", "name": "J7"}}]

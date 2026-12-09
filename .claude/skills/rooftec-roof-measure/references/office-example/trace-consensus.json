@@ -90,12 +90,26 @@
  ],
  "epsg": 6514,
  "frame": "local GROUND metres in the measure frame (grid metres through the grid scale and elevation factor), from the roof-history lane's EPSG:6514 ring",
- "source": "roof-history lane consensus of the City 2020, 2023-04-15 and 2026 epochs (claude/roof-history d7d6975, handoffs/roof-history/office/consensus.geojson): plan 2,605 +- 35 ft2 in its own frame",
+ "source": "roof-history lane consensus of the City 2020, 2023-04-15 and 2026 epochs (claude/roof-history d7d6975, handoffs/roof-history/office/consensus.geojson): plan 2,605 ft2 in its own frame (its own +- 35 ft2 is the scatter of one fit and is not used for the area range)",
  "sigmaNote": "cornerSigmaM is the shape-relative part (sdEast/sdNorth without the common lean); the common lean (about 0.4 m, one shift for the whole outline) moves the outline, not its size",
  "lipAssumption": {
   "pct": -1.6,
   "inwardM": 0.11,
   "plusMinusM": 0.03,
   "text": "If the traced edges are gutter lips and the shingle drip edge sits 0.11 +- 0.03 m inside them (assumed, 4 to 5 in), the plan and sloped area are 1.6% smaller. Not applied: lip or drip is not resolved from above."
+ },
+ "planSpread": {
+  "valuesFt2": {
+   "roof-history consensus 2020": 2602,
+   "roof-history consensus 2023-04-15": 2628,
+   "roof-history consensus 2026": 2667,
+   "2023 clicked trace (alt-sources)": 2533,
+   "Microsoft footprint 2026": 2555,
+   "FEMA structure, deck masked": 2591
+  },
+  "lowFt2": 2533,
+  "highFt2": 2667,
+  "halfPct": 2.6,
+  "note": "the plan area differs by +-2.6% around 2,600 sq ft across the epochs and the other outlines (before the gutter-lip question); roof-history's own +-35 sq ft (1.3%) is one fit's scatter and is not carried into the area range"
  }
 }

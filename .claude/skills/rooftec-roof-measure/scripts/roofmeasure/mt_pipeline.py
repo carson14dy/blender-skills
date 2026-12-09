@@ -90,6 +90,7 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
         if F.is_empty or F.geom_type != "Polygon":
             raise LookupError_("the traced outline is not a simple polygon")
     wing_supports = None
+    wing_pitch = {k: (float(v["in12"]), float(v["pmIn12"])) for k, v in ((owner or {}).get("wingPitch") or {}).items()} or None
     if wings:       # True: the office's two wings from the named corners of the trace; or a list of supports (see mt_wings)
         from . import mt_wings
         if wings is True:
@@ -121,14 +122,14 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     if len(P) < mt_desk.MIN_PLANE_CELLS:
         raise LookupError_("only %d raster cells fall inside the outline: too small for a desk estimate" % len(P))
     log("%d raster cells inside the outline, ground %.1f m" % (len(P), ground))
-    res = mt_desk.estimate(F, P, wings=wing_supports)
+    res = mt_desk.estimate(F, P, wings=wing_supports, wing_pitch=wing_pitch)
     filled = []
     if outline_source == "state-footprint":
         F2, filled = mt_desk.canopy_fill(F, res["planes"], X, Y, Z)
         if filled:
             log("filled %d notch(es) under tree canopy" % len(filled))
             F = F2
-            res = mt_desk.estimate(F, P, wings=wing_supports)
+            res = mt_desk.estimate(F, P, wings=wing_supports, wing_pitch=wing_pitch)
     res["info"]["canopyFilled"] = filled
     model = PL.build_model(res["faces"] + res["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
     raw_metrics = _outline_metrics(model, F)
@@ -142,7 +143,7 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
         if reg_info["applied"] or reg_info["turnedDeg"]:
             inner = shapely.contains_xy(F_reg.buffer(-mt_desk.ERODE_M), X, Y)
             P2 = np.column_stack([X[inner], Y[inner], Z[inner]])
-            res2 = mt_desk.estimate(F_reg, P2, wings=wing_supports)
+            res2 = mt_desk.estimate(F_reg, P2, wings=wing_supports, wing_pitch=wing_pitch)
             res2["info"]["canopyFilled"] = filled
             model2 = PL.build_model(res2["faces"] + res2["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
             F, P, res, model = F_reg, P2, res2, model2
@@ -180,16 +181,20 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
         flags.append({"code": "outline-includes-non-roof", "severity": "review", "message": "%d of the %d raster cells inside the outline (%.1f%%, about %.0f sq ft) are well below the eave (under it less 0.5 m): ground, a fence strip or a deck. Check the outline there; the range stays symmetric because an outline errs both ways (a deck in, a tree-hidden end out)." % (non_roof["cells"], non_roof["total"], non_roof["pct"], non_roof["areaFt2"])})
     if non_roof.get("treeCellsAtEdge", 0) >= 3:
         flags.append({"code": "tree-height-cells-at-outline-edge", "severity": "review", "message": "%d raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof." % non_roof["treeCellsAtEdge"]})
+    for lv in ((res["info"].get("wings") or {}).get("levelled") or []):
+        if lv.get("applied"):
+            flags.append({"code": "eave-levelled-at-corner", "severity": "review", "message": "The %s plane was moved %+.2f m (the raster read it %.2f m %s) so its eave is level with the other wing's eave at the inner corner %s: the valley ends at the corner, with no sliver of eave and rake past it. This is a modelling constraint, not a measurement; a gutter line or a photo of the corner settles it." % (
+                lv["wing"], lv["shiftM"], abs(lv["gapM"]), "higher" if lv["gapM"] < 0 else "lower", lv["corner"])})
     lip = (trace or {}).get("lipAssumption")
     if lip:
         flags.append({"code": "outline-gutter-lip-assumption", "severity": "review", "message": lip["text"] + " (%.1f%% of the area, %.2f +- %.2f m inward)." % (lip["pct"], lip["inwardM"], lip["plusMinusM"])})
-    ctx = {"lipAssumption": lip, "nonRoofPct": non_roof["pct"], "nonRoof": non_roof, "dims": dims, "eastJogM": east_jog, "eastMainPieces": east_pieces, "frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
+    ctx = {"lipAssumption": lip, "planSpread": (trace or {}).get("planSpread"), "nonRoofPct": non_roof["pct"], "nonRoof": non_roof, "dims": dims, "eastJogM": east_jog, "eastMainPieces": east_pieces, "frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
            "outlineSource": outline_source, "attribution": S.ATTRIBUTION,
            "aerial": dict(aer_info, file="aerial.jpg"),
            "owner": owner,
            "outline": {"basis": "the lidar footprint is the roof drip edge (eaves included), not the wall line: overhang is already in every area and length",
                        "source": outline_source, "regularisation": reg_info, "raw": raw_metrics, "regularised": reg_metrics},
-           "checks": {"rasterCells": int(len(P)), "datumShiftMercM": [round(dx, 3), round(dy, 3)],
+           "checks": {"wingLevel": (res["info"].get("wings") or {}).get("levelled"), "rasterCells": int(len(P)), "datumShiftMercM": [round(dx, 3), round(dy, 3)],
                       "footprintPlanDiffPct": round(100.0 * (model.plan_area - F.area) / F.area, 2),
                       "stateFootprintAreaFt2": round(fp["areaFt2"], 1), "propertyRecordError": rec_err,
                       "lidar": {"project": "MISSOULA_2019_ClrkFrkBttrtRvr", "collected": "2019-04 to 2019-06", "cellM": S.NATIVE_PS},
