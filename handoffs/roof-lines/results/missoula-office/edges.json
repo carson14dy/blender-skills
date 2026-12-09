@@ -1,0 +1,328 @@
+{
+ "frame": "roof.json local metres (x east, y north, z above ground)",
+ "lines": {
+  "ridge": {
+   "lengthM": 28.194,
+   "lengthFt": 92.5,
+   "sigmaM": 1.158,
+   "sigmaFt": 3.8,
+   "count": 2,
+   "label": "Inferred (desk)",
+   "absent": false,
+   "sigmaParts": {
+    "fit": 0.587,
+    "outline": 0.952,
+    "topology": 0.0,
+    "ends": 0.3
+   }
+  },
+  "hip": {
+   "lengthM": 0.0,
+   "lengthFt": 0.0,
+   "sigmaM": 0.0,
+   "sigmaFt": 0.0,
+   "count": 0,
+   "label": "Inferred (desk)",
+   "absent": true,
+   "sigmaParts": {
+    "fit": 0.0,
+    "outline": 0.0,
+    "topology": 0.0,
+    "ends": 0.0
+   }
+  },
+  "valley": {
+   "lengthM": 8.913,
+   "lengthFt": 29.2,
+   "sigmaM": 1.405,
+   "sigmaFt": 4.6,
+   "count": 5,
+   "label": "Inferred (desk)",
+   "absent": false,
+   "sigmaParts": {
+    "fit": 1.282,
+    "outline": 0.324,
+    "topology": 0.015,
+    "ends": 0.474
+   }
+  },
+  "eave": {
+   "lengthM": 41.898,
+   "lengthFt": 137.5,
+   "sigmaM": 2.665,
+   "sigmaFt": 8.7,
+   "count": 7,
+   "label": "Inferred (desk)",
+   "absent": false,
+   "sigmaParts": {
+    "fit": 1.797,
+    "outline": 0.473,
+    "topology": 1.909
+   }
+  },
+  "rake": {
+   "lengthM": 40.185,
+   "lengthFt": 131.8,
+   "sigmaM": 2.377,
+   "sigmaFt": 7.8,
+   "count": 9,
+   "label": "Inferred (desk)",
+   "absent": false,
+   "sigmaParts": {
+    "fit": 1.055,
+    "outline": 2.13,
+    "topology": 0.0
+   }
+  },
+  "step_flashing": {
+   "lengthM": 0.0,
+   "lengthFt": 0.0,
+   "sigmaM": 1.245,
+   "sigmaFt": 4.1,
+   "count": 0,
+   "label": "Inferred (desk)",
+   "absent": true,
+   "sigmaParts": {
+    "fit": 1.013,
+    "outline": 0.724,
+    "topology": 0.002,
+    "ends": 0.0
+   }
+  },
+  "headwall": {
+   "lengthM": 0.0,
+   "lengthFt": 0.0,
+   "sigmaM": 0.981,
+   "sigmaFt": 3.2,
+   "count": 0,
+   "label": "Inferred (desk)",
+   "absent": true,
+   "sigmaParts": {
+    "fit": 0.728,
+    "outline": 0.657,
+    "topology": 0.001,
+    "ends": 0.0
+   }
+  },
+  "transition": {
+   "lengthM": 0.0,
+   "lengthFt": 0.0,
+   "sigmaM": 0.0,
+   "sigmaFt": 0.0,
+   "count": 0,
+   "label": "Inferred (desk)",
+   "absent": true,
+   "sigmaParts": {
+    "fit": 0.0,
+    "outline": 0.0,
+    "topology": 0.0,
+    "ends": 0.0
+   }
+  }
+ },
+ "checks": [
+  {
+   "fact": "garage is a cross gable of the main roof",
+   "expected": "a gable wing across the main ridge",
+   "found": "wing W2",
+   "status": "matches"
+  },
+  {
+   "fact": "garage ridge lower than the house ridge",
+   "expected": "lower",
+   "found": "+0.20 m",
+   "status": "matches"
+  },
+  {
+   "fact": "garage ties in with valleys (two)",
+   "expected": ">= 2 valley lines",
+   "found": "2",
+   "status": "matches"
+  },
+  {
+   "fact": "garage gable faces the street",
+   "expected": "ridge bearing = 180 deg (mod 180)",
+   "found": "14 deg",
+   "status": "matches"
+  },
+  {
+   "fact": "main ridge parallel to the street",
+   "expected": "ridge bearing = 90 deg",
+   "found": "104 deg",
+   "status": "matches"
+  },
+  {
+   "fact": "no wall flashing at the garage tie-in",
+   "expected": "0 ft",
+   "found": "0.0 ft",
+   "status": "matches"
+  }
+ ],
+ "edges": {
+  "valley": [
+   {
+    "kind": "valley",
+    "wings": [
+     "W1",
+     "W2"
+    ],
+    "start": [
+     6.537,
+     -1.317,
+     4.471
+    ],
+    "end": [
+     -0.092,
+     -5.36,
+     2.678
+    ],
+    "lengthM": 7.968,
+    "lengthFt": 26.14,
+    "sigmaM": 1.056,
+    "sigmaFt": 3.46,
+    "presence": 1.0,
+    "label": "Inferred (desk)"
+   },
+   {
+    "kind": "valley",
+    "wings": [
+     "W1",
+     "W2"
+    ],
+    "start": [
+     6.87,
+     -1.863,
+     4.323
+    ],
+    "end": [
+     6.537,
+     -1.317,
+     4.471
+    ],
+    "lengthM": 0.657,
+    "lengthFt": 2.16,
+    "sigmaM": 0.332,
+    "sigmaFt": 1.09,
+    "presence": 0.68,
+    "label": "Inferred (desk)"
+   },
+   {
+    "kind": "valley",
+    "wings": [
+     "W1",
+     "W2"
+    ],
+    "start": [
+     -0.403,
+     -5.55,
+     2.593
+    ],
+    "end": [
+     -0.619,
+     -5.681,
+     2.535
+    ],
+    "lengthM": 0.259,
+    "lengthFt": 0.85,
+    "sigmaM": 0.248,
+    "sigmaFt": 0.81,
+    "presence": 0.41,
+    "label": "Inferred (desk)"
+   },
+   {
+    "kind": "valley",
+    "wings": [
+     "W1",
+     "W2"
+    ],
+    "start": [
+     -0.622,
+     -5.694,
+     2.531
+    ],
+    "end": [
+     -0.619,
+     -5.681,
+     2.535
+    ],
+    "lengthM": 0.014,
+    "lengthFt": 0.05,
+    "sigmaM": 0.248,
+    "sigmaFt": 0.81,
+    "presence": 0.41,
+    "label": "Inferred (desk)"
+   },
+   {
+    "kind": "valley",
+    "wings": [
+     "W1",
+     "W2"
+    ],
+    "start": [
+     -0.619,
+     -5.681,
+     2.535
+    ],
+    "end": [
+     -0.622,
+     -5.694,
+     2.531
+    ],
+    "lengthM": 0.014,
+    "lengthFt": 0.05,
+    "sigmaM": 0.248,
+    "sigmaFt": 0.81,
+    "presence": 0.41,
+    "label": "Inferred (desk)"
+   }
+  ],
+  "ridge": [
+   {
+    "kind": "ridge",
+    "wings": [
+     "W1"
+    ],
+    "start": [
+     7.148,
+     -0.845,
+     4.667
+    ],
+    "end": [
+     -8.59,
+     2.969,
+     4.667
+    ],
+    "lengthM": 16.194,
+    "lengthFt": 53.13,
+    "sigmaM": 0.84,
+    "sigmaFt": 2.75,
+    "presence": 1.0,
+    "label": "Inferred (desk)"
+   },
+   {
+    "kind": "ridge",
+    "wings": [
+     "W2"
+    ],
+    "start": [
+     6.537,
+     -1.317,
+     4.471
+    ],
+    "end": [
+     3.711,
+     -12.979,
+     4.471
+    ],
+    "lengthM": 12.0,
+    "lengthFt": 39.37,
+    "sigmaM": 0.714,
+    "sigmaFt": 2.34,
+    "presence": 1.0,
+    "label": "Inferred (desk)"
+   }
+  ],
+  "headwall": [],
+  "step_flashing": []
+ }
+}

@@ -1169,7 +1169,25 @@ def _fit_candidate(wing_dicts, observations, max_iter=22, mc=0, forced_ties=None
     fusion._GROUND = None
     orig, orig_build = fusion.Predictor, fusion.build
     fusion.Predictor = _make_predictor()
-    fusion.build = lambda wings: _build(snap_coplanar_wings(wings))     # shared planes are one plane
+    rec = {"on": False, "n": 0, "models": []}                            # the Monte-Carlo models, kept for per-edge sigmas
+
+    def _rec_build(wings):
+        if rec["on"] and rec["n"] < mc:
+            rec["n"] += 1
+            try:
+                m_ = _build(snap_coplanar_wings(wings))
+            except Exception:
+                raise
+            rec["models"].append(m_)
+            return m_
+        return _build(snap_coplanar_wings(wings))                         # shared planes are one plane
+    fusion.build = _rec_build
+    rng0 = np.random.default_rng
+
+    def _rng(*a, **k):
+        rec["on"] = True                                                  # fusion draws its samples next
+        return rng0(*a, **k)
+    np.random.default_rng = _rng if mc else rng0
     pinv0 = np.linalg.pinv
     np.linalg.pinv = lambda a, *args, **kw: pinv0(a, rcond=COV_RCOND, hermitian=True)   # truncated: unseen directions stay put
     try:
@@ -1177,7 +1195,9 @@ def _fit_candidate(wing_dicts, observations, max_iter=22, mc=0, forced_ties=None
     finally:
         fusion.Predictor, fusion.build = orig, orig_build
         np.linalg.pinv = pinv0
+        np.random.default_rng = rng0
     res["_spec"] = dict(spec, wings=spec_wings)
+    res["_mc_models"] = rec["models"]
     return res
 
 
@@ -1200,6 +1220,7 @@ class WingsResult:
     checks: List[dict] = field(default_factory=list)   # owner-fact checks
     fit: dict = field(default_factory=dict)
     model: object = None
+    mc_models: list = field(default_factory=list)   # models built from the parameter covariance (per-edge sigma)
     notes: List[str] = field(default_factory=list)
 
     @property
@@ -1213,6 +1234,50 @@ class WingsResult:
         return {"wings": [_strip(w) for w in self.wings], "free": self.spec.get("free", []),
                 "ties": self.spec.get("ties", []), "source": "roofmeasure.wings",
                 "note": "wings fitted to surface points and the building outline; frame: local ENU metres, z = 0 at the ground"}
+
+    def edge_table(self, kind="valley"):
+        """Each piece of one line kind with its end points (x, y, z in the roof.json frame, m), length and 1 sigma.
+
+        Sigma per piece: the spread of the same piece (same pair of wings, nearest mid point) over the Monte-Carlo models of the
+        fit covariance, plus the placement of its two ends (``END_SIGMA_M``) and its share of the outline sigma. ``presence`` is the
+        share of the models in which the piece exists at all."""
+        k_ = _KIND_KEY.get(kind, kind)
+        if self.model is None:
+            return []
+        def key(m, e):
+            w_of = {f.id: set(f.wings) for f in m.facets}
+            return frozenset().union(*[w_of.get(f, set()) for f in e.facets]) if e.facets else frozenset()
+        def mid(e):
+            return (np.asarray(e.p0, float) + np.asarray(e.p1, float)) / 2.0
+        base = [e for e in real_edges(self.model, (k_,)) if e.length >= MIN_PIECE_M.get(kind, 0.0)]
+        total = sum(e.length for e in base) or 1.0
+        lt = (self.lines or {}).get(kind, {}).get("sigmaParts", {})
+        out = []
+        for e in sorted(base, key=lambda e: -e.length):
+            kb, mb = key(self.model, e), mid(e)
+            vals = []
+            for m in self.mc_models:
+                best, bd = None, 1.5
+                for f in m.edges:
+                    if f.kind != k_ or key(m, f) != kb:
+                        continue
+                    d = float(np.linalg.norm(mid(f)[:2] - mb[:2]))
+                    if d < bd:
+                        best, bd = f, d
+                vals.append(best.length if best is not None else float("nan"))
+            v = np.array(vals, float)
+            ok = v[np.isfinite(v)]
+            fit_s = float(1.4826 * np.median(np.abs(ok - np.median(ok)))) if len(ok) >= 5 else float("nan")
+            share = e.length / total
+            parts = [0.0 if not np.isfinite(fit_s) else fit_s, END_SIGMA_M * math.sqrt(2.0),
+                     float(lt.get("outline", 0.0)) * share, float(lt.get("topology", 0.0)) * share]
+            sg = math.sqrt(sum(x * x for x in parts))
+            out.append({"kind": kind, "wings": sorted(kb), "start": [round(float(x), 3) for x in e.p0],
+                        "end": [round(float(x), 3) for x in e.p1], "lengthM": round(float(e.length), 3),
+                        "lengthFt": round(float(e.length) / FT, 2), "sigmaM": round(sg, 3), "sigmaFt": round(sg / FT, 2),
+                        "presence": round(float(len(ok)) / max(len(vals), 1), 2) if vals else None,
+                        "label": (self.lines or {}).get(kind, {}).get("label", "Inferred (desk)")})
+        return out
 
     def to_model_json(self):
         """Blender-Suite ``model.json`` (facets, walls, edges, wings) for ``pm.py blender``."""
@@ -1861,6 +1926,7 @@ def _fit_roof(points, outline, planes=None, *, mode="lidar", facts=None, z_sigma
     res.params = final["params"]
     res.fit = {k: final[k] for k in ("chi2", "dof", "variance_factor", "iterations", "residuals", "nuisance")}
     res.model = model
+    res.mc_models = list(final.get("_mc_models") or [])
     res.area_m2 = float(model.roof_area())
     res.plan_area_m2 = float(model.roof_area_plan())
     meas = model.measurements()

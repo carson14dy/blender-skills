@@ -98,3 +98,11 @@ each as `matches` / `differs` and never blocks.
 
 Tests: `python3 -m unittest tests.test_wings` (about 70 s; synthetic roofs with exact keys). Benchmark: `scripts/wings_benchmark.py`.
 Virtual homes: `scripts/wings_vhomes.py`.
+
+## Per-piece lines with sigma (`WingsResult.edge_table`)
+
+`res.edge_table("valley")` (also `ridge`, `headwall`, `step_flashing`) lists each piece with start and end (x, y, z in the roof.json frame, metres),
+length, 1 sigma and `presence`. Sigma is the spread of the same piece (same pair of wings, nearest mid point) over the Monte-Carlo models
+of the fit covariance, plus the placement of its two ends and its share of the outline and topology sigma. `presence` below 1 means the
+piece is missing in some models; treat a short piece with presence under 0.7 as uncertain. The pieces come from the 3-ft cell fit, not from
+lidar break-lines: there is no break-line extraction in this module.
