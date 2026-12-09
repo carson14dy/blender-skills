@@ -59,7 +59,7 @@ def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SI
             # two tapes, read on the exact roof with a +-sigma error: the main block's span across the ridge (eave to eave) and one rake
             tl = WG.lines(house.wings)
             span_key = "W0.span"
-            rake = [l for l in tl if l["type"] == "rake" and l["id"].startswith("rake:W0.")][0]
+            rake = ([l for l in tl if l["type"] == "rake" and l["id"].startswith("rake:W0.")] or [l for l in tl if l["id"].startswith("eave:W0.E")])[0]   # a hip roof has no rake: use a hip-end eave
             rng = np.random.default_rng(seed + 900)
             tapes = ((span_key, WG.plan_dims(house.wings)[span_key] + rng.normal(0, tape_sigma_m), tape_sigma_m),
                      (rake["id"], rake["lengthM"] + rng.normal(0, tape_sigma_m), tape_sigma_m))
