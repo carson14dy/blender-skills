@@ -1,0 +1,30 @@
+00:00.535  blend            | Read blend: "/workspace/rl/in/rj-e72a46/bundle/models/m1/model_site.blend"
+00:00.656  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+/workspace/rl/in/rj-e72a46/bundle/kit/check_passes.py:113: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+check_passes: device GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition
+/workspace/rl/in/rj-e72a46/bundle/kit/check_passes.py:66: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:01.513  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_top_naip.png'
+00:01.553  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/depth_top_naip.exr'
+check_passes: top_naip 160x160 1.21s (7 colours)
+00:02.525  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_top_fine.png'
+00:02.648  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/depth_top_fine.exr'
+check_passes: top_fine 320x320 1.06s (7 colours)
+00:03.522  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_elev_N.png'
+00:04.425  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/depth_elev_N.exr'
+check_passes: elev_N 1587x933 1.8s (4 colours)
+00:05.370  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_elev_S.png'
+00:06.262  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/depth_elev_S.exr'
+check_passes: elev_S 1587x933 1.82s (4 colours)
+00:07.274  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_elev_E.png'
+00:08.208  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/depth_elev_E.exr'
+check_passes: elev_E 1631x933 1.9s (4 colours)
+00:09.076  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_elev_W.png'
+00:10.018  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/depth_elev_W.exr'
+check_passes: elev_W 1631x933 1.81s (6 colours)
+00:11.051  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_studio.png'
+check_passes: studio 908x800 1.35s (8 colours)
+00:12.337  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/id_studio_wide.png'
+check_passes: studio_wide 1280x800 0.99s (8 colours)
+check_passes: done 8 cameras in 12.14s on GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition

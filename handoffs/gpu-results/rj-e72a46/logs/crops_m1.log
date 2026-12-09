@@ -1,0 +1,13 @@
+00:00.340  blend            | Read blend: "/workspace/rl/in/rj-e72a46/bundle/models/m1/model_site.blend"
+00:00.454  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+render_rtx6000: compute_device_type = OPTIX
+render_rtx6000: OptiX GPUs enabled: NVIDIA RTX PRO 6000 Blackwell Server Edition
+render_rtx6000: CPU devices disabled: AMD EPYC 9B45
+render_rtx6000: samples 1024 (heavy=False given)
+owner_look: rtx6000/1 applied: {"tier": "beauty", "optix": {"compute_device_type": "OPTIX", "gpus": ["NVIDIA RTX PRO 6000 Blackwell Server Edition"], "cpus_disabled": ["AMD EPYC 9B45"]}, "samples_reason": "heavy=False given"}
+/workspace/rl/in/rj-e72a46/bundle/kit/detail_crops.py:33: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:11.480  render           | Saved: '/workspace/rl/out/rj-e72a46/j1/m1/crops/crop_eave.png'
+00:30.863  render           | Saved: '/workspace/rl/out/rj-e72a46/j1/m1/crops/crop_valley.png'
+detail_crops: wrote eave, valley
+PASS {"images": 2, "gpu_memory_peak_mb_max": 14060.0, "seconds_mean": 15.2}

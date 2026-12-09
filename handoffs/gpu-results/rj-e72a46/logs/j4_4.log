@@ -1,0 +1,21 @@
+/workspace/rl/in/rj-e72a46/bundle/kit/j4/handoffs/precision-6in/j4_synthetic_sensor.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/workspace/rl/in/rj-e72a46/bundle/kit/j4/handoffs/precision-6in/j4_synthetic_sensor.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gr.use_nodes = True
+/workspace/rl/in/rj-e72a46/bundle/kit/j4/handoffs/precision-6in/j4_synthetic_sensor.py:123: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:01.722  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:05.837  render           | Saved: '/workspace/rl/out/rj-e72a46/j4/h004/_persp.png'
+house 4 L done
+/workspace/rl/in/rj-e72a46/bundle/kit/j4/handoffs/precision-6in/j4_synthetic_sensor.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/workspace/rl/in/rj-e72a46/bundle/kit/j4/handoffs/precision-6in/j4_synthetic_sensor.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gr.use_nodes = True
+/workspace/rl/in/rj-e72a46/bundle/kit/j4/handoffs/precision-6in/j4_synthetic_sensor.py:123: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:27.616  render           | Saved: '/workspace/rl/out/rj-e72a46/j4/h005/_persp.png'
+house 5 office done
+00:31.206  render           | Saved: '/workspace/rl/out/rj-e72a46/j4/h006/_persp.png'
+house 6 office done
+00:34.710  render           | Saved: '/workspace/rl/out/rj-e72a46/j4/h007/_persp.png'
+house 7 gable done

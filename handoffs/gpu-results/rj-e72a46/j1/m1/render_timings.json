@@ -1,0 +1,50 @@
+{
+ "schema": "render_demo.timings/1",
+ "started": "2026-12-09T20:23:29",
+ "device": "GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "blend_open_s": 0.47,
+ "sets": {
+  "stills": {
+   "frames": 3,
+   "rendered": 3,
+   "skipped": 0,
+   "seconds": 22.95,
+   "mean_s": 5.74
+  }
+ },
+ "frames": [
+  {
+   "name": "hero_street",
+   "set": "stills",
+   "seconds": 5.254,
+   "size": [
+    3840,
+    2160
+   ],
+   "mean_luma": 0.6283173338779956
+  },
+  {
+   "name": "aerial_34",
+   "set": "stills",
+   "seconds": 5.809,
+   "size": [
+    3840,
+    2160
+   ],
+   "mean_luma": 0.5032203159041394
+  },
+  {
+   "name": "top_down",
+   "set": "stills",
+   "seconds": 6.158,
+   "size": [
+    3840,
+    2160
+   ],
+   "mean_luma": 0.48158700980392155
+  }
+ ],
+ "black_frames": [],
+ "total_s": 22.95,
+ "finished": "2026-12-09T20:23:52"
+}

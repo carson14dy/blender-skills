@@ -1,0 +1,13 @@
+00:00.233  blend            | Read blend: "/workspace/rl/in/rj-e72a46/bundle/models/m1/model_site.blend"
+00:00.339  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+/workspace/rl/in/rj-e72a46/bundle/kit/displacement_check.py:29: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:01.332  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/plain_elev_N.png'
+00:01.799  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/plain_elev_S.png'
+00:02.259  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/plain_elev_E.png'
+00:02.777  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/plain_elev_W.png'
+00:03.928  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/displaced_elev_N.png'
+00:04.785  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/displaced_elev_S.png'
+00:05.893  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/displaced_elev_E.png'
+00:06.894  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m1/displacement/displaced_elev_W.png'
+displacement_check: PASS {"elev_N": 1, "elev_S": 1, "elev_E": 1, "elev_W": 1}

@@ -1,0 +1,15 @@
+00:00.222  blend            | Read blend: "/workspace/rl/in/rj-e72a46/bundle/models/m1/model_site.blend"
+render_demo_owner: roof displacement: {"displacement": "true (material.displacement_method=DISPLACEMENT)", "max_height_mm": 6.0, "midlevel": 0.0, "edge_guard_cm": 1.0, "subdivision": "SIMPLE, adaptive", "adaptive_pixel_size": 1.0, "scene_dicing_rate": 1.0, "feature_set": "n/a in Blender 5.3 (adaptive subdivision is a modifier option)", "shingle": {"strip_in": [39.375, 13.25], "exposure_in": 5.625, "tab_in": 13.125, "starter_course": t
+00:00.689  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+render_rtx6000: compute_device_type = OPTIX
+render_rtx6000: OptiX GPUs enabled: NVIDIA RTX PRO 6000 Blackwell Server Edition
+render_rtx6000: CPU devices disabled: AMD EPYC 9B45
+render_rtx6000: samples 1024 (heavy=False given)
+owner_look: rtx6000/1 applied: {"tier": "beauty", "optix": {"compute_device_type": "OPTIX", "gpus": ["NVIDIA RTX PRO 6000 Blackwell Server Edition"], "cpus_disabled": ["AMD EPYC 9B45"]}, "samples_reason": "heavy=False given"}
+00:05.946  render           | Saved: '/workspace/rl/out/rj-9028a5/render/stills/hero_street.part.png'
+[stills 1/3] hero_street 5.3s
+00:16.057  render           | Saved: '/workspace/rl/out/rj-9028a5/render/stills/aerial_34.part.png'
+[stills 2/3] aerial_34 5.8s
+00:22.860  render           | Saved: '/workspace/rl/out/rj-9028a5/render/stills/top_down.part.png'
+[stills 3/3] top_down 6.2s
+{"out": "/workspace/rl/out/rj-9028a5/render", "device": "GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition", "sets": {"stills": {"frames": 3, "rendered": 3, "skipped": 0, "seconds": 22.95, "mean_s": 5.74}}, "black_frames": [], "total_s": 22.95}

@@ -1,0 +1,41 @@
+{
+ "blender_suite_commit_expected": "ac02c0b0daa8698e44712b9004dada4b8224325b",
+ "files": {
+  "property-model-pipeline/scripts/gpu/gpu_job.sh": {
+   "want": "0bcd7283e0e8ffab0f88805aa8163028cac9366dc696dbd0d141a63ef92439bb",
+   "got": "0bcd7283e0e8ffab0f88805aa8163028cac9366dc696dbd0d141a63ef92439bb",
+   "ok": true
+  },
+  "property-model-pipeline/scripts/blender/render_demo.py": {
+   "want": "f85c805dc9b2507d56997867df16b5250b52a7cdc33d1a5778fa0bc92f8a51a6",
+   "got": "f85c805dc9b2507d56997867df16b5250b52a7cdc33d1a5778fa0bc92f8a51a6",
+   "ok": true
+  },
+  "property-model-pipeline/propmodel/rigs_demo.py": {
+   "want": "b9f4b1f0275d6d273da065c4c883fdafc2e88a18745669885e84524408af3b66",
+   "got": "b9f4b1f0275d6d273da065c4c883fdafc2e88a18745669885e84524408af3b66",
+   "ok": true
+  },
+  "property-model-pipeline/scripts/blender/measure_mesh.py": {
+   "want": "f99e8e1d7c678363b5d66d3e8f28498531022e20970877bcf94007dde681dd2f",
+   "got": "f99e8e1d7c678363b5d66d3e8f28498531022e20970877bcf94007dde681dd2f",
+   "ok": true
+  },
+  "virtual-homes/scripts/make_house.py": {
+   "want": "50602afb4b6018a54d291eaa5aeb8d71736c48715d5184716e538bb6b553c0ad",
+   "got": "50602afb4b6018a54d291eaa5aeb8d71736c48715d5184716e538bb6b553c0ad",
+   "ok": true
+  },
+  "virtual-homes/scripts/export_colmap.py": {
+   "want": "e7180da2d5a40fc0f8db9e5a39d81959034d69f36f938b38ffad491289b2d0fe",
+   "got": "e7180da2d5a40fc0f8db9e5a39d81959034d69f36f938b38ffad491289b2d0fe",
+   "ok": true
+  },
+  "virtual-homes/vhomes/blender_scene.py": {
+   "want": "06ff3cd31b5ac69be8d176cd24dbbe73f2312f30623db8a1abef211b3d6e63f3",
+   "got": "06ff3cd31b5ac69be8d176cd24dbbe73f2312f30623db8a1abef211b3d6e63f3",
+   "ok": true
+  }
+ },
+ "ok": true
+}

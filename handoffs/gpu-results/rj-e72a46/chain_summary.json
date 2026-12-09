@@ -1,0 +1,15 @@
+{
+ "chain": "rj-e72a46",
+ "j1_failed": "none",
+ "j2_failed": "none",
+ "skipped": "none",
+ "seeds_ok": " 2 1 3 4 6 5 7 8 9 10 11 12",
+ "seeds_failed": "none",
+ "j3_budget_s": "2700",
+ "j4_ok": " 4 0 8 12 20 16",
+ "j4_failed": "none",
+ "tt_skipped": " m1",
+ "office": "pending (no OFFICE_BUNDLE_URL)",
+ "j12_s": "103",
+ "total_s": "1551"
+}

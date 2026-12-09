@@ -1,0 +1,174 @@
+{
+ "variant": "m3",
+ "ok": true,
+ "tolerance_pct": {
+  "area": 0.5,
+  "pitch": 0.5
+ },
+ "checks": [
+  {
+   "name": "facets_equal_measure_mesh",
+   "ok": true,
+   "warn": false,
+   "ours": 4,
+   "measure_mesh": 4
+  },
+  {
+   "name": "total_area_vs_measure_js",
+   "ok": true,
+   "warn": false,
+   "expected_m2": 264.2973354164255,
+   "measured_m2": 264.35105860233307,
+   "error_pct": 0.020326798158195575
+  },
+  {
+   "name": "plane_0_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.999999788061383,
+   "expected_in12": 4,
+   "error_pct": 5.298465421965659e-06,
+   "azimuth_measured": 13.399982448109995,
+   "azimuth_expected": 13.399986596426743
+  },
+  {
+   "name": "plane_0_area",
+   "ok": true,
+   "warn": true,
+   "measured_m2": 99.94416236877441,
+   "expected_m2": 100.2857524531211,
+   "error_pct": 0.3406167635889942
+  },
+  {
+   "name": "plane_1_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.9999992573986027,
+   "expected_in12": 4,
+   "error_pct": 1.856503493158357e-05,
+   "azimuth_measured": 193.3999889522234,
+   "azimuth_expected": 193.39998659642671
+  },
+  {
+   "name": "plane_1_area",
+   "ok": false,
+   "warn": true,
+   "measured_m2": 73.54889643192291,
+   "expected_m2": 74.1670885499685,
+   "error_pct": 0.8335127212511392
+  },
+  {
+   "name": "plane_2_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 4.000000265284934,
+   "expected_in12": 4,
+   "error_pct": 6.632123339400664e-06,
+   "azimuth_measured": 100.19988102159948,
+   "azimuth_expected": 100.19987570604616
+  },
+  {
+   "name": "plane_2_area",
+   "ok": false,
+   "warn": true,
+   "measured_m2": 51.72282671928406,
+   "expected_m2": 48.58056246800775,
+   "error_pct": 6.468151235065704
+  },
+  {
+   "name": "plane_3_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.9999996936102464,
+   "expected_in12": 4,
+   "error_pct": 7.659743839205646e-06,
+   "azimuth_measured": 283.0999990065516,
+   "azimuth_expected": 283.10000047541735
+  },
+  {
+   "name": "plane_3_area",
+   "ok": false,
+   "warn": true,
+   "measured_m2": 39.135173082351685,
+   "expected_m2": 41.26393194532817,
+   "error_pct": 5.158885163432656
+  },
+  {
+   "name": "roofjson_vertices_on_mesh",
+   "ok": false,
+   "warn": true,
+   "worst_m": 0.27914626865865966,
+   "note": "roof.json vertex minus frame shift vs nearest mesh vertex"
+  }
+ ],
+ "measure_mesh": {
+  "roof_area_m2": 264.35105860233307,
+  "roof_area_ft2": 2845.4511089406624,
+  "clutter_m2": 0,
+  "edges_m": {
+   "eave": 46.66511046886444,
+   "rake": 36.767708003520966,
+   "ridge": 26.503923416137695,
+   "valley": 6.2994065284729
+  },
+  "facets": [
+   {
+    "area_m2": 99.94416236877441,
+    "pitch_in12": 3.999999788061383,
+    "azimuth": 13.399982448109995
+   },
+   {
+    "area_m2": 73.54889643192291,
+    "pitch_in12": 3.9999992573986027,
+    "azimuth": 193.3999889522234
+   },
+   {
+    "area_m2": 39.135173082351685,
+    "pitch_in12": 3.9999996936102464,
+    "azimuth": 283.0999990065516
+   },
+   {
+    "area_m2": 51.72282671928406,
+    "pitch_in12": 4.000000265284934,
+    "azimuth": 100.19988102159948
+   }
+  ]
+ },
+ "ours": {
+  "roof_area_m2": 264.35105860233307,
+  "edges_m": {
+   "eave": 45.759128673977564,
+   "rake": 34.478971683896276,
+   "ridge": 27.40990606548784,
+   "valley": 6.299406484621145,
+   "flashing": 1.3779929056677056
+  },
+  "facets": [
+   {
+    "id": 0,
+    "area_m2": 99.94416236877441,
+    "pitch_in12": 3.999999788061383,
+    "azimuth": 13.399982448109995
+   },
+   {
+    "id": 1,
+    "area_m2": 73.54889643192291,
+    "pitch_in12": 3.9999992573986027,
+    "azimuth": 193.3999889522234
+   },
+   {
+    "id": 2,
+    "area_m2": 39.135173082351685,
+    "pitch_in12": 3.9999996936102464,
+    "azimuth": 283.0999990065516
+   },
+   {
+    "id": 3,
+    "area_m2": 51.72282671928406,
+    "pitch_in12": 4.000000265284934,
+    "azimuth": 100.19988102159948
+   }
+  ]
+ },
+ "ground_z": 0.0
+}

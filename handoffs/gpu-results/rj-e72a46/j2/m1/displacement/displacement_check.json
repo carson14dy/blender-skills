@@ -1,0 +1,54 @@
+{
+ "device": "GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "views": {
+  "elev_N": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 184,
+   "ok": true
+  },
+  "elev_S": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 184,
+   "ok": true
+  },
+  "elev_E": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 75,
+   "ok": true
+  },
+  "elev_W": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 76,
+   "ok": true
+  }
+ },
+ "ok": true,
+ "displacement": {
+  "displacement": "true (material.displacement_method=DISPLACEMENT)",
+  "max_height_mm": 6.0,
+  "midlevel": 0.0,
+  "edge_guard_cm": 1.0,
+  "subdivision": "SIMPLE, adaptive",
+  "adaptive_pixel_size": 1.0,
+  "scene_dicing_rate": 1.0,
+  "feature_set": "n/a in Blender 5.3 (adaptive subdivision is a modifier option)",
+  "shingle": {
+   "strip_in": [
+    39.375,
+    13.25
+   ],
+   "exposure_in": 5.625,
+   "tab_in": 13.125,
+   "starter_course": true,
+   "stagger": "random per course"
+  },
+  "not_modelled": "ridge/hip cap shingles, drip edge geometry, closed-cut valley detail, pipe boots (no positions given)",
+  "original_roof_meshes_hidden_from_render": [
+   "Roof F1",
+   "Roof F2",
+   "Roof F3",
+   "Roof F4",
+   "Roof F5"
+  ]
+ }
+}

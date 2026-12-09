@@ -1,0 +1,340 @@
+{
+ "schema": "owner_manifest/2",
+ "profile": "rtx6000/1",
+ "render_demo_sha256": "f85c805dc9b2507d56997867df16b5250b52a7cdc33d1a5778fa0bc92f8a51a6",
+ "required": {
+  "profile": "rtx6000/1",
+  "tier": "beauty",
+  "samples_min": 1024,
+  "adaptive_threshold": 0.01,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "preview_samples": 128
+ },
+ "displacement": {
+  "displacement": "true (material.displacement_method=DISPLACEMENT)",
+  "max_height_mm": 6.0,
+  "midlevel": 0.0,
+  "edge_guard_cm": 1.0,
+  "subdivision": "SIMPLE, adaptive",
+  "adaptive_pixel_size": 1.0,
+  "scene_dicing_rate": 1.0,
+  "feature_set": "n/a in Blender 5.3 (adaptive subdivision is a modifier option)",
+  "shingle": {
+   "strip_in": [
+    39.375,
+    13.25
+   ],
+   "exposure_in": 5.625,
+   "tab_in": 13.125,
+   "starter_course": true,
+   "stagger": "random per course"
+  },
+  "not_modelled": "ridge/hip cap shingles, drip edge geometry, closed-cut valley detail, pipe boots (no positions given)",
+  "facets": [
+   {
+    "facet": 0,
+    "area_m2": 92.03246197104454,
+    "pitch_in12": 5.950210440359309
+   },
+   {
+    "facet": 1,
+    "area_m2": 59.233198165893555,
+    "pitch_in12": 5.950210440359308
+   },
+   {
+    "facet": 2,
+    "area_m2": 37.79671669006348,
+    "pitch_in12": 5.891140046887671
+   },
+   {
+    "facet": 3,
+    "area_m2": 17.81200361251831,
+    "pitch_in12": 5.891140039659374
+   },
+   {
+    "facet": 4,
+    "area_m2": 12.62248408794403,
+    "pitch_in12": 5.950211232091859
+   },
+   {
+    "facet": 5,
+    "area_m2": 2.355686865746975,
+    "pitch_in12": 5.891139648487972
+   }
+  ],
+  "original_roof_meshes_hidden_from_render": [
+   "Roof F1",
+   "Roof F2",
+   "Roof F3",
+   "Roof F4",
+   "Roof F5"
+  ]
+ },
+ "images": [
+  {
+   "image": "hero_street.png",
+   "seconds": 5.22,
+   "gpu_memory_peak_mb": 6518.0,
+   "tier": "beauty",
+   "blender": "5.3.0",
+   "engine": "CYCLES",
+   "device": "GPU",
+   "compute_device_type": "OPTIX",
+   "devices": [
+    {
+     "type": "CUDA",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": false
+    },
+    {
+     "type": "CPU",
+     "name": "AMD EPYC 9B45",
+     "use": false
+    },
+    {
+     "type": "OPTIX",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": true
+    }
+   ],
+   "gpu_devices_active": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+   ],
+   "cpu_devices_active": [],
+   "use_persistent_data": true,
+   "use_auto_tile": false,
+   "resolution": [
+    3840,
+    2160
+   ],
+   "resolution_percentage": 100,
+   "use_adaptive_sampling": true,
+   "adaptive_threshold": 0.01,
+   "samples": 1024,
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+   "denoising_use_gpu": true,
+   "denoising_prefilter": "ACCURATE",
+   "compositor_device": "GPU",
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "file_format": "PNG",
+   "color_depth": "16",
+   "color_mode": "RGBA",
+   "exr_codec": null,
+   "preview_samples": 128,
+   "use_preview_denoising": true,
+   "filepath": "/workspace/rl/out/rj-9028a5/render/stills/hero_street.part.png",
+   "profile": "rtx6000/1",
+   "dicing_rate": 1.0,
+   "final_denoise": {
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_use_gpu": true
+   }
+  },
+  {
+   "image": "aerial_34.png",
+   "seconds": 5.8,
+   "gpu_memory_peak_mb": 6326.0,
+   "tier": "beauty",
+   "blender": "5.3.0",
+   "engine": "CYCLES",
+   "device": "GPU",
+   "compute_device_type": "OPTIX",
+   "devices": [
+    {
+     "type": "CUDA",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": false
+    },
+    {
+     "type": "CPU",
+     "name": "AMD EPYC 9B45",
+     "use": false
+    },
+    {
+     "type": "OPTIX",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": true
+    }
+   ],
+   "gpu_devices_active": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+   ],
+   "cpu_devices_active": [],
+   "use_persistent_data": true,
+   "use_auto_tile": false,
+   "resolution": [
+    3840,
+    2160
+   ],
+   "resolution_percentage": 100,
+   "use_adaptive_sampling": true,
+   "adaptive_threshold": 0.01,
+   "samples": 1024,
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+   "denoising_use_gpu": true,
+   "denoising_prefilter": "ACCURATE",
+   "compositor_device": "GPU",
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "file_format": "PNG",
+   "color_depth": "16",
+   "color_mode": "RGBA",
+   "exr_codec": null,
+   "preview_samples": 128,
+   "use_preview_denoising": true,
+   "filepath": "/workspace/rl/out/rj-9028a5/render/stills/aerial_34.part.png",
+   "profile": "rtx6000/1",
+   "dicing_rate": 1.0,
+   "final_denoise": {
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_use_gpu": true
+   }
+  },
+  {
+   "image": "top_down.png",
+   "seconds": 6.15,
+   "gpu_memory_peak_mb": 6764.0,
+   "tier": "beauty",
+   "blender": "5.3.0",
+   "engine": "CYCLES",
+   "device": "GPU",
+   "compute_device_type": "OPTIX",
+   "devices": [
+    {
+     "type": "CUDA",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": false
+    },
+    {
+     "type": "CPU",
+     "name": "AMD EPYC 9B45",
+     "use": false
+    },
+    {
+     "type": "OPTIX",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": true
+    }
+   ],
+   "gpu_devices_active": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+   ],
+   "cpu_devices_active": [],
+   "use_persistent_data": true,
+   "use_auto_tile": false,
+   "resolution": [
+    3840,
+    2160
+   ],
+   "resolution_percentage": 100,
+   "use_adaptive_sampling": true,
+   "adaptive_threshold": 0.01,
+   "samples": 1024,
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+   "denoising_use_gpu": true,
+   "denoising_prefilter": "ACCURATE",
+   "compositor_device": "GPU",
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "file_format": "PNG",
+   "color_depth": "16",
+   "color_mode": "RGBA",
+   "exr_codec": null,
+   "preview_samples": 128,
+   "use_preview_denoising": true,
+   "filepath": "/workspace/rl/out/rj-9028a5/render/stills/top_down.part.png",
+   "profile": "rtx6000/1",
+   "dicing_rate": 1.0,
+   "final_denoise": {
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_use_gpu": true
+   }
+  }
+ ],
+ "argv": [
+  "/workspace/rl/in/rj-e72a46/bundle/models/m1/model_site.blend",
+  "/workspace/rl/out/rj-9028a5/render",
+  "--job",
+  "/workspace/rl/in/rj-e72a46/bundle/models/m1/render_job.json",
+  "--device",
+  "gpu",
+  "--only",
+  "stills"
+ ],
+ "note": {
+  "profile": "render_rtx6000.py rtx6000/1, beauty tier, unedited",
+  "check_passes": "J2 flat-colour passes and the J4 synthetic sensor are measurement checks, not beauty renders: the profile does not apply"
+ },
+ "static": {
+  "blender": "5.3.0",
+  "engine": "CYCLES",
+  "device": "GPU",
+  "compute_device_type": "OPTIX",
+  "devices": [
+   {
+    "type": "CUDA",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "use": false
+   },
+   {
+    "type": "CPU",
+    "name": "AMD EPYC 9B45",
+    "use": false
+   },
+   {
+    "type": "OPTIX",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "use": true
+   }
+  ],
+  "gpu_devices_active": [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ],
+  "cpu_devices_active": [],
+  "use_persistent_data": true,
+  "use_auto_tile": false,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "resolution_percentage": 100,
+  "use_adaptive_sampling": true,
+  "adaptive_threshold": 0.01,
+  "samples": 1024,
+  "use_denoising": true,
+  "denoiser": "OPENIMAGEDENOISE",
+  "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+  "denoising_use_gpu": true,
+  "denoising_prefilter": "ACCURATE",
+  "compositor_device": "GPU",
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "file_format": "PNG",
+  "color_depth": "16",
+  "color_mode": "RGBA",
+  "exr_codec": null,
+  "preview_samples": 128,
+  "use_preview_denoising": true,
+  "filepath": "/tmp/",
+  "profile": "rtx6000/1",
+  "dicing_rate": 1.0,
+  "final_denoise": {
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_use_gpu": true
+  }
+ }
+}

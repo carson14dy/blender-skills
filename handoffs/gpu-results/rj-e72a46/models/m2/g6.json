@@ -1,0 +1,192 @@
+{
+ "variant": "m2",
+ "ok": true,
+ "tolerance_pct": {
+  "area": 0.5,
+  "pitch": 0.5
+ },
+ "checks": [
+  {
+   "name": "facets_equal_measure_mesh",
+   "ok": true,
+   "warn": false,
+   "ours": 4,
+   "measure_mesh": 4
+  },
+  {
+   "name": "total_area_vs_roof_json",
+   "ok": true,
+   "warn": false,
+   "expected_m2": 247.92,
+   "measured_m2": 247.91552591323853,
+   "error_pct": -0.001804649387488748
+  },
+  {
+   "name": "plane_0_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.8229610410653887,
+   "expected_in12": 3.82,
+   "error_pct": 0.07751416401541515,
+   "azimuth_measured": 13.441518399315441,
+   "azimuth_expected": 13.4
+  },
+  {
+   "name": "plane_0_area",
+   "ok": true,
+   "warn": false,
+   "measured_m2": 94.1013855934143,
+   "expected_m2": 94.1,
+   "error_pct": 0.0014724690906613444
+  },
+  {
+   "name": "plane_1_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.8226954423225825,
+   "expected_in12": 3.82,
+   "error_pct": 0.07056131734509621,
+   "azimuth_measured": 193.40346868595458,
+   "azimuth_expected": 193.4
+  },
+  {
+   "name": "plane_1_area",
+   "ok": true,
+   "warn": false,
+   "measured_m2": 69.59738004207611,
+   "expected_m2": 69.6,
+   "error_pct": 0.003764307361901546
+  },
+  {
+   "name": "plane_2_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.988353467135328,
+   "expected_in12": 3.99,
+   "error_pct": 0.04126648783640158,
+   "azimuth_measured": 100.24476882935642,
+   "azimuth_expected": 100.2
+  },
+  {
+   "name": "plane_2_area",
+   "ok": true,
+   "warn": false,
+   "measured_m2": 45.771538853645325,
+   "expected_m2": 45.77,
+   "error_pct": 0.0033621447352448776
+  },
+  {
+   "name": "plane_3_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.51700293295216,
+   "expected_in12": 3.52,
+   "error_pct": 0.08514395022272338,
+   "azimuth_measured": 283.1423240077552,
+   "azimuth_expected": 283.1
+  },
+  {
+   "name": "plane_3_area",
+   "ok": true,
+   "warn": false,
+   "measured_m2": 38.44522142410278,
+   "expected_m2": 38.45,
+   "error_pct": 0.012428025740493209
+  },
+  {
+   "name": "roofjson_vertices_on_mesh",
+   "ok": true,
+   "warn": false,
+   "worst_m": 0.0007810169439645827,
+   "note": "roof.json vertex minus frame shift vs nearest mesh vertex"
+  }
+ ],
+ "measure_mesh": {
+  "roof_area_m2": 247.91552591323853,
+  "roof_area_ft2": 2668.5405076989778,
+  "clutter_m2": 0,
+  "edges_m": {
+   "rake": 34.38403522968292,
+   "eave": 46.17727720737457,
+   "ridge": 25.616350173950195,
+   "valley": 6.197192192077637
+  },
+  "facets": [
+   {
+    "area_m2": 94.1013855934143,
+    "pitch_in12": 3.8229610410653887,
+    "azimuth": 13.441518399315441
+   },
+   {
+    "area_m2": 69.59738004207611,
+    "pitch_in12": 3.8226954423225825,
+    "azimuth": 193.40346868595458
+   },
+   {
+    "area_m2": 38.44522142410278,
+    "pitch_in12": 3.51700293295216,
+    "azimuth": 283.1423240077552
+   },
+   {
+    "area_m2": 45.771538853645325,
+    "pitch_in12": 3.988353467135328,
+    "azimuth": 100.24476882935642
+   }
+  ]
+ },
+ "ours": {
+  "roof_area_m2": 247.91552591323853,
+  "edges_m": {
+   "eave": 44.42030632570995,
+   "rake": 33.20753371749866,
+   "ridge": 26.49333093980944,
+   "valley": 6.197191774845123,
+   "flashing": 1.1765017662229627
+  },
+  "facets": [
+   {
+    "id": 0,
+    "area_m2": 94.1013855934143,
+    "pitch_in12": 3.8229610410653887,
+    "azimuth": 13.441518399315441
+   },
+   {
+    "id": 1,
+    "area_m2": 69.59738004207611,
+    "pitch_in12": 3.8226954423225825,
+    "azimuth": 193.40346868595458
+   },
+   {
+    "id": 2,
+    "area_m2": 38.44522142410278,
+    "pitch_in12": 3.51700293295216,
+    "azimuth": 283.1423240077552
+   },
+   {
+    "id": 3,
+    "area_m2": 45.771538853645325,
+    "pitch_in12": 3.988353467135328,
+    "azimuth": 100.24476882935642
+   }
+  ]
+ },
+ "lines_vs_detail": {
+  "ridge": {
+   "detail_m": 26.493,
+   "ours_m": 26.49333093980944
+  },
+  "valley": {
+   "detail_m": 6.197,
+   "ours_m": 6.197191774845123
+  },
+  "eave": {
+   "detail_m": 44.369,
+   "ours_m": 44.42030632570995
+  },
+  "rake": {
+   "detail_m": 33.208,
+   "ours_m": 33.20753371749866
+  }
+ },
+ "ground_z": 0.0
+}

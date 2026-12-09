@@ -1,0 +1,45 @@
+00:00.305  blend            | Read blend: "/workspace/rl/in/rj-e72a46/bundle/models/m2/model_site.blend"
+00:00.373  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+/workspace/rl/in/rj-e72a46/bundle/kit/check_passes.py:113: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+check_passes: device GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition
+/workspace/rl/in/rj-e72a46/bundle/kit/check_passes.py:66: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:00.679  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_top_aerial.png'
+00:00.758  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_top_aerial.exr'
+check_passes: top_aerial 345x345 0.43s (5 colours)
+00:00.875  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_N.png'
+00:01.683  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_N.exr'
+check_passes: elev_N 1939x688 0.95s (3 colours)
+00:01.806  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_S.png'
+00:02.578  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_S.exr'
+check_passes: elev_S 1939x688 0.9s (4 colours)
+00:02.703  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_E.png'
+00:03.511  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_E.exr'
+check_passes: elev_E 2019x688 0.93s (4 colours)
+00:03.634  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_W.png'
+00:04.436  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_W.exr'
+check_passes: elev_W 2019x688 0.92s (4 colours)
+00:04.563  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_R103.png'
+00:05.486  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_R103.exr'
+check_passes: elev_R103 2349x688 1.05s (4 colours)
+00:05.618  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_R283.png'
+00:06.541  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_R283.exr'
+check_passes: elev_R283 2349x688 1.05s (3 colours)
+00:06.668  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_R013.png'
+00:07.569  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_R013.exr'
+check_passes: elev_R013 2282x688 1.03s (4 colours)
+00:07.700  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_R193.png'
+00:08.557  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_R193.exr'
+check_passes: elev_R193 2282x688 1.0s (3 colours)
+00:08.695  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_R010.png'
+00:09.565  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_R010.exr'
+check_passes: elev_R010 2215x688 1.0s (3 colours)
+00:09.694  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_elev_R190.png'
+00:10.580  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/depth_elev_R190.exr'
+check_passes: elev_R190 2215x688 1.02s (3 colours)
+00:10.691  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_studio.png'
+check_passes: studio 908x800 0.46s (6 colours)
+00:11.163  render           | Saved: '/workspace/rl/out/rj-e72a46/j2/m2/id_studio_wide.png'
+check_passes: studio_wide 1280x800 0.57s (6 colours)
+check_passes: done 13 cameras in 11.32s on GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition

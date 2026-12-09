@@ -1,0 +1,93 @@
+{
+ "schema": "render_job/1",
+ "id": "rj-3ec892",
+ "front_az": 180.0,
+ "front_az_source": "house record (front side)",
+ "bbox": {
+  "walls": [
+   [
+    -10.113480567932129,
+    -10.615628242492676,
+    0.0
+   ],
+   [
+    10.113482475280762,
+    10.615631103515625,
+    4.5930962562561035
+   ]
+  ],
+  "roof": [
+   [
+    -10.113480567932129,
+    -10.615628242492676,
+    2.5686120986938477
+   ],
+   [
+    10.113480567932129,
+    10.615628242492676,
+    4.5930962562561035
+   ]
+  ],
+  "house": [
+   [
+    -10.113480567932129,
+    -10.615628242492676,
+    0.0
+   ],
+   [
+    10.113482475280762,
+    10.615631103515625,
+    4.5930962562561035
+   ]
+  ]
+ },
+ "ground_z": 0.0,
+ "stills": {
+  "size": [
+   3840,
+   2160
+  ],
+  "samples": 1024,
+  "hero_swing_deg": 18.0,
+  "hero_hfov_deg": 58.0,
+  "aerial_swing_deg": 38.0,
+  "aerial_elev_deg": 34.0,
+  "aerial_hfov_deg": 42.0,
+  "top_margin": 1.45,
+  "fill": 0.78
+ },
+ "turntable": {
+  "frames": 240,
+  "fps": 24,
+  "size": [
+   3840,
+   2160
+  ],
+  "samples": 1024,
+  "elev_deg": 22.0,
+  "hfov_deg": 42.0,
+  "fill": 0.8
+ },
+ "train": {
+  "long_side": 1440,
+  "aspect": 1.5,
+  "samples": 1024,
+  "hfov_deg": 62.0,
+  "n_ground": 48,
+  "n_orbit": 72,
+  "orbit_elev_deg": [
+   28.0,
+   55.0
+  ],
+  "n_nadir": 60,
+  "n_holdout": 20,
+  "fill": 0.8,
+  "nadir_overlap": 0.7
+ },
+ "sun": {
+  "az_offset_deg": 35.0,
+  "el_deg": 45.0,
+  "energy": 3.5
+ },
+ "note": "Rendered from the measured model. Cameras are derived from the bbox and front_az by scripts/blender/render_demo.py; the blend is the source of truth for geometry. Constant neutral sun."
+}

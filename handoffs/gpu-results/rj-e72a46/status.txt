@@ -1,0 +1,112 @@
+2026-12-09T20:21:09Z +1s job start id=rj-e72a46 dry_run=0 device=gpu office_only=0 upload_only=0 pid=2422
+2026-12-09T20:21:09Z +1s bundle start
+2026-12-09T20:21:09Z +1s bundle ok https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-e72a46.zip
+2026-12-09T20:21:09Z +1s bundle pinned Blender-Suite scripts: all match
+2026-12-09T20:21:09Z +1s gpu_smoke start (Blender 5.3.0 CLI + test_rtx6000 --gpu)
+2026-12-09T20:21:43Z +35s gpu_smoke progress 662 files 1490770 KB
+2026-12-09T20:22:10Z +62s gpu_smoke ok: 12 checks PASS; Blender 5.3.0; NVIDIA RTX PRO 6000 Blackwell Server Edition
+2026-12-09T20:22:10Z +62s env start
+2026-12-09T20:22:13Z +65s env progress 664 files 1490911 KB
+2026-12-09T20:23:27Z +139s env ok (bpy 5.3.0)
+2026-12-09T20:23:27Z +139s j1_m1 start (main; rtx6000/1 beauty tier, OptiX only, displaced roof)
+2026-12-09T20:23:43Z +155s j1_m1 progress 672 files 1501110 KB
+2026-12-09T20:23:53Z +165s j1_m1 stills done: 5.72 s per still; turntable estimate 240 x 5.72 x 1.1 = 25 min against 1474 s left of the J1+J2 budget
+2026-12-09T20:23:53Z +165s j1_m1 tt_skipped estimate_min=25 est_credits=41 (240 frames at the full profile do not fit; frames and quality are not lowered)
+2026-12-09T20:23:53Z +165s j1_m1 ok; settings check PASS (PASS {"images": 3, "gpu_memory_peak_mb_max": 6764.0, "seconds_mean": 5.72})
+2026-12-09T20:23:53Z +165s crops_m1 start
+2026-12-09T20:24:14Z +186s crops_m1 progress 698 files 1703732 KB
+2026-12-09T20:24:24Z +196s crops_m1 ok (eave + valley close-ups)
+2026-12-09T20:24:24Z +196s j2_m1 start (UNDISPLACED mesh, flat emission, 1 sample, no denoiser)
+2026-12-09T20:24:38Z +210s j2_m1 ok check_passes: device GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition
+2026-12-09T20:24:44Z +216s j2_m1 progress 800 files 1798291 KB
+2026-12-09T20:24:45Z +217s j2_m1 displacement silhouette check PASS (displacement_check: PASS {"elev_N": 1, "elev_S": 1, "elev_E": 1, "elev_W": 1})
+2026-12-09T20:24:45Z +217s j2_m2 start (UNDISPLACED mesh, flat emission, 1 sample, no denoiser)
+2026-12-09T20:24:57Z +229s j2_m2 ok check_passes: device GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition
+2026-12-09T20:24:57Z +229s j2_m3 start (UNDISPLACED mesh, flat emission, 1 sample, no denoiser)
+2026-12-09T20:25:10Z +242s j2_m3 ok check_passes: device GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition
+2026-12-09T20:25:10Z +242s j12 main: J1+J2 done in 103s (budget 1500s) j1_failed: none j2_failed: none skipped: none
+2026-12-09T20:25:10Z +242s j4 start budget 600s houses 0..23 in chunks of 4, 2 at a time, 128 samples, DSM variants mean,max,tin (Worker P's j4_synthetic_sensor.py, unmodified)
+2026-12-09T20:25:10Z +242s j4_0 start houses 0..3
+2026-12-09T20:25:10Z +242s j4_4 start houses 4..7
+2026-12-09T20:25:14Z +246s j4_4 progress 1070 files 1808659 KB
+2026-12-09T20:25:44Z +276s j4_4 progress 1142 files 1811759 KB
+2026-12-09T20:25:46Z +278s j4_4 ok (4 houses from 4)
+2026-12-09T20:25:46Z +278s j4_0 ok (4 houses from 0)
+2026-12-09T20:25:46Z +278s j4_8 start houses 8..11
+2026-12-09T20:25:46Z +278s j4_12 start houses 12..15
+2026-12-09T20:26:02Z +294s j4_8 ok (4 houses from 8)
+2026-12-09T20:26:02Z +294s j4_16 start houses 16..19
+2026-12-09T20:26:04Z +296s j4_12 ok (4 houses from 12)
+2026-12-09T20:26:04Z +296s j4_20 start houses 20..23
+2026-12-09T20:26:14Z +306s j4_20 progress 1334 files 1820010 KB
+2026-12-09T20:26:16Z +308s j4_20 ok (4 houses from 20)
+2026-12-09T20:26:16Z +308s j4_16 ok (4 houses from 16)
+2026-12-09T20:26:18Z +310s j4 done chunks ok: 4 0 8 12 20 16 failed: none; houses written: 24
+2026-12-09T20:26:18Z +310s j3 start budget 2700s (cap 4500s - used - reserve 300s) seeds 1 2 3 4 5 6 7 8 9 10 11 12  samples 64 (dataset tier: their own), profile threshold 0.01, par 2
+2026-12-09T20:26:18Z +310s seed_1 start
+2026-12-09T20:26:18Z +310s seed_2 start
+2026-12-09T20:26:44Z +336s seed_2 progress 1456 files 1948593 KB
+2026-12-09T20:27:14Z +366s seed_2 progress 1551 files 2096932 KB
+2026-12-09T20:27:44Z +396s seed_2 progress 1634 files 2237320 KB
+2026-12-09T20:28:14Z +426s seed_2 progress 1726 files 2389888 KB
+2026-12-09T20:28:44Z +456s seed_2 progress 1818 files 2528769 KB
+2026-12-09T20:29:14Z +486s seed_2 progress 1900 files 2665413 KB
+2026-12-09T20:29:45Z +517s seed_2 progress 1980 files 2786659 KB
+2026-12-09T20:29:53Z +525s seed_2 ok 213s (house_002: gable 20.84 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:29:53Z +525s seed_3 start
+2026-12-09T20:29:59Z +531s seed_1 ok 219s (house_001: gable 29.80 sq, 160 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:29:59Z +531s seed_4 start
+2026-12-09T20:30:15Z +547s seed_4 progress 2106 files 2912558 KB
+2026-12-09T20:30:45Z +577s seed_4 progress 2214 files 3076450 KB
+2026-12-09T20:31:15Z +607s seed_4 progress 2306 files 3236911 KB
+2026-12-09T20:31:45Z +637s seed_4 progress 2400 files 3402052 KB
+2026-12-09T20:32:15Z +667s seed_4 progress 2488 files 3531459 KB
+2026-12-09T20:32:45Z +697s seed_4 progress 2581 files 3671399 KB
+2026-12-09T20:33:08Z +720s seed_3 ok 195s (house_003: gable 18.07 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:33:08Z +720s seed_5 start
+2026-12-09T20:33:15Z +727s seed_5 progress 2686 files 3803654 KB
+2026-12-09T20:33:18Z +730s seed_4 ok 198s (house_004: gable 17.28 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:33:18Z +730s seed_6 start
+2026-12-09T20:33:45Z +757s seed_6 progress 2800 files 3959358 KB
+2026-12-09T20:34:16Z +788s seed_6 progress 2897 files 4114318 KB
+2026-12-09T20:34:46Z +818s seed_6 progress 2990 files 4269662 KB
+2026-12-09T20:35:16Z +848s seed_6 progress 3086 files 4432716 KB
+2026-12-09T20:35:46Z +878s seed_6 progress 3170 files 4573705 KB
+2026-12-09T20:36:16Z +908s seed_6 progress 3255 files 4696367 KB
+2026-12-09T20:36:34Z +926s seed_6 ok 195s (house_006: gable 26.67 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:36:34Z +926s seed_7 start
+2026-12-09T20:36:36Z +928s seed_5 ok 208s (house_005: gable 17.84 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:36:36Z +928s seed_8 start
+2026-12-09T20:36:46Z +938s seed_8 progress 3376 files 4824657 KB
+2026-12-09T20:37:16Z +968s seed_8 progress 3467 files 4974997 KB
+2026-12-09T20:37:47Z +999s seed_8 progress 3562 files 5134657 KB
+2026-12-09T20:38:17Z +1029s seed_8 progress 3655 files 5282601 KB
+2026-12-09T20:38:47Z +1059s seed_8 progress 3745 files 5421130 KB
+2026-12-09T20:39:17Z +1089s seed_8 progress 3836 files 5564007 KB
+2026-12-09T20:39:47Z +1119s seed_8 progress 3920 files 5704341 KB
+2026-12-09T20:40:03Z +1135s seed_7 ok 209s (house_007: gable 19.24 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:40:03Z +1135s seed_9 start
+2026-12-09T20:40:13Z +1145s seed_8 ok 217s (house_008: gable 34.86 sq, 160 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:40:13Z +1145s seed_10 start
+2026-12-09T20:40:17Z +1149s seed_10 progress 4039 files 5816733 KB
+2026-12-09T20:40:48Z +1180s seed_10 progress 4146 files 5990575 KB
+2026-12-09T20:41:18Z +1210s seed_10 progress 4245 files 6158424 KB
+2026-12-09T20:41:48Z +1240s seed_10 progress 4332 files 6289411 KB
+2026-12-09T20:42:18Z +1270s seed_10 progress 4421 files 6442074 KB
+2026-12-09T20:42:48Z +1300s seed_10 progress 4508 files 6577148 KB
+2026-12-09T20:43:19Z +1331s seed_10 progress 4594 files 6704961 KB
+2026-12-09T20:43:30Z +1342s seed_9 ok 205s (house_009: gable 16.55 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:43:30Z +1342s seed_11 start
+2026-12-09T20:43:32Z +1344s seed_10 ok 198s (house_010: gable 14.28 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:43:32Z +1344s seed_12 start
+2026-12-09T20:43:49Z +1361s seed_12 progress 4724 files 6844279 KB
+2026-12-09T20:44:19Z +1391s seed_12 progress 4824 files 6994275 KB
+2026-12-09T20:44:49Z +1421s seed_12 progress 4919 files 7147172 KB
+2026-12-09T20:45:19Z +1451s seed_12 progress 5004 files 7299199 KB
+2026-12-09T20:45:50Z +1482s seed_12 progress 5090 files 7437540 KB
+2026-12-09T20:46:20Z +1512s seed_12 progress 5181 files 7593137 KB
+2026-12-09T20:46:50Z +1542s seed_12 progress 5264 files 7715128 KB
+2026-12-09T20:46:55Z +1547s seed_11 ok 203s (house_011: gable 21.78 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:46:57Z +1549s seed_12 ok 203s (house_012: gable 29.26 sq, 152 cameras, answer key cross-check: agree (|diff| <= 1e-6 relative); render device: OPTIX)
+2026-12-09T20:46:59Z +1551s j3 done seeds ok: 2 1 3 4 6 5 7 8 9 10 11 12 failed: none in 1241s
+2026-12-09T20:46:59Z +1551s results start
