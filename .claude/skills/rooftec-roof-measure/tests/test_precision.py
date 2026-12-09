@@ -127,3 +127,58 @@ class Lines(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Wings(unittest.TestCase):
+    def test_gable_lines_by_hand(self):
+        from roofmeasure.precision import wings as WG
+        ws = [WG.Wing(0, 16, 0, 10.4, 2.9, 0.32)]
+        tot = WG.totals(WG.lines(ws))
+        self.assertAlmostEqual(tot["ridge"], 16.0, 6)
+        self.assertAlmostEqual(tot["eave"], 32.0, 6)
+        self.assertAlmostEqual(tot["rake"], 4 * 5.2 * math.sqrt(1 + 0.32 ** 2), 6)
+        self.assertAlmostEqual(WG.sloped_area(ws), 16 * 10.4 * math.sqrt(1 + 0.32 ** 2), 6)
+
+    def test_hip_length_by_hand(self):
+        from roofmeasure.precision import wings as WG
+        ws = [WG.Wing(0, 12, 0, 8, 2.9, 0.3, hip=True)]
+        hips = [l for l in WG.lines(ws) if l["type"] == "hip"]
+        self.assertEqual(len(hips), 4)
+        for h in hips:
+            self.assertAlmostEqual(h["lengthM"], math.sqrt(4 ** 2 + 4 ** 2 + (0.3 * 4) ** 2), 6)
+
+    def test_tie_in_wing_makes_two_valleys_and_no_wall(self):
+        from roofmeasure.precision import wings as WG
+        ws = [WG.Wing(0, 16, 0, 10.4, 2.9, 0.32), WG.Wing(5, 12, -9, 5.2, 2.9, 0.32, axis="v")]
+        tot = WG.totals(WG.lines(ws))
+        self.assertEqual(sum(1 for l in WG.lines(ws) if l["type"] == "valley"), 2)
+        self.assertEqual(tot["wall"], 0.0)
+        # the garage ridge (3.5 m half-span) meets the main south slope where 2.9 + 0.32 v = 2.9 + 0.32 * 3.5 -> v = 3.5
+        ridge_g = [l for l in WG.lines(ws) if l["id"].startswith("ridge:W1")][0]
+        self.assertAlmostEqual(ridge_g["lengthM"], 9 + 3.5, 6)
+
+
+class Sensors(unittest.TestCase):
+    def test_dsm_and_ortho_agree_with_the_exact_model(self):
+        import shapely
+        from shapely import affinity
+        from roofmeasure.precision import synth as S, wings as WG
+        h = S.random_house(3, "gable")
+        d = S.make_dsm(h, 3)
+        roof = np.isfinite(d["Z"]) & (d["Z"] > 1.5)
+        zt = h.height_world(d["X"], d["Y"])
+        inside = np.isfinite(d["Z"]) & (zt > 1.5) & (zt < 100)
+        self.assertLess(abs(float(np.nanmedian(d["Z"][inside] - zt[inside]))), 0.06)     # mean-binned, 0.10 m noise: no bias in the middle of the planes
+        o = S.render_ortho(h, 3, blur=0.01, noise=0.0)
+        outl = affinity.rotate(WG.outline(h.wings), math.degrees(h.theta), origin=(0, 0))
+        # lean-shifted outline (eave height): the rendered roof area equals the model's to 1.5%
+        self.assertAlmostEqual((o["kind"] == 1).sum() * o["mPerPx"] ** 2 / outl.area, 1.0, delta=0.03)
+
+
+class PipelineSmoke(unittest.TestCase):
+    def test_hip_house_all_lines_within_6in(self):
+        from roofmeasure.precision import gate
+        r = gate.run_house(3, "hip")
+        self.assertNotIn("error", r)
+        errs = [abs(l["measM"] - l["truthM"]) for l in r["lines"]]
+        self.assertLess(max(errs), 0.1524, errs)

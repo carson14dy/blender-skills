@@ -1,0 +1,76 @@
+"""One call from sensors to roof lines: `measure(init_wings, theta0, fixed, dsm, ortho_img, ...)`."""
+import math
+
+import numpy as np
+
+from . import edgefit as E
+from . import fit as F
+from . import wings as WG
+
+
+def _run_passes(model0, wings0, theta0, L, R, dsm, ortho, sigma_sys_m, sigma_dsm, schedule, diag=None):
+    """The edge-fit / joint-fit loop from a starting lean and offset. Returns the last Fit (or None when nothing could be fitted)."""
+    model = F.Model(wings0, theta0, fixed=model0.fixed, centre=model0.centre)
+    p = model.p0.copy()
+    p[1:3], p[3:5] = L, R
+    model.p0 = p
+    prior = (np.array(L, float), 0.25, np.array(R, float), 1.2)
+    fitobj = None
+    for it, band in enumerate(schedule):
+        theta, L_, R_, kappa, ws = model.unpack(model.p0 if fitobj is None else fitobj.p)
+        edges = F.outer_edges(ws, theta, L_, R_, kappa=kappa, centre=model.centre)
+        recs = F.fit_edges(ortho, edges, band_m=band)
+        obs = {}
+        for e in edges:
+            r = recs.get(e["id"])
+            if r is None:
+                continue
+            r["obs"] = F.line_obs(ortho, e, r, sigma_sys_m)
+            obs[e["id"]] = (e, r)
+        if len(obs) < 3:
+            return None
+        mask = F.exclusion_mask(dsm, ws, theta)
+        base = model
+        if fitobj is not None:
+            base = F.Model(ws, theta, L_, R_, fixed=model.fixed, kappa=kappa, centre=model.centre)
+            base.p0 = fitobj.p.copy()
+        fitobj = F.Fit(base, dsm, ortho, obs, sigma_dsm=sigma_dsm, sigma_sys_m=sigma_sys_m, cell_mask=mask, prior=prior)
+        fitobj.solve()
+        fitobj.n_obs, fitobj.n_pred = len(obs), len(edges)
+        if diag is not None:
+            diag["pass%d" % it] = {"band": band, "edgesFitted": len(obs), "edgesPredicted": len(edges), "cells": int(mask.sum()), "cost": float(fitobj.sol.cost)}
+        model = base
+    return fitobj
+
+
+def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_dsm=F.DSM_SIGMA, register_args=None, log=None, passes=4,
+            lean_prior=None):
+    """wings0: initial Wing list (the hand-built / footprint model); fixed: set of (wing, param) held at their start value;
+    ortho: fit.Ortho. Returns dict(fit, lines, sigma, plan, planSigma, chi2, L, R, diag)."""
+    log = log or (lambda *a: None)
+    centre = np.mean([[0.5 * (w.u0 + w.u1), 0.5 * (w.v0 + w.v1)] for w in wings0], axis=0)
+    cw = np.array(F.to_world(theta0, centre[0], centre[1]))
+    model = F.Model(wings0, theta0, fixed=fixed, centre=cw)
+    theta, L0, R0, kappa, ws = model.unpack(model.p0)
+    cands = F.register_facets(ws, theta, ortho, **(register_args or {}))
+    log("register candidates:", [(c[0].round(3).tolist(), c[1].round(2).tolist(), round(c[2], 2)) for c in cands])
+    diag = {"candidates": [{"L": c[0].tolist(), "R": c[1].tolist(), "z": c[2]} for c in cands]}
+    best = None
+    for ci, (Lc, Rc, zc) in enumerate(cands):
+        res = _run_passes(model, wings0, theta0, Lc, Rc, dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6], diag=None)
+        if res is None:
+            continue
+        cost = float(res.sol.cost) + 25.0 * (res.n_pred - res.n_obs)      # a candidate that loses edges does not win by having fewer residuals
+        log("candidate", ci, "cost after 2 passes", round(cost, 1))
+        if best is None or cost < best[0]:
+            best = (cost, Lc, Rc)
+    if best is None:
+        raise RuntimeError("no registration candidate gave a fit")
+    diag["chosen"] = {"L": best[1].tolist(), "R": best[2].tolist(), "costAfter2": best[0]}
+    fitobj = _run_passes(model, wings0, theta0, best[1], best[2], dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6, 0.3, 0.2], diag=diag)
+    fitobj.covariance()
+    base, sig, plan, plan_sig = F.line_sigmas(fitobj)
+    theta, L, R, kappa, ws = fitobj.m.unpack(fitobj.p)
+    lns = {ln["id"]: ln for ln in WG.lines(ws)}
+    return {"fit": fitobj, "wings": ws, "theta": theta, "L": L, "R": R, "kappa": kappa, "lines": lns, "lengths": base, "sigma": sig, "plan": plan,
+            "planSigma": plan_sig, "chi2": fitobj.chi2, "diag": diag}

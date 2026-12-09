@@ -125,8 +125,86 @@ def _int_corr_factor(r, s, max_lag_px=60.0):
     return float(min(20.0, max(1.0, 1.0 + 2.0 * tot)))
 
 
+def _energy_search(g, p0, p1, th, c, t, n, s0, s1, band, polarity, step_along, step_o=0.25, prefer=None, kappa=0.12, k_dep=4.0, min_dep=5.0):
+    """The straight line along which the (signed) gradient energy summed over the whole segment is largest, found over every offset
+    and tilt in the band (a global search: one strong edge piece cannot win over a long weaker one). Returns the new (th, c)."""
+    ss = np.arange(s0, s1, step_along)
+    offs = np.arange(-band, band + 1e-9, step_o)
+    P = t[None, None, :] * ss[:, None, None] + n[None, None, :] * (c + offs)[None, :, None]
+    val = bilinear(g, P[..., 0], P[..., 1])
+    d = np.gradient(val, step_o, axis=1)
+    en = (np.maximum(d * polarity, 0.0) if polarity else np.abs(d)) ** 2
+    if prefer is not None:
+        # first departure from the roof: from the inside edge of the band outward, the first place the brightness leaves the roof's
+        # own level (reference = a strip 1 to 10 px further inside, robust mean and scatter) by k sigma and at least min_dep grey levels.
+        # Energy beyond it (+2 px) is dropped, so a stronger wall or shadow edge outside the roof edge cannot win.
+        ref_offs = np.arange(band + 1.0, band + 10.0, 1.0) * prefer
+        Pr = t[None, None, :] * ss[:, None, None] + n[None, None, :] * (c + ref_offs)[None, :, None]
+        ref = bilinear(g, Pr[..., 0], Pr[..., 1])
+        w = 15                                   # average along the edge so shingle texture averages out and a real step stands clear
+        kern = np.ones(w) / w
+        sm = lambda a: np.apply_along_axis(lambda col: np.convolve(np.pad(col, (w // 2, w // 2), mode="edge"), kern, mode="valid"), 0, a)
+        ref_s = sm(ref)
+        mu = np.median(ref_s, axis=1)
+        sd = max(1.4826 * float(np.median(np.abs(ref_s - mu[:, None]))), 0.8)
+        val_s = sm(val)
+        dev = np.abs(val_s - mu[:, None]) > np.maximum(k_dep * sd, min_dep)
+        order = range(len(offs) - 1, -1, -1) if prefer > 0 else range(len(offs))
+        mask = np.ones_like(en, dtype=bool)
+        for i in range(len(ss)):
+            run = 0
+            hit = None
+            for j in order:
+                if dev[i, j]:
+                    run += 1
+                    if run >= 3:
+                        hit = j
+                        break
+                else:
+                    run = 0
+            if hit is not None:
+                two = int(round(2.0 / step_o))
+                if prefer > 0:      # inside is at larger offsets; outside beyond (smaller o) the hit
+                    mask[i, :max(hit - two, 0)] = False
+                else:
+                    mask[i, min(hit + two, len(offs)):] = False
+        en = en * mask
+    # smooth across by ~1 px so sub-pixel offsets of the line still collect the ridge of energy
+    k = np.exp(-0.5 * (np.arange(-4, 5) * step_o / 0.8) ** 2)
+    k /= k.sum()
+    en = np.apply_along_axis(lambda r: np.convolve(r, k, mode="same"), 1, en)
+    smid = 0.5 * (ss[0] + ss[-1])
+    half = 0.5 * (ss[-1] - ss[0])
+    nb = 41
+    slopes = np.linspace(-1.6 * band / max(half, 1.0), 1.6 * band / max(half, 1.0), nb)
+    best = (-1.0, 0.0, 0.0)
+    ds = ss - smid
+    for b in slopes:
+        o_i = offs[None, :] + b * ds[:, None] * 0            # placeholder to keep shapes obvious
+        # candidate offsets a at the middle: the line is o = a + b ds; sample energy at that o for every s
+        idx_all = (offs[None, :] + b * ds[:, None] + band) / step_o        # (ns, na) fractional column index into en
+        ok = (idx_all >= 0) & (idx_all <= len(offs) - 1.001)
+        i0 = np.clip(np.floor(idx_all).astype(int), 0, len(offs) - 2)
+        fr = np.clip(idx_all - i0, 0, 1)
+        rows = np.arange(len(ss))[:, None]
+        v = en[rows, i0] * (1 - fr) + en[rows, i0 + 1] * fr
+        v = np.where(ok, v, 0.0)
+        tot = v.sum(axis=0)                                   # (na,)
+        if prefer is not None:
+            # the roof edge is the first strong edge met coming out of the roof: favour offsets toward the roof side
+            tot = tot * np.exp(kappa * offs * prefer)
+        j = int(np.argmax(tot))
+        if tot[j] > best[0]:
+            best = (float(tot[j]), float(offs[j]), float(b))
+    _, a, b = best
+    th_new = th + math.atan(b)
+    n2, t2 = _basis(th_new)
+    pm = t * smid + n * (c + a)
+    return th_new, float(n2 @ pm)
+
+
 def fit_line(gray, p0, p1, band=6.0, margin=12.0, polarity=0, blur=1.0, step_along=1.0, step_across=0.25,
-             min_grad_frac=0.25, prior_frac=0.5, passes=3, shrink=True, shift_fn=None, trim_px=0.0):
+             min_grad_frac=0.25, prior_frac=0.5, passes=3, shrink=True, max_drift=None, search=False, search_band=None, inward=None, inward_kappa=0.03, shift_fn=None, trim_px=0.0):
     """One straight edge from a rough segment p0 -> p1 (pixel coordinates, x right, y down).
 
     polarity: +1 take the strongest brightness increase along the normal (normal = direction rotated +90 degrees in the
@@ -140,6 +218,7 @@ def fit_line(gray, p0, p1, band=6.0, margin=12.0, polarity=0, blur=1.0, step_alo
     p0 = np.asarray(p0, float)
     p1 = np.asarray(p1, float)
     th, c = line_from_points(p0, p1)
+    c_seed, th_seed = c, th
     n, t = _basis(th)
     s0 = float(t @ p0) + margin
     s1 = float(t @ p1) - margin
@@ -147,6 +226,14 @@ def fit_line(gray, p0, p1, band=6.0, margin=12.0, polarity=0, blur=1.0, step_alo
         return None
     ss = np.arange(s0, s1, step_along)
     pts = None
+    if search:
+        th, c = _energy_search(g, p0, p1, th, c, t, n, s0, s1, band if search_band is None else search_band, polarity, step_along,
+                               prefer=None if inward is None else float(np.sign(np.asarray(inward, float) @ n)), kappa=inward_kappa)
+        n, t = _basis(th)
+        s0 = float(t @ p0) + margin
+        s1 = float(t @ p1) - margin
+        ss = np.arange(s0, s1, step_along)
+        band = min(band, 3.5)
     for it in range(passes):
         offs = np.arange(-band, band + 1e-9, step_across)
         # points on the current line: x(s, o) = t s + n (c + o)
@@ -198,6 +285,11 @@ def fit_line(gray, p0, p1, band=6.0, margin=12.0, polarity=0, blur=1.0, step_alo
         ss = np.arange(float(t @ p0) + margin, float(t @ p1) - margin, step_along)
         # re-seed: p0/p1 projections change slightly with the new t; keep the segment between the projected end points
     pts_xy, w, sx, ox, a, b, pk = pts
+    if max_drift is not None:
+        n_s, t_s = _basis(th_seed)
+        mid_pt = 0.5 * (p0 + p1)
+        if abs(float(n @ mid_pt) - c) > max_drift or abs(math.sin(th - th_seed)) * 0.5 * float(np.hypot(*(p1 - p0))) > max_drift:
+            return None
     # final residuals about the final line in its own frame
     n, t = _basis(th)
     s_all = pts_xy @ t
