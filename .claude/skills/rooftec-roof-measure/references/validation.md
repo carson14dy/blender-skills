@@ -115,3 +115,19 @@ A first run with lidar took 8 seconds for house 235245 and made 21 requests: 2 t
 4. The plan area. Lidar confirms the outline only to 4 in, which is 2.3 to 5.4% of the area depending on the house (see above). Whether the city line follows the shingle edge or the gutter lip is not known.
 5. The `lidar-surface` thresholds (10% of points 0.3 m off the surface, 25% at ground level) were set on 43 houses. Round 3 checked the tree calls against photos; a 0.3 m photo cannot show a dormer, so the "solid surface" calls rest on lidar alone.
 6. The reconcile thresholds were set on this benchmark and are not tuned against truth.
+
+## Wing-model lines (lane G)
+
+Scored with the plan's rule (each line within 3% or 2 ft of the truth, the larger). Full tables, per-offset rows and the Blender-Suite
+specs: `handoffs/roof-lines/README.md` and `handoffs/roof-lines/results/`.
+
+- Sioux Falls test house 200151 (city solid + lidar, `--wings`): ridge 67.4 (truth 66.1), valley 26.5 (28.4), hip 0 (0), eave 97.2
+  (100.0), rake 147.4 (150.5); all five within the limit, valley and eave marginally. Area unchanged.
+- Same house, 3-ft DSM, 16 grid offsets: hip 0 in 16 of 16 (desk 9.8 to 27.3 ft); ridge spread 21 to 8 ft; rake 71 to 30 ft; eave 13 to
+  7 ft. The valley is **not** accurate on this path (7 to 35 ft against 28.4, 0 of 16 within 2 ft): a 2-cell cross gable cannot be
+  resolved at 3 ft. Use lidar or a tape for the valley.
+- Blender-Suite virtual homes, seeds 1 to 12, lidar and DSM: 60 of 60 lines within the limit on each path.
+- 12 benchmark houses plus the test house: wings used on 7 where G3 passes; 4 fail G3 (175156 by 0.001 m) and 2 have no lidar cached.
+  Where wings differ from the city solid there is no independent truth; the difference is flagged, not asserted.
+- Missoula office 83288: ridge 92.5 +- 3.8, valley 29.2 +- 4.6, eave 137.5 +- 8.7, rake 131.8 +- 7.8, hip 0, against the desk's 90, 27,
+  125.6, 130.3. Two of six owner-fact checks differ (one valley at the garage, 4.3 ft of wall flashing) and are shown in `wings.checks`.

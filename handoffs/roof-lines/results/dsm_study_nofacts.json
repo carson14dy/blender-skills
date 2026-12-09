@@ -1,0 +1,902 @@
+{
+ "rows": [
+  {
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "cells": 183,
+   "desk": {
+    "ridge": 52.3,
+    "hip": 15.7,
+    "valley": 21.5,
+    "eave": 102.2,
+    "rake": 132.7
+   },
+   "deskAreaFt2": 2338.0,
+   "wings": {
+    "ridge": [
+     65.6,
+     5.6
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     17.9,
+     2.2
+    ],
+    "eave": [
+     96.8,
+     2.1
+    ],
+    "rake": [
+     135.1,
+     3.6
+    ]
+   },
+   "wingsAreaFt2": 2354.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.07,
+    "tolM": 0.2,
+    "outlierShare": 0.044,
+    "points": 183,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 2.5
+  },
+  {
+   "offset": [
+    0.0,
+    0.229
+   ],
+   "cells": 180,
+   "desk": {
+    "ridge": 47.9,
+    "hip": 19.1,
+    "valley": 20.7,
+    "eave": 103.1,
+    "rake": 131.9
+   },
+   "deskAreaFt2": 2329.0,
+   "wings": {
+    "ridge": [
+     60.8,
+     1.4
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     9.2,
+     0.9
+    ],
+    "eave": [
+     99.1,
+     1.2
+    ],
+    "rake": [
+     155.7,
+     6.8
+    ]
+   },
+   "wingsAreaFt2": 2371.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.07,
+    "tolM": 0.2,
+    "outlierShare": 0.061,
+    "points": 180,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 11.8
+  },
+  {
+   "offset": [
+    0.0,
+    0.457
+   ],
+   "cells": 190,
+   "desk": {
+    "ridge": 38.3,
+    "hip": 27.2,
+    "valley": 21.5,
+    "eave": 103.3,
+    "rake": 123.6
+   },
+   "deskAreaFt2": 2333.0,
+   "wings": {
+    "ridge": [
+     61.5,
+     3.5
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     10.2,
+     1.0
+    ],
+    "eave": [
+     100.1,
+     1.6
+    ],
+    "rake": [
+     156.3,
+     2.5
+    ]
+   },
+   "wingsAreaFt2": 2378.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.057,
+    "tolM": 0.2,
+    "outlierShare": 0.037,
+    "points": 190,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 8.6
+  },
+  {
+   "offset": [
+    0.0,
+    0.686
+   ],
+   "cells": 191,
+   "desk": {
+    "ridge": 46.4,
+    "hip": 21.9,
+    "valley": 21.8,
+    "eave": 103.1,
+    "rake": 119.2
+   },
+   "deskAreaFt2": 2335.0,
+   "wings": {
+    "ridge": [
+     61.7,
+     4.1
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     11.2,
+     2.8
+    ],
+    "eave": [
+     100.3,
+     2.2
+    ],
+    "rake": [
+     154.2,
+     7.8
+    ]
+   },
+   "wingsAreaFt2": 2371.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.066,
+    "tolM": 0.2,
+    "outlierShare": 0.047,
+    "points": 191,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 10.8
+  },
+  {
+   "offset": [
+    0.229,
+    0.0
+   ],
+   "cells": 187,
+   "desk": {
+    "ridge": 45.2,
+    "hip": 22.0,
+    "valley": 24.8,
+    "eave": 103.5,
+    "rake": 125.8
+   },
+   "deskAreaFt2": 2348.0,
+   "wings": {
+    "ridge": [
+     61.9,
+     3.7
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     11.1,
+     1.1
+    ],
+    "eave": [
+     100.2,
+     1.0
+    ],
+    "rake": [
+     153.0,
+     6.1
+    ]
+   },
+   "wingsAreaFt2": 2368.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.064,
+    "tolM": 0.2,
+    "outlierShare": 0.07,
+    "points": 187,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 8.9
+  },
+  {
+   "offset": [
+    0.229,
+    0.229
+   ],
+   "cells": 183,
+   "desk": {
+    "ridge": 47.1,
+    "hip": 13.5,
+    "valley": 20.4,
+    "eave": 99.2,
+    "rake": 140.3
+   },
+   "deskAreaFt2": 2333.0,
+   "wings": {
+    "ridge": [
+     60.6,
+     1.4
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     8.8,
+     1.1
+    ],
+    "eave": [
+     99.0,
+     1.3
+    ],
+    "rake": [
+     157.0,
+     6.8
+    ]
+   },
+   "wingsAreaFt2": 2370.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.075,
+    "tolM": 0.2,
+    "outlierShare": 0.071,
+    "points": 183,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 10.3
+  },
+  {
+   "offset": [
+    0.229,
+    0.457
+   ],
+   "cells": 194,
+   "desk": {
+    "ridge": 41.1,
+    "hip": 27.3,
+    "valley": 21.6,
+    "eave": 109.5,
+    "rake": 150.1
+   },
+   "deskAreaFt2": 2334.0,
+   "wings": {
+    "ridge": [
+     61.7,
+     4.0
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     10.6,
+     2.3
+    ],
+    "eave": [
+     100.1,
+     2.2
+    ],
+    "rake": [
+     153.1,
+     7.0
+    ]
+   },
+   "wingsAreaFt2": 2369.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.064,
+    "tolM": 0.2,
+    "outlierShare": 0.067,
+    "points": 194,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 11.9
+  },
+  {
+   "offset": [
+    0.229,
+    0.686
+   ],
+   "cells": 195,
+   "desk": {
+    "ridge": 59.5,
+    "hip": 12.0,
+    "valley": 28.6,
+    "eave": 108.9,
+    "rake": 165.0
+   },
+   "deskAreaFt2": 2342.0,
+   "wings": {
+    "ridge": [
+     60.3,
+     4.6
+    ],
+    "hip": [
+     0.0,
+     0.1
+    ],
+    "valley": [
+     8.1,
+     11.0
+    ],
+    "eave": [
+     96.9,
+     3.1
+    ],
+    "rake": [
+     158.8,
+     2.6
+    ]
+   },
+   "wingsAreaFt2": 2367.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.06,
+    "tolM": 0.2,
+    "outlierShare": 0.077,
+    "points": 195,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 20.5
+  },
+  {
+   "offset": [
+    0.457,
+    0.0
+   ],
+   "cells": 188,
+   "desk": {
+    "ridge": 46.4,
+    "hip": 25.9,
+    "valley": 21.4,
+    "eave": 111.8,
+    "rake": 142.6
+   },
+   "deskAreaFt2": 2339.0,
+   "wings": {
+    "ridge": [
+     61.9,
+     3.7
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     10.7,
+     1.0
+    ],
+    "eave": [
+     100.3,
+     1.2
+    ],
+    "rake": [
+     152.5,
+     2.3
+    ]
+   },
+   "wingsAreaFt2": 2374.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.049,
+    "tolM": 0.2,
+    "outlierShare": 0.059,
+    "points": 188,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 7.8
+  },
+  {
+   "offset": [
+    0.457,
+    0.229
+   ],
+   "cells": 184,
+   "desk": {
+    "ridge": 45.5,
+    "hip": 21.9,
+    "valley": 21.2,
+    "eave": 103.0,
+    "rake": 120.5
+   },
+   "deskAreaFt2": 2334.0,
+   "wings": {
+    "ridge": [
+     62.0,
+     1.5
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     10.4,
+     0.7
+    ],
+    "eave": [
+     98.7,
+     1.1
+    ],
+    "rake": [
+     153.5,
+     4.2
+    ]
+   },
+   "wingsAreaFt2": 2365.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.07,
+    "tolM": 0.2,
+    "outlierShare": 0.049,
+    "points": 184,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 10.3
+  },
+  {
+   "offset": [
+    0.457,
+    0.457
+   ],
+   "cells": 194,
+   "desk": {
+    "ridge": 39.2,
+    "hip": 25.6,
+    "valley": 21.4,
+    "eave": 101.5,
+    "rake": 122.6
+   },
+   "deskAreaFt2": 2328.0,
+   "wings": {
+    "ridge": [
+     62.5,
+     4.0
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     11.5,
+     0.8
+    ],
+    "eave": [
+     99.2,
+     1.2
+    ],
+    "rake": [
+     152.7,
+     2.3
+    ]
+   },
+   "wingsAreaFt2": 2365.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.067,
+    "tolM": 0.2,
+    "outlierShare": 0.041,
+    "points": 194,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 8.7
+  },
+  {
+   "offset": [
+    0.457,
+    0.686
+   ],
+   "cells": 196,
+   "desk": {
+    "ridge": 41.1,
+    "hip": 9.8,
+    "valley": 24.3,
+    "eave": 101.1,
+    "rake": 190.3
+   },
+   "deskAreaFt2": 2328.0,
+   "wings": {
+    "ridge": [
+     68.0,
+     2.5
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     34.8,
+     3.4
+    ],
+    "eave": [
+     100.7,
+     1.3
+    ],
+    "rake": [
+     165.1,
+     14.7
+    ]
+   },
+   "wingsAreaFt2": 2382.0,
+   "wingCount": 3,
+   "g3": {
+    "rmsM": 0.057,
+    "tolM": 0.2,
+    "outlierShare": 0.015,
+    "points": 196,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 23.1
+  },
+  {
+   "offset": [
+    0.686,
+    0.0
+   ],
+   "cells": 188,
+   "desk": {
+    "ridge": 53.2,
+    "hip": 13.4,
+    "valley": 27.6,
+    "eave": 101.6,
+    "rake": 185.2
+   },
+   "deskAreaFt2": 2340.0,
+   "wings": {
+    "ridge": [
+     60.0,
+     35.0
+    ],
+    "hip": [
+     0.0,
+     0.1
+    ],
+    "valley": [
+     7.5,
+     15.6
+    ],
+    "eave": [
+     98.7,
+     1.9
+    ],
+    "rake": [
+     157.5,
+     15.8
+    ]
+   },
+   "wingsAreaFt2": 2381.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.065,
+    "tolM": 0.2,
+    "outlierShare": 0.053,
+    "points": 188,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 22.1
+  },
+  {
+   "offset": [
+    0.686,
+    0.229
+   ],
+   "cells": 184,
+   "desk": {
+    "ridge": 48.9,
+    "hip": 18.4,
+    "valley": 20.2,
+    "eave": 102.3,
+    "rake": 130.5
+   },
+   "deskAreaFt2": 2321.0,
+   "wings": {
+    "ridge": [
+     65.6,
+     5.7
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     17.3,
+     1.4
+    ],
+    "eave": [
+     96.9,
+     2.0
+    ],
+    "rake": [
+     135.5,
+     6.7
+    ]
+   },
+   "wingsAreaFt2": 2355.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.06,
+    "tolM": 0.2,
+    "outlierShare": 0.054,
+    "points": 184,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 3.1
+  },
+  {
+   "offset": [
+    0.686,
+    0.457
+   ],
+   "cells": 194,
+   "desk": {
+    "ridge": 38.7,
+    "hip": 27.0,
+    "valley": 21.3,
+    "eave": 102.8,
+    "rake": 124.4
+   },
+   "deskAreaFt2": 2333.0,
+   "wings": {
+    "ridge": [
+     62.5,
+     4.0
+    ],
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "valley": [
+     11.5,
+     1.0
+    ],
+    "eave": [
+     100.9,
+     1.6
+    ],
+    "rake": [
+     153.4,
+     2.0
+    ]
+   },
+   "wingsAreaFt2": 2376.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.056,
+    "tolM": 0.2,
+    "outlierShare": 0.041,
+    "points": 194,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 6.9
+  },
+  {
+   "offset": [
+    0.686,
+    0.686
+   ],
+   "cells": 196,
+   "desk": {
+    "ridge": 52.3,
+    "hip": 15.6,
+    "valley": 20.1,
+    "eave": 101.8,
+    "rake": 133.0
+   },
+   "deskAreaFt2": 2336.0,
+   "wings": {
+    "ridge": [
+     65.6,
+     6.5
+    ],
+    "hip": [
+     0.0,
+     0.2
+    ],
+    "valley": [
+     15.2,
+     2.7
+    ],
+    "eave": [
+     104.1,
+     18.8
+    ],
+    "rake": [
+     135.6,
+     27.8
+    ]
+   },
+   "wingsAreaFt2": 2362.0,
+   "wingCount": 2,
+   "g3": {
+    "rmsM": 0.06,
+    "tolM": 0.2,
+    "outlierShare": 0.051,
+    "points": 196,
+    "pass": true
+   },
+   "usable": true,
+   "reason": null,
+   "seconds": 4.4
+  }
+ ],
+ "summary": {
+  "desk": {
+   "ridge": {
+    "min": 38.3,
+    "max": 59.5,
+    "mean": 46.4,
+    "spread": 21.2,
+    "withinLimit": 0,
+    "n": 16,
+    "truth": 66.1,
+    "limitFt": 2.0
+   },
+   "hip": {
+    "min": 9.8,
+    "max": 27.3,
+    "mean": 19.8,
+    "spread": 17.5,
+    "withinLimit": 0,
+    "n": 16,
+    "truth": 0.0,
+    "limitFt": 2.0
+   },
+   "valley": {
+    "min": 20.1,
+    "max": 28.6,
+    "mean": 22.4,
+    "spread": 8.5,
+    "withinLimit": 2,
+    "n": 16,
+    "truth": 28.4,
+    "limitFt": 2.0
+   },
+   "eave": {
+    "min": 99.2,
+    "max": 111.8,
+    "mean": 103.7,
+    "spread": 12.6,
+    "withinLimit": 9,
+    "n": 16,
+    "truth": 100.0,
+    "limitFt": 3.0
+   },
+   "rake": {
+    "min": 119.2,
+    "max": 190.3,
+    "mean": 139.9,
+    "spread": 71.1,
+    "withinLimit": 1,
+    "n": 16,
+    "truth": 150.5,
+    "limitFt": 4.5
+   }
+  },
+  "wings": {
+   "ridge": {
+    "min": 60.0,
+    "max": 68.0,
+    "mean": 62.6,
+    "spread": 8.0,
+    "withinLimit": 4,
+    "n": 16,
+    "truth": 66.1,
+    "limitFt": 2.0
+   },
+   "hip": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "spread": 0.0,
+    "withinLimit": 16,
+    "n": 16,
+    "truth": 0.0,
+    "limitFt": 2.0
+   },
+   "valley": {
+    "min": 7.5,
+    "max": 34.8,
+    "mean": 12.9,
+    "spread": 27.3,
+    "withinLimit": 0,
+    "n": 16,
+    "truth": 28.4,
+    "limitFt": 2.0
+   },
+   "eave": {
+    "min": 96.8,
+    "max": 104.1,
+    "mean": 99.5,
+    "spread": 7.3,
+    "withinLimit": 12,
+    "n": 16,
+    "truth": 100.0,
+    "limitFt": 3.0
+   },
+   "rake": {
+    "min": 135.1,
+    "max": 165.1,
+    "mean": 151.8,
+    "spread": 30.0,
+    "withinLimit": 7,
+    "n": 16,
+    "truth": 150.5,
+    "limitFt": 4.5
+   }
+  }
+ },
+ "truth": {
+  "ridge": 66.1,
+  "hip": 0.0,
+  "valley": 28.4,
+  "eave": 100.0,
+  "rake": 150.5
+ },
+ "reducer": "mean"
+}

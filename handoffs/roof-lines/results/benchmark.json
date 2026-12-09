@@ -1,0 +1,643 @@
+{
+ "177261": {
+  "slopedFt2": 1220.3,
+  "linesSource": "wings",
+  "usable": true,
+  "reason": null,
+  "wings": [
+   "gable"
+  ],
+  "g3": {
+   "rmsM": 0.04,
+   "tolM": 0.1,
+   "outlierShare": 0.082,
+   "points": 559,
+   "pass": true
+  },
+  "seconds": 3.9,
+  "solidFt": {
+   "ridge": 38.3,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 76.6,
+   "rake": 63.8,
+   "step_flashing": 0.0,
+   "headwall": 0.0
+  },
+  "wingsFt": {
+   "ridge": 38.4,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 76.8,
+   "rake": 63.7,
+   "step_flashing": 0.0,
+   "headwall": 0.0
+  },
+  "wingsSigmaFt": {
+   "ridge": 0.9,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 1.2,
+   "rake": 1.6,
+   "step_flashing": 0.0,
+   "headwall": 0.0
+  },
+  "disagree": [],
+  "siteCheck": false
+ },
+ "218452": {
+  "slopedFt2": 1540.3,
+  "linesSource": "wings",
+  "usable": true,
+  "reason": null,
+  "wings": [
+   "gable",
+   "gable"
+  ],
+  "g3": {
+   "rmsM": 0.044,
+   "tolM": 0.1,
+   "outlierShare": 0.062,
+   "points": 1552,
+   "pass": true
+  },
+  "seconds": 18.9,
+  "solidFt": {
+   "ridge": 33.4,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 70.9,
+   "rake": 110.1,
+   "step_flashing": 25.4,
+   "headwall": 2.1
+  },
+  "wingsFt": {
+   "ridge": 35.6,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 86.1,
+   "rake": 107.2,
+   "step_flashing": 22.2,
+   "headwall": 13.9
+  },
+  "wingsSigmaFt": {
+   "ridge": 1.1,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 8.7,
+   "rake": 24.8,
+   "step_flashing": 0.7,
+   "headwall": 7.2
+  },
+  "disagree": [
+   "eave",
+   "step_flashing",
+   "headwall"
+  ],
+  "siteCheck": false
+ },
+ "175156": {
+  "slopedFt2": 1101.9,
+  "linesSource": "city-solid",
+  "usable": false,
+  "reason": "gate G3 failed: roof_z rms 0.101 m (tolerance 0.10 m), 18% of points off the model",
+  "wings": [
+   "hip"
+  ],
+  "g3": {
+   "rmsM": 0.101,
+   "tolM": 0.1,
+   "outlierShare": 0.177,
+   "points": 497,
+   "pass": false
+  },
+  "seconds": 4.9,
+  "solidFt": {
+   "ridge": 2.5,
+   "hip": 85.5,
+   "valley": 0.0,
+   "eave": 120.5,
+   "rake": 16.1,
+   "step_flashing": 0.0,
+   "headwall": 0.0
+  },
+  "wingsFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "wingsSigmaFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "disagree": [],
+  "siteCheck": false
+ },
+ "235245": {
+  "slopedFt2": 3284.1,
+  "linesSource": "wings",
+  "usable": true,
+  "reason": null,
+  "wings": [
+   "gable",
+   "gable",
+   "gable",
+   "gable"
+  ],
+  "g3": {
+   "rmsM": 0.057,
+   "tolM": 0.1,
+   "outlierShare": 0.057,
+   "points": 1326,
+   "pass": true
+  },
+  "seconds": 34.4,
+  "solidFt": {
+   "ridge": 79.2,
+   "hip": 1.9,
+   "valley": 28.6,
+   "eave": 112.8,
+   "rake": 192.2,
+   "step_flashing": 25.7,
+   "headwall": 25.0
+  },
+  "wingsFt": {
+   "ridge": 101.6,
+   "hip": 0.0,
+   "valley": 60.5,
+   "eave": 123.6,
+   "rake": 192.9,
+   "step_flashing": 41.3,
+   "headwall": 41.6
+  },
+  "wingsSigmaFt": {
+   "ridge": 1.9,
+   "hip": 0.0,
+   "valley": 4.5,
+   "eave": 2.3,
+   "rake": 19.5,
+   "step_flashing": 9.7,
+   "headwall": 8.6
+  },
+  "disagree": [
+   "ridge",
+   "valley",
+   "step_flashing",
+   "headwall"
+  ],
+  "siteCheck": false
+ },
+ "235246": {
+  "slopedFt2": 4796.9,
+  "linesSource": "wings",
+  "usable": true,
+  "reason": null,
+  "wings": [
+   "hip",
+   "gable",
+   "gable",
+   "hip",
+   "gable",
+   "gable"
+  ],
+  "g3": {
+   "rmsM": 0.098,
+   "tolM": 0.1,
+   "outlierShare": 0.119,
+   "points": 2009,
+   "pass": true
+  },
+  "seconds": 69.6,
+  "solidFt": {
+   "ridge": 60.6,
+   "hip": 242.6,
+   "valley": 100.2,
+   "eave": 316.5,
+   "rake": 7.0,
+   "step_flashing": 0.0,
+   "headwall": 0.0
+  },
+  "wingsFt": {
+   "ridge": 125.1,
+   "hip": 163.9,
+   "valley": 166.2,
+   "eave": 249.0,
+   "rake": 137.9,
+   "step_flashing": 64.6,
+   "headwall": 17.0
+  },
+  "wingsSigmaFt": {
+   "ridge": 7.6,
+   "hip": 4.9,
+   "valley": 4.7,
+   "eave": 3.2,
+   "rake": 0.7,
+   "step_flashing": 27.2,
+   "headwall": 2.4
+  },
+  "disagree": [
+   "ridge",
+   "hip",
+   "valley",
+   "eave",
+   "rake",
+   "step_flashing",
+   "headwall"
+  ],
+  "siteCheck": false
+ },
+ "235247": {
+  "slopedFt2": 3190.1,
+  "linesSource": "wings",
+  "usable": true,
+  "reason": null,
+  "wings": [
+   "gable",
+   "gable",
+   "gable",
+   "gable"
+  ],
+  "g3": {
+   "rmsM": 0.077,
+   "tolM": 0.1,
+   "outlierShare": 0.073,
+   "points": 1281,
+   "pass": true
+  },
+  "seconds": 35.2,
+  "solidFt": {
+   "ridge": 67.0,
+   "hip": 8.7,
+   "valley": 0.0,
+   "eave": 112.8,
+   "rake": 247.2,
+   "step_flashing": 63.3,
+   "headwall": 20.5
+  },
+  "wingsFt": {
+   "ridge": 75.3,
+   "hip": 0.0,
+   "valley": 36.9,
+   "eave": 141.0,
+   "rake": 225.4,
+   "step_flashing": 64.7,
+   "headwall": 99.1
+  },
+  "wingsSigmaFt": {
+   "ridge": 2.1,
+   "hip": 0.0,
+   "valley": 2.1,
+   "eave": 4.2,
+   "rake": 2.5,
+   "step_flashing": 2.4,
+   "headwall": 4.3
+  },
+  "disagree": [
+   "ridge",
+   "hip",
+   "valley",
+   "eave",
+   "headwall"
+  ],
+  "siteCheck": false
+ },
+ "235248": {
+  "slopedFt2": 3595.9,
+  "linesSource": "city-solid",
+  "usable": false,
+  "reason": "gate G3 failed: roof_z rms 0.126 m (tolerance 0.10 m), 26% of points off the model",
+  "wings": [
+   "gable",
+   "hip",
+   "gable",
+   "gable",
+   "gable"
+  ],
+  "g3": {
+   "rmsM": 0.126,
+   "tolM": 0.1,
+   "outlierShare": 0.255,
+   "points": 1664,
+   "pass": false
+  },
+  "seconds": 52.7,
+  "solidFt": {
+   "ridge": 37.7,
+   "hip": 165.9,
+   "valley": 14.2,
+   "eave": 222.0,
+   "rake": 138.8,
+   "step_flashing": 72.4,
+   "headwall": 0.0
+  },
+  "wingsFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "wingsSigmaFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "disagree": [],
+  "siteCheck": false
+ },
+ "176864": {
+  "slopedFt2": 3713.4,
+  "linesSource": "wings",
+  "usable": true,
+  "reason": null,
+  "wings": [
+   "gable",
+   "gable"
+  ],
+  "g3": {
+   "rmsM": 0.056,
+   "tolM": 0.1,
+   "outlierShare": 0.081,
+   "points": 1391,
+   "pass": true
+  },
+  "seconds": 31.6,
+  "solidFt": {
+   "ridge": 116.3,
+   "hip": 33.0,
+   "valley": 15.6,
+   "eave": 221.6,
+   "rake": 85.9,
+   "step_flashing": 0.0,
+   "headwall": 0.0
+  },
+  "wingsFt": {
+   "ridge": 118.2,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 232.7,
+   "rake": 126.0,
+   "step_flashing": 59.7,
+   "headwall": 0.0
+  },
+  "wingsSigmaFt": {
+   "ridge": 1.4,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 1.6,
+   "rake": 1.7,
+   "step_flashing": 1.4,
+   "headwall": 0.0
+  },
+  "disagree": [
+   "hip",
+   "valley",
+   "rake",
+   "step_flashing"
+  ],
+  "siteCheck": false
+ },
+ "204065": {
+  "slopedFt2": 1767.4,
+  "linesSource": "city-solid",
+  "usable": false,
+  "reason": "gate G3 failed: roof_z rms 0.109 m (tolerance 0.10 m), 15% of points off the model",
+  "wings": [
+   "gable",
+   "gable",
+   "shed",
+   "flat"
+  ],
+  "g3": {
+   "rmsM": 0.109,
+   "tolM": 0.1,
+   "outlierShare": 0.153,
+   "points": 737,
+   "pass": false
+  },
+  "seconds": 38.4,
+  "solidFt": {
+   "ridge": 40.4,
+   "hip": 3.6,
+   "valley": 31.4,
+   "eave": 59.7,
+   "rake": 135.4,
+   "step_flashing": 99.6,
+   "headwall": 47.7
+  },
+  "wingsFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "wingsSigmaFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "disagree": [],
+  "siteCheck": true
+ },
+ "250390": {
+  "slopedFt2": 14985.8,
+  "linesSource": "city-solid",
+  "usable": false,
+  "reason": "gate G3 failed: roof_z rms 0.110 m (tolerance 0.10 m), 19% of points off the model",
+  "wings": [
+   "flat",
+   "flat",
+   "flat",
+   "flat",
+   "flat"
+  ],
+  "g3": {
+   "rmsM": 0.11,
+   "tolM": 0.1,
+   "outlierShare": 0.195,
+   "points": 5173,
+   "pass": false
+  },
+  "seconds": 63.8,
+  "solidFt": {
+   "ridge": 0.0,
+   "hip": 0.0,
+   "valley": 8.3,
+   "eave": 983.2,
+   "rake": 106.3,
+   "step_flashing": 106.5,
+   "headwall": 482.6
+  },
+  "wingsFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "wingsSigmaFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "disagree": [],
+  "siteCheck": true
+ },
+ "363469": {
+  "slopedFt2": 4586.8,
+  "linesSource": "city-solid",
+  "usable": null,
+  "reason": null,
+  "wings": [],
+  "g3": null,
+  "seconds": 5.8,
+  "solidFt": {
+   "ridge": 62.6,
+   "hip": 89.6,
+   "valley": 0.5,
+   "eave": 186.5,
+   "rake": 279.4,
+   "step_flashing": 148.2,
+   "headwall": 0.0
+  },
+  "wingsFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "wingsSigmaFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "disagree": [],
+  "siteCheck": true
+ },
+ "363456": {
+  "slopedFt2": 3685.6,
+  "linesSource": "city-solid",
+  "usable": null,
+  "reason": null,
+  "wings": [],
+  "g3": null,
+  "seconds": 3.9,
+  "solidFt": {
+   "ridge": 56.6,
+   "hip": 30.6,
+   "valley": 15.6,
+   "eave": 200.7,
+   "rake": 237.7,
+   "step_flashing": 63.7,
+   "headwall": 10.5
+  },
+  "wingsFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "wingsSigmaFt": {
+   "ridge": null,
+   "hip": null,
+   "valley": null,
+   "eave": null,
+   "rake": null,
+   "step_flashing": null,
+   "headwall": null
+  },
+  "disagree": [],
+  "siteCheck": true
+ },
+ "199138": {
+  "slopedFt2": 2308.3,
+  "linesSource": "wings",
+  "usable": true,
+  "reason": null,
+  "wings": [
+   "gable",
+   "gable",
+   "flat",
+   "shed"
+  ],
+  "g3": {
+   "rmsM": 0.089,
+   "tolM": 0.1,
+   "outlierShare": 0.181,
+   "points": 914,
+   "pass": true
+  },
+  "seconds": 54.3,
+  "solidFt": {
+   "ridge": 50.1,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 138.0,
+   "rake": 142.7,
+   "step_flashing": 18.2,
+   "headwall": 37.7
+  },
+  "wingsFt": {
+   "ridge": 51.2,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 278.7,
+   "rake": 89.1,
+   "step_flashing": 21.2,
+   "headwall": 82.6
+  },
+  "wingsSigmaFt": {
+   "ridge": 1.1,
+   "hip": 0.0,
+   "valley": 0.0,
+   "eave": 1.5,
+   "rake": 1.2,
+   "step_flashing": 1.1,
+   "headwall": 9.3
+  },
+  "disagree": [
+   "eave",
+   "rake",
+   "headwall"
+  ],
+  "siteCheck": true
+ }
+}

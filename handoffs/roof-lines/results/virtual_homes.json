@@ -1,0 +1,1058 @@
+[
+ {
+  "seed": 1,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 6.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2980.068413190246,
+  "areaPct": 0.54,
+  "lines": {
+   "ridge": {
+    "truthFt": 71.4,
+    "wingsFt": 71.5,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 142.8,
+    "wingsFt": 143.0,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 83.5,
+    "wingsFt": 83.8,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 1,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 6.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2980.068413190246,
+  "areaPct": 0.4,
+  "lines": {
+   "ridge": {
+    "truthFt": 71.4,
+    "wingsFt": 71.5,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 142.8,
+    "wingsFt": 143.0,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 83.5,
+    "wingsFt": 83.7,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 7.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2083.9329928554926,
+  "areaPct": 0.58,
+  "lines": {
+   "ridge": {
+    "truthFt": 48.4,
+    "wingsFt": 48.6,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 96.9,
+    "wingsFt": 97.1,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 86.1,
+    "wingsFt": 86.3,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 2,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 7.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2083.9329928554926,
+  "areaPct": 0.68,
+  "lines": {
+   "ridge": {
+    "truthFt": 48.4,
+    "wingsFt": 48.6,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 96.9,
+    "wingsFt": 97.1,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 86.1,
+    "wingsFt": 86.4,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 4.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1806.8302475038263,
+  "areaPct": 0.68,
+  "lines": {
+   "ridge": {
+    "truthFt": 53.1,
+    "wingsFt": 53.3,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 106.3,
+    "wingsFt": 106.6,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 68.0,
+    "wingsFt": 68.3,
+    "sigmaFt": 1.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 3,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 4.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1806.8302475038263,
+  "areaPct": 0.44,
+  "lines": {
+   "ridge": {
+    "truthFt": 53.1,
+    "wingsFt": 53.3,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 106.3,
+    "wingsFt": 106.6,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 68.0,
+    "wingsFt": 68.1,
+    "sigmaFt": 1.6,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 7.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1727.7009131180196,
+  "areaPct": 0.63,
+  "lines": {
+   "ridge": {
+    "truthFt": 44.9,
+    "wingsFt": 45.1,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 89.9,
+    "wingsFt": 90.2,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 76.9,
+    "wingsFt": 77.1,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 4,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 7.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1727.7009131180196,
+  "areaPct": 0.37,
+  "lines": {
+   "ridge": {
+    "truthFt": 44.9,
+    "wingsFt": 45.1,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 89.9,
+    "wingsFt": 90.2,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 76.9,
+    "wingsFt": 76.9,
+    "sigmaFt": 1.9,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 4.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1784.262739608588,
+  "areaPct": 0.67,
+  "lines": {
+   "ridge": {
+    "truthFt": 49.7,
+    "wingsFt": 49.8,
+    "sigmaFt": 1.0,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 99.4,
+    "wingsFt": 99.7,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 71.8,
+    "wingsFt": 72.1,
+    "sigmaFt": 1.6,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 5,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 4.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1784.262739608588,
+  "areaPct": 0.69,
+  "lines": {
+   "ridge": {
+    "truthFt": 49.7,
+    "wingsFt": 49.8,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 99.4,
+    "wingsFt": 99.7,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 71.8,
+    "wingsFt": 72.1,
+    "sigmaFt": 1.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 6,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 12.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2666.562359195885,
+  "areaPct": 0.6,
+  "lines": {
+   "ridge": {
+    "truthFt": 53.4,
+    "wingsFt": 53.5,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 106.8,
+    "wingsFt": 107.1,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 99.8,
+    "wingsFt": 100.2,
+    "sigmaFt": 2.2,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 6,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 12.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2666.562359195885,
+  "areaPct": 0.02,
+  "lines": {
+   "ridge": {
+    "truthFt": 53.4,
+    "wingsFt": 53.5,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 106.8,
+    "wingsFt": 107.1,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 99.8,
+    "wingsFt": 99.6,
+    "sigmaFt": 2.2,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 7,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 5.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1924.0489869868627,
+  "areaPct": 0.63,
+  "lines": {
+   "ridge": {
+    "truthFt": 49.2,
+    "wingsFt": 49.3,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 98.4,
+    "wingsFt": 98.7,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 78.2,
+    "wingsFt": 78.5,
+    "sigmaFt": 1.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 7,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 5.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1924.0489869868627,
+  "areaPct": 0.58,
+  "lines": {
+   "ridge": {
+    "truthFt": 49.2,
+    "wingsFt": 49.3,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 98.4,
+    "wingsFt": 98.7,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 78.2,
+    "wingsFt": 78.4,
+    "sigmaFt": 2.1,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 8,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 10.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 3485.964387831388,
+  "areaPct": 0.51,
+  "lines": {
+   "ridge": {
+    "truthFt": 69.3,
+    "wingsFt": 69.4,
+    "sigmaFt": 1.0,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 138.6,
+    "wingsFt": 138.8,
+    "sigmaFt": 1.5,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 100.6,
+    "wingsFt": 100.9,
+    "sigmaFt": 2.1,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 8,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 10.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 3485.964387831388,
+  "areaPct": 0.73,
+  "lines": {
+   "ridge": {
+    "truthFt": 69.3,
+    "wingsFt": 69.4,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 138.6,
+    "wingsFt": 138.8,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 100.6,
+    "wingsFt": 101.2,
+    "sigmaFt": 2.1,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 9,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 8.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1655.472148233168,
+  "areaPct": 0.73,
+  "lines": {
+   "ridge": {
+    "truthFt": 48.8,
+    "wingsFt": 49.0,
+    "sigmaFt": 1.0,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 97.6,
+    "wingsFt": 97.9,
+    "sigmaFt": 1.5,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 67.8,
+    "wingsFt": 68.1,
+    "sigmaFt": 1.9,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 9,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 8.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1655.472148233168,
+  "areaPct": 0.47,
+  "lines": {
+   "ridge": {
+    "truthFt": 48.8,
+    "wingsFt": 49.0,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 97.6,
+    "wingsFt": 97.9,
+    "sigmaFt": 1.5,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 67.8,
+    "wingsFt": 68.0,
+    "sigmaFt": 1.9,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 10,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 7.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1428.1682877722762,
+  "areaPct": 0.71,
+  "lines": {
+   "ridge": {
+    "truthFt": 41.7,
+    "wingsFt": 41.9,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 83.5,
+    "wingsFt": 83.7,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 68.4,
+    "wingsFt": 68.7,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 10,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 7.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 1428.1682877722762,
+  "areaPct": 1.1,
+  "lines": {
+   "ridge": {
+    "truthFt": 41.7,
+    "wingsFt": 41.9,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 83.5,
+    "wingsFt": 83.7,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 68.4,
+    "wingsFt": 69.0,
+    "sigmaFt": 1.9,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 11,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 4.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2177.917685021002,
+  "areaPct": 0.6,
+  "lines": {
+   "ridge": {
+    "truthFt": 50.8,
+    "wingsFt": 50.9,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 101.6,
+    "wingsFt": 101.8,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 85.8,
+    "wingsFt": 86.1,
+    "sigmaFt": 1.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 11,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 4.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2177.917685021002,
+  "areaPct": 0.64,
+  "lines": {
+   "ridge": {
+    "truthFt": 50.8,
+    "wingsFt": 50.9,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 101.6,
+    "wingsFt": 101.8,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 85.8,
+    "wingsFt": 86.1,
+    "sigmaFt": 1.7,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 12,
+  "mode": "lidar",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 6.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2926.255311013029,
+  "areaPct": 0.53,
+  "lines": {
+   "ridge": {
+    "truthFt": 61.0,
+    "wingsFt": 61.1,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 122.0,
+    "wingsFt": 122.2,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 96.0,
+    "wingsFt": 96.3,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ },
+ {
+  "seed": 12,
+  "mode": "dsm",
+  "wings": [
+   "gable"
+  ],
+  "pitch": 6.0,
+  "usable": true,
+  "reason": null,
+  "areaFt2Truth": 2926.255311013029,
+  "areaPct": 0.43,
+  "lines": {
+   "ridge": {
+    "truthFt": 61.0,
+    "wingsFt": 61.1,
+    "sigmaFt": 1.1,
+    "ok": true
+   },
+   "hip": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "valley": {
+    "truthFt": 0.0,
+    "wingsFt": 0.0,
+    "sigmaFt": 0.0,
+    "ok": true
+   },
+   "eave": {
+    "truthFt": 122.0,
+    "wingsFt": 122.2,
+    "sigmaFt": 1.6,
+    "ok": true
+   },
+   "rake": {
+    "truthFt": 96.0,
+    "wingsFt": 96.2,
+    "sigmaFt": 1.8,
+    "ok": true
+   }
+  }
+ }
+]
