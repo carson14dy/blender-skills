@@ -14,7 +14,7 @@
 #   RL_ROOT (/workspace/rl)   CODE (RL_ROOT/code: the Blender-Suite checkout)   DEVICE (gpu|cpu)   DRY_RUN=1
 #   SEEDS ("1 2 ... 12"; more seeds are tried while the J3 budget lasts)   J12_BUDGET_S (1500)   J3_BUDGET_S (2700)
 #   J3_PAR (2: seeds rendered side by side)   J3_JPEG (1: images in the result zips as JPEG q93; the PNG stays on the box)
-#   SKIP_J1=1 / SKIP_J2=1 / SKIP_J3=1 (re-runs)   TT_SIZE, RENDER_ARGS (CPU smoke: "--max-size 320 --samples 4")
+#   SKIP_J1=1 / SKIP_J2=1 / SKIP_J3=1 (re-runs)   UPLOAD_ONLY=1 (new PUT_JSON, re-send the zips already built, no rendering)   TT_SIZE, RENDER_ARGS (CPU smoke: "--max-size 320 --samples 4")
 #   J2_ARGS (check_passes.py extra flags, e.g. "--scale 0.25"), J3_ARGS (make_house.py extra flags, e.g. "--max-per-rig 2
 #   --long-side 480 --samples 8"), SMOKE=1 (shrinks every stage for a CPU smoke run)
 #
@@ -46,6 +46,12 @@ VENV="${VENV:-$RL_ROOT/venv}"; PY="$VENV/bin/python"
 GPU_JOB="${GPU_JOB:-$CODE/property-model-pipeline/scripts/gpu/gpu_job.sh}"
 VH="${VH:-$CODE/virtual-homes}"
 SEEDS="${SEEDS:-1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24}"
+# three seeds per vh_<letter>.zip slot: never render a seed whose result has no slot to leave the box in
+NSLOT="$(python3 -I -c 'import json,sys
+try: d=json.load(open(sys.argv[1]))
+except Exception: d={}
+print(sum(1 for k in d if k.startswith("vh_") and k.endswith(".zip")))' "${PUT_JSON:-/dev/null}" 2>/dev/null || echo 0)"
+if [ "${NSLOT:-0}" -gt 0 ]; then SEEDS="$(echo $SEEDS | tr ' ' '\n' | head -n $((NSLOT * 3)) | tr '\n' ' ')"; fi
 J12_BUDGET_S="${J12_BUDGET_S:-1500}"; J3_BUDGET_S="${J3_BUDGET_S:-2700}"; J3_PAR="${J3_PAR:-2}"; J3_JPEG="${J3_JPEG:-1}"
 SMOKE="${SMOKE:-0}"
 T0=$(date +%s); CURRENT=init; LOCKED=0; HB_PID=""
@@ -101,8 +107,12 @@ fi
 LOCKED=1
 echo "$(cat /proc/sys/kernel/random/boot_id 2>/dev/null || hostname) $$" > "$OUT/.lock/owner"
 HIST="$OUT/history/$(date -u +%Y%m%dT%H%M%SZ)"
-for m in DONE.marker FAIL.marker timings.json results plan.txt; do [ -e "$OUT/$m" ] && { mkdir -p "$HIST"; mv -f "$OUT/$m" "$HIST/"; }; done
-status job "start id=$ID dry_run=$DRY device=$DEVICE pid=$$"
+if [ "${UPLOAD_ONLY:-0}" != 1 ]; then
+  for m in DONE.marker FAIL.marker timings.json results plan.txt; do [ -e "$OUT/$m" ] && { mkdir -p "$HIST"; mv -f "$OUT/$m" "$HIST/"; }; done
+else
+  for m in DONE.marker FAIL.marker; do [ -e "$OUT/$m" ] && { mkdir -p "$HIST"; mv -f "$OUT/$m" "$HIST/"; }; done
+fi
+status job "start id=$ID dry_run=$DRY device=$DEVICE upload_only=${UPLOAD_ONLY:-0} pid=$$"
 
 # ------------------------------------------------------------------------------ stage helpers
 run_logged() {   # run_logged STAGE CMD...  (output to logs/ID/STAGE.log)
@@ -197,6 +207,17 @@ upload_all() {
   local f
   for f in "$OUT"/results/*.zip; do [ -e "$f" ] && put_file "$(basename "$f")" "$f"; done
 }
+
+# ------------------------------------------------------------------------------ UPLOAD_ONLY: new presigned URLs, same results
+if [ "${UPLOAD_ONLY:-0}" = 1 ]; then
+  CURRENT=results; status results "UPLOAD_ONLY: re-sending $OUT/results/*.zip"
+  ls "$OUT"/results/*.zip > /dev/null 2>&1 || fail results "UPLOAD_ONLY=1 but $OUT/results has no zips"
+  upload_all
+  failed_up="$(awk -F'\t' '$2=="failed"{print $1}' "$OUT/uploads.tsv" | paste -sd, -)"
+  { kv status done; kv id "$ID"; kv upload_only 1; kv uploads_failed "${failed_up:-none}"; kv uploads "$(awk -F'\t' '{print $1":"$2}' "$OUT/uploads.tsv" | paste -sd, -)"; kv time "$(date -u +%FT%TZ)"; } > "$OUT/DONE.marker"
+  status job "DONE.marker written (UPLOAD_ONLY, failed: ${failed_up:-none}); stop the box"
+  exit 0
+fi
 
 # ------------------------------------------------------------------------------ 1. bundle
 CURRENT=bundle; status bundle start
@@ -321,7 +342,7 @@ if [ "${SKIP_J3:-0}" != 1 ]; then
           local rc; rc="$(cat "$OUT/vh/.seed_$n.rc" 2>/dev/null || echo 1)"
           local dt=$(( $(cat "$OUT/vh/.seed_$n.end" 2>/dev/null || date +%s) - $(cat "$OUT/vh/.seed_$n.start") ))
           if [ "$rc" = 0 ]; then SEEDS_DONE="$SEEDS_DONE $n"; [ "$EST" -lt "$dt" ] && EST=$dt
-            status "seed_$n" "ok ${dt}s ($(grep -h 'cross-check' "$SLOG/seed_$n.log" | head -1 | cut -c1-140))"
+            status "seed_$n" "ok ${dt}s ($(grep -h 'cross-check' "$SLOG/seed_$n.log" | head -1 | cut -c1-110); $(grep -h 'render device' "$SLOG/seed_$n.log" | head -1 | cut -c1-70))"
           else SEEDS_FAILED="$SEEDS_FAILED $n"; status "seed_$n" "FAIL rc=$rc: $(tail -2 "$SLOG/seed_$n.log" | tr '\n' ' ' | cut -c1-200)"
             grep -q "was asked for but Cycles found no GPU" "$SLOG/seed_$n.log" && fail "seed_$n" "no GPU for the virtual homes"
           fi

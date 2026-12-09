@@ -44,7 +44,7 @@ def reset():
 
 def run_measure_mesh(suite, bm_roof_objs, out_json):
     """measure_mesh.py unmodified (PM_ARGS), on one welded copy of the roof in world coordinates."""
-    bm, _ = C.merged_bmesh(bm_roof_objs)
+    bm, _, _ = C.merged_bmesh(bm_roof_objs)
     me = bpy.data.meshes.new("g6-roof")
     bm.to_mesh(me)
     bm.free()
@@ -106,7 +106,8 @@ def freeze_scene(key, objs, res, ground_z):
     for o in roof:
         attr = o.data.attributes.new("facet_id", "INT", "FACE")
         for i in range(len(o.data.polygons)):
-            attr.data[i].value = res["face_label"].get(offset + i, -1)
+            fi = res["src_to_face"][offset + i]
+            attr.data[i].value = res["face_label"].get(fi, -1) if fi >= 0 else -1
         offset += len(o.data.polygons)
         cols["Roof facets"].objects.link(o)
     for o in walls:
@@ -161,7 +162,7 @@ def build_variant(key, glb, site, suite, out_root, field_dir):
     out = os.path.join(out_root, key)
     os.makedirs(out, exist_ok=True)
     wall_bvh = C.bvh_of(walls)
-    bm, owner = C.merged_bmesh(roof)
+    bm, owner, src_to_face = C.merged_bmesh(roof)
     res = C.roof_facets(bm, wall_bvh=wall_bvh)
     res["edges"] = C.geometric_edges(bm, res["face_label"], res["facets"], wall_bvh=wall_bvh)
     res["edges_m"] = {}
@@ -252,6 +253,7 @@ def build_variant(key, glb, site, suite, out_root, field_dir):
         frame["note"] = "model x,y = roof.json x,y minus roof_json_to_model_shift_xy; z is the same"
     ground_z = min(C.world_bbox(walls)[0][2], C.world_bbox(roof)[0][2]) if walls else C.world_bbox(roof)[0][2]
     g6["ground_z"] = ground_z
+    res["src_to_face"] = src_to_face
     roof, walls, props = freeze_scene(key, objs, res, ground_z)
     scrub_names()
     scrub_props()

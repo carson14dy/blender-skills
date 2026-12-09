@@ -7,7 +7,7 @@ All coordinates are model-local metres (x east, y north, z up, origin = the mode
 coordinates is NOT in the file and never leaves the container. Cameras:
     top_aerial | top_naip, top_fine    orthographic, straight down, north up, at the GSD and extent of the aerial this house
                                        is compared with (Missoula city aerial 2026: 0.10214 m/px, 345 px; Sioux Falls:
-                                       NAIP 0.60 m/px, plus a 0.15 m/px render for a finer registration)
+                                       NAIP 2025 0.30 m/px, plus a 0.15 m/px render for a finer registration)
     elev_N, elev_E, elev_S, elev_W     orthographic elevations seen FROM that side (elev_N sits north of the house looking
                                        south), 80 px/m, for the pitch from the silhouettes
     studio, studio_wide                the studio's own default camera (position, target, vertical fov, aspect read from the
@@ -65,7 +65,7 @@ def main(key, model_dir, studio_json, site, out):
                      "extent_m": {"x": [cx - w / 2 * m, cx + w / 2 * m], "y": [cy - h / 2 * m, cy + h / 2 * m]},
                      "note": "same pixel grid as the Missoula 2026 city aerial of this house (roof.json aerial block, shifted into the model frame)"})
     else:
-        for name, m, span in (("top_naip", 0.60, 96.0), ("top_fine", 0.15, 48.0)):
+        for name, m, span in (("top_naip", 0.30, 48.0), ("top_fine", 0.15, 48.0)):
             n = int(round(span / m))
             mat = np.eye(4)
             mat[:3, 3] = [c[0], c[1], top_z]
@@ -85,6 +85,30 @@ def main(key, model_dir, studio_json, site, out):
                      "matrix_world": look_at_matrix(pos, tgt), "passes": ["id", "depth", "edges"], "px_per_m": PX_PER_M_ELEV,
                      "looking_from": nm, "far": 400.0,
                      "extent_m": {"horizontal": wspan, "vertical": span_z, "centre": c.tolist()}})
+    # elevations along the roof's own contour lines: a facet seen along its contours is edge-on, and its profile is its true
+    # pitch. One pair of views (from both ends) per family of facets that share a contour direction.
+    fam = []
+    for f in fac["facets"]:
+        if f["azimuth"] is None:
+            continue
+        phi = (f["azimuth"] + 90.0) % 180.0           # compass bearing of the contour lines (mod 180)
+        if not any(abs((phi - q + 90) % 180 - 90) < 2.0 for q in fam):
+            fam.append(phi)
+    corners = np.array([[x, y] for x in (lo[0], hi[0]) for y in (lo[1], hi[1])])
+    for phi in fam:
+        for end, ang in (("a", phi), ("b", phi + 180.0)):
+            nearest = min((0, 90, 180, 270), key=lambda q: abs((ang - q + 180) % 360 - 180))
+            if abs((ang - nearest + 180) % 360 - 180) < 1.5:
+                continue                              # already a cardinal elevation
+            d = np.array([math.sin(math.radians(ang)), math.cos(math.radians(ang)), 0.0])
+            right = np.array([d[1], -d[0], 0.0])      # looking towards -d: image right
+            wspan = float((corners @ right[:2]).max() - (corners @ right[:2]).min()) + 4
+            wpx, hpx = int(math.ceil(wspan * PX_PER_M_ELEV)), int(math.ceil(span_z * PX_PER_M_ELEV))
+            cams.append({"name": f"elev_R{int(round(ang)) % 360:03d}", "type": "ortho", "ortho_scale": max(wpx, hpx) / PX_PER_M_ELEV,
+                         "width": wpx, "height": hpx, "matrix_world": look_at_matrix(c + d * D, c), "passes": ["id", "depth", "edges"],
+                         "px_per_m": PX_PER_M_ELEV, "looking_from": f"bearing {ang:.1f}", "far": 400.0,
+                         "extent_m": {"horizontal": wspan, "vertical": span_z, "centre": c.tolist()},
+                         "note": "along the contour lines of a family of roof faces (their profile = true pitch)"})
     st = json.load(open(studio_json))[key]
     rp = st["rootPosition"]
     pos = three_to_blender(st["position"], rp)

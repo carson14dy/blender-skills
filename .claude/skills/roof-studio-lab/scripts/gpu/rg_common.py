@@ -71,29 +71,62 @@ def wall_objects(objs):
 
 
 def merged_bmesh(objs, weld=1e-4):
-    """One bmesh in world coordinates from several mesh objects; vertices closer than ``weld`` are welded so that
-    facets that come from different objects share their edges. Returns (bm, [object name per original face])."""
+    """One bmesh in world coordinates from several mesh objects; vertices closer than ``weld`` are welded (own KD-tree
+    weld, no remove_doubles: that one silently deletes duplicate faces and shifts every face index) so that facets that
+    come from different objects share their edges. Returns (bm, owner, src_to_face): the object name and the bmesh face
+    index of every ORIGINAL face in order (coincident duplicate faces map to the same bmesh face)."""
+    from mathutils.kdtree import KDTree
     bm = bmesh.new()
-    owner = []
+    owner, src = [], []
+    allv = []
+    faces = []
     for o in objs:
         me = o.data
-        b2 = bmesh.new()
-        b2.from_mesh(me)
-        b2.transform(o.matrix_world)
-        n0 = len(bm.faces)
-        mp = {}
-        for v in b2.verts:
-            mp[v.index] = bm.verts.new(v.co)
-        for f in b2.faces:
-            bm.faces.new([mp[v.index] for v in f.verts])
+        mw = o.matrix_world
+        base = len(allv)
+        allv.extend(mw @ v.co for v in me.vertices)
+        for p in me.polygons:
+            faces.append([base + i for i in p.vertices])
             owner.append(o.name)
-        b2.free()
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=weld)
+    kd = KDTree(len(allv))
+    for i, co in enumerate(allv):
+        kd.insert(co, i)
+    kd.balance()
+    rep = list(range(len(allv)))
+    for i, co in enumerate(allv):
+        if rep[i] != i:
+            continue
+        for (_, j, _) in kd.find_range(co, weld):
+            if j > i and rep[j] == j:
+                rep[j] = i
+    bv = {}
+    for i in range(len(allv)):
+        r = rep[i]
+        if r not in bv:
+            bv[r] = bm.verts.new(allv[r])
+    for vs in faces:
+        ids = []
+        for i in vs:
+            v = bv[rep[i]]
+            if v not in ids:
+                ids.append(v)
+        if len(ids) < 3:
+            src.append(None)
+            continue
+        f = bm.faces.get(ids)
+        if f is None:
+            try:
+                f = bm.faces.new(ids)
+            except ValueError:
+                f = None
+        src.append(f)
+    bm.faces.index_update()
+    src = [f.index if f is not None else -1 for f in src]
     bm.normal_update()
     bm.faces.ensure_lookup_table()
     bm.edges.ensure_lookup_table()
-    # remove_doubles keeps face order (no face is deleted unless it collapses), owner list stays aligned
-    return bm, owner
+    # face.index of new faces is only valid after the lookup table is built: recompute the mapping through the faces
+    return bm, owner, src
 
 
 def roof_facets(bm, up_threshold=0.2, angle_tol=5.0, dist_tol=0.08, min_area=0.3, wall_bvh=None):
