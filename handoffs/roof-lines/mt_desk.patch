@@ -22,7 +22,7 @@ index 33a8a88..3c02c61 100644
      p.add_argument("--json", action="store_true", help="print the summary as JSON")
      p.add_argument("--quiet", action="store_true")
 diff --git a/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py b/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py
-index 9074b96..12da9bd 100644
+index 9074b96..7d21d53 100644
 --- a/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py
 +++ b/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py
 @@ -54,7 +54,7 @@ def outline_from_trace(trace, frame, aerial_info=None):
@@ -43,7 +43,7 @@ index 9074b96..12da9bd 100644
 +        from . import wings as WG
 +        wres = WG.fit_desk(F, P, res, facts=owner, outline_sigma=0.35 if outline_source == "state-footprint" else 0.8)
 +        WG.apply_to_roof_json(doc, wres, spec_dir=os.path.join(house, "wings"), solid_totals_key="edgeTotalsPlaneIntersection",
-+                              compare_label="plane-intersection lines")
++                              compare_label="plane-intersection lines", own_label="desk plane fit")
 +        log("wing model: %s" % ("lines used (G3 passed)" if wres.usable else "not used: %s" % wres.reason))
      # outputs
      paths = {"roof": os.path.join(house, "roof.json"), "glb": os.path.join(house, "roof.glb"),

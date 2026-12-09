@@ -66,7 +66,7 @@ DEFAULT_OVERHANG = (0.45, 0.30)   # eave, rake (m): an assumed value, tagged as 
 GEOM_PRIOR_M = None               # m: optional weak prior on wing centre / size around the proposal (off: the covariance is truncated instead)
 COV_RCOND = 1e-5                  # information below this fraction of the largest is not identifiable: no variance sampled there
 MIN_LONE_PLANE_M2 = 8.0           # m2: a lone plane smaller than this does not become a shed wing
-MIN_WING_AREA_M2 = 5.0            # m2 of visible roof a grown wing must show (about 54 sq ft)
+MIN_WING_AREA_M2 = 8.0            # m2 of roof a wing must show of its own (about 86 sq ft): less is a tree top, a chimney, a vent
 G5_SIGMA_FT = 4.0                 # informative gate: ridge / hip / valley sigma at most this ...
 G5_SIGMA_PCT = 0.08               # ... or this share of the line
 NEAR_BIC = {"lidar": 12.0, "dsm": 25.0}   # topologies this close to the best (BIC units) set the topology sigma
@@ -1934,7 +1934,8 @@ def fit_city(model, footprint, lidar_pts, **kw):
     return res
 
 
-def apply_to_roof_json(doc, res, spec_dir=None, solid_totals_key="edgeTotalsCitySolid", compare_label="city solid"):
+def apply_to_roof_json(doc, res, spec_dir=None, solid_totals_key="edgeTotalsCitySolid", compare_label="city solid",
+                       own_label=None):
     """Put the wing lines into a ``roof.json`` document (in place): ``summary.edgeTotals`` becomes the wing lines
     (with sigma and label) when the fit is usable (converged, gate G3 passed); the solid's totals are kept in
     ``summary.edgeTotalsCitySolid``. The roof area, planes and the individual edges stay the skill's own. Adds
@@ -1969,7 +1970,7 @@ def apply_to_roof_json(doc, res, spec_dir=None, solid_totals_key="edgeTotalsCity
     flags.append({"code": "wings-lines", "severity": "info",
                   "message": "ridge, hip, valley, eave, rake and wall-flashing totals come from the fitted wing model "
                              "(roof_z rms %.3f m, gate G3 passed); the roof area, pitches and planes stay the %s's"
-                             % (res.gates["G3"]["rmsM"], compare_label)})
+                             % (res.gates["G3"]["rmsM"], own_label or compare_label)})
     for q in doc.get("quantities", []) or []:                    # Missoula roof.json: one record per line total
         kind = str(q.get("id", ""))[5:] if str(q.get("id", "")).startswith("line-") else None
         if kind in res.lines and res.lines[kind]["count"]:

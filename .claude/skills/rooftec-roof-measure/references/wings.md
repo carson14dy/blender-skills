@@ -33,7 +33,7 @@ y north, z up above the ground (the frame of `roof.json`).
    perpendicular wing runs to that wing's ridge. Points the model does not explain are searched for a missed small plane
    (free RANSAC and a 1-parameter search over the roof's own pitch and the house axes) and every plane gets the missing partner
    slope anchored on a straight outline edge that faces up its slope (this is how a small cross gable that the raster sees in two
-   or three cells is proposed). A grown wing must show at least 5 m2 of roof (not a tree top or a vent).
+   or three cells is proposed). Every wing must show at least 8 m2 of roof of its own (more than 12 cm above every other wing); a wing that does not is dropped and the rest refitted (a near-copy of a neighbour, a tree top, a vent stack).
 3. **Choice.** Candidates are ranked by the residual at their start values and the best few are fitted; the winner is the lowest
    `chi2 + k ln n` (BIC) plus a penalty of 30 for each owner fact that it contradicts.
 4. **Fit.** `fusion` (robust Levenberg-Marquardt, Huber) fits the wing numbers to every observation with its sigma:
@@ -91,7 +91,7 @@ each as `matches` / `differs` and never blocks.
 * A small roof part seen in two or three 3-ft cells cannot be told from a neighbour's extension by the raster. The wing count then
   depends on the grid offset (the Sioux Falls cross gable at the notch: 2 or 3 wings over 16 offsets); the sigma and the topology
   spread say so, and owner facts or the aerial settle it.
-* Chimneys, dormers under 5 m2, skylights, curved and flat parapet roofs are not modelled; a roof the wings do not explain fails G3.
+* Chimneys, dormers under 8 m2, skylights, curved and flat parapet roofs are not modelled; a roof the wings do not explain fails G3.
 * The wing model needs shapely 2.0+ (the rest of the skill does not).
 * Interior line ends (valley and ridge ends) are good to about 0.15 m each; a 0.1 m height mismatch at a cross-gable junction can
   leave a 0.45 m sill and shorten a valley by up to 1 m. This is inside the quoted sigma.
