@@ -1,0 +1,6 @@
+out/elev_*.png
+out/persp_*.png
+out/cam_*.png
+__pycache__/
+*.pyc
+*.blend1

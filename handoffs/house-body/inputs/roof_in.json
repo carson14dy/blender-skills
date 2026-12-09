@@ -1,0 +1,510 @@
+{
+ "schema": "house-body-roof/1",
+ "about": "Roof planes and edges from the measure lane (desk estimate), local frame x east, y north, z up, z = 0 at the lidar ground. Replace with the refit roof.json by rerunning prep_inputs.py.",
+ "source_tier": "desk-estimate",
+ "created_on": "2026-12-09",
+ "roof_z_sigma_m": 0.12,
+ "roof_z_sigma_note": "the lane fitted the 3-ft surface with sigma 0.12 m per cell; plane fit rms is 0.04 m",
+ "glb_recentre_xy": [
+  -0.326,
+  -2.6165
+ ],
+ "glb_recentre_note": "roof.glb is centred on the plane-vertex bounding box, Y up, z = -north; body.glb uses the same shift",
+ "overhang_m": 0.3048,
+ "planes": [
+  {
+   "id": 0,
+   "polygon": [
+    [
+     3.872,
+     -0.083,
+     4.6
+    ],
+    [
+     7.099,
+     -0.964,
+     4.633
+    ],
+    [
+     8.809,
+     6.182,
+     2.293
+    ],
+    [
+     -0.777,
+     8.539,
+     2.277
+    ],
+    [
+     -7.542,
+     7.059,
+     3.239
+    ],
+    [
+     -8.59,
+     2.89,
+     4.608
+    ]
+   ],
+   "pitch_deg": 17.66,
+   "pitch_in12": 3.82,
+   "azimuth_deg": 13.5,
+   "tag": null
+  },
+  {
+   "id": 1,
+   "polygon": [
+    [
+     3.872,
+     -0.083,
+     4.6
+    ],
+    [
+     -8.59,
+     2.89,
+     4.608
+    ],
+    [
+     -9.701,
+     -1.531,
+     3.157
+    ],
+    [
+     -0.152,
+     -3.816,
+     3.149
+    ],
+    [
+     -0.579,
+     -5.601,
+     2.564
+    ],
+    [
+     6.366,
+     -1.379,
+     4.382
+    ],
+    [
+     7.097,
+     -0.972,
+     4.561
+    ]
+   ],
+   "pitch_deg": 17.66,
+   "pitch_in12": 3.82,
+   "azimuth_deg": 193.3,
+   "tag": null
+  },
+  {
+   "id": 2,
+   "polygon": [
+    [
+     -0.579,
+     -5.601,
+     2.564
+    ],
+    [
+     -2.012,
+     -11.589,
+     2.587
+    ],
+    [
+     3.508,
+     -12.91,
+     4.394
+    ],
+    [
+     6.366,
+     -1.379,
+     4.382
+    ]
+   ],
+   "pitch_deg": 17.67,
+   "pitch_in12": 3.82,
+   "azimuth_deg": 284.1,
+   "tag": "attached garage (owner)"
+  },
+  {
+   "id": 3,
+   "polygon": [
+    [
+     3.508,
+     -12.91,
+     4.394
+    ],
+    [
+     7.111,
+     -13.772,
+     3.303
+    ],
+    [
+     9.049,
+     -5.672,
+     3.314
+    ],
+    [
+     6.139,
+     -4.976,
+     4.195
+    ],
+    [
+     7.097,
+     -0.972,
+     4.201
+    ],
+    [
+     6.366,
+     -1.379,
+     4.382
+    ]
+   ],
+   "pitch_deg": 16.42,
+   "pitch_in12": 3.54,
+   "azimuth_deg": 103.7,
+   "tag": "attached garage (owner)"
+  }
+ ],
+ "edges": [
+  {
+   "id": 0,
+   "type": "ridge",
+   "a": [
+    -8.59,
+    2.89,
+    4.608
+   ],
+   "b": [
+    3.872,
+    -0.083,
+    4.6
+   ],
+   "planes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": 1,
+   "type": "ridge",
+   "a": [
+    6.366,
+    -1.379,
+    4.382
+   ],
+   "b": [
+    3.508,
+    -12.91,
+    4.394
+   ],
+   "planes": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": 2,
+   "type": "ridge",
+   "a": [
+    7.096,
+    -0.972,
+    4.561
+   ],
+   "b": [
+    3.872,
+    -0.083,
+    4.6
+   ],
+   "planes": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": 3,
+   "type": "valley",
+   "a": [
+    6.366,
+    -1.379,
+    4.382
+   ],
+   "b": [
+    -0.579,
+    -5.601,
+    2.564
+   ],
+   "planes": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 4,
+   "type": "eave",
+   "a": [
+    -0.777,
+    8.539,
+    2.277
+   ],
+   "b": [
+    8.809,
+    6.182,
+    2.293
+   ],
+   "planes": [
+    0
+   ]
+  },
+  {
+   "id": 5,
+   "type": "eave",
+   "a": [
+    -0.152,
+    -3.816,
+    3.149
+   ],
+   "b": [
+    -9.701,
+    -1.531,
+    3.157
+   ],
+   "planes": [
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "type": "eave",
+   "a": [
+    9.049,
+    -5.672,
+    3.314
+   ],
+   "b": [
+    7.111,
+    -13.772,
+    3.303
+   ],
+   "planes": [
+    3
+   ]
+  },
+  {
+   "id": 7,
+   "type": "eave",
+   "a": [
+    -2.012,
+    -11.589,
+    2.587
+   ],
+   "b": [
+    -0.579,
+    -5.601,
+    2.564
+   ],
+   "planes": [
+    2
+   ]
+  },
+  {
+   "id": 8,
+   "type": "eave",
+   "a": [
+    7.097,
+    -0.972,
+    4.201
+   ],
+   "b": [
+    6.139,
+    -4.976,
+    4.195
+   ],
+   "planes": [
+    3
+   ]
+  },
+  {
+   "id": 9,
+   "type": "rake",
+   "a": [
+    8.809,
+    6.182,
+    2.293
+   ],
+   "b": [
+    7.099,
+    -0.964,
+    4.633
+   ],
+   "planes": [
+    0
+   ]
+  },
+  {
+   "id": 10,
+   "type": "rake",
+   "a": [
+    -7.542,
+    7.059,
+    3.239
+   ],
+   "b": [
+    -0.777,
+    8.539,
+    2.277
+   ],
+   "planes": [
+    0
+   ]
+  },
+  {
+   "id": 11,
+   "type": "rake",
+   "a": [
+    3.508,
+    -12.91,
+    4.394
+   ],
+   "b": [
+    -2.012,
+    -11.589,
+    2.587
+   ],
+   "planes": [
+    2
+   ]
+  },
+  {
+   "id": 12,
+   "type": "rake",
+   "a": [
+    -9.701,
+    -1.531,
+    3.157
+   ],
+   "b": [
+    -8.59,
+    2.89,
+    4.608
+   ],
+   "planes": [
+    1
+   ]
+  },
+  {
+   "id": 13,
+   "type": "rake",
+   "a": [
+    -8.59,
+    2.89,
+    4.608
+   ],
+   "b": [
+    -7.542,
+    7.059,
+    3.239
+   ],
+   "planes": [
+    0
+   ]
+  },
+  {
+   "id": 14,
+   "type": "rake",
+   "a": [
+    7.111,
+    -13.772,
+    3.303
+   ],
+   "b": [
+    3.508,
+    -12.91,
+    4.394
+   ],
+   "planes": [
+    3
+   ]
+  },
+  {
+   "id": 15,
+   "type": "rake",
+   "a": [
+    6.139,
+    -4.976,
+    4.195
+   ],
+   "b": [
+    9.049,
+    -5.672,
+    3.314
+   ],
+   "planes": [
+    3
+   ]
+  },
+  {
+   "id": 16,
+   "type": "rake",
+   "a": [
+    -0.579,
+    -5.601,
+    2.564
+   ],
+   "b": [
+    -0.152,
+    -3.816,
+    3.149
+   ],
+   "planes": [
+    1
+   ]
+  },
+  {
+   "id": 17,
+   "type": "rake",
+   "a": [
+    6.366,
+    -1.379,
+    4.382
+   ],
+   "b": [
+    7.097,
+    -0.972,
+    4.561
+   ],
+   "planes": [
+    1
+   ]
+  }
+ ],
+ "owner_facts": {
+  "frontFacesDeg": 180,
+  "garageAttached": true,
+  "garageGableFacesStreet": true,
+  "garageRoofLowerThanHouse": true,
+  "garageTiesInWithValleys": true,
+  "mainRidgeParallelToStreet": true,
+  "chimneys": 2,
+  "chimneySizesFt": [
+   "2x2",
+   "2x3"
+  ],
+  "flues": 1,
+  "plumbingVents": 3,
+  "reroofYear": 2022
+ },
+ "county_record": {
+  "note": "county record, may be stale",
+  "first_floor_ft2": 1288,
+  "basement_ft2": 1288,
+  "basement_finished_ft2": 1200,
+  "garage_ft2": 528,
+  "deck_ft2": 320,
+  "porches_ft2": [
+   25,
+   48
+  ],
+  "fireplace_openings": 2,
+  "year_built": 1965,
+  "stories": "1.0"
+ }
+}
