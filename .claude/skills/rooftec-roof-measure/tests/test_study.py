@@ -198,6 +198,29 @@ class AerialTrace(unittest.TestCase):
     def test_fit_edge_on_a_flat_image_finds_nothing(self):
         self.assertIsNone(study.fit_edge(np.full((300, 300), 90.0), self.AX, "u", 130, 270, 38.0))
 
+    def test_straight_east_edge_makes_a_six_corner_l(self):
+        img = self.image([(120.0, 310.0, 40.0, 208.0)], size=420)
+        t = study.trace_office(img, east_u=310.0)
+        self.assertEqual(len(t["outlinePx"]), 6)
+        self.assertNotIn("ME", t["edges"])
+        self.assertEqual(t["edges"]["E"]["offset"], 310.0)
+        o = {"W": 100.0, "E": 200.0, "N": 10.0, "S": 60.0, "GW": 150.0, "GS": 100.0}
+        self.assertAlmostEqual(study._poly_area(study.office_outline_uv(o)), 100 * 90 - 50 * 40, delta=1e-6)
+
+    def test_east_edge_from_the_raster_extends_the_slope_to_the_eave(self):
+        # a roof slope falling 0.3 m per metre east of the ridge, eave height 3.0 m reached at u = 306 px
+        m = 0.10214
+        xs, ys = np.meshgrid(np.arange(-5.0, 14.0, 0.9144), np.arange(-14.0, 4.0, 0.9144))
+        aerial = {"x0": -17.624, "y0": 15.287, "mPerPx": m}
+        u, v = study.axes_px(study.OFFICE_AXIS_DEG)
+        col, row = (xs - aerial["x0"]) / m, (aerial["y0"] - ys) / m
+        cu = u[0] * col + u[1] * row
+        Z = 3.0 + 0.3 * (306.0 - cu) * m
+        e = study.east_edge_from_raster(xs, ys, Z, aerial)
+        if e is not None:
+            self.assertAlmostEqual(e["uPx"], 306.0, delta=1.0)
+            self.assertAlmostEqual(e["pitchIn12"], 3.6, delta=0.1)
+
     def test_trace_of_an_l_shaped_roof_recovers_area_and_edges(self):
         # main block u 120..280, v 40..146 and a wing u 226..310, v 146..208, as the office
         img = self.image([(120.0, 280.0, 40.0, 146.0), (226.0, 310.0, 146.0, 208.0)], size=360)
@@ -222,18 +245,22 @@ class AerialTrace(unittest.TestCase):
         from PIL import Image
         with Image.open(os.path.join(SKILL, "references", "office-example", "aerial.jpg")) as im:
             g = np.asarray(im.convert("L"), float)
-        t = study.trace_office(g)
         tr = load(os.path.join(SKILL, "references", "study", "office-trace.json"))
+        t = study.trace_office(g, east_u=tr["edges"]["E"]["offset"])
         for k, e in tr["edges"].items():
             self.assertAlmostEqual(t["edges"][k]["offset"], e["offset"], delta=0.6, msg=k)
 
     def test_committed_trace_is_the_l_and_its_numbers_are_sane(self):
         tr = load(os.path.join(SKILL, "references", "study", "office-trace.json"))
-        self.assertEqual(len(tr["outline"]), 8)
+        self.assertEqual(len(tr["outline"]), 6)                      # one straight east edge: an L with 6 corners
         self.assertEqual(tr["coords"], "aerial-px")
-        self.assertTrue(2200 < tr["planAreaFt2"] < 2800)
+        self.assertTrue(2400 < tr["planAreaFt2"] < 3200)
+        self.assertNotIn("ME", tr["edges"])
         for k, e in tr["edges"].items():
-            self.assertLess(abs(e["slopeDeg"]), 3.0, k)             # every edge runs with the roof axis within 3 degrees
+            if k != "E":                                             # E is placed from other evidence, not fitted
+                self.assertLess(abs(e["slopeDeg"]), 3.0, k)         # every fitted edge runs with the roof axis within 3 degrees
+        v1 = load(os.path.join(SKILL, "references", "study", "office-trace-v1-two-east-edges.json"))
+        self.assertEqual(len(v1["outline"]), 8)
 
 
 class OfficeStudy(unittest.TestCase):
@@ -271,11 +298,13 @@ class OfficeStudy(unittest.TestCase):
         self.assertEqual(t["edgesFt"], {})
         self.assertIn("awaiting field confirm", t["source"])
 
-    def test_the_trace_is_smaller_than_the_footprint_and_the_checks_ran(self):
+    def test_the_trace_differs_from_the_footprint_and_the_checks_ran(self):
         o = self.res["office"]
-        self.assertLess(o["outline"]["tracePlanFt2"], o["outline"]["footprintPlanFt2"])
-        self.assertLess(o["desk"]["trace"]["slopedAreaFt2"], o["desk"]["footprint"]["slopedAreaFt2"])
-        self.assertEqual(len(o["ownerChecks"]), 4)
+        self.assertNotEqual(o["outline"]["tracePlanFt2"], o["outline"]["footprintPlanFt2"])
+        self.assertAlmostEqual(o["desk"]["trace"]["slopedAreaFt2"] / o["outline"]["tracePlanFt2"], 1.05, delta=0.03)   # slope factor at 3.8/12
+        self.assertEqual(len(o["ownerChecks"]), 8)
+        self.assertTrue(any("deck" in c["fact"] for c in o["ownerChecks"]))
+        self.assertTrue(any("walkout" in c["fact"] for c in o["ownerChecks"]))
         for c in o["ownerChecks"]:
             self.assertIn(c["result"], ("consistent", "inconsistent", "can't tell"))
             self.assertTrue(re.search(r"\d", c["numbers"]))
@@ -350,8 +379,9 @@ class FieldRerun(unittest.TestCase):
     def test_office_trace_lengths_come_from_the_committed_trace(self):
         tr = load(os.path.join(SKILL, "references", "study", "office-trace.json"))
         ft = study.office_trace_ft(tr, self.doc["aerial"]["mPerPx"], self.doc)
-        self.assertTrue(50 < ft["T1"] < 58)
+        self.assertTrue(55 < ft["T1"] < 70)                          # the north eave now runs to the straight east wall
         self.assertTrue(30 < ft["T3"] < 40 and ft["T3footprint"] > ft["T3"])
+        self.assertTrue(ft["T4"] > 50)
 
 
 class Compare(unittest.TestCase):

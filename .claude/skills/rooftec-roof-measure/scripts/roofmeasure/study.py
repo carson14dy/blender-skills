@@ -512,7 +512,11 @@ EDGE_SIGMA_M = {"clear": 0.3, "weak": 0.8, "obscured": 0.8}     # one standard d
 
 
 def office_outline_uv(o):
-    """The L-shaped outline in the rotated pixel frame from the seven edge offsets (a dict name -> offset)."""
+    """The L-shaped outline in the rotated pixel frame from the edge offsets (a dict name -> offset). With one east edge "E"
+    (the east wall runs straight from the deck to the garage, owner fact) the L has 6 corners; with separate main-block and
+    wing east edges "ME" and "WE" it has 8."""
+    if "E" in o:
+        return [(o["W"], o["N"]), (o["E"], o["N"]), (o["E"], o["GS"]), (o["GW"], o["GS"]), (o["GW"], o["S"]), (o["W"], o["S"])]
     return [(o["W"], o["N"]), (o["ME"], o["N"]), (o["ME"], o["S"]), (o["WE"], o["S"]), (o["WE"], o["GS"]),
             (o["GW"], o["GS"]), (o["GW"], o["S"]), (o["W"], o["S"])]
 
@@ -522,27 +526,62 @@ def uv_to_px(uv, axis_deg=OFFICE_AXIS_DEG):
     return [[round(float(a * u[0] + b * v[0]), 1), round(float(a * u[1] + b * v[1]), 1)] for a, b in uv]
 
 
-def trace_office(gray, axis_deg=OFFICE_AXIS_DEG, edges=OFFICE_EDGES, m_per_px=0.10214):
-    """Fit the seven edges and build the outline. Returns dict(edges, outlinePx, planAreaFt2, planAreaSigmaFt2).
-    An edge that cannot be fitted keeps its first guess and is marked `kept`."""
+def trace_office(gray, axis_deg=OFFICE_AXIS_DEG, edges=OFFICE_EDGES, m_per_px=0.10214, east_u=None, east_sigma_m=0.5, east_note=None):
+    """Fit the edges and build the outline. Returns dict(edges, outlinePx, planAreaFt2, planAreaSigmaFt2).
+    An edge that cannot be fitted keeps its first guess and is marked `kept`. With east_u (pixels along the roof axis) the east
+    wall is one straight edge "E" at that position, replacing the fitted ME and WE: the owner says the east wall runs straight
+    from the deck to the garage, and the position of a wall under a tree has to come from other evidence (see `east_edge_from_raster`)."""
     fits, off = {}, {}
     for k, (along, a0, a1, o0, band, seen) in edges.items():
+        if east_u is not None and k in ("ME", "WE"):
+            continue
         r = fit_edge(gray, axis_deg, along, a0, a1, o0, band)
         fits[k] = dict(r or {"offset": o0, "samples": 0, "inliers": 0}, seen=seen, kept=r is None)
         off[k] = fits[k]["offset"]
+    if east_u is not None:
+        fits["E"] = {"offset": round(float(east_u), 1), "seen": "obscured by a tree", "kept": False, "samples": 0, "inliers": 0,
+                     "note": east_note or "set from other evidence"}
+        off["E"] = float(east_u)
     uv = office_outline_uv(off)
     area_px = _poly_area(uv)
-    # area uncertainty: each edge position shifts the area by (its length) x (its position error)
     sig = {k: EDGE_SIGMA_M[fits[k]["seen"].split(" ")[0]] / m_per_px for k in fits}
-    L_main_u = off["ME"] - off["W"]
-    L_main_v = off["S"] - off["N"]
-    L_wing_u = off["WE"] - off["GW"]
-    L_wing_v = off["GS"] - off["S"]
-    var = ((L_main_u * sig["N"]) ** 2 + (L_main_v * sig["W"]) ** 2 + ((L_main_u - L_wing_u) * sig["S"]) ** 2 + (L_main_v * sig["ME"]) ** 2
-           + (L_wing_v * sig["GW"]) ** 2 + (L_wing_u * sig["GS"]) ** 2 + (L_wing_v * sig["WE"]) ** 2)
+    if east_u is not None:
+        sig["E"] = east_sigma_m / m_per_px
+        Lm_u, Lm_v = off["E"] - off["W"], off["S"] - off["N"]
+        Lw_u, Lw_v = off["E"] - off["GW"], off["GS"] - off["S"]
+        var = ((Lm_u * sig["N"]) ** 2 + (Lm_v * sig["W"]) ** 2 + ((Lm_u - Lw_u) * sig["S"]) ** 2 + ((Lm_v + Lw_v) * sig["E"]) ** 2
+               + (Lw_v * sig["GW"]) ** 2 + (Lw_u * sig["GS"]) ** 2)
+    else:
+        L_main_u = off["ME"] - off["W"]
+        L_main_v = off["S"] - off["N"]
+        L_wing_u = off["WE"] - off["GW"]
+        L_wing_v = off["GS"] - off["S"]
+        var = ((L_main_u * sig["N"]) ** 2 + (L_main_v * sig["W"]) ** 2 + ((L_main_u - L_wing_u) * sig["S"]) ** 2 + (L_main_v * sig["ME"]) ** 2
+               + (L_wing_v * sig["GW"]) ** 2 + (L_wing_u * sig["GS"]) ** 2 + (L_wing_v * sig["WE"]) ** 2)
     k2 = (m_per_px ** 2) / M2_PER_FT2
     return {"axisDeg": axis_deg, "edges": fits, "outlineUv": [[round(a, 1), round(b, 1)] for a, b in uv], "outlinePx": uv_to_px(uv, axis_deg),
             "planAreaFt2": round(area_px * k2, 0), "planAreaSigmaFt2": round(math.sqrt(var) * k2, 0)}
+
+
+def east_edge_from_raster(X, Y, Z, aerial, axis_deg=OFFICE_AXIS_DEG, eave_z=3.0, u_range=(268, 290), v_range=(152, 200), z_range=(3.2, 4.6)):
+    """Where the garage wing's east eave must be, from the raster: the east slope's cells between the ridge and the first tree
+    (roof height only), fitted as height against distance along the roof axis, solved for the eave height. Returns dict(uPx,
+    cells, pitchIn12, rmsM). Under the tree the raster sees no roof; this extrapolates a slope that is seen over about 2 m."""
+    import numpy as np
+    u, v = axes_px(axis_deg)
+    m = aerial["mPerPx"]
+    col = (X - aerial["x0"]) / m
+    row = (aerial["y0"] - Y) / m
+    cu, cv = u[0] * col + u[1] * row, v[0] * col + v[1] * row
+    s = (cu >= u_range[0]) & (cu < u_range[1]) & (cv >= v_range[0]) & (cv < v_range[1]) & (Z > z_range[0]) & (Z < z_range[1])
+    if s.sum() < 6:
+        return None
+    A = np.column_stack([cu[s], np.ones(int(s.sum()))])
+    k, c0 = np.linalg.lstsq(A, Z[s], rcond=None)[0]
+    if k >= 0:
+        return None
+    res = Z[s] - A @ np.array([k, c0])
+    return {"uPx": round(float((eave_z - c0) / k), 1), "cells": int(s.sum()), "pitchIn12": round(float(-k / m * 12), 2), "rmsM": round(float(res.std()), 3)}
 
 
 def _poly_area(pts):
@@ -672,6 +711,41 @@ def owner_checks(T, wing, main, X, Y, Z, docs, tie_xy=None):
     return out
 
 
+def walkout_checks(T, X, Y, Z, trace, aerial, footprint_ring_px=None):
+    """The owner's second set of facts (north wall one flat two-story wall, a large uncovered deck on the back, the east wall straight
+    from the deck to the garage, steps and an air conditioner on the east side) against the raster. Z is metres above the median
+    ground around the footprint; cells north of the house stand on lower ground."""
+    import numpy as np
+    u, v = axes_px(trace.get("axisDeg", OFFICE_AXIS_DEG))
+    m = aerial["mPerPx"]
+    col, row = (X - aerial["x0"]) / m, (aerial["y0"] - Y) / m
+    cu, cv = u[0] * col + u[1] * row, v[0] * col + v[1] * row
+    uv = trace["outlineUv"]
+    uW, uE, vN = uv[0][0], max(p[0] for p in uv), uv[0][1]
+    out = []
+    north = (cu > uW) & (cu < uE) & (cv > vN - 60) & (cv < vN - 25)
+    south = (cu > uW) & (cu < 200) & (cv > uv[-1][1] + 6) & (cv < uv[-1][1] + 50)
+    n_ground, s_ground = float(np.median(Z[north])), float(np.median(Z[south]))
+    drop = s_ground - n_ground
+    out.append({"fact": "the north wall is one flat two-story wall (a walkout)",
+                "result": "consistent" if 1.8 <= drop <= 4.0 else "can't tell",
+                "numbers": "the ground north of the house is %.1f m below the ground south of it (median of %d and %d raster cells), about one story. The north eave is one straight line in the aerial (the edge fit follows it along its whole length, no jog)." % (drop, north.sum(), south.sum())})
+    strip = (cu > uW + 5) & (cu < uE - 5) & (cv > vN - 22) & (cv < vN - 1) & (Z > -1.0) & (Z < 2.2)
+    z = Z[strip]
+    deck = int(((z > 0.2) & (z < 0.7)).sum())
+    rail = int(((z > 1.2) & (z < 1.9)).sum())
+    out.append({"fact": "a large uncovered deck on the back (north)",
+                "result": "consistent" if deck >= 3 and rail >= 6 else "can't tell",
+                "numbers": "between the roof's north edge and the footprint's north edge there are %d raster cells at 0.2 to 0.7 m (a level floor, about the height of the house floor) and %d at 1.2 to 1.9 m (a rail about 1 m above it): the 0.4 to 1.6 m strip is the deck and its rail, not a low roof. It is %.1f m wide in the raster and the footprint takes it as building." % (deck, rail, (vN - float(np.min(cv[strip]))) * m if strip.any() else 0.0)})
+    out.append({"fact": "the east wall is straight from the deck to the garage",
+                "result": "can't tell",
+                "numbers": "the raster cannot see the main block's east end (under a tree), so the fact itself is untested; the state footprint is inconsistent with it: it steps its east edge by about 3.3 m (main block 262 to 274 px, garage 305 to 314 px along the roof axis); a straight wall cannot do that. The raster puts the garage's east eave at %s px (its east slope extended from the last roof-height cells), so the straight east wall is placed there. The main block's own east end is under a tree: the cells beyond about 283 px are 5 to 14 m high." % trace.get("edges", {}).get("E", {}).get("offset", "?")})
+    out.append({"fact": "concrete steps and the air conditioner are on the east side and are not roof",
+                "result": "can't tell",
+                "numbers": "the raster cells east of the garage and house block are tree height (over 5 m) or ground; there is no low cell group (0.3 to 1.5 m) inside the footprint's east part to match steps or a condenser, so either they are outside it or the 3-ft cell hides them. The outline does not include a low object there."})
+    return out
+
+
 def run_office(cache_root, out_root, trace_json, owner_facts=None, extra_cache=None, log=None):
     """Offline: the desk estimate on the state footprint (as shipped and with the outline left raw), then on the aerial trace,
     and every comparison the study makes. cache_root is copied, so it is not changed. Returns a JSON-safe dict."""
@@ -708,9 +782,14 @@ def run_office(cache_root, out_root, trace_json, owner_facts=None, extra_cache=N
         a = ar
         def blk(rect):
             return Polygon(px_to_local(uv_to_px(rect, trace_json.get("axisDeg", OFFICE_AXIS_DEG)), a))
-        main = blk([uv[0], uv[1], uv[2], uv[7]])
-        wing = blk([uv[6], uv[3], uv[4], uv[5]])
+        if len(uv) == 6:      # one straight east edge: (W,N) (E,N) (E,GS) (GW,GS) (GW,S) (W,S)
+            main = blk([uv[0], uv[1], (uv[1][0], uv[4][1]), uv[5]])
+            wing = blk([uv[4], (uv[2][0], uv[4][1]), uv[2], uv[3]])
+        else:
+            main = blk([uv[0], uv[1], uv[2], uv[7]])
+            wing = blk([uv[6], uv[3], uv[4], uv[5]])
         out["ownerChecks"] = owner_checks(T, wing, main, ctx["X"], ctx["Y"], ctx["Z"], runs["footprint"])
+        out["ownerChecks"] += walkout_checks(T, ctx["X"], ctx["Y"], ctx["Z"], trace_json, ar)
     return out
 
 
@@ -735,6 +814,7 @@ FIELD_TEMPLATE = {
     "tapes": [{"edgeId": 4, "name": "T1: north eave, from the NE corner west", "lengthFt": None, "fullRunFt": None},
               {"edgeId": 6, "name": "T2: garage wing east eave, from the south corner north", "lengthFt": None, "fullRunFt": None}],
     "depthFt": {"name": "T3 (optional): house block depth at the west end, north eave to south eave, shingle edge to shingle edge", "lengthFt": None},
+    "eastWallFt": {"name": "T4 (optional): east wall at the shingle edge, from the deck end to the garage's south corner, in one straight pull", "lengthFt": None},
     "counts": {"chimneys": None, "flues": None, "plumbingVents": None, "otherRoofPenetrations": None},
     "notes": ""}
 
@@ -799,6 +879,10 @@ def rerun_office_field(doc, inp, desk_runs, trace_ft=None):
         runs.append({"name": "T3 house block depth", "tapedFt": float(dp), "traceFt": trace_ft.get("T3"), "footprintFt": trace_ft.get("T3footprint"),
                      "traceVsTapedPct": None if not trace_ft.get("T3") else round(100.0 * (trace_ft["T3"] - float(dp)) / float(dp), 1),
                      "footprintVsTapedPct": None if not trace_ft.get("T3footprint") else round(100.0 * (trace_ft["T3footprint"] - float(dp)) / float(dp), 1)})
+    ew = (inp.get("eastWallFt") or {}).get("lengthFt")
+    if ew not in (None, ""):
+        runs.append({"name": "T4 east wall", "tapedFt": float(ew), "traceFt": trace_ft.get("T4"),
+                     "traceVsTapedPct": None if not trace_ft.get("T4") else round(100.0 * (trace_ft["T4"] - float(ew)) / float(ew), 1)})
     if runs:
         out["outlineChecks"] = runs
     return out
@@ -809,7 +893,9 @@ def office_trace_ft(trace, m_per_px, doc):
     (T2), and the house block depth in the trace and in the shipped footprint outline (T3). Plan lengths, at the eave."""
     o = {k: v["offset"] for k, v in trace["edges"].items()}
     ft = m_per_px / 0.3048
-    out = {"T1": round((o["ME"] - o["W"]) * ft, 1), "T2": round((o["GS"] - o["S"]) * ft, 1), "T3": round((o["S"] - o["N"]) * ft, 1)}
+    east = o["E"] if "E" in o else o["ME"]
+    out = {"T1": round((east - o["W"]) * ft, 1), "T2": round((o["GS"] - o["S"]) * ft, 1), "T3": round((o["S"] - o["N"]) * ft, 1),
+           "T4": round((o["GS"] - o["N"]) * ft, 1)}
     edges = {e["id"]: e for e in doc["edges"]}
     if 4 in edges and 5 in edges:
         a, b, c = edges[4]["a"], edges[4]["b"], edges[5]["a"]

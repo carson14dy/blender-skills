@@ -2920,95 +2920,95 @@
     ]
    },
    "trace": {
-    "slopedAreaFt2": 2634.1,
-    "squares": 26.34,
-    "predominantPitchIn12": 3.81,
+    "slopedAreaFt2": 3023.9,
+    "squares": 30.24,
+    "predominantPitchIn12": 3.83,
     "range": [
-     2367.0,
-     2901.0
+     2756.0,
+     3292.0
     ],
-    "plusMinusPct": 10.1,
+    "plusMinusPct": 8.9,
     "edges": {
-     "ridge": 86.4,
-     "hip": 1.5,
-     "valley": 18.6,
-     "eave": 142.7,
-     "rake": 116.7
+     "ridge": 96.3,
+     "hip": 0.0,
+     "valley": 20.7,
+     "eave": 162.7,
+     "rake": 98.0
     },
-    "planAreaFt2": 2510.4,
+    "planAreaFt2": 2881.6,
     "planes": 5,
     "planeList": [
      {
       "id": 0,
-      "pitchIn12": 3.81,
-      "azimuthDeg": 13.5,
-      "areaFt2": 1100.1
+      "pitchIn12": 3.83,
+      "azimuthDeg": 13.4,
+      "areaFt2": 1311.6
      },
      {
       "id": 1,
-      "pitchIn12": 3.81,
-      "azimuthDeg": 193.7,
-      "areaFt2": 756.5
+      "pitchIn12": 3.83,
+      "azimuthDeg": 193.3,
+      "areaFt2": 752.4
      },
      {
       "id": 2,
-      "pitchIn12": 3.6,
-      "azimuthDeg": 283.7,
-      "areaFt2": 404.0
+      "pitchIn12": 3.99,
+      "azimuthDeg": 101.2,
+      "areaFt2": 519.6
      },
      {
       "id": 3,
-      "pitchIn12": 4.04,
-      "azimuthDeg": 99.9,
-      "areaFt2": 363.1
+      "pitchIn12": 3.53,
+      "azimuthDeg": 283.3,
+      "areaFt2": 413.6
      },
      {
       "id": 4,
-      "pitchIn12": 3.6,
-      "azimuthDeg": 283.7,
-      "areaFt2": 10.3
+      "pitchIn12": 3.83,
+      "azimuthDeg": 193.3,
+      "areaFt2": 26.8
      }
     ]
    }
   },
   "outline": {
    "footprintPlanFt2": 2718.0,
-   "tracePlanFt2": 2511.0,
-   "traceVsFootprintPct": -7.6,
-   "onlyInFootprintFt2": 403.0,
-   "onlyInTraceFt2": 196.0,
+   "tracePlanFt2": 2883.0,
+   "traceVsFootprintPct": 6.1,
+   "onlyInFootprintFt2": 352.0,
+   "onlyInTraceFt2": 518.0,
    "cellsOnlyInFootprint": {
-    "cells": 44,
-    "areaFt2": 396.0,
+    "cells": 38,
+    "areaFt2": 342.0,
     "low": 17,
     "roofHeight": 17,
-    "treeHeight": 10
+    "treeHeight": 4
    },
    "cellsOnlyInTrace": {
-    "cells": 22,
-    "areaFt2": 198.0,
-    "low": 0,
-    "roofHeight": 7,
-    "treeHeight": 15
+    "cells": 57,
+    "areaFt2": 513.0,
+    "low": 1,
+    "roofHeight": 10,
+    "treeHeight": 46
    },
    "cellsInBoth": {
-    "cells": 258,
-    "areaFt2": 2322.0,
+    "cells": 264,
+    "areaFt2": 2376.0,
     "low": 2,
     "roofHeight": 225,
-    "treeHeight": 31
+    "treeHeight": 37
    }
   },
   "ownerChecks": [
    {
     "fact": "the footprint includes the attached garage",
     "result": "consistent",
-    "numbers": "the wing's 30 raster cells are at roof height (eave 3.5 m, ridge 4.3 m) and join the house block at the same eave height as the house (3.3 m): one roof, one footprint. What the wing is used for (a garage) cannot be seen from above."
+    "numbers": "the wing's 30 raster cells are at roof height (eave 3.5 m, ridge 4.3 m) and join the house block at the same eave height as the house (3.1 m): one roof, one footprint. What the wing is used for (a garage) cannot be seen from above."
    },
    {
     "fact": "the garage roof is slightly lower than the house roof",
     "result": "consistent",
-    "numbers": "highest 15% of cells: house 4.59 m, wing 4.25 m, so the wing ridge is 0.33 m (1.1 ft) lower; lowest 15%: house 3.25 m, wing 3.45 m (eaves level). One raster cell is 0.91 m, so a ridge reads about 0.1 to 0.2 m low on both."
+    "numbers": "highest 15% of cells: house 4.59 m, wing 4.25 m, so the wing ridge is 0.34 m (1.1 ft) lower; lowest 15%: house 3.11 m, wing 3.45 m (eaves level). One raster cell is 0.91 m, so a ridge reads about 0.1 to 0.2 m low on both."
    },
    {
     "fact": "the garage gable faces the street, so the garage ridge runs across the house ridge (perpendicular to the street)",
@@ -3019,6 +3019,26 @@
     "fact": "the garage ties in with valleys (no wall)",
     "result": "consistent",
     "numbers": "the desk fit has 27.3 ft of valley and 0.0 ft of wall flashing; across the 6 neighbouring cell pairs where the house block meets the wing, the height step is 0.12 m on average and 0.23 m at most (a wall between a lower garage roof and the house would show 0.5 m or more). The aerial shows a straight crease running up from the south-west corner of the house block where the wing joins."
+   },
+   {
+    "fact": "the north wall is one flat two-story wall (a walkout)",
+    "result": "consistent",
+    "numbers": "the ground north of the house is 2.4 m below the ground south of it (median of 82 and 47 raster cells), about one story. The north eave is one straight line in the aerial (the edge fit follows it along its whole length, no jog)."
+   },
+   {
+    "fact": "a large uncovered deck on the back (north)",
+    "result": "consistent",
+    "numbers": "between the roof's north edge and the footprint's north edge there are 3 raster cells at 0.2 to 0.7 m (a level floor, about the height of the house floor) and 16 at 1.2 to 1.9 m (a rail about 1 m above it): the 0.4 to 1.6 m strip is the deck and its rail, not a low roof. It is 2.1 m wide in the raster and the footprint takes it as building."
+   },
+   {
+    "fact": "the east wall is straight from the deck to the garage",
+    "result": "can't tell",
+    "numbers": "the raster cannot see the main block's east end (under a tree), so the fact itself is untested; the state footprint is inconsistent with it: it steps its east edge by about 3.3 m (main block 262 to 274 px, garage 305 to 314 px along the roof axis); a straight wall cannot do that. The raster puts the garage's east eave at 309.2 px (its east slope extended from the last roof-height cells), so the straight east wall is placed there. The main block's own east end is under a tree: the cells beyond about 283 px are 5 to 14 m high."
+   },
+   {
+    "fact": "concrete steps and the air conditioner are on the east side and are not roof",
+    "result": "can't tell",
+    "numbers": "the raster cells east of the garage and house block are tree height (over 5 m) or ground; there is no low cell group (0.3 to 1.5 m) inside the footprint's east part to match steps or a condenser, so either they are outside it or the 3-ft cell hides them. The outline does not include a low object there."
    }
   ]
  },

@@ -31,6 +31,10 @@
   "name": "T3 (optional): house block depth at the west end, north eave to south eave, shingle edge to shingle edge",
   "lengthFt": null
  },
+ "eastWallFt": {
+  "name": "T4 (optional): east wall at the shingle edge, from the deck end to the garage's south corner, in one straight pull",
+  "lengthFt": null
+ },
  "counts": {
   "chimneys": null,
   "flues": null,

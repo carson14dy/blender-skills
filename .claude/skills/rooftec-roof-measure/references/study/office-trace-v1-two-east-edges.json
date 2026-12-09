@@ -1,0 +1,140 @@
+{
+ "coords": "aerial-px",
+ "outline": [
+  [
+   104.1,
+   65.5
+  ],
+  [
+   260.7,
+   103.0
+  ],
+  [
+   235.9,
+   206.6
+  ],
+  [
+   267.7,
+   214.2
+  ],
+  [
+   253.4,
+   274.0
+  ],
+  [
+   171.0,
+   254.3
+  ],
+  [
+   185.3,
+   194.5
+  ],
+  [
+   79.3,
+   169.1
+  ]
+ ],
+ "outlineUv": [
+  [
+   116.5,
+   39.5
+  ],
+  [
+   277.5,
+   39.5
+  ],
+  [
+   277.5,
+   146.0
+  ],
+  [
+   310.2,
+   146.0
+  ],
+  [
+   310.2,
+   207.5
+  ],
+  [
+   225.5,
+   207.5
+  ],
+  [
+   225.5,
+   146.0
+  ],
+  [
+   116.5,
+   146.0
+  ]
+ ],
+ "axisDeg": 13.46,
+ "edges": {
+  "N": {
+   "offset": 39.5,
+   "samples": 115,
+   "inliers": 115,
+   "madPx": 0.5,
+   "slopeDeg": -0.35,
+   "seen": "clear",
+   "kept": false
+  },
+  "W": {
+   "offset": 116.5,
+   "samples": 90,
+   "inliers": 90,
+   "madPx": 0.0,
+   "slopeDeg": -0.31,
+   "seen": "clear",
+   "kept": false
+  },
+  "S": {
+   "offset": 146.0,
+   "samples": 100,
+   "inliers": 94,
+   "madPx": 0.0,
+   "slopeDeg": -0.54,
+   "seen": "clear",
+   "kept": false
+  },
+  "GW": {
+   "offset": 225.5,
+   "samples": 93,
+   "inliers": 43,
+   "madPx": 0.0,
+   "slopeDeg": 0.28,
+   "seen": "clear but half the profile is a shadow edge",
+   "kept": false
+  },
+  "GS": {
+   "offset": 207.5,
+   "samples": 45,
+   "inliers": 27,
+   "madPx": 0.5,
+   "slopeDeg": 1.8,
+   "seen": "weak",
+   "kept": false
+  },
+  "ME": {
+   "offset": 277.5,
+   "samples": 80,
+   "inliers": 36,
+   "madPx": 0.5,
+   "slopeDeg": -0.39,
+   "seen": "obscured by a tree",
+   "kept": false
+  },
+  "WE": {
+   "offset": 310.25,
+   "samples": 45,
+   "inliers": 16,
+   "madPx": 0.75,
+   "slopeDeg": 2.05,
+   "seen": "obscured by a tree",
+   "kept": false
+  }
+ },
+ "planAreaFt2": 2511.0,
+ "planAreaSigmaFt2": 150.0,
+ "note": "Outline of the Rooftec office roof traced on references/office-example/aerial.jpg (City of Missoula 2026 aerial, 0.102 m per pixel): 7 straight edges fitted on the image brightness gradient along the roof's own axes (13.46 deg, from the DSM plane fits), joined into an L. 4 of 7 edges are clear; the wing's south edge is weak and the two east edges are under a tree (their offsets are largely the first guess). Made by scripts/roofmeasure/study.py trace_office."
+}

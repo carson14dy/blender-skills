@@ -6,20 +6,12 @@
    65.5
   ],
   [
-   260.7,
-   103.0
+   291.5,
+   110.4
   ],
   [
-   235.9,
-   206.6
-  ],
-  [
-   267.7,
-   214.2
-  ],
-  [
-   253.4,
-   274.0
+   252.4,
+   273.8
   ],
   [
    171.0,
@@ -40,19 +32,11 @@
    39.5
   ],
   [
-   277.5,
+   309.2,
    39.5
   ],
   [
-   277.5,
-   146.0
-  ],
-  [
-   310.2,
-   146.0
-  ],
-  [
-   310.2,
+   309.2,
    207.5
   ],
   [
@@ -115,26 +99,16 @@
    "seen": "weak",
    "kept": false
   },
-  "ME": {
-   "offset": 277.5,
-   "samples": 80,
-   "inliers": 36,
-   "madPx": 0.5,
-   "slopeDeg": -0.39,
+  "E": {
+   "offset": 309.2,
    "seen": "obscured by a tree",
-   "kept": false
-  },
-  "WE": {
-   "offset": 310.25,
-   "samples": 45,
-   "inliers": 16,
-   "madPx": 0.75,
-   "slopeDeg": 2.05,
-   "seen": "obscured by a tree",
-   "kept": false
+   "kept": false,
+   "samples": 0,
+   "inliers": 0,
+   "note": "mean of three: the garage east slope extended to its eave in the raster (308.1), the aerial's weak fit of the wing's east edge (310.3), the footprint's wing east edge (305 to 314, mean 309.4); the main block's own east edge is under a tree and is taken on the same line (owner fact: the east wall runs straight from the deck to the garage)"
   }
  },
- "planAreaFt2": 2511.0,
- "planAreaSigmaFt2": 150.0,
- "note": "Outline of the Rooftec office roof traced on references/office-example/aerial.jpg (City of Missoula 2026 aerial, 0.102 m per pixel): 7 straight edges fitted on the image brightness gradient along the roof's own axes (13.46 deg, from the DSM plane fits), joined into an L. 4 of 7 edges are clear; the wing's south edge is weak and the two east edges are under a tree (their offsets are largely the first guess). Made by scripts/roofmeasure/study.py trace_office."
+ "planAreaFt2": 2883.0,
+ "planAreaSigmaFt2": 145.0,
+ "note": "Version 2 (2026-12-09, after the owner's walkout and deck facts). Outline of the Rooftec office roof traced on references/office-example/aerial.jpg (City of Missoula 2026 aerial, 0.102 m per pixel): north, west, south and the garage's west and south edges fitted on the image gradient along the roof's own axes (13.46 deg, from the DSM plane fits); one straight east edge from the deck to the garage, placed from the raster and the footprint because a tree hides it in the aerial. Version 1 (two separate east edges, the main block's at the visible tree edge) is office-trace-v1-two-east-edges.json. Made by scripts/roofmeasure/study.py trace_office."
 }

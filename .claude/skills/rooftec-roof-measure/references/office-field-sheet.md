@@ -22,9 +22,11 @@ Tape at the shingle edge (the drip edge or the gutter lip), from the ladder at t
 - **T1, edge 4, the north eave.** Start at the north-east corner of the house block's roof and pull west. Desk length 32.4 ft.
 - **T2, edge 6, the garage wing's east eave.** Start at the south-east corner of the garage roof and pull north. Desk length 27.3 ft.
 
-The two desk edges are pieces of the state footprint outline, and the footprint is jagged. Where the real eave runs on past the piece, or ends sooner, tape it to the real corner and **also write the whole run**: "T1 full run" (corner to corner) and "T2 full run". The study uses the whole runs to check the outline it traced on the 2026 aerial (about 54 ft for the north eave and about 21 ft for the garage's east eave).
+The two desk edges are pieces of the state footprint outline, and the footprint is jagged. Where the real eave runs on past the piece, or ends sooner, tape it to the real corner and **also write the whole run**: "T1 full run" (corner to corner) and "T2 full run". The study uses the whole runs to check the outline it traced on the 2026 aerial (about 65 ft for the north eave, running to the east wall, and about 21 ft for the garage's east eave). The north eave is the sharpest test: if it ends near 54 ft the main block stops short of the garage's east wall, if it runs to about 65 ft the east wall is straight, as the owner says.
 
-Optional, and the best single check of what the study found: **T3, the depth of the house block** at its west end, north wall to south wall, plus the overhang on each side. The desk outline says about 39 ft eave to eave; the aerial trace says about 36 ft.
+Optional, and the best single check of what the study found: **T3, the depth of the house block** at its west end, north wall to south wall, plus the overhang on each side. The desk outline says about 39 ft eave to eave; the aerial trace says about 36 ft (the deck is not roof; the footprint includes it).
+
+Optional: **T4, the east wall** at the shingle edge, from the north-east corner of the house block's roof to the garage's south-east corner in one straight pull. The trace says about 56 ft in a straight line; a bend or a step in it is the answer to "is the east wall straight". Put it in `eastWallFt` in the input file.
 
 ## 3. Count the vents and pipes
 
