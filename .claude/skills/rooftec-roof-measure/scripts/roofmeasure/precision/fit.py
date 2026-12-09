@@ -326,7 +326,7 @@ def line_obs(ortho, edge, rec, sigma_sys_m):
 # ------------------------------------------------------------------ the joint fit
 
 class Fit:
-    def __init__(self, model, dsm, ortho, edge_obs, sigma_dsm=DSM_SIGMA, sigma_sys_m=SIGMA_SYS_M, cell_mask=None, loss="soft_l1", prior=None):
+    def __init__(self, model, dsm, ortho, edge_obs, sigma_dsm=DSM_SIGMA, sigma_sys_m=SIGMA_SYS_M, cell_mask=None, loss="soft_l1", prior=None, tapes=()):
         self.m = model
         self.dsm = dsm
         self.ortho = ortho
@@ -335,6 +335,7 @@ class Fit:
         self.ss = sigma_sys_m
         self.mask = cell_mask
         self.loss = loss
+        self.tapes = tuple(tapes)   # ((line id or plan key, value m, sigma m), ...): a tape reading as one more observation
         self.prior = prior      # (L0, sigma_L, R0, sigma_R): weak guards that stop the lean and the offset running away when few edges are seen
         self.free = model.free_index()
         self.base = model.p0.copy()
@@ -392,6 +393,12 @@ class Fit:
                 if best is None or r2 @ r2 < best @ best:
                     best = r2
             res.append(best)
+        if self.tapes:
+            lens = {ln["id"]: ln["lengthM"] for ln in lines.values()}
+            plan = WG.plan_dims(ws)
+            for key, val, sg in self.tapes:
+                m = lens.get(key, plan.get(key))
+                res.append(np.array([30.0 if m is None else (m - val) / sg]))
         return np.concatenate(res)
 
     def solve(self, x0=None, max_nfev=60):

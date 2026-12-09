@@ -32,7 +32,7 @@ def perturbed_init(house, seed, sd_edge=0.30, sd_he=0.15, sd_t=0.03, sd_theta_de
     return ws, theta0
 
 
-def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None):
+def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None, tape_sigma_m=None):
     t0 = time.time()
     house = S.random_house(seed, kind)
     dsm = S.make_dsm(house, seed, stat=stat)
@@ -43,7 +43,16 @@ def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SI
     out = {"seed": seed, "kind": house.meta["kind"], "stat": stat, "tiltDeg": o["tilt_deg"], "trueL": o["L"].tolist(), "trueR": o["R"].tolist(),
            "camH": 1.0 / o["kappa"]}
     try:
-        r = P.measure(ws0, th0, fixed, dsm, ortho, sigma_sys_m=sigma_sys_m, log=log)
+        tapes = ()
+        if tape_sigma_m:
+            # two tapes, read on the exact roof with a +-sigma error: the main block's span across the ridge (eave to eave) and one rake
+            tl = WG.lines(house.wings)
+            span_key = "W0.span"
+            rake = [l for l in tl if l["type"] == "rake" and l["id"].startswith("rake:W0.")][0]
+            rng = np.random.default_rng(seed + 900)
+            tapes = ((span_key, WG.plan_dims(house.wings)[span_key] + rng.normal(0, tape_sigma_m), tape_sigma_m),
+                     (rake["id"], rake["lengthM"] + rng.normal(0, tape_sigma_m), tape_sigma_m))
+        r = P.measure(ws0, th0, fixed, dsm, ortho, sigma_sys_m=sigma_sys_m, log=log, tapes=tapes)
     except Exception as ex:                       # a house the algorithm cannot handle is a failure, counted
         out["error"] = repr(ex)
         out["seconds"] = time.time() - t0
@@ -64,6 +73,7 @@ def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SI
     out["totalsMeasM"] = WG.totals([r["lines"][k] for k in r["lines"]])
     out["areaTruthM2"] = WG.sloped_area(house.wings)
     out["areaMeasM2"] = WG.sloped_area(r["wings"])
+    out["tapes"] = [list(t) for t in tapes]
     out["seconds"] = time.time() - t0
     return out
 
@@ -107,6 +117,11 @@ def summarize(results):
     # honesty of the printed claim "meets 6 in": lines whose 95% half-width (1.96 sigma) is within 6 in
     claim = [(abs(l["measM"] - l["truthM"]) <= TARGET_M) for r in ok for l in r["lines"] if l["measM"] is not None and 1.96 * l["sigmaM"] <= TARGET_M]
     out["claimMeets6in"] = {"claimed": len(claim), "actuallyWithin": int(sum(claim)), "share": round(float(np.mean(claim)), 3) if claim else None}
+    ar = [100.0 * (r["areaMeasM2"] - r["areaTruthM2"]) / r["areaTruthM2"] for r in ok if "areaMeasM2" in r]
+    out["areaErrPct"] = {"n": len(ar), "median": round(float(np.median(ar)), 2), "p95Abs": round(float(np.percentile(np.abs(ar), 95)), 2)} if ar else None
+    pe = [math.degrees(math.atan(p["measTan"]) - math.atan(p["truthTan"])) for r in ok for p in r["pitch"]]
+    out["pitchErrDeg"] = {"n": len(pe), "medianAbs": round(float(np.median(np.abs(pe))), 3), "p95Abs": round(float(np.percentile(np.abs(pe), 95)), 3)} if pe else None
+    out["p95AbsIn"] = round(out["all"]["p95AbsM"] / 0.0254, 1) if out.get("all") else None
     return out
 
 

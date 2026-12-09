@@ -27,6 +27,8 @@ ORTHO_DIR = os.path.join(REPO, "handoffs", "precision-6in", "inputs")
 MERC_ORIGIN = 20037508.342787
 MERC_RES0 = 156543.033928
 FT = 3.280839895
+GRID_TO_GROUND = 1.000754     # EPSG:6514 grid-to-ground (0.999398 x 0.999848) inverted: lengths are ground lengths
+GUTTER_IN, GUTTER_SIGMA_IN = 5.0, 1.5      # lip beyond the drip edge: a prior from the street photos and the roof-history lane, not measured
 K_CAL_PROVISIONAL = 4.9      # kFor95 of the first 12-house answer-key gate (printed sigma covered 72% of the real errors); replaced when the 24-house gate lands
 THETA_DEG = -13.46            # roof axis (ridge direction) from the DSM plane fits, as angle from east, counter-clockwise
 LABEL_SOURCE = ("Aerial: City of Missoula 2023-04-15 (5 cm). Surface model: Montana State Library lidar 2019 (3-ft). "
@@ -49,7 +51,16 @@ def load_inputs(cache_root=None):
     mx_left, my_top = gx0 * res - MERC_ORIGIN, MERC_ORIGIN - gy0 * res
     x0, y0 = frame.from_merc(mx_left, my_top)
     mpp = res / frame.merc_k
-    ortho = F.Ortho(img, float(mpp), float(x0), float(y0))
+    # ellipsoid scale (advisor): per z21 pixel the ground size is 0.10232/2 m east-west and 0.10200/2 m north-south, not the sphere's 0.05107.
+    # Resample the rows so both axes are 0.05116 m/px.
+    mpp_ew, mpp_ns = 0.10232 / 2, 0.10200 / 2
+    ny = img.shape[0]
+    new_ny = int(round(ny * mpp_ns / mpp_ew))
+    rows = (np.arange(new_ny) + 0.5) * (ny / new_ny)
+    cols = np.arange(img.shape[1]) + 0.5
+    CC, RR = np.meshgrid(cols, rows)
+    img = F.E.bilinear(img, CC, RR)
+    ortho = F.Ortho(img, float(mpp_ew), float(x0), float(y0))
     step1 = json.load(open(os.path.join(REPO, "handoffs", "precision-6in", "step1_office_edges.json")))
     theta = math.radians(THETA_DEG)
     # lean from the east gable kink (step 1), converted from image axes (y down) to local axes (y up)
@@ -107,10 +118,18 @@ def office_lines(result=None, cache_root=None, target_m=0.1524, k_cal=K_CAL_PROV
                  "meets6in": False, "source": LABEL_SOURCE, "provenance": {"chi2": float(r["chi2"]), "maxChi2": max_chi2},
                  "flags": ["fit-rejected", "chi2-too-high"], "note": "joint fit residuals are %.0f times what the inputs allow; no line is reported" % r["chi2"]}]
     for k, ln in sorted(r["lines"].items()):
-        v = r["lengths"][k]
+        v = r["lengths"][k] * GRID_TO_GROUND
+        gut = 0.0
+        if ln["type"] == "rake" and (k.startswith("rake:W0.") or k.startswith("rake:W1.B")):
+            # the aerial edge on the north, main south and garage east eaves is the OUTER LIP of a gutter (roof-history lane), 5 +- 1.5 in
+            # beyond the drip edge: the eave end of these rakes is that much too long in the aerial's reading
+            gut = GUTTER_IN * 0.0254 * math.sqrt(1.0 + float(r["wings"][0].ta) ** 2)
         sg = r["sigma"].get(k, float("nan"))
         pm = 1.96 * k_cal * sg
-        out.append({"id": k, "type": ln["type"], "kind": "line", "valueM": v, "valueFt": v * FT, "plusMinus95M": pm, "plusMinus95Ft": pm * FT,
+        if gut:
+            pm = math.hypot(pm, 1.96 * GUTTER_SIGMA_IN * 0.0254 * math.sqrt(1.0 + float(r["wings"][0].ta) ** 2))
+        out.append({"id": k, "type": ln["type"], "kind": "line", "valueM": v - gut, "valueFt": (v - gut) * FT, "valueLipFt": v * FT, "gutterPriorM": gut,
+                    "plusMinus95M": pm, "plusMinus95Ft": pm * FT,
                     "label": "Inferred", "meets6in": bool(pm <= target_m), "source": LABEL_SOURCE,
                     "provenance": {"method": "joint fit of a 2-wing roof model to the 3-ft DSM and the 5 cm aerial edges, lean from the gable kinks",
                                    "aerial": "City of Missoula 2023-04-15", "lidar": "Montana 2019 3-ft DSM", "lean": [float(x) for x in r["L"]],
