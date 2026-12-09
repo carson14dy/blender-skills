@@ -261,7 +261,8 @@ def run_checks(out, H: House, roof_glb=None, report=None):
     cty = H.county
     R.add("C5", "INFO", "wall plan area vs county first floor (report only, not forced)",
           "wall plan %.0f ft2 = house part %.0f ft2 + garage part %.0f ft2; county first floor %d ft2 (delta %+.0f%%), county garage %d ft2 (delta %+.0f%%), "
-          "county porches %d ft2; the plan comes from the roof outline, the county record may be stale" % (
+          "county porches %d ft2; the county 1,288 / 528 ft2 is a heated or assessed area, not the drip-edge footprint, so the difference is not a conflict; "
+          "the plan here comes from the roof outline inset by the overhang" % (
               wl.area / FT ** 2, house_area / FT ** 2, g_area / FT ** 2, cty["first_floor_ft2"], 100 * (house_area / FT ** 2 / cty["first_floor_ft2"] - 1),
               cty["garage_ft2"], 100 * (g_area / FT ** 2 / cty["garage_ft2"] - 1), sum(cty["porches_ft2"])),
           wall_plan_ft2=wl.area / FT ** 2, house_ft2=house_area / FT ** 2, garage_ft2=g_area / FT ** 2)

@@ -3196,7 +3196,7 @@
    "id": "C5",
    "status": "INFO",
    "title": "wall plan area vs county first floor (report only, not forced)",
-   "detail": "wall plan 2304 ft2 = house part 1541 ft2 + garage part 763 ft2; county first floor 1288 ft2 (delta +20%), county garage 528 ft2 (delta +44%), county porches 73 ft2; the plan comes from the roof outline, the county record may be stale",
+   "detail": "wall plan 2304 ft2 = house part 1541 ft2 + garage part 763 ft2; county first floor 1288 ft2 (delta +20%), county garage 528 ft2 (delta +44%), county porches 73 ft2; the county 1,288 / 528 ft2 is a heated or assessed area, not the drip-edge footprint, so the difference is not a conflict; the plan here comes from the roof outline inset by the overhang",
    "wall_plan_ft2": 2303.633403405805,
    "house_ft2": 1540.8239637583406,
    "garage_ft2": 762.8094396474643
