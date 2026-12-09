@@ -43,7 +43,7 @@ def footprint_for(house, seed):
     return o.buffer(float(rng.normal(0, 0.25))).simplify(0.2)
 
 
-def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None, tape_sigma_m=None, blind=False, tape_placement=False):
+def _run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None, tape_sigma_m=None, blind=False, tape_placement=False):
     t0 = time.time()
     house = S.random_house(seed, kind)
     dsm = S.make_dsm(house, seed, stat=stat)
@@ -102,6 +102,15 @@ def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SI
     out["tapes"] = [list(t) for t in tapes]
     out["seconds"] = time.time() - t0
     return out
+
+
+def run_house(seed, kind=None, **kw):
+    """One house; any exception anywhere (in the sensors, the fit or the scoring) becomes a failed house with its traceback, never a crashed run."""
+    import traceback
+    try:
+        return _run_house(seed, kind, **kw)
+    except Exception:
+        return {"seed": seed, "kind": kind, "error": traceback.format_exc()[-600:], "seconds": 0.0}
 
 
 def _stats(errs, sigs):
