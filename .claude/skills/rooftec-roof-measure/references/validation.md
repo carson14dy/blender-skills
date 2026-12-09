@@ -6,6 +6,32 @@ Review round 1 (2026-11-16) re-derived the numbers below without this skill's co
 
 To repeat any row, run `python3 scripts/roof.py measure --oid <footprint id> --out out/roofs --lidar`. Houses are listed by city footprint id only; addresses are kept out of this file on purpose.
 
+## Pass rule for the accuracy study (written 2026-12-09, before the studio-jobs run)
+
+This is the plan's Stage 1 rule (`plans/Next steps after advisor review.md`, step 5), adapted for the two studio jobs. It was written before any number below was produced, and a result may not change it afterwards.
+
+**The Stage 1 rule (5 roofs).** 1) On every roof the true area is inside the range the tool printed. 2) No roof is more than 3% off on area, and the average error is within 1.5% either way. 3) The main pitch is within 1/4 in 12 on every roof. 4) Each line total (ridge, hip, valley, eave, rake) is within 3% or 2 ft on at least 4 of 5 roofs. 5) A pass earns "checked on 5 roofs", never "verified". The "verified" label needs the Stage 2 rule (20 roofs).
+
+**What changes with 2 roofs.**
+
+| | Sioux Falls test house, 1601 S Discovery Ave | Rooftec office, 2238 42nd St, Missoula |
+|---|---|---|
+| What counts as truth | The hand-fitted measured model (2020 USGS lidar, city 3D solid and footprint, 36 inspection photos): 23.9 +- 0.4 squares. It is a careful model, not a tape. Its own error is part of every comparison below. | Nothing yet. The truth row stays "awaiting field confirm" until a pitch gauge on 4 faces and a tape on 2 edges come in. |
+| What can be scored | Area, pitch, ridge, valley, eave, rake. Hip is 0 in the model. | Nothing is scored against truth. The desk estimate is only checked against the 2026 aerial (outline) and the owner's facts (consistent, inconsistent, or can't tell). |
+| Scored roofs | 1 | 0 |
+
+So on 2 roofs only one roof has a truth, and the study can say "compared on 1 roof against a model, and checked for consistency on a second". The plan's counts do not scale down:
+
+1. **Area inside the printed range** is tested with the model's own error as well. Two results are reported: the model value is inside the tool's printed range (the rule), and the two ranges overlap (a weaker, honest tie when the difference is smaller than the two errors together).
+2. **3% on area** applies to the one scored roof. "Average within 1.5%" is the same number on one roof, so it is not an extra test.
+3. **Pitch** passes at 0.25 in 12 or less from the model's main pitch.
+4. **Line totals.** "4 of 5 roofs" becomes "this line passes on the scored roof": 80% of one roof rounds up to the one roof. Every line is shown, a miss is a miss, and a line whose model value is 0 (hip) passes at 2 ft or less.
+5. **The label.** A pass on this study is evidence, not the Stage 1 pass. The most it may be called is "compared on 2 roofs" (and only once the office has its field numbers; until then, "compared on 1 roof, 1 awaiting field numbers"). The Stage 1 pass needs 5 roofs, at least 2 with a taped width. Nothing here may be called "verified".
+
+**The desk method (Missoula) is judged by its own label.** The Missoula desk estimate does not claim the Stage 1 numbers. Its label says "area within about 5 to 10%, pitch within about one step in twelve" and prints a +-% range. When the desk method is run on Sioux Falls data, three questions are asked, each with a plain yes or no: is the model's area inside the printed range; is the area error 10% or less; is the main pitch within 1/12 of the model. The Stage 1 line and area limits are shown beside them for reference but are not the desk method's pass rule. A line total is a "pass" when it is within 3% or 2 ft, and the desk method has no printed range on lines, so a miss is only a finding.
+
+**How the numbers are labelled.** Every value in the study table carries one of four labels: Measured (a model or a tape), Inferred (computed from a Measured or Draft value by a stated rule), Draft (a desk estimate), Illustrative (a worked example, never a quote). Unknown is never 0: a value the data cannot give is written "unknown", not 0.
+
 ## Acceptance: house 235245 (city solid 79199)
 
 | Check | Research note | This skill |
