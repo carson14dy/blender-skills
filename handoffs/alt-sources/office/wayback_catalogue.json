@@ -1,0 +1,121 @@
+{
+ "point": [
+  -114.0348359,
+  46.8294329
+ ],
+ "nReleases": 199,
+ "captures": [
+  {
+   "capture": {
+    "captureDate": "2011-07-10",
+    "srcResM": 0.30000001192092896,
+    "sampResM": 0.30000001192092896,
+    "product": null,
+    "srcAccM": 4.079999923706055,
+    "metadataLayer": 4,
+    "leafSeasonFromMonth": "leaf-on (guess)"
+   },
+   "firstReleaseId": "10",
+   "firstReleaseDate": "2014-02-20",
+   "lastReleaseId": "12576",
+   "lastReleaseDate": "2019-06-05",
+   "nReleases": 97
+  },
+  {
+   "capture": {
+    "captureDate": "2018-08-13",
+    "srcResM": 0.31,
+    "sampResM": 0.31,
+    "product": "Vivid",
+    "srcAccM": 8.47,
+    "metadataLayer": 4,
+    "leafSeasonFromMonth": "leaf-on (guess)"
+   },
+   "firstReleaseId": "645",
+   "firstReleaseDate": "2019-06-26",
+   "lastReleaseId": "26120",
+   "lastReleaseDate": "2021-12-21",
+   "nReleases": 40
+  },
+  {
+   "capture": {
+    "captureDate": "2021-06-18",
+    "srcResM": 0.5,
+    "sampResM": 0.5,
+    "product": "Vivid",
+    "srcAccM": 5,
+    "metadataLayer": 4,
+    "leafSeasonFromMonth": "leaf-on (guess)"
+   },
+   "firstReleaseId": "42663",
+   "firstReleaseDate": "2022-01-12",
+   "lastReleaseId": "37965",
+   "lastReleaseDate": "2024-02-08",
+   "nReleases": 30
+  },
+  {
+   "capture": {
+    "captureDate": "2023-06-22",
+    "srcResM": 0.46,
+    "sampResM": 0.3,
+    "product": "Vivid",
+    "srcAccM": 5,
+    "metadataLayer": 4,
+    "leafSeasonFromMonth": "leaf-on (guess)"
+   },
+   "firstReleaseId": "60013",
+   "firstReleaseDate": "2024-03-07",
+   "lastReleaseId": "34007",
+   "lastReleaseDate": "2025-02-27",
+   "nReleases": 12
+  },
+  {
+   "capture": {
+    "captureDate": "2024-09-19",
+    "srcResM": 0.31,
+    "sampResM": 0.3,
+    "product": "Vivid",
+    "srcAccM": 5,
+    "metadataLayer": 4,
+    "leafSeasonFromMonth": "leaf-on (guess)"
+   },
+   "firstReleaseId": "6543",
+   "firstReleaseDate": "2025-03-27",
+   "lastReleaseId": "48925",
+   "lastReleaseDate": "2025-06-26",
+   "nReleases": 4
+  },
+  {
+   "capture": {
+    "captureDate": "2025-05-27",
+    "srcResM": 0.34,
+    "sampResM": 0.3,
+    "product": "Vivid Advanced",
+    "srcAccM": 8.47,
+    "metadataLayer": 4,
+    "leafSeasonFromMonth": "leaf-on (guess)"
+   },
+   "firstReleaseId": "49999",
+   "firstReleaseDate": "2025-07-31",
+   "lastReleaseId": "22869",
+   "lastReleaseDate": "2026-03-26",
+   "nReleases": 9
+  },
+  {
+   "capture": {
+    "captureDate": "2025-10-06",
+    "srcResM": 0.31,
+    "sampResM": 0.3,
+    "product": "Vivid Advanced",
+    "srcAccM": 8.47,
+    "metadataLayer": 4,
+    "leafSeasonFromMonth": "transitional (guess)"
+   },
+   "firstReleaseId": "49059",
+   "firstReleaseDate": "2026-04-30",
+   "lastReleaseId": "3692",
+   "lastReleaseDate": "2026-11-18",
+   "nReleases": 7
+  }
+ ]
+}

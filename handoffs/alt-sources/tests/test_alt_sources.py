@@ -23,6 +23,10 @@ import emit_trace_vertices as ETV  # noqa: E402
 import footprint_features as FF  # noqa: E402
 import footprints as FP  # noqa: E402
 import geo  # noqa: E402
+import imagery_catalogue as IC  # noqa: E402
+import lidar_coverage as LC  # noqa: E402
+import naip_stac  # noqa: E402
+import wayback_catalog as WB  # noqa: E402
 import obs_check  # noqa: E402
 import outline_trace as OT  # noqa: E402
 import permits as PM  # noqa: E402
@@ -242,6 +246,72 @@ class FootprintFeatures(unittest.TestCase):
             self.assertLess(abs(v["epsg4326"][0] - geo.OFFICE_LON), 0.0003)
             self.assertLess(abs(v["epsg4326"][1] - geo.OFFICE_LAT), 0.0003)
         self.assertEqual(res["imagery"]["captured"], "2023-04-15")
+
+
+class Imagery(unittest.TestCase):
+    def test_wayback_dedupe_by_capture(self):
+        cap = lambda d, r: WB.reduce_capture({"SRC_DATE2": d, "SRC_RES": r, "SAMP_RES": r, "NICE_NAME": "Vivid ", "SRC_ACC": 5})
+        t = 1534118400000     # 2018-08-13
+        rows = [{"releaseId": "1", "releaseDate": "2019-06-26", "capture": cap(t, 0.31)},
+                {"releaseId": "2", "releaseDate": "2020-06-10", "capture": cap(t, 0.31)},
+                {"releaseId": "3", "releaseDate": "2021-04-08", "capture": cap(1623974400000, 0.5)},     # 2021-06-18
+                {"releaseId": "4", "releaseDate": "2021-12-21", "capture": None}]
+        res = WB.dedupe(rows)
+        self.assertEqual(len(res), 3)
+        first = [r for r in res if r["capture"] and r["capture"]["captureDate"] == "2018-08-13"][0]
+        self.assertEqual((first["nReleases"], first["firstReleaseId"], first["lastReleaseId"]), (2, "1", "2"))
+        self.assertEqual(first["capture"]["leafSeasonFromMonth"], "leaf-on (guess)")
+        self.assertEqual(WB.release_date("World Imagery (Wayback 2026-11-18)"), "2026-11-18")
+        self.assertEqual(WB.reduce_capture({"SRC_DATE2": None})["captureDate"], None)
+
+    def test_naip_rows_and_crop_url(self):
+        feats = [{"id": "b", "properties": {"datetime": "2023-10-19T16:00:00Z", "gsd": 0.6, "naip:year": "2023", "naip:state": "mt"}, "assets": {"image": {}, "thumbnail": {}}},
+                 {"id": "a", "properties": {"datetime": "2011-09-10T00:00:00Z", "gsd": 1.0}, "assets": {"image": {}}}]
+        rows = naip_stac.reduce_items(feats)
+        self.assertEqual([r["id"] for r in rows], ["a", "b"])
+        self.assertEqual(rows[1]["leafSeasonFromMonth"], "transitional (guess)")
+        u = naip_stac.crop_url("item1", geo.OFFICE_LON, geo.OFFICE_LAT, 30, 300)
+        self.assertIn("/300x300.png?", u)
+        self.assertIn("collection=naip", u)
+        self.assertIn("item=item1", u)
+        self.assertNotIn("sig=", u)        # no token in the request
+
+
+class LidarCoverage(unittest.TestCase):
+    def test_hole_in_a_project_polygon_is_not_coverage(self):
+        outer = [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]]
+        hole = [[-0.2, -0.2], [0.2, -0.2], [0.2, 0.2], [-0.2, 0.2], [-0.2, -0.2]]
+        feats = [{"attributes": {"ProjectName": "ring-with-hole"}, "geometry": {"rings": [outer, hole]}},
+                 {"attributes": {"ProjectName": "covers"}, "geometry": {"rings": [[[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5], [-0.5, -0.5]]]}},
+                 {"attributes": {"ProjectName": "far"}, "geometry": {"rings": [[[5, 5], [6, 5], [6, 6], [5, 6], [5, 5]]]}}]
+        rows = LC.test_features(feats, 0.0, 0.0, ["ProjectName"])
+        by = {r["ProjectName"]: r for r in rows}
+        self.assertFalse(by["ring-with-hole"]["contains"])
+        self.assertAlmostEqual(by["ring-with-hole"]["distanceKm"], 0.2 * 111.0, delta=1.0)
+        self.assertTrue(by["covers"]["contains"])
+        self.assertGreater(by["far"]["distanceKm"], 500)
+        self.assertEqual(rows[0]["ProjectName"], "covers")
+
+    def test_committed_result_says_only_2019_and_phase6_contain_the_office(self):
+        res = json.load(open(os.path.join(ROOT, "office", "lidar_coverage.json")))
+        self.assertEqual(sorted(r["ProjectName"] for r in res["stateContaining"]), ["MISSOULA_2019_ClrkFrkBttrtRvr", "MT_Statewide_Phase6_D24 QL2"])
+        self.assertEqual(res["wesmContaining"], [])
+
+
+class Catalogue(unittest.TestCase):
+    def test_catalogue_merges_all_three_lists_and_every_wayback_release_is_counted(self):
+        office = os.path.join(ROOT, "office")
+        wb = json.load(open(os.path.join(office, "wayback_catalogue.json")))
+        self.assertEqual(sum(e["nReleases"] for e in wb["captures"]), wb["nReleases"])
+        sec = IC.build(office)
+        dated = list(sec.values())[0]
+        dates = [str(r["date"]) for r in dated]
+        self.assertEqual(dates, sorted(dates))
+        self.assertTrue(any("2025-09-20" in d for d in dates))                 # NAIP 0.3 m
+        self.assertTrue(any(d.startswith("2023-04-15") for d in dates))         # City 5 cm
+        self.assertTrue(any(d.startswith("2018-08-13") for d in dates))         # Wayback
+        md = IC.md_table(dated)
+        self.assertNotIn("sig=", md)                                            # no token in any URL
 
 
 class Observations(unittest.TestCase):

@@ -1,0 +1,131 @@
+{
+ "point": [
+  -114.0348359,
+  46.8294329
+ ],
+ "source": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+ "items": [
+  {
+   "id": "mt_m_4611416_ne_11_1_20110910_20111026",
+   "date": "2011-09-10",
+   "gsdM": 1.0,
+   "year": 2011,
+   "state": "mt",
+   "leafSeasonFromMonth": "leaf-on (guess)",
+   "assets": [
+    "image",
+    "metadata",
+    "rendered_preview",
+    "thumbnail",
+    "tilejson"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_1_20110910_20111026"
+  },
+  {
+   "id": "mt_m_4611416_ne_11_1_20130709_20131022",
+   "date": "2013-07-09",
+   "gsdM": 1.0,
+   "year": 2013,
+   "state": "mt",
+   "leafSeasonFromMonth": "leaf-on (guess)",
+   "assets": [
+    "image",
+    "metadata",
+    "rendered_preview",
+    "thumbnail",
+    "tilejson"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_1_20130709_20131022"
+  },
+  {
+   "id": "mt_m_4611416_ne_11_1_20160816",
+   "date": "2016-08-16",
+   "gsdM": 1.0,
+   "year": 2016,
+   "state": "mt",
+   "leafSeasonFromMonth": "leaf-on (guess)",
+   "assets": [
+    "image",
+    "rendered_preview",
+    "thumbnail",
+    "tilejson"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_1_20160816"
+  },
+  {
+   "id": "mt_m_4611416_ne_11_.6_20171015_20180102",
+   "date": "2017-10-15",
+   "gsdM": 0.6,
+   "year": 2017,
+   "state": "mt",
+   "leafSeasonFromMonth": "transitional (guess)",
+   "assets": [
+    "image",
+    "metadata",
+    "rendered_preview",
+    "thumbnail",
+    "tilejson"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_.6_20171015_20180102"
+  },
+  {
+   "id": "mt_m_4611416_ne_11_060_20190915_20191217",
+   "date": "2019-09-15",
+   "gsdM": 0.6,
+   "year": 2019,
+   "state": "mt",
+   "leafSeasonFromMonth": "leaf-on (guess)",
+   "assets": [
+    "image",
+    "metadata",
+    "rendered_preview",
+    "thumbnail",
+    "tilejson"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_060_20190915_20191217"
+  },
+  {
+   "id": "mt_m_4611416_ne_11_060_20210829",
+   "date": "2021-08-29",
+   "gsdM": 0.6,
+   "year": 2021,
+   "state": "mt",
+   "leafSeasonFromMonth": "leaf-on (guess)",
+   "assets": [
+    "image",
+    "rendered_preview",
+    "thumbnail",
+    "tilejson"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_060_20210829"
+  },
+  {
+   "id": "mt_m_4611416_ne_11_060_20231019_20240103",
+   "date": "2023-10-19",
+   "gsdM": 0.6,
+   "year": 2023,
+   "state": "mt",
+   "leafSeasonFromMonth": "transitional (guess)",
+   "assets": [
+    "image",
+    "rendered_preview",
+    "thumbnail",
+    "tilejson"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_060_20231019_20240103"
+  },
+  {
+   "id": "mt_m_4611416_ne_11_030_20250920",
+   "date": "2025-09-20",
+   "gsdM": 0.3,
+   "year": "2025",
+   "state": "mt",
+   "leafSeasonFromMonth": "leaf-on (guess)",
+   "assets": [
+    "image",
+    "thumbnail"
+   ],
+   "itemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mt_m_4611416_ne_11_030_20250920"
+  }
+ ]
+}

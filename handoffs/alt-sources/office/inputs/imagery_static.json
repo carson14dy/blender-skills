@@ -1,0 +1,113 @@
+{
+ "about": "Imagery over the Rooftec office that is not from a STAC or Wayback sweep: City of Missoula tile services, USGS, Montana State Library holdings. Checked 2026-12-09. leaf = observed on the image unless marked guess.",
+ "entries": [
+  {
+   "date": "2020-03 (item text; doubtful)",
+   "dateBasis": "item 066681a4e8d64f50b2a4ad4e0142267d description: captured in March 2020 at 3-inch",
+   "groundResM": 0.076,
+   "leaf": "leaf-on or late spring (observed: green grass, leafy trees, filled pool) so the March date is doubtful",
+   "source": "City of Missoula 2020 aerial",
+   "endpoint": "https://tiles.arcgis.com/tiles/HfwHS0BxZBQ1E5DY/arcgis/rest/services/2020_City_of_Missoula_Aerial_Photo/MapServer/tile/{level}/{row}/{col}",
+   "access": "works (tiles only, z0-23)",
+   "licence": "City of Missoula GIS Services; not a survey product",
+   "credit": "Aerial: City of Missoula 2020",
+   "note": "about 1 m east of the 2023 and 2026 mosaics (weak cross-correlation)"
+  },
+  {
+   "date": "2023-04-15",
+   "dateBasis": "item 2e19d9e80c8d402c8fd95c2fab99dbfa snippet: taken April 15, 2023; sun 213 deg / 49 deg, about 15:02 MDT from shadows",
+   "groundResM": 0.051,
+   "leaf": "bare (observed)",
+   "source": "City of Missoula 2023 aerial",
+   "endpoint": "https://tiles.arcgis.com/tiles/HfwHS0BxZBQ1E5DY/arcgis/rest/services/2023_City_of_Missoula_Aerial_Photo/MapServer/tile/{level}/{row}/{col}",
+   "access": "works (tiles only, z0-23; z21 is the finest used)",
+   "licence": "City of Missoula GIS Services; not a survey product",
+   "credit": "Aerial: City of Missoula 2023",
+   "note": "office z21: rows 739075-739080, cols 384272-384277"
+  },
+  {
+   "date": "2026-02-24 to 2026-03-26 (estimated)",
+   "dateBasis": "no date on the item or service (published 2026-08-11); shadow azimuth 142 deg and elevation 33 +-7 deg from the chimney, calibrated on the 2023 image",
+   "groundResM": 0.051,
+   "leaf": "bare (observed)",
+   "source": "City of Missoula 2026 aerial",
+   "endpoint": "https://tiles.arcgis.com/tiles/HfwHS0BxZBQ1E5DY/arcgis/rest/services/CityOfMissoulaAerial2026/MapServer/tile/{level}/{row}/{col}",
+   "access": "works (tiles only, z0-21)",
+   "licence": "City of Missoula GIS Services; not a survey product",
+   "credit": "Aerial: City of Missoula 2026",
+   "note": "a tree hides the east side of the main block"
+  },
+  {
+   "date": "2021-08-29",
+   "dateBasis": "USGS catalogue acquisition_date",
+   "groundResM": 0.6,
+   "leaf": "leaf-on (guess from month)",
+   "source": "USGS NAIP Plus / NAIP Imagery (the only year it holds here)",
+   "endpoint": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox={xmin},{ymin},{xmax},{ymax}&bboxSR=3857&imageSR=3857&size=400,400&format=jpgpng&f=image",
+   "access": "works",
+   "licence": "public domain (USDA FSA APFO)",
+   "credit": "USDA Farm Service Agency NAIP",
+   "note": "same flight as the Planetary Computer 2021-08-29 item; USGS HRO: none over the office"
+  },
+  {
+   "date": "2005, 2009, 2011, 2013, 2015, 2017, 2019, 2021, 2023, 2023 provisional with 2024, 2025 provisional (years from the service titles; flight dates not verified)",
+   "dateBasis": "service titles only: the host answered 503 on 2026-12-09",
+   "groundResM": "0.3 to 1.0 (by year; unverified)",
+   "leaf": "unknown",
+   "source": "Montana State Library MSDI NAIP ImageServers",
+   "endpoint": "https://gisservice.mt.gov/arcgis/rest/services/MSDI_Framework/{NAIP_2005|NAIP_2005CIR|NAIP_2009|NAIP_2011|NAIP_2013|NAIP_2015|NAIP_2017|NAIP_2019|NAIP_2021|NAIP_2023|msdi_naip2023_provisional_image_v1|msdi_naip2025_provisional_image_v1}/ImageServer",
+   "access": "unreachable now (HTTP 503 on all 12); retry later. No login or key is asked",
+   "licence": "public domain (USDA FSA APFO); Montana State Library",
+   "credit": "Montana State Library, USDA NAIP",
+   "note": "2011 to 2025 are also on Planetary Computer with exact dates; 2005 and 2009 exist only here"
+  },
+  {
+   "date": "1990s (DOQQ)",
+   "dateBasis": "service title only",
+   "groundResM": "1 (unverified)",
+   "leaf": "unknown",
+   "source": "Montana State Library Montana DOQQs",
+   "endpoint": "https://gisservice.mt.gov/arcgis/rest/services/MSL/DOQQ_1990s/ImageServer",
+   "access": "unreachable now (503)",
+   "licence": "Montana State Library",
+   "credit": "Montana State Library",
+   "note": "the building dates from 1965, so a 1990s DOQQ shows it, but at about 1 m: no measuring value"
+  },
+  {
+   "date": "1950-1962 (individual photos)",
+   "dateBasis": "item dates",
+   "groundResM": "scans, not orthos",
+   "leaf": "n/a",
+   "source": "Montana Memory Project: Aerial Imagery (40 points; Mansfield Library, University of Montana)",
+   "endpoint": "https://services1.arcgis.com/NQWYt9dWr9BlL9QE/arcgis/rest/services/Montana_Memory_Project_Aerial_Imagery/FeatureServer/0",
+   "access": "works",
+   "licence": "Rights statement: copyright not evaluated (CNE); view only",
+   "credit": "University of Montana-Missoula, Mansfield Library",
+   "note": "nearest is 1.3 km away (1962, Missoula Country Club); the office was built 1965: nothing of the building"
+  },
+  {
+   "date": "-",
+   "dateBasis": "-",
+   "groundResM": "-",
+   "leaf": "-",
+   "source": "USGS EarthExplorer historical aerial frames (NAPP, NHAP and others)",
+   "endpoint": "earthexplorer.usgs.gov",
+   "access": "needs a login for search and download: not used",
+   "licence": "public domain",
+   "credit": "USGS",
+   "note": "left alone by the no-login rule"
+  },
+  {
+   "date": "-",
+   "dateBasis": "-",
+   "groundResM": "-",
+   "leaf": "-",
+   "source": "Missoula County imagery services",
+   "endpoint": "tiles.arcgis.com/tiles/NQWYt9dWr9BlL9QE (43 services)",
+   "access": "none: the County's published tile services are vector basemaps, parcels and land use; its web maps use the City 2020/2023 tiles",
+   "licence": "-",
+   "credit": "-",
+   "note": "the County NearMap 2026 basemap is a viewer layer with no public service"
+  }
+ ]
+}
