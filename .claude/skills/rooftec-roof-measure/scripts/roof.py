@@ -50,6 +50,41 @@ def _latlon(text):
     return lat, lon
 
 
+def _desk(a):
+    from roofmeasure import mt_pipeline
+    log = (lambda m: None) if a.quiet else (lambda m: print("  " + m, file=sys.stderr))
+    http = cityapi.Http(offline=a.offline, log=log, min_interval=0.4)
+    trace = None
+    if a.trace:
+        with open(a.trace, encoding="utf-8") as f:
+            trace = json.load(f)
+    try:
+        doc, paths = mt_pipeline.run(http, a.out, address=a.address, latlon=_latlon(a.latlon), trace=trace,
+                                     with_property=not a.no_property, log=log)
+    except cityapi.LookupError_ as e:
+        print("Could not measure: %s" % e, file=sys.stderr)
+        return 2
+    s = doc["summary"]
+    if a.json:
+        print(json.dumps({"summary": s, "flags": doc["flags"], "paths": paths}, indent=1))
+        return 0
+    print("Footprint %s: %d planes, %.0f sq ft sloped = %.1f squares, predominant pitch %.1f/12  [%s]"
+          % (doc["footprintId"], s["planeCount"], s["slopedAreaFt2"], s["squares"], s["predominantPitchIn12"],
+             "site check required" if s.get("siteCheckRequired") else "desk estimate"))
+    print(doc["measurement"]["label"])
+    ar = s["areaRange"]
+    print("Likely range: %.0f to %.0f sq ft (plus or minus %.1f%%: outline %.1f%%, pitch %.1f%%)"
+          % (ar["lowFt2"], ar["highFt2"], ar["plusMinusPct"], ar["outlinePct"], ar["pitchPct"]))
+    for p_ in doc["planes"]:
+        f = p_["pitchFit"]
+        print("  plane %d: %.2f/12 (%.1f deg) faces %s, %.0f sq ft, %d cells, %s" % (p_["id"], p_["pitchIn12"], p_["pitchDeg"], p_["azimuthDeg"], p_["areaFt2"], f["cells"], f["rating"]))
+    print("Lines (ft): " + ", ".join("%s %.1f" % (t, v["lengthFt"]) for t, v in s["edgeTotals"].items() if v["count"]))
+    for f in doc["flags"]:
+        print("FLAG %-11s %s: %s" % (f["severity"], f["code"], f["message"]))
+    print("Wrote %s, %s, %s (%d requests)" % (paths["roof"], paths["glb"], paths["report"], http.requests_made))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -64,10 +99,22 @@ def main(argv=None):
             p.add_argument("--lidar", action="store_true", help="cross-check each plane's pitch against USGS 3DEP lidar")
         if name in ("measure", "lidar"):
             p.add_argument("--json", action="store_true", help="print the summary as JSON instead of text")
+    p = sub.add_parser("desk", help="Missoula desk estimate: aerial + 2019 surface raster + state footprint (no city 3D solid)")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--address", help='street address in the Missoula valley, e.g. "2238 42nd St, Missoula, MT"')
+    g.add_argument("--latlon", help='"lat,lon" in decimal degrees')
+    p.add_argument("--out", default="out/roofs", help="root folder for results and cache (keep it git-ignored for customer houses)")
+    p.add_argument("--offline", action="store_true", help="use cached answers only")
+    p.add_argument("--trace", help="JSON file with a traced outline to use instead of the state footprint (see references/missoula.md)")
+    p.add_argument("--no-property", action="store_true", help="skip the county property record (year built, permits)")
+    p.add_argument("--json", action="store_true", help="print the summary as JSON")
+    p.add_argument("--quiet", action="store_true")
     p = sub.add_parser("compare", help="accuracy study: compare a measured roof.json with a truth file")
     p.add_argument("--roof", required=True, help="path to roof.json")
     p.add_argument("--truth", required=True, help="path to the truth JSON (see roofmeasure/study.py)")
     a = ap.parse_args(argv)
+    if a.cmd == "desk":
+        return _desk(a)
     if a.cmd == "compare":
         from roofmeasure import study
         with open(a.roof, encoding="utf-8") as f:

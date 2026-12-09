@@ -1,0 +1,996 @@
+{
+ "format": "rooftec-roof",
+ "version": 1,
+ "generator": "rooftec-roof-measure 0.1.0 (missoula desk estimate)",
+ "createdOn": "2026-12-09",
+ "address": "2238 42nd St, Missoula, MT",
+ "footprintId": 83288,
+ "solidId": null,
+ "profile": "missoula-desk",
+ "measurement": {
+  "tier": "desk-estimate",
+  "label": "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve",
+  "unlocksOrderList": false,
+  "sources": {
+   "surface": "Montana State Library lidar DSM 2019 (3-ft)",
+   "aerial": "City of Missoula 2026",
+   "footprint": "Montana DNRC / State Library lidar building footprint (2019)"
+  }
+ },
+ "units": {
+  "length": "m",
+  "area": "m2",
+  "angle": "deg",
+  "axes": "x true east, y true north, z up; z = 0 at the lidar ground under the building",
+  "note": "feet and squares are repeated in summary and in edges for reports"
+ },
+ "origin": {
+  "epsg": 6514,
+  "eastingM": 254403.986,
+  "northingM": 296634.368,
+  "elevationM": 971.499,
+  "lat": 46.8294329,
+  "lon": -114.0348359,
+  "gridConvergenceDeg": -3.317,
+  "frame": "local x true east, y true north (state-plane axes rotated by the grid convergence)",
+  "verticalDatum": "NAVD88"
+ },
+ "building": {
+  "stories": "1.0",
+  "yearBuilt": 1965,
+  "groundElevationM": 971.5,
+  "footprintAreaFt2": 2721.3,
+  "footprintAvgHeightFt": 12.7,
+  "permits": [
+   {
+    "type": "DECK",
+    "issued": "2016-05-31",
+    "status": "Closed"
+   },
+   {
+    "type": "ROOF",
+    "issued": "2022-01-10",
+    "status": "Closed"
+   }
+  ]
+ },
+ "summary": {
+  "tier": "desk-estimate",
+  "tierLabel": "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve",
+  "confidence": "estimate",
+  "siteCheckRequired": false,
+  "siteCheck": "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.",
+  "planeCount": 4,
+  "planAreaM2": 258.3,
+  "planAreaFt2": 2780.3,
+  "slopedAreaM2": 270.78,
+  "slopedAreaFt2": 2914.7,
+  "squares": 29.15,
+  "areaRange": {
+   "plusMinusPct": 8.8,
+   "plusMinusFt2": 257.0,
+   "lowFt2": 2657.0,
+   "highFt2": 3172.0,
+   "outlinePct": 8.8,
+   "pitchPct": 0.6,
+   "outlineToleranceM": 0.3,
+   "openEdgePlanM": 75.8,
+   "underOverhang": {
+    "jointFt": 0.0,
+    "assumedOverhangIn": 12.0,
+    "areaFt2": 0.0,
+    "pct": 0.0,
+    "confidence": "assumed",
+    "note": "not included in any area: lower roof under the overhang of an upper roof along the roof-to-wall joints, if that overhang is as wide as assumed. Measure one such overhang on site"
+   },
+   "note": "likely range from the state footprint (known to about 1 ft) and each plane's pitch fit; not a guarantee, and it does not cover a roof changed since 2019, a roof part the raster misses, or the strip in underOverhang"
+  },
+  "predominantPitchDeg": 17.71,
+  "predominantPitchIn12": 3.83,
+  "edgeTotals": {
+   "ridge": {
+    "lengthM": 27.429,
+    "lengthFt": 90.0,
+    "count": 2
+   },
+   "hip": {
+    "lengthM": 0.0,
+    "lengthFt": 0.0,
+    "count": 0
+   },
+   "valley": {
+    "lengthM": 8.158,
+    "lengthFt": 26.8,
+    "count": 2
+   },
+   "eave": {
+    "lengthM": 37.246,
+    "lengthFt": 122.2,
+    "count": 5
+   },
+   "rake": {
+    "lengthM": 40.181,
+    "lengthFt": 131.8,
+    "count": 9
+   },
+   "step_flashing": {
+    "lengthM": 0.0,
+    "lengthFt": 0.0,
+    "count": 0
+   },
+   "headwall": {
+    "lengthM": 0.0,
+    "lengthFt": 0.0,
+    "count": 0
+   },
+   "top": {
+    "lengthM": 0.0,
+    "lengthFt": 0.0,
+    "count": 0
+   }
+  },
+  "provenance": {
+   "source": "montana-lidar-dsm-3ft",
+   "tier": "M1",
+   "capturedOn": "2019-05",
+   "confidence": "estimate",
+   "note": "waste factor not included; desk estimate"
+  }
+ },
+ "planes": [
+  {
+   "id": 0,
+   "polygon": [
+    [
+     6.906,
+     -0.795,
+     4.598
+    ],
+    [
+     7.942,
+     6.988,
+     2.105
+    ],
+    [
+     -1.982,
+     8.311,
+     2.443
+    ],
+    [
+     -8.512,
+     5.925,
+     3.676
+    ],
+    [
+     -8.897,
+     2.989,
+     4.615
+    ]
+   ],
+   "holes": [],
+   "pitchDeg": 17.71,
+   "pitchIn12": 3.83,
+   "azimuthDeg": 13.7,
+   "planAreaM2": 103.56,
+   "areaM2": 108.72,
+   "areaFt2": 1170.2,
+   "planarityM": 0.0,
+   "faceCount": 1,
+   "pitchFit": {
+    "cells": 76,
+    "rmsM": 0.04,
+    "pitchSeDeg": 0.15,
+    "rating": "good",
+    "nearestStepIn12": 4,
+    "offsetFromStepIn12": -0.17,
+    "tied": true
+   },
+   "provenance": {
+    "source": "montana-lidar-dsm-3ft",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "pitch fitted to 76 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.15 deg); tied to the opposite face (same pitch)"
+   }
+  },
+  {
+   "id": 1,
+   "polygon": [
+    [
+     -8.897,
+     2.989,
+     4.615
+    ],
+    [
+     -9.659,
+     -2.737,
+     2.78
+    ],
+    [
+     0.275,
+     -4.059,
+     3.098
+    ],
+    [
+     0.135,
+     -5.115,
+     2.759
+    ],
+    [
+     6.239,
+     -1.455,
+     4.344
+    ],
+    [
+     6.722,
+     -2.151,
+     4.163
+    ],
+    [
+     6.906,
+     -0.795,
+     4.598
+    ]
+   ],
+   "holes": [],
+   "pitchDeg": 17.71,
+   "pitchIn12": 3.83,
+   "azimuthDeg": 193.3,
+   "planAreaM2": 71.73,
+   "areaM2": 75.3,
+   "areaFt2": 810.5,
+   "planarityM": 0.001,
+   "faceCount": 1,
+   "pitchFit": {
+    "cells": 66,
+    "rmsM": 0.04,
+    "pitchSeDeg": 0.19,
+    "rating": "good",
+    "nearestStepIn12": 4,
+    "offsetFromStepIn12": -0.17,
+    "tied": true
+   },
+   "provenance": {
+    "source": "montana-lidar-dsm-3ft",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "pitch fitted to 66 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.19 deg); tied to the opposite face (same pitch)"
+   }
+  },
+  {
+   "id": 2,
+   "polygon": [
+    [
+     -0.749,
+     -11.75,
+     2.997
+    ],
+    [
+     3.707,
+     -12.343,
+     4.403
+    ],
+    [
+     6.239,
+     -1.455,
+     4.344
+    ],
+    [
+     0.135,
+     -5.115,
+     2.759
+    ]
+   ],
+   "holes": [],
+   "pitchDeg": 17.48,
+   "pitchIn12": 3.78,
+   "azimuthDeg": 284.0,
+   "planAreaM2": 43.64,
+   "areaM2": 45.75,
+   "areaFt2": 492.5,
+   "planarityM": 0.0,
+   "faceCount": 1,
+   "pitchFit": {
+    "cells": 41,
+    "rmsM": 0.044,
+    "pitchSeDeg": 0.32,
+    "rating": "good",
+    "nearestStepIn12": 4,
+    "offsetFromStepIn12": -0.22,
+    "tied": false
+   },
+   "provenance": {
+    "source": "montana-lidar-dsm-3ft",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "pitch fitted to 41 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.32 deg)"
+   }
+  },
+  {
+   "id": 3,
+   "polygon": [
+    [
+     3.707,
+     -12.343,
+     4.403
+    ],
+    [
+     8.545,
+     -12.987,
+     2.978
+    ],
+    [
+     9.654,
+     -4.655,
+     3.171
+    ],
+    [
+     6.449,
+     -4.228,
+     4.114
+    ],
+    [
+     6.722,
+     -2.151,
+     4.163
+    ],
+    [
+     6.239,
+     -1.455,
+     4.344
+    ]
+   ],
+   "holes": [],
+   "pitchDeg": 16.32,
+   "pitchIn12": 3.51,
+   "azimuthDeg": 102.1,
+   "planAreaM2": 39.36,
+   "areaM2": 41.01,
+   "areaFt2": 441.4,
+   "planarityM": 0.001,
+   "faceCount": 1,
+   "pitchFit": {
+    "cells": 20,
+    "rmsM": 0.049,
+    "pitchSeDeg": 0.77,
+    "rating": "good",
+    "nearestStepIn12": 4,
+    "offsetFromStepIn12": -0.49,
+    "tied": false
+   },
+   "provenance": {
+    "source": "montana-lidar-dsm-3ft",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "pitch fitted to 20 cells of the 3-ft surface raster (rms 0.05 m, standard error 0.77 deg)"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": 0,
+   "type": "ridge",
+   "a": [
+    6.906,
+    -0.795,
+    4.598
+   ],
+   "b": [
+    -8.897,
+    2.989,
+    4.615
+   ],
+   "lengthM": 16.25,
+   "lengthFt": 53.31,
+   "planes": [
+    0,
+    1
+   ],
+   "provenance": {
+    "source": "dsm-plane-intersection",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "line where two fitted planes meet"
+   }
+  },
+  {
+   "id": 1,
+   "type": "ridge",
+   "a": [
+    6.239,
+    -1.455,
+    4.344
+   ],
+   "b": [
+    3.707,
+    -12.343,
+    4.403
+   ],
+   "lengthM": 11.179,
+   "lengthFt": 36.68,
+   "planes": [
+    2,
+    3
+   ],
+   "provenance": {
+    "source": "dsm-plane-intersection",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "line where two fitted planes meet"
+   }
+  },
+  {
+   "id": 2,
+   "type": "valley",
+   "a": [
+    6.239,
+    -1.455,
+    4.344
+   ],
+   "b": [
+    0.135,
+    -5.115,
+    2.759
+   ],
+   "lengthM": 7.292,
+   "lengthFt": 23.92,
+   "planes": [
+    1,
+    2
+   ],
+   "provenance": {
+    "source": "dsm-plane-intersection",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "line where two fitted planes meet"
+   }
+  },
+  {
+   "id": 3,
+   "type": "valley",
+   "a": [
+    6.239,
+    -1.455,
+    4.344
+   ],
+   "b": [
+    6.722,
+    -2.151,
+    4.163
+   ],
+   "lengthM": 0.867,
+   "lengthFt": 2.84,
+   "planes": [
+    1,
+    3
+   ],
+   "provenance": {
+    "source": "dsm-plane-intersection",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "line where two fitted planes meet"
+   }
+  },
+  {
+   "id": 4,
+   "type": "eave",
+   "a": [
+    0.275,
+    -4.059,
+    3.098
+   ],
+   "b": [
+    -9.659,
+    -2.737,
+    2.78
+   ],
+   "lengthM": 10.027,
+   "lengthFt": 32.9,
+   "planes": [
+    1
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 5,
+   "type": "eave",
+   "a": [
+    -1.982,
+    8.311,
+    2.443
+   ],
+   "b": [
+    7.942,
+    6.988,
+    2.105
+   ],
+   "lengthM": 10.018,
+   "lengthFt": 32.87,
+   "planes": [
+    0
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 6,
+   "type": "eave",
+   "a": [
+    9.654,
+    -4.655,
+    3.171
+   ],
+   "b": [
+    8.545,
+    -12.987,
+    2.978
+   ],
+   "lengthM": 8.408,
+   "lengthFt": 27.58,
+   "planes": [
+    3
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 7,
+   "type": "eave",
+   "a": [
+    0.135,
+    -5.115,
+    2.759
+   ],
+   "b": [
+    -0.749,
+    -11.75,
+    2.997
+   ],
+   "lengthM": 6.698,
+   "lengthFt": 21.97,
+   "planes": [
+    2
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 8,
+   "type": "eave",
+   "a": [
+    6.722,
+    -2.151,
+    4.163
+   ],
+   "b": [
+    6.449,
+    -4.228,
+    4.114
+   ],
+   "lengthM": 2.096,
+   "lengthFt": 6.88,
+   "planes": [
+    3
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 9,
+   "type": "rake",
+   "a": [
+    6.906,
+    -0.795,
+    4.598
+   ],
+   "b": [
+    7.942,
+    6.988,
+    2.105
+   ],
+   "lengthM": 8.238,
+   "lengthFt": 27.03,
+   "planes": [
+    0
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 10,
+   "type": "rake",
+   "a": [
+    -8.512,
+    5.925,
+    3.676
+   ],
+   "b": [
+    -1.982,
+    8.311,
+    2.443
+   ],
+   "lengthM": 7.06,
+   "lengthFt": 23.16,
+   "planes": [
+    0
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 11,
+   "type": "rake",
+   "a": [
+    -9.659,
+    -2.737,
+    2.78
+   ],
+   "b": [
+    -8.897,
+    2.989,
+    4.615
+   ],
+   "lengthM": 6.061,
+   "lengthFt": 19.88,
+   "planes": [
+    1
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 12,
+   "type": "rake",
+   "a": [
+    8.545,
+    -12.987,
+    2.978
+   ],
+   "b": [
+    3.707,
+    -12.343,
+    4.403
+   ],
+   "lengthM": 5.085,
+   "lengthFt": 16.68,
+   "planes": [
+    3
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 13,
+   "type": "rake",
+   "a": [
+    3.707,
+    -12.343,
+    4.403
+   ],
+   "b": [
+    -0.749,
+    -11.75,
+    2.997
+   ],
+   "lengthM": 4.71,
+   "lengthFt": 15.45,
+   "planes": [
+    2
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 14,
+   "type": "rake",
+   "a": [
+    6.449,
+    -4.228,
+    4.114
+   ],
+   "b": [
+    9.654,
+    -4.655,
+    3.171
+   ],
+   "lengthM": 3.368,
+   "lengthFt": 11.05,
+   "planes": [
+    3
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 15,
+   "type": "rake",
+   "a": [
+    -8.897,
+    2.989,
+    4.615
+   ],
+   "b": [
+    -8.512,
+    5.925,
+    3.676
+   ],
+   "lengthM": 3.106,
+   "lengthFt": 10.19,
+   "planes": [
+    0
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 16,
+   "type": "rake",
+   "a": [
+    6.722,
+    -2.151,
+    4.163
+   ],
+   "b": [
+    6.906,
+    -0.795,
+    4.598
+   ],
+   "lengthM": 1.436,
+   "lengthFt": 4.71,
+   "planes": [
+    1
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  },
+  {
+   "id": 17,
+   "type": "rake",
+   "a": [
+    0.135,
+    -5.115,
+    2.759
+   ],
+   "b": [
+    0.275,
+    -4.059,
+    3.098
+   ],
+   "lengthM": 1.118,
+   "lengthFt": 3.67,
+   "planes": [
+    1
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the state lidar footprint"
+   }
+  }
+ ],
+ "fieldConfirm": {
+  "required": true,
+  "faces": [
+   {
+    "planeId": 0,
+    "label": "N face",
+    "azimuthDeg": 13.7,
+    "areaFt2": 1170.0,
+    "rasterPitchIn12": 3.83
+   },
+   {
+    "planeId": 1,
+    "label": "S face",
+    "azimuthDeg": 193.3,
+    "areaFt2": 811.0,
+    "rasterPitchIn12": 3.83
+   },
+   {
+    "planeId": 2,
+    "label": "W face",
+    "azimuthDeg": 284.0,
+    "areaFt2": 492.0,
+    "rasterPitchIn12": 3.78
+   },
+   {
+    "planeId": 3,
+    "label": "E face",
+    "azimuthDeg": 102.1,
+    "areaFt2": 441.0,
+    "rasterPitchIn12": 3.51
+   }
+  ],
+  "tapes": [
+   {
+    "edgeId": 4,
+    "type": "eave",
+    "modelLengthM": 10.027,
+    "modelLengthFt": 32.9,
+    "a": [
+     0.275,
+     -4.059,
+     3.098
+    ],
+    "b": [
+     -9.659,
+     -2.737,
+     2.78
+    ]
+   },
+   {
+    "edgeId": 6,
+    "type": "eave",
+    "modelLengthM": 8.408,
+    "modelLengthFt": 27.58,
+    "a": [
+     9.654,
+     -4.655,
+     3.171
+    ],
+    "b": [
+     8.545,
+     -12.987,
+     2.978
+    ]
+   }
+  ],
+  "text": "Pitch-gauge reading on every main face and two tape lengths unlock the order list."
+ },
+ "assumptions": {
+  "overhangM": {
+   "value": 0.3048,
+   "provenance": {
+    "source": "default",
+    "tier": "-",
+    "capturedOn": null,
+    "confidence": "assumed",
+    "note": "wall line is not in the data; typed default 12 in. Only used for summary.areaRange.underOverhang"
+   }
+  }
+ },
+ "checks": {
+  "rasterCells": 248,
+  "datumShiftMercM": [
+   -1.47,
+   1.047
+  ],
+  "footprintPlanDiffPct": -0.01,
+  "stateFootprintAreaFt2": 2721.3,
+  "propertyRecordError": null,
+  "lidar": {
+   "project": "MISSOULA_2019_ClrkFrkBttrtRvr",
+   "collected": "2019-04 to 2019-06",
+   "cellM": 0.9144
+  },
+  "fit": {
+   "snapped": 6,
+   "steps": 0,
+   "tied": 2,
+   "droppedPlaneCells": [
+    5
+   ],
+   "canopyFilled": [
+    {
+     "areaM2": 5.748232640129673,
+     "cells": 7,
+     "canopyShare": 1.0
+    }
+   ]
+  },
+  "glb": {
+   "roofTriangles": 14,
+   "wallTriangles": 28,
+   "roofAreaM2": 270.78
+  }
+ },
+ "flags": [
+  {
+   "code": "desk-estimate",
+   "severity": "info",
+   "message": "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve. No order list until the field-confirm form is filled."
+  },
+  {
+   "code": "small-planes-merged",
+   "severity": "info",
+   "message": "1 small roof part(s) (under 8 raster cells, about 7 m2 each) were too small to fit and are counted with the neighbouring plane."
+  },
+  {
+   "code": "outline-filled-under-trees",
+   "severity": "review",
+   "message": "1 notch(es) in the state footprint (6 m2 in all) sit under tree canopy; the roof was assumed to continue under the trees. Look at the overlay and confirm with a tape on site."
+  }
+ ],
+ "attribution": [
+  "Aerial: City of Missoula 2026. Surface model: Montana State Library lidar 2019 (3-ft). Footprint: Montana DNRC / State Library lidar building footprints. Not a survey."
+ ],
+ "license": {
+  "aerial": "City of Missoula, public imagery; not a survey",
+  "surface": "Montana State Library, public",
+  "footprint": "Montana DNRC / State Library, public"
+ },
+ "aerial": {
+  "widthPx": 345,
+  "heightPx": 345,
+  "mPerPx": 0.10214,
+  "x0": -17.624,
+  "y0": 15.287,
+  "capturedOn": "2026",
+  "note": "north-up city aerial, local x = x0 + col * mPerPx, local y = y0 - row * mPerPx; roof edges lean away from the camera nadir, so outlines can sit up to about 1 m off the aerial edge",
+  "file": "aerial.jpg"
+ }
+}

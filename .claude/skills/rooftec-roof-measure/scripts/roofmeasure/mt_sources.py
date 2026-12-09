@@ -61,6 +61,7 @@ class LocalFrame:
         self._r = np.array([[c, s], [-s, c]])
         self.mx0, self.my0 = (float(v) for v in mt_proj.lonlat_to_webmerc(lon0, lat0))
         self.merc_k = 1.0 / math.cos(math.radians(lat0))   # Web Mercator metres per ground metre
+        self.merc_shift = (0.0, 0.0)   # Mercator metres to add to NAD83(2011)-as-WGS84 positions to line up with the aerial
 
     def from_grid(self, gx, gy):
         d = np.stack([np.asarray(gx, float) - self.gx0, np.asarray(gy, float) - self.gy0], -1)
@@ -73,10 +74,12 @@ class LocalFrame:
         return g[..., 0] + self.gx0, g[..., 1] + self.gy0
 
     def from_merc(self, mx, my):
-        return (np.asarray(mx, float) - self.mx0) / self.merc_k, (np.asarray(my, float) - self.my0) / self.merc_k
+        return ((np.asarray(mx, float) - self.mx0 - self.merc_shift[0]) / self.merc_k,
+                (np.asarray(my, float) - self.my0 - self.merc_shift[1]) / self.merc_k)
 
     def to_merc(self, x, y):
-        return np.asarray(x, float) * self.merc_k + self.mx0, np.asarray(y, float) * self.merc_k + self.my0
+        return (np.asarray(x, float) * self.merc_k + self.mx0 + self.merc_shift[0],
+                np.asarray(y, float) * self.merc_k + self.my0 + self.merc_shift[1])
 
 
 def geocode(http, address, cache_dir):
@@ -111,6 +114,35 @@ def footprints_near(http, lon, lat, radius_m, cache_dir):
         out.append(dict(id=a["OBJECTID"], avgHeightFt=a["AVG_HEIGHT"], minLagFt=a["MIN_LAG"], areaFt2=a["area_sq_ft"],
                         rings=[np.array(r, float) for r in rings]))
     return out
+
+
+def datum_shift(http, lon, lat, radius_m, cache_dir):
+    """Web Mercator shift (dx, dy metres) between where we put a state-plane point (NAD83(2011) read as WGS84) and where
+    the state's own server puts it when it reprojects to Web Mercator. The aerial lines up with the server's answer
+    (a datum shift of about 1 to 2 m in Montana), so the aerial overlay and any trace on it use this shift. Taken as the
+    median over all footprint corners in the query, so it also catches a bad footprint."""
+    gx, gy = (float(v) for v in mt_proj.lonlat_to_mt(lon, lat))
+    q = urllib.parse.urlencode({"geometry": "%.2f,%.2f,%.2f,%.2f" % (gx - radius_m, gy - radius_m, gx + radius_m, gy + radius_m),
+                                "geometryType": "esriGeometryEnvelope", "inSR": 6514, "spatialRel": "esriSpatialRelIntersects",
+                                "outFields": "OBJECTID", "returnGeometry": "true", "outSR": 3857, "f": "json"})
+    raw = http.get_bytes(FOOTPRINT_LAYER + "/query?" + q, os.path.join(cache_dir, "footprints-3857-%d.json" % radius_m))
+    d3 = json.loads(raw.decode("utf-8"))
+    g6 = {f["id"]: f for f in footprints_near(http, lon, lat, radius_m, cache_dir)}
+    dx, dy = [], []
+    for f in d3.get("features", []):
+        mine = g6.get(f["attributes"]["OBJECTID"])
+        if not mine:
+            continue
+        ring3 = np.array(f["geometry"]["rings"][0], float)
+        r6 = mine["rings"][0]
+        if len(ring3) != len(r6):
+            continue
+        mx, my = mt_proj.lonlat_to_webmerc(*mt_proj.mt_to_lonlat(r6[:, 0], r6[:, 1]))
+        dx.extend(ring3[:, 0] - mx)
+        dy.extend(ring3[:, 1] - my)
+    if not dx:
+        return 0.0, 0.0, 0
+    return float(np.median(dx)), float(np.median(dy)), len(dx)
 
 
 def point_in_ring(px, py, ring):
