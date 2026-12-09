@@ -150,6 +150,22 @@ for store in STORES:
         suggested[store][slot] = {'id': best['id'], 'exact': False, 'sub': {'for': old['name'], 'why': why + ': closest priced product of the same type and similar coverage.'}}
         report.setdefault(store, {})[slot] = 'substitute'
 
+# Owner rule (2026-12-09): the default shingle is the least expensive priced architectural shingle at each store, by $ per
+# square from the stated coverage. Ties: in stock first, then a dark colour (closest to the old Charcoal look), then most stock.
+for store in STORES:
+    arch = []
+    for p in plist:
+        pr = p['prices'].get(store) or {}
+        cov = (p.get('coverage') or {}).get('sqft')
+        if p['kind'] != 'architectural' or pr.get('shelf') is None or not cov: continue
+        st = pr.get('st') or {}
+        dark = bool(DARK & set(re.findall(r'[a-z]+', ((p.get('color') or '') + ' ' + p['name']).lower())))
+        arch.append((round(pr['shelf'] / cov * 100, 2), not st.get('inStock'), not dark, -(st.get('qty') or 0), p['name'], p))
+    if arch:
+        best = min(arch, key=lambda r: r[:5])[-1]
+        suggested[store]['covering'] = {'id': best['id'], 'exact': False, 'rule': 'cheapest'}
+        report[store]['covering'] = 'cheapest'
+
 # the old Sioux Falls default colour for the shingle was 'Charcoal'; keep the listed colour of whichever product is chosen
 stores = {}
 for sid in STORES:

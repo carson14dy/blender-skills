@@ -109,7 +109,7 @@ test('List catalog: Missoula stores only, no Sioux Falls or Menards price or id 
   assert.ok(hdz.length && hdz.every((p) => p.price.shelf == null), 'HDZ must have no price (Browse Only at Montana stores)');
 });
 
-test('suggested basket per store: exact, substitute (marked, with the reason) or none', () => {
+test('suggested basket per store: cheapest shingle, exact, substitute (marked, with the reason) or none', () => {
   const sel = P.suggestedSelections(catalog);
   for (const store of STORES) {
     let exact = 0, sub = 0, none = 0;
@@ -118,9 +118,17 @@ test('suggested basket per store: exact, substitute (marked, with the reason) or
       if (!c) { none++; continue; }
       const sp = P.findProduct(catalog, c.productId);
       assert.equal(sp.store, store); assert.ok(sp.price.shelf != null, `${slot} at ${store} has no price`);
+      if (slot === 'covering') {
+        // owner rule: the default shingle is the least expensive priced architectural shingle at the store ($ per square)
+        const perSq = (p) => (p.price.shelf / p.coverage.sqft) * 100;
+        const arch = catalog.products.filter((p) => p.store === store && p.kind === 'architectural' && p.price.shelf != null && p.coverage?.sqft > 0);
+        assert.ok(!c.sub, 'cheapest default is not a substitute');
+        assert.ok(Math.abs(perSq(sp) - Math.min(...arch.map(perSq))) < 1e-9, `covering at ${store} is not the cheapest`);
+        continue;
+      }
       if (c.sub) { sub++; assert.ok(c.sub.for && /closest priced/.test(c.sub.why)); } else exact++;
     }
-    assert.deepEqual([exact, sub, none], [3, 5, 0], store);
+    assert.deepEqual([exact, sub, none], [3, 4, 0], store);
   }
 });
 
@@ -131,7 +139,7 @@ test('List quote at each store: Missoula prices, bulk tier, fetched dates, heade
     assert.deepEqual(quote.stores.map((s) => s.id), [store]);
     assert.match(quote.status.header, /^Retail shelf price, Home Depot (Missoula|Helena|Kalispell) #31\d\d, as of Dec 8, 2026\. Contractor pricing usually lower\. Estimate only\.$/);
     const cov = quote.lines.find((l) => l.slot === 'covering').cells[store];
-    assert.equal(cov.status, 'priced'); assert.equal(cov.bulkApplied, true); assert.equal(cov.unitPrice, 49.47); assert.equal(cov.fetched, '2026-12-08'); assert.ok(cov.substitute);
+    assert.equal(cov.status, 'priced'); assert.equal(cov.bulkApplied, true); assert.equal(cov.unitPrice, 41.37); assert.equal(cov.fetched, '2026-12-08'); assert.equal(cov.substitute, null);
     for (const l of quote.lines) if (!['nails', 'deckRepair'].includes(l.slot)) { const c = l.cells[store]; assert.ok(c.lineTotal > 0 && c.fetched, `${l.slot} at ${store}`); assert.ok(c.unitPrice <= (P.findProduct(catalog, c.productId).price.shelf)); }
     const exact = quote.lines.find((l) => l.slot === 'underlayment').cells[store];
     assert.equal(exact.unitPrice, 70.8); assert.equal(exact.substitute, null);

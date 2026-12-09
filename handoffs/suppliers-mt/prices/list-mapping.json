@@ -1,6 +1,6 @@
 {
  "homedepot-3102": {
-  "covering": "substitute",
+  "covering": "cheapest",
   "ridgeCap": "substitute",
   "starter": "substitute",
   "underlayment": "exact",
@@ -10,7 +10,7 @@
   "valley": "substitute"
  },
  "homedepot-3106": {
-  "covering": "substitute",
+  "covering": "cheapest",
   "ridgeCap": "substitute",
   "starter": "substitute",
   "underlayment": "exact",
@@ -20,7 +20,7 @@
   "valley": "substitute"
  },
  "homedepot-3105": {
-  "covering": "substitute",
+  "covering": "cheapest",
   "ridgeCap": "substitute",
   "starter": "substitute",
   "underlayment": "exact",
