@@ -8,7 +8,8 @@ class CodeSheet(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.path, self.size, self.problems = b.build(self.tmp)
-        self.doc = json.load(open(self.path))
+        with open(self.path) as f:
+            self.doc = json.load(f)
 
     def test_no_warnings_and_small(self):
         self.assertEqual(self.problems, [])
