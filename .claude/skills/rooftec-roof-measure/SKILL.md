@@ -36,6 +36,23 @@ Keep `--out` in a git-ignored folder, because the folder names and files can ide
 
 Other subcommands: `find` shows which building a selector resolves to, `fetch` only downloads, `decode` prints the solid's faces as JSON, `lidar` adds the lidar check to a house measured earlier, and `compare` scores a roof against ground truth for the accuracy study. `python3 scripts/roof.py <command> --help` lists the options.
 
+## Roof lines from wings (`--wings`)
+
+The ridge, hip, valley, eave, rake and wall-flashing totals can come from a fitted **wing model** instead of the city solid's edge
+classifier or the desk's plane borders: a roof is a few rectangular wings (gable, hip, shed, flat) whose 8 numbers each are fitted to
+the lidar heights (or the 3-ft cells) and the outline, and every line is read off the exact geometry with a 1 sigma and the label
+Inferred (desk). It is the Blender-Suite method ("Model, don't trace"; `scripts/roofmeasure/_propmodel/`, `wings.py`).
+
+```bash
+python3 scripts/roof.py measure --oid 200151 --out out/roofs --lidar --wings    # needs shapely 2.0+
+```
+
+The wing lines replace `summary.edgeTotals` only when the fit passes gate G3 (roof_z rms <= 0.10 m for lidar, 0.20 m for the 3-ft
+DSM); the city solid's totals stay in `summary.edgeTotalsCitySolid`, the area, pitches and planes stay the skill's own, and the flag
+`wings-disagree` names every line that differs by more than 3 ft and 10%. `wings/spec.json` and `wings/model.json` are written for
+Blender-Suite (`pm.py blender`). Off by default until the accuracy study signs it off. Method, rules, results and limits:
+`references/wings.md`. The Missoula desk path takes the same call through `handoffs/roof-lines/mt_desk.patch`.
+
 ## Missoula: desk estimate, then field-confirm
 
 Two tiers, named in the studio and in every report. Read `references/missoula.md` before changing anything: it has the endpoints, the method, the flags and what each number is worth.
@@ -111,6 +128,7 @@ The outline matters more than the pitch. Lidar confirms the city roof outline on
 ## Reference files
 
 - `references/missoula.md`: read for anything Missoula: endpoints, frames, the desk method, tiers, flags, the trace file, towns, limits and findings.
+- `references/wings.md`: read for the wing-model lines (`--wings`): method, structural rules, gates, sigma, limits and the Blender-Suite spec export.
 - `references/data-sources.md`: read when a Sioux Falls request fails or you need an endpoint, field name, unit, datum or service limit.
 - `references/accuracy.md`: read when judging whether a number is good enough, or when a flag needs explaining.
 - `references/roof-json.md`: read when another program must read or write `roof.json`.

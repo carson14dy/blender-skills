@@ -65,7 +65,9 @@ G3_MAX_OUTLIER_SHARE = 0.20
 DEFAULT_OVERHANG = (0.45, 0.30)   # eave, rake (m): an assumed value, tagged as such; the outline sets the drip edge
 GEOM_PRIOR_M = None               # m: optional weak prior on wing centre / size around the proposal (off: the covariance is truncated instead)
 COV_RCOND = 1e-5                  # information below this fraction of the largest is not identifiable: no variance sampled there
+MIN_LONE_PLANE_M2 = 8.0           # m2: a lone plane smaller than this does not become a shed wing
 MIN_WING_AREA_M2 = 5.0            # m2 of visible roof a grown wing must show (about 54 sq ft)
+NEAR_BIC = {"lidar": 12.0, "dsm": 25.0}   # topologies this close to the best (BIC units) set the topology sigma
 MAX_GROW = 2                      # wing-adding rounds after the first fit
 GROW_DZ_M = 0.30                  # m: a surface point this far from the model is unexplained
 GROW_ACCEPT = 2.0                 # BIC units a new wing must gain
@@ -748,6 +750,52 @@ def _run_to_host_ridge(ws):
                     break
 
 
+GROW_TO_OUTLINE_M = 0.30   # m: a wing side this close to the building outline is grown past it (the clip trims it)
+
+
+def _grow_to_outline(ws, reach=GROW_TO_OUTLINE_M):
+    """Wings whose roof side lies within ``reach`` of the building outline are grown outward on that side, so that the
+    outline (clip) cuts every wing along the same line. Without it, two wings that both end near one footprint edge
+    leave a wedge between their own rectangle sides (a 0.1 m jog in the wall): the facet becomes two touching pieces
+    and its edge is counted twice as eave. A grown +v / -v side keeps its plane (the plate height at the wall is
+    lowered by pitch x growth); gable ends need nothing, hip ends and shed sides are left alone. Modifies ``ws``."""
+    shapely, Polygon, MultiPoint, Point, unary_union = _shp()
+    for w in ws:
+        clip = getattr(w, "clip", None)
+        if clip is None or w.outline or w.type not in ("gable", "hip"):
+            continue
+        ring = clip.exterior if clip.geom_type == "Polygon" else None
+        if ring is None:
+            continue
+        if w.eave_height_b is None:
+            w.eave_height_b = w.eave_height
+        if w.pitch_b is None:
+            w.pitch_b = w.pitch
+        oa = w.eave_overhang
+        ob = w.eave_overhang_b if w.eave_overhang_b is not None else oa
+        sides = [("+v", w.v, w.width / 2.0 + oa), ("-v", -w.v, w.width / 2.0 + ob)]
+        if w.type == "gable":
+            sides += [("+u", w.u, w.length / 2.0 + w.rake_overhang), ("-u", -w.u, w.length / 2.0 + w.rake_overhang)]
+        c = np.array([w.cx, w.cy])
+        for name, nrm, off in sides:
+            p = c + nrm * off
+            if not clip.contains(Point(*p)) or ring.distance(Point(*p)) > reach:     # inside the outline and near it
+                continue
+            g = reach
+            if name == "+v":
+                w.width += g
+                w.cx, w.cy = (c + 0.5 * g * w.v).tolist()
+                w.eave_height -= w.pitch * g
+            elif name == "-v":
+                w.width += g
+                w.cx, w.cy = (c - 0.5 * g * w.v).tolist()
+                w.eave_height_b -= w.pitch_b * g
+            else:
+                w.length += g
+                w.cx, w.cy = (c + 0.5 * g * nrm).tolist()
+            c = np.array([w.cx, w.cy])
+
+
 def snap_coplanar_wings(wings, tol_slope=SNAP_SLOPE, tol_z=SNAP_Z):
     """Wings are fitted one by one, so a roof plane that two wings share (a main slope continued by a second wing)
     comes out as two planes a few centimetres apart: a fake step with headwall and sidewall lines. Planes of
@@ -758,6 +806,7 @@ def snap_coplanar_wings(wings, tol_slope=SNAP_SLOPE, tol_z=SNAP_Z):
     shapely, Polygon, MultiPoint, Point, unary_union = _shp()
     ws = [copy.deepcopy(w) for w in wings]
     _run_to_host_ridge(ws)
+    _grow_to_outline(ws)
     order = sorted(range(len(ws)), key=lambda k: -ws[k].length * ws[k].width)
     outlines = [w.roof_outline() for w in ws]
     for ai in range(len(order)):
@@ -1188,7 +1237,11 @@ def facts_checks(wings, model, facts):
             perp = abs(float(mu @ w.u)) < 0.35
             if perp and (garage is None or w.length * w.width > garage.length * garage.width):
                 garage = w
-    valleys = [e for e in model.edges if e.kind == "valley" and e.length >= 1.0]   # a valley line, not a corner sliver
+    wings_of = {f.id: set(f.wings) for f in model.facets}
+
+    def at(e, wing):            # the edge touches a facet of this wing
+        return wing is not None and any(wing.id in wings_of.get(f, ()) for f in e.facets)
+    valleys = [e for e in model.edges if e.kind == "valley" and e.length >= 1.0 and at(e, garage)]   # not a corner sliver
 
     def add(fact, expected, found, ok, weight=30.0):
         nonlocal pen
@@ -1214,7 +1267,7 @@ def facts_checks(wings, model, facts):
             f"{main.azimuth % 180:.0f} deg", d <= 20.0, 15.0)
     # a cross gable ties in with valleys, never with a wall: no wall flashing wanted where valleys are expected
     if facts.get("garageTiesInWithValleys"):
-        flash = model.edge_total("headwall") + model.edge_total("sidewall")
+        flash = sum(e.length for e in model.edges if e.kind in ("headwall", "sidewall") and at(e, garage))
         add("no wall flashing at the garage tie-in", "0 ft", f"{flash / FT:.1f} ft", flash < 0.6, 10.0)
     return rows, pen
 
@@ -1292,6 +1345,8 @@ def propose(planes, outline, facts=None, ovh=DEFAULT_OVERHANG, adj_m=None):
     for P in sloped:
         if P.id in paired or P.id in used_end:
             continue
+        if P.region.area < MIN_LONE_PLANE_M2 and (pair_opts or len(sloped) > 1):
+            continue            # a small plane with no partner: a tree top, a chimney, a vent stack, not a shed wing
         w = _shed_wing("?", P, theta, ovh)
         if w is not None:
             pair_opts.append([w])
@@ -1387,7 +1442,8 @@ def _ridge_u_offset(host, w):
 
 
 def _visible_area(wings, idx, step=0.25):
-    """Plan area (m2) where wing ``idx`` is the top surface of the building (within 3 cm of the highest wing)."""
+    """Plan area (m2) where wing ``idx`` is the top surface of the building and no other wing is within 3 cm of it
+    (a copy of a neighbour's plane shows nothing of its own)."""
     w = wings[idx]
     ro = w.roof_outline()
     if ro.is_empty:
@@ -1396,8 +1452,9 @@ def _visible_area(wings, idx, step=0.25):
     gx, gy = np.meshgrid(np.arange(x0, x1, step) + step / 2, np.arange(y0, y1, step) + step / 2)
     xy = np.column_stack([gx.ravel(), gy.ravel()])
     zi = w.surface_z(xy)
-    top = _surface(wings, xy)
-    ok = np.isfinite(zi) & (zi >= top - 0.03)
+    others = [o for k, o in enumerate(wings) if k != idx]
+    zo = _surface(others, xy) if others else np.full(len(xy), np.nan)
+    ok = np.isfinite(zi) & (~np.isfinite(zo) | (zi > zo + 0.03))     # exclusive: no other wing within 3 cm of it
     return float(ok.sum()) * step * step
 
 
@@ -1666,20 +1723,30 @@ def _fit_roof(points, outline, planes=None, *, mode="lidar", facts=None, z_sigma
             print("grow round", rnd, "best", round(best["score"], 1), "trials",
                   [(round(c, 1), [(w["type"][0], round(w["cx"], 1), round(w["cy"], 1), round(w["length"], 1), round(w["width"], 1)) for w in t[-1:]])
                    for c, t in trials[:6]], "fits", [round(f["score"], 1) for f in new_fits])
+        fitted.extend(new_fits)             # rejected ones stay as alternatives: they set the topology sigma
         if new_fits and new_fits[0]["score"] < best["score"] - GROW_ACCEPT:
-            fitted.extend(new_fits)
             fitted.sort(key=lambda t: t["score"])
             best = fitted[0]
             all_planes.extend(newp)
         else:
             break
+    # prune: a wing that shows less than MIN_WING_AREA_M2 of roof (tree top, vent stack) is dropped, once
+    wc = snap_coplanar_wings(_wings_from_dicts(best["fit"]["wings"], clip))
+    tiny = [i for i in range(len(wc)) if len(wc) > 1 and _visible_area(wc, i) < MIN_WING_AREA_M2]
+    if tiny:
+        keep = [dict(w) for i, w in enumerate(best["fit"]["wings"]) if i not in tiny]
+        f = fit_score(keep) if keep else None
+        if f:
+            fitted.append(f)
+            best = f
     # final fit of the best with Monte-Carlo sigma
     final = _fit_candidate([dict(w) for w in best["fit"]["wings"]], observations, max_iter=fit_iters, mc=mc, clip=clip)
     wings_obj = snap_coplanar_wings(_wings_from_dicts(final["wings"], clip))
     model = _build(wings_obj)
     # model-selection spread: other topologies within 12 BIC units of the best
     alt_sigma = {}
-    near = [f for f in fitted[1:] if f["score"] - best["score"] <= 12.0]
+    near_bic = NEAR_BIC.get(mode, 12.0)
+    near = [f for f in fitted if f is not best and f["score"] - best["score"] <= near_bic]
     for kind in LINE_KINDS:
         key = _KIND_KEY.get(kind, kind)
         vals = [best["model"].edge_total(key)] + [f["model"].edge_total(key) for f in near]
@@ -1817,7 +1884,7 @@ def fit_city(model, footprint, lidar_pts, **kw):
     return res
 
 
-def apply_to_roof_json(doc, res, spec_dir=None, solid_totals_key="edgeTotalsCitySolid"):
+def apply_to_roof_json(doc, res, spec_dir=None, solid_totals_key="edgeTotalsCitySolid", compare_label="city solid"):
     """Put the wing lines into a ``roof.json`` document (in place): ``summary.edgeTotals`` becomes the wing lines
     (with sigma and label) when the fit is usable (converged, gate G3 passed); the solid's totals are kept in
     ``summary.edgeTotalsCitySolid``. The roof area, planes and the individual edges stay the skill's own. Adds
@@ -1844,17 +1911,38 @@ def apply_to_roof_json(doc, res, spec_dir=None, solid_totals_key="edgeTotalsCity
                      "sigmaM": w["sigmaM"], "sigmaFt": w["sigmaFt"], "label": w["label"], "source": "wings",
                      "citySolidFt": old["lengthFt"]}
         if abs(w["lengthFt"] - old["lengthFt"]) > max(3.0, 0.10 * max(old["lengthFt"], w["lengthFt"])):
-            diffs.append("%s %.1f ft (wings) against %.1f ft (city solid)" % (kind, w["lengthFt"], old["lengthFt"]))
+            diffs.append("%s %.1f ft (wings) against %.1f ft (%s)" % (kind, w["lengthFt"], old["lengthFt"], compare_label))
     for k, v in solid.items():
         new.setdefault(k, dict(v, source="city-solid"))          # 'top' and anything the wing model has no class for
     s["edgeTotals"] = new
     s["linesSource"] = "wings"
     flags.append({"code": "wings-lines", "severity": "info",
                   "message": "ridge, hip, valley, eave, rake and wall-flashing totals come from the fitted wing model "
-                             "(roof_z rms %.3f m, gate G3 passed); the roof area, pitches and planes stay the city solid's"
-                             % res.gates["G3"]["rmsM"]})
+                             "(roof_z rms %.3f m, gate G3 passed); the roof area, pitches and planes stay the %s's"
+                             % (res.gates["G3"]["rmsM"], compare_label)})
+    for q in doc.get("quantities", []) or []:                    # Missoula roof.json: one record per line total
+        kind = str(q.get("id", ""))[5:] if str(q.get("id", "")).startswith("line-") else None
+        if kind in res.lines and res.lines[kind]["count"]:
+            w = res.lines[kind]
+            q.update({"value": round(w["lengthFt"], 2), "plusMinus": round(2 * w["sigmaFt"], 2), "sigma": round(w["sigmaFt"], 2),
+                      "valueLabel": w["label"].split(" (")[0], "pieces": w["count"],
+                      "method": "wing-model fit: a few rectangular roof sections fitted to the 3-ft surface cells and the outline, "
+                               "lines read off the exact geometry (roofmeasure/wings.py)"})
     if diffs:
         flags.append({"code": "wings-disagree", "severity": "review",
-                      "message": "the wing model and the city solid disagree: " + "; ".join(diffs) +
+                      "message": "the wing model and the %s disagree: " % compare_label + "; ".join(diffs) +
                                  ". The wing model is used; look at the roof on the aerial before relying on either"})
     return True
+
+
+def fit_desk(outline, cells, desk_result, facts=None, cell_m=0.9144, outline_sigma=0.35, **kw):
+    """Wing model of a Missoula desk estimate: ``cells`` are the raster cell centres inside the outline (Nx3, local m,
+    z above ground: ``mt_pipeline``'s ``P``), ``desk_result`` is ``mt_desk.estimate(F, P)`` (its RANSAC planes are the
+    proposals), ``outline`` the (regularised) footprint polygon, ``facts`` the owner facts (``--owner-facts``).
+    The state footprint is the roof drip edge, good to about 0.35 m (1 ft) before field tapes. Returns a WingsResult."""
+    cells = np.asarray(cells, float)
+    planes = planes_from_ransac(cells, desk_result["planes"], spacing=cell_m, outline=outline)
+    kw.setdefault("mode", "dsm")
+    res = fit_roof(cells, outline, planes=planes, cell_m=cell_m, facts=facts, outline_sigma=outline_sigma, **kw)
+    res.notes.append("Missoula desk: 3-ft surface cells (cell means), state footprint outline, mt_desk RANSAC planes as proposals")
+    return res

@@ -1,0 +1,50 @@
+diff --git a/.claude/skills/rooftec-roof-measure/scripts/roof.py b/.claude/skills/rooftec-roof-measure/scripts/roof.py
+index 33a8a88..3c02c61 100644
+--- a/.claude/skills/rooftec-roof-measure/scripts/roof.py
++++ b/.claude/skills/rooftec-roof-measure/scripts/roof.py
+@@ -70,7 +70,8 @@ def _desk(a):
+             print(mt_towns.message(r), file=sys.stderr)
+             return 4
+         doc, paths = mt_pipeline.run(http, a.out, address=a.address, latlon=_latlon(a.latlon), trace=trace,
+-                                     with_property=not a.no_property, log=log, route=r, owner=owner, regularize=not a.no_regularize)
++                                     with_property=not a.no_property, log=log, route=r, owner=owner, regularize=not a.no_regularize,
++                                     wings=getattr(a, "wings", False))
+     except cityapi.LookupError_ as e:
+         print("Could not measure: %s" % e, file=sys.stderr)
+         return 2
+@@ -123,6 +124,8 @@ def main(argv=None):
+     p.add_argument("--no-property", action="store_true", help="skip the county property record (year built, permits)")
+     p.add_argument("--owner-facts", help="JSON of facts from the owner (attached garage, street side, chimneys, vents...): tags roof parts, adds counted penetrations and the owner photo check")
+     p.add_argument("--no-regularize", action="store_true", help="keep the raw state footprint outline (default: turn it onto the roof axes and square its edges)")
++    p.add_argument("--wings", action="store_true", help="take the ridge / hip / valley / eave / rake / flashing totals from a fitted wing model (roofmeasure/wings.py; "
++                   "needs shapely; used only when its fit passes gate G3 with the 3-ft tolerance); area and pitches stay the plane fit's")
+     p.add_argument("--force-desk", action="store_true", help="run the raster desk estimate in a 3DEP point-cloud town or outside the valley floor")
+     p.add_argument("--json", action="store_true", help="print the summary as JSON")
+     p.add_argument("--quiet", action="store_true")
+diff --git a/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py b/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py
+index 9074b96..12da9bd 100644
+--- a/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py
++++ b/.claude/skills/rooftec-roof-measure/scripts/roofmeasure/mt_pipeline.py
+@@ -54,7 +54,7 @@ def outline_from_trace(trace, frame, aerial_info=None):
+     return np.column_stack([x, y])
+ 
+ 
+-def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0, route=None, owner=None, regularize=True):
++def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0, route=None, owner=None, regularize=True, wings=False):
+     log = log or (lambda m: None)
+     probe_dir = os.path.join(out_root, "_probe")
+     where = locate(http, address, latlon, os.path.join(probe_dir, "raw"))
+@@ -172,6 +172,13 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
+                       "fit": res["info"] | {"snapped": len(res["info"]["snapped"]), "steps": len(res["info"]["steps"])},
+                       "outline": {"raw": raw_metrics, "regularised": reg_metrics, "turnedDeg": reg_info.get("turnedDeg", 0.0)}}}
+     doc = mt_export.build_roof_json(model, ctx, fits, flags, site_check, record)
++    wres = None
++    if wings:   # ridge / hip / valley / eave / rake / flashing totals from a fitted wing model (roofmeasure/wings.py), when it passes gate G3
++        from . import wings as WG
++        wres = WG.fit_desk(F, P, res, facts=owner, outline_sigma=0.35 if outline_source == "state-footprint" else 0.8)
++        WG.apply_to_roof_json(doc, wres, spec_dir=os.path.join(house, "wings"), solid_totals_key="edgeTotalsPlaneIntersection",
++                              compare_label="plane-intersection lines")
++        log("wing model: %s" % ("lines used (G3 passed)" if wres.usable else "not used: %s" % wres.reason))
+     # outputs
+     paths = {"roof": os.path.join(house, "roof.json"), "glb": os.path.join(house, "roof.glb"),
+              "report": os.path.join(house, "takeoff.md"), "aerial": os.path.join(house, "aerial.jpg"),
