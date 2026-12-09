@@ -64,8 +64,15 @@ def obs_rows(results, source_prefix="photo"):
     return rows
 
 
-def write_obs_csv(results, path):
+JOINT_OBS_TARGETS = {"G.pitch"}     # a joint-solve row goes into the observation file only where the photos moved the value off its prior
+
+
+def write_obs_csv(results, path, joint=()):
     rows = obs_rows(results)
+    for j in joint:
+        if j["target"] in JOINT_OBS_TARGETS and j["unit"] == "in12" and j["sigma"] <= M.MAX_PITCH_SIGMA_IN12:
+            rows.append({"target": j["target"], "value": "%.2f/12" % j["value"], "sigma": "%.2f/12" % j["sigma"], "source": "photo:streetview-B+C-joint",
+                         "kind": "photo_joint", "date": "2025-08", "note": "joint camera+model solve, %d assumption sets, sigma = within-run and between-run in quadrature; weak-prior desk geometry" % j["n_runs"]})
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         w.writeheader()
@@ -73,7 +80,7 @@ def write_obs_csv(results, path):
     return rows
 
 
-def markdown(manifest, compared, flags=(), desk_rows=(), cross_checks=(), title="Photo measurements: Rooftec office"):
+def markdown(manifest, compared, flags=(), desk_rows=(), cross_checks=(), title="Photo measurements: Rooftec office", joint=()):
     L = ["# %s" % title, ""]
     L.append("Photo evidence for the 2238 42nd St office, set against the desk estimate (2019 3-ft DSM + state footprint). "
              "Every photo reading is a rectified-plane or camera-match value with a Monte-Carlo 1-sigma; the desk's own 1-sigma is shown beside it. "
@@ -110,6 +117,27 @@ def markdown(manifest, compared, flags=(), desk_rows=(), cross_checks=(), title=
                     r["name"], photo, _fmt(r["unit"], c["desk_value"]), _fmt(r["unit"], c["desk_sigma"]), c["diff"], c["z"], c["status"], use, r["method"], ref, wh))
             else:
                 L.append("| %s | %s | no desk comparable | | | | %s | %s %s |" % (r["name"], photo, r["method"], ref, wh))
+    if joint:
+        rows, ok, bad = joint
+        L += ["", "## Joint camera solve of the three owner screenshots", "",
+              "Photos B (garage gable) and C (eave side) solved together against the desk model with its own numbers free "
+              "(`pm_photo.py solve`, `photomeasure/bundle.py`). Photo A has one usable point and teaches nothing. Each value is the median over the "
+              "assumption sets whose fit is sound (chi2 per residual up to %.1f); sigma = within-run bootstrap and spread between the runs, in quadrature. "
+              "Single-run bootstrap sigmas are optimistic when a solution sits against a prior or a pitch limit, so they are not used alone." % MAX_CHI2_PER_RESIDUAL, "",
+              "| Quantity | Joint value | Range over runs | Desk | Diff | z | Result |", "|---|---|---|---|---|---|---|"]
+        for r in rows:
+            c = r.get("comparison")
+            u = r["unit"]
+            L.append("| %s | %s +- %s | %s to %s | %s | %s | %s | %s |" % (
+                r["derived"], _fmt(u, r["value"]), _fmt(u, r["sigma"]), _fmt(u, r["lo"]), _fmt(u, r["hi"]),
+                "%s +- %s" % (_fmt(u, c["desk_value"]), _fmt(u, c["desk_sigma"])) if c else "-", "%+.2f" % c["diff"] if c else "-", "%+.1f" % c["z"] if c else "-", c["status"] if c else "no desk comparable"))
+        L += ["", "Runs averaged: %d (%s)." % (len(ok), ", ".join("%s %s, prior x%g, chi2 %.0f/%d" % (r["_file"].replace("joint-", "").replace(".json", ""), "+".join(r["assume"]) or "no extra assumption", r["prior_scale"], r["chi2"], r["n_resid"]) for r in ok))]
+        if bad:
+            L += ["", "Runs **not** averaged, because the picks do not fit their constraint set (chi2 per residual over %.1f): %s." % (
+                MAX_CHI2_PER_RESIDUAL, "; ".join("%s (%s, chi2 %.0f for %d residuals, camera pitch %s deg, priors pulled past 2 sigma: %s)" % (
+                    r["_file"].replace("joint-", "").replace(".json", ""), "+".join(r["assume"]) or "no extra assumption", r["chi2"], r["n_resid"],
+                    "/".join("%.0f" % c["pitch_deg"] for c in r["cameras"].values()), ", ".join("%s %+.1f" % kv for kv in r["prior_tension"].items()) or "none") for r in bad)),
+                  "Reading: forcing both cameras level (pitch and roll 0 +- 1 degree) with one focal length and a shared street level needs a roll of about 7 degrees on photo C and puts the front eave at 5 ft or lower; the picks and the 'level camera' assumption cannot both hold. With the tilt left free both cameras sit about 12 degrees pitched down."]
     if flags:
         L += ["", "## Scale checks (a second known object measured with the first one's scale)", ""]
         for f in flags:
@@ -118,3 +146,36 @@ def markdown(manifest, compared, flags=(), desk_rows=(), cross_checks=(), title=
         L += ["", "## Cross-checks", ""]
         L += ["- %s" % c for c in cross_checks]
     return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------------------------------------------------
+# joint camera solves: one number per quantity, with the spread over the assumption sets as part of its sigma
+# ---------------------------------------------------------------------------------------------------------
+JOINT_TO_DESK = {"garage": ("G.pitch", "in12"), "main": ("M.pitch", "in12"), "apex_fraction": ("G.apex_fraction", "fraction"),
+                 "garage_ridge_ft": ("G.ridge_height", "ft"), "main_ridge_ft": ("M.ridge_height", "ft"), "front_eave_ft": ("M.eave_height", "ft")}
+MAX_CHI2_PER_RESIDUAL = 1.5
+
+
+def summarize_joint(runs, desk_rows):
+    """runs: the 'runs' lists of office/results/joint-*.json, each with derived values, chi2 and n_resid. A run whose chi2 per
+    residual is over 1.5 says its constraint set is not what the picks show: it is listed, not averaged. For the rest the
+    value is the median, the sigma is the quadrature of the median within-run sigma (bootstrap) and the spread between runs."""
+    import statistics
+    by = {r["target"]: r for r in desk_rows}
+    ok = [r for r in runs if r["chi2"] / r["n_resid"] <= MAX_CHI2_PER_RESIDUAL]
+    bad = [r for r in runs if r not in ok]
+    rows = []
+    for key, (target, unit) in JOINT_TO_DESK.items():
+        vals = [r["derived"][key]["value"] for r in ok]
+        if len(vals) < 2:
+            continue
+        within = statistics.median(r["derived"][key]["sigma"] for r in ok)
+        between = statistics.pstdev(vals)
+        row = {"derived": key, "target": target, "unit": unit, "value": statistics.median(vals), "sigma": math.hypot(within, between), "sigma_within": within,
+               "sigma_between": between, "lo": min(vals), "hi": max(vals), "n_runs": len(vals), "kind": "joint", "name": "joint solve: " + key,
+               "method": "joint camera + model solve of photos B and C (%d assumption sets)" % len(vals), "photo_id": "streetview-B+C", "date": "2025-08",
+               "assumed": {"object": "desk model with weak priors, camera priors from the viewer", "width_ft": [0, 0], "height_ft": [0, 0], "px_sigma": 3.0, "f_px": None}, "notes": []}
+        if target in by:
+            row["comparison"] = compare(row, by[target])
+        rows.append(row)
+    return rows, ok, bad

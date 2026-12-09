@@ -204,6 +204,16 @@ def cmd_match(a):
     print("overlay (contains the photo, git-ignored):", ov)
 
 
+def _joint_runs():
+    runs = []
+    for f in sorted(glob.glob(os.path.join(OFFICE, "results", "joint-*.json"))):
+        for r in json.load(open(f)).get("runs", []):
+            r = dict(r)
+            r["_file"] = os.path.basename(f)
+            runs.append(r)
+    return runs
+
+
 def cmd_report(a):
     results = _load_results()
     desk_rows = D.table(D.load(a.roof))
@@ -213,8 +223,11 @@ def cmd_report(a):
         flags += json.load(open(f)).get("scale_checks", [])
     manifest = json.load(open(os.path.join(OFFICE, "photos_manifest.json")))
     extra = [open(f).read().strip() for f in sorted(glob.glob(os.path.join(OFFICE, "crosschecks", "*.txt")))]
-    RP.write_obs_csv(results, os.path.join(OFFICE, "photo-obs.csv"))
-    open(os.path.join(OFFICE, "PHOTO_REPORT.md"), "w").write(RP.markdown(manifest, compared, flags, desk_rows, extra))
+    joint = []
+    if _joint_runs():
+        joint = RP.summarize_joint(_joint_runs(), desk_rows)
+    RP.write_obs_csv(results, os.path.join(OFFICE, "photo-obs.csv"), joint=joint[0] if joint else ())
+    open(os.path.join(OFFICE, "PHOTO_REPORT.md"), "w").write(RP.markdown(manifest, compared, flags, desk_rows, extra, joint=joint))
     print("wrote office/photo-obs.csv and office/PHOTO_REPORT.md (%d readings)" % len(results))
 
 

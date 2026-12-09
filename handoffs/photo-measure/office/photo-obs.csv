@@ -1,1 +1,2 @@
 target,value,sigma,source,kind,date,note
+G.pitch,4.57/12,0.60/12,photo:streetview-B+C-joint,photo_joint,2025-08,"joint camera+model solve, 5 assumption sets, sigma = within-run and between-run in quadrature; weak-prior desk geometry"

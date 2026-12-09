@@ -127,3 +127,29 @@ class TestRepoGuards(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestJointSummary(unittest.TestCase):
+    def run_(self, garage, sigma, chi2=50, n=50):
+        d = {k: {"value": 1.0, "sigma": 0.1} for k in ("main", "apex_fraction", "garage_ridge_ft", "main_ridge_ft", "front_eave_ft")}
+        d["garage"] = {"value": garage, "sigma": sigma}
+        return {"derived": d, "chi2": chi2, "n_resid": n, "assume": [], "prior_scale": 3, "cameras": {"B": {"pitch_deg": -1}}, "prior_tension": {}, "_file": "joint-x.json"}
+
+    def test_median_spread_and_rejection(self):
+        runs = [self.run_(4.0, 0.3), self.run_(4.4, 0.3), self.run_(4.8, 0.3), self.run_(9.0, 0.01, chi2=200)]
+        rows, ok, bad = RP.summarize_joint(runs, [{"target": "G.pitch", "value": 3.7, "sigma": 0.3, "basis": "t", "exact": True}])
+        g = next(r for r in rows if r["derived"] == "garage")
+        self.assertEqual((len(ok), len(bad)), (3, 1))                  # the badly fitting run is listed, not averaged
+        self.assertAlmostEqual(g["value"], 4.4)
+        self.assertAlmostEqual(g["sigma"], ((0.3) ** 2 + (0.4 * (2 / 3) ** 0.5) ** 2) ** 0.5, places=3)   # within + between in quadrature
+        self.assertIn(g["comparison"]["status"], ("outside", "inside", "CONFLICT"))
+
+    def test_joint_pitch_goes_to_the_csv_only_with_a_usable_sigma(self):
+        import tempfile
+        rows = [{"target": "G.pitch", "unit": "in12", "value": 4.4, "sigma": 0.5, "n_runs": 3}]
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "o.csv")
+            out = RP.write_obs_csv([], p, joint=rows)
+            self.assertEqual(out[0]["value"], "4.40/12")
+            rows[0]["sigma"] = 2.0
+            self.assertEqual(RP.write_obs_csv([], p, joint=rows), [])
