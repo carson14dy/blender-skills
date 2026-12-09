@@ -349,6 +349,7 @@ class Fit:
         p = self.full(x)
         theta, L, R, kappa, ws = self.m.unpack(p)
         ovh = self.m.ovh
+        self._edge_res = {}
         res = []
         # DSM
         X, Y, Z = self.dsm["X"][self.mask], self.dsm["Y"][self.mask], self.dsm["Z"][self.mask]
@@ -393,6 +394,7 @@ class Fit:
                 if best is None or r2 @ r2 < best @ best:
                     best = r2
             res.append(best)
+            self._edge_res[eid] = float(np.max(np.abs(best)))
         if self.tapes:
             lens = {ln["id"]: ln["lengthM"] for ln in lines.values()}
             plan = WG.plan_dims(ws)

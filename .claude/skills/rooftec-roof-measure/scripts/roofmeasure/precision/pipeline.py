@@ -8,6 +8,14 @@ from . import fit as F
 from . import wings as WG
 
 
+CHECK_DISAGREE_M = 0.10        # two registrations that disagree by more than this on a line: print check, not a value
+CHECK_RESIDUAL = 6.0           # an edge observation of the line's wing that the fit cannot reconcile (normalised)
+
+
+def r_chi2_bad(c):
+    return c > 2.5
+
+
 def _run_passes(model0, wings0, theta0, L, R, dsm, ortho, sigma_sys_m, sigma_dsm, schedule, diag=None, reject=False, tapes=()):
     """The edge-fit / joint-fit loop from a starting lean and offset. Returns the last Fit (or None when nothing could be fitted)."""
     model = F.Model(wings0, theta0, fixed=model0.fixed, centre=model0.centre)
@@ -58,22 +66,42 @@ def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_
     cands = [(np.asarray(c[0], float), np.asarray(c[1], float), float(c[2]) if len(c) > 2 else 0.0) for c in cands]
     log("register candidates:", [(c[0].round(3).tolist(), c[1].round(2).tolist(), round(c[2], 2)) for c in cands])
     diag = {"candidates": [{"L": c[0].tolist(), "R": c[1].tolist(), "z": c[2]} for c in cands]}
-    best = None
+    scored = []
     for ci, (Lc, Rc, zc) in enumerate(cands):
         res = _run_passes(model, wings0, theta0, Lc, Rc, dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6], diag=None, reject=reject_non_roof, tapes=tapes)
         if res is None:
             continue
         cost = 2.0 * float(res.sol.cost) / max(len(res.sol.fun), 1) + 0.5 * (res.n_pred - res.n_obs)      # per residual, so a candidate that masks away cells or loses edges does not win by having fewer terms
-        log("candidate", ci, "cost after 2 passes", round(cost, 1))
-        if best is None or cost < best[0]:
-            best = (cost, Lc, Rc)
-    if best is None:
+        log("candidate", ci, "score after 2 passes", round(cost, 2))
+        scored.append((cost, ci, Lc, Rc))
+    if not scored:
         raise RuntimeError("no registration candidate gave a fit")
-    diag["chosen"] = {"L": best[1].tolist(), "R": best[2].tolist(), "costAfter2": best[0]}
-    fitobj = _run_passes(model, wings0, theta0, best[1], best[2], dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6, 0.3, 0.2], diag=diag, reject=reject_non_roof, tapes=tapes)
+    scored.sort(key=lambda t: t[0])
+    best = scored[0]
+    diag["chosen"] = {"L": best[2].tolist(), "R": best[3].tolist(), "scoreAfter2": best[0]}
+    fitobj = _run_passes(model, wings0, theta0, best[2], best[3], dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6, 0.3, 0.2], diag=diag, reject=reject_non_roof, tapes=tapes)
+    # second opinion: the runner-up registration, taken through the same passes. A line on which the two disagree is not trusted.
+    alt = None
+    if len(scored) > 1:
+        alt = _run_passes(model, wings0, theta0, scored[1][2], scored[1][3], dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6, 0.3, 0.2], diag=None, reject=reject_non_roof, tapes=tapes)
     fitobj.covariance()
     base, sig, plan, plan_sig = F.line_sigmas(fitobj)
     theta, L, R, kappa, ws = fitobj.m.unpack(fitobj.p)
     lns = {ln["id"]: ln for ln in WG.lines(ws)}
-    return {"fit": fitobj, "wings": ws, "theta": theta, "L": L, "R": R, "kappa": kappa, "lines": lns, "lengths": base, "sigma": sig, "plan": plan,
+    fitobj.residuals(fitobj.sol.x)
+    alt_len = F.line_lengths(alt.p, alt.m) if alt is not None else None
+    check = {}
+    for k in lns:
+        why = []
+        if r_chi2_bad(fitobj.chi2):
+            why.append("chi2 %.1f" % fitobj.chi2)
+        if alt_len is None or k not in alt_len:
+            why.append("no second registration agrees")
+        elif abs(alt_len[k] - base[k]) > CHECK_DISAGREE_M:
+            why.append("second registration differs by %.2f m" % abs(alt_len[k] - base[k]))
+        worst = max([v for eid, v in fitobj._edge_res.items() if eid.split(":")[1].split(".")[0] in k] or [0.0])
+        if worst > CHECK_RESIDUAL:
+            why.append("an edge of this wing misfits by %.0f sigma" % worst)
+        check[k] = why
+    return {"check": check, "fit": fitobj, "wings": ws, "theta": theta, "L": L, "R": R, "kappa": kappa, "lines": lns, "lengths": base, "sigma": sig, "plan": plan,
             "planSigma": plan_sig, "chi2": fitobj.chi2, "diag": diag}

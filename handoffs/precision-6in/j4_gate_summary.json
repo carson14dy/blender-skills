@@ -1,0 +1,318 @@
+{
+ "note": "J4: 24 Blender/OptiX houses (rj-e72a46, claude/gpu-results ccb1c2f); mean 24 houses, max and tin first 12; NOT a holdout (same seeds as the numpy dev set); start model = truth +-0.30 m, topology given; code at 4e2562e",
+ "summary": {
+  "mean": {
+   "houses": 24,
+   "failedHouses": 0,
+   "types": {
+    "eave": {
+     "n": 100,
+     "within6in": 0.72,
+     "biasM": 0.0138,
+     "rmsM": 0.4698,
+     "p95AbsM": 0.8281,
+     "medianSigmaM": 0.0762,
+     "cover95": 0.81,
+     "kFor95": 14916.04,
+     "missing": 0,
+     "n_truth": 100,
+     "within6inCountingMissing": 0.72
+    },
+    "hip": {
+     "n": 16,
+     "within6in": 1.0,
+     "biasM": -0.0239,
+     "rmsM": 0.0455,
+     "p95AbsM": 0.0798,
+     "medianSigmaM": 0.0592,
+     "cover95": 1.0,
+     "kFor95": 0.78,
+     "missing": 0,
+     "n_truth": 16,
+     "within6inCountingMissing": 1.0
+    },
+    "rake": {
+     "n": 112,
+     "within6in": 0.759,
+     "biasM": -0.056,
+     "rmsM": 0.4239,
+     "p95AbsM": 0.3682,
+     "medianSigmaM": NaN,
+     "cover95": 0.884,
+     "kFor95": NaN,
+     "missing": 0,
+     "n_truth": 112,
+     "within6inCountingMissing": 0.759
+    },
+    "ridge": {
+     "n": 40,
+     "within6in": 0.65,
+     "biasM": -0.0483,
+     "rmsM": 0.3292,
+     "p95AbsM": 0.772,
+     "medianSigmaM": 0.0963,
+     "cover95": 0.725,
+     "kFor95": 72457.77,
+     "missing": 0,
+     "n_truth": 40,
+     "within6inCountingMissing": 0.65
+    },
+    "valley": {
+     "n": 32,
+     "within6in": 0.75,
+     "biasM": -0.1629,
+     "rmsM": 0.3219,
+     "p95AbsM": 0.8064,
+     "medianSigmaM": 0.1765,
+     "cover95": 0.875,
+     "kFor95": 2.26,
+     "missing": 0,
+     "n_truth": 32,
+     "within6inCountingMissing": 0.75
+    }
+   },
+   "missingLines": 0,
+   "all": {
+    "n": 300,
+    "within6in": 0.743,
+    "biasM": -0.0414,
+    "rmsM": 0.4078,
+    "p95AbsM": 0.6657,
+    "medianSigmaM": NaN,
+    "cover95": 0.843,
+    "kFor95": NaN
+   },
+   "planDims": {
+    "n": 216,
+    "within6in": 0.569,
+    "biasM": -0.1848,
+    "rmsM": 1.4971,
+    "p95AbsM": 2.0116,
+    "medianSigmaM": 0.0757,
+    "cover95": 0.694,
+    "kFor95": 161501.07
+   },
+   "claimMeets6in": {
+    "claimed": 139,
+    "actuallyWithin": 124,
+    "share": 0.892
+   }
+  },
+  "max": {
+   "houses": 12,
+   "failedHouses": 0,
+   "types": {
+    "eave": {
+     "n": 50,
+     "within6in": 0.7,
+     "biasM": 48.2638,
+     "rmsM": 172.7963,
+     "p95AbsM": 505.5696,
+     "medianSigmaM": 0.0733,
+     "cover95": 0.7,
+     "kFor95": 20.42,
+     "missing": 0,
+     "n_truth": 50,
+     "within6inCountingMissing": 0.7
+    },
+    "hip": {
+     "n": 8,
+     "within6in": 1.0,
+     "biasM": -0.0112,
+     "rmsM": 0.0149,
+     "p95AbsM": 0.021,
+     "medianSigmaM": 0.0386,
+     "cover95": 1.0,
+     "kFor95": 0.42,
+     "missing": 0,
+     "n_truth": 8,
+     "within6inCountingMissing": 1.0
+    },
+    "rake": {
+     "n": 56,
+     "within6in": 0.75,
+     "biasM": -0.0237,
+     "rmsM": 0.2661,
+     "p95AbsM": 0.7874,
+     "medianSigmaM": 0.0606,
+     "cover95": 0.714,
+     "kFor95": 4.13,
+     "missing": 0,
+     "n_truth": 56,
+     "within6inCountingMissing": 0.75
+    },
+    "ridge": {
+     "n": 20,
+     "within6in": 0.7,
+     "biasM": 60.3384,
+     "rmsM": 193.1857,
+     "p95AbsM": 515.2747,
+     "medianSigmaM": 0.0829,
+     "cover95": 0.7,
+     "kFor95": 67.04,
+     "missing": 0,
+     "n_truth": 20,
+     "within6inCountingMissing": 0.7
+    },
+    "valley": {
+     "n": 16,
+     "within6in": 0.75,
+     "biasM": -0.1932,
+     "rmsM": 0.3434,
+     "p95AbsM": 0.8988,
+     "medianSigmaM": 0.2575,
+     "cover95": 0.875,
+     "kFor95": 2.08,
+     "missing": 0,
+     "n_truth": 16,
+     "within6inCountingMissing": 0.75
+    }
+   },
+   "missingLines": 0,
+   "all": {
+    "n": 150,
+    "within6in": 0.74,
+    "biasM": 24.103,
+    "rmsM": 122.1843,
+    "p95AbsM": 1.0286,
+    "medianSigmaM": 0.0741,
+    "cover95": 0.74,
+    "kFor95": 4.33
+   },
+   "planDims": {
+    "n": 108,
+    "within6in": 0.537,
+    "biasM": 141.5564,
+    "rmsM": 702.8434,
+    "p95AbsM": 700.615,
+    "medianSigmaM": 0.0815,
+    "cover95": 0.583,
+    "kFor95": 739.63
+   },
+   "claimMeets6in": {
+    "claimed": 77,
+    "actuallyWithin": 75,
+    "share": 0.974
+   },
+   "areaErrPct": {
+    "n": 12,
+    "median": 0.04,
+    "p95Abs": 3129.08
+   },
+   "pitchErrDeg": {
+    "n": 20,
+    "medianAbs": 0.484,
+    "p95Abs": 3.323
+   },
+   "p95AbsIn": 40.5
+  },
+  "tin": {
+   "houses": 12,
+   "failedHouses": 0,
+   "types": {
+    "eave": {
+     "n": 50,
+     "within6in": 0.8,
+     "biasM": 0.107,
+     "rmsM": 0.7876,
+     "p95AbsM": 1.0789,
+     "medianSigmaM": 0.066,
+     "cover95": 0.92,
+     "kFor95": 15.11,
+     "missing": 0,
+     "n_truth": 50,
+     "within6inCountingMissing": 0.8
+    },
+    "hip": {
+     "n": 8,
+     "within6in": 1.0,
+     "biasM": -0.0174,
+     "rmsM": 0.023,
+     "p95AbsM": 0.0324,
+     "medianSigmaM": 0.0359,
+     "cover95": 1.0,
+     "kFor95": 0.67,
+     "missing": 0,
+     "n_truth": 8,
+     "within6inCountingMissing": 1.0
+    },
+    "rake": {
+     "n": 56,
+     "within6in": 0.625,
+     "biasM": -0.2093,
+     "rmsM": 0.8075,
+     "p95AbsM": 1.0451,
+     "medianSigmaM": 0.0703,
+     "cover95": 0.768,
+     "kFor95": 4.41,
+     "missing": 0,
+     "n_truth": 56,
+     "within6inCountingMissing": 0.625
+    },
+    "ridge": {
+     "n": 20,
+     "within6in": 0.85,
+     "biasM": -0.0963,
+     "rmsM": 0.2439,
+     "p95AbsM": 0.5019,
+     "medianSigmaM": 0.0881,
+     "cover95": 0.95,
+     "kFor95": 12216.61,
+     "missing": 0,
+     "n_truth": 20,
+     "within6inCountingMissing": 0.85
+    },
+    "valley": {
+     "n": 16,
+     "within6in": 0.5,
+     "biasM": -0.2904,
+     "rmsM": 0.5377,
+     "p95AbsM": 1.4361,
+     "medianSigmaM": 0.1521,
+     "cover95": 0.625,
+     "kFor95": 1.94,
+     "missing": 0,
+     "n_truth": 16,
+     "within6inCountingMissing": 0.5
+    }
+   },
+   "missingLines": 0,
+   "all": {
+    "n": 150,
+    "within6in": 0.72,
+    "biasM": -0.0872,
+    "rmsM": 0.6993,
+    "p95AbsM": 1.0451,
+    "medianSigmaM": 0.0712,
+    "cover95": 0.84,
+    "kFor95": 4.41
+   },
+   "planDims": {
+    "n": 108,
+    "within6in": 0.574,
+    "biasM": -0.505,
+    "rmsM": 3.4775,
+    "p95AbsM": 3.063,
+    "medianSigmaM": 0.0706,
+    "cover95": 0.759,
+    "kFor95": 7.06
+   },
+   "claimMeets6in": {
+    "claimed": 82,
+    "actuallyWithin": 69,
+    "share": 0.841
+   },
+   "areaErrPct": {
+    "n": 12,
+    "median": -0.38,
+    "p95Abs": 10.95
+   },
+   "pitchErrDeg": {
+    "n": 20,
+    "medianAbs": 0.213,
+    "p95Abs": 0.682
+   },
+   "p95AbsIn": 41.1
+  }
+ }
+}

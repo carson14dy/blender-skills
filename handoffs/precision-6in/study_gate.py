@@ -20,7 +20,7 @@ from roofmeasure.precision import gate  # noqa: E402
 
 
 def one(a):
-    return gate.run_house(a[0], a[1], stat=a[2], tape_sigma_m=a[3])
+    return gate.run_house(a[0], a[1], stat=a[2], tape_sigma_m=a[3], blind=a[4])
 
 
 def main():
@@ -29,10 +29,11 @@ def main():
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--stat", default="mean")
     ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--blind", action="store_true", help="real-job start: footprint + DSM + aerial only, topology not given, no truth start")
     ap.add_argument("--tape_sigma_in", type=float, default=None, help="add two tape readings (main span across the ridge, one rake) with this sigma in inches")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    jobs = [(s, gate.KINDS[s % len(gate.KINDS)], a.stat, a.tape_sigma_in * 0.0254 if a.tape_sigma_in else None) for s in range(a.first, a.first + a.houses)]
+    jobs = [(s, gate.KINDS[s % len(gate.KINDS)], a.stat, a.tape_sigma_in * 0.0254 if a.tape_sigma_in else None, a.blind) for s in range(a.first, a.first + a.houses)]
     t = time.time()
     with Pool(a.procs) as p:
         res = p.map(one, jobs)

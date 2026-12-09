@@ -32,7 +32,18 @@ def perturbed_init(house, seed, sd_edge=0.30, sd_he=0.15, sd_t=0.03, sd_theta_de
     return ws, theta0
 
 
-def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None, tape_sigma_m=None):
+def footprint_for(house, seed):
+    """A footprint as the state's lidar product gives it: the roof outline moved by a random 0.3 m, buffered by +-0.25 m, rotated +-1 degree. No topology."""
+    from shapely import affinity
+    rng = np.random.default_rng(seed + 300)
+    o = WG.outline(house.wings)
+    o = affinity.rotate(o, math.degrees(house.theta), origin=(0, 0))
+    o = affinity.rotate(o, rng.normal(0, 1.0), origin=(0, 0))
+    o = affinity.translate(o, *rng.normal(0, 0.3, 2))
+    return o.buffer(float(rng.normal(0, 0.25))).simplify(0.2)
+
+
+def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None, tape_sigma_m=None, blind=False):
     t0 = time.time()
     house = S.random_house(seed, kind)
     dsm = S.make_dsm(house, seed, stat=stat)
@@ -52,7 +63,12 @@ def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SI
             rng = np.random.default_rng(seed + 900)
             tapes = ((span_key, WG.plan_dims(house.wings)[span_key] + rng.normal(0, tape_sigma_m), tape_sigma_m),
                      (rake["id"], rake["lengthM"] + rng.normal(0, tape_sigma_m), tape_sigma_m))
-        r = P.measure(ws0, th0, fixed, dsm, ortho, sigma_sys_m=sigma_sys_m, log=log, tapes=tapes)
+        if blind:
+            from . import blind as B
+            r = B.measure_blind(dsm, ortho, footprint_for(house, seed), log=log)
+            out["topology"] = r["topology"]
+        else:
+            r = P.measure(ws0, th0, fixed, dsm, ortho, sigma_sys_m=sigma_sys_m, log=log, tapes=tapes)
     except Exception as ex:                       # a house the algorithm cannot handle is a failure, counted
         out["error"] = repr(ex)
         out["seconds"] = time.time() - t0
@@ -61,7 +77,7 @@ def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SI
     rows = []
     for k, l in sorted(truth.items()):
         m = r["lengths"].get(k)
-        rows.append({"id": k, "type": l["type"], "truthM": l["lengthM"], "measM": m, "sigmaM": r["sigma"].get(k) if m is not None else None})
+        rows.append({"id": k, "type": l["type"], "truthM": l["lengthM"], "measM": m, "sigmaM": r["sigma"].get(k) if m is not None else None, "check": r["check"].get(k) if m is not None else ["missing"]})
     out["lines"] = rows
     extra = sorted(set(r["lengths"]) - set(truth))
     out["extraLines"] = extra
@@ -117,6 +133,17 @@ def summarize(results):
     # honesty of the printed claim "meets 6 in": lines whose 95% half-width (1.96 sigma) is within 6 in
     claim = [(abs(l["measM"] - l["truthM"]) <= TARGET_M) for r in ok for l in r["lines"] if l["measM"] is not None and 1.96 * l["sigmaM"] <= TARGET_M]
     out["claimMeets6in"] = {"claimed": len(claim), "actuallyWithin": int(sum(claim)), "share": round(float(np.mean(claim)), 3) if claim else None}
+    # with the gross-misfit flag: a line that prints "check" never claims 6 in
+    allm = [l for r in ok for l in r["lines"] if l["measM"] is not None]
+    flagged = [l for l in allm if l.get("check")]
+    bad = [l for l in allm if abs(l["measM"] - l["truthM"]) > TARGET_M]
+    caught = [l for l in bad if l.get("check")]
+    claim2 = [(abs(l["measM"] - l["truthM"]) <= TARGET_M) for l in allm if not l.get("check") and 1.96 * l["sigmaM"] <= TARGET_M]
+    out["checkFlag"] = {"lines": len(allm), "flaggedCheck": len(flagged), "wrongLines": len(bad), "wrongLinesFlagged": len(caught),
+                        "wrongButUnflagged": len(bad) - len(caught), "claimsAfterFlag": len(claim2), "claimsActuallyWithin": int(sum(claim2)),
+                        "claimShareAfterFlag": round(float(np.mean(claim2)), 3) if claim2 else None,
+                        "withinShareOfUnflagged": round(float(np.mean([abs(l["measM"] - l["truthM"]) <= TARGET_M for l in allm if not l.get("check")])), 3) if len(allm) > len(flagged) else None}
+    out["coverage95"] = out["all"]["cover95"] if out.get("all") else None
     ar = [100.0 * (r["areaMeasM2"] - r["areaTruthM2"]) / r["areaTruthM2"] for r in ok if "areaMeasM2" in r]
     out["areaErrPct"] = {"n": len(ar), "median": round(float(np.median(ar)), 2), "p95Abs": round(float(np.percentile(np.abs(ar), 95)), 2)} if ar else None
     pe = [math.degrees(math.atan(p["measTan"]) - math.atan(p["truthTan"])) for r in ok for p in r["pitch"]]
@@ -175,7 +202,7 @@ def run_dir(d, stat="mean", sigma_sys_m=F.SIGMA_SYS_M, log=None):
         out["seconds"] = time.time() - t0
         return out
     tl = {l["id"]: l for l in truth["lines"]}
-    out["lines"] = [{"id": k, "type": l["type"], "truthM": l["lengthM"], "measM": r["lengths"].get(k), "sigmaM": r["sigma"].get(k) if k in r["lengths"] else None}
+    out["lines"] = [{"id": k, "type": l["type"], "truthM": l["lengthM"], "measM": r["lengths"].get(k), "sigmaM": r["sigma"].get(k) if k in r["lengths"] else None, "check": r["check"].get(k) if k in r["lengths"] else ["missing"]}
                     for k, l in sorted(tl.items())]
     out["plan"] = [{"id": k, "truthM": v, "measM": r["plan"].get(k), "sigmaM": r["planSigma"].get(k)} for k, v in sorted(truth["plan"].items())]
     out["fitted"] = {"L": r["L"].tolist(), "R": r["R"].tolist(), "kappa": r["kappa"], "chi2": r["chi2"]}
