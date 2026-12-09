@@ -22,6 +22,7 @@ class House:
 
     def __init__(self, inputs_dir, roof_in_path=None, outline_path=None, county_deck_ft2=None):
         import json, os
+        self.inputs_dir = inputs_dir
         self.roof_in, self.site, self.roof, self.terrain, self.dsm = None, None, None, None, None
         ri = json.load(open(roof_in_path or os.path.join(inputs_dir, "roof_in.json")))
         site = json.load(open(os.path.join(inputs_dir, "site.json")))
@@ -218,7 +219,10 @@ class House:
         return ok
 
     # ---------------------------------------------------------------------------------------------------- assembly
-    def build(self, roof_items=None):
+    def build(self, roof_items=None, chimneys_path=None):
+        import os
+        cp = chimneys_path or os.path.join(self.inputs_dir, "chimneys.json")
+        self.chimney_items = BS_chimneys(self, cp)
         self.plan_openings()
         els = []
         by_wall = {}
@@ -244,9 +248,15 @@ class House:
         els.extend(rl)
         import body_site as BS
         els.extend(BS.build_site_elements(self))
-        els.extend(BS.build_chimneys(self, roof_items if roof_items else BS.default_chimneys(self)))
+        els.extend(BS.build_chimneys(self, roof_items if roof_items else self.chimney_items))
         self.elements = [e for e in els if not e.empty()]
         return self.elements
+
+
+def BS_chimneys(H, path):
+    import os
+    import body_site as BS
+    return BS.chimneys_from_lane(H, path) if os.path.exists(path) else []
 
 
 def _line_isect(p1, d1, p2, d2):

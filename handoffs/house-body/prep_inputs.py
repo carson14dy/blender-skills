@@ -94,12 +94,20 @@ def main():
                                  "garage_ft2": 528, "deck_ft2": 320, "porches_ft2": [25, 48], "fireplace_openings": 2,
                                  "year_built": rj["building"].get("yearBuilt"), "stories": rj["building"].get("stories")}}
     os.makedirs(a.out, exist_ok=True)
-    tf = os.path.join(os.path.dirname(roof_p), "trace-fused.json")
-    if os.path.exists(tf):
-        t = json.load(open(tf))
-        json.dump({"schema": "house-body-outline/1", "label": "Draft", "polygon": t["outline"], "corner_sigma_m": t.get("cornerSigmaM"),
-                   "vertex_names": t.get("vertexNames"), "source": "fused aerial traces (inverse-variance mean of two traces), roof drip edge, plan view, local ground metres"},
-                  open(os.path.join(a.out, "outline_fused.json"), "w"), indent=1)
+    for fn, nm, src in (("trace-consensus.json", "outline_consensus.json", "roof-history consensus of the City aerial epochs (2020, 2023, 2026), traced roof edge, plan view, local ground metres"),
+                        ("trace-fused.json", "outline_fused.json", "fused aerial traces (inverse-variance mean of two traces), roof drip edge, plan view, local ground metres")):
+        tf = os.path.join(os.path.dirname(roof_p), fn)
+        if os.path.exists(tf):
+            t = json.load(open(tf))
+            json.dump({"schema": "house-body-outline/1", "label": "Draft", "polygon": t["outline"], "corner_sigma_m": t.get("cornerSigmaM"),
+                       "vertex_names": t.get("vertexNames"), "source": src}, open(os.path.join(a.out, nm), "w"), indent=1)
+    # chimney caps from the roof lane (Inferred positions of the cap tops): one masonry stack carrying the caps
+    caps = [p for k in rj.get("penetrations", []) if k.get("kind") == "chimney" for p in k.get("positions", [])]
+    if caps:
+        json.dump({"schema": "house-body-chimneys/1", "label": "Inferred", "source": "roof-history lane positions of the chimney cap tops (reading 0.15 m, common shift about 0.57 m), via roof.json penetrations",
+                   "caps": [{"name": p["name"], "xy": p["xyM"], "top_z": p.get("topHeightAboveGroundM"), "sigma_m": [p["positionSigmaM"]["reading"], p["positionSigmaM"]["commonShift"]]} for p in caps],
+                   "stack_footprint_m": [0.8, 1.4], "stack_note": "roof-history: chimney footprint about 0.8 x 1.4 m; the two caps may be one stack with two flues (owner count 2)"},
+                  open(os.path.join(a.out, "chimneys.json"), "w"), indent=1)
     json.dump(roof_in, open(os.path.join(a.out, "roof_in.json"), "w"), indent=1)
     json.dump(site, open(os.path.join(a.out, "site.json"), "w"), separators=(",", ":"))
     print("wrote", a.out, "cells", nx, "x", ny, "planes", len(planes))

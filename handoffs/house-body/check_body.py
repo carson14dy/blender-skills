@@ -351,8 +351,9 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="write the results into out/body.json under checks")
     a = ap.parse_args(argv)
     ri, ol = a.roof_in, a.outline
-    if ol is None and os.path.exists(os.path.join(a.inputs, "outline_fused.json")):
-        ol = os.path.join(a.inputs, "outline_fused.json")
+    for nm in ("outline_consensus.json", "outline_fused.json"):
+        if ol is None and os.path.exists(os.path.join(a.inputs, nm)):
+            ol = os.path.join(a.inputs, nm)
     H = House(a.inputs, ri, ol)
     rec = json.load(open(os.path.join(a.out, "body.json")))
     H.build(None)

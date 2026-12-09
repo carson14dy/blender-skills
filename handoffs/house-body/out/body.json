@@ -21,22 +21,22 @@
    "roof_z_sigma_m": 0.12
   },
   "outline": {
-   "source": "fused aerial traces (inverse-variance mean of two traces), roof drip edge, plan view, local ground metres",
+   "source": "roof-history consensus of the City aerial epochs (2020, 2023, 2026), traced roof edge, plan view, local ground metres",
    "label": "Draft",
    "corner_sigma_m": [
-    0.192,
-    0.239,
-    0.239,
-    0.239,
-    0.239,
-    0.231,
-    0.192,
-    0.192
+    0.107,
+    0.106,
+    0.127,
+    0.128,
+    0.126,
+    0.126,
+    0.104,
+    0.101
    ],
-   "moved_by_cleanup_m": 0.215,
+   "moved_by_cleanup_m": 0.245,
    "points_raw": 8,
    "points": 8,
-   "roof_axis_deg_math": 77.2
+   "roof_axis_deg_math": 77.35
   },
   "lidar": "State lidar 2019 (3-ft rasters), flight 2019-04 to 2019-06, leaf-off/leaf-on mixed",
   "county_record": {
@@ -73,8 +73,8 @@
  },
  "frame": {
   "glb_recentre_xy": [
-   0.7015,
-   -2.3755
+   0.485,
+   -2.5985
   ],
   "glb_note": "roof.glb is centred on the plane-vertex bounding box, Y up, z = -north; body.glb uses the same shift",
   "blend_frame": "local (no shift): x east, y north, z up"
@@ -108,13 +108,13 @@
   }
  },
  "first_floor": {
-  "z_m": 0.462,
+  "z_m": 0.457,
   "pm": 0.1,
   "label": "Inferred",
   "source": "median lidar deck-floor cell (6 cells) + 0.05 m threshold"
  },
  "ground": {
-  "source": "2019 3-ft bare-earth cells re-estimated under and beside the footprint and the deck (the state model interpolates across buildings); cells re-estimated: 406; halo 0.9 m",
+  "source": "2019 3-ft bare-earth cells re-estimated under and beside the footprint and the deck (the state model interpolates across buildings); cells re-estimated: 416; halo 0.9 m",
   "sigma_m": 0.1,
   "label": "Inferred"
  },
@@ -123,21 +123,21 @@
   "cells_floor": 6,
   "cells_rail": 17,
   "county_area_ft2": 320,
-  "floor_top_z_m": 0.412,
+  "floor_top_z_m": 0.407,
   "floor_top_spread_m": 0.014,
-  "rail_d_median_m": 1.839,
-  "rail_d_p80_m": 2.226,
-  "lidar_s_min_m": 0.902,
-  "lidar_s_max_m": 9.866,
+  "rail_d_median_m": 1.993,
+  "rail_d_p80_m": 2.372,
+  "lidar_s_min_m": 0.731,
+  "lidar_s_max_m": 9.691,
   "anchor": "start",
   "far_end_cells": 3,
   "far_end_canopy_cells": 3,
   "depth_m": 3.048,
   "length_m": 9.754,
-  "s0_m": 0.902,
-  "s1_m": 10.656,
+  "s0_m": 0.731,
+  "s1_m": 10.485,
   "area_m2": 29.729,
-  "top_z_m": 0.412,
+  "top_z_m": 0.407,
   "rail_height_m": 1.0,
   "pm": {
    "depth_m": 0.5,
@@ -151,60 +151,44 @@
  },
  "ground_patch_polygon_xy": [
   [
-   -9.924,
-   -4.045
+   -10.838,
+   -4.098
   ],
   [
-   -9.977,
-   -3.131
+   -11.103,
+   0.47
   ],
   [
-   -10.891,
-   -3.184
+   -10.189,
+   0.523
   ],
   [
-   -11.05,
-   -0.443
+   -10.348,
+   3.264
   ],
   [
-   -10.136,
-   -0.39
+   -9.435,
+   3.317
   ],
   [
-   -10.295,
-   2.35
+   -9.646,
+   6.971
   ],
   [
-   -9.382,
-   2.403
+   -8.733,
+   7.024
   ],
   [
-   -9.593,
-   6.058
+   -8.892,
+   9.765
   ],
   [
-   -8.68,
-   6.111
+   -7.064,
+   9.871
   ],
   [
-   -8.839,
-   8.851
-  ],
-  [
-   -7.925,
-   8.904
-  ],
-  [
-   -7.978,
-   9.818
-  ],
-  [
-   -6.151,
-   9.924
-  ],
-  [
-   -6.098,
-   9.01
+   -7.011,
+   8.957
   ],
   [
    -3.357,
@@ -231,12 +215,12 @@
    10.294
   ],
   [
-   3.898,
-   10.506
+   2.985,
+   10.453
   ],
   [
-   3.951,
-   9.593
+   3.038,
+   9.54
   ],
   [
    6.692,
@@ -251,12 +235,12 @@
    8.997
   ],
   [
-   9.909,
-   1.688
+   9.856,
+   2.602
   ],
   [
-   8.996,
-   1.635
+   8.943,
+   2.549
   ],
   [
    9.154,
@@ -283,76 +267,92 @@
    -3.687
   ],
   [
-   12.266,
-   -7.341
+   12.213,
+   -6.428
   ],
   [
-   11.352,
-   -7.394
+   11.299,
+   -6.481
   ],
   [
-   11.564,
-   -11.049
+   11.511,
+   -10.135
   ],
   [
-   10.651,
-   -11.102
+   10.598,
+   -10.188
   ],
   [
-   10.809,
-   -13.842
+   10.756,
+   -12.929
   ],
   [
-   5.328,
-   -14.16
+   9.843,
+   -12.982
   ],
   [
-   5.275,
-   -13.246
+   9.949,
+   -14.809
   ],
   [
-   2.534,
-   -13.405
+   7.208,
+   -14.968
   ],
   [
-   2.481,
-   -12.492
+   7.155,
+   -14.054
   ],
   [
-   -1.173,
-   -12.704
+   4.414,
+   -14.213
   ],
   [
-   -1.438,
-   -8.136
+   4.361,
+   -13.299
   ],
   [
-   -0.524,
-   -8.083
+   0.707,
+   -13.511
   ],
   [
-   -0.683,
-   -5.342
+   0.654,
+   -12.598
   ],
   [
-   -3.424,
-   -5.501
+   -2.086,
+   -12.757
   ],
   [
-   -3.477,
-   -4.587
+   -2.192,
+   -10.929
   ],
   [
-   -6.217,
-   -4.746
+   -1.279,
+   -10.876
   ],
   [
-   -6.27,
-   -3.833
+   -1.597,
+   -5.395
   ],
   [
-   -9.924,
-   -4.045
+   -4.337,
+   -5.554
+  ],
+  [
+   -4.39,
+   -4.64
+  ],
+  [
+   -8.044,
+   -4.852
+  ],
+  [
+   -8.097,
+   -3.939
+  ],
+  [
+   -10.838,
+   -4.098
   ]
  ],
  "ground_patch_note": "cut your terrain faces inside this polygon (local frame, plus your shift) and use the ground_patch object; its edge sits on unchanged lidar cells",
@@ -360,21 +360,21 @@
   {
    "id": "wall_W",
    "facing": "W",
-   "azimuth_out_deg": 282.8,
-   "length_m": 9.947,
+   "azimuth_out_deg": 282.6,
+   "length_m": 10.147,
    "kind": "rake",
    "garage": false,
    "runs": [
     [
      0.0,
-     9.95,
+     10.15,
      "sloped"
     ]
    ],
-   "top_mean_m": 3.56,
-   "ground_mean_m": -0.971,
-   "ground_raw_dtm_mean_m": -0.907,
-   "height_mean_m": 4.531,
+   "top_mean_m": 3.537,
+   "ground_mean_m": -0.927,
+   "ground_raw_dtm_mean_m": -0.876,
+   "height_mean_m": 4.465,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -384,32 +384,32 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    -6.839,
-    7.835
+    -7.101,
+    7.71
    ],
    "wall_b": [
-    -9.043,
-    -1.865
+    -9.323,
+    -2.191
    ]
   },
   {
    "id": "wall_S",
    "facing": "S",
-   "azimuth_out_deg": 192.8,
-   "length_m": 11.009,
+   "azimuth_out_deg": 192.6,
+   "length_m": 11.062,
    "kind": "eave",
    "garage": false,
    "runs": [
     [
      0.0,
-     11.01,
+     11.06,
      "level"
     ]
    ],
-   "top_mean_m": 2.875,
-   "ground_mean_m": 0.013,
-   "ground_raw_dtm_mean_m": 0.039,
-   "height_mean_m": 2.862,
+   "top_mean_m": 2.751,
+   "ground_mean_m": 0.028,
+   "ground_raw_dtm_mean_m": 0.018,
+   "height_mean_m": 2.724,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -419,32 +419,32 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    -9.043,
-    -1.865
+    -9.323,
+    -2.191
    ],
    "wall_b": [
-    1.692,
-    -4.305
+    1.471,
+    -4.613
    ]
   },
   {
    "id": "wall_W_garage",
    "facing": "W",
-   "azimuth_out_deg": 282.8,
-   "length_m": 6.508,
+   "azimuth_out_deg": 282.6,
+   "length_m": 6.569,
    "kind": "eave",
    "garage": true,
    "runs": [
     [
      0.0,
-     6.51,
+     6.57,
      "level"
     ]
    ],
-   "top_mean_m": 2.989,
-   "ground_mean_m": 0.108,
-   "ground_raw_dtm_mean_m": 0.017,
-   "height_mean_m": 2.881,
+   "top_mean_m": 2.908,
+   "ground_mean_m": 0.109,
+   "ground_raw_dtm_mean_m": 0.025,
+   "height_mean_m": 2.798,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -454,19 +454,19 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    1.692,
-    -4.305
+    1.471,
+    -4.613
    ],
    "wall_b": [
-    0.25,
-    -10.651
+    0.033,
+    -11.022
    ]
   },
   {
    "id": "wall_S_garage",
    "facing": "S",
-   "azimuth_out_deg": 192.8,
-   "length_m": 8.794,
+   "azimuth_out_deg": 192.6,
+   "length_m": 8.785,
    "kind": "rake",
    "garage": true,
    "runs": [
@@ -476,10 +476,10 @@
      "sloped"
     ]
    ],
-   "top_mean_m": 3.465,
-   "ground_mean_m": 0.049,
-   "ground_raw_dtm_mean_m": 0.043,
-   "height_mean_m": 3.416,
+   "top_mean_m": 3.46,
+   "ground_mean_m": 0.041,
+   "ground_raw_dtm_mean_m": 0.029,
+   "height_mean_m": 3.419,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -489,32 +489,32 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    0.25,
-    -10.651
+    0.033,
+    -11.022
    ],
    "wall_b": [
-    8.825,
-    -12.6
+    8.605,
+    -12.945
    ]
   },
   {
    "id": "wall_E_garage",
    "facing": "E",
-   "azimuth_out_deg": 102.8,
-   "length_m": 7.326,
+   "azimuth_out_deg": 102.6,
+   "length_m": 7.72,
    "kind": "eave",
    "garage": true,
    "runs": [
     [
      0.0,
-     7.33,
+     7.72,
      "level"
     ]
    ],
-   "top_mean_m": 2.533,
-   "ground_mean_m": -0.02,
-   "ground_raw_dtm_mean_m": -0.116,
-   "height_mean_m": 2.553,
+   "top_mean_m": 2.674,
+   "ground_mean_m": -0.038,
+   "ground_raw_dtm_mean_m": -0.119,
+   "height_mean_m": 2.711,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -524,32 +524,32 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    8.825,
-    -12.6
+    8.605,
+    -12.945
    ],
    "wall_b": [
-    10.449,
-    -5.456
+    10.295,
+    -5.413
    ]
   },
   {
    "id": "wall_N_garage",
    "facing": "N",
-   "azimuth_out_deg": 12.8,
-   "length_m": 4.404,
+   "azimuth_out_deg": 12.6,
+   "length_m": 4.388,
    "kind": "rake",
    "garage": true,
    "runs": [
     [
      0.0,
-     4.4,
+     4.39,
      "sloped"
     ]
    ],
-   "top_mean_m": 3.209,
-   "ground_mean_m": -0.717,
-   "ground_raw_dtm_mean_m": -0.498,
-   "height_mean_m": 3.926,
+   "top_mean_m": 3.29,
+   "ground_mean_m": -0.713,
+   "ground_raw_dtm_mean_m": -0.504,
+   "height_mean_m": 4.002,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -559,37 +559,37 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    10.449,
-    -5.456
+    10.295,
+    -5.413
    ],
    "wall_b": [
-    6.154,
-    -4.48
+    6.013,
+    -4.452
    ]
   },
   {
    "id": "wall_E",
    "facing": "E",
-   "azimuth_out_deg": 102.8,
-   "length_m": 9.129,
+   "azimuth_out_deg": 102.6,
+   "length_m": 8.996,
    "kind": "rake",
    "garage": false,
    "runs": [
     [
      0.0,
-     3.44,
+     2.3,
      "level"
     ],
     [
-     3.44,
-     9.13,
+     2.3,
+     9.0,
      "sloped"
     ]
    ],
-   "top_mean_m": 3.763,
-   "ground_mean_m": -1.22,
-   "ground_raw_dtm_mean_m": -1.04,
-   "height_mean_m": 4.983,
+   "top_mean_m": 3.724,
+   "ground_mean_m": -1.26,
+   "ground_raw_dtm_mean_m": -1.063,
+   "height_mean_m": 4.984,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -599,32 +599,32 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    6.154,
-    -4.48
+    6.013,
+    -4.452
    ],
    "wall_b": [
-    8.178,
-    4.422
+    7.982,
+    4.326
    ]
   },
   {
    "id": "wall_N",
    "facing": "N",
-   "azimuth_out_deg": 12.8,
-   "length_m": 15.399,
+   "azimuth_out_deg": 12.6,
+   "length_m": 15.459,
    "kind": "eave",
    "garage": false,
    "runs": [
     [
      0.0,
-     15.4,
+     15.46,
      "level"
     ]
    ],
-   "top_mean_m": 2.673,
-   "ground_mean_m": -2.238,
-   "ground_raw_dtm_mean_m": -1.863,
-   "height_mean_m": 4.911,
+   "top_mean_m": 2.733,
+   "ground_mean_m": -2.203,
+   "ground_raw_dtm_mean_m": -1.833,
+   "height_mean_m": 4.936,
    "height_pm_m": 0.31,
    "pm": {
     "length_m": 0.3,
@@ -634,12 +634,12 @@
     "azimuth_deg": 3.0
    },
    "wall_a": [
-    8.178,
-    4.422
+    7.982,
+    4.326
    ],
    "wall_b": [
-    -6.839,
-    7.835
+    -7.101,
+    7.71
    ]
   }
  ],
@@ -651,8 +651,8 @@
    "level": "upper",
    "s_m": 1.11,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -665,10 +665,10 @@
    "wall": "wall_S",
    "kind": "window",
    "level": "upper",
-   "s_m": 2.989,
+   "s_m": 3.0,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -681,10 +681,10 @@
    "wall": "wall_S",
    "kind": "door",
    "level": "upper",
-   "s_m": 4.717,
+   "s_m": 4.738,
    "width_m": 0.914,
-   "z0_m": 0.462,
-   "z1_m": 2.492,
+   "z0_m": 0.457,
+   "z1_m": 2.487,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -697,10 +697,10 @@
    "wall": "wall_S",
    "kind": "window",
    "level": "upper",
-   "s_m": 6.444,
+   "s_m": 6.476,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -713,10 +713,10 @@
    "wall": "wall_S",
    "kind": "window",
    "level": "upper",
-   "s_m": 8.324,
+   "s_m": 8.367,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -729,10 +729,10 @@
    "wall": "wall_S",
    "kind": "door",
    "level": "upper",
-   "s_m": 10.052,
+   "s_m": 10.105,
    "width_m": 0.914,
-   "z0_m": 0.462,
-   "z1_m": 2.492,
+   "z0_m": 0.457,
+   "z1_m": 2.487,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -745,10 +745,10 @@
    "wall": "wall_S_garage",
    "kind": "garage",
    "level": "garage",
-   "s_m": 4.397,
+   "s_m": 4.393,
    "width_m": 4.877,
-   "z0_m": 0.077,
-   "z1_m": 2.211,
+   "z0_m": 0.073,
+   "z1_m": 2.206,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -761,10 +761,10 @@
    "wall": "wall_N",
    "kind": "slider_door",
    "level": "upper",
-   "s_m": 5.779,
+   "s_m": 5.608,
    "width_m": 1.829,
-   "z0_m": 0.462,
-   "z1_m": 2.492,
+   "z0_m": 0.457,
+   "z1_m": 2.487,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -777,10 +777,10 @@
    "wall": "wall_N",
    "kind": "slider_door",
    "level": "basement",
-   "s_m": 5.779,
+   "s_m": 5.608,
    "width_m": 1.829,
-   "z0_m": -2.251,
-   "z1_m": -0.221,
+   "z0_m": -2.244,
+   "z1_m": -0.214,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -793,10 +793,10 @@
    "wall": "wall_N",
    "kind": "window",
    "level": "upper",
-   "s_m": 2.179,
+   "s_m": 2.008,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -809,10 +809,10 @@
    "wall": "wall_N",
    "kind": "window",
    "level": "basement",
-   "s_m": 2.179,
+   "s_m": 2.008,
    "width_m": 1.219,
-   "z0_m": -1.206,
-   "z1_m": -0.292,
+   "z0_m": -1.141,
+   "z1_m": -0.226,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -825,10 +825,10 @@
    "wall": "wall_N",
    "kind": "window",
    "level": "upper",
-   "s_m": 9.379,
+   "s_m": 9.208,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -841,10 +841,10 @@
    "wall": "wall_N",
    "kind": "window",
    "level": "basement",
-   "s_m": 9.379,
+   "s_m": 9.208,
    "width_m": 1.219,
-   "z0_m": -1.318,
-   "z1_m": -0.403,
+   "z0_m": -1.277,
+   "z1_m": -0.363,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -857,10 +857,10 @@
    "wall": "wall_N",
    "kind": "window",
    "level": "upper",
-   "s_m": 12.379,
+   "s_m": 12.208,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -873,10 +873,10 @@
    "wall": "wall_W",
    "kind": "window",
    "level": "upper",
-   "s_m": 2.984,
+   "s_m": 3.044,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -889,10 +889,10 @@
    "wall": "wall_W",
    "kind": "window",
    "level": "upper",
-   "s_m": 6.963,
+   "s_m": 7.103,
    "width_m": 1.219,
-   "z0_m": 1.512,
-   "z1_m": 2.426,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -905,10 +905,10 @@
    "wall": "wall_N_garage",
    "kind": "door",
    "level": "garage",
-   "s_m": 3.154,
+   "s_m": 3.138,
    "width_m": 0.914,
-   "z0_m": 0.077,
-   "z1_m": 2.107,
+   "z0_m": 0.073,
+   "z1_m": 2.103,
    "label": "Illustrative",
    "pm": {
     "s_m": 0.5,
@@ -931,27 +931,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 9.947,
+     "value": 10.147,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 4.531,
+     "value": 4.465,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 5.181,
+     "value": 5.189,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 3.56,
+     "value": 3.537,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": -0.971,
+     "value": -0.927,
      "pm": 0.2,
      "unit": "m"
     },
@@ -961,7 +961,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 282.805,
+     "value": 282.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -973,16 +973,16 @@
     "siding",
     "trim"
    ],
-   "triangles": 120,
+   "triangles": 116,
    "bbox_min": [
-    -9.043,
-    -1.91,
-    -2.239
+    -9.323,
+    -2.235,
+    -2.207
    ],
    "bbox_max": [
-    -6.644,
-    7.835,
-    4.348
+    -6.906,
+    7.71,
+    4.338
    ],
    "objects": [
     "wall_W.siding",
@@ -998,27 +998,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 11.009,
+     "value": 11.062,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 2.862,
+     "value": 2.724,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 3.033,
+     "value": 2.861,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 2.875,
+     "value": 2.751,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": 0.013,
+     "value": 0.028,
      "pm": 0.2,
      "unit": "m"
     },
@@ -1028,7 +1028,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 192.805,
+     "value": 192.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -1042,14 +1042,14 @@
    ],
    "triangles": 148,
    "bbox_min": [
-    -9.043,
-    -4.305,
-    -0.378
+    -9.323,
+    -4.613,
+    -0.34
    ],
    "bbox_max": [
-    1.736,
-    -1.67,
-    2.983
+    1.514,
+    -1.996,
+    2.917
    ],
    "objects": [
     "wall_S.siding",
@@ -1065,27 +1065,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 6.508,
+     "value": 6.569,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 2.881,
+     "value": 2.798,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 2.936,
+     "value": 2.848,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 2.989,
+     "value": 2.908,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": 0.108,
+     "value": 0.109,
      "pm": 0.2,
      "unit": "m"
     },
@@ -1095,7 +1095,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 282.805,
+     "value": 282.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -1109,14 +1109,14 @@
    ],
    "triangles": 14,
    "bbox_min": [
-    0.25,
-    -10.695,
-    -0.141
+    0.033,
+    -11.066,
+    -0.149
    ],
    "bbox_max": [
-    1.887,
-    -4.305,
-    2.995
+    1.666,
+    -4.613,
+    2.917
    ],
    "objects": [
     "wall_W_garage.siding",
@@ -1131,27 +1131,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 8.794,
+     "value": 8.785,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 3.416,
+     "value": 3.419,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 4.128,
+     "value": 4.1,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 3.465,
+     "value": 3.46,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": 0.049,
+     "value": 0.041,
      "pm": 0.2,
      "unit": "m"
     },
@@ -1161,7 +1161,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 192.805,
+     "value": 192.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -1173,16 +1173,16 @@
     "siding",
     "trim"
    ],
-   "triangles": 44,
+   "triangles": 38,
    "bbox_min": [
-    0.25,
-    -12.6,
-    -0.163
+    0.033,
+    -12.945,
+    -0.168
    ],
    "bbox_max": [
-    8.869,
-    -10.456,
-    4.165
+    8.649,
+    -10.827,
+    4.132
    ],
    "objects": [
     "wall_S_garage.siding",
@@ -1198,27 +1198,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 7.326,
+     "value": 7.72,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 2.553,
+     "value": 2.711,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 2.944,
+     "value": 3.085,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 2.533,
+     "value": 2.674,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": -0.02,
+     "value": -0.038,
      "pm": 0.2,
      "unit": "m"
     },
@@ -1228,7 +1228,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 102.805,
+     "value": 102.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -1240,16 +1240,16 @@
     "siding",
     "trim"
    ],
-   "triangles": 28,
+   "triangles": 29,
    "bbox_min": [
-    8.63,
-    -12.6,
-    -0.665
+    8.41,
+    -12.945,
+    -0.657
    ],
    "bbox_max": [
-    10.449,
-    -5.412,
-    2.587
+    10.295,
+    -5.369,
+    2.719
    ],
    "objects": [
     "wall_E_garage.siding",
@@ -1264,27 +1264,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 4.404,
+     "value": 4.388,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 3.926,
+     "value": 4.002,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 4.756,
+     "value": 4.776,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 3.209,
+     "value": 3.29,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": -0.717,
+     "value": -0.713,
      "pm": 0.2,
      "unit": "m"
     },
@@ -1294,7 +1294,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 12.805,
+     "value": 12.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -1306,16 +1306,16 @@
     "siding",
     "trim"
    ],
-   "triangles": 44,
+   "triangles": 42,
    "bbox_min": [
-    6.11,
-    -5.651,
-    -1.017
+    5.969,
+    -5.608,
+    -1.024
    ],
    "bbox_max": [
-    10.449,
-    -4.48,
-    3.94
+    10.295,
+    -4.452,
+    3.951
    ],
    "objects": [
     "wall_N_garage.siding",
@@ -1331,27 +1331,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 9.129,
+     "value": 8.996,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 4.983,
+     "value": 4.984,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 5.414,
+     "value": 5.399,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 3.763,
+     "value": 3.724,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": -1.22,
+     "value": -1.26,
      "pm": 0.2,
      "unit": "m"
     },
@@ -1361,7 +1361,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 102.805,
+     "value": 102.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -1373,16 +1373,16 @@
     "siding",
     "trim"
    ],
-   "triangles": 72,
+   "triangles": 70,
    "bbox_min": [
-    5.959,
-    -4.48,
-    -2.25
+    5.818,
+    -4.452,
+    -2.222
    ],
    "bbox_max": [
-    8.178,
-    4.466,
-    4.384
+    7.982,
+    4.37,
+    4.346
    ],
    "objects": [
     "wall_E.siding",
@@ -1397,27 +1397,27 @@
    "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
    "dims": {
     "length": {
-     "value": 15.399,
+     "value": 15.459,
      "pm": 0.3,
      "unit": "m"
     },
     "height_mean": {
-     "value": 4.911,
+     "value": 4.936,
      "pm": 0.312,
      "unit": "m"
     },
     "height_max": {
-     "value": 5.039,
+     "value": 5.094,
      "pm": 0.312,
      "unit": "m"
     },
     "top_mean_z": {
-     "value": 2.673,
+     "value": 2.733,
      "pm": 0.2,
      "unit": "m"
     },
     "ground_mean_z": {
-     "value": -2.238,
+     "value": -2.203,
      "pm": 0.2,
      "unit": "m"
     },
@@ -1427,7 +1427,7 @@
      "unit": "m"
     },
     "facing_deg": {
-     "value": 12.805,
+     "value": 12.646,
      "pm": 3.0,
      "unit": "deg"
     }
@@ -1439,16 +1439,16 @@
     "siding",
     "trim"
    ],
-   "triangles": 190,
+   "triangles": 200,
    "bbox_min": [
-    -6.883,
-    4.227,
-    -2.575
+    -7.145,
+    4.131,
+    -2.574
    ],
    "bbox_max": [
-    8.178,
-    7.835,
-    2.702
+    7.982,
+    7.71,
+    2.764
    ],
    "objects": [
     "wall_N.siding",
@@ -1480,14 +1480,14 @@
    ],
    "triangles": 128,
    "bbox_min": [
-    -9.073,
-    -12.63,
+    -9.353,
+    -12.975,
     -1.52
    ],
    "bbox_max": [
-    10.478,
-    7.865,
-    3.93
+    10.325,
+    7.74,
+    3.941
    ],
    "objects": [
     "corner_boards"
@@ -1510,7 +1510,7 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
@@ -1528,14 +1528,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -8.675,
-    -2.324,
-    1.452
+    -8.954,
+    -2.645,
+    1.448
    ],
    "bbox_max": [
-    -7.26,
-    -1.801,
-    2.516
+    -7.538,
+    -2.125,
+    2.512
    ],
    "objects": [
     "win_S_1.trim",
@@ -1560,12 +1560,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 2.989,
+     "value": 3.0,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1578,14 +1578,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -6.842,
-    -2.741,
-    1.452
+    -7.11,
+    -3.059,
+    1.448
    ],
    "bbox_max": [
-    -5.426,
-    -2.217,
-    2.516
+    -5.693,
+    -2.539,
+    2.512
    ],
    "objects": [
     "win_S_2.trim",
@@ -1610,12 +1610,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 0.462,
+     "value": 0.457,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 4.717,
+     "value": 4.738,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1629,14 +1629,14 @@
    ],
    "triangles": 96,
    "bbox_min": [
-    -4.982,
-    -3.114,
-    0.422
+    -5.238,
+    -3.43,
+    0.417
    ],
    "bbox_max": [
-    -3.91,
-    -2.714,
-    2.582
+    -4.166,
+    -3.033,
+    2.577
    ],
    "objects": [
     "door_S_1.trim",
@@ -1661,12 +1661,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 6.444,
+     "value": 6.476,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1679,14 +1679,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -3.473,
-    -3.507,
-    1.452
+    -3.718,
+    -3.82,
+    1.448
    ],
    "bbox_max": [
-    -2.057,
-    -2.983,
-    2.516
+    -2.302,
+    -3.3,
+    2.512
    ],
    "objects": [
     "win_S_3.trim",
@@ -1711,12 +1711,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 8.324,
+     "value": 8.367,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1729,14 +1729,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -1.64,
-    -3.923,
-    1.452
+    -1.873,
+    -4.234,
+    1.448
    ],
    "bbox_max": [
-    -0.224,
-    -3.399,
-    2.516
+    -0.457,
+    -3.714,
+    2.512
    ],
    "objects": [
     "win_S_4.trim",
@@ -1761,12 +1761,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 0.462,
+     "value": 0.457,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 10.052,
+     "value": 10.105,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1780,14 +1780,14 @@
    ],
    "triangles": 96,
    "bbox_min": [
-    0.22,
-    -4.296,
-    0.422
+    -0.002,
+    -4.605,
+    0.417
    ],
    "bbox_max": [
-    1.292,
-    -3.896,
-    2.582
+    1.071,
+    -4.208,
+    2.577
    ],
    "objects": [
     "door_S_2.trim",
@@ -1812,12 +1812,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 0.077,
+     "value": 0.073,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 4.397,
+     "value": 4.393,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1831,14 +1831,14 @@
    ],
    "triangles": 408,
    "bbox_min": [
-    2.037,
-    -12.217,
-    0.077
+    1.817,
+    -12.568,
+    0.073
    ],
    "bbox_max": [
-    7.032,
-    -10.97,
-    2.331
+    6.815,
+    -11.335,
+    2.326
    ],
    "objects": [
     "door_garage.trim",
@@ -1862,12 +1862,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 0.462,
+     "value": 0.457,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 5.779,
+     "value": 5.608,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1880,14 +1880,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    1.563,
-    5.325,
-    0.412
+    1.53,
+    5.178,
+    0.407
    ],
    "bbox_max": [
-    3.527,
-    6.007,
-    2.582
+    3.495,
+    5.856,
+    2.577
    ],
    "objects": [
     "slider_N_upper.trim",
@@ -1912,12 +1912,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": -2.251,
+     "value": -2.244,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 5.779,
+     "value": 5.608,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1930,14 +1930,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    1.563,
-    5.325,
-    -2.301
+    1.53,
+    5.178,
+    -2.294
    ],
    "bbox_max": [
-    3.527,
-    6.007,
-    -0.131
+    3.495,
+    5.856,
+    -0.124
    ],
    "objects": [
     "slider_N_basement.trim",
@@ -1962,12 +1962,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 2.179,
+     "value": 2.008,
      "pm": 0.5,
      "unit": "m"
     }
@@ -1980,14 +1980,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    5.351,
-    4.594,
-    1.452
+    5.321,
+    4.456,
+    1.448
    ],
    "bbox_max": [
-    6.767,
-    5.118,
-    2.516
+    6.737,
+    4.977,
+    2.512
    ],
    "objects": [
     "win_N_up_1.trim",
@@ -2012,12 +2012,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": -1.206,
+     "value": -1.141,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 2.179,
+     "value": 2.008,
      "pm": 0.5,
      "unit": "m"
     }
@@ -2030,14 +2030,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    5.351,
-    4.594,
-    -1.266
+    5.321,
+    4.456,
+    -1.201
    ],
    "bbox_max": [
-    6.767,
-    5.118,
-    -0.202
+    6.737,
+    4.977,
+    -0.136
    ],
    "objects": [
     "win_N_bsmt_1.trim",
@@ -2062,12 +2062,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 9.379,
+     "value": 9.208,
      "pm": 0.5,
      "unit": "m"
     }
@@ -2080,14 +2080,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -1.67,
-    6.19,
-    1.452
+    -1.705,
+    6.033,
+    1.448
    ],
    "bbox_max": [
-    -0.254,
-    6.714,
-    2.516
+    -0.288,
+    6.553,
+    2.512
    ],
    "objects": [
     "win_N_up_2.trim",
@@ -2112,12 +2112,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": -1.318,
+     "value": -1.277,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 9.379,
+     "value": 9.208,
      "pm": 0.5,
      "unit": "m"
     }
@@ -2130,14 +2130,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -1.67,
-    6.19,
-    -1.378
+    -1.705,
+    6.033,
+    -1.337
    ],
    "bbox_max": [
-    -0.254,
-    6.714,
-    -0.313
+    -0.288,
+    6.553,
+    -0.273
    ],
    "objects": [
     "win_N_bsmt_2.trim",
@@ -2162,12 +2162,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 12.379,
+     "value": 12.208,
      "pm": 0.5,
      "unit": "m"
     }
@@ -2180,14 +2180,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -4.595,
-    6.855,
-    1.452
+    -4.632,
+    6.689,
+    1.448
    ],
    "bbox_max": [
-    -3.18,
-    7.379,
-    2.516
+    -3.216,
+    7.21,
+    2.512
    ],
    "objects": [
     "win_N_up_4.trim",
@@ -2212,12 +2212,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 2.984,
+     "value": 3.044,
      "pm": 0.5,
      "unit": "m"
     }
@@ -2230,14 +2230,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -7.713,
-    4.223,
-    1.452
+    -7.979,
+    4.038,
+    1.448
    ],
    "bbox_max": [
-    -7.189,
-    5.639,
-    2.516
+    -7.459,
+    5.454,
+    2.512
    ],
    "objects": [
     "win_W_1.trim",
@@ -2262,12 +2262,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 1.512,
+     "value": 1.508,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 6.963,
+     "value": 7.103,
      "pm": 0.5,
      "unit": "m"
     }
@@ -2280,14 +2280,14 @@
    ],
    "triangles": 132,
    "bbox_min": [
-    -8.595,
-    0.343,
-    1.452
+    -8.868,
+    0.077,
+    1.448
    ],
    "bbox_max": [
-    -8.071,
-    1.759,
-    2.516
+    -8.347,
+    1.494,
+    2.512
    ],
    "objects": [
     "win_W_2.trim",
@@ -2312,12 +2312,12 @@
      "unit": "m"
     },
     "sill_z": {
-     "value": 0.077,
+     "value": 0.073,
      "pm": 0.15,
      "unit": "m"
     },
     "along_wall_s": {
-     "value": 3.154,
+     "value": 3.138,
      "pm": 0.5,
      "unit": "m"
     }
@@ -2331,14 +2331,14 @@
    ],
    "triangles": 96,
    "bbox_min": [
-    6.84,
-    -4.954,
-    0.037
+    6.699,
+    -4.921,
+    0.033
    ],
    "bbox_max": [
-    7.912,
-    -4.554,
-    2.197
+    7.771,
+    -4.524,
+    2.193
    ],
    "objects": [
     "door_garage_back.trim",
@@ -2368,16 +2368,16 @@
     "soffit",
     "trim"
    ],
-   "triangles": 270,
+   "triangles": 284,
    "bbox_min": [
-    -9.408,
-    -12.964,
-    2.373
+    -9.687,
+    -13.309,
+    2.533
    ],
    "bbox_max": [
-    10.813,
-    8.2,
-    4.564
+    10.659,
+    8.074,
+    4.528
    ],
    "objects": [
     "fascia_soffit.trim",
@@ -2402,14 +2402,14 @@
    ],
    "triangles": 60,
    "bbox_min": [
-    -9.435,
-    -12.991,
-    2.492
+    -9.713,
+    -13.336,
+    2.642
    ],
    "bbox_max": [
-    10.93,
-    8.317,
-    3.991
+    10.776,
+    8.191,
+    4.029
    ],
    "objects": [
     "gutters"
@@ -2433,14 +2433,14 @@
    ],
    "triangles": 336,
    "bbox_min": [
-    -9.035,
-    -12.592,
-    -1.91
+    -9.313,
+    -12.936,
+    -1.89
    ],
    "bbox_max": [
-    10.829,
-    8.216,
-    2.97
+    10.676,
+    8.092,
+    2.879
    ],
    "objects": [
     "downspouts"
@@ -2468,7 +2468,7 @@
      "unit": "m"
     },
     "top_z": {
-     "value": 0.412,
+     "value": 0.407,
      "pm": 0.05,
      "unit": "m"
     },
@@ -2484,14 +2484,14 @@
    ],
    "triangles": 252,
    "bbox_min": [
-    -2.213,
-    4.625,
-    0.378
+    -2.248,
+    4.489,
+    0.373
    ],
    "bbox_max": [
-    7.973,
-    9.753,
-    0.412
+    7.935,
+    9.592,
+    0.407
    ],
    "objects": [
     "deck_boards"
@@ -2525,14 +2525,14 @@
    ],
    "triangles": 396,
    "bbox_min": [
-    -2.213,
-    4.622,
-    -2.399
+    -2.248,
+    4.486,
+    -2.394
    ],
    "bbox_max": [
-    7.973,
-    9.756,
-    0.378
+    7.936,
+    9.595,
+    0.373
    ],
    "objects": [
     "deck_frame"
@@ -2556,14 +2556,14 @@
    ],
    "triangles": 60,
    "bbox_min": [
-    -1.571,
-    6.958,
-    -2.549
+    -1.613,
+    6.823,
+    -2.544
    ],
    "bbox_max": [
-    7.808,
-    9.515,
-    -2.206
+    7.771,
+    9.354,
+    -2.174
    ],
    "objects": [
     "deck_footings"
@@ -2592,14 +2592,14 @@
    ],
    "triangles": 1524,
    "bbox_min": [
-    -2.235,
-    4.631,
-    0.262
+    -2.27,
+    4.495,
+    0.257
    ],
    "bbox_max": [
-    7.988,
-    9.771,
-    1.412
+    7.951,
+    9.61,
+    1.407
    ],
    "objects": [
     "deck_rail"
@@ -2617,7 +2617,7 @@
      "unit": "m2"
     },
     "top_z": {
-     "value": 0.432,
+     "value": 0.427,
      "pm": 0.1,
      "unit": "m"
     },
@@ -2635,14 +2635,14 @@
    ],
    "triangles": 216,
    "bbox_min": [
-    -6.038,
-    -5.635,
-    -0.16
+    -6.29,
+    -5.953,
+    -0.154
    ],
    "bbox_max": [
-    -3.261,
-    -2.67,
-    0.432
+    -3.517,
+    -2.991,
+    0.427
    ],
    "objects": [
     "porch_door_1.porch_wood",
@@ -2662,7 +2662,7 @@
      "unit": "m2"
     },
     "top_z": {
-     "value": 0.432,
+     "value": 0.427,
      "pm": 0.1,
      "unit": "m"
     },
@@ -2680,14 +2680,14 @@
    ],
    "triangles": 180,
    "bbox_min": [
-    -0.322,
-    -6.238,
-    -0.027
+    -0.54,
+    -6.548,
+    -0.002
    ],
    "bbox_max": [
-    1.246,
-    -3.953,
-    0.432
+    1.025,
+    -4.266,
+    0.427
    ],
    "objects": [
     "porch_door_2.porch_wood",
@@ -2722,20 +2722,20 @@
      "unit": "m"
     }
    },
-   "notes": "10 treads from the landing at z=0.05 to z=-1.65",
+   "notes": "10 treads from the landing at z=0.04 to z=-1.66",
    "materials": [
     "concrete"
    ],
    "triangles": 132,
    "bbox_min": [
-    6.19,
-    -4.927,
-    -2.026
+    6.049,
+    -4.894,
+    -2.01
    ],
    "bbox_max": [
-    9.058,
-    3.44,
-    0.047
+    8.904,
+    3.513,
+    0.043
    ],
    "objects": [
     "east_steps"
@@ -2771,14 +2771,14 @@
    ],
    "triangles": 36,
    "bbox_min": [
-    10.5,
-    -9.9,
-    -0.03
+    10.315,
+    -10.046,
+    -0.042
    ],
    "bbox_max": [
-    11.601,
-    -8.799,
-    0.965
+    11.414,
+    -8.947,
+    0.953
    ],
    "objects": [
     "ac_condenser.concrete",
@@ -2807,16 +2807,16 @@
    "materials": [
     "concrete"
    ],
-   "triangles": 864,
+   "triangles": 912,
    "bbox_min": [
-    -9.073,
-    -12.629,
+    -9.352,
+    -12.975,
     -1.98
    ],
    "bbox_max": [
-    10.478,
-    7.864,
-    0.362
+    10.324,
+    7.739,
+    0.357
    ],
    "objects": [
     "foundation_grade_line"
@@ -2829,12 +2829,12 @@
    "source": "2019 3-ft bare-earth cells; the cells under and within 0.9 m of the footprint and deck are re-estimated from the cells outside (inverse distance, 8 nearest) because the state model interpolates across buildings (raw DTM at the north wall is 0.5 m too high)",
    "dims": {
     "cells": {
-     "value": 522.0,
+     "value": 536.0,
      "pm": 0.0,
      "unit": "count"
     },
     "re_estimated_cells": {
-     "value": 406.0,
+     "value": 416.0,
      "pm": 0.0,
      "unit": "count"
     },
@@ -2848,50 +2848,50 @@
    "materials": [
     "earth"
    ],
-   "triangles": 928,
+   "triangles": 954,
    "bbox_min": [
-    -11.05,
-    -14.16,
-    -2.453
+    -11.103,
+    -14.968,
+    -2.457
    ],
    "bbox_max": [
-    12.266,
+    12.213,
     11.208,
-    0.191
+    0.184
    ],
    "objects": [
     "ground_patch"
    ]
   },
   {
-   "id": "chimney_brick",
+   "id": "chimney_stack",
    "kind": "chimney",
-   "label": "Illustrative",
-   "source": "owner-supplied 3D view of the back, qualitative: chimneys on the north slope near the ridge; exact positions and sizes pending the roof-history lane (owner count: 2 chimneys, about 2x2 and 2x3 ft); red brick, light cap, centre-east",
+   "label": "Inferred",
+   "source": "roof-history lane positions of the chimney cap tops (reading 0.15 m, common shift about 0.57 m), via roof.json penetrations; footprint, brick colour and cap style from the roof-history reading and the owner's back-view picture (qualitative)",
    "dims": {
     "width": {
-     "value": 0.61,
+     "value": 0.8,
      "pm": 0.15,
      "unit": "m"
     },
     "depth": {
-     "value": 0.61,
+     "value": 1.4,
      "pm": 0.15,
      "unit": "m"
     },
     "top_z": {
-     "value": 5.322,
-     "pm": 0.25,
+     "value": 6.58,
+     "pm": 0.6,
      "unit": "m"
     },
     "x": {
-     "value": 2.18,
-     "pm": 1.0,
+     "value": 1.66,
+     "pm": 0.6,
      "unit": "m"
     },
     "y": {
-     "value": 1.187,
-     "pm": 1.0,
+     "value": 3.21,
+     "pm": 0.6,
      "unit": "m"
     }
    },
@@ -2900,73 +2900,20 @@
     "brick",
     "masonry"
    ],
-   "triangles": 24,
+   "triangles": 36,
    "bbox_min": [
-    1.75,
-    0.758,
-    3.893
+    1.083,
+    2.427,
+    3.181
    ],
    "bbox_max": [
-    2.609,
-    1.616,
-    5.393
+    2.237,
+    3.993,
+    6.66
    ],
    "objects": [
-    "chimney_brick.brick",
-    "chimney_brick.masonry"
-   ]
-  },
-  {
-   "id": "chimney_box",
-   "kind": "chimney",
-   "label": "Illustrative",
-   "source": "owner-supplied 3D view of the back, qualitative: chimneys on the north slope near the ridge; exact positions and sizes pending the roof-history lane (owner count: 2 chimneys, about 2x2 and 2x3 ft); wider box, metal top, centre-west",
-   "dims": {
-    "width": {
-     "value": 0.91,
-     "pm": 0.15,
-     "unit": "m"
-    },
-    "depth": {
-     "value": 0.61,
-     "pm": 0.15,
-     "unit": "m"
-    },
-    "top_z": {
-     "value": 5.322,
-     "pm": 0.25,
-     "unit": "m"
-    },
-    "x": {
-     "value": -2.796,
-     "pm": 1.0,
-     "unit": "m"
-    },
-    "y": {
-     "value": 2.404,
-     "pm": 1.0,
-     "unit": "m"
-    }
-   },
-   "notes": "",
-   "materials": [
-    "masonry",
-    "metal_ac"
-   ],
-   "triangles": 24,
-   "bbox_min": [
-    -3.371,
-    1.94,
-    3.885
-   ],
-   "bbox_max": [
-    -2.221,
-    2.869,
-    5.393
-   ],
-   "objects": [
-    "chimney_box.masonry",
-    "chimney_box.metal_ac"
+    "chimney_stack.brick",
+    "chimney_stack.masonry"
    ]
   }
  ],
@@ -3124,61 +3071,61 @@
   "yard items",
   "the basketball hoop",
   "roof items (roof lane)",
-  "exact chimney positions (placed Illustratively near the ridge until the roof lane gives them)"
+  "pipe boots and the flue (roof lane)"
  ],
  "checks": [
   {
    "id": "C1",
    "status": "PASS",
    "title": "walls meet the roof soffit within 2 cm",
-   "detail": "worst |wall top - (roof - 0.20)| = 14.1 mm over 3619 samples every 2 cm; per wall (mm) {'wall_W': 14.1, 'wall_S': 4.8, 'wall_W_garage': 0.0, 'wall_S_garage': 9.0, 'wall_E_garage': 0.0, 'wall_N_garage': 0.0, 'wall_E': 0.0, 'wall_N': 0.0}; 2 samples skipped at roof steps; roof from roof planes (triangulated)",
-   "worst_mm": 14.0542007633222,
-   "samples": 3619
+   "detail": "worst |wall top - (roof - 0.20)| = 12.6 mm over 3650 samples every 2 cm; per wall (mm) {'wall_W': 12.6, 'wall_S': 0.0, 'wall_W_garage': 0.0, 'wall_S_garage': 0.8, 'wall_E_garage': 0.0, 'wall_N_garage': 0.0, 'wall_E': 6.6, 'wall_N': 0.0}; 2 samples skipped at roof steps; roof from roof planes (triangulated)",
+   "worst_mm": 12.64374455380679,
+   "samples": 3650
   },
   {
    "id": "C2",
    "status": "PASS",
    "title": "nothing pokes through the roof",
-   "detail": "3247 vertices under the roof plan tested against roof planes (triangulated); highest excess -9.5 mm; 0 above +5 mm",
-   "vertices": 3247,
-   "max_excess_mm": -9.525879590360553
+   "detail": "3258 vertices under the roof plan tested against roof planes (triangulated); highest excess -9.6 mm; 0 above +5 mm",
+   "vertices": 3258,
+   "max_excess_mm": -9.625100726090352
   },
   {
    "id": "C3",
    "status": "PASS",
    "title": "wall height per side vs lidar eave minus ground (within +-0.31 m)",
-   "detail": "N body 5.14 vs lidar 5.20 (raw DTM 4.76); E body 4.91 vs lidar 4.97 (raw DTM 4.76); S body 3.32 vs lidar 3.34 (raw DTM 3.32); W body 3.47 vs lidar 3.50 (raw DTM 3.56); sides where the raw bare earth differs by more than the +-: ['N'] (state bare-earth model interpolates across the footprint and deck; see body.json ground)",
+   "detail": "N body 5.16 vs lidar 5.21 (raw DTM 4.78); E body 4.91 vs lidar 4.95 (raw DTM 4.73); S body 3.24 vs lidar 3.25 (raw DTM 3.26); W body 3.29 vs lidar 3.34 (raw DTM 3.40); sides where the raw bare earth differs by more than the +-: ['N'] (state bare-earth model interpolates across the footprint and deck; see body.json ground)",
    "sides": [
     {
      "side": "N",
-     "samples": 43,
-     "body_eave_minus_ground_m": 5.143,
-     "lidar_eave_minus_ground_m": 5.196,
-     "lidar_eave_minus_raw_dtm_m": 4.763,
+     "samples": 44,
+     "body_eave_minus_ground_m": 5.16,
+     "lidar_eave_minus_ground_m": 5.212,
+     "lidar_eave_minus_raw_dtm_m": 4.783,
      "pm_m": 0.31
     },
     {
      "side": "E",
-     "samples": 29,
-     "body_eave_minus_ground_m": 4.911,
-     "lidar_eave_minus_ground_m": 4.969,
-     "lidar_eave_minus_raw_dtm_m": 4.762,
+     "samples": 31,
+     "body_eave_minus_ground_m": 4.913,
+     "lidar_eave_minus_ground_m": 4.954,
+     "lidar_eave_minus_raw_dtm_m": 4.734,
      "pm_m": 0.31
     },
     {
      "side": "S",
-     "samples": 75,
-     "body_eave_minus_ground_m": 3.323,
-     "lidar_eave_minus_ground_m": 3.338,
-     "lidar_eave_minus_raw_dtm_m": 3.323,
+     "samples": 77,
+     "body_eave_minus_ground_m": 3.243,
+     "lidar_eave_minus_ground_m": 3.253,
+     "lidar_eave_minus_raw_dtm_m": 3.258,
      "pm_m": 0.31
     },
     {
      "side": "W",
-     "samples": 36,
-     "body_eave_minus_ground_m": 3.472,
-     "lidar_eave_minus_ground_m": 3.502,
-     "lidar_eave_minus_raw_dtm_m": 3.562,
+     "samples": 35,
+     "body_eave_minus_ground_m": 3.291,
+     "lidar_eave_minus_ground_m": 3.341,
+     "lidar_eave_minus_raw_dtm_m": 3.4,
      "pm_m": 0.31
     }
    ]
@@ -3188,7 +3135,7 @@
    "status": "PASS",
    "title": "deck area vs county 320 ft2 (+-15%), lidar deck cells inside the plan",
    "detail": "mesh plan area 319 ft2 (record 320 ft2, +-48); 23 of 23 lidar deck cells lie inside the plan (one cell of slack); anchor start, depth 3.05 m, length 9.75 m; length is derived from the county area, so the area test is a consistency check, the cell test is the lidar test",
-   "area_ft2": 319.3676327267684,
+   "area_ft2": 319.36761117152406,
    "cells_inside": 23,
    "cells": 23
   },
@@ -3196,10 +3143,10 @@
    "id": "C5",
    "status": "INFO",
    "title": "wall plan area vs county first floor (report only, not forced)",
-   "detail": "wall plan 2304 ft2 = house part 1541 ft2 + garage part 763 ft2; county first floor 1288 ft2 (delta +20%), county garage 528 ft2 (delta +44%), county porches 73 ft2; the county 1,288 / 528 ft2 is a heated or assessed area, not the drip-edge footprint, so the difference is not a conflict; the plan here comes from the roof outline inset by the overhang",
-   "wall_plan_ft2": 2303.633403405805,
-   "house_ft2": 1540.8239637583406,
-   "garage_ft2": 762.8094396474643
+   "detail": "wall plan 2364 ft2 = house part 1569 ft2 + garage part 795 ft2; county first floor 1288 ft2 (delta +22%), county garage 528 ft2 (delta +50%), county porches 73 ft2; the county 1,288 / 528 ft2 is a heated or assessed area, not the drip-edge footprint, so the difference is not a conflict; the plan here comes from the roof outline inset by the overhang",
+   "wall_plan_ft2": 2363.9869993761918,
+   "house_ft2": 1569.3871796362137,
+   "garage_ft2": 794.5998197399781
   },
   {
    "id": "C6",
@@ -3212,13 +3159,13 @@
    "id": "C7",
    "status": "PASS",
    "title": "every element has a label, a source and a +- on every dimension",
-   "detail": "41 elements {'Draft': 0, 'Inferred': 14, 'Illustrative': 27}; no problems; no Measured label, so nothing here prices"
+   "detail": "40 elements {'Draft': 0, 'Inferred': 15, 'Illustrative': 25}; no problems; no Measured label, so nothing here prices"
   },
   {
    "id": "C8",
    "status": "PASS",
    "title": "plausible scale",
-   "detail": "body 23.3 x 25.4 m in plan, 8.0 m from lowest footing to the highest wall top; wall heights, first floor, doors, windows, garage door, rail all in typical ranges"
+   "detail": "body 23.3 x 26.2 m in plan, 9.2 m from lowest footing to the highest wall top; wall heights, first floor, doors, windows, garage door, rail all in typical ranges"
   },
   {
    "id": "C9",

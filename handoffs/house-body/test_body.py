@@ -28,7 +28,7 @@ class StandIn(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         inp = os.path.join(HERE, "inputs")
-        cls.H = House(inp, None, os.path.join(inp, "outline_fused.json"))
+        cls.H = House(inp, None, os.path.join(inp, "outline_consensus.json"))
         cls.H.build()
 
     def test_walls_close_and_face_out(self):
@@ -90,7 +90,7 @@ class FullBuild(unittest.TestCase):
             sys.argv = ["build_body.py", "--out", td]
             build_body.main()
             inp = os.path.join(HERE, "inputs")
-            H = House(inp, None, os.path.join(inp, "outline_fused.json"))
+            H = House(inp, None, os.path.join(inp, "outline_consensus.json"))
             H.build()
             R = check_body.run_checks(td, H)
             self.assertEqual([r["id"] for r in R.rows if r["status"] == "FAIL"], [], R.rows)

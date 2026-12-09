@@ -1,0 +1,59 @@
+{
+ "schema": "house-body-outline/1",
+ "label": "Draft",
+ "polygon": [
+  [
+   -7.204,
+   8.127
+  ],
+  [
+   8.222,
+   4.503
+  ],
+  [
+   6.532,
+   -4.032
+  ],
+  [
+   10.652,
+   -5.405
+  ],
+  [
+   8.78,
+   -13.365
+  ],
+  [
+   -0.361,
+   -11.178
+  ],
+  [
+   1.139,
+   -4.905
+  ],
+  [
+   -9.786,
+   -2.345
+  ]
+ ],
+ "corner_sigma_m": [
+  0.107,
+  0.106,
+  0.127,
+  0.128,
+  0.126,
+  0.126,
+  0.104,
+  0.101
+ ],
+ "vertex_names": [
+  "NW",
+  "NE",
+  "E3",
+  "GNE",
+  "GSE",
+  "GSW",
+  "J7",
+  "SW"
+ ],
+ "source": "roof-history consensus of the City aerial epochs (2020, 2023, 2026), traced roof edge, plan view, local ground metres"
+}

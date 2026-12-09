@@ -289,34 +289,24 @@ def build_foundation_line(H):
 
 
 # ---------------------------------------------------------------------------------------------------- chimneys
-def default_chimneys(H):
-    """Two chimneys on the north slope near the ridge, from the owner-supplied back view (qualitative): a red-brick one with a light cap at about
-    centre-east, a wider box one with a metal top at about centre-west. Positions are Illustrative until the roof-history lane gives them."""
-    best = None
-    for p, eq in zip(H.roof.planes, H.roof.eq):
-        g = np.array([eq[0], eq[1]])
-        if g[1] < -0.05:                                   # z falls toward +y: a north-facing slope
-            a = Polygon_area(p["polygon"])
-            if best is None or a > best[0]:
-                best = (a, p, eq)
-    if best is None:
-        return []
-    _, p, eq = best
-    P = np.array(p["polygon"], float)
-    top = P[np.argsort(-P[:, 2])[:2]]
-    ra, rb = (top[0][:2], top[1][:2]) if top[0][0] < top[1][0] else (top[1][0:2], top[0][0:2])
-    ridge_z = float(top[:, 2].mean())
-    t = (rb - ra) / np.linalg.norm(rb - ra)
-    down = -np.array([eq[0], eq[1]]); down /= np.linalg.norm(down)
-    yaw = math.degrees(math.atan2(t[1], t[0]))
-    src = "owner-supplied 3D view of the back, qualitative: chimneys on the north slope near the ridge; exact positions and sizes pending the roof-history lane (owner count: 2 chimneys, about 2x2 and 2x3 ft)"
-    items = []
-    for fid, frac, w_, d_, shaft, cap, nm in (("chimney_brick", 0.66, 0.61, 0.61, "brick", "masonry", "red brick, light cap, centre-east"),
-                                             ("chimney_box", 0.34, 0.91, 0.61, "masonry", "metal_ac", "wider box, metal top, centre-west")):
-        c = ra + t * np.linalg.norm(rb - ra) * frac + down * 0.9
-        items.append({"id": fid, "x": float(c[0]), "y": float(c[1]), "w": w_, "d": d_, "yaw_deg": yaw, "top_z": ridge_z + 0.75, "shaft": shaft,
-                      "cap": cap, "label": "Illustrative", "source": src + "; " + nm})
-    return items
+def chimneys_from_lane(H, path):
+    """One brick stack carrying the roof lane's cap positions (inputs/chimneys.json from prep_inputs.py): footprint 0.8 x 1.4 m (roof-history),
+    long side up the slope, a light cap on each flue. Positions Inferred (reading 0.15 m, common shift ~0.57 m)."""
+    import json
+    d = json.load(open(path))
+    caps = d["caps"]
+    c = np.mean([cp["xy"] for cp in caps], axis=0)
+    # long side along the line through the caps when there are two, else up the slope
+    if len(caps) >= 2:
+        v = np.array(caps[0]["xy"]) - np.array(caps[1]["xy"])
+    else:
+        v = np.array([0.0, 1.0])
+    yaw = math.degrees(math.atan2(v[1], v[0])) - 90.0          # w across, d (the long side) along the caps line
+    top = max(cp["top_z"] for cp in caps if cp.get("top_z"))
+    w_, d_ = d.get("stack_footprint_m", [0.8, 1.4])
+    return [{"id": "chimney_stack", "x": float(c[0]), "y": float(c[1]), "w": w_, "d": d_, "yaw_deg": yaw, "top_z": float(top) - 0.08,
+             "shaft": "brick", "cap": "masonry", "caps": [{"xy": cp["xy"], "w": 0.5, "d": 0.5} for cp in caps], "label": d.get("label", "Inferred"),
+             "source": d["source"] + "; footprint, brick colour and cap style from the roof-history reading and the owner's back-view picture (qualitative)"}]
 
 
 def Polygon_area(poly3):
@@ -337,9 +327,10 @@ def build_chimneys(H, items):
         zr = [H.roof.z(*p) for p in corners]
         top = it["top_z"] if "top_z" in it else max(zr) + it.get("top_above_roof_m", 0.9)
         e = Element(it.get("id", "chimney"), "chimney", it.get("label", "Illustrative"), it.get("source", "position from the roof lane"),
-                    dims={"width": dim(w, 0.15), "depth": dim(d, 0.15), "top_z": dim(top, 0.25), "x": dim(x, 1.0), "y": dim(y, 1.0)})
+                    dims={"width": dim(w, 0.15), "depth": dim(d, 0.15), "top_z": dim(top, 0.6), "x": dim(x, 0.6), "y": dim(y, 0.6)})
         zbox(x, y, w, d, min(zr) - 0.3, top, yaw, e.part(it.get("shaft", "masonry")))
-        zbox(x, y, w + 0.1, d + 0.1, top, top + 0.07, yaw, e.part(it.get("cap", "masonry")))
+        for cp in it.get("caps") or [{"xy": [x, y], "w": w + 0.1, "d": d + 0.1}]:
+            zbox(cp["xy"][0], cp["xy"][1], cp["w"], cp["d"], top, top + 0.08, yaw, e.part(it.get("cap", "masonry")))
         els.append(e)
     return els
 

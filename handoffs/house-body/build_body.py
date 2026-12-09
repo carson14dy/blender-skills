@@ -111,7 +111,7 @@ def make_record(H: House, args):
         "materials": {k: {"base_color": v[0], "roughness": v[1], "note": v[3]} for k, v in MATS.items()},
         "render_settings_note": "Cycles, 128 samples, denoise, noise threshold 0.1, GPU only are the owner's settings, applied by the GPU lane; "
                                 "the materials use no transmission, no volume and no emission, so they converge at these settings.",
-        "excluded": ["vehicles", "trailers", "toys", "yard items", "the basketball hoop", "roof items (roof lane)", "exact chimney positions (placed Illustratively near the ridge until the roof lane gives them)"],
+        "excluded": ["vehicles", "trailers", "toys", "yard items", "the basketball hoop", "roof items (roof lane)", "pipe boots and the flue (roof lane)"],
     }
     return rec
 
@@ -377,7 +377,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--inputs", default=os.path.join(HERE, "inputs"))
     ap.add_argument("--roof-in", default=None, help="roof planes json (default inputs/roof_in.json)")
-    ap.add_argument("--outline", default=None, help="outline json {polygon: [[x, y], ...]} (default inputs/outline_fused.json if present)")
+    ap.add_argument("--outline", default=None, help="outline json {polygon: [[x, y], ...]} (default inputs/outline_consensus.json, else outline_fused.json)")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--chimneys", default=None, help="json list of chimney items given by the roof lane (x, y, w, d, yaw_deg, top_above_roof_m)")
     ap.add_argument("--preview", action="store_true", help="render four elevation PNGs with Cycles on the CPU")
@@ -391,8 +391,9 @@ def main():
     args = ap.parse_args()
     ri = args.roof_in
     ol = args.outline
-    if ol is None and os.path.exists(os.path.join(args.inputs, "outline_fused.json")):
-        ol = os.path.join(args.inputs, "outline_fused.json")
+    for nm in ("outline_consensus.json", "outline_fused.json"):
+        if ol is None and os.path.exists(os.path.join(args.inputs, nm)):
+            ol = os.path.join(args.inputs, nm)
     H = House(args.inputs, ri, ol)
     items = json.load(open(args.chimneys)) if args.chimneys else None
     H.build(items)
