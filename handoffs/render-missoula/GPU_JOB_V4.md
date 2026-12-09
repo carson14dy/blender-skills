@@ -15,10 +15,10 @@ No photo and no address goes to the box.
 
 | What | File | sha256 |
 |---|---|---|
-| runner | `handoffs/gpu-render/bundles/render_chain_v4.sh` | `@RUNNER_SHA@` |
+| runner | `handoffs/gpu-render/bundles/render_chain_v4.sh` | `84e711d3030d97a70e36de3d3b48546ce51be2c6fc92e53ca65a772cabfe2c8a` |
 | bundle | `handoffs/gpu-render/bundles/rj-185c18.zip` | `53c6663727f3841a443ae341071f661c405f7acb580f8ff5c3d100650afd72ce` |
 
-Raw URL base (commit `@COMMIT@`): `https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/`
+Raw URL base (commit `2139eb669c34c98666cbf1a0c7f480be66ea9472`): `https://raw.githubusercontent.com/carson14dy/blender-skills/2139eb669c34c98666cbf1a0c7f480be66ea9472/handoffs/gpu-render/bundles/`
 
 ## What runs, in order, and box minutes
 
@@ -52,9 +52,9 @@ cat > put.json <<'EOF'
 EOF
 if [ ! -d code/.git ]; then git clone -q https://github.com/carson14dy/Blender-Suite code; fi &&
 git -C code fetch -q origin ac02c0b0daa8698e44712b9004dada4b8224325b && git -C code checkout -q ac02c0b0daa8698e44712b9004dada4b8224325b && git -C code log --oneline -1 &&
-curl -fsSL -o render_chain_v4.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/render_chain_v4.sh' && echo '@RUNNER_SHA@  render_chain_v4.sh' | sha256sum -c - &&
+curl -fsSL -o render_chain_v4.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/2139eb669c34c98666cbf1a0c7f480be66ea9472/handoffs/gpu-render/bundles/render_chain_v4.sh' && echo '84e711d3030d97a70e36de3d3b48546ce51be2c6fc92e53ca65a772cabfe2c8a  render_chain_v4.sh' | sha256sum -c - &&
 TT_FORCE=1 PUT_JSON=/workspace/rl/put.json \
-BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/rj-185c18.zip' BUNDLE_SHA256=53c6663727f3841a443ae341071f661c405f7acb580f8ff5c3d100650afd72ce \
+BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/2139eb669c34c98666cbf1a0c7f480be66ea9472/handoffs/gpu-render/bundles/rj-185c18.zip' BUNDLE_SHA256=53c6663727f3841a443ae341071f661c405f7acb580f8ff5c3d100650afd72ce \
   nohup bash render_chain_v4.sh rj-185c18 > logs/rj-185c18.log 2>&1 < /dev/null &
 sleep 8; tail -5 /workspace/rl/logs/rj-185c18.status
 ```
