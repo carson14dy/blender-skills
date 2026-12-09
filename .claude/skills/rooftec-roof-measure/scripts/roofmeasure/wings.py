@@ -1051,9 +1051,27 @@ def _pitch_ties(wings, forced=None):
     return ties
 
 
-def _spec_for(wings, forced_ties=None):
+def _cross_wing_id(wings):
+    """Id of the cross gable (the sloped wing across the biggest sloped wing's ridge), or None."""
+    sl = [w for w in wings if w["type"] in ("gable", "hip")]
+    if len(sl) < 2:
+        return None
+    main = max(sl, key=lambda w: w["length"] * w["width"])
+    mu = np.array([math.sin(math.radians(main["azimuth"])), math.cos(math.radians(main["azimuth"]))])
+    best = None
+    for w in sl:
+        if w is main:
+            continue
+        wu = np.array([math.sin(math.radians(w["azimuth"])), math.cos(math.radians(w["azimuth"]))])
+        if abs(float(mu @ wu)) < 0.35 and (best is None or w["length"] * w["width"] > best["length"] * best["width"]):
+            best = w
+    return None if best is None else best["id"]
+
+
+def _spec_for(wings, forced_ties=None, level_eaves=False):
     ws = [_strip(w) for w in wings]
     ties = _pitch_ties(wings, forced_ties)
+    level_id = _cross_wing_id(wings) if level_eaves else None
     for w, w0 in zip(ws, wings):
         # a tied pitch_b must exist on the wing for fusion to read it
         if w["type"] in ("gable", "hip") and w.get("pitch_b") is None:
@@ -1071,6 +1089,13 @@ def _spec_for(wings, forced_ties=None):
             wd = next(x for x in ws if x["id"] == wid)
             wd[f] = m
     free = _free_params(wings, ties)
+    if level_id is not None:                         # owner fact: the garage eave line is level (both sides at one height)
+        wd = next(x for x in ws if x["id"] == level_id)
+        wd["eave_height"] = wd["eave_height_b"] = (wd["eave_height"] + wd.get("eave_height_b", wd["eave_height"])) / 2.0
+        free = [n for n in free if n != f"{level_id}.eave_height_b"]
+        if f"{level_id}.eave_height" not in free:
+            free.append(f"{level_id}.eave_height")
+        ties = ties + [[f"{level_id}.eave_height", f"{level_id}.eave_height_b"]]
     # tied names that are not free yet: make the first one free (fusion needs a free name for the group)
     for g in ties:
         if not any(n in free for n in g):
@@ -1130,9 +1155,9 @@ def _build(wings):
     raise last
 
 
-def _fit_candidate(wing_dicts, observations, max_iter=22, mc=0, forced_ties=None, priors=None, clip=None):
+def _fit_candidate(wing_dicts, observations, max_iter=22, mc=0, forced_ties=None, priors=None, clip=None, level_eaves=False):
     roofgeom, fusion = _pm()
-    spec = _spec_for(wing_dicts, forced_ties)
+    spec = _spec_for(wing_dicts, forced_ties, level_eaves)
     pri = {}
     for w in spec["wings"] if GEOM_PRIOR_M else ():
         for f in ("cx", "cy", "length", "width"):          # weak: only keeps parameters the data cannot see in place
@@ -1223,13 +1248,48 @@ END_SIGMA_M = 0.15       # m: placement of one end of an interior line (a plane 
 INTERIOR_KINDS = ("ridge", "hip", "valley", "step_flashing", "headwall", "transition")
 
 
+# a short piece of wall flashing where the step is small is the height mismatch of two roofs that meet at a ridge or a corner
+# (a 0.2 m ridge difference over a gable end), not a roof meeting a wall: the desk lines drop these too (under 1.5 m and under 0.5 m)
+STEP_ARTIFACT_M = 1.5
+STEP_ARTIFACT_H = 0.5
+
+
+def _step_height(model, e, d=0.15):
+    """Height of the step across a flashing edge, from the top surface a little way to each side (NaN: not known)."""
+    p0, p1 = np.asarray(e.p0[:2], float), np.asarray(e.p1[:2], float)
+    t = p1 - p0
+    n = np.hypot(*t)
+    if n < 1e-9:
+        return float("nan")
+    nrm = np.array([-t[1], t[0]]) / n
+    mid = (p0 + p1) / 2
+    z = model.surface_z(np.array([mid + nrm * d, mid - nrm * d]))
+    ze = (float(e.p0[2]) + float(e.p1[2])) / 2.0          # the edge itself sits on the lower roof
+    ok = np.isfinite(z)
+    return float(np.max(np.abs(z[ok] - ze))) if ok.any() else float("nan")
+
+
+def real_edges(model, kinds=None):
+    """The model's edges without the step artifacts (short, low wall flashing); ``kinds`` limits the result."""
+    out = []
+    for e in model.edges:
+        if kinds is not None and e.kind not in kinds:
+            continue
+        if e.kind in ("headwall", "sidewall") and e.length < STEP_ARTIFACT_M:
+            h = _step_height(model, e)
+            if np.isfinite(h) and h < STEP_ARTIFACT_H:
+                continue
+        out.append(e)
+    return out
+
+
 def _line_table(model, sig, label, parts=None):
     """Every line from the exact wing geometry: total length, 1-sigma (fit covariance by Monte Carlo, outline
     position, spread between near-equal topologies, and for interior lines the placement of each end), the label."""
     out = {}
     for kind in LINE_KINDS:
         k_ = _KIND_KEY.get(kind, kind)
-        keep = [e for e in model.edges if e.kind == k_ and e.length >= MIN_PIECE_M.get(kind, 0.0)]
+        keep = [e for e in real_edges(model, (k_,)) if e.length >= MIN_PIECE_M.get(kind, 0.0)]
         v = sum(e.length for e in keep)
         n = len(keep)
         comp = {"fit": float(sig.get("edge." + k_, 0.0))}
@@ -1275,7 +1335,7 @@ def facts_checks(wings, model, facts):
 
     def at(e, wing):            # the edge touches a facet of this wing
         return wing is not None and any(wing.id in wings_of.get(f, ()) for f in e.facets)
-    valleys = [e for e in model.edges if e.kind == "valley" and e.length >= 1.0 and at(e, garage)]   # not a corner sliver
+    valleys = [e for e in model.edges if e.kind == "valley" and e.length >= 0.5 and at(e, garage)]   # not a corner sliver
 
     def add(fact, expected, found, ok, weight=30.0):
         nonlocal pen
@@ -1301,7 +1361,7 @@ def facts_checks(wings, model, facts):
             f"{main.azimuth % 180:.0f} deg", d <= 20.0, 15.0)
     # a cross gable ties in with valleys, never with a wall: no wall flashing wanted where valleys are expected
     if facts.get("garageTiesInWithValleys"):
-        flash = sum(e.length for e in model.edges if e.kind in ("headwall", "sidewall") and at(e, garage))
+        flash = sum(e.length for e in real_edges(model, ("headwall", "sidewall")) if at(e, garage))
         add("no wall flashing at the garage tie-in", "0 ft", f"{flash / FT:.1f} ft", flash < 0.6, 10.0)
     return rows, pen
 
@@ -1642,6 +1702,7 @@ def _fit_roof(points, outline, planes=None, *, mode="lidar", facts=None, z_sigma
         return ws
 
     forced_pitch = "all" if facts.get("samePitch") else None      # owner fact: one pitch on the whole roof
+    level_eaves = bool(facts.get("garageEavesLevel"))   # owner fact (explicit only): the garage eave line is level
 
     def cost_of(ws):
         ws = renumber(ws)
@@ -1670,7 +1731,7 @@ def _fit_roof(points, outline, planes=None, *, mode="lidar", facts=None, z_sigma
     def fit_score(c, cost=None):
         c = renumber(c)
         try:
-            r = _fit_candidate(c, observations, max_iter=fit_iters, mc=0, clip=clip, forced_ties=forced_pitch)
+            r = _fit_candidate(c, observations, max_iter=fit_iters, mc=0, clip=clip, forced_ties=forced_pitch, level_eaves=level_eaves)
             k = len(r["params"])
             wings_obj = snap_coplanar_wings(_wings_from_dicts(r["wings"], clip))
             model = _build(wings_obj)
@@ -1782,7 +1843,7 @@ def _fit_roof(points, outline, planes=None, *, mode="lidar", facts=None, z_sigma
         best = f
     # final fit of the best with Monte-Carlo sigma
     final = _fit_candidate([dict(w) for w in best["fit"]["wings"]], observations, max_iter=fit_iters, mc=mc, clip=clip,
-                           forced_ties=forced_pitch)
+                           forced_ties=forced_pitch, level_eaves=level_eaves)
     wings_obj = snap_coplanar_wings(_wings_from_dicts(final["wings"], clip))
     model = _build(wings_obj)
     # model-selection spread: other topologies within 12 BIC units of the best

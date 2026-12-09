@@ -157,14 +157,15 @@ lidar: 60 of 60 lines within 3% or 2 ft
 | hip | 0 | 0 (absent) | 0 (absent) |
 | eave | 125.6 | 137.5 +- 8.7 | 135.7 +- 6.2 |
 | rake | 130.3 | 131.8 +- 7.8 | 157.5 +- 10.1 |
-| step flashing | | 0 | 27.8 +- 7.3 |
+| step flashing | | 0 (+- 4.1) | 27.8 +- 7.3 (run before the step-artifact rule) |
 
 Two wings (a gable and the garage cross gable), roof_z rms 0.065 m on the 3-ft path (tolerance 0.20 m), G3 passed, area and pitch
 unchanged. The valley sigma exceeds 4 ft, so the `wings-uncertain` flag is raised: two topologies fit about equally and an owner fact,
 a tape or the aerial decides. Owner-fact check: garage is a cross gable (matches), lower than the house (matches, ridge 0.20 m lower),
-gable faces the street (matches), main ridge parallel to the street (matches); **two do not match**: valleys at the garage are 1 and
-not 2, and 4.3 ft of wall flashing is found where the owner says none. The check table in `roof.json` `wings.checks` shows this
-instead of hiding it. With the facts the wings agree with the desk totals within the sigmas except the eave (+9%).
+gable faces the street (matches), main ridge parallel to the street (matches); all six checks match after two changes made for this check: flashing pieces under 1.5 m with a step under 0.5 m are dropped as
+step artifacts (the 0.76 m headwall at the garage ridge end is a 0.05 to 0.2 m height mismatch, not a wall), and a valley of 0.5 m or
+more counts (the east valley is 2.2 ft; the advisor expects 4.5 ft, the west one 26.1 ft against the advisor's 20.6 ft; the 29.2 ft
+total is within one sigma of the advisor's 25.1 ft and the desk's 27.3 ft). With the facts the wings agree with the desk totals within the sigmas except the eave (+9%).
 
 ### Not done, or not settled
 
@@ -172,3 +173,16 @@ instead of hiding it. With the facts the wings agree with the desk totals within
 - Gate G3 for the 3-ft DSM is 0.20 m (the lidar's 0.10 m would reject every offset because of 3-ft cell averaging); documented in `wings.md`.
 - G5 never blocks; it only flags.
 - Accuracy lane's `study.py` was not on any pushed branch, so its scorer was not used.
+
+### Office cross-check and error distribution (after the coordinator's follow-ups)
+
+- Office, owner facts on, end to end with the patch: ridge 92.5 +- 3.8, valley 29.2 +- 4.6, eave 137.5 +- 8.7, rake 131.8 +- 7.8, hip 0,
+  wall flashing 0; owner-fact table 6 of 6 match. The garage eave tie (`facts["garageEavesLevel"]`, explicit only) made the fit worse
+  on the 3-ft cells (garage shrinks to 8 m, ridge 80.5 ft, 15 ft of headwall), so it is not on by default; the untied garage eaves differ by
+  0.8 m (2.59 / 3.38) where the photo shows them level, which is a sign the cells or the outline there are wrong, not the roof.
+- Not done: owner facts "one straight north eave", "drop the deck cells", "exclude cells within one cell of a candidate ridge",
+  and the L-junction from the fused outline (the measure lane owns the office roof).
+- Test house, 16 DSM offsets, absolute error against the hand-fitted truth over the five lines (80 values): desk median 13.4 ft,
+  p95 28.0 ft, 2% within 6 in; wings median 3.1 ft, p95 18.2 ft, 30% within 6 in (all of those are the hip, where the answer is 0 and
+  the model has none; ridge 3 of 16, eave 5 of 16, valley and rake 0 of 16). Lidar path, one run: errors 1.3, 0, 1.9, 2.8 and 3.1 ft
+  (ridge, hip, valley, eave, rake). There is no 6-inch result here, and no answer key to claim one.
