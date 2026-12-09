@@ -1,5 +1,7 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
 // node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, office, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// RLS=1 node run_all.js    the Roof Layer Studio port (scripts/port_to_rls.py): parts tabs, measure, office, sioux, solar, second, rlsmobile (default: those).
+//                          RLS-only parts: sioux (the Sioux Falls two-store list), solar (the rooftop designer), second (RLS's other project, found in houses/index.json), rlsmobile.
 const fs = require('fs');
 const { open, errors } = require('./lib');
 // LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
@@ -13,14 +15,17 @@ fs.mkdirSync(SH, { recursive: true });
 const HOUSE = process.env.LAB_HOUSE || '1601-s-discovery-ave';
 fs.mkdirSync(OUT, { recursive: true });
 const save = (n, o) => fs.writeFileSync(`${OUT}/${n}.json`, JSON.stringify(o, null, 1));
+const RLS = !!process.env.RLS;
+const RLS_PARTS = ['tabs', 'measure', 'office', 'sioux', 'solar', 'second', 'rlsmobile'];
 const only = process.argv[2];
-const want = (p) => !only || only.split(',').includes(p);
+const want = (p) => (only ? only.split(',').includes(p) : RLS ? RLS_PARTS.includes(p) : !RLS_ONLY.has(p));
+const RLS_ONLY = new Set(['sioux', 'solar', 'second', 'rlsmobile']);
 
 async function tabs() {
   const { browser, page, logs, readyMs } = await open({ url: `${BASE}/?measured=${HOUSE}` });
   page.setDefaultTimeout(240000);
   const out = { readyMs, tabs: {} };
-  for (const t of ['materials', 'layers', 'list', 'build', 'render', 'project', 'lab']) {
+  for (const t of RLS ? ['materials', 'layers', 'list', 'build', 'render', 'project'] : ['materials', 'layers', 'list', 'build', 'render', 'project', 'lab']) {
     await page.click(`.tab[data-tab="${t}"]`);
     await page.waitForTimeout(400);
     out.tabs[t] = await page.evaluate((t) => { const p = document.querySelector(`.pane[data-pane="${t}"]`); return { visible: !p.hidden, text: p.innerText.length, controls: p.querySelectorAll('button,input,select').length }; }, t);
@@ -448,14 +453,16 @@ async function measure() {
   await page.screenshot({ path: `${SH}/measure-desktop-light-desk.png` });
   await page.evaluate(() => document.getElementById('measurePane').scrollIntoView({ block: 'start' })); await page.waitForTimeout(200);
   await page.screenshot({ path: `${SH}/measure-desktop-light-desk-form.png` });
-  // the Materials tab basket estimate is locked too
+  // the Materials tab basket estimate is locked too (the Lab's supplier directory; Roof Layer Studio has none)
+  const sel = '#supDir .dir-card[data-slug="home-depot-missoula"]';
+  if (!RLS) {
   await page.click('.tab[data-tab="materials"]'); await page.waitForSelector('#supDir .dir-card');
   await page.click('#supDir .sf-seg button:has-text("100 mi")'); await page.waitForTimeout(300);
-  const sel = '#supDir .dir-card[data-slug="home-depot-missoula"]';
   await page.evaluate((s) => { const c = document.querySelector(s); c.querySelector('details.dir-price').open = true; const e = c.querySelector('details.px-est'); e.open = true; e.scrollIntoView({ block: 'center' }); }, sel);
   await page.waitForTimeout(400);
   res.desk.basket = await page.evaluate((s) => ({ locked: document.querySelector(s + ' .px-locked')?.innerText || null, total: document.querySelector(s + ' .px-etotal')?.innerText || null }), sel);
   ok('basket estimate locked on a desk estimate', /Locked/.test(res.desk.basket.locked || '') && !res.desk.basket.total, res.desk.basket);
+  }
   await page.click('.tab[data-tab="list"]');
   // 2. refusals: missing readings, then a wrong tape
   await page.click('#mfApply'); await page.waitForTimeout(200);
@@ -508,11 +515,13 @@ async function measure() {
   await page.screenshot({ path: `${SH}/measure-desktop-light-field.png` });
   await page.evaluate(() => document.getElementById('measurePane').scrollIntoView({ block: 'start' })); await page.waitForTimeout(200);
   await page.screenshot({ path: `${SH}/measure-desktop-light-field-form.png` });
-  // 4. the basket estimate unlocks on the Materials tab
+  // 4. the basket estimate unlocks on the Materials tab (Lab only)
+  if (!RLS) {
   await page.click('.tab[data-tab="materials"]'); await page.waitForTimeout(300);
   await page.evaluate((s) => { const e = document.querySelector(s + ' details.px-est'); e.open = false; e.open = true; e.scrollIntoView({ block: 'center' }); }, sel); await page.waitForTimeout(500);
   res.field.basket = await page.evaluate((s) => document.querySelector(s + ' .px-etotal')?.innerText || null, sel);
   ok('basket estimate unlocked after field confirm', !!res.field.basket, res.field.basket);
+  }
   await page.click('.tab[data-tab="list"]');
   // 5. the project file carries the readings
   res.field.project = await page.evaluate(() => { const p = window.roofStudio.project(); return p.measure || null; });
@@ -593,7 +602,7 @@ async function office() {
   const roofDoc = await getJson(entry.measure);
   const hasBody = !!entry.body;
   res.state = { body: hasBody, media: media.status, stills: media.stills.map((x) => x.status), crops: media.crops.map((x) => x.status), video: media.video.status };
-  const bodyOf = () => { const R = window.roofStudio; let body = null; R.lab.houseRoot().traverse((o) => { if (o.name === 'HouseBody') body = o; }); let n = 0; body?.traverse((o) => { if (o.isMesh) n += 1; }); return { has: !!body, meshes: n }; };
+  const bodyOf = () => { const R = window.roofStudio; let body = null; R.three.scene.traverse((o) => { if (o.name === 'HouseBody') body = o; }); let n = 0; body?.traverse((o) => { if (o.isMesh) n += 1; }); return { has: !!body, meshes: n }; };
   for (const [name, w, h, mobile, scheme] of [['desktop-light', 1280, 900, false, 'light'], ['phone-dark', 390, 844, true, 'dark']]) {
     const o = await open({ url: `${BASE}/?measured=${MH}&tab=project`, width: w, height: h, scheme, mobile });
     const { page } = o; page.setDefaultTimeout(120000);
@@ -679,6 +688,149 @@ async function office() {
   if (res.failed) process.exitCode = 1;
 }
 
+
+// ---------------------------------------------------------------------------
+// Roof Layer Studio parts (RLS=1): what the port must not change, and the pieces only RLS has.
+
+/** Sioux Falls house, RLS's own priced list: two stores side by side, Menards and Home Depot #4301, RLS wording, crew view, project round trip. */
+async function sioux() {
+  const res = { checks: {}, steps: {} };
+  const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
+  const o = await open({ url: `${BASE}/?measured=1601-s-discovery-ave&tab=list` });
+  const { page } = o; page.setDefaultTimeout(120000);
+  await page.waitForSelector('#quotePane .sf-card');
+  const r = await page.evaluate(() => {
+    const R = window.roofStudio, q = R.quote();
+    return { region: R.region(), head: document.getElementById('quotePane').innerText.slice(0, 260), stores: q.stores.map((s) => s.id), totals: Object.fromEntries(q.stores.map((s) => [s.id, q.totals[s.id].text])), header: q.status.header, age: q.status.age.text,
+      roofsw: [...document.querySelectorAll('.sf-roofsw button')].map((b) => b.innerText), lines: q.lines.length, locked: R.measure.priceLocked(), barHidden: document.getElementById('measureBar').hidden, buttons: [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText) };
+  });
+  res.steps.list = r;
+  ok('region is sioux-falls, stores are Menards and Home Depot #4301', r.region === 'sioux-falls' && r.stores.join() === 'menards-3064,homedepot-4301', [r.region, r.stores]);
+  ok('RLS wording: Internal estimate, Prices captured Nov 15 (Menards)', /Internal estimate from store snapshots\. Not a quote\./.test(r.header) && /Prices captured Nov 15, 2026 \(Menards\)/.test(r.age), [r.header, r.age]);
+  ok('both stores priced with a total', Object.values(r.totals).every((t) => /\$[0-9]/.test(t)), r.totals);
+  ok('roof switch is Menards / Home Depot, no tier, no lock', r.roofsw.join() === 'Menards,Home Depot' && !r.locked && r.barHidden, [r.roofsw, r.locked, r.barHidden]);
+  ok('office buttons present (full list, CSV)', r.buttons.some((t) => /Open full list/.test(t)) && r.buttons.some((t) => /Download CSV/.test(t)), r.buttons);
+  // the other store on the roof, then back
+  const before = await page.evaluate(() => window.roofStudio.state.product);
+  await page.click('.sf-roofsw button:has-text("Home Depot")'); await page.waitForTimeout(2500);
+  const hd = await page.evaluate(() => ({ product: window.roofStudio.state.product, shown: window.roofStudio.quote().shownStore }));
+  await page.click('.sf-roofsw button:has-text("Menards")'); await page.waitForTimeout(2500);
+  const back = await page.evaluate(() => window.roofStudio.state.product);
+  ok('switching the roof store changes the product on the roof and back', hd.shown === 'homedepot-4301' && hd.product !== before && back === before, [before, hd, back]);
+  // crew view: one store, no price
+  await page.evaluate(() => window.roofStudio.setCrewView(true)); await page.waitForTimeout(600);
+  const crew = await page.evaluate(() => document.getElementById('sfListBody').innerText);
+  ok('crew view has quantities and no price', crew.length > 100 && !/\$/.test(crew), crew.slice(0, 160));
+  await page.evaluate(() => window.roofStudio.setCrewView(false));
+  // project file round trip
+  const rt = await page.evaluate(async () => { const R = window.roofStudio; const p = R.project(); const t1 = R.quote().totals; await R.loadProject(JSON.parse(JSON.stringify(p))); const t2 = R.quote().totals; return { same: JSON.stringify(t1) === JSON.stringify(t2), format: p.format, stores: Object.keys(p.selections.covering) }; });
+  ok('project file saves and reopens to the same totals', rt.same && rt.format === 'rooftec-studio-project' && rt.stores.includes('menards-3064'), rt);
+  // Materials: RLS's suppliers only
+  await page.click('.tab[data-tab="materials"]'); await page.waitForTimeout(500);
+  const cards = await page.evaluate(() => [...document.querySelectorAll('#matGrid .mat-card')].map((c) => c.innerText.replace(/\s+/g, ' ')));
+  ok('Materials suppliers: Menards, The Home Depot #4301, All, Studio; none of the Montana stores', cards.length === 4 && /Menards/.test(cards[0]) && /#4301/.test(cards[1]) && !cards.some((c) => /Missoula|Helena|Kalispell/.test(c)), cards);
+  await page.screenshot({ path: `${SH}/rls-sioux-materials.png` });
+  await page.click('.tab[data-tab="list"]'); await page.waitForTimeout(400);
+  await page.screenshot({ path: `${SH}/rls-sioux-list.png` });
+  res.steps.errors = errors(o.logs).filter((l) => !/WebAssembly/.test(l));
+  ok('no page errors', res.steps.errors.length === 0, res.steps.errors);
+  await o.browser.close();
+  save('sioux', res); console.log('sioux', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, totals: r.totals }));
+  if (res.failed) process.exitCode = 1;
+}
+
+/** The rooftop solar designer (Materials > Solar): starts on RLS's own house and on the Missoula office, panels sit on the roof, summary gives a size. */
+async function solar() {
+  const res = { checks: {}, steps: {} };
+  const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
+  const o = await open({ url: `${BASE}/?measured=1601-s-discovery-ave&tab=materials` });
+  const { page } = o; page.setDefaultTimeout(120000);
+  // through the UI: All suppliers > Solar project > the designer card
+  await page.click('#matGrid [data-key="all"]'); await page.waitForTimeout(500);
+  await page.click('.mat-card[data-key="solar"]'); await page.waitForTimeout(1200);
+  const ui = await page.evaluate(() => ({ card: !!document.getElementById('solarCard'), text: document.getElementById('solarCard')?.innerText.slice(0, 200) || '' }));
+  ok('Solar project opens the designer card', ui.card, ui);
+  await page.screenshot({ path: `${SH}/rls-solar-card.png` });
+  const designer = (R) => { R.solar.start(); const sum = R.solar.summary ? R.solar.summary() : null; let panels = 0; R.three.scene.getObjectByName('solar')?.traverse((x) => { if (x.isMesh) panels += 1; }); return { arrays: R.solar.state.arrays.length, kw: sum?.kw ?? null, panelMeshes: panels, watts: R.solar.state.panel?.watts }; };
+  const sf = await page.evaluate(`(${designer.toString()})(window.roofStudio)`);
+  res.steps.sioux = sf;
+  ok('Sioux Falls house: panels placed, size above 0 kW, meshes in the scene', sf.arrays >= 1 && sf.kw > 0 && sf.panelMeshes > 0, sf);
+  await page.click('.tab[data-tab="project"]'); await page.selectOption('#pHouse', 'm:missoula-office'); await page.waitForTimeout(4500);
+  const mt = await page.evaluate(`(${designer.toString()})(window.roofStudio)`);
+  res.steps.office = mt;
+  ok('Missoula office: the designer runs on its roof planes', mt.arrays >= 1 && mt.kw > 0 && mt.panelMeshes > 0, mt);
+  await page.screenshot({ path: `${SH}/rls-solar-office.png` });
+  res.errors = errors(o.logs).filter((l) => !/WebAssembly/.test(l));
+  ok('no page errors', res.errors.length === 0, res.errors);
+  await o.browser.close();
+  save('solar', res); console.log('solar', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, sioux: sf, office: mt }));
+  if (res.failed) process.exitCode = 1;
+}
+
+/** RLS's other project (its id is read from houses/index.json: the entry that is neither 1601 S Discovery nor the office): opens, the roof the studio finds equals its report, report page, renders and turntable load. */
+async function second() {
+  const res = { checks: {}, steps: {} };
+  const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
+  const idx = await (await fetch(`${BASE}/houses/index.json`)).json();
+  const other = idx.houses.find((h) => !['1601-s-discovery-ave', 'missoula-office'].includes(h.id));
+  ok('RLS has its other project in houses/index.json', !!other, idx.houses.map((h) => h.id));
+  if (!other) { save('second', res); console.log('second', JSON.stringify(res.failed)); process.exitCode = 1; return; }
+  const detail = await (await fetch(`${BASE}/${other.detail}`)).json();
+  const media = other.media ? await (await fetch(`${BASE}/${other.media}`)).json() : null;
+  const o = await open({ url: `${BASE}/?measured=${other.id}&tab=project` });
+  const { page } = o; page.setDefaultTimeout(120000);
+  await page.waitForSelector('#measuredList .measured-card');
+  const r = await page.evaluate((id) => { const c = document.querySelector(`#measuredList .measured-card[data-id="${id}"]`); return { squares: window.roofStudio.state.measure.squares, planes: window.roofStudio.state.measure.planes, active: c.classList.contains('active'), report: c.querySelector('a[data-link="report"]')?.getAttribute('href'), renders: c.querySelector('a[data-link="renders"]')?.getAttribute('href'), rows: [...c.querySelectorAll('.mc-table tr')].map((x) => x.innerText.replace(/\s+/g, ' ')), region: window.roofStudio.region(), tier: window.roofStudio.measure.state()?.tier ?? null, barHidden: document.getElementById('measureBar').hidden }; }, other.id);
+  res.steps.card = { ...r, id: undefined };
+  const wantSq = detail.verified.areaM2 / 9.290304;
+  ok('opens, finds roof planes, and the squares equal its own report within 1%', r.active && r.planes > 0 && Math.abs(r.squares - wantSq) / wantSq < 0.01, [r.planes, r.squares, wantSq]);
+  ok('card rows are its own, its report link is kept, region and tier are unchanged', r.rows.length >= 4 && r.report === other.report && r.region === 'sioux-falls' && r.tier === null && r.barHidden && (!media || r.renders === `${other.report}#s-renders`), { rows: r.rows.length, report: r.report, renders: r.renders, region: r.region, tier: r.tier });
+  const rep = await (await fetch(`${BASE}/${r.report}`)).text();
+  ok('its report page is served', rep.length > 1000 && (!media || /id="s-renders"/.test(rep)), rep.length);
+  if (media) {
+    const rp = await o.browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const pg = await rp.newPage(); const logs = [];
+    pg.on('pageerror', (e) => logs.push(e.message)); pg.on('response', (x) => { if (x.status() >= 400 && !/fonts\.(googleapis|gstatic)/.test(x.url())) logs.push(`${x.status()} ${x.url()}`); });
+    await pg.goto(`${BASE}/${r.report}`, { waitUntil: 'load' });
+    const loaded = await pg.evaluate(async () => { for (const i of document.querySelectorAll('section.renders img')) { i.scrollIntoView(); await new Promise((res) => (i.complete ? res() : i.addEventListener('load', res, { once: true }))); } const v = document.querySelector('video'); if (v && !v.videoWidth) await new Promise((res) => { v.addEventListener('loadedmetadata', res, { once: true }); setTimeout(res, 8000); }); return { imgs: [...document.querySelectorAll('section.renders img')].map((i) => i.naturalWidth), video: document.querySelector('video')?.videoWidth || 0 }; });
+    res.steps.report = { loaded, logs };
+    ok('report renders: every still and the turntable load', loaded.imgs.length === (media.stills || []).length && loaded.imgs.every((w) => w > 0) && (!media.video || loaded.video > 0) && logs.length === 0, { loaded, logs });
+    await pg.screenshot({ path: `${SH}/rls-second-report.png` }); await rp.close();
+  }
+  await page.screenshot({ path: `${SH}/rls-second-card.png` });
+  res.errors = errors(o.logs).filter((l) => !/WebAssembly/.test(l));
+  ok('no page errors', res.errors.length === 0, res.errors);
+  await o.browser.close();
+  save('second', res); console.log('second', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, squares: r.squares }));
+  if (res.failed) process.exitCode = 1;
+}
+
+/** Phone width: 6 tabs unclipped, no horizontal scroll, the drawer, on the office (tier banner) and on the Sioux Falls house, light and dark. */
+async function rlsmobile() {
+  const res = { checks: {}, steps: {} };
+  const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
+  const otherId = (await (await fetch(`${BASE}/houses/index.json`)).json()).houses.find((h) => !['1601-s-discovery-ave', 'missoula-office'].includes(h.id))?.id;
+  for (const [house, scheme] of [['missoula-office', 'light'], ['missoula-office', 'dark'], ['1601-s-discovery-ave', 'light'], [otherId, 'dark']].filter(([h]) => h)) {
+    const o = await open({ url: `${BASE}/?measured=${house}&tab=list`, width: 390, height: 844, mobile: true, scheme });
+    const { page } = o; page.setDefaultTimeout(120000);
+    await page.waitForSelector('#quotePane .sf-card'); await page.waitForTimeout(1500);
+    const m = await page.evaluate(() => ({ tabs: [...document.querySelectorAll('.tab')].map((t) => ({ t: t.textContent, clipped: t.scrollWidth > t.clientWidth })), hscroll: document.documentElement.scrollWidth > window.innerWidth, bar: document.getElementById('measureBar').hidden ? null : document.getElementById('measureBar').innerText.slice(0, 40) }));
+    let drawer = null;
+    await page.click('#sheetHandle'); await page.waitForTimeout(500);
+    const hidden = await page.evaluate(() => document.getElementById('panel').classList.contains('collapsed'));
+    await page.click('#sheetHandle'); await page.waitForTimeout(500);
+    drawer = { hidden, shown: await page.evaluate(() => !document.getElementById('panel').classList.contains('collapsed')) };
+    await page.screenshot({ path: `${SH}/rls-phone-${scheme}-${house}.png` });
+    const key = `${house}-${scheme}`;
+    res.steps[key] = { ...m, drawer, errors: errors(o.logs).filter((l) => !/WebAssembly/.test(l)) };
+    ok(`${key}: 6 tabs, none clipped, no horizontal scroll, drawer works, no errors`, m.tabs.length === 6 && m.tabs.every((t) => !t.clipped) && !m.hscroll && drawer.hidden && drawer.shown && res.steps[key].errors.length === 0, res.steps[key]);
+    if (house === 'missoula-office') ok(`${key}: desk-estimate banner shown on the phone`, /DESK ESTIMATE/i.test(m.bar || ''), m.bar);
+    await o.browser.close();
+  }
+  save('rlsmobile', res); console.log('rlsmobile', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length }));
+  if (res.failed) process.exitCode = 1;
+}
+
 (async () => {
   if (want('tabs')) await tabs();
   if (want('suppliers')) await suppliers();
@@ -686,6 +838,10 @@ async function office() {
   if (want('list')) await list();
   if (want('measure')) await measure();
   if (want('office')) await office();
+  if (want('sioux')) await sioux();
+  if (want('solar')) await solar();
+  if (want('second')) await second();
+  if (want('rlsmobile')) await rlsmobile();
   if (want('lab')) await lab('', 'lab');
   if (want('wasm')) await lab('/wasm', 'lab-wasm');
   if (want('phone')) { await phone('light'); await phone('dark'); }
