@@ -1,5 +1,5 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
-// node run_all.js [part]   parts: tabs, suppliers, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// node run_all.js [part]   parts: tabs, suppliers, prices, lab, wasm, phone, dark, webgpu, iframe (default: all)
 const fs = require('fs');
 const { open, errors } = require('./lib');
 // LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
@@ -212,9 +212,90 @@ async function suppliers() {
   }
 }
 
+// Missoula shelf prices on the supplier cards: panel, $/sq math, badges for non-public suppliers, estimate, no external requests.
+async function prices() {
+  const res = { steps: {} };
+  const shot = (page, n) => page.screenshot({ path: `${SH}/px-${n}.png` });
+  const cardSel = (slug) => `#supDir .dir-card[data-slug="${slug}"]`;
+  const { browser, page, logs } = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 1280, height: 900 });
+  page.setDefaultTimeout(120000);
+  const ext = [];
+  page.on('request', (r) => { try { const u = new URL(r.url()); if (/^https?:$/.test(u.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(u.hostname)) ext.push(r.url()); } catch (_) { /* data: or blob: */ } });
+  await page.waitForSelector('#supDir .dir-card');
+  await page.click('#supDir .sf-seg button:has-text("100 mi")');
+  await page.waitForTimeout(500);
+  // 1. no card is blank: each has a price panel (public) or a one-line badge
+  res.cards = await page.evaluate(() => [...document.querySelectorAll('#supDir .dir-card')].map((c) => ({ slug: c.dataset.slug, panel: !!c.querySelector('.dir-price'), badge: c.querySelector('.dir-nopx .px-badge')?.innerText || null, pricing: c.querySelector('.dir-nopx')?.dataset.pricing || (c.querySelector('.dir-price') ? 'public' : null) })));
+  res.blank = res.cards.filter((c) => !c.panel && !c.badge).map((c) => c.slug);
+  res.badgeTexts = [...new Set(res.cards.filter((c) => c.badge).map((c) => c.pricing + ': ' + c.badge))];
+  res.byPricing = res.cards.reduce((o, c) => { o[c.pricing] = (o[c.pricing] || 0) + 1; return o; }, {});
+  // 2. a Home Depot card: panel text, labels, rows, $/sq recomputed from the numbers on screen
+  const hd = cardSel('home-depot-missoula');
+  await page.evaluate((sel) => { const c = document.querySelector(sel); c.scrollIntoView({ block: 'start' }); c.querySelector('details.dir-price').open = true; }, hd);
+  await page.waitForTimeout(300);
+  res.hd = await page.evaluate((sel) => {
+    const c = document.querySelector(sel); const d = c.querySelector('details.dir-price');
+    const num = (t) => Number(String(t).replace(/[^0-9.]/g, ''));
+    const rows = [...d.querySelectorAll('tr.px-r')].map((r) => ({ line: r.dataset.line, role: r.dataset.role, price: r.querySelector('.px-price b')?.innerText, norm: r.querySelector('.px-norm b')?.innerText, cov: r.querySelector('.px-norm .dir-dim')?.innerText, bulk: r.querySelector('.px-bulk')?.innerText || null, stock: r.querySelector('.px-stock')?.innerText, fetched: r.querySelector('.px-fa')?.innerText, ub: !!r.querySelector('.px-ub'), href: r.querySelector('a')?.href }));
+    const bad = rows.filter((r) => /\/sq$/.test(r.norm || '') && r.cov && Math.abs(num(r.norm) - Math.round((num(r.price) / num(r.cov)) * 10000) / 100) > 0.011).map((r) => r.line + ' ' + r.price + ' ' + r.norm + ' ' + r.cov);
+    return { summary: d.querySelector('summary').innerText, label: d.querySelector('.px-label').innerText, notes: [...d.querySelectorAll('.px-note')].map((n) => n.innerText), lines: [...d.querySelectorAll('tbody.px-line')].length, rows: rows.length, mathBad: bad, ubRows: rows.filter((r) => r.ub).map((r) => r.line), iceWater: rows.filter((r) => r.line === 'iceWater'), shingles: rows.filter((r) => r.line === 'architecturalShingle'), allHaveFetched: rows.every((r) => /\d{4}$/.test(r.fetched || '')), allLinksStore: rows.every((r) => /^https:\/\/www\.homedepot\.com\//.test(r.href || '')) };
+  }, hd);
+  await shot(page, 'desktop-hd-table');
+  await page.evaluate((sel) => document.querySelector(sel + ' tbody[data-line="iceWater"]').scrollIntoView({ block: 'center' }), hd); await shot(page, 'desktop-hd-icewater');
+  // 3. basket estimate: studio squares are the default; type 25 squares, 10% waste, 300 sq ft ice and water
+  res.studioSquares = await page.evaluate(() => window.roofStudio.state.measure.squares);
+  await page.evaluate((sel) => { const e = document.querySelector(sel + ' details.px-est'); e.open = true; e.scrollIntoView({ block: 'center' }); }, hd);
+  await page.waitForTimeout(400);
+  res.estDefault = await page.evaluate((sel) => ({ squares: document.querySelector(sel + ' input[data-k="squares"]').value, waste: document.querySelector(sel + ' input[data-k="waste"]').value, text: document.querySelector(sel + ' .px-eout').innerText.slice(0, 400) }), hd);
+  await page.fill(hd + ' input[data-k="squares"]', '25'); await page.fill(hd + ' input[data-k="ice"]', '300'); await page.waitForTimeout(200);
+  res.est = await page.evaluate((sel) => ({ total: document.querySelector(sel + ' .px-etotal').innerText, rows: [...document.querySelectorAll(sel + ' .px-etable tbody tr[data-line]')].map((r) => r.innerText.replace(/\s+/g, ' ')), text: document.querySelector(sel + ' .px-est').innerText, waste: document.querySelector(sel + ' input[data-k="waste"]').value }), hd);
+  await shot(page, 'desktop-hd-estimate');
+  await page.fill(hd + ' input[data-k="waste"]', '0'); await page.waitForTimeout(150);
+  res.estWaste0 = await page.evaluate((sel) => document.querySelector(sel + ' .px-etotal').innerText, hd);
+  await page.fill(hd + ' input[data-k="waste"]', '10');
+  // 4. Murdoch's (online price, three lines) and the three kinds of badge
+  const mu = cardSel('murdochs-missoula');
+  await page.evaluate((sel) => { const c = document.querySelector(sel); c.scrollIntoView({ block: 'start' }); c.querySelector('details.dir-price').open = true; }, mu); await page.waitForTimeout(200);
+  res.murdochs = await page.evaluate((sel) => { const d = document.querySelector(sel + ' details.dir-price'); return { summary: d.querySelector('summary').innerText, lines: [...d.querySelectorAll('tbody.px-line')].map((t) => t.dataset.line), label: d.querySelector('.px-label').innerText, noEstimate: !d.querySelector('.px-est') }; }, mu);
+  await shot(page, 'desktop-murdochs');
+  res.badges = await page.evaluate(() => Object.fromEntries(['abc-supply-missoula', 'lowes-missoula', 'tractor-supply-lolo', 'power-townsend-helena', 'epic-steel'].map((s) => { const n = document.querySelector(`#supDir .dir-card[data-slug="${s}"] .dir-nopx`); return [s, n ? n.innerText.replace(/\s+/g, ' ') : null]; })));
+  await page.evaluate(() => document.querySelector('#supDir .dir-card[data-slug="abc-supply-missoula"]').scrollIntoView({ block: 'center' })); await shot(page, 'desktop-badge-private');
+  await page.evaluate(() => document.querySelector('#supDir .dir-card[data-slug="lowes-missoula"]').scrollIntoView({ block: 'center' })); await shot(page, 'desktop-badge-blocked');
+  // 5. Helena and Kalispell stores have their own panels and dates
+  res.otherStores = await page.evaluate(() => Object.fromEntries(['hd-helena', 'hd-kalispell'].map((s) => { const d = document.querySelector(`#supDir .dir-card[data-slug="${s}"] details.dir-price`); return [s, d ? d.querySelector('summary').innerText : null]; })));
+  // 6. nothing went to another site while all this ran, and no store page was fetched
+  res.externalRequests = ext;
+  res.storeHostsInResources = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => { try { return new URL(r.name).hostname; } catch (_) { return ''; } }).filter((h) => /homedepot|murdochs|lowes|tractorsupply|doitbest/.test(h)));
+  res.hscroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  res.errors = errors(logs); res.logs = logs.slice(0, 30);
+  save('prices-desktop', res);
+  console.log('prices desktop', JSON.stringify({ blank: res.blank, byPricing: res.byPricing, hdRows: res.hd.rows, mathBad: res.hd.mathBad, estTotal: res.est.total, ext: res.externalRequests.length, errors: res.errors }));
+  await browser.close();
+  for (const scheme of ['light', 'dark']) {
+    const p = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 390, height: 844, mobile: true, scheme });
+    p.page.setDefaultTimeout(120000);
+    await p.page.waitForSelector('#supDir .dir-card');
+    await p.page.click('#supDir .sf-seg button:has-text("100 mi")'); await p.page.waitForTimeout(400);
+    await p.page.evaluate((sel) => { const c = document.querySelector(sel); c.scrollIntoView({ block: 'start' }); c.querySelector('details.dir-price').open = true; }, hd);
+    await p.page.waitForTimeout(300);
+    const o = { hscroll: await p.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), panelOverflow: await p.page.evaluate((sel) => { const e = document.querySelector(sel + ' .px-scroll'); return e.scrollWidth > e.clientWidth + 1; }, hd) };
+    await p.page.screenshot({ path: `${SH}/px-phone-${scheme}-table.png` });
+    await p.page.evaluate((sel) => { const e = document.querySelector(sel + ' details.px-est'); e.open = true; e.scrollIntoView({ block: 'start' }); }, hd);
+    await p.page.fill(hd + ' input[data-k="squares"]', '25'); await p.page.waitForTimeout(200);
+    o.estTotal = await p.page.evaluate((sel) => document.querySelector(sel + ' .px-etotal')?.innerText, hd);
+    o.hscrollAfter = await p.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await p.page.screenshot({ path: `${SH}/px-phone-${scheme}-estimate.png` });
+    await p.page.evaluate(() => document.querySelector('#supDir .dir-card[data-slug="abc-supply-missoula"]').scrollIntoView({ block: 'center' }));
+    await p.page.screenshot({ path: `${SH}/px-phone-${scheme}-badge.png` });
+    o.errors = errors(p.logs); save(`prices-phone-${scheme}`, o); console.log('prices phone', scheme, JSON.stringify(o));
+    await p.browser.close();
+  }
+}
+
 (async () => {
   if (want('tabs')) await tabs();
   if (want('suppliers')) await suppliers();
+  if (want('prices')) await prices();
   if (want('lab')) await lab('', 'lab');
   if (want('wasm')) await lab('/wasm', 'lab-wasm');
   if (want('phone')) { await phone('light'); await phone('dark'); }

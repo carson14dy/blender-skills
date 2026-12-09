@@ -22,3 +22,8 @@ Murdoch's: `node scripts/prices/murdochs.js prices/raw/murdochs_urls.json prices
 `verify_murdochs.js`; results in `raw/verify_*.json` and the `accuracy` block of `prices.json` / the end of `status.md`.
 Every product row has `fetched_at`; sampled rows carry a `verify` object. Home Depot bulk pricing (39+ bundles, about 10 percent
 off) is in `price.bulk` and `bulkPerSquare`.
+
+## Step 3 (studio lab)
+`python3 -I scripts/prices/build_site_prices.py` writes `handoffs/studio-lab/site/catalog/suppliers/missoula-prices.json`
+(the compact bundle the lab page reads: per store and basket line the cheapest, most-reviewed, cheapest-in-stock and cheapest
+named-brand rows, plus a status and badge for all 47 suppliers). Rebuild it after `build_prices.py`.

@@ -206,7 +206,8 @@ export function createStoreUI(ctx) {
   const REGIONS = [['missoula', 'Missoula, MT'], ['sioux-falls', 'Sioux Falls, SD']];
   let region = ['missoula', 'sioux-falls'].includes(ctx.params.get('region')) ? ctx.params.get('region') : 'missoula';
   if (!ctx.params.get('region')) { try { const r = localStorage.getItem('rls.region'); if (r === 'sioux-falls' || r === 'missoula') region = r; } catch (_) { /* storage blocked */ } }
-  const directory = createDirectory({ el, toast: (m) => ctx.toast(m), saveFile: ctx.saveFile, jobLocation: () => ctx.jobLocation?.() || null });
+  const directory = createDirectory({ el, toast: (m) => ctx.toast(m), saveFile: ctx.saveFile, jobLocation: () => ctx.jobLocation?.() || null,
+    roofQuantities: () => { try { return ctx.layers()?.quantities?.() || null; } catch (_) { return null; } } });
   directory.load();
   function setRegion(r) {
     if (r === region) return;
@@ -392,7 +393,7 @@ export function createStoreUI(ctx) {
     if (region === 'missoula') {
       const studioCard = SUPPLIERS.find((x) => x.id === 'studio');
       put(body, regionSwitch(), directory.node,
-        el('p', { class: 'hint' }, 'Prices not yet set for Missoula. The studio samples below draw on the roof without prices.'),
+        el('p', { class: 'hint' }, 'Missoula shelf prices (Home Depot, Murdoch\'s) are on their cards above. The studio samples below draw on the roof without prices.'),
         el('ul', { id: 'matGrid', class: 'mat-grid', role: 'list' }, studioCard ? el('li', {}, el('button', { type: 'button', class: 'mat-card sup', 'data-key': 'studio',
           onclick: () => forward('studio', { level: 3, supplier: 'studio', project: null, type: null }) },
         el('span', { class: 'mat-mono g-' + studioCard.glyph }, svg(ICONS[studioCard.glyph])), el('span', { class: 'mat-ct' }, el('b', {}, studioCard.name), el('small', {}, supplierSub(studioCard))))) : null),

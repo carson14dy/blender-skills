@@ -5,6 +5,7 @@
 
 const LS_KEY = 'rls.dir';
 import { createSatMap, MAP_CREDIT } from './supplier-map.js';
+import { supplierPriceInfo, badgeNode, pricePanel, estimateNode } from './supplier-prices.js';
 
 export const MODEL_LABEL = { distributor: 'Distributor', bigBox: 'Big box', lumberYard: 'Lumber yard', none: 'No delivery expected' };
 const CLASS_LABEL = { total: 'Total', semi: 'Semi' };
@@ -58,6 +59,8 @@ export function createDirectory(ctx) {
   const put = (parent, ...kids) => parent.append(...kids.flat().filter((k) => k != null && k !== false && k !== ''));
   let data = null;
   let unver = [];
+  let prices = null; // catalog/suppliers/missoula-prices.json (null when it did not load)
+  const estState = { squares: null, waste: 10, iceSqft: null, shingle: 'cheapest' }; // shared by every basket estimate
   let failed = false;
   const st = { mode: 'radius', radius: 30, centre: 'office', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: true, mapStyle: 'sat', mapTall: false };
   try { Object.assign(st, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (_) { /* storage blocked */ }
@@ -251,6 +254,10 @@ export function createDirectory(ctx) {
     put(inv, grid, el('p', { class: 'hint' }, `Checked ${s.checked} from public pages only; nobody was called. Open: ${s.open}. Sells roofing: ${s.sells}.`));
     const flags = s.own ? el('p', { class: 'dir-miss' }, el('b', {}, 'Owner override: '), `total, though its online pages do not show: ${(s.unconf || []).map((f) => FLAG_LABEL[f] || f).join(', ') || 'nothing missing'}.`) : s.miss?.length ? el('p', { class: 'dir-miss' }, el('b', {}, s.cls === 'total' ? '' : 'Not confirmed for a whole re-roof: '), s.cls === 'total' ? 'All seven re-roof items confirmed.' : s.miss.map((f) => FLAG_LABEL[f] || f).join(', ')) : el('p', { class: 'dir-miss' }, 'All seven re-roof items confirmed.');
     const lowNote = s.note ? el('p', { class: s.own ? 'dir-own' : 'dir-low' }, s.note) : null;
+    const pinfo = prices ? supplierPriceInfo(prices, s.id) : null;
+    const priceBlock = !pinfo ? null : pinfo.kind === 'public'
+      ? pricePanel(el, prices, pinfo, { estimate: (i) => estimateNode(el, prices, i, estState, () => { try { return ctx.roofQuantities?.() || null; } catch (_) { return null; } }) })
+      : badgeNode(el, pinfo);
     const place = s.inCity ? `${s.place} city limits` : s.cdp ? `${s.cdp} (unincorporated)` : `${s.city} area, outside city limits`;
     const root = el('li', { class: `dir-card ${s.cls}`, 'data-slug': s.id },
       el('div', { class: 'dir-top' }, logo(s),
@@ -262,7 +269,7 @@ export function createDirectory(ctx) {
         s.phone ? el('a', { href: `tel:${s.phone.replace(/[^\d+]/g, '')}` }, s.phone) : null,
         s.web ? el('a', { href: s.web, target: '_blank', rel: 'noopener noreferrer' }, 'Website') : null,
         s.hours ? el('span', { class: 'dir-dim' }, s.hours) : null),
-      flags, el('p', { class: 'dir-basis dir-dim' }, `Class basis: ${s.basis}${s.conf ? ` (${s.conf} confidence)` : ''}`), lowNote, delivery, pub,
+      priceBlock, flags, el('p', { class: 'dir-basis dir-dim' }, `Class basis: ${s.basis}${s.conf ? ` (${s.conf} confidence)` : ''}`), lowNote, delivery, pub,
       el('p', { class: 'dir-haul' }, el('b', {}, 'Self-haul: '), `${approx}${haul.miles.toFixed(0)} mi round trip, about ${usd(haul.cost)} at $${st.cfg.perMile.toFixed(2)} a mile, ${haul.hours.toFixed(1)} h driving`),
       inv);
     return root;
@@ -359,7 +366,7 @@ export function createDirectory(ctx) {
         catch (_) { ctx.toast('The GeoLibre file did not load.'); }
       } }, 'Save GeoLibre file'));
     put(node,
-      el('p', { class: 'dir-note' }, `Checked ${data.generated} from public pages. Prices are not set for Missoula yet; the materials list still uses the Sioux Falls snapshots.`),
+      el('p', { class: 'dir-note' }, `Checked ${data.generated} from public pages. ${prices ? `Public shelf prices are on the Home Depot and Murdoch's cards (as of ${prices.stores['homedepot-3102']?.asof}); every other supplier shows how to get a price. ` : 'Prices did not load. '}The priced materials list still uses the Sioux Falls snapshots.`),
       controls(), settingsBox(), el('div', { class: 'sf-line' }, headEl, mapBtn), styleSw, mapEl, geo, listEl, unverEl);
     renderList();
   }
@@ -370,9 +377,10 @@ export function createDirectory(ctx) {
       if (!r.ok) throw new Error(String(r.status));
       data = await r.json();
     } catch (_) { failed = true; }
+    try { const pr = await fetch('catalog/suppliers/missoula-prices.json'); if (pr.ok) prices = await pr.json(); } catch (_) { prices = null; }
     try { const u = await fetch('catalog/suppliers/unverified.json'); if (u.ok) unver = (await u.json()).suppliers; } catch (_) { unver = []; }
     if (data && !centres().some((c) => c.id === st.centre)) st.centre = data.defaultCentre || 'office';
     render();
   }
-  return { node, load, render, state: st, satStats: () => satCtl?.stats?.() || null, satReady: () => satCtl?.ready, view: () => (data ? view() : null), get data() { return data; } };
+  return { node, load, render, state: st, prices: () => prices, estimateState: estState, satStats: () => satCtl?.stats?.() || null, satReady: () => satCtl?.ready, view: () => (data ? view() : null), get data() { return data; } };
 }
