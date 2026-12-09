@@ -30,7 +30,7 @@ and stays plain).
   all three cases), and every mesh position is bit-identical to the original.
 - **Decision for the coordinator:** `claude/missoula-measure` itself (not the merge, not the shrink) changes the office:
   desk 29.147 -> 29.108 (still 29.1), field example 31.076 -> 30.985 (rounds to **31.0, not 31.1**); eaves 37.2 -> 38.3 m, ridge
-  27.4 -> 28.0 m, valley 8.16 -> 8.33 m, steepest-face chip 3.8/12 -> desk, 4.1/12 -> 5.2/12 field. This looks intended
+  27.4 -> 28.0 m, valley 8.16 -> 8.33 m, field-example pitch chip 4.1/12 -> 5.2/12 (desk chip unchanged, 3.8/12). This looks intended
   (outline regularisation and low-slope/steep rules), but the expected "31.1" in the task is no longer true. `numbers.js` keeps 31.1 +- 0.05
   and fails on that branch; change the target to 31.0 if the owner accepts it.
 
