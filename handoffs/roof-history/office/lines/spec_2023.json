@@ -1,0 +1,30 @@
+{
+ "epoch": "city-2023-04-15",
+ "crop_origin": [371, 379],
+ "about": "Rough end points (crop px of the 760-px analysis crop, same as the alt-sources trace_2023.json) of every roof edge read by eye on 4x zooms; fit_epoch.py replaces them with whole-edge sub-pixel line fits. Roof edge = outer edge of the roof covering (gutter/fascia line included). Outline edges are the 8 used in the plan area; diagnostic edges (rake halves, ridge) are fitted for the lean and plane checks only.",
+ "edges": [
+  {"name": "N_eave",   "p0": [226, 208], "p1": [523, 278], "half_width": 7},
+  {"name": "E_main",   "p0": [525, 292], "p1": [499, 432], "half_width": 7},
+  {"name": "G_north",  "p0": [503, 444], "p1": [566, 466], "half_width": 6},
+  {"name": "G_east",   "p0": [570, 478], "p1": [539, 614], "half_width": 7},
+  {"name": "G_south",  "p0": [368, 583], "p1": [528, 622], "half_width": 7},
+  {"name": "G_west",   "p0": [383, 466], "p1": [360, 572], "half_width": 7},
+  {"name": "S_main",   "p0": [184, 410], "p1": [378, 457], "half_width": 7},
+  {"name": "W_main",   "p0": [219, 215], "p1": [182, 398], "half_width": 7},
+  {"name": "E_up",     "p0": [526, 288], "p1": [517, 362], "half_width": 6, "trim": 0.04, "diagnostic": true},
+  {"name": "E_lo",     "p0": [513, 380], "p1": [499, 434], "half_width": 6, "trim": 0.04, "diagnostic": true},
+  {"name": "W_up",     "p0": [220, 214], "p1": [199, 292], "half_width": 7, "diagnostic": true},
+  {"name": "W_lo",     "p0": [196, 312], "p1": [182, 398], "half_width": 7, "diagnostic": true},
+  {"name": "Ridge",    "p0": [285, 322], "p1": [505, 370], "half_width": 6, "line": -1, "min_contrast": 8, "diagnostic": true}
+ ],
+ "vertices": [
+  {"name": "NW", "edges": ["W_main", "N_eave"]},
+  {"name": "NE", "edges": ["N_eave", "E_main"]},
+  {"name": "E3", "edges": ["E_main", "G_north"]},
+  {"name": "GNE", "edges": ["G_north", "G_east"]},
+  {"name": "GSE", "edges": ["G_east", "G_south"]},
+  {"name": "GSW", "edges": ["G_south", "G_west"]},
+  {"name": "J7", "edges": ["G_west", "S_main"]},
+  {"name": "SW", "edges": ["S_main", "W_main"]}
+ ]
+}

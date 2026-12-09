@@ -1,0 +1,1103 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::6514"
+  }
+ },
+ "name": "city-2023-04-15",
+ "metadata": {
+  "epoch": "city-2023-04-15",
+  "date": "2023-04-15",
+  "dateCertainty": "item snippet 'taken April 15, 2023' (City of Missoula item); time of day not stated",
+  "resolutionCm": 5.1,
+  "leaf": "leaf-off (bare deciduous trees, evergreens in leaf)",
+  "source": "City of Missoula 2023 aerial, tiles.arcgis.com/.../2023_City_of_Missoula_Aerial_Photo, level 21",
+  "credit": "Aerial: City of Missoula 2023. Heights: Montana State Library lidar 2019 (3-ft). Not a survey.",
+  "imageFrame": "City tile mosaic z21, ground 5.107 cm/px",
+  "georef": "local frame = state address point, aerial placed with the measure lane's Web Mercator datum shift; common georef sigma 0.5 m",
+  "mcSamples": 3000,
+  "uncertaintyModel": "fit se x2, edge definition 0.10 m per line, lean sigma_a [0.1, 0.1] with DSM heights +-0.4 m"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       254397.42106991046,
+       296643.06098163116
+      ],
+      [
+       254412.79178661577,
+       296638.4917559485
+      ],
+      [
+       254410.61977457683,
+       296630.0743442328
+      ],
+      [
+       254414.594267007,
+       296628.4410744616
+      ],
+      [
+       254412.2380805324,
+       296620.7215476022
+      ],
+      [
+       254403.26911816534,
+       296623.2680213161
+      ],
+      [
+       254405.10410451784,
+       296629.4903989325
+      ],
+      [
+       254394.29384182935,
+       296632.6832857018
+      ],
+      [
+       254397.42106991046,
+       296643.06098163116
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "roofOutline",
+    "epoch": "city-2023-04-15",
+    "valueLabel": "Draft",
+    "planAreaFt2": 2628.0,
+    "planAreaFt2Sd": 38.0,
+    "planAreaM2": 244.18,
+    "planAreaM2Sd": 3.53,
+    "perimeterFt": 246.1,
+    "perimeterFtSd": 1.8,
+    "leanAHat": [
+     0.0,
+     0.0
+    ],
+    "leanSigmaA": [
+     0.1,
+     0.1
+    ],
+    "leanApplied": false,
+    "note": "Draft: whole-edge sub-pixel line fits on the 2023 5 cm leaf-off aerial. No lean correction applied (lean not yet resolved); lean enters only as sigma."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254397.42106991046,
+     296643.06098163116
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "NW",
+    "localXY_m": [
+     -7.058,
+     8.303
+    ],
+    "lines": [
+     "W_up",
+     "N_eave"
+    ],
+    "sdEast_m": 0.539,
+    "sdNorth_m": 0.477,
+    "covLocal_m2": [
+     [
+      0.29008,
+      -0.02109
+     ],
+     [
+      -0.02109,
+      0.22735
+     ]
+    ],
+    "sdMajor_m": 0.545,
+    "sdMinor_m": 0.47,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254412.79178661577,
+     296638.4917559485
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "NE",
+    "localXY_m": [
+     8.552,
+     4.631
+    ],
+    "lines": [
+     "N_eave",
+     "E_up"
+    ],
+    "sdEast_m": 0.543,
+    "sdNorth_m": 0.476,
+    "covLocal_m2": [
+     [
+      0.29489,
+      -0.0192
+     ],
+     [
+      -0.0192,
+      0.2261
+     ]
+    ],
+    "sdMajor_m": 0.548,
+    "sdMinor_m": 0.47,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254410.61977457683,
+     296630.0743442328
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "E3",
+    "localXY_m": [
+     6.87,
+     -3.898
+    ],
+    "lines": [
+     "E_lo",
+     "G_north"
+    ],
+    "sdEast_m": 0.54,
+    "sdNorth_m": 0.489,
+    "covLocal_m2": [
+     [
+      0.29171,
+      -0.02508
+     ],
+     [
+      -0.02508,
+      0.23944
+     ]
+    ],
+    "sdMajor_m": 0.549,
+    "sdMinor_m": 0.479,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254414.594267007,
+     296628.4410744616
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "GNE",
+    "localXY_m": [
+     10.933,
+     -5.299
+    ],
+    "lines": [
+     "G_north",
+     "G_east"
+    ],
+    "sdEast_m": 0.388,
+    "sdNorth_m": 0.474,
+    "covLocal_m2": [
+     [
+      0.15028,
+      0.02031
+     ],
+     [
+      0.02031,
+      0.2246
+     ]
+    ],
+    "sdMajor_m": 0.479,
+    "sdMinor_m": 0.381,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254412.2380805324,
+     296620.7215476022
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "GSE",
+    "localXY_m": [
+     9.027,
+     -13.142
+    ],
+    "lines": [
+     "G_east",
+     "G_south"
+    ],
+    "sdEast_m": 0.381,
+    "sdNorth_m": 0.407,
+    "covLocal_m2": [
+     [
+      0.14493,
+      0.00267
+     ],
+     [
+      0.00267,
+      0.16583
+     ]
+    ],
+    "sdMajor_m": 0.408,
+    "sdMinor_m": 0.38,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254403.26911816534,
+     296623.2680213161
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "GSW",
+    "localXY_m": [
+     -0.074,
+     -11.119
+    ],
+    "lines": [
+     "G_south",
+     "G_west"
+    ],
+    "sdEast_m": 0.384,
+    "sdNorth_m": 0.406,
+    "covLocal_m2": [
+     [
+      0.14768,
+      0.0023
+     ],
+     [
+      0.0023,
+      0.16508
+     ]
+    ],
+    "sdMajor_m": 0.407,
+    "sdMinor_m": 0.384,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254405.10410451784,
+     296629.4903989325
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "J7",
+    "localXY_m": [
+     1.398,
+     -4.8
+    ],
+    "lines": [
+     "G_west",
+     "S_main"
+    ],
+    "sdEast_m": 0.383,
+    "sdNorth_m": 0.37,
+    "covLocal_m2": [
+     [
+      0.14685,
+      -0.00196
+     ],
+     [
+      -0.00196,
+      0.13711
+     ]
+    ],
+    "sdMajor_m": 0.384,
+    "sdMinor_m": 0.37,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254394.29384182935,
+     296632.6832857018
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "SW",
+    "localXY_m": [
+     -9.579,
+     -2.238
+    ],
+    "lines": [
+     "S_main",
+     "W_lo"
+    ],
+    "sdEast_m": 0.489,
+    "sdNorth_m": 0.378,
+    "covLocal_m2": [
+     [
+      0.23878,
+      -0.02493
+     ],
+     [
+      -0.02493,
+      0.1431
+     ]
+    ],
+    "sdMajor_m": 0.495,
+    "sdMinor_m": 0.37,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254397.42106991046,
+      296643.06098163116
+     ],
+     [
+      254412.79178661577,
+      296638.4917559485
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "NW",
+    "to": "NE",
+    "lengthFt": 52.6,
+    "lengthFtSd": 0.6,
+    "lengthM": 16.035,
+    "lengthMSd": 0.19,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254412.79178661577,
+      296638.4917559485
+     ],
+     [
+      254410.61977457683,
+      296630.0743442328
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "NE",
+    "to": "E3",
+    "lengthFt": 28.5,
+    "lengthFtSd": 0.5,
+    "lengthM": 8.693,
+    "lengthMSd": 0.156,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254410.61977457683,
+      296630.0743442328
+     ],
+     [
+      254414.594267007,
+      296628.4410744616
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "E3",
+    "to": "GNE",
+    "lengthFt": 14.1,
+    "lengthFtSd": 0.8,
+    "lengthM": 4.297,
+    "lengthMSd": 0.233,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254414.594267007,
+      296628.4410744616
+     ],
+     [
+      254412.2380805324,
+      296620.7215476022
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "GNE",
+    "to": "GSE",
+    "lengthFt": 26.5,
+    "lengthFtSd": 0.6,
+    "lengthM": 8.071,
+    "lengthMSd": 0.19,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254412.2380805324,
+      296620.7215476022
+     ],
+     [
+      254403.26911816534,
+      296623.2680213161
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "GSE",
+    "to": "GSW",
+    "lengthFt": 30.6,
+    "lengthFtSd": 0.5,
+    "lengthM": 9.323,
+    "lengthMSd": 0.154,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254403.26911816534,
+      296623.2680213161
+     ],
+     [
+      254405.10410451784,
+      296629.4903989325
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "GSW",
+    "to": "J7",
+    "lengthFt": 21.3,
+    "lengthFtSd": 0.6,
+    "lengthM": 6.487,
+    "lengthMSd": 0.169,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254405.10410451784,
+      296629.4903989325
+     ],
+     [
+      254394.29384182935,
+      296632.6832857018
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "J7",
+    "to": "SW",
+    "lengthFt": 37.0,
+    "lengthFtSd": 0.6,
+    "lengthM": 11.272,
+    "lengthMSd": 0.19,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254394.29384182935,
+      296632.6832857018
+     ],
+     [
+      254397.42106991046,
+      296643.06098163116
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "SW",
+    "to": "NW",
+    "lengthFt": 35.6,
+    "lengthFtSd": 0.6,
+    "lengthM": 10.839,
+    "lengthMSd": 0.186,
+    "valueLabel": "Draft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254397.69211445475,
+      296642.9804087004
+     ],
+     [
+      254412.62959487012,
+      296638.5399704009
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "N_eave",
+    "valueLabel": "Draft",
+    "lengthSpanM": 15.584,
+    "offsetSePx": 0.0204713655278255,
+    "angleSeDeg": 0.01513267755651189,
+    "rmsPx": 0.19203843099363763,
+    "inliers": 176,
+    "profiles": 180,
+    "coverage": 0.98,
+    "heightAboveGroundM": 4.64,
+    "localEnds_m": [
+     [
+      -6.783,
+      8.238
+     ],
+     [
+      8.387,
+      4.669
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254412.6421676402,
+      296637.6314048958
+     ],
+     [
+      254411.43164216707,
+      296630.46075248375
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "E_main",
+    "valueLabel": "Draft",
+    "lengthSpanM": 7.272,
+    "offsetSePx": 0.09423375859537121,
+    "angleSeDeg": 0.1731793134594327,
+    "rmsPx": 0.5494725132400744,
+    "inliers": 68,
+    "profiles": 84,
+    "coverage": 0.81,
+    "heightAboveGroundM": 5.45,
+    "localEnds_m": [
+     [
+      8.452,
+      3.763
+     ],
+     [
+      7.658,
+      -3.466
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254411.0425983937,
+      296629.9005898803
+     ],
+     [
+      254414.19479081794,
+      296628.6052343878
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_north",
+    "valueLabel": "Draft",
+    "lengthSpanM": 3.408,
+    "offsetSePx": 0.04832621158869434,
+    "angleSeDeg": 0.17762424570076435,
+    "rmsPx": 0.20503075154053008,
+    "inliers": 36,
+    "profiles": 40,
+    "coverage": 0.9,
+    "heightAboveGroundM": 4.71,
+    "localEnds_m": [
+     [
+      7.302,
+      -4.047
+     ],
+     [
+      10.524,
+      -5.158
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254414.46072989068,
+      296628.0035694647
+     ],
+     [
+      254412.3811090178,
+      296621.19014898274
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_east",
+    "valueLabel": "Draft",
+    "lengthSpanM": 7.124,
+    "offsetSePx": 0.031052146972578437,
+    "angleSeDeg": 0.050725765602568335,
+    "rmsPx": 0.18631288183547062,
+    "inliers": 72,
+    "profiles": 82,
+    "coverage": 0.88,
+    "heightAboveGroundM": 3.74,
+    "localEnds_m": [
+     [
+      10.825,
+      -5.743
+     ],
+     [
+      9.143,
+      -12.666
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254403.7327464593,
+      296623.1363876649
+     ],
+     [
+      254411.82347534265,
+      296620.83926258126
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_south",
+    "valueLabel": "Draft",
+    "lengthSpanM": 8.411,
+    "offsetSePx": 0.2922622587932655,
+    "angleSeDeg": 0.40707190310897434,
+    "rmsPx": 1.8134396253322733,
+    "inliers": 77,
+    "profiles": 97,
+    "coverage": 0.79,
+    "heightAboveGroundM": 3.87,
+    "localEnds_m": [
+     [
+      0.396,
+      -11.223
+     ],
+     [
+      8.606,
+      -13.048
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254405.00571693815,
+      296629.156769926
+     ],
+     [
+      254403.4388439199,
+      296623.8435556979
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_west",
+    "valueLabel": "Draft",
+    "lengthSpanM": 5.539,
+    "offsetSePx": 0.046108561298955464,
+    "angleSeDeg": 0.09684183683977558,
+    "rmsPx": 0.24830220161473895,
+    "inliers": 58,
+    "profiles": 64,
+    "coverage": 0.91,
+    "heightAboveGroundM": 3.68,
+    "localEnds_m": [
+     [
+      1.319,
+      -5.139
+     ],
+     [
+      0.062,
+      -10.534
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254394.86641757787,
+      296632.5141714458
+     ],
+     [
+      254404.6431680521,
+      296629.6265397447
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "S_main",
+    "valueLabel": "Draft",
+    "lengthSpanM": 10.194,
+    "offsetSePx": 0.030191653784928087,
+    "angleSeDeg": 0.0499365933966047,
+    "rmsPx": 0.1921385081390323,
+    "inliers": 81,
+    "profiles": 118,
+    "coverage": 0.69,
+    "heightAboveGroundM": 3.57,
+    "localEnds_m": [
+     [
+      -8.998,
+      -2.374
+     ],
+     [
+      0.93,
+      -4.691
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254397.28987409014,
+      296642.46251621906
+     ],
+     [
+      254394.51285632752,
+      296633.34087143943
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "W_main",
+    "valueLabel": "Draft",
+    "lengthSpanM": 9.535,
+    "offsetSePx": 0.23227537191875317,
+    "angleSeDeg": 0.28196724601905054,
+    "rmsPx": 1.5407405133895145,
+    "inliers": 88,
+    "profiles": 110,
+    "coverage": 0.8,
+    "heightAboveGroundM": 4.95,
+    "localEnds_m": [
+     [
+      -7.154,
+      7.698
+     ],
+     [
+      -9.399,
+      -1.569
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254412.68147514178,
+      296637.84719189664
+     ],
+     [
+      254412.0392673768,
+      296634.09468978364
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "E_up",
+    "valueLabel": "Draft",
+    "lengthSpanM": 3.807,
+    "offsetSePx": 0.03703521097730829,
+    "angleSeDeg": 0.10889910378577283,
+    "rmsPx": 0.17761463227751234,
+    "inliers": 46,
+    "profiles": 46,
+    "coverage": 1.0,
+    "heightAboveGroundM": 5.4,
+    "localEnds_m": [
+     [
+      8.479,
+      3.981
+     ],
+     [
+      8.055,
+      0.198
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254411.88457901514,
+      296633.1487219909
+     ],
+     [
+      254410.80064842443,
+      296630.5139968125
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "E_lo",
+    "valueLabel": "Draft",
+    "lengthSpanM": 2.849,
+    "offsetSePx": 0.09005997586489983,
+    "angleSeDeg": 0.35048941422570684,
+    "rmsPx": 0.3429381710533284,
+    "inliers": 29,
+    "profiles": 35,
+    "coverage": 0.83,
+    "heightAboveGroundM": 5.4,
+    "localEnds_m": [
+     [
+      7.955,
+      -0.756
+     ],
+     [
+      7.025,
+      -3.449
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254397.27240516164,
+      296642.53374090366
+     ],
+     [
+      254396.15284786673,
+      296638.563221951
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "W_up",
+    "valueLabel": "Draft",
+    "lengthSpanM": 4.125,
+    "offsetSePx": 0.425044725480018,
+    "angleSeDeg": 1.1966269225723767,
+    "rmsPx": 1.9477996282539076,
+    "inliers": 42,
+    "profiles": 48,
+    "coverage": 0.88,
+    "heightAboveGroundM": 5.3,
+    "localEnds_m": [
+     [
+      -7.176,
+      7.768
+     ],
+     [
+      -8.064,
+      3.739
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254395.83134978323,
+      296637.58121711755
+     ],
+     [
+      254394.4986127762,
+      296633.3356101669
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "W_lo",
+    "valueLabel": "Draft",
+    "lengthSpanM": 4.45,
+    "offsetSePx": 0.07333804829243566,
+    "angleSeDeg": 0.20646834974021414,
+    "rmsPx": 0.3478729076332786,
+    "inliers": 45,
+    "profiles": 52,
+    "coverage": 0.87,
+    "heightAboveGroundM": 4.8,
+    "localEnds_m": [
+     [
+      -8.328,
+      2.74
+     ],
+     [
+      -9.413,
+      -1.575
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254400.3080289102,
+      296636.80451981234
+     ],
+     [
+      254411.33346552978,
+      296633.5356772304
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "Ridge",
+    "valueLabel": "Draft",
+    "lengthSpanM": 11.5,
+    "offsetSePx": 0.06260021280394971,
+    "angleSeDeg": 0.06275146577885586,
+    "rmsPx": 0.4746896164634718,
+    "inliers": 115,
+    "profiles": 133,
+    "coverage": 0.86,
+    "heightAboveGroundM": 6.1,
+    "localEnds_m": [
+     [
+      -3.814,
+      2.224
+     ],
+     [
+      7.383,
+      -0.401
+     ]
+    ]
+   }
+  }
+ ]
+}
