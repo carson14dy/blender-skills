@@ -291,6 +291,15 @@ class OfficeStudy(unittest.TestCase):
         self.assertEqual(self.res["sioux"]["truth"]["valueLabel"], "Measured")
         self.assertIsNone(self.res["officeTruth"]["valueLabel"])        # no truth yet: unlabelled, not a number
 
+    def test_independent_2023_trace_is_compared_and_agrees_with_trace_v1(self):
+        o = self.res["office"]
+        self.assertIn("trace-alt-2023", o["desk"])
+        v = o["outlineVsAlt2023"]
+        self.assertEqual(v["trace-alt-2023"]["iou"], 1.0)
+        self.assertGreater(v["trace-v1"]["iou"], v["trace"]["iou"])          # the jog in the east wall matches the 2023 trace; the straight wall does not
+        self.assertAlmostEqual(v["trace-v1"]["planAreaFt2"] / v["trace-alt-2023"]["planAreaFt2"], 1.0, delta=0.03)
+        self.assertAlmostEqual(o["desk"]["trace-alt-2023"]["squares"], 26.6, delta=1.0)
+
     def test_office_truth_row_is_unknown_not_zero(self):
         t = self.res["officeTruth"]
         self.assertIsNone(t["slopedAreaFt2"])

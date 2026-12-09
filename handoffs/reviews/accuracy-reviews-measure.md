@@ -27,6 +27,8 @@ A third, flat plane appears at the ridge row on some placements (3-ft cells stra
 
 ### F2 (high, corrected 2026-12-09 after the owner's walkout facts): the footprint errs both ways, so the symmetric ± is not contradicted
 
+**Second update (same day).** The alt-sources lane's independent 2023 trace (5 cm/px) agrees with my first trace (two east edges) to 0.9% in plan area and contradicts the straight east wall, so the footprint-overshoot reading is back in play (desk 26.3 to 26.6 squares on the aerial traces, 30.2 only with the straight wall). Both outlines are carried in `validation.md`; the tilt of the range waits for the north-eave tape.
+
 **Correction.** The first version of this finding said the footprint only overshoots and recommended a lopsided range. That came from a trace with two separate east edges. With the owner's facts (a walkout; a large uncovered deck on the back; the east wall straight from the deck to the garage) the 0.4 to 1.6 m strip is the deck and its rail (not a fence), and the redone trace puts the east wall straight at the garage's east eave: 30.2 squares against the shipped 29.1 (+3.9%), inside both printed ranges. The footprint includes the deck (over by about 2 m along the north) and probably misses the east end of the house block under a tree (under). The recommendation is now: keep the range symmetric, and add two flags (non-roof cells in the outline; tree-height cells at an outline edge). The original text follows, kept for the record.
 
 ### (original F2) the area ± is symmetric but the evidence is one-sided

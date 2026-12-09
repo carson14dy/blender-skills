@@ -751,7 +751,7 @@ def walkout_checks(T, X, Y, Z, trace, aerial, footprint_ring_px=None):
     return out
 
 
-def run_office(cache_root, out_root, trace_json, owner_facts=None, extra_cache=None, log=None):
+def run_office(cache_root, out_root, trace_json, owner_facts=None, extra_cache=None, log=None, other_traces=None):
     """Offline: the desk estimate on the state footprint (as shipped and with the outline left raw), then on the aerial trace,
     and every comparison the study makes. cache_root is copied, so it is not changed. Returns a JSON-safe dict."""
     import shutil
@@ -771,7 +771,9 @@ def run_office(cache_root, out_root, trace_json, owner_facts=None, extra_cache=N
                 shutil.copy2(os.path.join(dp, f), os.path.join(work, rel))
     http = cityapi.Http(offline=True, log=log, min_interval=0)
     runs = {}
-    for name, kw in (("footprint", {}), ("footprint-raw", {"regularize": False}), ("trace", {"trace": trace_json})):
+    todo = [("footprint", {}), ("footprint-raw", {"regularize": False}), ("trace", {"trace": trace_json})]
+    todo += [("trace-" + k, {"trace": v}) for k, v in (other_traces or {}).items()]
+    for name, kw in todo:
         sub = os.path.join(work, "out-" + name)
         shutil.copytree(os.path.join(work, "_probe"), os.path.join(sub, "_probe"))
         shutil.copytree(os.path.join(work, "mt-83288"), os.path.join(sub, "mt-83288"))
@@ -782,6 +784,14 @@ def run_office(cache_root, out_root, trace_json, owner_facts=None, extra_cache=N
     ar = runs["trace"]["aerial"]
     T = Polygon(px_to_local(trace_json["outline"], ar)) if trace_json.get("coords") == "aerial-px" else None
     out["outline"] = compare_outlines(ctx["F"], T, ctx["X"], ctx["Y"], ctx["Z"])
+    outlines = {"footprint": ctx["F"], "trace": T}
+    for k, v in (other_traces or {}).items():
+        outlines["trace-" + k] = Polygon(px_to_local(v["outline"], ar)) if v.get("coords") == "aerial-px" else Polygon(v["outline"])
+    ref = outlines.get("trace-alt-2023")
+    if ref is not None:
+        out["outlineVsAlt2023"] = {k: {"planAreaFt2": round(P.area / M2_PER_FT2, 0), "iou": round(P.intersection(ref).area / P.union(ref).area, 3),
+                                       "onlyInItFt2": round(P.difference(ref).area / M2_PER_FT2, 0), "onlyInAltFt2": round(ref.difference(P).area / M2_PER_FT2, 0)}
+                                   for k, P in outlines.items()}
     uv = trace_json.get("outlineUv")
     if uv:
         a = ar
@@ -935,8 +945,10 @@ def run_study(sioux_run=None, office_field=None, out_dir="out/study", phases=4, 
     log("Missoula office: desk estimate on the footprint and on the aerial trace")
     trace = _load(_p("references", "study", "office-trace.json"))
     own = _load(_p("references", "office-example", "owner-facts.json"))
+    others = {"v1": _load(_p("references", "study", "office-trace-v1-two-east-edges.json")),
+              "alt-2023": _load(_p("references", "study", "office-trace-alt-2023.json"))}
     res["office"] = run_office(_p("tests", "fixtures", "mt", "cache"), os.path.join(out_dir, "work"), trace, own,
-                               extra_cache=[_p("tests", "fixtures", "study", "mt-trace-extra")], log=log)
+                               extra_cache=[_p("tests", "fixtures", "study", "mt-trace-extra")], log=log, other_traces=others)
     res["officeTruth"] = _load(_p("references", "study", "truth-missoula-office.json"))
     inp = _load(office_field) if office_field else dict(FIELD_TEMPLATE)
     shipped = _load(_p("references", "office-example", "roof.json"))
