@@ -322,11 +322,23 @@ def takeoff_markdown(doc):
     L.append("")
     L.append("## Lines")
     L.append("")
-    L.append("| Line | Feet | Pieces |")
-    L.append("|---|---|---|")
-    for t, v in s["edgeTotals"].items():
-        if v["count"]:
-            L.append("| %s | %.0f | %d |" % (EDGE_LABEL[t], v["lengthFt"], v["count"]))
+    if s.get("linesSource") == "wings":
+        L.append("Totals from the fitted wing model (a few rectangular roof sections, the numbers fitted to the lidar heights and the "
+                 "city outline; lines read off the exact geometry). Each line has its 1 sigma and the label **Inferred (desk)**; "
+                 "the city solid's own total is shown for comparison.")
+        L.append("")
+        L.append("| Line | Feet | +-1 sigma (ft) | City solid (ft) | Pieces |")
+        L.append("|---|---|---|---|---|")
+        for t, v in s["edgeTotals"].items():
+            if v["count"] or v.get("source") == "wings":
+                L.append("| %s | %.0f | %s | %s | %d |" % (EDGE_LABEL[t], v["lengthFt"], "%.1f" % v["sigmaFt"] if v.get("sigmaFt") is not None else "-",
+                                                         "%.0f" % v["citySolidFt"] if v.get("citySolidFt") is not None else "-", v["count"]))
+    else:
+        L.append("| Line | Feet | Pieces |")
+        L.append("|---|---|---|")
+        for t, v in s["edgeTotals"].items():
+            if v["count"]:
+                L.append("| %s | %.0f | %d |" % (EDGE_LABEL[t], v["lengthFt"], v["count"]))
     L.append("")
     L.append("## Planes")
     L.append("")

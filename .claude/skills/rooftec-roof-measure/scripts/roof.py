@@ -88,7 +88,9 @@ def _desk(a):
     for p_ in doc["planes"]:
         f = p_["pitchFit"]
         print("  plane %d: %.2f/12 (%.1f deg) faces %s, %.0f sq ft, %d cells, %s" % (p_["id"], p_["pitchIn12"], p_["pitchDeg"], p_["azimuthDeg"], p_["areaFt2"], f["cells"], f["rating"]))
-    print("Lines (ft): " + ", ".join("%s %.1f" % (t, v["lengthFt"]) for t, v in s["edgeTotals"].items() if v["count"]))
+    print("Lines (ft%s): " % (", from the wing model, +-1 sigma" if s.get("linesSource") == "wings" else "") + ", ".join(
+        "%s %.1f%s" % (t, v["lengthFt"], (" +-%.1f" % v["sigmaFt"]) if v.get("sigmaFt") is not None else "")
+        for t, v in s["edgeTotals"].items() if v["count"]))
     for f in doc["flags"]:
         print("FLAG %-11s %s: %s" % (f["severity"], f["code"], f["message"]))
     print("Wrote %s, %s, %s (%d requests)" % (paths["roof"], paths["glb"], paths["report"], http.requests_made))
@@ -109,6 +111,8 @@ def main(argv=None):
             p.add_argument("--lidar", action="store_true", help="cross-check each plane's pitch against USGS 3DEP lidar")
         if name in ("measure", "lidar"):
             p.add_argument("--json", action="store_true", help="print the summary as JSON instead of text")
+            p.add_argument("--wings", action="store_true", help="take the ridge / hip / valley / eave / rake / flashing totals from a fitted "
+                           "wing model (needs lidar and shapely; used only when its fit passes gate G3); area and pitches stay the city solid's")
     p = sub.add_parser("desk", help="Missoula desk estimate: aerial + 2019 surface raster + state footprint (no city 3D solid)")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--address", help='street address in the Missoula valley, e.g. "2238 42nd St, Missoula, MT"')
@@ -165,7 +169,8 @@ def main(argv=None):
                               "partTypes": sorted({esri.PART_NAMES.get(t, str(t)) for t, _, _ in shape["parts"]}),
                               "faces": [f.round(4).tolist() for f in faces]}))
             return 0
-        doc, paths = pipeline.run(http, a.out, with_lidar=(a.cmd == "lidar" or getattr(a, "lidar", False)), log=log, **sel)
+        doc, paths = pipeline.run(http, a.out, with_lidar=(a.cmd == "lidar" or getattr(a, "lidar", False)), log=log,
+                                  wings=getattr(a, "wings", False), **sel)
     except cityapi.LookupError_ as e:
         print("Could not measure: %s" % e, file=sys.stderr)
         return 2
@@ -188,7 +193,9 @@ def main(argv=None):
         if (uo.get("areaFt2") or 0) >= 5:
             print("Not counted: up to about %.0f sq ft more (%.1f%%) hidden under upper-roof overhangs along %.0f ft of roof-to-wall "
                   "joints, if that overhang is %.0f in (assumed)" % (uo["areaFt2"], uo["pct"], uo["jointFt"], uo["assumedOverhangIn"]))
-    print("Lines (ft): " + ", ".join("%s %.1f" % (t, v["lengthFt"]) for t, v in s["edgeTotals"].items() if v["count"]))
+    print("Lines (ft%s): " % (", from the wing model, +-1 sigma" if s.get("linesSource") == "wings" else "") + ", ".join(
+        "%s %.1f%s" % (t, v["lengthFt"], (" +-%.1f" % v["sigmaFt"]) if v.get("sigmaFt") is not None else "")
+        for t, v in s["edgeTotals"].items() if v["count"]))
     lid = doc["checks"].get("lidar")
     if lid:
         sm = lid["summary"]

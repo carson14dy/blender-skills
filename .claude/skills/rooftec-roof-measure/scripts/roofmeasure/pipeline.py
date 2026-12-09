@@ -270,9 +270,35 @@ def assess(model, footprint, solid_info=None, lookup=None, lidar=None, permits=N
     return checks, flags, site
 
 
+def wing_lines(model, footprint, pts, log=None):
+    """Ridge / hip / valley / eave / rake / wall-flashing totals from a fitted wing model (``wings.py``): the city
+    footprint is the outline, the city planes are the proposals, the lidar points give the heights. Returns a
+    ``wings.WingsResult`` (never raises; ``usable`` says whether the fit converged and passed gate G3)."""
+    try:
+        from . import wings
+    except ImportError as e:      # shapely missing: the solid's own lines stand
+        res = type("R", (), {})()
+        res.ok, res.usable, res.reason, res.model = False, False, "the wing model needs shapely 2.0+ (%s)" % e, None
+        res.summary = lambda: {"ok": False, "usable": False, "reason": res.reason}
+        return res
+    if pts is None or not len(pts.get("x_ft", [])):
+        r = wings.WingsResult(ok=False)
+        r.reason = "no lidar points for this house (run with --lidar)"
+        return r
+    res = wings.fit_city(model, footprint, pts)
+    (log or (lambda m: None))("wing model: %s, roof_z rms %s m, G3 %s" % (
+        ", ".join(w["type"] for w in res.wings) or "no wings", res.gates.get("G3", {}).get("rmsM"),
+        "passed" if res.usable else "not passed (%s)" % res.reason))
+    return res
+
+
 def run(http, out_root, oid=None, latlon=None, address=None, with_lidar=False, footprint=None, solid=None,
-        house_dir=None, log=None):
-    """Measure one house and write roof.json, roof.glb and takeoff.md. Returns (doc, paths)."""
+        house_dir=None, log=None, wings=False):
+    """Measure one house and write roof.json, roof.glb and takeoff.md. Returns (doc, paths).
+
+    ``wings=True`` replaces the line totals (ridge, hip, valley, eave, rake, step and head wall flashing) by those of
+    a fitted wing model when its fit converges and passes gate G3 (needs lidar points and shapely); the roof area,
+    pitches and planes stay the city solid's. Off by default until the accuracy study signs it off."""
     log = log or (lambda m: None)
     lookup, solid_info = {"by": "files"}, {}
     if footprint is None:
@@ -287,6 +313,7 @@ def run(http, out_root, oid=None, latlon=None, address=None, with_lidar=False, f
         raise cityapi.LookupError_("the city solid for footprint %s has no roof faces (walls only); nothing can be measured. "
                                    "Use a site capture for this building." % fid)
     lid = None
+    pts = None
     npz = os.path.join(house_dir, "raw", "lidar_points.npz")
     if with_lidar or os.path.exists(npz):   # points fetched once are reused on every later run
         from . import lidar as L
@@ -307,6 +334,16 @@ def run(http, out_root, oid=None, latlon=None, address=None, with_lidar=False, f
     checks["lookup"] = lookup
     doc = export.build_roof_json(model, footprint, solid, solid_info, address=address, lidar=lid, flags=flags,
                                  site_check=site, checks=checks)
+    wres = None
+    if wings:
+        wres = wing_lines(model, footprint, pts, log)
+        if getattr(wres, "ok", False):
+            from . import wings as _w
+            _w.apply_to_roof_json(doc, wres, spec_dir=os.path.join(house_dir, "wings"))
+        else:
+            doc["flags"].append({"code": "wings-not-used", "severity": "info",
+                                 "message": "the wing model was not used for the lines: %s" % wres.reason})
+            doc["summary"]["linesSource"] = "city-solid"
     problems = export.validate_roof_json(doc)
     if problems:
         raise RuntimeError("roof.json failed its own provenance check: %s" % "; ".join(problems[:5]))
