@@ -1,0 +1,19 @@
+{
+  "id": "sioux-falls-1601-s-discovery-ave",
+  "address": "1601 S Discovery Ave, Sioux Falls",
+  "valueLabel": "Measured",
+  "kind": "hand-fitted model",
+  "source": "Hand-fitted measured model in the Roof Studio Lab (2020 USGS lidar + city 3D solid and footprint + 36 inspection photos). One standard deviation (68%), not a tape: the model was fitted to the same lidar and the same city footprint the tools read, so it is not independent of them.",
+  "slopedAreaFt2": 2388,
+  "slopedAreaSigmaFt2": 38,
+  "predominantPitchIn12": 5.95,
+  "pitchSigmaIn12": 0.05,
+  "edgesFt": {"ridge": 66.1, "hip": 0.0, "valley": 28.4, "eave": 100.0, "rake": 150.5},
+  "edgesSigmaFt": {"ridge": 1.1, "hip": 0.0, "valley": 1.5, "eave": 1.1, "rake": 3.0},
+  "notes": [
+    "ridge is the model's ridge cap; the model has no hips.",
+    "the model counts 2.1 m2 (23 sq ft) of roof under the main and garage rake overhangs; the area visible from above is 2,366 sq ft.",
+    "garage pitch 5.9 +- 0.15 in 12."
+  ],
+  "dataFile": "handoffs/studio-lab/site/houses/1601-s-discovery-ave/detail.json"
+}

@@ -1,0 +1,132 @@
+{
+ "format": "rooftec-roof",
+ "version": 1,
+ "generator": "rooftec-roof-measure 0.1.0",
+ "createdOn": "2026-12-09",
+ "footprintId": 200151,
+ "solidId": 14026,
+ "units": {
+  "length": "m",
+  "area": "m2",
+  "angle": "deg",
+  "axes": "x east, y north, z up; z = 0 at the city ground elevation",
+  "note": "feet and squares are repeated in summary and in edges for reports"
+ },
+ "origin": {
+  "epsg": 32164,
+  "eastingFtUS": 2217547.071,
+  "northingFtUS": 15820550.529,
+  "elevationFtUS": 1503.09,
+  "lat": 43.531316,
+  "lon": -96.822898,
+  "gridConvergenceDeg": 1.5,
+  "verticalDatum": "NAVD88 (inferred, not documented by the city)"
+ },
+ "summary": {
+  "confidence": "estimate",
+  "siteCheckRequired": false,
+  "siteCheck": "Office estimate only. Confirm one eave length and one pitch on site before a contract.",
+  "planeCount": 5,
+  "planAreaM2": 195.2,
+  "planAreaFt2": 2101.1,
+  "slopedAreaM2": 218.13,
+  "slopedAreaFt2": 2347.9,
+  "squares": 23.48,
+  "areaRange": {
+   "plusMinusPct": 4.1,
+   "plusMinusFt2": 96.0,
+   "lowFt2": 2252.0,
+   "highFt2": 2444.0,
+   "outlinePct": 4.1,
+   "pitchPct": 0.3,
+   "outlineToleranceM": 0.1,
+   "openEdgePlanM": 79.3,
+   "underOverhang": {
+    "jointFt": 36.0,
+    "assumedOverhangIn": 12.0,
+    "areaFt2": 40.0,
+    "pct": 1.7,
+    "confidence": "assumed",
+    "note": "not included in any area: lower roof under the overhang of an upper roof along the roof-to-wall joints, if that overhang is as wide as assumed. Measure one such overhang on site"
+   },
+   "note": "likely range from the outline (known to about 4 in) and the pitch; not a guarantee, and it does not cover a changed roof, a roof part the model misses, or the strip in underOverhang"
+  },
+  "predominantPitchDeg": 26.55,
+  "predominantPitchIn12": 6.0,
+  "edgeTotals": {
+   "ridge": {
+    "lengthM": 13.737,
+    "lengthFt": 45.1,
+    "count": 3
+   },
+   "hip": {
+    "lengthM": 1.182,
+    "lengthFt": 3.9,
+    "count": 1
+   },
+   "valley": {
+    "lengthM": 0.0,
+    "lengthFt": 0.0,
+    "count": 0
+   },
+   "eave": {
+    "lengthM": 29.572,
+    "lengthFt": 97.0,
+    "count": 5
+   },
+   "rake": {
+    "lengthM": 49.445,
+    "lengthFt": 162.2,
+    "count": 10
+   },
+   "step_flashing": {
+    "lengthM": 12.047,
+    "lengthFt": 39.5,
+    "count": 4
+   },
+   "headwall": {
+    "lengthM": 4.33,
+    "lengthFt": 14.2,
+    "count": 1
+   },
+   "top": {
+    "lengthM": 5.433,
+    "lengthFt": 17.8,
+    "count": 2
+   }
+  },
+  "provenance": {
+   "source": "city-solid",
+   "tier": "A",
+   "capturedOn": "2023-06",
+   "confidence": "estimate",
+   "note": "waste factor not included"
+  }
+ },
+ "flags": [
+  {
+   "code": "regularize",
+   "severity": "info",
+   "message": "making the planes flat and giving them the lidar pitch moved a corner 1.4 ft (gap left 0.00 ft); the ridge, hip and valley lines that meet there can be off by about that much"
+  },
+  {
+   "code": "roof-step",
+   "severity": "review",
+   "message": "18 ft of plane tops end at a wall drop instead of a ridge; the model may hide a ridge or a real step"
+  },
+  {
+   "code": "eave-under-wall",
+   "severity": "review",
+   "message": "14.2 ft of eave runs under a wall; the model likely simplified a gable tie-in (expect valleys there on the real roof)"
+  }
+ ],
+ "attribution": [
+  "Contains data from the City of Sioux Falls, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: converted to roof planes and measurements. Not a survey.",
+  "Lidar: USGS 3DEP (public domain)."
+ ],
+ "license": {
+  "cityData": "CC BY 4.0; not for mapping products for resale",
+  "lidar": "public domain (USGS)"
+ },
+ "address": "1601 S Discovery Ave, Sioux Falls"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "missoula-office-2238-42nd-st",
+  "address": "2238 42nd St, Missoula",
+  "valueLabel": "Draft",
+  "kind": "awaiting field confirm",
+  "source": "awaiting field confirm: no tape or pitch gauge reading exists yet. Fill in `faces` and `tapes` from references/office-field-sheet.md, then run `roof.py study --office-field references/study/office-field-input.json`.",
+  "slopedAreaFt2": null,
+  "predominantPitchIn12": null,
+  "edgesFt": {}
+}

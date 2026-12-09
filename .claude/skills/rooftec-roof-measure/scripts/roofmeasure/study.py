@@ -6,6 +6,10 @@ Truth file (JSON, any subset of the keys):
      "edgesFt": {"ridge": 79, "hip": 0, "valley": 29, "eave": 135, "rake": 190}}
 
 Targets are the plan's: area within 2 %, pitch within 1 degree, each line total within 3 % or 2 ft.
+
+The second half of this file is the studio-jobs study (two roofs, see references/validation.md): `score` applies the
+Stage 1 rule adapted for 2 roofs (and the desk method's own label), `desk_from_points` runs the Missoula desk method on
+lidar points of any roof, and `run_study` ties the Sioux Falls and Missoula comparisons together.
 """
 import math
 
@@ -47,4 +51,862 @@ def markdown(doc, truth, rows, passed):
     for r in rows:
         L.append("| %s | %s | %s | %s | %s | %s |" % (r["what"], r["measured"], r["truth"], r["diff"], r["limit"], "yes" if r["ok"] else "NO"))
     L.append("")
+    return "\n".join(L)
+
+
+# ======================================================================================================================
+# Studio jobs study (2 roofs). Pass rule: references/validation.md, "Pass rule for the accuracy study".
+# ======================================================================================================================
+import json
+import os
+import warnings
+
+STAGE1_AREA_PCT = 3.0         # no roof more than 3 % off on area
+STAGE1_PITCH_IN12 = 0.25      # main pitch within 1/4 in 12
+STAGE1_EDGE_PCT = 3.0         # each line total within 3 % or 2 ft
+STAGE1_EDGE_FT = 2.0
+DESK_AREA_PCT = 10.0          # the desk label: "area within about 5 to 10%"
+DESK_PITCH_IN12 = 1.0         # ... "pitch within about one step in twelve"
+EDGE_TYPES = ("ridge", "hip", "valley", "eave", "rake")
+LABELS = ("Draft", "Inferred", "Measured", "Illustrative")
+
+
+def _edge_ft(summary, k):
+    return float(summary["edgeTotals"][k]["lengthFt"])
+
+
+def score(summary, truth, mode="stage1"):
+    """Score one measured summary (a roof.json `summary` or `summarize`) against a truth dict.
+
+    mode "stage1": the Stage 1 limits (area 3 %, pitch 1/4 in 12, each line 3 % or 2 ft).
+    mode "desk": the desk method's own label (area 10 %, pitch 1 in 12); line limits are shown as reference only.
+    Returns dict(rows, rules, pass_) where rules maps a short rule name to True/False and pass_ is all of them.
+    Unknown truth is skipped, never read as 0: a truth key that is absent or None yields no row.
+    """
+    mode_desk = mode == "desk"
+    rows = []
+    rules = {}
+    ar = summary.get("areaRange") or {}
+    ta = truth.get("slopedAreaFt2")
+    if ta:
+        ta = float(ta)
+        m = float(summary["slopedAreaFt2"])
+        d = 100.0 * (m - ta) / ta
+        lo, hi = ar.get("lowFt2"), ar.get("highFt2")
+        inside = (lo is not None and hi is not None and lo <= ta <= hi)
+        sig = float(truth.get("slopedAreaSigmaFt2") or 0.0)
+        half = (hi - lo) / 2.0 if (lo is not None and hi is not None) else None
+        overlap = half is not None and abs(m - ta) <= half + sig
+        lim = DESK_AREA_PCT if mode_desk else STAGE1_AREA_PCT
+        rows.append({"what": "Sloped area (sq ft)", "measured": m, "truth": ta, "diff": "%+.1f%%" % d, "errPct": round(d, 2),
+                     "limit": "%g%%" % lim, "ok": abs(d) <= lim})
+        rows.append({"what": "Truth inside the printed range", "measured": "%s to %s" % (lo, hi), "truth": ta,
+                     "diff": "printed +-%s%%" % ar.get("plusMinusPct"), "limit": "inside", "ok": bool(inside),
+                     "note": "ranges overlap (truth +-1 sigma): %s" % ("yes" if overlap else "no")})
+        rules["areaInsideRange"] = bool(inside)
+        rules["areaWithinLimit"] = abs(d) <= lim
+        rules["rangesOverlap"] = bool(overlap)
+    tp = truth.get("predominantPitchIn12")
+    if tp is not None:
+        tp = float(tp)
+        m = float(summary["predominantPitchIn12"])
+        d = m - tp
+        lim = DESK_PITCH_IN12 if mode_desk else STAGE1_PITCH_IN12
+        rows.append({"what": "Predominant pitch (x/12)", "measured": m, "truth": tp, "diff": "%+.2f in 12" % d, "errIn12": round(d, 3),
+                     "limit": "%g in 12" % lim, "ok": abs(d) <= lim})
+        rules["pitchWithinLimit"] = abs(d) <= lim
+    line_ok = {}
+    for k, t in (truth.get("edgesFt") or {}).items():
+        if t is None or k not in summary["edgeTotals"]:
+            continue
+        t = float(t)
+        m = _edge_ft(summary, k)
+        d = m - t
+        lim = max(STAGE1_EDGE_FT, STAGE1_EDGE_PCT / 100.0 * t)
+        rows.append({"what": "%s (ft)" % k.capitalize(), "measured": m, "truth": t, "diff": "%+.1f ft" % d,
+                     "errFt": round(d, 2), "errPct": None if t == 0 else round(100.0 * d / t, 1),
+                     "limit": "%.1f ft" % lim, "ok": abs(d) <= lim, "reference": mode_desk})
+        line_ok[k] = abs(d) <= lim
+    te = truth.get("edgesFt") or {}
+    if te.get("ridge") is not None and te.get("hip") is not None and "ridge" in summary["edgeTotals"] and "hip" in summary["edgeTotals"]:
+        t = float(te["ridge"]) + float(te["hip"])
+        m = _edge_ft(summary, "ridge") + _edge_ft(summary, "hip")
+        lim = max(STAGE1_EDGE_FT, STAGE1_EDGE_PCT / 100.0 * t)
+        rows.append({"what": "Ridge + hip, the cap run (ft)", "measured": round(m, 1), "truth": t, "diff": "%+.1f ft" % (m - t),
+                     "errFt": round(m - t, 2), "errPct": round(100.0 * (m - t) / t, 1), "limit": "%.1f ft" % lim,
+                     "ok": abs(m - t) <= lim, "diagnostic": True})
+    rules["lines"] = line_ok
+    rules["allLines"] = bool(line_ok) and all(line_ok.values())
+    core = [rules.get("areaInsideRange"), rules.get("areaWithinLimit"), rules.get("pitchWithinLimit")]
+    core = [c for c in core if c is not None]
+    ok = bool(core) and all(core)
+    if not mode_desk:
+        ok = ok and rules["allLines"]
+    return {"mode": mode, "rows": rows, "rules": rules, "pass": ok}
+
+
+def scorecard_markdown(title, sc, truth):
+    L = ["### %s" % title, "",
+         "Truth: %s. Result against the %s rule: **%s**." % (truth.get("source", "not stated"),
+                                                             "Stage 1" if sc["mode"] == "stage1" else "desk-label", "PASS" if sc["pass"] else "FAIL"), "",
+         "| What | Measured | Truth | Difference | Limit | OK |", "|---|---|---|---|---|---|"]
+    for r in sc["rows"]:
+        ok = "yes" if r["ok"] else "NO"
+        if r.get("reference"):
+            ok += " (reference only)"
+        if r.get("diagnostic"):
+            ok += " (diagnostic, not scored)"
+        L.append("| %s | %s | %s | %s | %s | %s |" % (r["what"], r["measured"], r["truth"], r["diff"], r["limit"], ok))
+    L.append("")
+    return "\n".join(L)
+
+
+# ------------------------------------------------------------------ the Missoula desk method on any lidar points
+
+def summarize(model, fits, outline_area_m2=None):
+    """The numbers the study compares, from a `planes.build_model` model and its per-plane fits, the way mt_export
+    builds roof.json's summary (same area range, same predominant pitch rule, same line totals)."""
+    from . import mt_export
+    from .units import m2_to_ft2, m_to_ft
+    sloped = model.sloped_area
+    order = sorted(model.planes, key=lambda p: p["pitchDeg"])
+    acc, pred = 0.0, None
+    for p in order:
+        acc += p["areaM2"]
+        if acc >= sloped / 2:
+            pred = p["pitchDeg"]
+            break
+    tot = model.totals()
+    ar = mt_export.area_range_desk(model, fits)
+    out = {"slopedAreaFt2": round(m2_to_ft2(sloped), 1), "squares": round(m2_to_ft2(sloped) / 100.0, 2),
+           "planAreaFt2": round(m2_to_ft2(model.plan_area), 1),
+           "predominantPitchIn12": round(12 * math.tan(math.radians(pred or 0.0)), 2),
+           "edgeTotals": {t: {"lengthFt": round(m_to_ft(v["lengthM"]), 1), "count": v["count"]} for t, v in tot.items()},
+           "areaRange": ar, "planeCount": len(model.planes),
+           "planes": [{"pitchIn12": round(p["pitchIn12"], 2), "azimuthDeg": None if p["azimuthGridDeg"] is None else round(p["azimuthGridDeg"] % 360, 1),
+                       "areaFt2": round(m2_to_ft2(p["areaM2"]), 1), "cells": f.get("cells")} for p, f in zip(model.planes, fits)]}
+    if outline_area_m2:
+        out["outlineAreaFt2"] = round(m2_to_ft2(outline_area_m2), 1)
+    return out
+
+
+def rasterize(x, y, z, x0, y0, nx, ny, cell, stat="max"):
+    """Bin points into a north-up grid of nx x ny cells, upper-left corner (x0, y0), cell size `cell`. stat: "max" (highest
+    point per cell, a first-return DSM) or "mean". Empty cells are NaN. Returns (grid, counts)."""
+    import numpy as np
+    ix = np.floor((np.asarray(x) - x0) / cell).astype(int)
+    iy = np.floor((y0 - np.asarray(y)) / cell).astype(int)
+    ok = (ix >= 0) & (ix < nx) & (iy >= 0) & (iy < ny)
+    ix, iy, zz = ix[ok], iy[ok], np.asarray(z)[ok]
+    cnt = np.zeros((ny, nx), int)
+    np.add.at(cnt, (iy, ix), 1)
+    if stat == "max":
+        g = np.full((ny, nx), -np.inf)
+        np.maximum.at(g, (iy, ix), zz)
+        g[~np.isfinite(g)] = np.nan
+    elif stat == "mean":
+        s = np.zeros((ny, nx))
+        np.add.at(s, (iy, ix), zz)
+        g = np.where(cnt > 0, s / np.maximum(cnt, 1), np.nan)
+    else:
+        raise ValueError("stat must be max or mean")
+    return g, cnt
+
+
+def fill_voids(g, passes=2):
+    """Fill empty cells with the mean of the filled cells among their 8 neighbours, up to `passes` times: what a published
+    surface raster does with the few cells no pulse reached."""
+    import numpy as np
+    g = g.copy()
+    for _ in range(passes):
+        bad = np.isnan(g)
+        if not bad.any():
+            break
+        pad = np.pad(g, 1, constant_values=np.nan)
+        stack = np.stack([pad[dy:dy + g.shape[0], dx:dx + g.shape[1]] for dy in range(3) for dx in range(3) if (dy, dx) != (1, 1)])
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            m = np.nanmean(stack, axis=0)
+        g = np.where(bad & ~np.isnan(m), m, g)
+    return g
+
+
+def desk_from_points(ring_m, x_m, y_m, z_m, cls=None, cell=0.9144, phase=(0.0, 0.0), stat="max", thin=1.0, seed=0,
+                     regularize=True, margin_m=8.0, fill=True):
+    """Run the Missoula desk method on a roof for which only lidar points and an outline exist.
+
+    ring_m: outline as Nx2 metres in a grid whose cell edges lie at multiples of `cell` plus `phase` (as the Montana
+    raster's do). x_m, y_m, z_m: the points (all classes: a DSM includes trees and roofs). The points are binned into
+    3-ft cells (`stat`), ground is the median of class 2 points 0.5 to 3.5 m outside the outline, the cells whose centres
+    lie 0.6 m inside the outline feed `mt_desk.estimate` exactly as `mt_pipeline.run` does, including the tree-notch fill
+    and the outline squaring. Cells no point reached are filled from their neighbours (`fill`), as a published DSM does. `thin` keeps that share of the points at random (a coarser flight).
+    Returns dict(summary, info). Raises ValueError when the roof cannot be fitted.
+    """
+    import numpy as np
+    import shapely
+    import shapely.affinity
+    from shapely.geometry import Polygon
+    from . import mt_desk, mt_pipeline, planes as PL
+    x_m, y_m, z_m = (np.asarray(a, float) for a in (x_m, y_m, z_m))
+    if thin < 1.0:
+        keep = np.random.default_rng(seed).random(len(x_m)) < thin
+        x_m, y_m, z_m = x_m[keep], y_m[keep], z_m[keep]
+        cls = None if cls is None else np.asarray(cls)[keep]
+    F0 = Polygon(ring_m).buffer(0)
+    c0 = np.array(F0.centroid.coords[0])
+    ex = np.array(F0.exterior.coords)
+    gx0 = math.floor((ex[:, 0].min() - margin_m - phase[0]) / cell) * cell + phase[0]
+    gy1 = math.ceil((ex[:, 1].max() + margin_m - phase[1]) / cell) * cell + phase[1]
+    nx = int(math.ceil((ex[:, 0].max() + margin_m - gx0) / cell)) + 1
+    ny = int(math.ceil((gy1 - (ex[:, 1].min() - margin_m)) / cell)) + 1
+    dsm, cnt = rasterize(x_m, y_m, z_m, gx0, gy1, nx, ny, cell, stat)
+    n_empty = int((np.isnan(dsm)).sum())
+    if fill:
+        dsm = fill_voids(dsm)
+    cx = gx0 + (np.arange(nx) + 0.5) * cell
+    cy = gy1 - (np.arange(ny) + 0.5) * cell
+    GX, GY = np.meshgrid(cx, cy)
+    X, Y = GX - c0[0], GY - c0[1]                  # local frame: metres from the outline centroid
+    F = shapely.affinity.translate(F0, -c0[0], -c0[1])
+    ring_band = shapely.contains_xy(F.buffer(3.5), x_m - c0[0], y_m - c0[1]) & ~shapely.contains_xy(F.buffer(0.5), x_m - c0[0], y_m - c0[1])
+    if cls is not None and (ring_band & (np.asarray(cls) == 2)).sum() >= 5:
+        ground = float(np.median(z_m[ring_band & (np.asarray(cls) == 2)]))
+    elif ring_band.sum() >= 5:
+        ground = float(np.percentile(z_m[ring_band], 10))
+    else:
+        raise ValueError("no ground points around the outline")
+    Z = dsm - ground
+    inner = shapely.contains_xy(F.buffer(-mt_desk.ERODE_M), X, Y) & np.isfinite(Z)
+    P = np.column_stack([X[inner], Y[inner], Z[inner]])
+    voids = int((shapely.contains_xy(F.buffer(-mt_desk.ERODE_M), X, Y) & ~np.isfinite(Z)).sum())
+    if len(P) < mt_desk.MIN_PLANE_CELLS:
+        raise ValueError("only %d raster cells fall inside the outline" % len(P))
+    res = mt_desk.estimate(F, P)
+    F2, filled = mt_desk.canopy_fill(F, res["planes"], X, Y, Z)
+    if filled:
+        F = F2
+        res = mt_desk.estimate(F, P)
+    model = PL.build_model(res["faces"] + res["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
+    reg = {"applied": False, "turnedDeg": 0.0}
+    if regularize:
+        axis = mt_desk.roof_axis_deg(res["stats"])
+        F_reg, reg = mt_desk.regularize_outline(F, axis)
+        if reg["applied"] or reg["turnedDeg"]:
+            inner = shapely.contains_xy(F_reg.buffer(-mt_desk.ERODE_M), X, Y) & np.isfinite(Z)
+            P = np.column_stack([X[inner], Y[inner], Z[inner]])
+            res = mt_desk.estimate(F_reg, P)
+            model = PL.build_model(res["faces"] + res["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
+            F = F_reg
+    mt_pipeline._drop_step_artifacts(model)
+    fits = mt_pipeline._fits_for(model, res)
+    summ = summarize(model, fits, F.area)
+    summ["inputs"] = {"cell": cell, "phase": list(phase), "stat": stat, "thin": thin, "pointsPerM2OverRoof": round(
+        float(shapely.contains_xy(F, x_m - c0[0], y_m - c0[1]).sum()) / max(F.area, 1e-9), 2),
+        "cells": int(len(P)), "voidCells": voids, "emptyCellsFilled": n_empty if fill else 0, "groundM": round(ground, 2), "canopyFilled": len(filled),
+        "regularised": bool(reg.get("applied")), "turnedDeg": reg.get("turnedDeg", 0.0)}
+    return summ
+
+
+def _median(v):
+    v = sorted(v)
+    n = len(v)
+    return v[n // 2] if n % 2 else 0.5 * (v[n // 2 - 1] + v[n // 2])
+
+
+def sweep(ring_m, x_m, y_m, z_m, cls=None, phases=4, stat="max", thin=1.0, seeds=(0,), regularize=True, cell=0.9144):
+    """`desk_from_points` over a phases x phases grid of raster offsets (and random thinning seeds when thin < 1).
+    The Montana raster is one fixed grid, so the real office run is one draw from this spread. Returns the list of
+    summaries; runs that cannot be fitted are counted in the second return value."""
+    out, failed = [], 0
+    for sd in (seeds if thin < 1.0 else (0,)):
+        for i in range(phases):
+            for j in range(phases):
+                ph = (cell * i / phases, cell * j / phases)
+                try:
+                    out.append(desk_from_points(ring_m, x_m, y_m, z_m, cls, cell=cell, phase=ph, stat=stat, thin=thin, seed=sd,
+                                                regularize=regularize))
+                except ValueError:
+                    failed += 1
+    return out, failed
+
+
+def aggregate(runs):
+    """Median and spread of the study numbers over a list of `summarize` dicts. The median summary can be scored like
+    a single run (`score`); `spread` gives min and max for each value."""
+    if not runs:
+        return None
+    med = {"slopedAreaFt2": round(_median([r["slopedAreaFt2"] for r in runs]), 1),
+           "predominantPitchIn12": round(_median([r["predominantPitchIn12"] for r in runs]), 2),
+           "edgeTotals": {}, "runs": len(runs)}
+    spread = {"slopedAreaFt2": [min(r["slopedAreaFt2"] for r in runs), max(r["slopedAreaFt2"] for r in runs)],
+              "predominantPitchIn12": [min(r["predominantPitchIn12"] for r in runs), max(r["predominantPitchIn12"] for r in runs)],
+              "edgeTotals": {}}
+    types = sorted({t for r in runs for t in r["edgeTotals"]})
+    for t in types:
+        vals = [r["edgeTotals"].get(t, {"lengthFt": 0.0})["lengthFt"] for r in runs]
+        med["edgeTotals"][t] = {"lengthFt": round(_median(vals), 1)}
+        spread["edgeTotals"][t] = [min(vals), max(vals)]
+    ar = [r["areaRange"] for r in runs if r.get("areaRange")]
+    if ar:
+        pm = _median([a["plusMinusPct"] for a in ar])
+        med["areaRange"] = {"plusMinusPct": round(pm, 1), "lowFt2": round(med["slopedAreaFt2"] * (1 - pm / 100)),
+                            "highFt2": round(med["slopedAreaFt2"] * (1 + pm / 100))}
+    return {"median": med, "spread": spread}
+
+
+def share_passing(runs, truth, mode="desk"):
+    """Share of runs for which each core check passes, plus how many runs pass everything."""
+    n = len(runs)
+    keys = {}
+    full = 0
+    for r in runs:
+        sc = score(r, truth, mode)
+        for k in ("areaInsideRange", "areaWithinLimit", "pitchWithinLimit"):
+            if k in sc["rules"]:
+                keys[k] = keys.get(k, 0) + (1 if sc["rules"][k] else 0)
+        for k, v in sc["rules"].get("lines", {}).items():
+            keys["line:" + k] = keys.get("line:" + k, 0) + (1 if v else 0)
+        full += 1 if sc["pass"] else 0
+    return {"runs": n, "passing": {k: v for k, v in keys.items()}, "passAll": full}
+
+
+# ------------------------------------------------------------------ Sioux Falls: three comparisons against the model
+
+def load_sioux_inputs(run_dir):
+    """From a `roof.py measure --lidar` run folder: the city footprint ring (metres) and the lidar points (metres)."""
+    import numpy as np
+    from . import lidar as L
+    from .units import FT_US
+    raw = os.path.join(run_dir, "raw")
+    with open(os.path.join(raw, "footprint.json"), encoding="utf-8") as f:
+        fp = json.load(f)["features"][0]
+    ring = np.array(fp["geometry"]["rings"][0]) * FT_US
+    pts = L.load_points(os.path.join(raw, "lidar_points.npz"))
+    return {"ring_m": ring, "x_m": pts["x_ft"] * FT_US, "y_m": pts["y_ft"] * FT_US, "z_m": pts["z_m"], "cls": pts["cls"],
+            "footprintFt2": float(fp["attributes"].get("Shape.STArea()") or 0.0), "footprintId": fp["attributes"].get("OBJECTID")}
+
+
+def _brief(r):
+    return {"slopedAreaFt2": r["slopedAreaFt2"], "predominantPitchIn12": r["predominantPitchIn12"],
+            "edges": {k: r["edgeTotals"][k]["lengthFt"] for k in EDGE_TYPES if k in r["edgeTotals"]},
+            "planes": r["planeCount"], "rangePct": (r.get("areaRange") or {}).get("plusMinusPct")}
+
+
+def run_sioux_falls(run_dir, truth, phases=4, seeds=(0, 1, 2)):
+    """(a) the skill's own roof.json, (b) the desk method on the 2020 lidar binned to a 3-ft DSM, (c) the same on half the points.
+    Every desk run is repeated over phases x phases raster offsets: the Montana raster is one fixed grid, so one office run is
+    one draw from that spread. Returns a plain dict (JSON-safe)."""
+    doc = None
+    p = os.path.join(run_dir, "roof.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            doc = json.load(f)
+    inp = load_sioux_inputs(run_dir)
+    args = (inp["ring_m"], inp["x_m"], inp["y_m"], inp["z_m"], inp["cls"])
+    out = {"truth": {k: truth.get(k) for k in ("id", "valueLabel", "source", "slopedAreaFt2", "slopedAreaSigmaFt2", "predominantPitchIn12", "edgesFt")},
+           "footprintFt2": round(inp["footprintFt2"], 1), "footprintId": inp["footprintId"]}
+    if doc:
+        s = doc["summary"]
+        out["a"] = {"label": "Inferred", "what": "Sioux Falls skill: city 3D solid + lidar pitch (roof.py measure --lidar)",
+                    "summary": _brief(s) | {"range": [s["areaRange"]["lowFt2"], s["areaRange"]["highFt2"]],
+                                              "extraEdges": {k: s["edgeTotals"][k]["lengthFt"] for k in s["edgeTotals"] if k not in EDGE_TYPES}},
+                    "stage1": score(s, truth, "stage1")}
+    variants = {"b": ("Draft", "desk method, 3-ft DSM from the lidar (highest point per cell), city footprint",
+                      dict(stat="max")),
+                "b-mean": ("Draft", "as b, cell value = mean of its points", dict(stat="mean")),
+                "b-raw": ("Draft", "as b, outline not squared", dict(stat="max", regularize=False)),
+                "c": ("Draft", "as b on a random half of the points (about 2.5 per m2), 3 draws",
+                      dict(stat="max", thin=0.5, seeds=seeds))}
+    for key, (label, what, kw) in variants.items():
+        runs, failed = sweep(*args, phases=phases, **kw)
+        ag = aggregate(runs)
+        out[key] = {"label": label, "what": what, "runs": len(runs), "failed": failed,
+                    "density": runs[0]["inputs"]["pointsPerM2OverRoof"] if runs else None,
+                    "median": ag["median"], "spread": ag["spread"],
+                    "desk": score(ag["median"], truth, "desk"), "stage1": score(ag["median"], truth, "stage1"),
+                    "share": share_passing(runs, truth, "desk"),
+                    "areaErrPct": sorted(round(100.0 * (r["slopedAreaFt2"] - truth["slopedAreaFt2"]) / truth["slopedAreaFt2"], 1) for r in runs),
+                    "perRun": [_brief(r) for r in runs]}
+    return out
+
+
+# ======================================================================================================================
+# Rooftec office, Missoula: aerial trace, outline comparison, owner facts against the surface raster
+# ======================================================================================================================
+M2_PER_FT2 = 0.09290304
+
+
+def _gauss_blur(a, sigma):
+    import numpy as np
+    r = max(1, int(3 * sigma))
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+    k /= k.sum()
+    p = np.pad(a, r, mode="edge")
+    p = np.apply_along_axis(lambda m: np.convolve(m, k, mode="valid"), 1, p)
+    return np.apply_along_axis(lambda m: np.convolve(m, k, mode="valid"), 0, p)[:a.shape[0], :a.shape[1]]
+
+
+def _bilinear(a, x, y):
+    import numpy as np
+    x0 = np.clip(np.floor(x).astype(int), 0, a.shape[1] - 2)
+    y0 = np.clip(np.floor(y).astype(int), 0, a.shape[0] - 2)
+    fx, fy = x - x0, y - y0
+    return a[y0, x0] * (1 - fx) * (1 - fy) + a[y0, x0 + 1] * fx * (1 - fy) + a[y0 + 1, x0] * (1 - fx) * fy + a[y0 + 1, x0 + 1] * fx * fy
+
+
+def axes_px(axis_deg):
+    """Unit vectors (u, v) in image pixels (x right, y down) for a roof whose ridge descends to the right by axis_deg."""
+    import numpy as np
+    t = math.radians(axis_deg)
+    return np.array([math.cos(t), math.sin(t)]), np.array([-math.sin(t), math.cos(t)])
+
+
+def fit_edge(gray, axis_deg, along, a0, a1, off0, band=7.0, blur=1.0, min_gradient=3.0, step=0.5):
+    """Position of one straight roof edge in an aerial image, from its brightness gradient.
+
+    The edge runs along the roof axis `u` ("u") or across it ("v"), for coordinates a0..a1 along it, near offset `off0`
+    across it (all in the rotated pixel frame of `axes_px`). At every pixel along the edge the profile across it is
+    sampled within +-band pixels and the strongest brightness change is taken; the edge offset is the median of those
+    positions after discarding any more than 1.5 px from it, twice. Returns dict(offset, samples, inliers, madPx, slopeDeg)
+    or None. slopeDeg is the angle between the fitted points and the roof axis (a free check that the axis is right).
+    """
+    import numpy as np
+    g = _gauss_blur(np.asarray(gray, float), blur)
+    u, v = axes_px(axis_deg)
+    d, n = (u, v) if along == "u" else (v, u)
+    offs = np.arange(-band, band + 1e-9, step)
+    pk = []
+    for s in np.arange(a0, a1, 1.0):
+        P = d[None, :] * s + n[None, :] * (off0 + offs)[:, None]
+        val = _bilinear(g, P[:, 0], P[:, 1])
+        gr = np.abs(np.gradient(val, step))
+        j = int(np.argmax(gr))
+        if gr[j] > min_gradient:
+            pk.append((s, off0 + offs[j]))
+    if len(pk) < 5:
+        return None
+    pk = np.array(pk)
+    o = pk[:, 1]
+    med = float(np.median(o))
+    for _ in range(2):
+        keep = np.abs(o - med) < 1.5
+        if keep.sum() < 5:
+            break
+        med = float(np.median(o[keep]))
+    keep = np.abs(o - med) < 1.5
+    A = np.column_stack([pk[keep, 0], np.ones(int(keep.sum()))])
+    slope = float(np.linalg.lstsq(A, o[keep], rcond=None)[0][0])
+    return {"offset": round(med, 2), "samples": int(len(pk)), "inliers": int(keep.sum()),
+            "madPx": round(float(np.median(np.abs(o[keep] - med))), 2), "slopeDeg": round(math.degrees(math.atan(slope)), 2)}
+
+
+# the office: a main block (ridge along u) with a wing below it (ridge along v). Edge names:
+#   N west-to-east top edge, W west edge, S south edge of the main block (west of the wing), ME main block east edge,
+#   GW wing west edge, GS wing south edge, WE wing east edge. All in the rotated pixel frame of the roof axis.
+OFFICE_AXIS_DEG = 13.46          # the roof's own axis from the DSM plane fits (mt_desk.roof_axis_deg on the office)
+OFFICE_EDGES = {                 # name: (along, a0, a1, first guess of the offset, band px, how well it can be seen)
+    "N": ("u", 125, 240, 38.5, 7, "clear"), "W": ("v", 50, 140, 118.0, 7, "clear"), "S": ("u", 122, 222, 145.5, 7, "clear"),
+    "GW": ("v", 152, 245, 226.0, 7, "clear but half the profile is a shadow edge"), "GS": ("u", 230, 275, 204.5, 8, "weak"),
+    "ME": ("v", 60, 140, 275.0, 10, "obscured by a tree"), "WE": ("v", 155, 200, 309.0, 10, "obscured by a tree")}
+EDGE_SIGMA_M = {"clear": 0.3, "weak": 0.8, "obscured": 0.8}     # one standard deviation of the edge position, metres
+
+
+def office_outline_uv(o):
+    """The L-shaped outline in the rotated pixel frame from the seven edge offsets (a dict name -> offset)."""
+    return [(o["W"], o["N"]), (o["ME"], o["N"]), (o["ME"], o["S"]), (o["WE"], o["S"]), (o["WE"], o["GS"]),
+            (o["GW"], o["GS"]), (o["GW"], o["S"]), (o["W"], o["S"])]
+
+
+def uv_to_px(uv, axis_deg=OFFICE_AXIS_DEG):
+    u, v = axes_px(axis_deg)
+    return [[round(float(a * u[0] + b * v[0]), 1), round(float(a * u[1] + b * v[1]), 1)] for a, b in uv]
+
+
+def trace_office(gray, axis_deg=OFFICE_AXIS_DEG, edges=OFFICE_EDGES, m_per_px=0.10214):
+    """Fit the seven edges and build the outline. Returns dict(edges, outlinePx, planAreaFt2, planAreaSigmaFt2).
+    An edge that cannot be fitted keeps its first guess and is marked `kept`."""
+    fits, off = {}, {}
+    for k, (along, a0, a1, o0, band, seen) in edges.items():
+        r = fit_edge(gray, axis_deg, along, a0, a1, o0, band)
+        fits[k] = dict(r or {"offset": o0, "samples": 0, "inliers": 0}, seen=seen, kept=r is None)
+        off[k] = fits[k]["offset"]
+    uv = office_outline_uv(off)
+    area_px = _poly_area(uv)
+    # area uncertainty: each edge position shifts the area by (its length) x (its position error)
+    sig = {k: EDGE_SIGMA_M[fits[k]["seen"].split(" ")[0]] / m_per_px for k in fits}
+    L_main_u = off["ME"] - off["W"]
+    L_main_v = off["S"] - off["N"]
+    L_wing_u = off["WE"] - off["GW"]
+    L_wing_v = off["GS"] - off["S"]
+    var = ((L_main_u * sig["N"]) ** 2 + (L_main_v * sig["W"]) ** 2 + ((L_main_u - L_wing_u) * sig["S"]) ** 2 + (L_main_v * sig["ME"]) ** 2
+           + (L_wing_v * sig["GW"]) ** 2 + (L_wing_u * sig["GS"]) ** 2 + (L_wing_v * sig["WE"]) ** 2)
+    k2 = (m_per_px ** 2) / M2_PER_FT2
+    return {"axisDeg": axis_deg, "edges": fits, "outlineUv": [[round(a, 1), round(b, 1)] for a, b in uv], "outlinePx": uv_to_px(uv, axis_deg),
+            "planAreaFt2": round(area_px * k2, 0), "planAreaSigmaFt2": round(math.sqrt(var) * k2, 0)}
+
+
+def _poly_area(pts):
+    a = 0.0
+    for i in range(len(pts)):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % len(pts)]
+        a += x1 * y2 - x2 * y1
+    return abs(a) / 2.0
+
+
+def gather_office(cache_root, address="2238 42nd St, Missoula, MT", trace=None):
+    """Offline: the office's frame, state footprint (local metres), surface raster in the local frame and the aerial,
+    from a pipeline cache folder (tests/fixtures/mt/cache has one). Same steps as the start of `mt_pipeline.run`."""
+    import numpy as np
+    import shapely
+    from shapely.geometry import Polygon
+    from . import cityapi, mt_pipeline, mt_proj, mt_sources as S
+    http = cityapi.Http(offline=True, log=lambda m: None, min_interval=0)
+    probe = os.path.join(cache_root, "_probe", "raw")
+    where = mt_pipeline.locate(http, address, None, probe)
+    fps = S.footprints_near(http, where["lon"], where["lat"], 60.0, probe)
+    fp, _ = S.pick_footprint(fps, where["lon"], where["lat"])
+    ring = fp["rings"][0]
+    cg = ring[:-1].mean(axis=0)
+    clon, clat = (float(v) for v in mt_proj.mt_to_lonlat(*cg))
+    frame = S.LocalFrame(clon, clat)
+    raw = os.path.join(cache_root, "mt-%d" % fp["id"], "raw")
+    dx, dy, _ = S.datum_shift(http, clon, clat, 40, raw)
+    frame.merc_shift = (dx, dy)
+    rx, ry = frame.from_grid(ring[:, 0], ring[:, 1])
+    F = Polygon(np.column_stack([rx, ry])).buffer(0)
+    ex = np.array(F.exterior.coords)
+    gxs, gys = frame.to_grid(ex[:, 0], ex[:, 1])
+    M = mt_pipeline.RASTER_MARGIN_M
+    x0g, y0g, x1g, y1g = float(gxs.min()), float(gys.min()), float(gxs.max()), float(gys.max())
+    nx = int(math.ceil((x1g - x0g + 2 * M) / S.NATIVE_PS)) + 1
+    ny = int(math.ceil((y1g - y0g + 2 * M) / S.NATIVE_PS)) + 1
+    dsm, gx0, gy1 = S.raster(http, "dsm", x0g - M, y0g - M, nx, ny, raw)
+    dtm, _, _ = S.raster(http, "dtm", x0g - M, y0g - M, nx, ny, raw)
+    cgx = gx0 + (np.arange(nx) + 0.5) * S.NATIVE_PS
+    cgy = gy1 - (np.arange(ny) + 0.5) * S.NATIVE_PS
+    GX, GY = np.meshgrid(cgx, cgy)
+    X, Y = frame.from_grid(GX, GY)
+    band = shapely.contains_xy(F.buffer(3.5), X, Y) & ~shapely.contains_xy(F.buffer(0.5), X, Y) & ((dsm - dtm) < 0.5)
+    ground = float(np.median(dtm[band])) if band.sum() >= 5 else float(np.median(dtm))
+    return {"frame": frame, "footprint": fp, "F": F, "X": X, "Y": Y, "Z": dsm - ground, "ground": ground}
+
+
+def px_to_local(px, aerial):
+    """Aerial pixels (col, row) to the run's local metres, from roof.json's `aerial` block."""
+    return [(aerial["x0"] + c * aerial["mPerPx"], aerial["y0"] - r * aerial["mPerPx"]) for c, r in px]
+
+
+def compare_outlines(F, T, X, Y, Z):
+    """State footprint F against the aerial trace T (shapely polygons, local metres) with the surface raster: plan areas, the
+    area in only one of them, and what the raster cells in each part are (roof height, low, or tree height). Z is metres
+    above the ground. Roof height here is 2.2 to 5.0 m (the office's eave is 2.9 m, ridge 4.5 m)."""
+    import numpy as np
+    import shapely
+    inF, inT = shapely.contains_xy(F, X, Y), shapely.contains_xy(T, X, Y)
+
+    def comp(sel):
+        z = Z[sel]
+        return {"cells": int(sel.sum()), "areaFt2": round(float(sel.sum()) * 0.9144 ** 2 / M2_PER_FT2, 0),
+                "low": int((z < 2.2).sum()), "roofHeight": int(((z >= 2.2) & (z <= 5.0)).sum()), "treeHeight": int((z > 5.0).sum())}
+    return {"footprintPlanFt2": round(F.area / M2_PER_FT2, 0), "tracePlanFt2": round(T.area / M2_PER_FT2, 0),
+            "traceVsFootprintPct": round(100.0 * (T.area - F.area) / F.area, 1),
+            "onlyInFootprintFt2": round(F.difference(T).area / M2_PER_FT2, 0), "onlyInTraceFt2": round(T.difference(F).area / M2_PER_FT2, 0),
+            "cellsOnlyInFootprint": comp(inF & ~inT), "cellsOnlyInTrace": comp(inT & ~inF), "cellsInBoth": comp(inF & inT)}
+
+
+def _band(vals, lo=0.15, hi=0.85):
+    import numpy as np
+    v = np.sort(np.asarray(vals))
+    k = max(1, int(round(len(v) * (1 - hi))))
+    return float(v[-k:].mean()), float(v[:max(1, int(round(len(v) * lo)))].mean())
+
+
+def owner_checks(T, wing, main, X, Y, Z, docs, tie_xy=None):
+    """The owner's facts about the office against the surface raster (and the fitted planes of the desk runs).
+
+    T, wing, main: shapely polygons (the traced outline and its two blocks, local metres). docs: the roof.json of a desk run
+    (planes with azimuths and edges). Returns a list of dict(fact, result, numbers) with result consistent / inconsistent /
+    can't tell. Raster cells are 3 ft, so heights are good to about 0.2 m and a ridge reads a little low."""
+    import numpy as np
+    import shapely
+    out = []
+    mC = shapely.contains_xy(main.buffer(-0.9), X, Y) & (Z < 5.0)
+    wC = shapely.contains_xy(wing.buffer(-0.9), X, Y) & (Z < 5.0)
+    mr, me = _band(Z[mC])
+    wr, we = _band(Z[wC])
+    both = shapely.contains_xy(T, X, Y)
+    out.append({"fact": "the footprint includes the attached garage",
+                "result": "consistent" if wC.sum() >= 8 and abs(me - we) < 0.5 else "can't tell",
+                "numbers": "the wing's %d raster cells are at roof height (eave %.1f m, ridge %.1f m) and join the house block at the same eave height as the house (%.1f m): one roof, one footprint. What the wing is used for (a garage) cannot be seen from above." % (wC.sum(), we, wr, me)})
+    drop = mr - wr
+    out.append({"fact": "the garage roof is slightly lower than the house roof",
+                "result": "consistent" if 0.05 <= drop <= 1.0 else ("inconsistent" if drop < -0.1 else "can't tell"),
+                "numbers": "highest 15%% of cells: house %.2f m, wing %.2f m, so the wing ridge is %.2f m (%.1f ft) lower; lowest 15%%: house %.2f m, wing %.2f m (eaves level). One raster cell is 0.91 m, so a ridge reads about 0.1 to 0.2 m low on both." % (mr, wr, drop, drop / 0.3048, me, we)})
+    planes = docs["planes"]
+    az = [p for p in planes if p.get("azimuthDeg") is not None]
+    main_az = max(az, key=lambda p: p["areaFt2"])["azimuthDeg"]
+    wing_az = [p["azimuthDeg"] for p in az if p["azimuthDeg"] is not None and abs(((p["azimuthDeg"] - main_az) + 180) % 360 - 180) > 60 and abs(((p["azimuthDeg"] - main_az) + 180) % 360 - 180) < 120]
+    if wing_az:
+        wr_dir = (wing_az[0] + 90) % 180
+        mr_dir = (main_az + 90) % 180
+        diff = abs(((wr_dir - mr_dir) + 90) % 180 - 90)
+        out.append({"fact": "the garage gable faces the street, so the garage ridge runs across the house ridge (perpendicular to the street)",
+                    "result": "consistent" if abs(diff - 90) < 10 else "inconsistent",
+                    "numbers": "fitted faces: house ridge runs %.1f deg true, wing ridge %.1f deg true, %.1f deg apart (90 = across). The wing has two faces (east and west) and no south face, so its south end is a gable end. The street's own direction is not in the data (the street is outside the raster), so 'faces the street' can't be checked beyond the aerial showing the driveway leaving the wing's south end." % (mr_dir, wr_dir, diff)})
+    # valleys, not a wall, where the garage ties in: height steps between neighbouring cells of the house block and the wing
+    inM = shapely.contains_xy(main, X, Y) & (Z >= 2.2) & (Z <= 5.0)
+    inW = shapely.contains_xy(wing, X, Y) & (Z >= 2.2) & (Z <= 5.0)
+    steps = []
+    for dy, dx in ((0, 1), (1, 0)):
+        for A_, B_ in ((inM, inW), (inW, inM)):
+            ok = A_[:Z.shape[0] - dy, :Z.shape[1] - dx] & B_[dy:, dx:]
+            steps += list(np.abs(Z[:Z.shape[0] - dy, :Z.shape[1] - dx] - Z[dy:, dx:])[ok])
+    jump = float(max(steps)) if steps else float("nan")
+    mean_step = float(np.mean(steps)) if steps else float("nan")
+    valley = sum(e["lengthFt"] for e in docs["edges"] if e["type"] == "valley")
+    walls = sum(e["lengthFt"] for e in docs["edges"] if e["type"] in ("step_flashing", "headwall"))
+    out.append({"fact": "the garage ties in with valleys (no wall)",
+                "result": ("can't tell" if not steps else ("consistent" if valley > 5 and walls == 0 and jump < 0.5 else "inconsistent")),
+                "numbers": "the desk fit has %.1f ft of valley and %.1f ft of wall flashing; across the %d neighbouring cell pairs where the house block meets the wing, the height step is %.2f m on average and %.2f m at most (a wall between a lower garage roof and the house would show 0.5 m or more). The aerial shows a straight crease running up from the south-west corner of the house block where the wing joins." % (valley, walls, len(steps), mean_step, jump)})
+    return out
+
+
+def run_office(cache_root, out_root, trace_json, owner_facts=None, extra_cache=None, log=None):
+    """Offline: the desk estimate on the state footprint (as shipped and with the outline left raw), then on the aerial trace,
+    and every comparison the study makes. cache_root is copied, so it is not changed. Returns a JSON-safe dict."""
+    import shutil
+    import numpy as np
+    from shapely.geometry import Polygon
+    from . import cityapi, mt_pipeline
+    log = log or (lambda m: None)
+    work = os.path.join(out_root, "office-cache")
+    if os.path.exists(work):
+        shutil.rmtree(work)
+    shutil.copytree(cache_root, work)
+    for extra in extra_cache or []:
+        for dp, _, fs in os.walk(extra):
+            for f in fs:
+                rel = os.path.relpath(os.path.join(dp, f), extra)
+                os.makedirs(os.path.dirname(os.path.join(work, rel)), exist_ok=True)
+                shutil.copy2(os.path.join(dp, f), os.path.join(work, rel))
+    http = cityapi.Http(offline=True, log=log, min_interval=0)
+    runs = {}
+    for name, kw in (("footprint", {}), ("footprint-raw", {"regularize": False}), ("trace", {"trace": trace_json})):
+        sub = os.path.join(work, "out-" + name)
+        shutil.copytree(os.path.join(work, "_probe"), os.path.join(sub, "_probe"))
+        shutil.copytree(os.path.join(work, "mt-83288"), os.path.join(sub, "mt-83288"))
+        doc, _ = mt_pipeline.run(http, sub, address="2238 42nd St, Missoula, MT", owner=owner_facts, with_property=False, log=log, **kw)
+        runs[name] = doc
+    ctx = gather_office(work)
+    out = {"desk": {k: _roof_brief(d) for k, d in runs.items()}}
+    ar = runs["trace"]["aerial"]
+    T = Polygon(px_to_local(trace_json["outline"], ar)) if trace_json.get("coords") == "aerial-px" else None
+    out["outline"] = compare_outlines(ctx["F"], T, ctx["X"], ctx["Y"], ctx["Z"])
+    uv = trace_json.get("outlineUv")
+    if uv:
+        a = ar
+        def blk(rect):
+            return Polygon(px_to_local(uv_to_px(rect, trace_json.get("axisDeg", OFFICE_AXIS_DEG)), a))
+        main = blk([uv[0], uv[1], uv[2], uv[7]])
+        wing = blk([uv[6], uv[3], uv[4], uv[5]])
+        out["ownerChecks"] = owner_checks(T, wing, main, ctx["X"], ctx["Y"], ctx["Z"], runs["footprint"])
+    return out
+
+
+def _roof_brief(doc):
+    s = doc["summary"]
+    ar = s["areaRange"]
+    return {"slopedAreaFt2": s["slopedAreaFt2"], "squares": s["squares"], "predominantPitchIn12": s["predominantPitchIn12"],
+            "range": [ar["lowFt2"], ar["highFt2"]], "plusMinusPct": ar["plusMinusPct"],
+            "edges": {k: s["edgeTotals"][k]["lengthFt"] for k in EDGE_TYPES if k in s["edgeTotals"]},
+            "planAreaFt2": s["planAreaFt2"], "planes": s["planeCount"],
+            "planeList": [{"id": p["id"], "pitchIn12": p["pitchIn12"], "azimuthDeg": p["azimuthDeg"], "areaFt2": p["areaFt2"]} for p in doc["planes"]]}
+
+
+# ------------------------------------------------------------------ the office's field numbers: one command reruns the study
+
+FIELD_TEMPLATE = {
+    "about": "Fill in what you read or measured on site, in feet and in-12 pitch, then run: python3 scripts/roof.py study --office-field <this file>. Leave a value null if you did not take it: unknown is not zero.",
+    "date": None,
+    "gauges": {"0": None, "1": None, "2": None, "3": None},
+    "gaugeFaces": {"0": "N face (back of the house block)", "1": "S face (front of the house block, toward the street)",
+                   "2": "W face (garage wing, west slope)", "3": "E face (garage wing, east slope)"},
+    "tapes": [{"edgeId": 4, "name": "T1: north eave, from the NE corner west", "lengthFt": None, "fullRunFt": None},
+              {"edgeId": 6, "name": "T2: garage wing east eave, from the south corner north", "lengthFt": None, "fullRunFt": None}],
+    "depthFt": {"name": "T3 (optional): house block depth at the west end, north eave to south eave, shingle edge to shingle edge", "lengthFt": None},
+    "counts": {"chimneys": None, "flues": None, "plumbingVents": None, "otherRoofPenetrations": None},
+    "notes": ""}
+
+
+def office_field_status(inp, doc):
+    """(missing, gauges, tapes) from a filled field input and the desk roof.json. `missing` names every value still null."""
+    need = [str(f["planeId"]) for f in doc.get("fieldConfirm", {}).get("faces", [])]
+    g = {int(k): float(v) for k, v in (inp.get("gauges") or {}).items() if v not in (None, "")}
+    missing = ["gauge on face %s" % k for k in need if int(k) not in g]
+    tapes = []
+    for i, t in enumerate(inp.get("tapes") or []):
+        if t.get("lengthFt") in (None, ""):
+            missing.append("tape T%d" % (i + 1))
+        else:
+            tapes.append({"edgeId": int(t["edgeId"]), "lengthFt": float(t["lengthFt"])})
+    if len(inp.get("tapes") or []) < 2:
+        missing.append("two tapes")
+    return missing, g, tapes
+
+
+def rerun_office_field(doc, inp, desk_runs, trace_ft=None):
+    """The study with the owner's gauge and tape numbers: the field-confirmed roof (`mt_field.recompute`) becomes the truth for
+    the office, and each desk estimate (state footprint, aerial trace) is scored against it with the desk label's rule.
+    doc: the shipped desk roof.json; desk_runs: {name: brief} from `run_office`. Returns dict(status, ...)."""
+    from . import mt_field
+    missing, gauges, tapes = office_field_status(inp, doc)
+    if missing:
+        return {"status": "awaiting field confirm", "missing": missing,
+                "text": "The office stays awaiting field confirm: %s still to enter. Unknown is not zero, so nothing is scored." % ", ".join(missing)}
+    r = mt_field.recompute(doc, gauges, tapes)
+    T, U = r["totals"], r["uncertainty"]
+    order = sorted(r["planes"], key=lambda p: p["pitchDeg"])
+    acc, pred = 0.0, None
+    for p in order:
+        acc += p["areaM2"]
+        if acc >= T["areaM2"] / 2:
+            pred = p["pitchIn12"]
+            break
+    ft = lambda m: m / 0.3048
+    truth = {"id": "missoula-office-2238-42nd-st", "valueLabel": "Measured",
+             "source": "field-confirmed: %d pitch-gauge readings and 2 tape lengths on the roof (date %s); the outline is the desk outline rescaled by the two tapes, so only the two taped edges are measured lengths and every other line is the model's" % (len(gauges), inp.get("date")),
+             "slopedAreaFt2": round(T["areaFt2"], 1), "slopedAreaSigmaFt2": round(T["areaFt2"] * U["areaPct"] / 100.0, 1),
+             "predominantPitchIn12": round(pred, 2),
+             "edgesFt": {"ridge": round(ft(T["ridgeM"]), 1), "hip": round(ft(T["hipM"]), 1), "valley": round(ft(T["valleyM"]), 1),
+                         "eave": round(ft(T["eaveM"]), 1), "rake": round(ft(T["rakeM"]), 1)}}
+    out = {"status": "field-confirmed", "truth": truth, "warnings": r["warnings"], "conflicts": [c["text"] for c in r["conflicts"]],
+           "scores": {}}
+    for name, d in desk_runs.items():
+        summ = {"slopedAreaFt2": d["slopedAreaFt2"], "predominantPitchIn12": d["predominantPitchIn12"],
+                "edgeTotals": {k: {"lengthFt": v} for k, v in d["edges"].items()},
+                "areaRange": {"lowFt2": d["range"][0], "highFt2": d["range"][1], "plusMinusPct": d["plusMinusPct"]}}
+        out["scores"][name] = score(summ, truth, "desk")
+    trace_ft = trace_ft or {}
+    runs = []
+    for i, t in enumerate(inp.get("tapes", [])):
+        if t.get("fullRunFt") not in (None, ""):
+            ref = trace_ft.get("T%d" % (i + 1))
+            runs.append({"name": t.get("name"), "tapedFt": float(t["fullRunFt"]), "traceFt": ref,
+                         "traceVsTapedPct": None if not ref else round(100.0 * (ref - float(t["fullRunFt"])) / float(t["fullRunFt"]), 1)})
+    dp = (inp.get("depthFt") or {}).get("lengthFt")
+    if dp not in (None, ""):
+        runs.append({"name": "T3 house block depth", "tapedFt": float(dp), "traceFt": trace_ft.get("T3"), "footprintFt": trace_ft.get("T3footprint"),
+                     "traceVsTapedPct": None if not trace_ft.get("T3") else round(100.0 * (trace_ft["T3"] - float(dp)) / float(dp), 1),
+                     "footprintVsTapedPct": None if not trace_ft.get("T3footprint") else round(100.0 * (trace_ft["T3footprint"] - float(dp)) / float(dp), 1)})
+    if runs:
+        out["outlineChecks"] = runs
+    return out
+
+
+def office_trace_ft(trace, m_per_px, doc):
+    """Lengths in feet the field input's whole runs are checked against: the traced north eave (T1), the traced garage east eave
+    (T2), and the house block depth in the trace and in the shipped footprint outline (T3). Plan lengths, at the eave."""
+    o = {k: v["offset"] for k, v in trace["edges"].items()}
+    ft = m_per_px / 0.3048
+    out = {"T1": round((o["ME"] - o["W"]) * ft, 1), "T2": round((o["GS"] - o["S"]) * ft, 1), "T3": round((o["S"] - o["N"]) * ft, 1)}
+    edges = {e["id"]: e for e in doc["edges"]}
+    if 4 in edges and 5 in edges:
+        a, b, c = edges[4]["a"], edges[4]["b"], edges[5]["a"]
+        d = math.hypot(b[0] - a[0], b[1] - a[1])
+        out["T3footprint"] = round(abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / d / 0.3048, 1)
+    return out
+
+
+# ------------------------------------------------------------------ the whole study, one call
+
+SKILL_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _p(*a):
+    return os.path.join(SKILL_DIR, *a)
+
+
+def _load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def run_study(sioux_run=None, office_field=None, out_dir="out/study", phases=4, log=None):
+    """Both roofs. Sioux Falls reads a `roof.py measure --lidar` run folder (default: the committed fixture, so it runs offline);
+    the office reads the committed pipeline cache. Writes study.json and study.md into out_dir and returns the results."""
+    log = log or (lambda m: None)
+    os.makedirs(out_dir, exist_ok=True)
+    res = {"generated": "roof.py study", "rule": "references/validation.md, 'Pass rule for the accuracy study'"}
+    truth = _load(_p("references", "study", "truth-sioux-falls.json"))
+    log("Sioux Falls: three comparisons against the hand-fitted model")
+    res["sioux"] = run_sioux_falls(sioux_run or _p("tests", "fixtures", "study", "sf-200151"), truth, phases=phases)
+    log("Missoula office: desk estimate on the footprint and on the aerial trace")
+    trace = _load(_p("references", "study", "office-trace.json"))
+    own = _load(_p("references", "office-example", "owner-facts.json"))
+    res["office"] = run_office(_p("tests", "fixtures", "mt", "cache"), os.path.join(out_dir, "work"), trace, own,
+                               extra_cache=[_p("tests", "fixtures", "study", "mt-trace-extra")], log=log)
+    res["officeTruth"] = _load(_p("references", "study", "truth-missoula-office.json"))
+    inp = _load(office_field) if office_field else dict(FIELD_TEMPLATE)
+    shipped = _load(_p("references", "office-example", "roof.json"))
+    res["field"] = rerun_office_field(shipped, inp, {"footprint": res["office"]["desk"]["footprint"], "trace": res["office"]["desk"]["trace"]},
+                                      office_trace_ft(trace, shipped["aerial"]["mPerPx"], shipped))
+    with open(os.path.join(out_dir, "study.json"), "w", encoding="utf-8") as f:
+        json.dump(res, f, indent=1, default=float)
+    with open(os.path.join(out_dir, "study.md"), "w", encoding="utf-8") as f:
+        f.write(study_markdown(res))
+    return res
+
+
+def _pct(a, b):
+    return "%+.1f%%" % (100.0 * (a - b) / b)
+
+
+def study_markdown(res):
+    """The tables of the study as text. Every number is a Draft, Inferred or Measured value; nothing is called verified."""
+    tr = res["sioux"]["truth"]
+    L = ["# Studio jobs study (2 roofs)", "",
+         "Truth for Sioux Falls: %s (%s)." % (tr["id"], tr["valueLabel"]), "",
+         "## Sioux Falls, 1601 S Discovery Ave", "",
+         "| Run | Label | Area sq ft | vs model | Printed range | Model inside | Pitch /12 | Ridge | Hip | Valley | Eave | Rake | Verdict |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+         "| Model | Measured | %s +-%s | | | | %s | %s | %s | %s | %s | %s | |" % (
+             tr["slopedAreaFt2"], tr["slopedAreaSigmaFt2"], tr["predominantPitchIn12"], tr["edgesFt"]["ridge"], tr["edgesFt"]["hip"],
+             tr["edgesFt"]["valley"], tr["edgesFt"]["eave"], tr["edgesFt"]["rake"])]
+    a = res["sioux"].get("a")
+    if a:
+        s = a["summary"]
+        e = s["edges"]
+        L.append("| (a) skill, city solid + lidar | %s | %s | %s | %s to %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            a["label"], s["slopedAreaFt2"], _pct(s["slopedAreaFt2"], tr["slopedAreaFt2"]), s["range"][0], s["range"][1],
+            "yes" if a["stage1"]["rules"]["areaInsideRange"] else "no", s["predominantPitchIn12"], e["ridge"], e["hip"], e["valley"],
+            e["eave"], e["rake"], "Stage 1: " + ("PASS" if a["stage1"]["pass"] else "FAIL")))
+    for k in ("b", "b-mean", "b-raw", "c"):
+        v = res["sioux"].get(k)
+        if not v:
+            continue
+        m = v["median"]
+        e = {t: m["edgeTotals"].get(t, {"lengthFt": 0.0})["lengthFt"] for t in EDGE_TYPES}
+        ar = m.get("areaRange") or {}
+        sh = v["share"]
+        L.append("| (%s) %s | %s | %s | %s | %s to %s | %s of %s | %s | %s | %s | %s | %s | %s | desk label: %s |" % (
+            k, v["what"], v["label"], m["slopedAreaFt2"], _pct(m["slopedAreaFt2"], tr["slopedAreaFt2"]), ar.get("lowFt2"), ar.get("highFt2"),
+            sh["passing"].get("areaInsideRange", 0), sh["runs"], m["predominantPitchIn12"], e["ridge"], e["hip"], e["valley"], e["eave"], e["rake"],
+            "PASS" if v["desk"]["pass"] else "FAIL"))
+    L += ["", "Desk rows are the median of %d grid placements (draws for (c)); the spread is in study.json." % res["sioux"]["b"]["runs"], ""]
+    o = res["office"]
+    d = o["desk"]
+    L += ["## Rooftec office, 2238 42nd St, Missoula (awaiting field confirm)", "",
+          "| Desk run | Label | Area sq ft | Squares | Printed range | Pitch /12 | Ridge | Valley | Eave | Rake |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for k, name in (("footprint-raw", "state footprint, outline as drawn"), ("footprint", "state footprint, outline squared (shipped)"), ("trace", "outline traced on the 2026 aerial")):
+        r = d[k]
+        L.append("| %s | Draft | %s | %s | %s to %s (+-%s%%) | %s | %s | %s | %s | %s |" % (name, r["slopedAreaFt2"], r["squares"], r["range"][0], r["range"][1],
+                                                                                         r["plusMinusPct"], r["predominantPitchIn12"], r["edges"]["ridge"], r["edges"]["valley"], r["edges"]["eave"], r["edges"]["rake"]))
+    oc = o["outline"]
+    L += ["", "Outline: footprint plan area %s sq ft, traced %s sq ft (%s). In the footprint only: %s sq ft, of whose raster cells %d are low (under 2.2 m), %d roof height, %d tree height. In the trace only: %s sq ft."
+          % (oc["footprintPlanFt2"], oc["tracePlanFt2"], "%+.1f%%" % oc["traceVsFootprintPct"], oc["onlyInFootprintFt2"],
+             oc["cellsOnlyInFootprint"]["low"], oc["cellsOnlyInFootprint"]["roofHeight"], oc["cellsOnlyInFootprint"]["treeHeight"], oc["onlyInTraceFt2"]), ""]
+    for c in o.get("ownerChecks", []):
+        L.append("- **%s**: %s. %s" % (c["result"], c["fact"], c["numbers"]))
+    L += ["", "Field: %s" % res["field"].get("text", res["field"]["status"]), ""]
     return "\n".join(L)

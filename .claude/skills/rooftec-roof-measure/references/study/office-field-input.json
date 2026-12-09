@@ -1,0 +1,41 @@
+{
+ "about": "Fill in what you read or measured on site, in feet and in-12 pitch, then run: python3 scripts/roof.py study --office-field <this file>. Leave a value null if you did not take it: unknown is not zero.",
+ "date": null,
+ "gauges": {
+  "0": null,
+  "1": null,
+  "2": null,
+  "3": null
+ },
+ "gaugeFaces": {
+  "0": "N face (back of the house block)",
+  "1": "S face (front of the house block, toward the street)",
+  "2": "W face (garage wing, west slope)",
+  "3": "E face (garage wing, east slope)"
+ },
+ "tapes": [
+  {
+   "edgeId": 4,
+   "name": "T1: north eave, from the NE corner west",
+   "lengthFt": null,
+   "fullRunFt": null
+  },
+  {
+   "edgeId": 6,
+   "name": "T2: garage wing east eave, from the south corner north",
+   "lengthFt": null,
+   "fullRunFt": null
+  }
+ ],
+ "depthFt": {
+  "name": "T3 (optional): house block depth at the west end, north eave to south eave, shingle edge to shingle edge",
+  "lengthFt": null
+ },
+ "counts": {
+  "chimneys": null,
+  "flues": null,
+  "plumbingVents": null,
+  "otherRoofPenetrations": null
+ },
+ "notes": ""
+}

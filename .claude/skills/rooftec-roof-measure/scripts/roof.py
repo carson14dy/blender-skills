@@ -9,6 +9,7 @@
     python3 roof.py decode  --oid 235245              # solid faces as JSON (feet)
     python3 roof.py lidar   --oid 235245              # add the lidar check to a measured house
     python3 roof.py compare --roof out/roofs/235245/roof.json --truth truth.json   # accuracy study
+    python3 roof.py study --out out/study                                           # studio jobs study, 2 roofs, offline
 
 Outputs land in <out>/<footprintId>/: roof.json, roof.glb, takeoff.md and raw/ (cached answers).
 Needs Python 3.9+ and numpy. `--lidar` also needs: pip install laspy lazrs
@@ -125,9 +126,20 @@ def main(argv=None):
     p = sub.add_parser("compare", help="accuracy study: compare a measured roof.json with a truth file")
     p.add_argument("--roof", required=True, help="path to roof.json")
     p.add_argument("--truth", required=True, help="path to the truth JSON (see roofmeasure/study.py)")
+    p = sub.add_parser("study", help="studio jobs study (2 roofs): Sioux Falls against the hand-fitted model, the Missoula office desk estimate against its aerial; offline")
+    p.add_argument("--sioux-run", help="a `measure --lidar` run folder for 1601 S Discovery Ave (default: the committed fixture)")
+    p.add_argument("--office-field", help="filled-in field numbers for the office (template: references/study/office-field-input.json); reruns the study against them")
+    p.add_argument("--out", default="out/study", help="folder for study.json and study.md")
+    p.add_argument("--phases", type=int, default=4, help="raster offsets per axis for the desk runs on Sioux Falls (default 4, so 16 grid placements)")
     a = ap.parse_args(argv)
     if a.cmd == "desk":
         return _desk(a)
+    if a.cmd == "study":
+        from roofmeasure import study
+        res = study.run_study(a.sioux_run, a.office_field, a.out, a.phases, log=lambda m: print("  " + m, file=sys.stderr))
+        print(open(os.path.join(a.out, "study.md"), encoding="utf-8").read())
+        print("Wrote %s and %s" % (os.path.join(a.out, "study.json"), os.path.join(a.out, "study.md")))
+        return 0
     if a.cmd == "compare":
         from roofmeasure import study
         with open(a.roof, encoding="utf-8") as f:
