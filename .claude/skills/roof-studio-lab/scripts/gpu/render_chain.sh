@@ -305,8 +305,15 @@ PY
     else
       "$PY" "$IN/bundle/kit/check_passes.py" "$MD/model_site.blend" "$MD/check_spec.json" "$OUT/j2/$M" --device "$DEVICE" ${J2_ARGS:-} > "$SLOG/j2_$M.log" 2>&1
       rc=$?
+      if [ "$rc" = 4 ]; then fail "j2_$M" "no GPU visible to Cycles (check_passes exit 4)"; fi
+      if [ "$rc" -ne 0 ] && [ "$DEVICE" = gpu ]; then
+        # the check passes are 1-sample flat-colour renders (seconds on a CPU): a GPU-side error must not cost the checks
+        status "j2_$M" "GPU attempt failed rc=$rc ($(tail -1 "$SLOG/j2_$M.log" | cut -c1-120)); retrying on CPU"
+        cp "$SLOG/j2_$M.log" "$SLOG/j2_${M}_gpu_attempt.log"
+        "$PY" "$IN/bundle/kit/check_passes.py" "$MD/model_site.blend" "$MD/check_spec.json" "$OUT/j2/$M" --device cpu ${J2_ARGS:-} > "$SLOG/j2_$M.log" 2>&1
+        rc=$?
+      fi
       if [ "$rc" -ne 0 ]; then J2_FAILED="$J2_FAILED $M"; status "j2_$M" "FAIL rc=$rc: $(tail -2 "$SLOG/j2_$M.log" | tr '\n' ' ' | cut -c1-200)"
-        [ "$rc" = 4 ] && fail "j2_$M" "no GPU visible to Cycles (check_passes exit 4)"
       else status "j2_$M" "ok $(grep -h 'device' "$SLOG/j2_$M.log" | head -1 | cut -c1-120)"; fi
     fi
   fi

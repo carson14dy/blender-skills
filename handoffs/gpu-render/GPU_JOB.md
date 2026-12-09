@@ -6,7 +6,7 @@ Rules that do not bend are in Blender-Suite `CLAUDE.md` ("Rented GPUs and paid s
 `max_credits_per_hour: 98`, `auto_pause_minutes: 10`, poll every <= 50 s, stop the box first on DONE / FAIL / stall / over time.
 
 Chain id (neutral): `rj-d05df0`. Bundle: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-d05df0.zip` (sha256 `6910433c35ea3b812d7c88a40fa02da4733c60d6e3ec6ddd0d91fb175e9c94f7`).
-Runner: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain.sh` (sha256 `345807c0831a928290acb1bc7f4f183129d05fed2472e5ad81fe91dbf4d47a89`), a wrapper around Blender-Suite `scripts/gpu/gpu_job.sh`.
+Runner: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain.sh` (sha256 `a746932f32e43508796dc7ee617fa0409ff2bb46116a63d1159fc136ff6d3a36`), a wrapper around Blender-Suite `scripts/gpu/gpu_job.sh`.
 
 ## What runs
 
@@ -55,7 +55,7 @@ cat > put.json <<'EOF'
 EOF
 if [ -d code/.git ]; then git -C code fetch -q --depth 1 origin main && git -C code reset -q --hard FETCH_HEAD;
 else git clone -q --depth 1 https://github.com/carson14dy/Blender-Suite code; fi && git -C code log --oneline -1 &&
-curl -fsSL -o render_chain.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain.sh' && echo '345807c0831a928290acb1bc7f4f183129d05fed2472e5ad81fe91dbf4d47a89  render_chain.sh' | sha256sum -c - &&
+curl -fsSL -o render_chain.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain.sh' && echo 'a746932f32e43508796dc7ee617fa0409ff2bb46116a63d1159fc136ff6d3a36  render_chain.sh' | sha256sum -c - &&
 BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-d05df0.zip' BUNDLE_SHA256=6910433c35ea3b812d7c88a40fa02da4733c60d6e3ec6ddd0d91fb175e9c94f7 PUT_JSON=/workspace/rl/put.json \
   nohup bash render_chain.sh rj-d05df0 > logs/rj-d05df0.log 2>&1 < /dev/null &
 sleep 8; tail -5 /workspace/rl/logs/rj-d05df0.status
