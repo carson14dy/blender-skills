@@ -1,0 +1,3482 @@
+{
+ "seed": 20261209,
+ "n": 152,
+ "items": [
+  {
+   "store": "homedepot-3102",
+   "itemId": "206830645",
+   "why": "winner-cheapest",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Onyx Black Algae Resistant Laminate Architectural Roofing Shingles (32.8 sq. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Onyx-Black-Algae-Resistant-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-per-Bundle-786353/206830645",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 743
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "340399395",
+   "why": "winner-cheapest",
+   "basket": "syntheticUnderlayment",
+   "name": "Pro Synthetic Underlayment 1000 sq. ft. 4 ft. x 250 ft.",
+   "url": "https://www.homedepot.com/p/Pro-Synthetic-Underlayment-1000-sq-ft-4-ft-x-250-ft-5008201/340399395",
+   "first": {
+    "price": {
+     "shelf": 70.8,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 7.08,
+    "coverage": {
+     "sqft": 1000.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "100092007",
+   "why": "winner-cheapest",
+   "basket": "felt",
+   "name": "15  432 sq. ft. Felt Roof Deck Protection",
+   "url": "https://www.homedepot.com/p/Warrior-Roofing-15-432-sq-ft-Felt-Roof-Deck-Protection-D406-0/100092007",
+   "first": {
+    "price": {
+     "shelf": 36.97,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 41
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 8.56,
+    "coverage": {
+     "sqft": 432.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "337772677",
+   "why": "winner-cheapest",
+   "basket": "iceWater",
+   "name": "3.3 ft. x 32 ft. Self-Adhesive Waterproofing Membrane Peel and Stick Underlayment for Roofing, Foundation",
+   "url": "https://www.homedepot.com/p/Wellco-3-3-ft-x-32-ft-Self-Adhesive-Waterproofing-Membrane-Peel-and-Stick-Underlayment-for-Roofing-Foundation-RSWMP33321P/337772677",
+   "first": {
+    "price": {
+     "shelf": 50,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 47.35,
+    "coverage": {
+     "sqft": 105.6,
+     "source": "label dimensions (width x length)"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "205655963",
+   "why": "winner-most-reviewed",
+   "basket": "architecturalShingle",
+   "name": "TruDefinition Duration Driftwood Algae Resistant Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-TruDefinition-Duration-Driftwood-Algae-Resistant-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-TD30/205655963",
+   "first": {
+    "price": {
+     "shelf": 47.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 26
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 146.25,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "205655927",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Onyx Black Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Onyx-Black-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-HK01/205655927",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": false,
+     "qty": 0
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "337935910",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Timberline UHDZ Ultra Mat Weathered Wood Laminated High-Definition Shingles (33.33 sq. ft. Per Bundle) (21-Pieces)",
+   "url": "https://www.homedepot.com/p/GAF-Timberline-UHDZ-Ultra-Mat-Weathered-Wood-Laminated-High-Definition-Shingles-33-33-sq-ft-Per-Bundle-21-Pieces-0582900/337935910",
+   "first": {
+    "price": {
+     "shelf": 67.88,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 203.66,
+    "coverage": {
+     "sqft": 33.33,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "325366575",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Timberline UHDZ Pewter Gray Algae Resistant Laminated High Definition Shingles (33.33 sq. ft. per Bundle) (21-Pieces)",
+   "url": "https://www.homedepot.com/p/GAF-Timberline-UHDZ-Pewter-Gray-Algae-Resistant-Laminated-High-Definition-Shingles-33-33-sq-ft-per-Bundle-21-Pieces-0585552/325366575",
+   "first": {
+    "price": {
+     "shelf": 54.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 164.93,
+    "coverage": {
+     "sqft": 33.33,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "205655964",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "TruDefinition Duration Estate Gray Algae Resistant Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-TruDefinition-Duration-Estate-Gray-Algae-Resistant-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-TD20/205655964",
+   "first": {
+    "price": {
+     "shelf": 47.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 413
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 146.25,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "205929462",
+   "why": "stratified",
+   "basket": "hipRidge",
+   "name": "ProEdge Estate Gray Algae Resistant Hip and Ridge Roofing Shingles (33 in. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-ProEdge-Estate-Gray-Algae-Resistant-Hip-and-Ridge-Roofing-Shingles-33-in-ft-Per-Bundle-HPA20/205929462",
+   "first": {
+    "price": {
+     "shelf": 77.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 12
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.0,
+     "source": "homedepot-unit-block",
+     "check": "label has no lin. ft.; unit block used"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "205929463",
+   "why": "stratified",
+   "basket": "hipRidge",
+   "name": "ProEdge Desert Tan Algae Resistant Hip and Ridge Roofing Shingles (33 lin. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-ProEdge-Desert-Tan-Algae-Resistant-Hip-and-Ridge-Roofing-Shingles-33-lin-ft-per-Bundle-HPA11/205929463",
+   "first": {
+    "price": {
+     "shelf": 77.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 12
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "205664209",
+   "why": "stratified",
+   "basket": "starter",
+   "name": "Self Adhering Starter Roll (33.3 lin. ft.)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Self-Adhering-Starter-Roll-33-3-lin-ft-SS01/205664209",
+   "first": {
+    "price": {
+     "shelf": 32.97,
+     "per": "linear feet"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 44
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.3,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "311784464",
+   "why": "stratified",
+   "basket": "starter",
+   "name": "Starter Strip Plus Starter Shingle (105 lin. ft.) Roofing Starter Strip",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Starter-Strip-Plus-Starter-Shingle-105-lin-ft-Roofing-Starter-Strip-SSPL/311784464",
+   "first": {
+    "price": {
+     "shelf": 59.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 53
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 105.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "339767369",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "EXO25 Fit 500 sq. ft. 24 in. Wide Synthetic Roofing Underlayment Roll",
+   "url": "https://www.homedepot.com/p/Stinger-EXO25-Fit-500-sq-ft-24-in-Wide-Synthetic-Roofing-Underlayment-Roll-0342972/339767369",
+   "first": {
+    "price": {
+     "shelf": 47.1,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 9.42,
+    "coverage": {
+     "sqft": 500.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "339501022",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "20 synthetic underlayment 1000 sq. ft. 4 ft. x 250 ft.",
+   "url": "https://www.homedepot.com/p/20-synthetic-underlayment-1000-sq-ft-4-ft-x-250-ft-5008203/339501022",
+   "first": {
+    "price": {
+     "shelf": 73.65,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 7.37,
+    "coverage": {
+     "sqft": 1000.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "321859311",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "42 in. x 286 ft. Tyvek Roof Protector Underlayment",
+   "url": "https://www.homedepot.com/p/DuPont-42-in-x-286-ft-Tyvek-Roof-Protector-Underlayment-BWTYVRP4/321859311",
+   "first": {
+    "price": {
+     "shelf": 108,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 10.79,
+    "coverage": {
+     "sqft": 1001.0,
+     "source": "label dimensions (width x length)"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "318297739",
+   "why": "stratified",
+   "basket": "felt",
+   "name": "216 sq. ft. Felt Roof Underlayment",
+   "url": "https://www.homedepot.com/p/216-sq-ft-Felt-Roof-Underlayment-AP-0025/318297739",
+   "first": {
+    "price": {
+     "shelf": 39.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 18.5,
+    "coverage": {
+     "sqft": 216.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "100086691",
+   "why": "stratified",
+   "basket": "felt",
+   "name": "#30 216 sq. ft. Felt Roof Deck Protection",
+   "url": "https://www.homedepot.com/p/Warrior-Roofing-30-216-sq-ft-Felt-Roof-Deck-Protection-D414-0/100086691",
+   "first": {
+    "price": {
+     "shelf": 36.97,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 55
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 17.12,
+    "coverage": {
+     "sqft": 216.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "342441052",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "16.4 sq. ft. Roll Polyethylene Self-Adhesive Roof Sealant Tape Waterproof, Soundproof for Roof Joint and Repair Silver",
+   "url": "https://www.homedepot.com/p/TITANKIT-PRO-16-4-sq-ft-Roll-Polyethylene-Self-Adhesive-Roof-Sealant-Tape-Waterproof-Soundproof-for-Roof-Joint-and-Repair-Silver-laymentY305/342441052",
+   "first": {
+    "price": {
+     "shelf": 39.42,
+     "per": "each",
+     "was": 59.2,
+     "pctOff": 33
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": 240.37,
+    "coverage": {
+     "sqft": 16.4,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "342441022",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "11 sq. ft. Roll Polyethylene Self-Adhesive Roof Sealant Tape Waterproof and Soundproof for Roof Joint and Repair Silver",
+   "url": "https://www.homedepot.com/p/TITANKIT-PRO-11-sq-ft-Roll-Polyethylene-Self-Adhesive-Roof-Sealant-Tape-Waterproof-and-Soundproof-for-Roof-Joint-and-Repair-Silver-laymentY205/342441022",
+   "first": {
+    "price": {
+     "shelf": 38.68,
+     "per": "each",
+     "was": 49.17,
+     "pctOff": 21
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:50:16.697Z",
+    "perSquare": null,
+    "coverage": {
+     "sqft": 11.0,
+     "source": "label",
+     "check": "implausible $/sq (351.64): not normalised"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202093168",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "1-1/2 in. x 1-1/2 in. x 10 ft. Galvanized Steel Drip Edge Flashing in White",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-1-1-2-in-x-1-1-2-in-x-10-ft-Galvanized-Steel-Drip-Edge-Flashing-in-White-RE15WH/202093168",
+   "first": {
+    "price": {
+     "shelf": 8.24,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 45
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202091130",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "3 in. x 10 ft. White Vinyl Drip Edge Flashing",
+   "url": "https://www.homedepot.com/p/Amerimax-Home-Products-3-in-x-10-ft-White-Vinyl-Drip-Edge-Flashing-T0401/202091130",
+   "first": {
+    "price": {
+     "shelf": 6.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 22
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202093169",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "1-1/2 in. x 1-1/2 in. x 10 ft. Galvanized Steel Drip Edge Flashing",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-1-1-2-in-x-1-1-2-in-x-10-ft-Galvanized-Steel-Drip-Edge-Flashing-RE15G/202093169",
+   "first": {
+    "price": {
+     "shelf": 9.24,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 36
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202220621",
+   "why": "stratified",
+   "basket": "stepFlashing",
+   "name": "2 in. x 3 in. x 10 ft. Galvanized Steel 90\u00b0 L Flashing in Dark Brown",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-2-in-x-3-in-x-10-ft-Galvanized-Steel-90-L-Flashing-in-Dark-Brown-LF23BRW/202220621",
+   "first": {
+    "price": {
+     "shelf": 15.78,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 27
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202341800",
+   "why": "stratified",
+   "basket": "stepFlashing",
+   "name": "5 in. x 8 in. Galvanized Steel Step Flashing (25-Pack)",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-5-in-x-8-in-Galvanized-Steel-Step-Flashing-25-Pack-SF358G-25/202341800",
+   "first": {
+    "price": {
+     "shelf": 31.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "335228847",
+   "why": "stratified",
+   "basket": "valley",
+   "name": "6 in. x 50 ft. Aluminum Roll Valley Flashing",
+   "url": "https://www.homedepot.com/p/LSFA-6-in-x-50-ft-Aluminum-Roll-Valley-Flashing-HD-wd1/335228847",
+   "first": {
+    "price": {
+     "shelf": 63.89,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 50.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "318608327",
+   "why": "stratified",
+   "basket": "valley",
+   "name": "20 in. x 50 ft. Aluminum Roll Valley Flashing",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-20-in-x-50-ft-Aluminum-Roll-Valley-Flashing-A999-50-20/318608327",
+   "first": {
+    "price": {
+     "shelf": 83.01,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 50.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202078070",
+   "why": "stratified",
+   "basket": "pipeBoot",
+   "name": "No-Calk Flex-Flash 7-1/4 in. x 11-1/2 in. Rubber Flexible Vent Pipe Roof Flashing with 4 in. Diameter",
+   "url": "https://www.homedepot.com/p/Oatey-No-Calk-Flex-Flash-7-1-4-in-x-11-1-2-in-Rubber-Flexible-Vent-Pipe-Roof-Flashing-with-4-in-Diameter-14041/202078070",
+   "first": {
+    "price": {
+     "shelf": 9.15,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "204717956",
+   "why": "stratified",
+   "basket": "pipeBoot",
+   "name": "No-Calk 18 in. x 18 in. Rustproof Vent Pipe Roof Flashing with 3 in. Diameter",
+   "url": "https://www.homedepot.com/p/Oatey-No-Calk-18-in-x-18-in-Rustproof-Vent-Pipe-Roof-Flashing-with-3-in-Diameter-12852/204717956",
+   "first": {
+    "price": {
+     "shelf": 18.64,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:52:11.452Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "332048560",
+   "why": "stratified",
+   "basket": "ridgeVent",
+   "name": "48 in. NFA 18 Standard Polypropylene Ridge Vent, Black",
+   "url": "https://www.homedepot.com/p/EZ-GUNNER-48-in-NFA-18-Standard-Polypropylene-Ridge-Vent-Black-1920/332048560",
+   "first": {
+    "price": {
+     "shelf": 99.99,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:58:54.435Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "308306207",
+   "why": "stratified",
+   "basket": "ridgeVent",
+   "name": "Shingle Over, Edge Vent, Intake Vent (Sold in Carton of 10-Pieces only)",
+   "url": "https://www.homedepot.com/p/Air-Vent-Shingle-Over-Edge-Vent-Intake-Vent-Sold-in-Carton-of-10-Pieces-only-EVI/308306207",
+   "first": {
+    "price": {
+     "shelf": 178,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:58:54.435Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "312640208",
+   "why": "stratified",
+   "basket": "boxVent",
+   "name": "144 sq. in. NFA Galvanized Dome Roof Louver Static Vent in Weathered Wood",
+   "url": "https://www.homedepot.com/p/Master-Flow-144-sq-in-NFA-Galvanized-Dome-Roof-Louver-Static-Vent-in-Weathered-Wood-DRL144WW/312640208",
+   "first": {
+    "price": {
+     "shelf": 63.28,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:58:54.435Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "204488844",
+   "why": "stratified",
+   "basket": "boxVent",
+   "name": "65 sq. in. NFA Gray Resin High Impact Slant Back Roof Louver Static Vent (Carton of 6)",
+   "url": "https://www.homedepot.com/p/Master-Flow-65-sq-in-NFA-Gray-Resin-High-Impact-Slant-Back-Roof-Louver-Static-Vent-Carton-of-6-IR65G-6/204488844",
+   "first": {
+    "price": {
+     "shelf": 133.6,
+     "per": "case"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:58:54.435Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "330291379",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "1-1/4 in. Electro Galvanized Smooth Shank Coil Roofing Nails (48 Boxes Per Pallet 7,200 Per Box)",
+   "url": "https://www.homedepot.com/p/Roofing-Nation-LLC-1-1-4-in-Electro-Galvanized-Smooth-Shank-Coil-Roofing-Nails-48-Boxes-Per-Pallet-7-200-Per-Box-EGSSCRN125PALLET/330291379",
+   "first": {
+    "price": {
+     "shelf": 1755.17,
+     "per": "pallet(unit load)"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:25:22.640Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "318785956",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "1-1/2 in. x 0.120 Gauge 15-Degree Electro Galvanized Coil Roofing (7200 per Box)",
+   "url": "https://www.homedepot.com/p/1-1-2-in-x-0-120-Gauge-15-Degree-Electro-Galvanized-Coil-Roofing-7200-per-Box-HGC112EGCRFG/318785956",
+   "first": {
+    "price": {
+     "shelf": 87.48,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 3
+    },
+    "capturedAt": "2026-12-08T21:25:22.640Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "318785954",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "1-1/4 in. x 0.120 in. 15-Degree Wire Collated Electrogalvanized Ring Shank Coil Roofing Nails 7,200 Per Box",
+   "url": "https://www.homedepot.com/p/HUTTIG-GRIP-1-1-4-in-x-0-120-in-15-Degree-Wire-Collated-Electrogalvanized-Ring-Shank-Coil-Roofing-Nails-7-200-Per-Box-HGC114EGRCRFG/318785954",
+   "first": {
+    "price": {
+     "shelf": 41.22,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:25:22.640Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "328605534",
+   "why": "stratified",
+   "basket": "capNails",
+   "name": "1-1/2 in. x 4D Zinc Ring Shank Steel Cap Non-Collated Roofing Nails 0.5 lbs. (53-Count)",
+   "url": "https://www.homedepot.com/p/Everbilt-1-1-2-in-x-4D-Zinc-Ring-Shank-Steel-Cap-Non-Collated-Roofing-Nails-0-5-lbs-53-Count-EB0127095/328605534",
+   "first": {
+    "price": {
+     "shelf": 10.49,
+     "per": "set"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:25:22.640Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "342775868",
+   "why": "stratified",
+   "basket": "capNails",
+   "name": "4 in. x 12-Gauge Electrogalvanized Ring Shank Steel Cap Roofing Nail 25 lbs. Box",
+   "url": "https://www.homedepot.com/p/Stinger-4-in-x-12-Gauge-Electrogalvanized-Ring-Shank-Steel-Cap-Roofing-Nail-25-lbs-Box-0127203/342775868",
+   "first": {
+    "price": {
+     "shelf": 81.95,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:25:22.640Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "100171631",
+   "why": "stratified",
+   "basket": "handNails",
+   "name": "1-1/2 in. x 11-Gauge Electrogalvanized Flat Head Smooth Shank Roofing Nails 30 lb. Box",
+   "url": "https://www.homedepot.com/p/Grip-Rite-1-1-2-in-x-11-Gauge-Electrogalvanized-Flat-Head-Smooth-Shank-Roofing-Nails-30-lb-Box-112EGRFGBK/100171631",
+   "first": {
+    "price": {
+     "shelf": 53,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 5
+    },
+    "capturedAt": "2026-12-08T21:25:22.640Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "318170179",
+   "why": "stratified",
+   "basket": "handNails",
+   "name": "2 in. Electro-Galvanized Roofing Nails - 5 lbs./Box",
+   "url": "https://www.homedepot.com/p/PRO-FIT-2-in-Electro-Galvanized-Roofing-Nails-5-lbs-Box-0132135/318170179",
+   "first": {
+    "price": {
+     "shelf": 15.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:25:22.640Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "329917654",
+   "why": "stratified",
+   "basket": "roofCement",
+   "name": "0.9 Gal. Rubberized Roof Patch (4 Per Case)",
+   "url": "https://www.homedepot.com/p/Leak-Stopper-0-9-Gal-Rubberized-Roof-Patch-4-Per-Case-0311-GA-4/329917654",
+   "first": {
+    "price": {
+     "shelf": 61.31,
+     "per": "case"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:55:36.081Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202091010",
+   "why": "stratified",
+   "basket": "roofCement",
+   "name": "15 Plastic Black Roof Cement Caulk 10.1 oz.",
+   "url": "https://www.homedepot.com/p/Roofers-Choice-15-Plastic-Black-Roof-Cement-Caulk-10-1-oz-RC015004/202091010",
+   "first": {
+    "price": {
+     "shelf": 2.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:55:36.081Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "325629910",
+   "why": "stratified",
+   "basket": "roofSealant",
+   "name": "Premium Roof Armor 5 gal. 100% Acrylic White Elastomeric and Reflective Roof Coating",
+   "url": "https://www.homedepot.com/p/Ames-Premium-Roof-Armor-5-gal-100-Acrylic-White-Elastomeric-and-Reflective-Roof-Coating-PRA5/325629910",
+   "first": {
+    "price": {
+     "shelf": 208,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:55:36.081Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "202091011",
+   "why": "stratified",
+   "basket": "roofSealant",
+   "name": "212 All Purpose Crystal Clear Sealant Caulk 10.1 oz.",
+   "url": "https://www.homedepot.com/p/Henry-212-All-Purpose-Crystal-Clear-Sealant-Caulk-10-1-oz-HE212202/202091011",
+   "first": {
+    "price": {
+     "shelf": 12.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 78
+    },
+    "capturedAt": "2026-12-08T20:55:36.081Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "319525888",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "12 ft. SM-Rib Galvalume Steel 29-Gauge Roof/Siding Panel in Black",
+   "url": "https://www.homedepot.com/p/12-ft-SM-Rib-Galvalume-Steel-29-Gauge-Roof-Siding-Panel-in-Black-987648/319525888",
+   "first": {
+    "price": {
+     "shelf": 59.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 20
+    },
+    "capturedAt": "2026-12-08T20:54:07.814Z",
+    "perSquare": null,
+    "coverage": {
+     "pieceLengthFt": 12.0
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "338539720",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "1ft x 25ft Corrugated Aluminum Flashing Sheet Roll Metal Roof Panels 32 Gauge 0.0078in Thick ASTM B209 1060 Alloy Silver",
+   "url": "https://www.homedepot.com/p/1ft-x-25ft-Corrugated-Aluminum-Flashing-Sheet-Roll-Metal-Roof-Panels-32-Gauge-0-0078in-Thick-ASTM-B209-1060-Alloy-Silver-47922FSA05/338539720",
+   "first": {
+    "price": {
+     "shelf": 78.41,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:54:07.814Z",
+    "perSquare": null,
+    "coverage": {
+     "pieceLengthFt": 25.0
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "340858003",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "1.4 ft. x 5.05 ft. Corrugated Roof Panel 30 Gauge Galvanized Steel Metal Roof Panel Black 10 Pack",
+   "url": "https://www.homedepot.com/p/1-4-ft-x-5-05-ft-Corrugated-Roof-Panel-30-Gauge-Galvanized-Steel-Metal-Roof-Panel-Black-10-Pack-55522FSA05/340858003",
+   "first": {
+    "price": {
+     "shelf": 408,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:54:07.814Z",
+    "perSquare": null,
+    "coverage": {
+     "pieceLengthFt": 5.05
+    }
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "100067957",
+   "why": "stratified",
+   "basket": "metalTrim",
+   "name": "24 in. Horizontal Plastic Roof Closure Strips (6-Pack)",
+   "url": "https://www.homedepot.com/p/Suntuf-24-in-Horizontal-Plastic-Roof-Closure-Strips-6-Pack-92770/100067957",
+   "first": {
+    "price": {
+     "shelf": 7.48,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 77
+    },
+    "capturedAt": "2026-12-08T20:54:07.814Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3102",
+   "itemId": "100031165",
+   "why": "stratified",
+   "basket": "metalTrim",
+   "name": "Shelterguard AR3 14 in. x 10-1/2 ft. Steel Ridge Cap Flashing in Evergreen",
+   "url": "https://www.homedepot.com/p/Shelterguard-AR3-14-in-x-10-1-2-ft-Steel-Ridge-Cap-Flashing-in-Evergreen-4849612875/100031165",
+   "first": {
+    "price": {
+     "shelf": 39.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 12
+    },
+    "capturedAt": "2026-12-08T20:54:07.814Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 2.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "206830645",
+   "why": "winner-cheapest",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Onyx Black Algae Resistant Laminate Architectural Roofing Shingles (32.8 sq. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Onyx-Black-Algae-Resistant-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-per-Bundle-786353/206830645",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": false,
+     "qty": 0
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "340399395",
+   "why": "winner-cheapest",
+   "basket": "syntheticUnderlayment",
+   "name": "Pro Synthetic Underlayment 1000 sq. ft. 4 ft. x 250 ft.",
+   "url": "https://www.homedepot.com/p/Pro-Synthetic-Underlayment-1000-sq-ft-4-ft-x-250-ft-5008201/340399395",
+   "first": {
+    "price": {
+     "shelf": 70.8,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 7.08,
+    "coverage": {
+     "sqft": 1000.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "100092007",
+   "why": "winner-cheapest",
+   "basket": "felt",
+   "name": "15  432 sq. ft. Felt Roof Deck Protection",
+   "url": "https://www.homedepot.com/p/Warrior-Roofing-15-432-sq-ft-Felt-Roof-Deck-Protection-D406-0/100092007",
+   "first": {
+    "price": {
+     "shelf": 36.97,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 35
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 8.56,
+    "coverage": {
+     "sqft": 432.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "337772677",
+   "why": "winner-cheapest",
+   "basket": "iceWater",
+   "name": "3.3 ft. x 32 ft. Self-Adhesive Waterproofing Membrane Peel and Stick Underlayment for Roofing, Foundation",
+   "url": "https://www.homedepot.com/p/Wellco-3-3-ft-x-32-ft-Self-Adhesive-Waterproofing-Membrane-Peel-and-Stick-Underlayment-for-Roofing-Foundation-RSWMP33321P/337772677",
+   "first": {
+    "price": {
+     "shelf": 50,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 47.35,
+    "coverage": {
+     "sqft": 105.6,
+     "source": "label dimensions (width x length)"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "205655963",
+   "why": "winner-most-reviewed",
+   "basket": "architecturalShingle",
+   "name": "TruDefinition Duration Driftwood Algae Resistant Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-TruDefinition-Duration-Driftwood-Algae-Resistant-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-TD30/205655963",
+   "first": {
+    "price": {
+     "shelf": 47.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": false,
+     "qty": 0
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": 146.25,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "204382443",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Slateline Antique Slate Designer Laminated Architectural Shingles (33.3 sq. ft. per Bundle) (16-pieces)",
+   "url": "https://www.homedepot.com/p/GAF-Slateline-Antique-Slate-Designer-Laminated-Architectural-Shingles-33-3-sq-ft-per-Bundle-16-pieces-0711014/204382443",
+   "first": {
+    "price": {
+     "shelf": 75.14,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": 225.65,
+    "coverage": {
+     "sqft": 33.3,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "312137377",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Brownwood Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle) (21-Pieces)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Brownwood-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-21-Pieces-HK23/312137377",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 53
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "205655917",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Estate Gray Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Estate-Gray-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-HK20/205655917",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 108
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "204382439",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Woodland Castlewood Gray Designer Laminated Architectural Shingles (25 sq. ft. per Bundle) (14-pieces)",
+   "url": "https://www.homedepot.com/p/GAF-Woodland-Castlewood-Gray-Designer-Laminated-Architectural-Shingles-25-sq-ft-per-Bundle-14-pieces-0688153/204382439",
+   "first": {
+    "price": {
+     "shelf": 61.42,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": 245.68,
+    "coverage": {
+     "sqft": 25.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "205929463",
+   "why": "stratified",
+   "basket": "hipRidge",
+   "name": "ProEdge Desert Tan Algae Resistant Hip and Ridge Roofing Shingles (33 lin. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-ProEdge-Desert-Tan-Algae-Resistant-Hip-and-Ridge-Roofing-Shingles-33-lin-ft-per-Bundle-HPA11/205929463",
+   "first": {
+    "price": {
+     "shelf": 77.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 14
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "204381611",
+   "why": "stratified",
+   "basket": "hipRidge",
+   "name": "Timbertex English Gray Double-Layer Hip and Ridge Cap Roofing Shingles (20 lin. ft. per Bundle) (30-pieces)",
+   "url": "https://www.homedepot.com/p/GAF-Timbertex-English-Gray-Double-Layer-Hip-and-Ridge-Cap-Roofing-Shingles-20-lin-ft-per-Bundle-30-pieces-0847280/204381611",
+   "first": {
+    "price": {
+     "shelf": 69.78,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 20.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "203225503",
+   "why": "stratified",
+   "basket": "starter",
+   "name": "QuickStart 33 lin. ft. Peel and Stick Roofing Starter Shingle Roll",
+   "url": "https://www.homedepot.com/p/GAF-QuickStart-33-lin-ft-Peel-and-Stick-Roofing-Starter-Shingle-Roll-1122000FR/203225503",
+   "first": {
+    "price": {
+     "shelf": 32.97,
+     "per": "linear feet"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "205664209",
+   "why": "stratified",
+   "basket": "starter",
+   "name": "Self Adhering Starter Roll (33.3 lin. ft.)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Self-Adhering-Starter-Roll-33-3-lin-ft-SS01/205664209",
+   "first": {
+    "price": {
+     "shelf": 32.97,
+     "per": "linear feet"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 21
+    },
+    "capturedAt": "2026-12-08T21:00:44.791Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.3,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "321859311",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "42 in. x 286 ft. Tyvek Roof Protector Underlayment",
+   "url": "https://www.homedepot.com/p/DuPont-42-in-x-286-ft-Tyvek-Roof-Protector-Underlayment-BWTYVRP4/321859311",
+   "first": {
+    "price": {
+     "shelf": 108,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 10.79,
+    "coverage": {
+     "sqft": 1001.0,
+     "source": "label dimensions (width x length)"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "335952003",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "EXO50 1000 sq. ft. Premium Synthetic Roofing Underlayment Roll",
+   "url": "https://www.homedepot.com/p/Stinger-EXO50-1000-sq-ft-Premium-Synthetic-Roofing-Underlayment-Roll-0342975/335952003",
+   "first": {
+    "price": {
+     "shelf": 176.88,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 17.69,
+    "coverage": {
+     "sqft": 1000.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "206885977",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "Tiger Paw 1000 sq. ft. Premium Synthetic Roofing Underlayment Roll",
+   "url": "https://www.homedepot.com/p/GAF-Tiger-Paw-1000-sq-ft-Premium-Synthetic-Roofing-Underlayment-Roll-0980/206885977",
+   "first": {
+    "price": {
+     "shelf": 195.6,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 19.56,
+    "coverage": {
+     "sqft": 1000.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "100086691",
+   "why": "stratified",
+   "basket": "felt",
+   "name": "#30 216 sq. ft. Felt Roof Deck Protection",
+   "url": "https://www.homedepot.com/p/Warrior-Roofing-30-216-sq-ft-Felt-Roof-Deck-Protection-D414-0/100086691",
+   "first": {
+    "price": {
+     "shelf": 36.97,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 33
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 17.12,
+    "coverage": {
+     "sqft": 216.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "342441625",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "51.82 sq. ft. Roll Polyethylene Self-Adhesive Roof Sealant Tape Waterproof, Soundproof for Roof Joint and Repair Silver",
+   "url": "https://www.homedepot.com/p/TITANKIT-PRO-51-82-sq-ft-Roll-Polyethylene-Self-Adhesive-Roof-Sealant-Tape-Waterproof-Soundproof-for-Roof-Joint-and-Repair-Silver-laymentY5010/342441625",
+   "first": {
+    "price": {
+     "shelf": 129.9,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": null,
+    "coverage": {
+     "sqft": 51.82,
+     "source": "label",
+     "check": "implausible $/sq (250.68): not normalised"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "343644933",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "10.7 sq. ft. (7.87 in. x 196.8 in.) Roll Polyethylene Self-Adhesive Roof Sealant Tape Waterproof, Silver (2 Roll)",
+   "url": "https://www.homedepot.com/p/TITANKIT-PRO-10-7-sq-ft-7-87-in-x-196-8-in-Roll-Polyethylene-Self-Adhesive-Roof-Sealant-Tape-Waterproof-Silver-2-Roll-RoofYS-20CM2/343644933",
+   "first": {
+    "price": {
+     "shelf": 56.14,
+     "per": "roll",
+     "was": 91.05,
+     "pctOff": 38
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": null,
+    "coverage": {
+     "sqft": 10.7,
+     "source": "label",
+     "check": "implausible $/sq (524.67): not normalised"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "305900401",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "WeatherLock Mat (200 Sq. Ft.) Ice and Water Barrier",
+   "url": "https://www.homedepot.com/p/Owens-Corning-WeatherLock-Mat-200-Sq-Ft-Ice-and-Water-Barrier-AA38/305900401",
+   "first": {
+    "price": {
+     "shelf": 108,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:01:10.669Z",
+    "perSquare": 54.0,
+    "coverage": {
+     "sqft": 200.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "319526696",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "6.5 in. x 10 ft. 29-Gauge Galvalume GR2 Gable Rake Flashing in Black",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-6-5-in-x-10-ft-29-Gauge-Galvalume-GR2-Gable-Rake-Flashing-in-Black-987652/319526696",
+   "first": {
+    "price": {
+     "shelf": 35.86,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "202091130",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "3 in. x 10 ft. White Vinyl Drip Edge Flashing",
+   "url": "https://www.homedepot.com/p/Amerimax-Home-Products-3-in-x-10-ft-White-Vinyl-Drip-Edge-Flashing-T0401/202091130",
+   "first": {
+    "price": {
+     "shelf": 6.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 31
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "300078724",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "3 in. x 10.5 ft. Light Gray Steel Trim Eave Flashing for Shelterguard",
+   "url": "https://www.homedepot.com/p/Fabral-3-in-x-10-5-ft-Light-Gray-Steel-Trim-Eave-Flashing-for-Shelterguard-4875255889/300078724",
+   "first": {
+    "price": {
+     "shelf": 21.39,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.5,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "202579171",
+   "why": "stratified",
+   "basket": "stepFlashing",
+   "name": "8 in. x 12 in. Galvanized Steel Flashing Shingle in Black/Gray",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-8-in-x-12-in-Galvanized-Steel-Flashing-Shingle-in-Black-Gray-S812BLGREA-100/202579171",
+   "first": {
+    "price": {
+     "shelf": 3.24,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 279
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "202221042",
+   "why": "stratified",
+   "basket": "stepFlashing",
+   "name": "4 in. x 12 in. Galvanized Steel Step Flashing in Dark Brown",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-4-in-x-12-in-Galvanized-Steel-Step-Flashing-in-Dark-Brown-SF4412BRWEA-100/202221042",
+   "first": {
+    "price": {
+     "shelf": 3.48,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 161
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "318608327",
+   "why": "stratified",
+   "basket": "valley",
+   "name": "20 in. x 50 ft. Aluminum Roll Valley Flashing",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-20-in-x-50-ft-Aluminum-Roll-Valley-Flashing-A999-50-20/318608327",
+   "first": {
+    "price": {
+     "shelf": 83.01,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 50.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "344285163",
+   "why": "stratified",
+   "basket": "valley",
+   "name": "14 in. x 50 ft. Galvanized Steel Roll Valley Flashing",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-14-in-x-50-ft-Galvanized-Steel-Roll-Valley-Flashing-518902/344285163",
+   "first": {
+    "price": {
+     "shelf": 85.64,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 6
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 50.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "336834662",
+   "why": "stratified",
+   "basket": "pipeBoot",
+   "name": "5 in. x 7 in. Silver Aluminum Roll Flashing Sheet for Shed Weatherproofing Area of Roof Flashing or Skylight, 20 PCS",
+   "url": "https://www.homedepot.com/p/Laybus-5-in-x-7-in-Silver-Aluminum-Roll-Flashing-Sheet-for-Shed-Weatherproofing-Area-of-Roof-Flashing-or-Skylight-20-PCS-DL76u4QZ5/336834662",
+   "first": {
+    "price": {
+     "shelf": 44.27,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "202216826",
+   "why": "stratified",
+   "basket": "pipeBoot",
+   "name": "6 in. Aluminum Code Cap Base Vent Pipe Flashing",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-6-in-Aluminum-Code-Cap-Base-Vent-Pipe-Flashing-CC6B/202216826",
+   "first": {
+    "price": {
+     "shelf": 48.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:02:55.015Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "206481869",
+   "why": "stratified",
+   "basket": "ridgeVent",
+   "name": "CV1 Classic Rib 3 ft. Foam Ridge Vent (4-Pack)",
+   "url": "https://www.homedepot.com/p/Closure-Vent-CV1-Classic-Rib-3-ft-Foam-Ridge-Vent-4-Pack-CV1-Classic-4PACK/206481869",
+   "first": {
+    "price": {
+     "shelf": 30.59,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:08:52.553Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 3.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "206518855",
+   "why": "stratified",
+   "basket": "ridgeVent",
+   "name": "CV3 Classic Rib 3 ft. Foam Ridge Vent",
+   "url": "https://www.homedepot.com/p/Closure-Vent-CV3-Classic-Rib-3-ft-Foam-Ridge-Vent-CV3-Classic-50each-CASE/206518855",
+   "first": {
+    "price": {
+     "shelf": 479.71,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:08:52.553Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 3.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "308306114",
+   "why": "stratified",
+   "basket": "boxVent",
+   "name": "144 sq. in. NFA Galvanized Round-Top Roof Louver Static Vent in Weatherwood (1 per Carton)",
+   "url": "https://www.homedepot.com/p/Air-Vent-144-sq-in-NFA-Galvanized-Round-Top-Roof-Louver-Static-Vent-in-Weatherwood-1-per-Carton-B144WW/308306114",
+   "first": {
+    "price": {
+     "shelf": 63.93,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:08:52.553Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "202321470",
+   "why": "stratified",
+   "basket": "boxVent",
+   "name": "Pop Vent 144 NFA 14 in. Dia Aluminum Roof Louver Exhaust Vent in Mill Finish",
+   "url": "https://www.homedepot.com/p/Active-Ventilation-Pop-Vent-144-NFA-14-in-Dia-Aluminum-Roof-Louver-Exhaust-Vent-in-Mill-Finish-PV-14-C1/202321470",
+   "first": {
+    "price": {
+     "shelf": 70.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:08:52.553Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "342620549",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "5-Pack 1-1/4 in. x 0.120 in. Gauge 15\u00b0 Smooth Shank Electrogalvanized Wire Collated Coil Roofing Nails (36000/Bundle)",
+   "url": "https://www.homedepot.com/p/Grip-Rite-5-Pack-1-1-4-in-x-0-120-in-Gauge-15-Smooth-Shank-Electrogalvanized-Wire-Collated-Coil-Roofing-Nails-36000-Bundle-GRCR3DGALM5/342620549",
+   "first": {
+    "price": {
+     "shelf": 212.03,
+     "per": "set"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:04.771Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "100159905",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "1-3/4 in. x 0.120 in. 15\u00b0 Wire Collated Electrogalvanized Smooth Shank Coil Roofing Nails 7200 per Box",
+   "url": "https://www.homedepot.com/p/Grip-Rite-1-3-4-in-x-0-120-in-15-Wire-Collated-Electrogalvanized-Smooth-Shank-Coil-Roofing-Nails-7200-per-Box-GRCR5DGAL/100159905",
+   "first": {
+    "price": {
+     "shelf": 146,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:04.771Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "207070006",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "1-1/4 in. x 0.120-Gauge Wire Electro-Galvanized Steel Coil Roofing Nails (7,200 Pack)",
+   "url": "https://www.homedepot.com/p/DEWALT-1-1-4-in-x-0-120-Gauge-Wire-Electro-Galvanized-Steel-Coil-Roofing-Nails-7-200-Pack-DWCR3DGAL/207070006",
+   "first": {
+    "price": {
+     "shelf": 96.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:04.771Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "328605534",
+   "why": "stratified",
+   "basket": "capNails",
+   "name": "1-1/2 in. x 4D Zinc Ring Shank Steel Cap Non-Collated Roofing Nails 0.5 lbs. (53-Count)",
+   "url": "https://www.homedepot.com/p/Everbilt-1-1-2-in-x-4D-Zinc-Ring-Shank-Steel-Cap-Non-Collated-Roofing-Nails-0-5-lbs-53-Count-EB0127095/328605534",
+   "first": {
+    "price": {
+     "shelf": 10.49,
+     "per": "set"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:04.771Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "342775868",
+   "why": "stratified",
+   "basket": "capNails",
+   "name": "4 in. x 12-Gauge Electrogalvanized Ring Shank Steel Cap Roofing Nail 25 lbs. Box",
+   "url": "https://www.homedepot.com/p/Stinger-4-in-x-12-Gauge-Electrogalvanized-Ring-Shank-Steel-Cap-Roofing-Nail-25-lbs-Box-0127203/342775868",
+   "first": {
+    "price": {
+     "shelf": 81.95,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:04.771Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "205427380",
+   "why": "stratified",
+   "basket": "handNails",
+   "name": "3d x 1-1/4 in. Stainless Steel Annular Ring Shank Roofing Nail (30-Pack)",
+   "url": "https://www.homedepot.com/p/Simpson-Strong-Tie-3d-x-1-1-4-in-Stainless-Steel-Annular-Ring-Shank-Roofing-Nail-30-Pack-T311ARN-RP30/205427380",
+   "first": {
+    "price": {
+     "shelf": 3.75,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:04.771Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "328604783",
+   "why": "stratified",
+   "basket": "handNails",
+   "name": "2 in. x 6D Electro-Galvanized Non-Collated Roofing Nails 30 lbs. (4055-Count)",
+   "url": "https://www.homedepot.com/p/Everbilt-2-in-x-6D-Electro-Galvanized-Non-Collated-Roofing-Nails-30-lbs-4055-Count-EB0132136/328604783",
+   "first": {
+    "price": {
+     "shelf": 62.28,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:04.771Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "339395091",
+   "why": "stratified",
+   "basket": "roofCement",
+   "name": "QuickPatch 0.85 oz. Black Waterproof Asphalt Roof Leak Flashing",
+   "url": "https://www.homedepot.com/p/KING-PRODUCTS-QuickPatch-0-85-oz-Black-Waterproof-Asphalt-Roof-Leak-Flashing-KP600383/339395091",
+   "first": {
+    "price": {
+     "shelf": 19.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:05:49.443Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "100319545",
+   "why": "stratified",
+   "basket": "roofCement",
+   "name": "4.75 Gal. Wet-R-Dri Plus Pro Flashing Asphalt Roof Patch Coating Cement",
+   "url": "https://www.homedepot.com/p/Gardner-4-75-Gal-Wet-R-Dri-Plus-Pro-Flashing-Asphalt-Roof-Patch-Coating-Cement-7345-GA/100319545",
+   "first": {
+    "price": {
+     "shelf": 70.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:05:49.443Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "206030008",
+   "why": "stratified",
+   "basket": "roofSealant",
+   "name": "884 Tropi-Cool White 100% Silicone Roof Sealant Caulk 10.1 oz.",
+   "url": "https://www.homedepot.com/p/Henry-884-Tropi-Cool-White-100-Silicone-Roof-Sealant-Caulk-10-1-oz-HE884004/206030008",
+   "first": {
+    "price": {
+     "shelf": 21.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 137
+    },
+    "capturedAt": "2026-12-08T21:05:49.443Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "306737169",
+   "why": "stratified",
+   "basket": "roofSealant",
+   "name": "10.1 oz. Crystal Clear Acrylic Roof Sealant",
+   "url": "https://www.homedepot.com/p/Rust-Oleum-10-1-oz-Crystal-Clear-Acrylic-Roof-Sealant-301825/306737169",
+   "first": {
+    "price": {
+     "shelf": 9.86,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:05:49.443Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "700744892",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "32 in. x 36 in. 0.013 in. Thick Galvanized Steel Roof Panel in Gray for Small Roofing Projects (12-Pack)",
+   "url": "https://www.homedepot.com/p/ARVELLA-DEYNOR-INC-32-in-x-36-in-0-013-in-Thick-Galvanized-Steel-Roof-Panel-in-Gray-for-Small-Roofing-Projects-12-Pack-Y9VZEKEQ/700744892",
+   "first": {
+    "price": {
+     "shelf": 380.15,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:04:34.779Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "700561400",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "20-Piece Black Galvanized Steel Corrugated Standard Metal Roofing Panels for Sheds, Carports and Patios",
+   "url": "https://www.homedepot.com/p/ARVELLA-DEYNOR-INC-20-Piece-Black-Galvanized-Steel-Corrugated-Standard-Metal-Roofing-Panels-for-Sheds-Carports-and-Patios-7DRKUXJZ/700561400",
+   "first": {
+    "price": {
+     "shelf": 354.11,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:04:34.779Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "700676828",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "10-Pack 61.4 in. x 17 in. Corrugated Galvanized Steel Standard Metal Roofing Panels with Steel Screws",
+   "url": "https://www.homedepot.com/p/ARVELLA-DEYNOR-INC-10-Pack-61-4-in-x-17-in-Corrugated-Galvanized-Steel-Standard-Metal-Roofing-Panels-with-Steel-Screws-B2KJWB62/700676828",
+   "first": {
+    "price": {
+     "shelf": 330.03,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:04:34.779Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "100050433",
+   "why": "stratified",
+   "basket": "metalTrim",
+   "name": "24 in. Universal Vertical Plastic Roof Closure Strips (6-Pack)",
+   "url": "https://www.homedepot.com/p/Suntuf-24-in-Universal-Vertical-Plastic-Roof-Closure-Strips-6-Pack-92772/100050433",
+   "first": {
+    "price": {
+     "shelf": 7.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:04:34.779Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3106",
+   "itemId": "100060306",
+   "why": "stratified",
+   "basket": "metalTrim",
+   "name": "4 ft. Polycarbonate Wall Connector Flashing in Clear",
+   "url": "https://www.homedepot.com/p/Suntuf-4-ft-Polycarbonate-Wall-Connector-Flashing-in-Clear-108657/100060306",
+   "first": {
+    "price": {
+     "shelf": 19.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:04:34.779Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 4.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "206830645",
+   "why": "winner-cheapest",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Onyx Black Algae Resistant Laminate Architectural Roofing Shingles (32.8 sq. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Onyx-Black-Algae-Resistant-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-per-Bundle-786353/206830645",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 259
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "340399395",
+   "why": "winner-cheapest",
+   "basket": "syntheticUnderlayment",
+   "name": "Pro Synthetic Underlayment 1000 sq. ft. 4 ft. x 250 ft.",
+   "url": "https://www.homedepot.com/p/Pro-Synthetic-Underlayment-1000-sq-ft-4-ft-x-250-ft-5008201/340399395",
+   "first": {
+    "price": {
+     "shelf": 70.8,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 7.08,
+    "coverage": {
+     "sqft": 1000.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "100092007",
+   "why": "winner-cheapest",
+   "basket": "felt",
+   "name": "15  432 sq. ft. Felt Roof Deck Protection",
+   "url": "https://www.homedepot.com/p/Warrior-Roofing-15-432-sq-ft-Felt-Roof-Deck-Protection-D406-0/100092007",
+   "first": {
+    "price": {
+     "shelf": 36.97,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 38
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 8.56,
+    "coverage": {
+     "sqft": 432.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "337772677",
+   "why": "winner-cheapest",
+   "basket": "iceWater",
+   "name": "3.3 ft. x 32 ft. Self-Adhesive Waterproofing Membrane Peel and Stick Underlayment for Roofing, Foundation",
+   "url": "https://www.homedepot.com/p/Wellco-3-3-ft-x-32-ft-Self-Adhesive-Waterproofing-Membrane-Peel-and-Stick-Underlayment-for-Roofing-Foundation-RSWMP33321P/337772677",
+   "first": {
+    "price": {
+     "shelf": 50,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 47.35,
+    "coverage": {
+     "sqft": 105.6,
+     "source": "label dimensions (width x length)"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205655963",
+   "why": "winner-most-reviewed",
+   "basket": "architecturalShingle",
+   "name": "TruDefinition Duration Driftwood Algae Resistant Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-TruDefinition-Duration-Driftwood-Algae-Resistant-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-TD30/205655963",
+   "first": {
+    "price": {
+     "shelf": 47.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 176
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": 146.25,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "206598878",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Camelot II Charcoal Designer Laminated Architectural Shingles (25 sq. ft. per Bundle) (14-pieces)",
+   "url": "https://www.homedepot.com/p/GAF-Camelot-II-Charcoal-Designer-Laminated-Architectural-Shingles-25-sq-ft-per-Bundle-14-pieces-0692180/206598878",
+   "first": {
+    "price": {
+     "shelf": 51.25,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": 205.0,
+    "coverage": {
+     "sqft": 25.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205655965",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "TruDefinition Duration, Onyx Black, Algae Resistant Architectural Roof Shingles, (32.8 sq. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-TruDefinition-Duration-Onyx-Black-Algae-Resistant-Architectural-Roof-Shingles-32-8-sq-ft-per-Bundle-TD01/205655965",
+   "first": {
+    "price": {
+     "shelf": 47.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 150
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": 146.25,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "337935827",
+   "why": "stratified",
+   "basket": "architecturalShingle",
+   "name": "Timberline UHDZ Ultra Mat Charcoal Laminated High-Definition Shingles (33.33 sq. ft. Per Bundle) (21-Pieces)",
+   "url": "https://www.homedepot.com/p/GAF-Timberline-UHDZ-Ultra-Mat-Charcoal-Laminated-High-Definition-Shingles-33-33-sq-ft-Per-Bundle-21-Pieces-0582180/337935827",
+   "first": {
+    "price": {
+     "shelf": 67.88,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": 203.66,
+    "coverage": {
+     "sqft": 33.33,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205929463",
+   "why": "stratified",
+   "basket": "hipRidge",
+   "name": "ProEdge Desert Tan Algae Resistant Hip and Ridge Roofing Shingles (33 lin. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-ProEdge-Desert-Tan-Algae-Resistant-Hip-and-Ridge-Roofing-Shingles-33-lin-ft-per-Bundle-HPA11/205929463",
+   "first": {
+    "price": {
+     "shelf": 77.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 14
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205929460",
+   "why": "stratified",
+   "basket": "hipRidge",
+   "name": "ProEdge Driftwood Algae Resistant Hip and Ridge Roofing Shingles (41.95 lin. ft. per Bundle) (76 Pieces)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-ProEdge-Driftwood-Algae-Resistant-Hip-and-Ridge-Roofing-Shingles-41-95-lin-ft-per-Bundle-76-Pieces-HPA30/205929460",
+   "first": {
+    "price": {
+     "shelf": 77.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 13
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 41.95,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205664209",
+   "why": "stratified",
+   "basket": "starter",
+   "name": "Self Adhering Starter Roll (33.3 lin. ft.)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Self-Adhering-Starter-Roll-33-3-lin-ft-SS01/205664209",
+   "first": {
+    "price": {
+     "shelf": 32.97,
+     "per": "linear feet"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 26
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 33.3,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "100554953",
+   "why": "stratified",
+   "basket": "starter",
+   "name": "WeatherBlocker 50 lin. ft. Premium Eave and Rake Roofing Starter Strip Shingles",
+   "url": "https://www.homedepot.com/p/GAF-WeatherBlocker-50-lin-ft-Premium-Eave-and-Rake-Roofing-Starter-Strip-Shingles-1117000/100554953",
+   "first": {
+    "price": {
+     "shelf": 68.57,
+     "per": "linear feet"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:09:46.177Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 50.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "320488728",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "Eaveguard Shingle Underlayment Roll 195 sq. ft.",
+   "url": "https://www.homedepot.com/p/Henry-Eaveguard-Shingle-Underlayment-Roll-195-sq-ft-HE740916/320488728",
+   "first": {
+    "price": {
+     "shelf": 89.97,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 46.14,
+    "coverage": {
+     "sqft": 195.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "202646556",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "Deck-Armor 400 sq. ft. Premium Breathable Synthetic Roofing Underlayment Roll",
+   "url": "https://www.homedepot.com/p/GAF-Deck-Armor-400-sq-ft-Premium-Breathable-Synthetic-Roofing-Underlayment-Roll-0901/202646556",
+   "first": {
+    "price": {
+     "shelf": 141.61,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 35.4,
+    "coverage": {
+     "sqft": 400.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205035868",
+   "why": "stratified",
+   "basket": "syntheticUnderlayment",
+   "name": "FeltBuster 1000 sq. ft. Synthetic Roofing Underlayment Roll",
+   "url": "https://www.homedepot.com/p/GAF-FeltBuster-1000-sq-ft-Synthetic-Roofing-Underlayment-Roll-0973/205035868",
+   "first": {
+    "price": {
+     "shelf": 119,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 11.9,
+    "coverage": {
+     "sqft": 1000.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "318297739",
+   "why": "stratified",
+   "basket": "felt",
+   "name": "216 sq. ft. Felt Roof Underlayment",
+   "url": "https://www.homedepot.com/p/216-sq-ft-Felt-Roof-Underlayment-AP-0025/318297739",
+   "first": {
+    "price": {
+     "shelf": 39.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 18.5,
+    "coverage": {
+     "sqft": 216.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "100086691",
+   "why": "stratified",
+   "basket": "felt",
+   "name": "#30 216 sq. ft. Felt Roof Deck Protection",
+   "url": "https://www.homedepot.com/p/Warrior-Roofing-30-216-sq-ft-Felt-Roof-Deck-Protection-D414-0/100086691",
+   "first": {
+    "price": {
+     "shelf": 36.97,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 3
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 17.12,
+    "coverage": {
+     "sqft": 216.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "305900401",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "WeatherLock Mat (200 Sq. Ft.) Ice and Water Barrier",
+   "url": "https://www.homedepot.com/p/Owens-Corning-WeatherLock-Mat-200-Sq-Ft-Ice-and-Water-Barrier-AA38/305900401",
+   "first": {
+    "price": {
+     "shelf": 108,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 54.0,
+    "coverage": {
+     "sqft": 200.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205664211",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "WeatherLock G (200 Sq. Ft.) Granular Self-Sealing Ice and Water Shield Leak Barrier",
+   "url": "https://www.homedepot.com/p/Owens-Corning-WeatherLock-G-200-Sq-Ft-Granular-Self-Sealing-Ice-and-Water-Shield-Leak-Barrier-AA10/205664211",
+   "first": {
+    "price": {
+     "shelf": 114,
+     "per": "roll"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 1
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": 57.0,
+    "coverage": {
+     "sqft": 200.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "342441082",
+   "why": "stratified",
+   "basket": "iceWater",
+   "name": "25.91 sq. ft. Roll Polyethylene Self-Adhesive Roof Sealant Tape Waterproof, Soundproof for Roof Joint and Repair Silver",
+   "url": "https://www.homedepot.com/p/TITANKIT-PRO-25-91-sq-ft-Roll-Polyethylene-Self-Adhesive-Roof-Sealant-Tape-Waterproof-Soundproof-for-Roof-Joint-and-Repair-Silver-laymentY505/342441082",
+   "first": {
+    "price": {
+     "shelf": 73.12,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:10:12.000Z",
+    "perSquare": null,
+    "coverage": {
+     "sqft": 25.91,
+     "source": "label",
+     "check": "implausible $/sq (282.21): not normalised"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "202078171",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "No-Calk 10-3/4 in. x 14-1/2 in. Galvanized Steel Drip Edge Vent Pipe Roof Flashing with 2-1/2 in. Diameter",
+   "url": "https://www.homedepot.com/p/Oatey-No-Calk-10-3-4-in-x-14-1-2-in-Galvanized-Steel-Drip-Edge-Vent-Pipe-Roof-Flashing-with-2-1-2-in-Diameter-11874/202078171",
+   "first": {
+    "price": {
+     "shelf": 10.26,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "202093039",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "2-7/8 in. x 3/4 in. x 10 ft. Galvanized Steel Eave Drip Flashing in Black",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-2-7-8-in-x-3-4-in-x-10-ft-Galvanized-Steel-Eave-Drip-Flashing-in-Black-SDBL/202093039",
+   "first": {
+    "price": {
+     "shelf": 14.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 40
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "317409015",
+   "why": "stratified",
+   "basket": "dripEdge",
+   "name": "3 in. x 12 in. x 10.5 ft. White Galvanized Steel Eave Trim",
+   "url": "https://www.homedepot.com/p/3-in-x-12-in-x-10-5-ft-White-Galvanized-Steel-Eave-Trim-ST-RE-1000-195/317409015",
+   "first": {
+    "price": {
+     "shelf": 34.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 16
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.5,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "202341800",
+   "why": "stratified",
+   "basket": "stepFlashing",
+   "name": "5 in. x 8 in. Galvanized Steel Step Flashing (25-Pack)",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-5-in-x-8-in-Galvanized-Steel-Step-Flashing-25-Pack-SF358G-25/202341800",
+   "first": {
+    "price": {
+     "shelf": 31.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "202220606",
+   "why": "stratified",
+   "basket": "stepFlashing",
+   "name": "1 in. x 1-1/2 in. x 10 ft. Galvanized Steel 90\u00b0 L Flashing",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-1-in-x-1-1-2-in-x-10-ft-Galvanized-Steel-90-L-Flashing-LF115G/202220606",
+   "first": {
+    "price": {
+     "shelf": 8.54,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 22
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 10.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "318608633",
+   "why": "stratified",
+   "basket": "valley",
+   "name": "12 in. x 50 ft. Aluminum Roll Valley Flashing",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-12-in-x-50-ft-Aluminum-Roll-Valley-Flashing-A999-50-12/318608633",
+   "first": {
+    "price": {
+     "shelf": 41.05,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 50.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "203851114",
+   "why": "stratified",
+   "basket": "valley",
+   "name": "20 in. x 25 ft. Aluminum Roll Valley Flashing",
+   "url": "https://www.homedepot.com/p/20-in-x-25-ft-Aluminum-Roll-Valley-Flashing-68520/203851114",
+   "first": {
+    "price": {
+     "shelf": 63.24,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 7
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 25.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205655187",
+   "why": "stratified",
+   "basket": "pipeBoot",
+   "name": "No-Calk 12 in. x 15-1/2 in. Aluminum Black Vent Pipe Roof Flashing with 3 in. - 4 in. Adjustable Diameter",
+   "url": "https://www.homedepot.com/p/Oatey-No-Calk-12-in-x-15-1-2-in-Aluminum-Black-Vent-Pipe-Roof-Flashing-with-3-in-4-in-Adjustable-Diameter-12954/205655187",
+   "first": {
+    "price": {
+     "shelf": 9.9,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "204697316",
+   "why": "stratified",
+   "basket": "pipeBoot",
+   "name": "Roof Vent Pipe Collar Repair for 2 in. I.D. Vent Pipe in Black",
+   "url": "https://www.homedepot.com/p/Creative-Composites-Roof-Vent-Pipe-Collar-Repair-for-2-in-I-D-Vent-Pipe-in-Black-F20/204697316",
+   "first": {
+    "price": {
+     "shelf": 21.95,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:11:51.719Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "202052410",
+   "why": "stratified",
+   "basket": "ridgeVent",
+   "name": "Cobra Rigid Vent 3, 11.5 in. x 48 in. Roof Ridge Exhaust Vent in Black each",
+   "url": "https://www.homedepot.com/p/GAF-Cobra-Rigid-Vent-3-11-5-in-x-48-in-Roof-Ridge-Exhaust-Vent-in-Black-each-2018000/202052410",
+   "first": {
+    "price": {
+     "shelf": 12.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:17:43.602Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "206518855",
+   "why": "stratified",
+   "basket": "ridgeVent",
+   "name": "CV3 Classic Rib 3 ft. Foam Ridge Vent",
+   "url": "https://www.homedepot.com/p/Closure-Vent-CV3-Classic-Rib-3-ft-Foam-Ridge-Vent-CV3-Classic-50each-CASE/206518855",
+   "first": {
+    "price": {
+     "shelf": 479.71,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:17:43.602Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 3.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "203533725",
+   "why": "stratified",
+   "basket": "boxVent",
+   "name": "Aura Vent 113-NFA 12 in. Mill Finish Aluminum Roof Turbine Replacement Vent with Louver Design",
+   "url": "https://www.homedepot.com/p/Active-Ventilation-Aura-Vent-113-NFA-12-in-Mill-Finish-Aluminum-Roof-Turbine-Replacement-Vent-with-Louver-Design-AV-12-RF/203533725",
+   "first": {
+    "price": {
+     "shelf": 48.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:17:43.602Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "302739752",
+   "why": "stratified",
+   "basket": "boxVent",
+   "name": "144 sq. in. NFA Brown Galvanized Steel Static Roof Vent with Low Profile Dome",
+   "url": "https://www.homedepot.com/p/Maxx-Air-144-sq-in-NFA-Brown-Galvanized-Steel-Static-Roof-Vent-with-Low-Profile-Dome-VX25-BRN/302739752",
+   "first": {
+    "price": {
+     "shelf": 53.88,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:17:43.602Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "342620549",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "5-Pack 1-1/4 in. x 0.120 in. Gauge 15\u00b0 Smooth Shank Electrogalvanized Wire Collated Coil Roofing Nails (36000/Bundle)",
+   "url": "https://www.homedepot.com/p/Grip-Rite-5-Pack-1-1-4-in-x-0-120-in-Gauge-15-Smooth-Shank-Electrogalvanized-Wire-Collated-Coil-Roofing-Nails-36000-Bundle-GRCR3DGALM5/342620549",
+   "first": {
+    "price": {
+     "shelf": 212.03,
+     "per": "set"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:43.711Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "330291379",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "1-1/4 in. Electro Galvanized Smooth Shank Coil Roofing Nails (48 Boxes Per Pallet 7,200 Per Box)",
+   "url": "https://www.homedepot.com/p/Roofing-Nation-LLC-1-1-4-in-Electro-Galvanized-Smooth-Shank-Coil-Roofing-Nails-48-Boxes-Per-Pallet-7-200-Per-Box-EGSSCRN125PALLET/330291379",
+   "first": {
+    "price": {
+     "shelf": 1755.17,
+     "per": "pallet(unit load)"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:43.711Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "100137029",
+   "why": "stratified",
+   "basket": "coilNails",
+   "name": "1 in. x 0.120 in. 15\u00b0 Wire Collated Electrogalvanized Smooth Shank Coil Roofing Nails 7200 per Box",
+   "url": "https://www.homedepot.com/p/Grip-Rite-1-in-x-0-120-in-15-Wire-Collated-Electrogalvanized-Smooth-Shank-Coil-Roofing-Nails-7200-per-Box-GRCR2DGAL/100137029",
+   "first": {
+    "price": {
+     "shelf": 80.78,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 3
+    },
+    "capturedAt": "2026-12-08T21:26:43.711Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "336459551",
+   "why": "stratified",
+   "basket": "capNails",
+   "name": "1-1/4 in. x 12-Gauge Electro Galvanized Ring Shank Steel Cap Non-Collated Roofing Nail (25 lbs.)",
+   "url": "https://www.homedepot.com/p/Stinger-1-1-4-in-x-12-Gauge-Electro-Galvanized-Ring-Shank-Steel-Cap-Non-Collated-Roofing-Nail-25-lbs-0127073/336459551",
+   "first": {
+    "price": {
+     "shelf": 81.95,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:43.711Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "328605534",
+   "why": "stratified",
+   "basket": "capNails",
+   "name": "1-1/2 in. x 4D Zinc Ring Shank Steel Cap Non-Collated Roofing Nails 0.5 lbs. (53-Count)",
+   "url": "https://www.homedepot.com/p/Everbilt-1-1-2-in-x-4D-Zinc-Ring-Shank-Steel-Cap-Non-Collated-Roofing-Nails-0-5-lbs-53-Count-EB0127095/328605534",
+   "first": {
+    "price": {
+     "shelf": 10.49,
+     "per": "set"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:43.711Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "202308499",
+   "why": "stratified",
+   "basket": "handNails",
+   "name": "1 in. x 11-Gauge Electrogalvanized Smooth Shank Roofing Nails 1 lb. Box",
+   "url": "https://www.homedepot.com/p/Grip-Rite-1-in-x-11-Gauge-Electrogalvanized-Smooth-Shank-Roofing-Nails-1-lb-Box-1EGRFG1/202308499",
+   "first": {
+    "price": {
+     "shelf": 6.47,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": true,
+     "qty": 7
+    },
+    "capturedAt": "2026-12-08T21:26:43.711Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "311939798",
+   "why": "stratified",
+   "basket": "handNails",
+   "name": "1-1/4 in. x 11-Gauge Electrogalvanized Flat Head Smooth Shank Roofing Nails 10 lb. Box",
+   "url": "https://www.homedepot.com/p/Grip-Rite-1-1-4-in-x-11-Gauge-Electrogalvanized-Flat-Head-Smooth-Shank-Roofing-Nails-10-lb-Box-114EGRFG10BK/311939798",
+   "first": {
+    "price": {
+     "shelf": 23.27,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:26:43.711Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "338783416",
+   "why": "stratified",
+   "basket": "roofCement",
+   "name": "208R Rubberized Wet Patch Black Roof Leak Repair Sealant Caulk 10.1 oz. (4-Pack)",
+   "url": "https://www.homedepot.com/p/Henry-208R-Rubberized-Wet-Patch-Black-Roof-Leak-Repair-Sealant-Caulk-10-1-oz-4-Pack-HE208R004-4PK/338783416",
+   "first": {
+    "price": {
+     "shelf": 28.01,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:14:45.165Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "100319545",
+   "why": "stratified",
+   "basket": "roofCement",
+   "name": "4.75 Gal. Wet-R-Dri Plus Pro Flashing Asphalt Roof Patch Coating Cement",
+   "url": "https://www.homedepot.com/p/Gardner-4-75-Gal-Wet-R-Dri-Plus-Pro-Flashing-Asphalt-Roof-Patch-Coating-Cement-7345-GA/100319545",
+   "first": {
+    "price": {
+     "shelf": 70.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:14:45.165Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "312093228",
+   "why": "stratified",
+   "basket": "roofSealant",
+   "name": "Shingle Shield RTU 1 Gal. Clear Acrylic Shingle Roof Sealer",
+   "url": "https://www.homedepot.com/p/VITAL-COAT-Shingle-Shield-RTU-1-Gal-Clear-Acrylic-Shingle-Roof-Sealer-VCSS1G/312093228",
+   "first": {
+    "price": {
+     "shelf": 88.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:14:45.165Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "312093229",
+   "why": "stratified",
+   "basket": "roofSealant",
+   "name": "Shingle Shield RTU 5 Gal. Clear Acrylic Shingle Roof Sealer",
+   "url": "https://www.homedepot.com/p/VITAL-COAT-Shingle-Shield-RTU-5-Gal-Clear-Acrylic-Shingle-Roof-Sealer-VCSS5G/312093229",
+   "first": {
+    "price": {
+     "shelf": 391.68,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:14:45.165Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "338539731",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "1.47ft x 3.6ft 31-Gauge Corrugated 0.01 in Galvanized Steel Roof Panels Metal Siding Panels with Screws, Black (20-Pack)",
+   "url": "https://www.homedepot.com/p/1-47ft-x-3-6ft-31-Gauge-Corrugated-0-01-in-Galvanized-Steel-Roof-Panels-Metal-Siding-Panels-with-Screws-Black-20-Pack-48822FSA05/338539731",
+   "first": {
+    "price": {
+     "shelf": 404.39,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:13:33.029Z",
+    "perSquare": null,
+    "coverage": {
+     "pieceLengthFt": 3.6
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "314709078",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "8 ft. SM-Rib Galvalume Steel 29-Gauge Roof/Siding Panel in White",
+   "url": "https://www.homedepot.com/p/Gibraltar-Building-Products-8-ft-SM-Rib-Galvalume-Steel-29-Gauge-Roof-Siding-Panel-in-White-987609/314709078",
+   "first": {
+    "price": {
+     "shelf": 41.18,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:13:33.029Z",
+    "perSquare": null,
+    "coverage": {
+     "pieceLengthFt": 8.0
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "700676844",
+   "why": "stratified",
+   "basket": "metalPanel",
+   "name": "10-Piece Black 5.1 ft. Corrugated Galvanized Steel Standard Metal Roofing Panels with Installation Screws",
+   "url": "https://www.homedepot.com/p/ARVELLA-DEYNOR-INC-10-Piece-Black-5-1-ft-Corrugated-Galvanized-Steel-Standard-Metal-Roofing-Panels-with-Installation-Screws-QH4SKX2V/700676844",
+   "first": {
+    "price": {
+     "shelf": 331.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:13:33.029Z",
+    "perSquare": null,
+    "coverage": {
+     "pieceLengthFt": 5.1
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "300078228",
+   "why": "stratified",
+   "basket": "metalTrim",
+   "name": "14 in. x 10-1/2 ft. Light Gray Steel Ridge Cap Flashing for Shelterguard",
+   "url": "https://www.homedepot.com/p/Fabral-14-in-x-10-1-2-ft-Light-Gray-Steel-Ridge-Cap-Flashing-for-Shelterguard-4849612889/300078228",
+   "first": {
+    "price": {
+     "shelf": 37.44,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:13:33.029Z",
+    "perSquare": null,
+    "coverage": {
+     "lf": 2.0,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "313469543",
+   "why": "stratified",
+   "basket": "metalTrim",
+   "name": "Ondura Edge Closure Strip",
+   "url": "https://www.homedepot.com/p/Ondura-Edge-Closure-Strip-709/313469543",
+   "first": {
+    "price": {
+     "shelf": 12.98,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T21:13:33.029Z",
+    "perSquare": null,
+    "coverage": null
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205655972",
+   "why": "kalispell-gap-probe",
+   "basket": "architecturalShingle",
+   "name": "TruDefinition Duration Onyx Black Laminate Architectural Shingles (33.3 sq. ft. per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-TruDefinition-Duration-Onyx-Black-Laminate-Architectural-Shingles-33-3-sq-ft-per-Bundle-TK01/205655972",
+   "first": {
+    "price": {
+     "shelf": 47.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": false,
+     "qty": 0
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 144.05,
+    "coverage": {
+     "sqft": 33.3,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205655924",
+   "why": "kalispell-gap-probe",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Brownwood Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Brownwood-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-HK23/205655924",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": false,
+     "qty": 0
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "205655971",
+   "why": "kalispell-gap-probe",
+   "basket": "architecturalShingle",
+   "name": "TruDefinition Duration Estate Gray Architectural Shingles, Laminate, (32.8 sq. ft. Per Bundle)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-TruDefinition-Duration-Estate-Gray-Architectural-Shingles-Laminate-32-8-sq-ft-Per-Bundle-TK20/205655971",
+   "first": {
+    "price": {
+     "shelf": 47.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": null,
+     "qty": null
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 146.25,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "312138183",
+   "why": "kalispell-gap-probe",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Driftwood Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle) (21-Pieces)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Driftwood-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-21-Pieces-HK30/312138183",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": false,
+     "qty": 0
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  },
+  {
+   "store": "homedepot-3105",
+   "itemId": "312137696",
+   "why": "kalispell-gap-probe",
+   "basket": "architecturalShingle",
+   "name": "Oakridge Desert Tan Laminate Architectural Roofing Shingles (32.8 sq. ft. Per Bundle) (21-Pieces)",
+   "url": "https://www.homedepot.com/p/Owens-Corning-Oakridge-Desert-Tan-Laminate-Architectural-Roofing-Shingles-32-8-sq-ft-Per-Bundle-21-Pieces-HK11/312137696",
+   "first": {
+    "price": {
+     "shelf": 45.97,
+     "per": "each"
+    },
+    "inStock": {
+     "inStock": false,
+     "qty": 0
+    },
+    "capturedAt": "2026-12-08T20:49:47.036Z",
+    "perSquare": 140.15,
+    "coverage": {
+     "sqft": 32.8,
+     "source": "label"
+    }
+   }
+  }
+ ]
+}

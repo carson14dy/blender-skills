@@ -142,6 +142,9 @@ for f in sorted(glob.glob(os.path.join(raw_dir, '*.json'))):
             r['price']['was'] = orig
             r['price']['pctOff'] = promo.get('percentageOff') or round(100 * (orig - value) / orig)
             if promo.get('dates'): r['price']['saleDates'] = promo['dates']
+        bulk = g(pr, 'alternate', 'bulk')
+        if bulk and bulk.get('value') and r['price']:
+            r['price']['bulk'] = dict(minQty=bulk.get('thresholdQuantity'), shelf=bulk['value'], perUnit=bulk.get('pricePerUnit'))
         if promo.get('description') and r['price']:
             r['price']['promo'] = promo['description']
         # ---- coverage and normalisation
@@ -176,6 +179,7 @@ for f in sorted(glob.glob(os.path.join(raw_dir, '*.json'))):
                     r['perSquare'] = ps
                     r['bundlesPerSquare'] = round(100 / cov['sqft'], 3)   # per roll for rolls
                     r['unitCount'] = 'per %s' % r['price']['per']
+                    if r['price'].get('bulk'): r['bulkPerSquare'] = round(r['price']['bulk']['shelf'] / cov['sqft'] * 100, 2)
                 else:
                     cov['check'] = 'implausible $/sq (%s): not normalised' % ps
                     r['flags'] = ['implausible-per-square']

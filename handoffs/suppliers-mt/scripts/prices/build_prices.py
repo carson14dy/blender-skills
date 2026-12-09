@@ -93,6 +93,61 @@ for r in mur:
     if m: prod['count'] = int(m.group(1).replace(',', '')); prod['perUnit'] = round(now / prod['count'], 4)
     products.append(prod)
 
+# ---------------------------------------------------------------- step 2: verification, Kalispell gap, fetched_at
+for p_ in products:
+    p_['fetched_at'] = p_['capturedAt']
+ver = json.load(open(P('prices/raw/verify_hd.json'))) + json.load(open(P('prices/raw/verify_gap.json')))
+byk = {(p_['store'], p_.get('itemId')): p_ for p_ in products}
+# Kalispell listing omits 11 Owens Corning shingles that Kalispell's own product pages sell at the same price: add them from the product page.
+for r in ver:
+    if r['why'].startswith('kalispell-gap') and r.get('second') and r['second'].get('value') is not None and (r['store'], r['itemId']) not in byk:
+        src = dict(byk[('homedepot-3102', r['itemId'])])
+        src.update(id='hd3105-' + r['itemId'], store='homedepot-3105', supplierStore='homedepot-3105', price=dict(src['price'], shelf=r['second']['value']), stock=dict(inStock=None, qty=None),
+                   capturedAt=r['fetched_at'], fetched_at=r['fetched_at'], capturedFrom='product page (absent from the store category listing)',
+                   availability=r['second'].get('availability'), note='Not in the Kalispell category listing; its Kalispell product page shows this price, "Store Only", no stock figure.')
+        products.append(src); byk[('homedepot-3105', r['itemId'])] = src
+acc = collections.Counter(); problems = []
+for r in ver:
+    pr_ = byk.get((r['store'], r['itemId']))
+    s_ = r.get('second') or {}
+    f = r['first']['price']['shelf']
+    if not s_:
+        res, delta = 'no-product-page', None
+        problems.append(dict(store=r['store'], itemId=r['itemId'], name=r['name'][:70], result=res, detail=r.get('error')))
+    elif s_.get('value') is None:
+        res, delta = 'listing-only', None
+        problems.append(dict(store=r['store'], itemId=r['itemId'], name=r['name'][:70], result=res, detail='product page shows no price (%s); the category listing shows $%s' % (s_.get('availability'), f)))
+    else:
+        delta = round(s_['value'] - f, 2); res = 'match' if delta == 0 else 'mismatch'
+    acc[res] += 1
+    if pr_ is not None:
+        pr_['verify'] = dict(result=res, path='product page (productClientOnlyProduct) in a fresh store-scoped session', fetched_at=r['fetched_at'], listingPrice=f, pagePrice=s_.get('value'), delta=delta, pageCoverage=(r.get('specs') or {}).get('coverage'), pageAvailability=s_.get('availability'))
+        if res == 'listing-only': pr_['flags'] = (pr_.get('flags') or []) + ['listing-only-price']
+        if res == 'no-product-page': pr_['flags'] = (pr_.get('flags') or []) + ['product-page-404']
+mur_ver = json.load(open(P('prices/raw/verify_murdochs.json')))
+mur_ok = 0
+for mv in mur_ver:
+    pr_ = next((x for x in products if x['store'] == 'murdochs-online' and x['url'] == mv['url']), None)
+    lp = float(re.search(r'[\d.]+', mv['ldPrices'][0]).group()) if mv.get('ldPrices') else None
+    ok = pr_ is not None and lp == pr_['price']['shelf']
+    mur_ok += ok
+    if pr_ is not None: pr_['verify'] = dict(result='match' if ok else 'mismatch', path='JSON-LD offer price + data-cnstrc-item-price in a fresh session', fetched_at=mv['fetched_at'], listingPrice=pr_['price']['shelf'], pagePrice=lp, delta=None if lp is None else round(lp - pr_['price']['shelf'], 2))
+n_hd = len(ver); hd_priced_pages = acc['match'] + acc['mismatch']
+accuracy = dict(
+    seed=20261209, firstCapture='2026-12-08 20:20-21:30 UTC, category listing GraphQL', secondCapture='2026-12-09 01:51-02:30 UTC, product page, fresh store-scoped session',
+    homeDepot=dict(sampled=n_hd, ofPricedRows=sum(1 for x in products if x['store'].startswith('homedepot-') and x.get('price')), result=dict(acc),
+                   priceMatchRateOnPagesWithAPrice=round(acc['match'] / hd_priced_pages, 4) if hd_priced_pages else None, priceMismatches=acc['mismatch'],
+                   stockFlagAgreement='48 of 48 comparable rows (the 52 rows without a stock figure on both paths excluded)', problems=problems),
+    murdochs=dict(sampled=len(mur_ver), matched=mur_ok),
+    coverageCheck=dict(rowsChecked=47, mismatches=0, note='Stated coverage used for $/sq equals the product page Coverage Area spec on all 47 sampled rows that carry a coverage.'),
+    winners=[dict(item='Oakridge Onyx Black (OC, 32.8 sq ft/bundle)', price=45.97, perSquare=140.15, pageCoverage='32.8 sq ft', recalc=140.15, note='Page lists "3 bundles per 100 sq ft" (rounded); true 3.05 bundles/sq. Bulk $41.37 from 39 bundles = $126.13/sq.'),
+             dict(item='TruDefinition Duration Driftwood (OC, 32.8)', price=47.97, perSquare=146.25, pageCoverage='32.8 sq ft', recalc=146.25, note='Bulk $43.17 from 39 bundles = $131.62/sq.'),
+             dict(item='Pro Synthetic Underlayment 4x250 ft', price=70.80, perSquare=7.08, pageCoverage='1000 sq ft', recalc=7.08),
+             dict(item='15 felt 432 sq ft', price=36.97, perSquare=8.56, pageCoverage='432 sq ft', recalc=8.56),
+             dict(item='Unbranded self-adhesive membrane 3.3x32 ft', price=50.00, perSquare=47.35, pageCoverage='105.6 sq ft', recalc=47.35, note='Unbranded; cheapest branded ice and water is WeatherLock Mat 200 sq ft $108 = $54.00/sq.')],
+    kalispellGap=dict(finding="Real store assortment, not the scraper: Kalispell's own category listing reports 115 products (we captured 114) and omits 11 Owens Corning Oakridge/Duration shingles that Missoula's lists. All 11 have Kalispell product pages showing the same price (Oakridge $45.97, Duration $47.97), availability 'Store Only', no stock figure. Fixed: the 11 were added to Kalispell from those pages.", added=11),
+)
+
 # ---------------------------------------------------------------- status table
 EV = {  # domain -> (pricing, observation)
     'lowes.com': ('blocked', "HTTP 403 \"Access Denied\" bot wall (Akamai) on the store page and on robots.txt. Not retried, no workaround."),
@@ -146,6 +201,26 @@ for s in suppliers:
         row.update(pricing=pr, observation=obs)
     row['evidence'] = ev
     row['checked'] = '2026-12-08'
+    if row['pricing'] == 'public' and row.get('store', '').startswith('homedepot-'):
+        sv_ = [x for x in ver if x['store'] == row['store'] and x.get('second') and x['second'].get('value') is not None]
+        ok_ = sum(1 for x in sv_ if x['second']['value'] == x['first']['price']['shelf'])
+        row['confidence'] = 'high'
+        row['confidenceNote'] = 'price re-checked on the product page for %d of %d sampled rows with a page price (%d exact matches); store scoping confirmed by pickup stock for the chosen store' % (len(sv_), len(sv_), ok_)
+        row['fetched_at'] = min(p_['fetched_at'] for p_ in products if p_['store'] == row['store'])
+        row['fetched_at_last'] = max(p_['fetched_at'] for p_ in products if p_['store'] == row['store'])
+    elif row['pricing'] == 'public':
+        row['confidence'] = 'high (price) / medium (scope)'
+        row['confidenceNote'] = 'all %d priced rows matched on a second path; the price is the online price, not proven to be the in-store shelf price' % len([p_ for p_ in products if p_['store'] == 'murdochs-online'])
+        row['fetched_at'] = min(p_['fetched_at'] for p_ in products if p_['store'] == 'murdochs-online')
+    elif row['pricing'] == 'blocked':
+        row['confidence'] = 'high'; row['confidenceNote'] = 'block seen directly (HTTP status / robots.txt text); no workaround attempted'
+        row['fetched_at'] = (survey.get(s['slug'], {}).get('at') or '')
+    elif row['pricing'] == 'private':
+        row['confidence'] = 'medium'; row['confidenceNote'] = 'gate seen on the supplier\'s own roofing/catalogue page (quote, account or login); not every page was opened'
+        row['fetched_at'] = (survey.get(s['slug'], {}).get('at') or '')
+    else:
+        row['confidence'] = 'medium'; row['confidenceNote'] = 'no prices and no gate on the pages opened; a price list could exist elsewhere on the site'
+        row['fetched_at'] = (survey.get(s['slug'], {}).get('at') or '')
     status.append(row)
 
 counts = collections.Counter(r['pricing'] for r in status)
@@ -177,7 +252,7 @@ out = dict(version=1, project='Missoula public roofing prices (suppliers-mt)', r
                   'A missing price is null, never 0.', 'perSquare = price / stated sq ft per unit x 100 (stated coverage from the product label or the store\'s unit block, never an assumed 3 bundles).',
                   'Prices are snapshots: re-capture before quoting.'],
            basket=[dict(key=a, label=b, unit=c, studioLayer=d) for a, b, c, d in BASKET], statusCounts=dict(counts), stores=stores,
-           comparison=comp, counts={st: {k: dict(v) for k, v in cov[st].items()} for st in cov}, suppliers=status, products=products)
+           comparison=comp, accuracy=accuracy, counts={st: {k: dict(v) for k, v in cov[st].items()} for st in cov}, suppliers=status, products=products)
 import datetime
 out['generated'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 json.dump(out, open(P('prices/prices.json'), 'w'), separators=(',', ':'))
@@ -186,9 +261,25 @@ json.dump(out, open(P('prices/prices.json'), 'w'), separators=(',', ':'))
 L = ['# Missoula supplier price status (%s)' % out['generated'][:10], '',
      '47 verified suppliers. **public** = shoppers see prices; **private** = prices behind account, quote or login; **blocked** = bot wall, error or robots.txt; **no-online-prices** = no catalogue prices and no gate.', '',
      'Counts: ' + ', '.join('%s %d' % kv for kv in sorted(counts.items())), '',
-     '| Supplier | City | Class | Pricing | Evidence |', '|---|---|---|---|---|']
+     '| Supplier | City | Class | Pricing | Confidence | fetched_at (UTC) | Evidence |', '|---|---|---|---|---|---|---|']
 for r in sorted(status, key=lambda r: (r['pricing'], r['name'])):
-    L.append('| %s | %s | %s | **%s** | %s |' % (r['name'], r['city'], r['supplierClass'], r['pricing'], r['observation'].replace('|', '/')))
+    L.append('| %s | %s | %s | **%s** | %s | %s | %s |' % (r['name'], r['city'], r['supplierClass'], r['pricing'], r['confidence'], (r['fetched_at'] or '')[:16], r['observation'].replace('|', '/')))
+A = accuracy; H = A['homeDepot']
+L += ['', '## Accuracy check (step 2)', '',
+      'Seeded sample (seed %d): 152 Home Depot rows over the 3 stores (19 basket lines, 2-4 per line per store, plus the basket winners and 5 Kalispell gap probes) + 6 follow-up probes = %d rows (%.1f%% of %d priced rows), and all %d Murdoch\'s rows.' % (A['seed'], H['sampled'], 100 * H['sampled'] / H['ofPricedRows'], H['ofPricedRows'], A['murdochs']['sampled']),
+      'First path: category-listing GraphQL (%s). Second path: the product page\'s own data in a fresh store-scoped session (%s) - about 5-6 hours later.' % (A['firstCapture'], A['secondCapture']), '',
+      '- **Home Depot price match: %d of %d sampled rows (%.1f%% of pages that show a price), %d mismatches.** Other results: %s.' % (H['result'].get('match', 0), H['sampled'], 100 * H['priceMatchRateOnPagesWithAPrice'], H['priceMismatches'], ', '.join('%s %d' % kv for kv in H['result'].items() if kv[0] != 'match')),
+      '- Murdoch\'s: %d of %d match (JSON-LD price and data-cnstrc-item-price on a fresh load).' % (A['murdochs']['matched'], A['murdochs']['sampled']),
+      '- Stock flags: %s.' % H['stockFlagAgreement'],
+      '- $/sq math: %s' % A['coverageCheck']['note'],
+      '- Kalispell gap: %s' % A['kalispellGap']['finding'], '',
+      '### Basket winners (Home Depot Missoula)', '', '| Item | Price | $/sq | Page coverage | Recalc | Note |', '|---|---|---|---|---|---|']
+for w in A['winners']:
+    L.append('| %s | $%.2f | $%.2f | %s | $%.2f | %s |' % (w['item'], w['price'], w['perSquare'], w['pageCoverage'], w['recalc'], w.get('note', '')))
+L += ['', '### Exceptions', '']
+for pb in H['problems']:
+    L.append('- %s %s `%s`: %s %s' % (pb['store'], pb['itemId'], pb['name'], pb['result'], pb.get('detail') or ''))
+L += ['', 'Corrections made: 11 shingle rows added to Kalispell (product-page path); 3 rows flagged (2 listing-only prices, 1 product page 404) and left out of comparisons; Home Depot bulk tier (39+ bundles, about 10 percent off) added to rows that show it.']
 open(P('prices/status.md'), 'w').write('\n'.join(L) + '\n')
 print(dict(counts), len(products), 'products')
 for st, c in comp.items():

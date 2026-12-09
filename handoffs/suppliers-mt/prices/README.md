@@ -16,3 +16,9 @@ Rebuild (after `tar xzf raw-captures.tar.gz -C raw`):
 
 Refresh Home Depot: `node scripts/prices/hd_scrape.js <store> <outDir> scripts/prices/hd_cats_core.json` (and `hd_cats_nails.json`);
 Murdoch's: `node scripts/prices/murdochs.js prices/raw/murdochs_urls.json prices/raw/murdochs.json`.
+
+## Step 2 (accuracy)
+`scripts/prices/make_sample.py` (seeded sample) -> `verify_hd.js` (product page in a fresh store-scoped session) and
+`verify_murdochs.js`; results in `raw/verify_*.json` and the `accuracy` block of `prices.json` / the end of `status.md`.
+Every product row has `fetched_at`; sampled rows carry a `verify` object. Home Depot bulk pricing (39+ bundles, about 10 percent
+off) is in `price.bulk` and `bulkPerSquare`.
