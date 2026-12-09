@@ -8,7 +8,7 @@ from . import fit as F
 from . import wings as WG
 
 
-def _run_passes(model0, wings0, theta0, L, R, dsm, ortho, sigma_sys_m, sigma_dsm, schedule, diag=None):
+def _run_passes(model0, wings0, theta0, L, R, dsm, ortho, sigma_sys_m, sigma_dsm, schedule, diag=None, reject=False):
     """The edge-fit / joint-fit loop from a starting lean and offset. Returns the last Fit (or None when nothing could be fitted)."""
     model = F.Model(wings0, theta0, fixed=model0.fixed, centre=model0.centre)
     p = model.p0.copy()
@@ -36,6 +36,8 @@ def _run_passes(model0, wings0, theta0, L, R, dsm, ortho, sigma_sys_m, sigma_dsm
             base.p0 = fitobj.p.copy()
         fitobj = F.Fit(base, dsm, ortho, obs, sigma_dsm=sigma_dsm, sigma_sys_m=sigma_sys_m, cell_mask=mask, prior=prior)
         fitobj.solve()
+        if reject:
+            fitobj.reject_non_roof()
         fitobj.n_obs, fitobj.n_pred = len(obs), len(edges)
         if diag is not None:
             diag["pass%d" % it] = {"band": band, "edgesFitted": len(obs), "edgesPredicted": len(edges), "cells": int(mask.sum()), "cost": float(fitobj.sol.cost)}
@@ -44,7 +46,7 @@ def _run_passes(model0, wings0, theta0, L, R, dsm, ortho, sigma_sys_m, sigma_dsm
 
 
 def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_dsm=F.DSM_SIGMA, register_args=None, log=None, passes=4,
-            register_cands=None):
+            register_cands=None, reject_non_roof=False):
     """wings0: initial Wing list (the hand-built / footprint model); fixed: set of (wing, param) held at their start value;
     ortho: fit.Ortho. Returns dict(fit, lines, sigma, plan, planSigma, chi2, L, R, diag)."""
     log = log or (lambda *a: None)
@@ -58,7 +60,7 @@ def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_
     diag = {"candidates": [{"L": c[0].tolist(), "R": c[1].tolist(), "z": c[2]} for c in cands]}
     best = None
     for ci, (Lc, Rc, zc) in enumerate(cands):
-        res = _run_passes(model, wings0, theta0, Lc, Rc, dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6], diag=None)
+        res = _run_passes(model, wings0, theta0, Lc, Rc, dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6], diag=None, reject=reject_non_roof)
         if res is None:
             continue
         cost = float(res.sol.cost) + 25.0 * (res.n_pred - res.n_obs)      # a candidate that loses edges does not win by having fewer residuals
@@ -68,7 +70,7 @@ def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_
     if best is None:
         raise RuntimeError("no registration candidate gave a fit")
     diag["chosen"] = {"L": best[1].tolist(), "R": best[2].tolist(), "costAfter2": best[0]}
-    fitobj = _run_passes(model, wings0, theta0, best[1], best[2], dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6, 0.3, 0.2], diag=diag)
+    fitobj = _run_passes(model, wings0, theta0, best[1], best[2], dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6, 0.3, 0.2], diag=diag, reject=reject_non_roof)
     fitobj.covariance()
     base, sig, plan, plan_sig = F.line_sigmas(fitobj)
     theta, L, R, kappa, ws = fitobj.m.unpack(fitobj.p)

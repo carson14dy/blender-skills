@@ -400,6 +400,21 @@ class Fit:
         self.p = self.full(sol.x)
         return sol
 
+    def cell_residuals(self):
+        theta, L, R, kappa, ws = self.m.unpack(self.p)
+        u, v = to_roof(theta, self.dsm["X"], self.dsm["Y"])
+        H = WG.roof_height(ws, u, v)
+        H = np.where(np.isfinite(H), H, 0.0)
+        return self.dsm["Z"] - H
+
+    def reject_non_roof(self, up=0.4, down=0.6):
+        """Drop cells more than `up` above or `down` below the fitted roof (trees, the deck rail, chimneys, a fence) and fit again."""
+        r = self.cell_residuals()
+        keep = self.mask & (r < up) & (r > -down)
+        self.n_rejected = int(self.mask.sum() - keep.sum())
+        self.mask = keep
+        return self.solve(x0=self.sol.x)
+
     def covariance(self):
         r = self.residuals(self.sol.x)
         J = self.sol.jac

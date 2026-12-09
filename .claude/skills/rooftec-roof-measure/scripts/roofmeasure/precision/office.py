@@ -54,11 +54,12 @@ def load_inputs(cache_root=None):
     # lean from the east gable kink (step 1), converted from image axes (y down) to local axes (y up)
     L1 = step1["lean"]["vectorImagePerM"]
     L0 = np.array([L1[0], -L1[1]])
-    wings0, fixed = initial_wings(ortho, step1, theta, L0)
-    return {"dsm": dsm, "ortho": ortho, "frame": frame, "theta": theta, "wings0": wings0, "fixed": fixed, "step1": step1, "ground": d["ground"], "L0": L0}
+    R0 = np.array([0.8, 0.0])      # measured DSM-to-aerial offset (aerial east of the DSM frame); the start model is put in the DSM frame
+    wings0, fixed = initial_wings(ortho, step1, theta, L0, R0=R0)
+    return {"dsm": dsm, "ortho": ortho, "frame": frame, "theta": theta, "wings0": wings0, "fixed": fixed, "step1": step1, "ground": d["ground"], "L0": L0, "R0": R0}
 
 
-def initial_wings(ortho, step1, theta, L0=(0.0, 0.0), he=2.9):
+def initial_wings(ortho, step1, theta, L0=(0.0, 0.0), he=2.9, R0=(0.0, 0.0)):
     """Starting rectangles from the step-1 corners (image plane): main block and garage wing in roof axes."""
     C = step1["corners"]
 
@@ -66,7 +67,7 @@ def initial_wings(ortho, step1, theta, L0=(0.0, 0.0), he=2.9):
         c = C[name]
         x, y = ortho.metric(np.array([c["xPx"], c["yPx"]]))
         # these corners are eave corners seen at eave height: take the lean out (the aerial puts them he * L away from the ground)
-        return F.to_roof(theta, x - he * L0[0], y - he * L0[1])
+        return F.to_roof(theta, x - he * L0[0] - R0[0], y - he * L0[1] - R0[1])
 
     nw, ne, e3, gne, gse, gsw, j7, sw = (uv(k) for k in ("W2^N", "N^E1", "E2^GN", "GN^GE", "GE^GS1", "GS2^GW", "GW^S", "S^W1"))
     u0 = 0.5 * (nw[0] + sw[0])
@@ -85,7 +86,7 @@ def initial_wings(ortho, step1, theta, L0=(0.0, 0.0), he=2.9):
 def run(cache_root=None, log=None):
     inp = load_inputs(cache_root)
     r = P.measure(inp["wings0"], inp["theta"], inp["fixed"], inp["dsm"], inp["ortho"], log=log,
-                  register_cands=[(inp["L0"], np.zeros(2)), (inp["L0"], np.array([0.3, 0.0])), (inp["L0"], np.array([-0.3, 0.0]))])
+                  register_cands=[(inp["L0"], inp["R0"]), (inp["L0"], inp["R0"] + [0.3, 0.0]), (inp["L0"], inp["R0"] - [0.3, 0.0])], reject_non_roof=True)
     r["inputs"] = inp
     return r
 
