@@ -9,7 +9,7 @@ import { buildQuote, quoteCSV, crewView, csvFileName, fmtMoney, fmtDate, LINE_LA
 import { PROJECTS, SUPPLIERS, STUDIO_TYPES, DEFAULT_TYPE_FOR_SLOT, SORTS, typeOf, findType, findProject, slotOf, productsFor, countsFor, unitPrice, colourFamily, defaultFilters, activeCount, applyFilters, facets, sortProducts } from './materials-taxonomy.js';
 import { buildProject, parseProject, jobFromProject, compareSnapshot, snapshotNotice, projectFileName, sameProject } from './project-file.js';
 import { createDirectory } from './supplier-directory.js';
-import { findProduct, suggestedSelections, storeProductId, storeName, defaultColor, colorEntry, shortName, specFor, toStudioProduct, layerOptionFor } from './supplier-products.js';
+import { findProduct, brandMatch, BRAND_FOLLOW_KINDS, suggestedSelections, storeProductId, storeName, defaultColor, colorEntry, shortName, specFor, toStudioProduct, layerOptionFor } from './supplier-products.js';
 
 /** Slots drawn as their own layer, for the exploded-view label (the covering's label is its product name). */
 const SLOT_LAYER = { ridgeCap: 'ridgeCap', starter: 'starter', underlayment: 'underlayment', iceWater: 'iceWater', dripEdge: 'dripEdge', ridgeVent: 'ridgeVent' };
@@ -169,11 +169,41 @@ export function createStoreUI(ctx) {
       const twin = findProduct(catalog, storeProductId(sp.baseId, sid));
       if (twin) sel[sid] = { productId: twin.id, color: color ?? null, source: 'chosen' };
     }
+    // owner rule: hip and ridge cap and starter follow the shingle's brand (system warranty), at every store the shingle was set
+    const followed = slot === 'covering' ? followBrand(sel) : [];
     let done = Promise.resolve();
-    if (sp.store === job().shownStore) done = applySlots([slot]);
+    if (sp.store === job().shownStore) done = applySlots([slot, ...followed]);
     else if (VIEW_SLOTS.has(slot)) toastAction(`Chosen for ${storeName(sp.store)}. The roof shows ${storeName(job().shownStore)}.`, `Show ${storeName(sp.store)}`, () => showStore(sp.store));
     changed();
     return done;
+  }
+
+  /**
+   * After a shingle is chosen: at each store, a hip and ridge cap or starter of another brand is replaced with the
+   * same-brand one (brandMatch). One of the same brand, even if picked by hand, is kept. Returns the slots changed at the
+   * shown store (to redraw them) and says what happened in one toast.
+   */
+  function followBrand(coveringSel) {
+    const changedShown = new Set(), switched = [], missing = [];
+    for (const [store, cov] of Object.entries(coveringSel || {})) {
+      const shingle = cov && findProduct(catalog, cov.productId);
+      if (!shingle || !BRAND_FOLLOW_KINDS.has(shingle.kind) || !shingle.brand) continue;
+      for (const s of ['ridgeCap', 'starter']) {
+        const sel = job().selections[s] || (job().selections[s] = {});
+        const cur = sel[store] && findProduct(catalog, sel[store].productId);
+        if (cur && String(cur.brand || '').trim().toLowerCase() === shingle.brand.trim().toLowerCase()) continue;
+        const m = brandMatch(catalog, shingle, s);
+        if (!m) { if (store === job().shownStore) missing.push(LINE_LABELS[s] || s); continue; }
+        sel[store] = { productId: m.id, color: defaultColor(m), source: 'chosen' };
+        if (store === job().shownStore) { changedShown.add(s); switched.push(LINE_LABELS[s] || s); }
+      }
+    }
+    const brand = findProduct(catalog, coveringSel?.[job().shownStore]?.productId)?.brand;
+    const parts = [];
+    if (switched.length) parts.push(`${switched.join(' and ')} switched to ${brand} to match the shingle.`);
+    if (missing.length) parts.push(`No priced ${brand} ${missing.join(' or ').toLowerCase()} at ${storeName(job().shownStore)}: kept the current one.`);
+    if (parts.length) ctx.toast(parts.join(' '));
+    return [...changedShown];
   }
 
   /** A toast with one action button (the toast hides itself after a few seconds). */

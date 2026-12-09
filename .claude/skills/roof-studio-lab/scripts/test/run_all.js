@@ -332,6 +332,21 @@ async function list() {
   res.hdzCard = await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Shingles / panels"]').innerText);
   await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Shingles / panels"]').scrollIntoView({ block: 'start' })); await page.screenshot({ path: `${SH}/list-desktop-noprice.png` });
   res.twinFollows = await page.evaluate(async () => { const q = window.roofStudio.project(); return Object.fromEntries(['homedepot-3102', 'homedepot-3106', 'homedepot-3105'].map((s) => [s, q.selections.covering[s]?.productId])); });
+  // 2b. brand follow (owner rule): HDZ is GAF, so hip and ridge cap and starter became GAF at every store; picking the
+  // Owens Corning default back brings Owens Corning ones back
+  const brandsNow = () => page.evaluate(async () => {
+    const c = await window.roofStudio.suppliers(); const q = window.roofStudio.project();
+    const b = (id) => c.products.find((p) => p.id === id)?.brand || null;
+    return Object.fromEntries(['homedepot-3102', 'homedepot-3106', 'homedepot-3105'].map((s) => [s, ['covering', 'ridgeCap', 'starter'].map((k) => b(q.selections[k][s]?.productId))]));
+  });
+  res.brandFollow = { gaf: await brandsNow() };
+  res.brandFollow.toast = await page.evaluate(() => document.getElementById('toast')?.innerText || '');
+  const ocId = await page.evaluate(() => window.roofStudio.suppliers().then((c) => c.products.find((p) => p.store === 'homedepot-3102' && /Oakridge Onyx Black Algae/.test(p.name))?.id));
+  await page.evaluate(async (id) => { await window.roofStudio.pickStore('covering', id); }, ocId); await page.waitForTimeout(400);
+  res.brandFollow.oc = await brandsNow();
+  res.brandFollow.ok = Object.values(res.brandFollow.gaf).every((v) => v.every((x) => /^gaf$/i.test(x || ''))) && Object.values(res.brandFollow.oc).every((v) => v.every((x) => /owens/i.test(x || '')));
+  if (!res.brandFollow.ok) logs.push(`[error] brand-follow failed: ${JSON.stringify(res.brandFollow)}`);
+  await page.evaluate(async (id) => { await window.roofStudio.pickStore('covering', id); }, hdzId); await page.waitForTimeout(300); // back to HDZ for the steps below
   // 3. nails: the two reference prices, Murdoch's labelled online price; using one fills the typed amount
   await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Fasteners"]').scrollIntoView({ block: 'center' }));
   res.nails = await page.evaluate(() => [...document.querySelectorAll('#sfListBody .sf-nailrow')].map((n) => n.innerText));
@@ -372,7 +387,7 @@ async function list() {
     await o.browser.close();
   }
   save('list', res);
-  console.log('list', JSON.stringify({ picker: res.picker, byStore: Object.fromEntries(Object.entries(res.byStore).map(([k, v]) => [k, [v.exact, v.substitute, v.noPrice]])), requests: res.requests, noSioux: res.noSioux, agreement: [res.agreement.listSum, res.agreement.estimateSum], errors: res.errors, steps: res.steps }));
+  console.log('list', JSON.stringify({ brandFollow: res.brandFollow.ok, picker: res.picker, byStore: Object.fromEntries(Object.entries(res.byStore).map(([k, v]) => [k, [v.exact, v.substitute, v.noPrice]])), requests: res.requests, noSioux: res.noSioux, agreement: [res.agreement.listSum, res.agreement.estimateSum], errors: res.errors, steps: res.steps }));
 }
 
 (async () => {

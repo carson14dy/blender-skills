@@ -198,3 +198,31 @@ test('the price bundle is small and has no external links except product pages',
   JSON.stringify(prices, (k, v) => { if (k === 'u' && typeof v === 'string') hosts.add(new URL(v).host); return v; });
   assert.deepEqual([...hosts].sort(), ['www.homedepot.com', 'www.murdochs.com']);
 });
+
+test('hip and ridge cap and starter follow the shingle brand (brandMatch)', () => {
+  for (const store of STORES) {
+    const arch = catalog.products.filter((p) => p.store === store && p.kind === 'architectural' && p.price.shelf != null);
+    const brands = [...new Set(arch.map((p) => p.brand).filter(Boolean))];
+    assert.ok(brands.length >= 2, `need two shingle brands at ${store}`);
+    for (const b of brands) {
+      const shingle = arch.find((p) => p.brand === b);
+      for (const slot of ['ridgeCap', 'starter']) {
+        const m = P.brandMatch(catalog, shingle, slot);
+        if (!m) continue; // the store has no priced same-brand product: the UI keeps the current one
+        assert.equal(m.store, store); assert.equal(m.layer, slot); assert.equal(m.brand.toLowerCase(), b.toLowerCase());
+        assert.ok(m.price.shelf != null && m.coverage.lf > 0);
+      }
+    }
+    // the default Owens Corning shingle gets the same products the build script suggested
+    const sel = P.suggestedSelections(catalog);
+    const oc = P.findProduct(catalog, sel.covering[store].productId);
+    assert.equal(P.brandMatch(catalog, oc, 'ridgeCap').id, sel.ridgeCap[store].productId, `ridge cap at ${store}`);
+    assert.equal(P.brandMatch(catalog, oc, 'starter').id, sel.starter[store].productId, `starter at ${store}`);
+    // GAF shingle -> GAF cap and starter
+    const gaf = arch.find((p) => /^gaf$/i.test(p.brand || ''));
+    for (const slot of ['ridgeCap', 'starter']) assert.match(P.brandMatch(catalog, gaf, slot)?.brand || '', /^gaf$/i, `${slot} for GAF at ${store}`);
+    // a metal panel or a product with no brand does not trigger the rule
+    assert.equal(P.brandMatch(catalog, { ...oc, kind: 'panel' }, 'ridgeCap'), null);
+    assert.equal(P.brandMatch(catalog, { ...oc, brand: '' }, 'starter'), null);
+  }
+});

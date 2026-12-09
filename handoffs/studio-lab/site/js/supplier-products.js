@@ -53,6 +53,37 @@ export function expandCatalog(raw) {
 }
 
 
+/** Covering kinds whose hip and ridge cap and starter follow the shingle's brand (asphalt shingles). */
+export const BRAND_FOLLOW_KINDS = new Set(['architectural', 'threeTab']);
+const normBrand = (b) => String(b || '').trim().toLowerCase();
+
+/**
+ * Owner rule: hip and ridge cap and starter match the shingle's brand (manufacturer system warranty).
+ * The same-brand product for `slot` ('ridgeCap' | 'starter') at the shingle's store, or null when the shingle is not an
+ * asphalt shingle, has no brand, or the store has no priced same-brand product with a stated length.
+ * Ridge cap: same colour as the shingle first (or the cap's colour name in the shingle's name), then in stock, then
+ * lowest $ per foot. Starter: in stock, then lowest $ per foot. Same ranking as build_site_catalog.py.
+ */
+export function brandMatch(catalog, shingle, slot) {
+  if (!shingle || !BRAND_FOLLOW_KINDS.has(shingle.kind) || !normBrand(shingle.brand)) return null;
+  const kind = slot === 'ridgeCap' ? 'shingleCap' : slot === 'starter' ? 'starter' : null;
+  if (!kind) return null;
+  const brand = normBrand(shingle.brand);
+  const colour = String(defaultColor(shingle) || '').toLowerCase();
+  const name = String(shingle.name || '').toLowerCase();
+  let best = null, bestKey = null;
+  for (const p of catalog?.products || []) {
+    const lf = p.coverage?.lf;
+    if (p.store !== shingle.store || p.layer !== slot || p.kind !== kind || normBrand(p.brand) !== brand || p.price?.shelf == null || !(lf > 0)) continue;
+    const cap = String(p.color || '').toLowerCase();
+    const sameColour = slot === 'ridgeCap' && !!cap && (cap === colour || (!colour && name.includes(cap)));
+    const key = [sameColour ? 0 : 1, p.stock?.inStock ? 0 : 1, Math.round((p.price.shelf / lf) * 1e4) / 1e4, String(p.name || '')];
+    if (!best || cmpKey(key, bestKey) < 0) { best = p; bestKey = key; }
+  }
+  return best;
+}
+const cmpKey = (a, b) => { for (let i = 0; i < a.length; i++) { if (a[i] < b[i]) return -1; if (a[i] > b[i]) return 1; } return 0; };
+
 /** The product with this id, or null. */
 export function findProduct(catalog, productId) {
   return (catalog?.products || []).find((p) => p.id === productId) || null;
