@@ -356,5 +356,23 @@ class Office(unittest.TestCase):
         self.assertNotIn("steep-charge-unknown", r)
 
 
+class LinePlusMinus(unittest.TestCase):
+    def test_line_range_is_at_least_the_study_share_and_ridge_valley_are_draft(self):
+        doc, _ = mt_pipeline.run(cityapi.Http(offline=True), self._copy(), address="2238 42nd St, Missoula, MT", with_property=False)
+        lines = {q["id"]: q for q in doc["quantities"] if q["id"].startswith("line-")}
+        self.assertTrue(lines)
+        for qid, q in lines.items():
+            t = qid[5:]
+            self.assertGreaterEqual(q["plusMinus"] + 0.01, mt_export.LINE_PM_FRAC[t] * q["value"], qid)
+            self.assertEqual(q["valueLabel"], "Draft" if t in mt_export.LINE_DRAFT else "Inferred", qid)
+
+    def _copy(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        out = os.path.join(d, "o")
+        shutil.copytree(FIX, out)
+        return out
+
+
 if __name__ == "__main__":
     unittest.main()

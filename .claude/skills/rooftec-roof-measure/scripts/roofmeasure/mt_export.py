@@ -410,6 +410,12 @@ VALUE_LABELS = {
 CREDITS = ("Aerial: City of Missoula 2026. Lidar surface: Montana State Library 2019 (3-ft). Footprints: Montana State Library. "
            "Parcel and building record: Montana State Library cadastral. Not a survey.")
 LINE_PM_PER_PIECE_M = 0.42      # each piece is known to 0.30 m at each end (outline tolerance): 0.30 * sqrt(2)
+# End-point tolerance is the floor only. The accuracy study ran this method on a Sioux Falls roof with a known answer, over 16 raster
+# placements (handoffs/reviews/measure-reviews-accuracy.md): the 90th-percentile error as a share of the true total was eave 9%, rake 19%,
+# ridge 42%, valley 95% (ridge and hip trade places: the model has no hips and the method called 22 ft of ridge a hip). The shares printed are
+# rounded from that and are what a desk total is good to, not what its end points say.
+LINE_PM_FRAC = {"eave": 0.10, "rake": 0.20, "ridge": 0.40, "hip": 0.40, "valley": 0.60}
+LINE_DRAFT = ("ridge", "hip", "valley")
 STEEP_IN12 = 7.0
 LOW_SLOPE_IN12 = 4.0
 MIN_SHINGLE_IN12 = 2.0
@@ -446,8 +452,10 @@ def quantity_records(model, fits, ar, ctx):
         if not n_by.get(t):
             continue
         ft = m_to_ft(tot[t]["lengthM"])
-        pm = m_to_ft(LINE_PM_PER_PIECE_M * math.sqrt(n_by[t]))
-        out.append(q("line-" + t, lab, ft, "ft", pm, extra={"pieces": n_by[t]}))
+        pm = max(m_to_ft(LINE_PM_PER_PIECE_M * math.sqrt(n_by[t])), LINE_PM_FRAC[t] * ft)
+        out.append(q("line-" + t, lab, ft, "ft", pm, vlabel="Draft" if t in LINE_DRAFT else "Inferred",
+                     method="plane intersections; the +- is from the accuracy study, not the end points" + ("; ridge and hip can swap in a desk fit" if t in ("ridge", "hip") else ""),
+                     extra={"pieces": n_by[t]}))
     for P, f in zip(model.planes, fits):
         out.append(q("pitch-%d" % P["id"], "Pitch, face %d" % (P["id"] + 1), P["pitchIn12"], "in 12", pitch_pm_in12(P, f),
                      method="plane fit to %d raster cells" % f["cells"], extra={"planeId": P["id"], "rating": pitch_rating(f["cells"], f["pitchSeDeg"])}))

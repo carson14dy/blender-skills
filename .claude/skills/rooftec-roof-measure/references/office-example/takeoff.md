@@ -42,10 +42,10 @@ Labels: **Draft** = from the outline only (footprint or traced outline), nothing
 |---|---|---|---|
 | Roof area | 29.11 ± 2.59 squares | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit and plane intersections; 2019-05 (lidar), 2026 (aerial) |
 | Outline plan area | 2775.93 ± 247.06 sq ft | Draft | state-footprint; outline only, no fit; 2019-05 |
-| Eaves | 125.63 ± 3.08 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit and plane intersections; 2019-05 (lidar), 2026 (aerial) |
-| Rakes | 130.31 ± 4.13 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit and plane intersections; 2019-05 (lidar), 2026 (aerial) |
-| Ridges | 91.98 ± 2.39 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit and plane intersections; 2019-05 (lidar), 2026 (aerial) |
-| Valleys | 27.32 ± 1.38 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit and plane intersections; 2019-05 (lidar), 2026 (aerial) |
+| Eaves | 125.63 ± 12.56 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
+| Rakes | 130.31 ± 26.06 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
+| Ridges | 91.98 ± 36.79 ft | Draft | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; ridge and hip can swap in a desk fit; 2019-05 (lidar), 2026 (aerial) |
+| Valleys | 27.32 ± 16.39 ft | Draft | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
 | Pitch, face 1 | 3.82 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 77 raster cells; 2019-05 (lidar), 2026 (aerial) |
 | Pitch, face 2 | 3.82 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 60 raster cells; 2019-05 (lidar), 2026 (aerial) |
 | Pitch, face 3 | 3.82 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 49 raster cells; 2019-05 (lidar), 2026 (aerial) |
