@@ -4,7 +4,7 @@
 # its render_demo.py + rigs_demo.py UNMODIFIED (sha256 pins in the bundle's chain.json). Nothing else is downloaded except the Blender
 # 5.3.0 CLI (sha256 from download.blender.org) and bpy==5.3.0.
 #
-#   render_chain_v4.sh CHAIN_ID [--dry-run]
+#   render_chain_office_v4.sh CHAIN_ID [--dry-run]
 #
 # Stages (status file logs/<ID>.status, one line per event + a progress line at least every 30 s while output grows):
 #   bundle     download, sha256, SHA256SUMS, Blender-Suite pins
@@ -29,12 +29,12 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY=1 ;;
     -h|--help) awk 'NR==1{next} /^#/{sub(/^# ?/,""); print; next} {exit}' "${BASH_SOURCE[0]}"; exit 0 ;;
-    -*) echo "render_chain_v4: unknown option $1" >&2; exit 2 ;;
+    -*) echo "render_chain_office_v4: unknown option $1" >&2; exit 2 ;;
     *) [ -z "$ID" ] || { echo "one id only" >&2; exit 2; }; ID="$1" ;;
   esac
   shift
 done
-[[ "$ID" =~ ^rj-[0-9a-f]{6}$ ]] || { echo "render_chain_v4: id must look like rj-<6 hex>" >&2; exit 2; }
+[[ "$ID" =~ ^rj-[0-9a-f]{6}$ ]] || { echo "render_chain_office_v4: id must look like rj-<6 hex>" >&2; exit 2; }
 
 RL_ROOT="${RL_ROOT:-/workspace/rl}"; CODE="${CODE:-$RL_ROOT/code}"; DEVICE="${DEVICE:-gpu}"
 IN="$RL_ROOT/in/$ID"; OUT="$RL_ROOT/out/$ID"; LOGS="$RL_ROOT/logs"; SLOG="$LOGS/$ID"; STATUS="$LOGS/$ID.status"
@@ -82,7 +82,7 @@ trap 'pkill -P $$ 2>/dev/null; fail "$CURRENT" "stopped by signal INT"' INT
 if ! mkdir "$OUT/.lock" 2>/dev/null; then
   owner="$(cat "$OUT/.lock/owner" 2>/dev/null)"
   if [ "${owner%% *}" = "$(cat /proc/sys/kernel/random/boot_id 2>/dev/null || hostname)" ] && kill -0 "${owner##* }" 2>/dev/null; then
-    echo "render_chain_v4: $ID already running (pid ${owner##* }); not starting a second copy"; exit 0
+    echo "render_chain_office_v4: $ID already running (pid ${owner##* }); not starting a second copy"; exit 0
   fi
   rm -rf "$OUT/.lock"; mkdir "$OUT/.lock" || exit 1
 fi

@@ -268,7 +268,7 @@ def main():
                  "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}
         if a.full_kit:
             chain["pins"] = {"blender_suite_commit": PIN_COMMIT, "files": {rel: hashlib.sha256(open(os.path.join(suite, rel), "rb").read()).hexdigest() for rel in PIN_FILES}}
-            chain["kit"] = "full (v4: render_chain_v4.sh)"
+            chain["kit"] = "full (v4: render_chain_office_v4.sh)"
         json.dump(chain, open(os.path.join(root, "chain.json"), "w"), indent=1)
         for dp, _, fs in os.walk(root):               # Blender's .blend1 backups from the repeated saves
             for f in fs:
