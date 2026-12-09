@@ -1,0 +1,124 @@
+{
+ "note": "unseen seeds 100-123, mean DSM 13/m2 0.035 m, REAL-JOB START (footprint + DSM + aerial only; topology not given, no truth start), code 4e0b9cf; 4 houses failed (wing-count mismatch crashed the pitch report, counted as failed)",
+ "summary": {
+  "houses": 24,
+  "failedHouses": 4,
+  "types": {
+   "eave": {
+    "n": 75,
+    "within6in": 0.453,
+    "biasM": 0.2796,
+    "rmsM": 4.5075,
+    "p95AbsM": 9.8956,
+    "medianSigmaM": 0.1318,
+    "cover95": 0.467,
+    "kFor95": 62.64,
+    "missing": 7,
+    "n_truth": 82,
+    "within6inCountingMissing": 0.415
+   },
+   "hip": {
+    "n": 16,
+    "within6in": 1.0,
+    "biasM": -0.0146,
+    "rmsM": 0.0216,
+    "p95AbsM": 0.0314,
+    "medianSigmaM": 0.0448,
+    "cover95": 1.0,
+    "kFor95": 0.64,
+    "missing": 0,
+    "n_truth": 16,
+    "within6inCountingMissing": 1.0
+   },
+   "rake": {
+    "n": 87,
+    "within6in": 0.299,
+    "biasM": -0.1989,
+    "rmsM": 1.38,
+    "p95AbsM": 2.5135,
+    "medianSigmaM": NaN,
+    "cover95": 0.287,
+    "kFor95": NaN,
+    "missing": 1,
+    "n_truth": 88,
+    "within6inCountingMissing": 0.295
+   },
+   "ridge": {
+    "n": 32,
+    "within6in": 0.438,
+    "biasM": -1.0604,
+    "rmsM": 2.4189,
+    "p95AbsM": 5.5527,
+    "medianSigmaM": 0.0964,
+    "cover95": 0.406,
+    "kFor95": 767885.64,
+    "missing": 0,
+    "n_truth": 32,
+    "within6inCountingMissing": 0.438
+   },
+   "valley": {
+    "n": 20,
+    "within6in": 0.25,
+    "biasM": -2.316,
+    "rmsM": 2.7902,
+    "p95AbsM": 4.0101,
+    "medianSigmaM": 0.1696,
+    "cover95": 0.3,
+    "kFor95": 25.74,
+    "missing": 4,
+    "n_truth": 24,
+    "within6inCountingMissing": 0.208
+   }
+  },
+  "missingLines": 12,
+  "all": {
+   "n": 230,
+   "within6in": 0.413,
+   "biasM": -0.334,
+   "rmsM": 2.9726,
+   "p95AbsM": 6.6996,
+   "medianSigmaM": NaN,
+   "cover95": 0.413,
+   "kFor95": NaN
+  },
+  "planDims": {
+   "n": 176,
+   "within6in": 0.352,
+   "biasM": -0.2513,
+   "rmsM": 7.3691,
+   "p95AbsM": 6.9889,
+   "medianSigmaM": 0.1325,
+   "cover95": 0.449,
+   "kFor95": 380436.73
+  },
+  "claimMeets6in": {
+   "claimed": 84,
+   "actuallyWithin": 56,
+   "share": 0.667
+  },
+  "checkFlag": {
+   "lines": 230,
+   "flaggedCheck": 149,
+   "wrongLines": 135,
+   "wrongLinesFlagged": 123,
+   "wrongButUnflagged": 12,
+   "claimsAfterFlag": 42,
+   "claimsActuallyWithin": 41,
+   "claimShareAfterFlag": 0.976,
+   "withinShareOfUnflagged": 0.852
+  },
+  "coverage95": 0.413,
+  "areaErrPct": {
+   "n": 20,
+   "median": -0.01,
+   "p95Abs": 21.83
+  },
+  "pitchErrDeg": {
+   "n": 32,
+   "medianAbs": 0.471,
+   "p95Abs": 3.039
+  },
+  "p95AbsIn": 263.8,
+  "seconds": 1486
+ }
+}

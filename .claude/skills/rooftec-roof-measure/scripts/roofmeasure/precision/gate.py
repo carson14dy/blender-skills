@@ -93,8 +93,8 @@ def _run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.S
     out["extraLines"] = extra
     out["plan"] = [{"id": k, "truthM": v, "measM": r["plan"].get(k), "sigmaM": r["planSigma"].get(k)} for k, v in sorted(WG.plan_dims(house.wings).items())]
     out["fitted"] = {"L": r["L"].tolist(), "R": r["R"].tolist(), "kappa": r["kappa"], "chi2": r["chi2"]}
-    out["pitch"] = [{"wing": i, "truthTan": w.ta, "measTan": r["wings"][i].ta, "sigmaTan": float(math.sqrt(max(r["fit"].cov[r["fit"].m.NG + 6 * i + 5, r["fit"].m.NG + 6 * i + 5], 0)))}
-                    for i, w in enumerate(house.wings)]
+    out["pitch"] = [{"wing": i, "truthTan": w.ta, "measTan": r["wings"][i].ta}
+                    for i, w in enumerate(house.wings) if i < len(r["wings"]) and len(r["wings"]) == len(house.wings)]
     out["totalsTruthM"] = WG.totals(list(truth.values()))
     out["totalsMeasM"] = WG.totals([r["lines"][k] for k in r["lines"]])
     out["areaTruthM2"] = WG.sloped_area(house.wings)
