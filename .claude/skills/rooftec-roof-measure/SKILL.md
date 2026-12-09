@@ -34,7 +34,7 @@ Keep `--out` in a git-ignored folder, because the folder names and files can ide
 4. **Hand it to the studio.** Copy `roof.glb` into `roof-visualizer/viewer/` on branch `rooftec-lab` and open `?glb=roof.glb`, or load the file in the Project tab. For Blender, import the GLB; `roof-blender` picks up the object named `Roof`.
 5. **Check the hand-off (1 minute).** Run `node scripts/studio_check.mjs --studio <path to roof-visualizer> --glb <roof.glb> --roof <roof.json>`. It runs the studio's own import code and passes when the studio finds the same plane count and the same area within 1%. It needs `npm install` in the studio folder once. On about 1 house in 6 it fails on the plane count alone, because the studio groups triangles into planes by its own rule. The area still agrees then; take the planes and lines from `roof.json`.
 
-Other subcommands: `find` shows which building a selector resolves to, `fetch` only downloads, `decode` prints the solid's faces as JSON, `lidar` adds the lidar check to a house measured earlier, and `compare` scores a roof against ground truth for the accuracy study. `python3 scripts/roof.py <command> --help` lists the options.
+Other subcommands: `find` shows which building a selector resolves to, `fetch` only downloads, `decode` prints the solid's faces as JSON, `lidar` adds the lidar check to a house measured earlier, `compare` scores a roof against ground truth for the accuracy study, and `study` reruns the studio jobs study (Sioux Falls against its hand-fitted model, the Missoula office against its aerial) offline. `python3 scripts/roof.py <command> --help` lists the options.
 
 ## Missoula: desk estimate, then field-confirm
 
@@ -114,7 +114,8 @@ The outline matters more than the pitch. Lidar confirms the city roof outline on
 - `references/data-sources.md`: read when a Sioux Falls request fails or you need an endpoint, field name, unit, datum or service limit.
 - `references/accuracy.md`: read when judging whether a number is good enough, or when a flag needs explaining.
 - `references/roof-json.md`: read when another program must read or write `roof.json`.
-- `references/validation.md`: read for the measured results on real houses and how to re-run them.
+- `references/validation.md`: read for the measured results on real houses and how to re-run them. It also holds the pass rule for the accuracy study (written before it was run) and the studio jobs study (2 roofs): error table, verdict, and recommended changes to the desk range.
+- `references/office-field-sheet.md`: read before sending anyone to the Rooftec office roof: 4 gauges, 2 tapes, a vent count, and the one command that reruns the study with the numbers.
 - `references/benchmark.md`: read before changing the code; it lists the 13 fixed test buildings and the results each review round must compare against.
 - `references/review-log.md`: read for what each review round found, fixed and left open.
 - `references/implementation-plan.md`: read to choose the next piece of work; it re-sequences plan experiments 024 to 034.

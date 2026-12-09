@@ -1,0 +1,3047 @@
+{
+ "generated": "roof.py study",
+ "rule": "references/validation.md, 'Pass rule for the accuracy study'",
+ "sioux": {
+  "truth": {
+   "id": "sioux-falls-1601-s-discovery-ave",
+   "valueLabel": "Measured",
+   "source": "Hand-fitted measured model in the Roof Studio Lab (2020 USGS lidar + city 3D solid and footprint + 36 inspection photos). One standard deviation (68%), not a tape: the model was fitted to the same lidar and the same city footprint the tools read, so it is not independent of them.",
+   "slopedAreaFt2": 2388,
+   "slopedAreaSigmaFt2": 38,
+   "predominantPitchIn12": 5.95,
+   "edgesFt": {
+    "ridge": 66.1,
+    "hip": 0.0,
+    "valley": 28.4,
+    "eave": 100.0,
+    "rake": 150.5
+   }
+  },
+  "footprintFt2": 2100.4,
+  "footprintId": 200151,
+  "a": {
+   "label": "Inferred",
+   "what": "Sioux Falls skill: city 3D solid + lidar pitch (roof.py measure --lidar)",
+   "summary": {
+    "slopedAreaFt2": 2347.9,
+    "predominantPitchIn12": 6.0,
+    "edges": {
+     "ridge": 45.1,
+     "hip": 3.9,
+     "valley": 0.0,
+     "eave": 97.0,
+     "rake": 162.2
+    },
+    "planes": 5,
+    "rangePct": 4.1,
+    "range": [
+     2252.0,
+     2444.0
+    ],
+    "extraEdges": {
+     "step_flashing": 39.5,
+     "headwall": 14.2,
+     "top": 17.8
+    }
+   },
+   "stage1": {
+    "mode": "stage1",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2347.9,
+      "truth": 2388.0,
+      "diff": "-1.7%",
+      "errPct": -1.68,
+      "limit": "3%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2252.0 to 2444.0",
+      "truth": 2388.0,
+      "diff": "printed +-4.1%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 6.0,
+      "truth": 5.95,
+      "diff": "+0.05 in 12",
+      "errIn12": 0.05,
+      "limit": "0.25 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 45.1,
+      "truth": 66.1,
+      "diff": "-21.0 ft",
+      "errFt": -21.0,
+      "errPct": -31.8,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 3.9,
+      "truth": 0.0,
+      "diff": "+3.9 ft",
+      "errFt": 3.9,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 0.0,
+      "truth": 28.4,
+      "diff": "-28.4 ft",
+      "errFt": -28.4,
+      "errPct": -100.0,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 97.0,
+      "truth": 100.0,
+      "diff": "-3.0 ft",
+      "errFt": -3.0,
+      "errPct": -3.0,
+      "limit": "3.0 ft",
+      "ok": true,
+      "reference": false
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 162.2,
+      "truth": 150.5,
+      "diff": "+11.7 ft",
+      "errFt": 11.7,
+      "errPct": 7.8,
+      "limit": "4.5 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 49.0,
+      "truth": 66.1,
+      "diff": "-17.1 ft",
+      "errFt": -17.1,
+      "errPct": -25.9,
+      "limit": "2.0 ft",
+      "ok": false,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": true,
+      "rake": false
+     },
+     "allLines": false
+    },
+    "pass": false
+   }
+  },
+  "b": {
+   "label": "Draft",
+   "what": "desk method, 3-ft DSM from the lidar (highest point per cell), city footprint",
+   "runs": 16,
+   "failed": 0,
+   "density": 5.32,
+   "median": {
+    "slopedAreaFt2": 2328.4,
+    "predominantPitchIn12": 5.89,
+    "edgeTotals": {
+     "eave": {
+      "lengthFt": 101.5
+     },
+     "headwall": {
+      "lengthFt": 2.8
+     },
+     "hip": {
+      "lengthFt": 21.9
+     },
+     "rake": {
+      "lengthFt": 148.3
+     },
+     "ridge": {
+      "lengthFt": 47.8
+     },
+     "step_flashing": {
+      "lengthFt": 18.9
+     },
+     "top": {
+      "lengthFt": 9.1
+     },
+     "valley": {
+      "lengthFt": 23.5
+     }
+    },
+    "runs": 16,
+    "areaRange": {
+     "plusMinusPct": 11.8,
+     "lowFt2": 2055,
+     "highFt2": 2602
+    }
+   },
+   "spread": {
+    "slopedAreaFt2": [
+     2317.8,
+     2365.6
+    ],
+    "predominantPitchIn12": [
+     5.64,
+     5.99
+    ],
+    "edgeTotals": {
+     "eave": [
+      91.1,
+      112.8
+     ],
+     "headwall": [
+      0.0,
+      11.5
+     ],
+     "hip": [
+      4.4,
+      32.9
+     ],
+     "rake": [
+      119.4,
+      188.0
+     ],
+     "ridge": [
+      38.2,
+      71.7
+     ],
+     "step_flashing": [
+      0.0,
+      67.5
+     ],
+     "top": [
+      0.0,
+      21.4
+     ],
+     "valley": [
+      0.0,
+      53.8
+     ]
+    }
+   },
+   "desk": {
+    "mode": "desk",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2328.4,
+      "truth": 2388.0,
+      "diff": "-2.5%",
+      "errPct": -2.5,
+      "limit": "10%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2055 to 2602",
+      "truth": 2388.0,
+      "diff": "printed +-11.8%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.89,
+      "truth": 5.95,
+      "diff": "-0.06 in 12",
+      "errIn12": -0.06,
+      "limit": "1 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 47.8,
+      "truth": 66.1,
+      "diff": "-18.3 ft",
+      "errFt": -18.3,
+      "errPct": -27.7,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 21.9,
+      "truth": 0.0,
+      "diff": "+21.9 ft",
+      "errFt": 21.9,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 23.5,
+      "truth": 28.4,
+      "diff": "-4.9 ft",
+      "errFt": -4.9,
+      "errPct": -17.3,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 101.5,
+      "truth": 100.0,
+      "diff": "+1.5 ft",
+      "errFt": 1.5,
+      "errPct": 1.5,
+      "limit": "3.0 ft",
+      "ok": true,
+      "reference": true
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 148.3,
+      "truth": 150.5,
+      "diff": "-2.2 ft",
+      "errFt": -2.2,
+      "errPct": -1.5,
+      "limit": "4.5 ft",
+      "ok": true,
+      "reference": true
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 69.7,
+      "truth": 66.1,
+      "diff": "+3.6 ft",
+      "errFt": 3.6,
+      "errPct": 5.4,
+      "limit": "2.0 ft",
+      "ok": false,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": true,
+      "rake": true
+     },
+     "allLines": false
+    },
+    "pass": true
+   },
+   "stage1": {
+    "mode": "stage1",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2328.4,
+      "truth": 2388.0,
+      "diff": "-2.5%",
+      "errPct": -2.5,
+      "limit": "3%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2055 to 2602",
+      "truth": 2388.0,
+      "diff": "printed +-11.8%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.89,
+      "truth": 5.95,
+      "diff": "-0.06 in 12",
+      "errIn12": -0.06,
+      "limit": "0.25 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 47.8,
+      "truth": 66.1,
+      "diff": "-18.3 ft",
+      "errFt": -18.3,
+      "errPct": -27.7,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 21.9,
+      "truth": 0.0,
+      "diff": "+21.9 ft",
+      "errFt": 21.9,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 23.5,
+      "truth": 28.4,
+      "diff": "-4.9 ft",
+      "errFt": -4.9,
+      "errPct": -17.3,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 101.5,
+      "truth": 100.0,
+      "diff": "+1.5 ft",
+      "errFt": 1.5,
+      "errPct": 1.5,
+      "limit": "3.0 ft",
+      "ok": true,
+      "reference": false
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 148.3,
+      "truth": 150.5,
+      "diff": "-2.2 ft",
+      "errFt": -2.2,
+      "errPct": -1.5,
+      "limit": "4.5 ft",
+      "ok": true,
+      "reference": false
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 69.7,
+      "truth": 66.1,
+      "diff": "+3.6 ft",
+      "errFt": 3.6,
+      "errPct": 5.4,
+      "limit": "2.0 ft",
+      "ok": false,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": true,
+      "rake": true
+     },
+     "allLines": false
+    },
+    "pass": false
+   },
+   "share": {
+    "runs": 16,
+    "passing": {
+     "areaInsideRange": 16,
+     "areaWithinLimit": 16,
+     "pitchWithinLimit": 16,
+     "line:ridge": 0,
+     "line:hip": 0,
+     "line:valley": 2,
+     "line:eave": 8,
+     "line:rake": 3
+    },
+    "passAll": 16
+   },
+   "areaErrPct": [
+    -2.9,
+    -2.8,
+    -2.7,
+    -2.7,
+    -2.7,
+    -2.6,
+    -2.5,
+    -2.5,
+    -2.5,
+    -2.3,
+    -2.3,
+    -2.0,
+    -1.2,
+    -1.1,
+    -1.0,
+    -0.9
+   ],
+   "perRun": [
+    {
+     "slopedAreaFt2": 2328.3,
+     "predominantPitchIn12": 5.89,
+     "edges": {
+      "ridge": 51.3,
+      "hip": 9.1,
+      "valley": 21.3,
+      "eave": 92.0,
+      "rake": 169.2
+     },
+     "planes": 5,
+     "rangePct": 11.9
+    },
+    {
+     "slopedAreaFt2": 2331.9,
+     "predominantPitchIn12": 5.81,
+     "edges": {
+      "ridge": 43.6,
+      "hip": 14.2,
+      "valley": 23.9,
+      "eave": 100.5,
+      "rake": 146.0
+     },
+     "planes": 6,
+     "rangePct": 11.6
+    },
+    {
+     "slopedAreaFt2": 2324.6,
+     "predominantPitchIn12": 5.86,
+     "edges": {
+      "ridge": 38.2,
+      "hip": 19.8,
+      "valley": 0.0,
+      "eave": 91.1,
+      "rake": 155.6
+     },
+     "planes": 4,
+     "rangePct": 11.8
+    },
+    {
+     "slopedAreaFt2": 2322.5,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 38.3,
+      "hip": 4.4,
+      "valley": 0.0,
+      "eave": 98.5,
+      "rake": 141.6
+     },
+     "planes": 3,
+     "rangePct": 11.1
+    },
+    {
+     "slopedAreaFt2": 2365.6,
+     "predominantPitchIn12": 5.92,
+     "edges": {
+      "ridge": 54.3,
+      "hip": 21.3,
+      "valley": 37.9,
+      "eave": 91.3,
+      "rake": 188.0
+     },
+     "planes": 12,
+     "rangePct": 13.4
+    },
+    {
+     "slopedAreaFt2": 2339.1,
+     "predominantPitchIn12": 5.99,
+     "edges": {
+      "ridge": 56.1,
+      "hip": 17.0,
+      "valley": 26.4,
+      "eave": 102.7,
+      "rake": 125.7
+     },
+     "planes": 5,
+     "rangePct": 10.7
+    },
+    {
+     "slopedAreaFt2": 2333.2,
+     "predominantPitchIn12": 5.82,
+     "edges": {
+      "ridge": 57.3,
+      "hip": 22.5,
+      "valley": 26.9,
+      "eave": 97.4,
+      "rake": 130.4
+     },
+     "planes": 5,
+     "rangePct": 10.1
+    },
+    {
+     "slopedAreaFt2": 2317.8,
+     "predominantPitchIn12": 5.69,
+     "edges": {
+      "ridge": 43.6,
+      "hip": 21.2,
+      "valley": 20.8,
+      "eave": 106.7,
+      "rake": 163.0
+     },
+     "planes": 5,
+     "rangePct": 12.6
+    },
+    {
+     "slopedAreaFt2": 2361.5,
+     "predominantPitchIn12": 5.96,
+     "edges": {
+      "ridge": 53.5,
+      "hip": 28.3,
+      "valley": 36.5,
+      "eave": 99.6,
+      "rake": 132.9
+     },
+     "planes": 5,
+     "rangePct": 551839.2
+    },
+    {
+     "slopedAreaFt2": 2328.6,
+     "predominantPitchIn12": 5.64,
+     "edges": {
+      "ridge": 38.8,
+      "hip": 25.9,
+      "valley": 21.9,
+      "eave": 102.8,
+      "rake": 123.6
+     },
+     "planes": 5,
+     "rangePct": 11.0
+    },
+    {
+     "slopedAreaFt2": 2322.2,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 71.7,
+      "hip": 32.9,
+      "valley": 23.1,
+      "eave": 100.3,
+      "rake": 161.3
+     },
+     "planes": 7,
+     "rangePct": 12.0
+    },
+    {
+     "slopedAreaFt2": 2326.1,
+     "predominantPitchIn12": 5.91,
+     "edges": {
+      "ridge": 49.4,
+      "hip": 24.7,
+      "valley": 24.7,
+      "eave": 103.7,
+      "rake": 162.2
+     },
+     "planes": 7,
+     "rangePct": 12.0
+    },
+    {
+     "slopedAreaFt2": 2363.0,
+     "predominantPitchIn12": 5.92,
+     "edges": {
+      "ridge": 52.1,
+      "hip": 21.4,
+      "valley": 30.5,
+      "eave": 112.8,
+      "rake": 175.5
+     },
+     "planes": 8,
+     "rangePct": 13.0
+    },
+    {
+     "slopedAreaFt2": 2327.7,
+     "predominantPitchIn12": 5.88,
+     "edges": {
+      "ridge": 43.6,
+      "hip": 22.9,
+      "valley": 21.7,
+      "eave": 102.5,
+      "rake": 119.4
+     },
+     "planes": 4,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2322.9,
+     "predominantPitchIn12": 5.82,
+     "edges": {
+      "ridge": 41.7,
+      "hip": 26.0,
+      "valley": 21.1,
+      "eave": 103.6,
+      "rake": 149.1
+     },
+     "planes": 6,
+     "rangePct": 11.7
+    },
+    {
+     "slopedAreaFt2": 2358.8,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 46.2,
+      "hip": 29.4,
+      "valley": 53.8,
+      "eave": 105.1,
+      "rake": 147.6
+     },
+     "planes": 6,
+     "rangePct": 11.5
+    }
+   ]
+  },
+  "b-mean": {
+   "label": "Draft",
+   "what": "as b, cell value = mean of its points",
+   "runs": 16,
+   "failed": 0,
+   "density": 5.3,
+   "median": {
+    "slopedAreaFt2": 2335.4,
+    "predominantPitchIn12": 5.93,
+    "edgeTotals": {
+     "eave": {
+      "lengthFt": 103.0
+     },
+     "headwall": {
+      "lengthFt": 0.0
+     },
+     "hip": {
+      "lengthFt": 21.1
+     },
+     "rake": {
+      "lengthFt": 135.9
+     },
+     "ridge": {
+      "lengthFt": 45.3
+     },
+     "step_flashing": {
+      "lengthFt": 15.1
+     },
+     "top": {
+      "lengthFt": 10.9
+     },
+     "valley": {
+      "lengthFt": 21.1
+     }
+    },
+    "runs": 16,
+    "areaRange": {
+     "plusMinusPct": 10.9,
+     "lowFt2": 2080,
+     "highFt2": 2591
+    }
+   },
+   "spread": {
+    "slopedAreaFt2": [
+     2328.7,
+     2345.2
+    ],
+    "predominantPitchIn12": [
+     5.89,
+     5.97
+    ],
+    "edgeTotals": {
+     "eave": [
+      95.3,
+      112.3
+     ],
+     "headwall": [
+      0.0,
+      6.0
+     ],
+     "hip": [
+      2.0,
+      36.4
+     ],
+     "rake": [
+      118.8,
+      162.3
+     ],
+     "ridge": [
+      37.0,
+      52.7
+     ],
+     "step_flashing": [
+      6.6,
+      44.6
+     ],
+     "top": [
+      0.0,
+      19.0
+     ],
+     "valley": [
+      18.1,
+      22.1
+     ]
+    }
+   },
+   "desk": {
+    "mode": "desk",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2335.4,
+      "truth": 2388.0,
+      "diff": "-2.2%",
+      "errPct": -2.2,
+      "limit": "10%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2080 to 2591",
+      "truth": 2388.0,
+      "diff": "printed +-10.9%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.93,
+      "truth": 5.95,
+      "diff": "-0.02 in 12",
+      "errIn12": -0.02,
+      "limit": "1 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 45.3,
+      "truth": 66.1,
+      "diff": "-20.8 ft",
+      "errFt": -20.8,
+      "errPct": -31.5,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 21.1,
+      "truth": 0.0,
+      "diff": "+21.1 ft",
+      "errFt": 21.1,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 21.1,
+      "truth": 28.4,
+      "diff": "-7.3 ft",
+      "errFt": -7.3,
+      "errPct": -25.7,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 103.0,
+      "truth": 100.0,
+      "diff": "+3.0 ft",
+      "errFt": 3.0,
+      "errPct": 3.0,
+      "limit": "3.0 ft",
+      "ok": true,
+      "reference": true
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 135.9,
+      "truth": 150.5,
+      "diff": "-14.6 ft",
+      "errFt": -14.6,
+      "errPct": -9.7,
+      "limit": "4.5 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 66.4,
+      "truth": 66.1,
+      "diff": "+0.3 ft",
+      "errFt": 0.3,
+      "errPct": 0.5,
+      "limit": "2.0 ft",
+      "ok": true,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": true,
+      "rake": false
+     },
+     "allLines": false
+    },
+    "pass": true
+   },
+   "stage1": {
+    "mode": "stage1",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2335.4,
+      "truth": 2388.0,
+      "diff": "-2.2%",
+      "errPct": -2.2,
+      "limit": "3%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2080 to 2591",
+      "truth": 2388.0,
+      "diff": "printed +-10.9%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.93,
+      "truth": 5.95,
+      "diff": "-0.02 in 12",
+      "errIn12": -0.02,
+      "limit": "0.25 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 45.3,
+      "truth": 66.1,
+      "diff": "-20.8 ft",
+      "errFt": -20.8,
+      "errPct": -31.5,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 21.1,
+      "truth": 0.0,
+      "diff": "+21.1 ft",
+      "errFt": 21.1,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 21.1,
+      "truth": 28.4,
+      "diff": "-7.3 ft",
+      "errFt": -7.3,
+      "errPct": -25.7,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 103.0,
+      "truth": 100.0,
+      "diff": "+3.0 ft",
+      "errFt": 3.0,
+      "errPct": 3.0,
+      "limit": "3.0 ft",
+      "ok": true,
+      "reference": false
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 135.9,
+      "truth": 150.5,
+      "diff": "-14.6 ft",
+      "errFt": -14.6,
+      "errPct": -9.7,
+      "limit": "4.5 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 66.4,
+      "truth": 66.1,
+      "diff": "+0.3 ft",
+      "errFt": 0.3,
+      "errPct": 0.5,
+      "limit": "2.0 ft",
+      "ok": true,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": true,
+      "rake": false
+     },
+     "allLines": false
+    },
+    "pass": false
+   },
+   "share": {
+    "runs": 16,
+    "passing": {
+     "areaInsideRange": 16,
+     "areaWithinLimit": 16,
+     "pitchWithinLimit": 16,
+     "line:ridge": 0,
+     "line:hip": 1,
+     "line:valley": 0,
+     "line:eave": 4,
+     "line:rake": 5
+    },
+    "passAll": 16
+   },
+   "areaErrPct": [
+    -2.5,
+    -2.5,
+    -2.4,
+    -2.4,
+    -2.3,
+    -2.3,
+    -2.3,
+    -2.3,
+    -2.1,
+    -2.1,
+    -2.1,
+    -2.0,
+    -2.0,
+    -2.0,
+    -1.9,
+    -1.8
+   ],
+   "perRun": [
+    {
+     "slopedAreaFt2": 2333.9,
+     "predominantPitchIn12": 5.93,
+     "edges": {
+      "ridge": 51.3,
+      "hip": 16.1,
+      "valley": 20.7,
+      "eave": 95.3,
+      "rake": 135.8
+     },
+     "planes": 4,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2338.6,
+     "predominantPitchIn12": 5.95,
+     "edges": {
+      "ridge": 52.7,
+      "hip": 16.0,
+      "valley": 20.1,
+      "eave": 95.6,
+      "rake": 136.1
+     },
+     "planes": 4,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2345.2,
+     "predominantPitchIn12": 5.95,
+     "edges": {
+      "ridge": 39.7,
+      "hip": 15.3,
+      "valley": 18.1,
+      "eave": 103.4,
+      "rake": 151.3
+     },
+     "planes": 5,
+     "rangePct": 12.1
+    },
+    {
+     "slopedAreaFt2": 2328.7,
+     "predominantPitchIn12": 5.93,
+     "edges": {
+      "ridge": 41.2,
+      "hip": 27.2,
+      "valley": 22.1,
+      "eave": 109.8,
+      "rake": 151.0
+     },
+     "planes": 6,
+     "rangePct": 12.5
+    },
+    {
+     "slopedAreaFt2": 2333.9,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 39.9,
+      "hip": 26.0,
+      "valley": 21.3,
+      "eave": 112.3,
+      "rake": 147.9
+     },
+     "planes": 6,
+     "rangePct": 12.4
+    },
+    {
+     "slopedAreaFt2": 2342.3,
+     "predominantPitchIn12": 5.91,
+     "edges": {
+      "ridge": 40.0,
+      "hip": 26.0,
+      "valley": 21.8,
+      "eave": 103.2,
+      "rake": 124.5
+     },
+     "planes": 5,
+     "rangePct": 11.0
+    },
+    {
+     "slopedAreaFt2": 2340.4,
+     "predominantPitchIn12": 5.91,
+     "edges": {
+      "ridge": 52.6,
+      "hip": 17.7,
+      "valley": 21.0,
+      "eave": 102.9,
+      "rake": 129.7
+     },
+     "planes": 4,
+     "rangePct": 10.8
+    },
+    {
+     "slopedAreaFt2": 2331.7,
+     "predominantPitchIn12": 5.92,
+     "edges": {
+      "ridge": 44.2,
+      "hip": 22.1,
+      "valley": 21.2,
+      "eave": 103.3,
+      "rake": 118.8
+     },
+     "planes": 4,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2329.9,
+     "predominantPitchIn12": 5.89,
+     "edges": {
+      "ridge": 39.5,
+      "hip": 25.5,
+      "valley": 21.3,
+      "eave": 95.7,
+      "rake": 129.3
+     },
+     "planes": 5,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2333.8,
+     "predominantPitchIn12": 5.93,
+     "edges": {
+      "ridge": 46.4,
+      "hip": 28.8,
+      "valley": 21.5,
+      "eave": 101.3,
+      "rake": 150.7
+     },
+     "planes": 6,
+     "rangePct": 11.6
+    },
+    {
+     "slopedAreaFt2": 2333.9,
+     "predominantPitchIn12": 5.93,
+     "edges": {
+      "ridge": 43.8,
+      "hip": 25.8,
+      "valley": 21.6,
+      "eave": 107.0,
+      "rake": 156.8
+     },
+     "planes": 5,
+     "rangePct": 11.8
+    },
+    {
+     "slopedAreaFt2": 2329.2,
+     "predominantPitchIn12": 5.89,
+     "edges": {
+      "ridge": 37.0,
+      "hip": 36.4,
+      "valley": 21.0,
+      "eave": 102.4,
+      "rake": 133.5
+     },
+     "planes": 5,
+     "rangePct": 11.4
+    },
+    {
+     "slopedAreaFt2": 2336.8,
+     "predominantPitchIn12": 5.97,
+     "edges": {
+      "ridge": 51.2,
+      "hip": 16.2,
+      "valley": 21.5,
+      "eave": 103.1,
+      "rake": 129.1
+     },
+     "planes": 5,
+     "rangePct": 10.9
+    },
+    {
+     "slopedAreaFt2": 2341.1,
+     "predominantPitchIn12": 5.97,
+     "edges": {
+      "ridge": 52.4,
+      "hip": 13.8,
+      "valley": 20.6,
+      "eave": 102.4,
+      "rake": 133.3
+     },
+     "planes": 4,
+     "rangePct": 10.7
+    },
+    {
+     "slopedAreaFt2": 2340.8,
+     "predominantPitchIn12": 5.97,
+     "edges": {
+      "ridge": 50.6,
+      "hip": 2.0,
+      "valley": 21.1,
+      "eave": 103.4,
+      "rake": 162.3
+     },
+     "planes": 5,
+     "rangePct": 12.3
+    },
+    {
+     "slopedAreaFt2": 2338.3,
+     "predominantPitchIn12": 5.97,
+     "edges": {
+      "ridge": 50.2,
+      "hip": 20.1,
+      "valley": 20.9,
+      "eave": 96.1,
+      "rake": 147.4
+     },
+     "planes": 5,
+     "rangePct": 10.8
+    }
+   ]
+  },
+  "b-raw": {
+   "label": "Draft",
+   "what": "as b, outline not squared",
+   "runs": 16,
+   "failed": 0,
+   "density": 5.32,
+   "median": {
+    "slopedAreaFt2": 2329.7,
+    "predominantPitchIn12": 5.91,
+    "edgeTotals": {
+     "eave": {
+      "lengthFt": 101.8
+     },
+     "headwall": {
+      "lengthFt": 0.0
+     },
+     "hip": {
+      "lengthFt": 20.6
+     },
+     "rake": {
+      "lengthFt": 145.1
+     },
+     "ridge": {
+      "lengthFt": 45.7
+     },
+     "step_flashing": {
+      "lengthFt": 20.8
+     },
+     "top": {
+      "lengthFt": 11.4
+     },
+     "valley": {
+      "lengthFt": 21.6
+     }
+    },
+    "runs": 16,
+    "areaRange": {
+     "plusMinusPct": 11.4,
+     "lowFt2": 2064,
+     "highFt2": 2595
+    }
+   },
+   "spread": {
+    "slopedAreaFt2": [
+     2317.4,
+     2353.3
+    ],
+    "predominantPitchIn12": [
+     5.64,
+     5.99
+    ],
+    "edgeTotals": {
+     "eave": [
+      94.9,
+      110.1
+     ],
+     "headwall": [
+      0.0,
+      11.0
+     ],
+     "hip": [
+      9.8,
+      35.5
+     ],
+     "rake": [
+      120.6,
+      206.5
+     ],
+     "ridge": [
+      19.5,
+      72.3
+     ],
+     "step_flashing": [
+      0.0,
+      84.2
+     ],
+     "top": [
+      0.0,
+      59.9
+     ],
+     "valley": [
+      20.5,
+      33.3
+     ]
+    }
+   },
+   "desk": {
+    "mode": "desk",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2329.7,
+      "truth": 2388.0,
+      "diff": "-2.4%",
+      "errPct": -2.44,
+      "limit": "10%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2064 to 2595",
+      "truth": 2388.0,
+      "diff": "printed +-11.4%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.91,
+      "truth": 5.95,
+      "diff": "-0.04 in 12",
+      "errIn12": -0.04,
+      "limit": "1 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 45.7,
+      "truth": 66.1,
+      "diff": "-20.4 ft",
+      "errFt": -20.4,
+      "errPct": -30.9,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 20.6,
+      "truth": 0.0,
+      "diff": "+20.6 ft",
+      "errFt": 20.6,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 21.6,
+      "truth": 28.4,
+      "diff": "-6.8 ft",
+      "errFt": -6.8,
+      "errPct": -23.9,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 101.8,
+      "truth": 100.0,
+      "diff": "+1.8 ft",
+      "errFt": 1.8,
+      "errPct": 1.8,
+      "limit": "3.0 ft",
+      "ok": true,
+      "reference": true
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 145.1,
+      "truth": 150.5,
+      "diff": "-5.4 ft",
+      "errFt": -5.4,
+      "errPct": -3.6,
+      "limit": "4.5 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 66.3,
+      "truth": 66.1,
+      "diff": "+0.2 ft",
+      "errFt": 0.2,
+      "errPct": 0.3,
+      "limit": "2.0 ft",
+      "ok": true,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": true,
+      "rake": false
+     },
+     "allLines": false
+    },
+    "pass": true
+   },
+   "stage1": {
+    "mode": "stage1",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2329.7,
+      "truth": 2388.0,
+      "diff": "-2.4%",
+      "errPct": -2.44,
+      "limit": "3%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2064 to 2595",
+      "truth": 2388.0,
+      "diff": "printed +-11.4%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.91,
+      "truth": 5.95,
+      "diff": "-0.04 in 12",
+      "errIn12": -0.04,
+      "limit": "0.25 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 45.7,
+      "truth": 66.1,
+      "diff": "-20.4 ft",
+      "errFt": -20.4,
+      "errPct": -30.9,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 20.6,
+      "truth": 0.0,
+      "diff": "+20.6 ft",
+      "errFt": 20.6,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 21.6,
+      "truth": 28.4,
+      "diff": "-6.8 ft",
+      "errFt": -6.8,
+      "errPct": -23.9,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 101.8,
+      "truth": 100.0,
+      "diff": "+1.8 ft",
+      "errFt": 1.8,
+      "errPct": 1.8,
+      "limit": "3.0 ft",
+      "ok": true,
+      "reference": false
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 145.1,
+      "truth": 150.5,
+      "diff": "-5.4 ft",
+      "errFt": -5.4,
+      "errPct": -3.6,
+      "limit": "4.5 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 66.3,
+      "truth": 66.1,
+      "diff": "+0.2 ft",
+      "errFt": 0.2,
+      "errPct": 0.3,
+      "limit": "2.0 ft",
+      "ok": true,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": true,
+      "rake": false
+     },
+     "allLines": false
+    },
+    "pass": false
+   },
+   "share": {
+    "runs": 16,
+    "passing": {
+     "areaInsideRange": 16,
+     "areaWithinLimit": 16,
+     "pitchWithinLimit": 16,
+     "line:ridge": 0,
+     "line:hip": 0,
+     "line:valley": 2,
+     "line:eave": 10,
+     "line:rake": 3
+    },
+    "passAll": 16
+   },
+   "areaErrPct": [
+    -3.0,
+    -2.7,
+    -2.7,
+    -2.7,
+    -2.7,
+    -2.6,
+    -2.5,
+    -2.5,
+    -2.4,
+    -2.4,
+    -2.3,
+    -2.3,
+    -2.3,
+    -1.9,
+    -1.5,
+    -1.5
+   ],
+   "perRun": [
+    {
+     "slopedAreaFt2": 2328.4,
+     "predominantPitchIn12": 5.89,
+     "edges": {
+      "ridge": 57.4,
+      "hip": 9.8,
+      "valley": 20.5,
+      "eave": 99.5,
+      "rake": 167.9
+     },
+     "planes": 5,
+     "rangePct": 11.9
+    },
+    {
+     "slopedAreaFt2": 2334.1,
+     "predominantPitchIn12": 5.81,
+     "edges": {
+      "ridge": 40.4,
+      "hip": 33.8,
+      "valley": 21.3,
+      "eave": 100.9,
+      "rake": 138.0
+     },
+     "planes": 4,
+     "rangePct": 11.3
+    },
+    {
+     "slopedAreaFt2": 2353.3,
+     "predominantPitchIn12": 5.86,
+     "edges": {
+      "ridge": 49.2,
+      "hip": 16.0,
+      "valley": 27.6,
+      "eave": 98.3,
+      "rake": 194.1
+     },
+     "planes": 8,
+     "rangePct": 13.3
+    },
+    {
+     "slopedAreaFt2": 2317.4,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 54.2,
+      "hip": 13.6,
+      "valley": 20.5,
+      "eave": 100.3,
+      "rake": 135.0
+     },
+     "planes": 5,
+     "rangePct": 10.8
+    },
+    {
+     "slopedAreaFt2": 2326.4,
+     "predominantPitchIn12": 5.95,
+     "edges": {
+      "ridge": 48.3,
+      "hip": 19.6,
+      "valley": 25.6,
+      "eave": 94.9,
+      "rake": 206.5
+     },
+     "planes": 11,
+     "rangePct": 14.2
+    },
+    {
+     "slopedAreaFt2": 2333.2,
+     "predominantPitchIn12": 5.99,
+     "edges": {
+      "ridge": 45.3,
+      "hip": 21.6,
+      "valley": 21.8,
+      "eave": 102.7,
+      "rake": 120.6
+     },
+     "planes": 4,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2332.4,
+     "predominantPitchIn12": 5.82,
+     "edges": {
+      "ridge": 57.0,
+      "hip": 17.2,
+      "valley": 26.9,
+      "eave": 97.3,
+      "rake": 141.2
+     },
+     "planes": 5,
+     "rangePct": 10.6
+    },
+    {
+     "slopedAreaFt2": 2322.8,
+     "predominantPitchIn12": 5.94,
+     "edges": {
+      "ridge": 45.7,
+      "hip": 16.7,
+      "valley": 20.7,
+      "eave": 103.2,
+      "rake": 130.8
+     },
+     "planes": 5,
+     "rangePct": 11.0
+    },
+    {
+     "slopedAreaFt2": 2351.2,
+     "predominantPitchIn12": 5.97,
+     "edges": {
+      "ridge": 37.1,
+      "hip": 14.2,
+      "valley": 33.3,
+      "eave": 99.5,
+      "rake": 162.4
+     },
+     "planes": 6,
+     "rangePct": 505152.6
+    },
+    {
+     "slopedAreaFt2": 2328.5,
+     "predominantPitchIn12": 5.64,
+     "edges": {
+      "ridge": 38.7,
+      "hip": 26.9,
+      "valley": 21.9,
+      "eave": 102.9,
+      "rake": 123.5
+     },
+     "planes": 5,
+     "rangePct": 11.0
+    },
+    {
+     "slopedAreaFt2": 2322.7,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 72.3,
+      "hip": 35.5,
+      "valley": 23.3,
+      "eave": 100.3,
+      "rake": 155.7
+     },
+     "planes": 6,
+     "rangePct": 11.5
+    },
+    {
+     "slopedAreaFt2": 2322.7,
+     "predominantPitchIn12": 5.91,
+     "edges": {
+      "ridge": 47.8,
+      "hip": 23.5,
+      "valley": 20.9,
+      "eave": 110.1,
+      "rake": 153.5
+     },
+     "planes": 6,
+     "rangePct": 12.3
+    },
+    {
+     "slopedAreaFt2": 2331.4,
+     "predominantPitchIn12": 5.92,
+     "edges": {
+      "ridge": 45.7,
+      "hip": 16.7,
+      "valley": 21.1,
+      "eave": 103.0,
+      "rake": 130.9
+     },
+     "planes": 5,
+     "rangePct": 11.0
+    },
+    {
+     "slopedAreaFt2": 2330.8,
+     "predominantPitchIn12": 5.91,
+     "edges": {
+      "ridge": 37.1,
+      "hip": 27.1,
+      "valley": 21.1,
+      "eave": 103.4,
+      "rake": 123.5
+     },
+     "planes": 5,
+     "rangePct": 11.1
+    },
+    {
+     "slopedAreaFt2": 2322.9,
+     "predominantPitchIn12": 5.82,
+     "edges": {
+      "ridge": 41.7,
+      "hip": 27.6,
+      "valley": 21.1,
+      "eave": 103.6,
+      "rake": 148.9
+     },
+     "planes": 6,
+     "rangePct": 11.7
+    },
+    {
+     "slopedAreaFt2": 2342.3,
+     "predominantPitchIn12": 5.91,
+     "edges": {
+      "ridge": 19.5,
+      "hip": 29.8,
+      "valley": 23.5,
+      "eave": 104.9,
+      "rake": 154.3
+     },
+     "planes": 5,
+     "rangePct": 14.3
+    }
+   ]
+  },
+  "c": {
+   "label": "Draft",
+   "what": "as b on a random half of the points (about 2.5 per m2), 3 draws",
+   "runs": 48,
+   "failed": 0,
+   "density": 2.61,
+   "median": {
+    "slopedAreaFt2": 2324.7,
+    "predominantPitchIn12": 5.82,
+    "edgeTotals": {
+     "eave": {
+      "lengthFt": 95.8
+     },
+     "headwall": {
+      "lengthFt": 0.0
+     },
+     "hip": {
+      "lengthFt": 11.8
+     },
+     "rake": {
+      "lengthFt": 153.1
+     },
+     "ridge": {
+      "lengthFt": 43.4
+     },
+     "step_flashing": {
+      "lengthFt": 22.0
+     },
+     "top": {
+      "lengthFt": 15.4
+     },
+     "valley": {
+      "lengthFt": 20.7
+     }
+    },
+    "runs": 48,
+    "areaRange": {
+     "plusMinusPct": 11.9,
+     "lowFt2": 2047,
+     "highFt2": 2603
+    }
+   },
+   "spread": {
+    "slopedAreaFt2": [
+     1682.9,
+     2540.7
+    ],
+    "predominantPitchIn12": [
+     5.43,
+     6.19
+    ],
+    "edgeTotals": {
+     "eave": [
+      61.2,
+      133.4
+     ],
+     "headwall": [
+      0.0,
+      24.7
+     ],
+     "hip": [
+      0.0,
+      56.3
+     ],
+     "rake": [
+      101.6,
+      322.9
+     ],
+     "ridge": [
+      4.6,
+      71.3
+     ],
+     "step_flashing": [
+      0.0,
+      100.2
+     ],
+     "top": [
+      0.0,
+      62.8
+     ],
+     "valley": [
+      0.0,
+      69.5
+     ]
+    }
+   },
+   "desk": {
+    "mode": "desk",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2324.7,
+      "truth": 2388.0,
+      "diff": "-2.7%",
+      "errPct": -2.65,
+      "limit": "10%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2047 to 2603",
+      "truth": 2388.0,
+      "diff": "printed +-11.9%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.82,
+      "truth": 5.95,
+      "diff": "-0.13 in 12",
+      "errIn12": -0.13,
+      "limit": "1 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 43.4,
+      "truth": 66.1,
+      "diff": "-22.7 ft",
+      "errFt": -22.7,
+      "errPct": -34.3,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 11.8,
+      "truth": 0.0,
+      "diff": "+11.8 ft",
+      "errFt": 11.8,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 20.7,
+      "truth": 28.4,
+      "diff": "-7.7 ft",
+      "errFt": -7.7,
+      "errPct": -27.1,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 95.8,
+      "truth": 100.0,
+      "diff": "-4.2 ft",
+      "errFt": -4.2,
+      "errPct": -4.2,
+      "limit": "3.0 ft",
+      "ok": false,
+      "reference": true
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 153.1,
+      "truth": 150.5,
+      "diff": "+2.6 ft",
+      "errFt": 2.6,
+      "errPct": 1.7,
+      "limit": "4.5 ft",
+      "ok": true,
+      "reference": true
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 55.2,
+      "truth": 66.1,
+      "diff": "-10.9 ft",
+      "errFt": -10.9,
+      "errPct": -16.5,
+      "limit": "2.0 ft",
+      "ok": false,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": false,
+      "rake": true
+     },
+     "allLines": false
+    },
+    "pass": true
+   },
+   "stage1": {
+    "mode": "stage1",
+    "rows": [
+     {
+      "what": "Sloped area (sq ft)",
+      "measured": 2324.7,
+      "truth": 2388.0,
+      "diff": "-2.7%",
+      "errPct": -2.65,
+      "limit": "3%",
+      "ok": true
+     },
+     {
+      "what": "Truth inside the printed range",
+      "measured": "2047 to 2603",
+      "truth": 2388.0,
+      "diff": "printed +-11.9%",
+      "limit": "inside",
+      "ok": true,
+      "note": "ranges overlap (truth +-1 sigma): yes"
+     },
+     {
+      "what": "Predominant pitch (x/12)",
+      "measured": 5.82,
+      "truth": 5.95,
+      "diff": "-0.13 in 12",
+      "errIn12": -0.13,
+      "limit": "0.25 in 12",
+      "ok": true
+     },
+     {
+      "what": "Ridge (ft)",
+      "measured": 43.4,
+      "truth": 66.1,
+      "diff": "-22.7 ft",
+      "errFt": -22.7,
+      "errPct": -34.3,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Hip (ft)",
+      "measured": 11.8,
+      "truth": 0.0,
+      "diff": "+11.8 ft",
+      "errFt": 11.8,
+      "errPct": null,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Valley (ft)",
+      "measured": 20.7,
+      "truth": 28.4,
+      "diff": "-7.7 ft",
+      "errFt": -7.7,
+      "errPct": -27.1,
+      "limit": "2.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Eave (ft)",
+      "measured": 95.8,
+      "truth": 100.0,
+      "diff": "-4.2 ft",
+      "errFt": -4.2,
+      "errPct": -4.2,
+      "limit": "3.0 ft",
+      "ok": false,
+      "reference": false
+     },
+     {
+      "what": "Rake (ft)",
+      "measured": 153.1,
+      "truth": 150.5,
+      "diff": "+2.6 ft",
+      "errFt": 2.6,
+      "errPct": 1.7,
+      "limit": "4.5 ft",
+      "ok": true,
+      "reference": false
+     },
+     {
+      "what": "Ridge + hip, the cap run (ft)",
+      "measured": 55.2,
+      "truth": 66.1,
+      "diff": "-10.9 ft",
+      "errFt": -10.9,
+      "errPct": -16.5,
+      "limit": "2.0 ft",
+      "ok": false,
+      "diagnostic": true
+     }
+    ],
+    "rules": {
+     "areaInsideRange": true,
+     "areaWithinLimit": true,
+     "rangesOverlap": true,
+     "pitchWithinLimit": true,
+     "lines": {
+      "ridge": false,
+      "hip": false,
+      "valley": false,
+      "eave": false,
+      "rake": true
+     },
+     "allLines": false
+    },
+    "pass": false
+   },
+   "share": {
+    "runs": 48,
+    "passing": {
+     "areaInsideRange": 46,
+     "areaWithinLimit": 46,
+     "pitchWithinLimit": 48,
+     "line:ridge": 1,
+     "line:hip": 12,
+     "line:valley": 1,
+     "line:eave": 10,
+     "line:rake": 8
+    },
+    "passAll": 46
+   },
+   "areaErrPct": [
+    -29.5,
+    -28.7,
+    -7.4,
+    -4.5,
+    -4.2,
+    -4.0,
+    -3.9,
+    -3.7,
+    -3.4,
+    -3.3,
+    -3.3,
+    -3.3,
+    -3.3,
+    -3.1,
+    -3.1,
+    -3.0,
+    -3.0,
+    -2.8,
+    -2.8,
+    -2.8,
+    -2.8,
+    -2.7,
+    -2.7,
+    -2.7,
+    -2.6,
+    -2.6,
+    -2.4,
+    -2.4,
+    -2.3,
+    -2.3,
+    -2.2,
+    -2.1,
+    -2.1,
+    -2.1,
+    -2.1,
+    -2.1,
+    -2.0,
+    -1.9,
+    -1.6,
+    -1.4,
+    -1.2,
+    -0.7,
+    -0.7,
+    -0.1,
+    1.4,
+    1.4,
+    4.9,
+    6.4
+   ],
+   "perRun": [
+    {
+     "slopedAreaFt2": 2309.9,
+     "predominantPitchIn12": 5.97,
+     "edges": {
+      "ridge": 71.3,
+      "hip": 0.0,
+      "valley": 0.0,
+      "eave": 95.7,
+      "rake": 142.1
+     },
+     "planes": 4,
+     "rangePct": 11.6
+    },
+    {
+     "slopedAreaFt2": 2334.0,
+     "predominantPitchIn12": 5.81,
+     "edges": {
+      "ridge": 38.3,
+      "hip": 0.0,
+      "valley": 0.0,
+      "eave": 101.2,
+      "rake": 145.3
+     },
+     "planes": 3,
+     "rangePct": 11.5
+    },
+    {
+     "slopedAreaFt2": 2323.3,
+     "predominantPitchIn12": 5.92,
+     "edges": {
+      "ridge": 38.3,
+      "hip": 0.0,
+      "valley": 0.0,
+      "eave": 71.4,
+      "rake": 186.6
+     },
+     "planes": 3,
+     "rangePct": 11.6
+    },
+    {
+     "slopedAreaFt2": 2309.4,
+     "predominantPitchIn12": 5.74,
+     "edges": {
+      "ridge": 47.3,
+      "hip": 18.0,
+      "valley": 20.7,
+      "eave": 95.8,
+      "rake": 134.6
+     },
+     "planes": 5,
+     "rangePct": 10.7
+    },
+    {
+     "slopedAreaFt2": 2420.3,
+     "predominantPitchIn12": 5.77,
+     "edges": {
+      "ridge": 38.3,
+      "hip": 0.0,
+      "valley": 0.0,
+      "eave": 96.3,
+      "rake": 189.0
+     },
+     "planes": 5,
+     "rangePct": 13.7
+    },
+    {
+     "slopedAreaFt2": 2338.8,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 56.7,
+      "hip": 0.0,
+      "valley": 20.8,
+      "eave": 95.7,
+      "rake": 134.6
+     },
+     "planes": 4,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2314.2,
+     "predominantPitchIn12": 5.72,
+     "edges": {
+      "ridge": 43.4,
+      "hip": 25.4,
+      "valley": 23.5,
+      "eave": 91.7,
+      "rake": 171.9
+     },
+     "planes": 6,
+     "rangePct": 12.3
+    },
+    {
+     "slopedAreaFt2": 2212.1,
+     "predominantPitchIn12": 5.78,
+     "edges": {
+      "ridge": 26.9,
+      "hip": 40.7,
+      "valley": 50.6,
+      "eave": 111.0,
+      "rake": 162.5
+     },
+     "planes": 7,
+     "rangePct": 13.4
+    },
+    {
+     "slopedAreaFt2": 2293.6,
+     "predominantPitchIn12": 6.14,
+     "edges": {
+      "ridge": 45.1,
+      "hip": 13.4,
+      "valley": 32.9,
+      "eave": 87.6,
+      "rake": 152.4
+     },
+     "planes": 5,
+     "rangePct": 11.8
+    },
+    {
+     "slopedAreaFt2": 2360.3,
+     "predominantPitchIn12": 5.85,
+     "edges": {
+      "ridge": 63.9,
+      "hip": 14.3,
+      "valley": 62.8,
+      "eave": 91.6,
+      "rake": 137.5
+     },
+     "planes": 7,
+     "rangePct": 12.1
+    },
+    {
+     "slopedAreaFt2": 2325.5,
+     "predominantPitchIn12": 5.94,
+     "edges": {
+      "ridge": 38.3,
+      "hip": 0.0,
+      "valley": 0.0,
+      "eave": 78.5,
+      "rake": 165.2
+     },
+     "planes": 3,
+     "rangePct": 12.0
+    },
+    {
+     "slopedAreaFt2": 2540.7,
+     "predominantPitchIn12": 5.56,
+     "edges": {
+      "ridge": 30.1,
+      "hip": 42.6,
+      "valley": 5.0,
+      "eave": 133.4,
+      "rake": 254.3
+     },
+     "planes": 5,
+     "rangePct": 16.4
+    },
+    {
+     "slopedAreaFt2": 2329.6,
+     "predominantPitchIn12": 5.89,
+     "edges": {
+      "ridge": 43.4,
+      "hip": 22.8,
+      "valley": 21.1,
+      "eave": 94.6,
+      "rake": 130.0
+     },
+     "planes": 4,
+     "rangePct": 10.3
+    },
+    {
+     "slopedAreaFt2": 2339.9,
+     "predominantPitchIn12": 5.78,
+     "edges": {
+      "ridge": 54.3,
+      "hip": 14.7,
+      "valley": 22.1,
+      "eave": 94.2,
+      "rake": 141.8
+     },
+     "planes": 5,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2279.9,
+     "predominantPitchIn12": 5.79,
+     "edges": {
+      "ridge": 30.4,
+      "hip": 2.6,
+      "valley": 0.0,
+      "eave": 94.5,
+      "rake": 147.7
+     },
+     "planes": 3,
+     "rangePct": 11.7
+    },
+    {
+     "slopedAreaFt2": 2338.3,
+     "predominantPitchIn12": 5.85,
+     "edges": {
+      "ridge": 37.1,
+      "hip": 56.3,
+      "valley": 15.0,
+      "eave": 94.6,
+      "rake": 216.5
+     },
+     "planes": 10,
+     "rangePct": 16.0
+    },
+    {
+     "slopedAreaFt2": 2324.8,
+     "predominantPitchIn12": 6.05,
+     "edges": {
+      "ridge": 58.6,
+      "hip": 9.9,
+      "valley": 0.0,
+      "eave": 102.3,
+      "rake": 176.2
+     },
+     "planes": 5,
+     "rangePct": 12.6
+    },
+    {
+     "slopedAreaFt2": 2343.3,
+     "predominantPitchIn12": 6.04,
+     "edges": {
+      "ridge": 47.4,
+      "hip": 14.2,
+      "valley": 21.6,
+      "eave": 94.9,
+      "rake": 136.4
+     },
+     "planes": 4,
+     "rangePct": 10.5
+    },
+    {
+     "slopedAreaFt2": 2321.6,
+     "predominantPitchIn12": 6.06,
+     "edges": {
+      "ridge": 65.9,
+      "hip": 0.0,
+      "valley": 0.0,
+      "eave": 103.5,
+      "rake": 148.5
+     },
+     "planes": 4,
+     "rangePct": 12.0
+    },
+    {
+     "slopedAreaFt2": 2337.5,
+     "predominantPitchIn12": 6.07,
+     "edges": {
+      "ridge": 50.6,
+      "hip": 14.9,
+      "valley": 21.1,
+      "eave": 99.4,
+      "rake": 153.2
+     },
+     "planes": 5,
+     "rangePct": 11.6
+    },
+    {
+     "slopedAreaFt2": 1701.8,
+     "predominantPitchIn12": 5.98,
+     "edges": {
+      "ridge": 23.7,
+      "hip": 11.7,
+      "valley": 20.7,
+      "eave": 63.6,
+      "rake": 101.6
+     },
+     "planes": 4,
+     "rangePct": 12.1
+    },
+    {
+     "slopedAreaFt2": 2336.9,
+     "predominantPitchIn12": 5.89,
+     "edges": {
+      "ridge": 53.0,
+      "hip": 31.4,
+      "valley": 11.5,
+      "eave": 100.2,
+      "rake": 141.4
+     },
+     "planes": 7,
+     "rangePct": 11.6
+    },
+    {
+     "slopedAreaFt2": 2320.8,
+     "predominantPitchIn12": 5.91,
+     "edges": {
+      "ridge": 38.3,
+      "hip": 20.5,
+      "valley": 0.0,
+      "eave": 95.1,
+      "rake": 158.8
+     },
+     "planes": 4,
+     "rangePct": 12.3
+    },
+    {
+     "slopedAreaFt2": 2309.4,
+     "predominantPitchIn12": 5.62,
+     "edges": {
+      "ridge": 35.7,
+      "hip": 7.9,
+      "valley": 0.0,
+      "eave": 104.7,
+      "rake": 141.0
+     },
+     "planes": 3,
+     "rangePct": 11.4
+    },
+    {
+     "slopedAreaFt2": 2336.9,
+     "predominantPitchIn12": 5.78,
+     "edges": {
+      "ridge": 47.7,
+      "hip": 19.6,
+      "valley": 24.0,
+      "eave": 95.8,
+      "rake": 167.0
+     },
+     "planes": 5,
+     "rangePct": 11.9
+    },
+    {
+     "slopedAreaFt2": 2386.6,
+     "predominantPitchIn12": 5.84,
+     "edges": {
+      "ridge": 68.4,
+      "hip": 6.9,
+      "valley": 69.5,
+      "eave": 85.8,
+      "rake": 185.2
+     },
+     "planes": 8,
+     "rangePct": 13.6
+    },
+    {
+     "slopedAreaFt2": 2308.9,
+     "predominantPitchIn12": 5.87,
+     "edges": {
+      "ridge": 52.9,
+      "hip": 0.0,
+      "valley": 38.8,
+      "eave": 97.8,
+      "rake": 278.8
+     },
+     "planes": 6,
+     "rangePct": 18.3
+    },
+    {
+     "slopedAreaFt2": 2295.5,
+     "predominantPitchIn12": 5.59,
+     "edges": {
+      "ridge": 57.3,
+      "hip": 0.0,
+      "valley": 8.8,
+      "eave": 105.1,
+      "rake": 145.0
+     },
+     "planes": 4,
+     "rangePct": 11.9
+    },
+    {
+     "slopedAreaFt2": 2322.4,
+     "predominantPitchIn12": 5.76,
+     "edges": {
+      "ridge": 60.2,
+      "hip": 5.1,
+      "valley": 25.0,
+      "eave": 110.3,
+      "rake": 146.8
+     },
+     "planes": 7,
+     "rangePct": 11.9
+    },
+    {
+     "slopedAreaFt2": 2321.8,
+     "predominantPitchIn12": 5.75,
+     "edges": {
+      "ridge": 49.3,
+      "hip": 17.1,
+      "valley": 21.4,
+      "eave": 96.6,
+      "rake": 125.5
+     },
+     "planes": 4,
+     "rangePct": 10.3
+    },
+    {
+     "slopedAreaFt2": 1682.9,
+     "predominantPitchIn12": 5.83,
+     "edges": {
+      "ridge": 4.6,
+      "hip": 0.0,
+      "valley": 0.0,
+      "eave": 62.2,
+      "rake": 105.3
+     },
+     "planes": 2,
+     "rangePct": 13.4
+    },
+    {
+     "slopedAreaFt2": 2349.9,
+     "predominantPitchIn12": 5.74,
+     "edges": {
+      "ridge": 29.1,
+      "hip": 10.9,
+      "valley": 1.5,
+      "eave": 105.4,
+      "rake": 234.0
+     },
+     "planes": 6,
+     "rangePct": 16.0
+    },
+    {
+     "slopedAreaFt2": 2330.7,
+     "predominantPitchIn12": 5.75,
+     "edges": {
+      "ridge": 56.9,
+      "hip": 0.0,
+      "valley": 20.6,
+      "eave": 96.4,
+      "rake": 131.9
+     },
+     "planes": 4,
+     "rangePct": 10.3
+    },
+    {
+     "slopedAreaFt2": 2335.9,
+     "predominantPitchIn12": 5.86,
+     "edges": {
+      "ridge": 52.9,
+      "hip": 19.6,
+      "valley": 21.6,
+      "eave": 92.0,
+      "rake": 139.3
+     },
+     "planes": 5,
+     "rangePct": 10.3
+    },
+    {
+     "slopedAreaFt2": 2355.1,
+     "predominantPitchIn12": 5.9,
+     "edges": {
+      "ridge": 38.3,
+      "hip": 12.9,
+      "valley": 0.0,
+      "eave": 102.0,
+      "rake": 146.5
+     },
+     "planes": 3,
+     "rangePct": 11.0
+    },
+    {
+     "slopedAreaFt2": 2300.1,
+     "predominantPitchIn12": 5.79,
+     "edges": {
+      "ridge": 30.0,
+      "hip": 0.0,
+      "valley": 26.8,
+      "eave": 77.4,
+      "rake": 166.6
+     },
+     "planes": 4,
+     "rangePct": 11.8
+    },
+    {
+     "slopedAreaFt2": 2504.5,
+     "predominantPitchIn12": 5.8,
+     "edges": {
+      "ridge": 14.0,
+      "hip": 38.0,
+      "valley": 21.6,
+      "eave": 101.6,
+      "rake": 155.5
+     },
+     "planes": 8,
+     "rangePct": 13.3
+    },
+    {
+     "slopedAreaFt2": 2316.4,
+     "predominantPitchIn12": 5.7,
+     "edges": {
+      "ridge": 40.1,
+      "hip": 15.2,
+      "valley": 22.3,
+      "eave": 102.1,
+      "rake": 185.1
+     },
+     "planes": 6,
+     "rangePct": 13.9
+    },
+    {
+     "slopedAreaFt2": 2316.7,
+     "predominantPitchIn12": 5.43,
+     "edges": {
+      "ridge": 43.1,
+      "hip": 36.2,
+      "valley": 22.2,
+      "eave": 132.6,
+      "rake": 122.0
+     },
+     "planes": 5,
+     "rangePct": 11.9
+    },
+    {
+     "slopedAreaFt2": 2286.8,
+     "predominantPitchIn12": 5.47,
+     "edges": {
+      "ridge": 44.6,
+      "hip": 3.2,
+      "valley": 18.3,
+      "eave": 102.6,
+      "rake": 172.0
+     },
+     "planes": 4,
+     "rangePct": 12.9
+    },
+    {
+     "slopedAreaFt2": 2372.4,
+     "predominantPitchIn12": 6.19,
+     "edges": {
+      "ridge": 37.9,
+      "hip": 30.3,
+      "valley": 21.0,
+      "eave": 93.7,
+      "rake": 164.8
+     },
+     "planes": 6,
+     "rangePct": 715824.9
+    },
+    {
+     "slopedAreaFt2": 2306.7,
+     "predominantPitchIn12": 5.76,
+     "edges": {
+      "ridge": 44.0,
+      "hip": 7.9,
+      "valley": 50.7,
+      "eave": 61.2,
+      "rake": 169.5
+     },
+     "planes": 6,
+     "rangePct": 11.4
+    },
+    {
+     "slopedAreaFt2": 2422.0,
+     "predominantPitchIn12": 5.53,
+     "edges": {
+      "ridge": 30.2,
+      "hip": 5.4,
+      "valley": 0.0,
+      "eave": 103.4,
+      "rake": 190.5
+     },
+     "planes": 4,
+     "rangePct": 13.5
+    },
+    {
+     "slopedAreaFt2": 2324.6,
+     "predominantPitchIn12": 6.12,
+     "edges": {
+      "ridge": 55.8,
+      "hip": 10.4,
+      "valley": 20.7,
+      "eave": 95.3,
+      "rake": 142.8
+     },
+     "planes": 5,
+     "rangePct": 10.7
+    },
+    {
+     "slopedAreaFt2": 2370.4,
+     "predominantPitchIn12": 5.75,
+     "edges": {
+      "ridge": 36.6,
+      "hip": 27.7,
+      "valley": 0.0,
+      "eave": 88.7,
+      "rake": 322.9
+     },
+     "planes": 5,
+     "rangePct": 19.0
+    },
+    {
+     "slopedAreaFt2": 2333.1,
+     "predominantPitchIn12": 5.8,
+     "edges": {
+      "ridge": 39.0,
+      "hip": 12.0,
+      "valley": 21.8,
+      "eave": 101.8,
+      "rake": 154.3
+     },
+     "planes": 5,
+     "rangePct": 12.2
+    },
+    {
+     "slopedAreaFt2": 2320.2,
+     "predominantPitchIn12": 5.83,
+     "edges": {
+      "ridge": 38.2,
+      "hip": 7.1,
+      "valley": 4.2,
+      "eave": 78.6,
+      "rake": 237.9
+     },
+     "planes": 5,
+     "rangePct": 15.3
+    },
+    {
+     "slopedAreaFt2": 2314.8,
+     "predominantPitchIn12": 5.89,
+     "edges": {
+      "ridge": 44.2,
+      "hip": 23.5,
+      "valley": 20.1,
+      "eave": 108.2,
+      "rake": 152.9
+     },
+     "planes": 6,
+     "rangePct": 12.6
+    }
+   ]
+  }
+ },
+ "office": {
+  "desk": {
+   "footprint": {
+    "slopedAreaFt2": 2910.8,
+    "squares": 29.11,
+    "predominantPitchIn12": 3.82,
+    "range": [
+     2651.0,
+     3170.0
+    ],
+    "plusMinusPct": 8.9,
+    "edges": {
+     "ridge": 92.0,
+     "hip": 0.0,
+     "valley": 27.3,
+     "eave": 125.6,
+     "rake": 130.3
+    },
+    "planAreaFt2": 2775.9,
+    "planes": 4,
+    "planeList": [
+     {
+      "id": 0,
+      "pitchIn12": 3.82,
+      "azimuthDeg": 13.5,
+      "areaFt2": 1223.1
+     },
+     {
+      "id": 1,
+      "pitchIn12": 3.82,
+      "azimuthDeg": 193.3,
+      "areaFt2": 736.0
+     },
+     {
+      "id": 2,
+      "pitchIn12": 3.82,
+      "azimuthDeg": 284.1,
+      "areaFt2": 581.5
+     },
+     {
+      "id": 3,
+      "pitchIn12": 3.54,
+      "azimuthDeg": 103.7,
+      "areaFt2": 370.2
+     }
+    ]
+   },
+   "footprint-raw": {
+    "slopedAreaFt2": 2914.7,
+    "squares": 29.15,
+    "predominantPitchIn12": 3.83,
+    "range": [
+     2657.0,
+     3172.0
+    ],
+    "plusMinusPct": 8.8,
+    "edges": {
+     "ridge": 90.0,
+     "hip": 0.0,
+     "valley": 26.8,
+     "eave": 122.2,
+     "rake": 131.8
+    },
+    "planAreaFt2": 2780.3,
+    "planes": 4,
+    "planeList": [
+     {
+      "id": 0,
+      "pitchIn12": 3.83,
+      "azimuthDeg": 13.7,
+      "areaFt2": 1170.2
+     },
+     {
+      "id": 1,
+      "pitchIn12": 3.83,
+      "azimuthDeg": 193.3,
+      "areaFt2": 810.5
+     },
+     {
+      "id": 2,
+      "pitchIn12": 3.78,
+      "azimuthDeg": 284.0,
+      "areaFt2": 492.5
+     },
+     {
+      "id": 3,
+      "pitchIn12": 3.51,
+      "azimuthDeg": 102.1,
+      "areaFt2": 441.4
+     }
+    ]
+   },
+   "trace": {
+    "slopedAreaFt2": 2634.1,
+    "squares": 26.34,
+    "predominantPitchIn12": 3.81,
+    "range": [
+     2367.0,
+     2901.0
+    ],
+    "plusMinusPct": 10.1,
+    "edges": {
+     "ridge": 86.4,
+     "hip": 1.5,
+     "valley": 18.6,
+     "eave": 142.7,
+     "rake": 116.7
+    },
+    "planAreaFt2": 2510.4,
+    "planes": 5,
+    "planeList": [
+     {
+      "id": 0,
+      "pitchIn12": 3.81,
+      "azimuthDeg": 13.5,
+      "areaFt2": 1100.1
+     },
+     {
+      "id": 1,
+      "pitchIn12": 3.81,
+      "azimuthDeg": 193.7,
+      "areaFt2": 756.5
+     },
+     {
+      "id": 2,
+      "pitchIn12": 3.6,
+      "azimuthDeg": 283.7,
+      "areaFt2": 404.0
+     },
+     {
+      "id": 3,
+      "pitchIn12": 4.04,
+      "azimuthDeg": 99.9,
+      "areaFt2": 363.1
+     },
+     {
+      "id": 4,
+      "pitchIn12": 3.6,
+      "azimuthDeg": 283.7,
+      "areaFt2": 10.3
+     }
+    ]
+   }
+  },
+  "outline": {
+   "footprintPlanFt2": 2718.0,
+   "tracePlanFt2": 2511.0,
+   "traceVsFootprintPct": -7.6,
+   "onlyInFootprintFt2": 403.0,
+   "onlyInTraceFt2": 196.0,
+   "cellsOnlyInFootprint": {
+    "cells": 44,
+    "areaFt2": 396.0,
+    "low": 17,
+    "roofHeight": 17,
+    "treeHeight": 10
+   },
+   "cellsOnlyInTrace": {
+    "cells": 22,
+    "areaFt2": 198.0,
+    "low": 0,
+    "roofHeight": 7,
+    "treeHeight": 15
+   },
+   "cellsInBoth": {
+    "cells": 258,
+    "areaFt2": 2322.0,
+    "low": 2,
+    "roofHeight": 225,
+    "treeHeight": 31
+   }
+  },
+  "ownerChecks": [
+   {
+    "fact": "the footprint includes the attached garage",
+    "result": "consistent",
+    "numbers": "the wing's 30 raster cells are at roof height (eave 3.5 m, ridge 4.3 m) and join the house block at the same eave height as the house (3.3 m): one roof, one footprint. What the wing is used for (a garage) cannot be seen from above."
+   },
+   {
+    "fact": "the garage roof is slightly lower than the house roof",
+    "result": "consistent",
+    "numbers": "highest 15% of cells: house 4.59 m, wing 4.25 m, so the wing ridge is 0.33 m (1.1 ft) lower; lowest 15%: house 3.25 m, wing 3.45 m (eaves level). One raster cell is 0.91 m, so a ridge reads about 0.1 to 0.2 m low on both."
+   },
+   {
+    "fact": "the garage gable faces the street, so the garage ridge runs across the house ridge (perpendicular to the street)",
+    "result": "consistent",
+    "numbers": "fitted faces: house ridge runs 103.5 deg true, wing ridge 14.1 deg true, 89.4 deg apart (90 = across). The wing has two faces (east and west) and no south face, so its south end is a gable end. The street's own direction is not in the data (the street is outside the raster), so 'faces the street' can't be checked beyond the aerial showing the driveway leaving the wing's south end."
+   },
+   {
+    "fact": "the garage ties in with valleys (no wall)",
+    "result": "consistent",
+    "numbers": "the desk fit has 27.3 ft of valley and 0.0 ft of wall flashing; across the 6 neighbouring cell pairs where the house block meets the wing, the height step is 0.12 m on average and 0.23 m at most (a wall between a lower garage roof and the house would show 0.5 m or more). The aerial shows a straight crease running up from the south-west corner of the house block where the wing joins."
+   }
+  ]
+ },
+ "officeTruth": {
+  "id": "missoula-office-2238-42nd-st",
+  "address": "2238 42nd St, Missoula",
+  "valueLabel": "Draft",
+  "kind": "awaiting field confirm",
+  "source": "awaiting field confirm: no tape or pitch gauge reading exists yet. Fill in `faces` and `tapes` from references/office-field-sheet.md, then run `roof.py study --office-field references/study/office-field-input.json`.",
+  "slopedAreaFt2": null,
+  "predominantPitchIn12": null,
+  "edgesFt": {}
+ },
+ "field": {
+  "status": "awaiting field confirm",
+  "missing": [
+   "gauge on face 0",
+   "gauge on face 1",
+   "gauge on face 2",
+   "gauge on face 3",
+   "tape T1",
+   "tape T2"
+  ],
+  "text": "The office stays awaiting field confirm: gauge on face 0, gauge on face 1, gauge on face 2, gauge on face 3, tape T1, tape T2 still to enter. Unknown is not zero, so nothing is scored."
+ }
+}

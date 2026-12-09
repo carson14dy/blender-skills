@@ -1,6 +1,6 @@
 # Validation results
 
-Read the verdict first: no roof has been compared with ground truth yet, so nothing is `verified`. What exists is three independent cross-checks that all pass: the decoder and projection against other software, the pitch against lidar, and the outline against lidar.
+Read the verdict first: nothing is `verified`. One roof, the Sioux Falls test house, has been compared with a hand-fitted model (section "Studio jobs study (2 roofs)" below): area, range and pitch agree, but 4 of its 5 line totals miss the Stage 1 limit, so the Stage 1 rule fails on it. The Missoula office is awaiting field numbers. Before that, three cross-checks all pass: the decoder and projection against other software, the pitch against lidar, and the outline against lidar.
 
 Review round 1 (2026-11-16) re-derived the numbers below without this skill's code and re-ran everything on the 12 fixed buildings in `references/benchmark.md`. Review round 2 (same day) challenged round 1: it checked the lidar pitch rule on 30 more houses, checked the weather on the flight days, and added one benchmark building. The findings of both are in `references/review-log.md`.
 
@@ -31,6 +31,79 @@ So on 2 roofs only one roof has a truth, and the study can say "compared on 1 ro
 **The desk method (Missoula) is judged by its own label.** The Missoula desk estimate does not claim the Stage 1 numbers. Its label says "area within about 5 to 10%, pitch within about one step in twelve" and prints a +-% range. When the desk method is run on Sioux Falls data, three questions are asked, each with a plain yes or no: is the model's area inside the printed range; is the area error 10% or less; is the main pitch within 1/12 of the model. The Stage 1 line and area limits are shown beside them for reference but are not the desk method's pass rule. A line total is a "pass" when it is within 3% or 2 ft, and the desk method has no printed range on lines, so a miss is only a finding.
 
 **How the numbers are labelled.** Every value in the study table carries one of four labels: Measured (a model or a tape), Inferred (computed from a Measured or Draft value by a stated rule), Draft (a desk estimate), Illustrative (a worked example, never a quote). Unknown is never 0: a value the data cannot give is written "unknown", not 0.
+
+## Studio jobs study (2 roofs)
+
+Run on 2026-12-09 against the rule above. Reproduce it with `python3 scripts/roof.py study --out out/study` (offline, about 80 s; it reads the committed fixtures in `tests/fixtures/study` and `tests/fixtures/mt/cache`). The raw numbers are in `references/study/results.json`, the tables as text in `references/study/results.md`. Labels: Measured = the hand-fitted model; Inferred = the skill with city 3D and lidar; Draft = any desk estimate. Nothing here is called verified.
+
+**Verdict in one paragraph.** One roof (Sioux Falls) was scored against a hand-fitted model, and one (the office) was checked for consistency only, so this is "compared on 1 roof, 1 awaiting field numbers", not the Stage 1 pass. On Sioux Falls the skill's area, range and pitch pass; its line totals fail (4 of 5 lines), so the Stage 1 rule fails on this roof. The Missoula desk method, run on the same house, got the area to -2.5% and the pitch to -0.06 in 12 (it passes its own label on all 16 grid placements) but its line totals move by tens of feet with where the 3-ft raster happens to fall. For the office, the printed ±8.8% is not shown wrong and not shown right: an outline traced on the 2026 aerial gives 9.5% less roof than the state footprint, which is at the edge of the printed range and on its low side.
+
+### Sioux Falls test house, 1601 S Discovery Ave (city footprint 200151)
+
+Truth is the hand-fitted model: 2,388 ± 38 sq ft (one standard deviation), 5.95/12, lines ridge 66.1, hip 0, valley 28.4, eave 100.0, rake 150.5 ft. The model was fitted to the same lidar and the same city footprint the tools read, so it is not independent of them; it also counts 23 sq ft of roof hidden under rake overhangs that no tool counts (visible from above: 2,366 sq ft). Footprint plan area is 2,100 sq ft, which at 5.95/12 alone gives 2,344 sq ft (-1.8%): that accounts for the skill's whole area error and most of the desk method's.
+
+| Run (label) | Area sq ft | Error vs model | Printed range | Model inside | Pitch /12 | Ridge | Hip | Valley | Eave | Rake | Rule result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Model (Measured) | 2,388 ± 38 | | | | 5.95 ± 0.05 | 66.1 ± 1.1 | 0 | 28.4 ± 1.5 | 100.0 ± 1.1 | 150.5 ± 3 | |
+| (a) skill, city solid + lidar (Inferred) | 2,348 | -1.7% | 2,252 to 2,444 (±4.1%) | yes | 6.00 (+0.05) | 45.1 | 3.9 | 0.0 | 97.0 | 162.2 | Stage 1 **FAIL**: area, range, pitch pass; lines pass 1 of 5 |
+| (b) desk method, 3-ft DSM from the 2020 lidar, city footprint (Draft), median of 16 grid placements | 2,328 | -2.5% (-2.9 to -0.9) | 2,055 to 2,602 (±11.8%) | 16 of 16 | 5.89 (-0.06; 5.64 to 5.99) | 47.8 (38 to 72) | 21.9 (4 to 33) | 23.5 (0 to 54) | 101.5 (91 to 113) | 148.3 (119 to 188) | desk label **PASS** (16 of 16); Stage 1 lines fail |
+| (b) with the cell value = mean of its points | 2,335 | -2.2% | ±10.9% | 16 of 16 | 5.93 | 45.3 | 21.1 | 21.1 | 103.0 | 135.9 | desk label PASS |
+| (b) with the outline left as drawn | 2,330 | -2.4% | ±11.4% | 16 of 16 | 5.91 | 45.7 | 20.6 | 21.6 | 101.8 | 145.1 | desk label PASS |
+| (c) as (b) on half the points, 2.6 per m², 48 draws | 2,325 | -2.7% (-29.5 to +6.4) | ±11.9% | 46 of 48 | 5.82 (5.43 to 6.19) | 43.4 (5 to 71) | 11.8 (0 to 56) | 20.7 (0 to 70) | 95.8 (61 to 133) | 153.1 (102 to 323) | desk label PASS on the median; 46 of 48 within 10% |
+
+Line totals against the Stage 1 limit (3% or 2 ft): run (a) passes only the eave (-3.0 ft); ridge is 21 ft short, valley 28 ft short (the city solid has none: it drew the garage tie-in as a wall and the tool says so in its `eave-under-wall` flag), rake 12 ft long (+7.8%). In run (b), ridge passes on 0 of 16 placements, hip 0, valley 2, eave 8, rake 3. Ridge plus hip together (the cap run a roofer buys) is steadier: 49.0 ft in (a), 69.7 / 66.4 / 66.3 ft in the three versions of (b) against the model's 66.1.
+
+What the numbers say:
+
+1. **Area and pitch of the desk method hold.** It lands 1 to 3% under the model on every one of 16 raster placements (-0.9 to -2.9%) and within 0.06 in 12 on the median, so the label "area within about 5 to 10%, pitch within about one step in twelve" is met with room to spare on a clean outline. Most of the shortfall is the outline (the city footprint is 1.8% small); the plane fit adds about 0.7%.
+2. **The printed ±11.8% is about five times the real error here**, because it assumes 0.30 m on every open edge and this footprint is far better than that. It is too loose on this roof, and this roof cannot tell whether it is too tight for the state footprint on the office: the outline sources differ.
+3. **Line totals are not stable.** The 3-ft raster cannot resolve a ridge: the cells that straddle it fit neither slope within the 0.12 m plane tolerance, so a third, flat plane or a split ridge appears on some placements. The model has 5 faces; the desk fit found 5 on 6 of 16 placements and 3 to 12 on the others (the same artefact shows on a synthetic gable in `tests/test_study.py`). The area does not move because it comes from the outline and the pitch; the ridge, hip, valley and rake do.
+4. **Half the points breaks it sometimes.** The Sioux Falls lidar is 5.3 points per m² on this roof, coarser than Montana's 2019 flight (8 pulses per m², QL1), so (b) is already the harder case and a coarser 2019 density was not available to test. Thinning to 2.6 per m² keeps the median but 2 of 48 draws lose a plane and the area falls 29%; only 31 of 48 stay within 3%. Voids were filled from neighbouring cells in every run, so this is not a gap artefact.
+5. **Stage 1 line failure is in the line classes, not the outline or the pitch.** The plan says to look at which part failed. For the skill (a) it is the line classes: the city solid turns the garage tie-in into a wall (valley 0 and 39.5 ft of step flashing where the model has 28.4 ft of valley and 15.6 ft of step flashing) and splits the ridge (45.1 ft of ridge plus 17.8 ft of "top" edges, against 66.1). One roof is not enough to say it is general; the next four roofs will.
+
+### Rooftec office, 2238 42nd St, Missoula (truth row: awaiting field confirm)
+
+No tape or gauge reading exists, so nothing is scored. Two tests were made: the outline against the 2026 aerial, and the owner's facts against the 2019 surface raster.
+
+**Outline from the aerial.** Seven straight roof edges were fitted on the brightness gradient of `references/office-example/aerial.jpg`, along the roof's own axes (13.46°, from the DSM plane fits; the free fit of the three clearest edges came out within 0.6° of it). Four edges are clear, one is weak and two are under a tree, so the east side is largely the footprint's own position (`references/study/office-trace.json` has the evidence per edge). The aerial is not a true orthophoto, so the roof can sit up to about 1 m off in position, but an offset moves the whole roof, so plan area and lengths are not much changed. The trace's own error is about ±6% of its plan area (edge positions of ±0.3 m on the clear edges and ±0.8 m on the others).
+
+| Desk run on the office (all Draft) | Area sq ft | Squares | Printed range | Pitch /12 | Ridge | Valley | Eave | Rake |
+|---|---|---|---|---|---|---|---|---|
+| State footprint, outline as drawn | 2,915 | 29.1 | 2,657 to 3,172 (±8.8%) | 3.83 | 90.0 | 26.8 | 122.2 | 131.8 |
+| State footprint, outline squared (as shipped) | 2,911 | 29.1 | 2,651 to 3,170 (±8.9%) | 3.82 | 92.0 | 27.3 | 125.6 | 130.3 |
+| Outline traced on the 2026 aerial | 2,634 | 26.3 | 2,367 to 2,901 (±10.1%) | 3.81 | 86.4 | 18.6 | 142.7 | 116.7 |
+
+- **Plan area:** footprint 2,718 sq ft (the state's own figure is 2,721) against 2,511 ± 150 sq ft traced, 7.6% less. The sloped desk area with the trace is 9.5% below the shipped 29.1 squares; the shipped range ends at 2,651 sq ft, so the traced value sits 17 sq ft below it.
+- **Where they differ**, using the raster (heights above ground; the office's eave is 2.9 m and its ridge 4.5 m): the footprint covers 44 raster cells (396 sq ft) that the trace leaves out, of which 17 are low (under 2.2 m; 16 of them are a strip along the north edge at 0.4 to 1.6 m, a fence or low wall, 1 to 2 m outside the visible roof edge) and 10 are tree height; only 17 are roof height. The trace covers 22 cells the footprint leaves out, 15 of them tree height (under the east tree, where the trace is a guess). So the footprint's overshoot on the north edge is supported by two sources that do not depend on each other (the aerial edge and the raster); the east side is not.
+- **Rake is not mainly the jagged outline.** Squaring the outline cut the rake from 131.8 to 130.3 ft; the traced outline gives 116.7 ft. The eave goes the other way (122.2 to 142.7 ft) and the valley falls from 26.8 to 18.6 ft. These lines move 5 to 15 ft when the outline changes (the traced and the footprint outlines differ by far more than 0.05 m, and in a trial, moving two traced edges by 0.05 m and 0.03 m moved the valley by 3 ft and the rake by 6 ft), and they swing on Sioux Falls too: do not quote desk ridge, hip, valley, eave or rake lengths to a customer.
+- **Pitch** is 3.81 to 3.83 in 12 either way (faces 3.5 to 4.0; one step below 4/12). A pitch gauge decides.
+
+**The owner's facts against the raster** (heights good to about 0.2 m; the raster cell is 0.91 m). The shipped office roof also carries the other worker's own check (`ownerCheck` in `roof.json`); these four were computed from the raster and the aerial separately.
+
+| Fact | Result | Numbers |
+|---|---|---|
+| The footprint includes the attached garage | consistent | the wing's 30 raster cells are at roof height and meet the house block at the same eave height (3.3 and 3.5 m). That it is a garage cannot be seen from above. |
+| The garage roof is slightly lower than the house roof | consistent | ridge (highest 15% of cells) 4.59 m on the house, 4.25 m on the wing: 0.33 m (1.1 ft) lower. Eaves are level. |
+| The garage gable faces the street; its ridge runs across the house ridge | consistent for the ridges, can't tell for the street | house ridge 103.5° true, wing ridge 14.1°, 89.4° apart. The wing has an east and a west face only, so its south end is a gable end. The street's direction is outside the raster. |
+| The garage ties in with valleys, not a wall | consistent | 27.3 ft of valley and 0 ft of wall flashing in the fit; across the 6 neighbouring cell pairs where the house block meets the wing, the height step is 0.12 m on average and 0.23 m at most (a wall would show 0.5 m or more). A crease is visible on the aerial. |
+
+**Is the ±8.8% honest?** Not shown wrong, and not shown right. Against it: (1) on Sioux Falls the desk method's real area error was 2.5% against a printed ±11.8%, so on a clean outline the range is far too wide; (2) the office's outline is not clean: the trace gives 9.5% less roof than the shipped 29.1 squares, which is at the edge of the printed range; (3) the error looks one-sided, because the footprint is built from lidar and takes in fences, trees and canopy as building, so the real roof is more likely smaller than the footprint than larger. The trace has ±6% of its own, so the two outlines are about 1.4 of its standard deviations apart (plan area), and only a taped width can say which is right. If the tape agrees with the trace, the printed range missed by 17 sq ft on its low side: the right size, centred about 10% too high.
+
+### Recommended changes (recommendations only; no code in `mt_*.py` or `missoula.md` was touched)
+
+1. **Make the desk range lopsided, not wider.** Keep the ±8.8% as the width but extend it on the low side (the footprint overshoots, it rarely undershoots), for example +6% / -12% on the office. Today it is symmetric and the only evidence points down.
+2. **Count the non-roof cells in the outline.** Flag, and subtract from the outline, raster cells inside the footprint that are far below the eave (under about half the lowest fitted roof height) or far above the ridge (trees). On the office, 17 low and 10 tree-height cells lie in the part of the footprint the trace leaves out, 27 of the footprint's 302 cells. Name the flag `outline-includes-non-roof` (severity review) and let it widen the low side of the range.
+3. **Do not print desk line totals as numbers.** Ridge, hip, valley, eave and rake from the 3-ft raster moved by 20 to 70 ft across the 16 raster placements on Sioux Falls and by 5 to 15 ft on the office when the outline changed. Print the cap run (ridge plus hip), which stayed within 6% of the model in all three versions, and show valley, eave and rake as ranges of at least ±25% until field-confirmed.
+4. **Fix the ridge artefact in the plane fit.** Drop raster cells within one cell of a candidate ridge from the RANSAC fit (or raise the tolerance to 0.25 m for the cells next to a plane border) so a ridge row does not become a flat third plane. Check on the 4 placements of Sioux Falls that gave 7 to 12 planes.
+5. **Keep the label "area within about 5 to 10%".** Sioux Falls supports "within 5%" on a clean outline and the office suggests up to 9 to 10%; one roof of each is not enough to narrow it.
+6. **Field-form edges.** The form's T1 and T2 are pieces of the jagged footprint (edge 4 is 32.4 ft of a north eave of about 54 ft; edge 6 is 27.3 ft against about 21 ft in the trace). A tape on a piece that has no corner at its end cannot be read off the roof. Choose the two edges from the traced or squared outline's full runs, so that each tape runs from corner to corner. `references/office-field-sheet.md` asks for the whole run and for the house block's depth beside the form's two tapes.
+7. **Stage 1 is unchanged.** `STUDY_PASSED` stays `False`. The rule's line clause (4 of 5 roofs) will be tested properly only from 5 roofs.
+
+### Reproducing and extending
+
+- `python3 scripts/roof.py study --out out/study` reruns everything offline. `--sioux-run <folder>` takes a fresh `measure --lidar` run of the house, `--phases N` changes the number of raster offsets (default 4 by 4).
+- When the owner's gauge and tape numbers arrive, `python3 scripts/roof.py study --office-field references/study/office-field-input.json` makes the field-confirmed roof the office's truth and scores the footprint and trace estimates against it (`references/office-field-sheet.md` says what to take). It is not a Stage 1 roof: after it the study reads "compared on 2 roofs".
+- Code: `scripts/roofmeasure/study.py` (`score`, `desk_from_points`, `trace_office`, `owner_checks`, `rerun_office_field`); tests: `tests/test_study.py`.
 
 ## Acceptance: house 235245 (city solid 79199)
 
@@ -135,7 +208,7 @@ A first run with lidar took 8 seconds for house 235245 and made 21 requests: 2 t
 
 ## Not yet validated
 
-1. No comparison with ground truth. This is the accuracy study, step 1 in `references/implementation-plan.md`. The rule "lidar supplies the pitch" depends on it most.
+1. Almost no comparison with ground truth: one roof, against a hand-fitted model that is not independent of the lidar and footprint (see the studio jobs study above), and the office once its tape and gauge numbers arrive. The rule "lidar supplies the pitch" depends on the 5-roof study most.
 2. Only 13 benchmark buildings, and 4 of them are in one neighbourhood. The 30 extra houses of review round 2 and the 20 of review round 4 were used for the pitch rules and the flag counts; nobody compared their line totals with a photo or a tape.
 3. The strip of lower roof under an upper roof's overhang (review round 4). It follows from the geometry, and its size depends on an overhang nobody has measured.
 4. The plan area. Lidar confirms the outline only to 4 in, which is 2.3 to 5.4% of the area depending on the house (see above). Whether the city line follows the shingle edge or the gutter lip is not known.
