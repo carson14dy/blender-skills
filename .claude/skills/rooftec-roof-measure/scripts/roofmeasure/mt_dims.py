@@ -103,7 +103,7 @@ def compute(model, X, Y, Z, dtm, ground, F, outline_source, chimney=None):
                              "drip edge to drip edge in the fitted roof (%s)" % srcfit,
                              "aerial trace + 2019 DSM" if outline_source == "trace" else "state footprint + 2019 DSM", "Inferred"))
             if vdsm is not None:
-                rows.append(_row("%s-%s-dsm" % (name.split()[0], tag), label + ": from the 2019 DSM alone", vdsm, EDGE_CELL_PM_M * 2.0,
+                rows.append(_row("%s-%s-dsm" % (name.split()[0], tag), label + ": from the 2019 DSM alone (%+.1f ft against the fitted outline)" % ((vdsm - vfit) / FT), vdsm, EDGE_CELL_PM_M * 2.0,
                                  "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m", "Montana State Library 2019 DSM", "Draft"))
     # eaves: height above grade per side
     eave_rows = {}
@@ -157,5 +157,5 @@ def compute(model, X, Y, Z, dtm, ground, F, outline_source, chimney=None):
     else:
         missing.append("chimney height above the roof (no shadow reading supplied)")
     return {"rows": [r for r in rows if r], "missing": missing,
-            "note": "Read from the 2019 3-ft rasters and the fitted roof, not from tapes. A 3-ft cell puts each edge within about 0.46 m, so a length is good to "
+            "note": "Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM-only length reads longer than the fitted outline (the office: by 2 to 6 ft) tree crowns at roof height or the surface convention are the likely causes, not settled; the fitted outline is the one used. A 3-ft cell puts each edge within about 0.46 m, so a length is good to "
                     "about +-0.7 m (2 ft); eave heights to about +-0.3 m (1 ft). Tapes on site are a check on these, not an input."}

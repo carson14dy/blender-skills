@@ -1370,7 +1370,7 @@
    },
    {
     "id": "house-length-dsm",
-    "label": "house block, length along the ridge (103 deg true): from the 2019 DSM alone",
+    "label": "house block, length along the ridge (103 deg true): from the 2019 DSM alone (+2.1 ft against the fitted outline)",
     "valueM": 16.66,
     "valueFt": 54.7,
     "plusMinusM": 0.91,
@@ -1392,7 +1392,7 @@
    },
    {
     "id": "house-depth-dsm",
-    "label": "house block, depth across the ridge at the drip edge: from the 2019 DSM alone",
+    "label": "house block, depth across the ridge at the drip edge: from the 2019 DSM alone (+4.4 ft against the fitted outline)",
     "valueM": 12.02,
     "valueFt": 39.4,
     "plusMinusM": 0.91,
@@ -1414,7 +1414,7 @@
    },
    {
     "id": "garage-length-dsm",
-    "label": "garage wing, length along the ridge (12 deg true): from the 2019 DSM alone",
+    "label": "garage wing, length along the ridge (12 deg true): from the 2019 DSM alone (+6.2 ft against the fitted outline)",
     "valueM": 13.3,
     "valueFt": 43.6,
     "plusMinusM": 0.91,
@@ -1436,7 +1436,7 @@
    },
    {
     "id": "garage-depth-dsm",
-    "label": "garage wing, depth across the ridge at the drip edge: from the 2019 DSM alone",
+    "label": "garage wing, depth across the ridge at the drip edge: from the 2019 DSM alone (+2.3 ft against the fitted outline)",
     "valueM": 10.53,
     "valueFt": 34.5,
     "plusMinusM": 0.91,
@@ -1528,7 +1528,7 @@
    }
   ],
   "missing": [],
-  "note": "Read from the 2019 3-ft rasters and the fitted roof, not from tapes. A 3-ft cell puts each edge within about 0.46 m, so a length is good to about +-0.7 m (2 ft); eave heights to about +-0.3 m (1 ft). Tapes on site are a check on these, not an input."
+  "note": "Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM-only length reads longer than the fitted outline (the office: by 2 to 6 ft) tree crowns at roof height or the surface convention are the likely causes, not settled; the fitted outline is the one used. A 3-ft cell puts each edge within about 0.46 m, so a length is good to about +-0.7 m (2 ft); eave heights to about +-0.3 m (1 ft). Tapes on site are a check on these, not an input."
  },
  "givenFacts": {
   "source": "owner",
