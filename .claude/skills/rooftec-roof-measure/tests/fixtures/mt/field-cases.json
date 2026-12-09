@@ -4,8 +4,8 @@
   "gauges": {
    "0": 3.8,
    "1": 3.8,
-   "2": 3.62,
-   "3": 3.62
+   "2": 3.9,
+   "3": 3.9
   },
   "tapes": [
    {
@@ -18,15 +18,15 @@
    }
   ],
   "expect": {
-   "areaM2": 253.6752,
-   "areaFt2": 2730.5375,
-   "squares": 27.3054,
-   "planAreaM2": 242.1892,
-   "eaveM": 44.4698,
-   "rakeM": 33.7883,
-   "ridgeM": 27.0496,
+   "areaM2": 254.239,
+   "areaFt2": 2736.6057,
+   "squares": 27.3661,
+   "planAreaM2": 242.18,
+   "eaveM": 43.9323,
+   "rakeM": 33.2115,
+   "ridgeM": 26.9671,
    "hipM": 0.0,
-   "valleyM": 6.9461,
+   "valleyM": 7.2305,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -48,13 +48,13 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.382,
-  "areaSquaresPm": 0.924,
+  "areaPct": 3.346,
+  "areaSquaresPm": 0.916,
   "pitches": [
    17.5713,
    17.5713,
-   16.7868,
-   16.7868
+   18.0042,
+   18.0042
   ],
   "azimuths": [
    13.4,
@@ -82,15 +82,15 @@
    }
   ],
   "expect": {
-   "areaM2": 270.837,
-   "areaFt2": 2915.2648,
-   "squares": 29.1526,
-   "planAreaM2": 256.9385,
-   "eaveM": 45.8039,
-   "rakeM": 35.0361,
-   "ridgeM": 27.8611,
+   "areaM2": 270.8267,
+   "areaFt2": 2915.1543,
+   "squares": 29.1515,
+   "planAreaM2": 256.9288,
+   "eaveM": 45.2502,
+   "rakeM": 34.3393,
+   "ridgeM": 27.7761,
    "hipM": 0.0,
-   "valleyM": 7.1813,
+   "valleyM": 7.4621,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -109,8 +109,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.321,
-  "areaSquaresPm": 0.968,
+  "areaPct": 3.277,
+  "areaSquaresPm": 0.955,
   "pitches": [
    18.4349,
    18.4349,
@@ -143,15 +143,15 @@
    }
   ],
   "expect": {
-   "areaM2": 236.6015,
-   "areaFt2": 2546.7571,
-   "squares": 25.4676,
-   "planAreaM2": 223.2015,
-   "eaveM": 42.691,
-   "rakeM": 32.8334,
-   "ridgeM": 25.9676,
+   "areaM2": 236.5796,
+   "areaFt2": 2546.5212,
+   "squares": 25.4652,
+   "planAreaM2": 223.1931,
+   "eaveM": 42.175,
+   "rakeM": 32.197,
+   "ridgeM": 25.8884,
    "hipM": 0.0,
-   "valleyM": 6.7106,
+   "valleyM": 6.9722,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -162,7 +162,6 @@
    "applied": true
   },
   "conflicts": [
-   "face 4",
    "tape 1"
   ],
   "rules": {
@@ -173,8 +172,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.545,
-  "areaSquaresPm": 0.903,
+  "areaPct": 3.497,
+  "areaSquaresPm": 0.891,
   "pitches": [
    20.556,
    16.2602,
@@ -204,15 +203,15 @@
    }
   ],
   "expect": {
-   "areaM2": 254.1202,
-   "areaFt2": 2735.327,
-   "squares": 27.3533,
-   "planAreaM2": 242.1892,
-   "eaveM": 44.4698,
-   "rakeM": 33.8439,
-   "ridgeM": 27.0496,
+   "areaM2": 254.6804,
+   "areaFt2": 2741.3567,
+   "squares": 27.4136,
+   "planAreaM2": 242.18,
+   "eaveM": 43.9323,
+   "rakeM": 33.2665,
+   "ridgeM": 26.9671,
    "hipM": 0.0,
-   "valleyM": 6.946,
+   "valleyM": 7.2303,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -233,13 +232,13 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.297,
-  "areaSquaresPm": 0.902,
+  "areaPct": 3.254,
+  "areaSquaresPm": 0.892,
   "pitches": [
    18.4349,
    17.56,
-   16.79,
-   16.79
+   18.0,
+   18.0
   ],
   "azimuths": [
    13.4,
@@ -253,8 +252,8 @@
   "gauges": {
    "0": 3.8,
    "1": 3.8,
-   "2": 3.62,
-   "3": 3.62
+   "2": 3.9,
+   "3": 3.9
   },
   "tapes": [
    {
@@ -267,15 +266,15 @@
    }
   ],
   "expect": {
-   "areaM2": 570.7693,
-   "areaFt2": 6143.7094,
-   "squares": 61.4371,
-   "planAreaM2": 544.9257,
-   "eaveM": 66.7048,
-   "rakeM": 50.6825,
-   "ridgeM": 40.5744,
+   "areaM2": 572.0377,
+   "areaFt2": 6157.3629,
+   "squares": 61.5736,
+   "planAreaM2": 544.905,
+   "eaveM": 65.8984,
+   "rakeM": 49.8173,
+   "ridgeM": 40.4506,
    "hipM": 0.0,
-   "valleyM": 10.4191,
+   "valleyM": 10.8457,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -300,13 +299,13 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 2.421,
-  "areaSquaresPm": 1.488,
+  "areaPct": 2.405,
+  "areaSquaresPm": 1.481,
   "pitches": [
    17.5713,
    17.5713,
-   16.7868,
-   16.7868
+   18.0042,
+   18.0042
   ],
   "azimuths": [
    13.4,
@@ -320,8 +319,8 @@
   "gauges": {
    "0": 3.8,
    "1": 3.8,
-   "2": 3.62,
-   "3": 3.62
+   "2": 3.9,
+   "3": 3.9
   },
   "tapes": [
    {
@@ -334,15 +333,15 @@
    }
   ],
   "expect": {
-   "areaM2": 253.6819,
-   "areaFt2": 2730.6095,
-   "squares": 27.3061,
-   "planAreaM2": 242.1956,
-   "eaveM": 44.4708,
-   "rakeM": 33.7886,
-   "ridgeM": 27.0502,
+   "areaM2": 254.2457,
+   "areaFt2": 2736.6778,
+   "squares": 27.3668,
+   "planAreaM2": 242.1864,
+   "eaveM": 43.9332,
+   "rakeM": 33.2118,
+   "ridgeM": 26.9676,
    "hipM": 0.0,
-   "valleyM": 6.9462,
+   "valleyM": 7.2305,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -364,13 +363,13 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 9.579,
-  "areaSquaresPm": 2.616,
+  "areaPct": 9.438,
+  "areaSquaresPm": 2.583,
   "pitches": [
    17.5713,
    17.5713,
-   16.7868,
-   16.7868
+   18.0042,
+   18.0042
   ],
   "azimuths": [
    13.4,
@@ -398,15 +397,15 @@
    }
   ],
   "expect": {
-   "areaM2": 270.7757,
-   "areaFt2": 2914.6058,
-   "squares": 29.1461,
-   "planAreaM2": 242.1892,
-   "eaveM": 44.4698,
-   "rakeM": 36.0777,
-   "ridgeM": 27.0496,
+   "areaM2": 270.7655,
+   "areaFt2": 2914.4953,
+   "squares": 29.145,
+   "planAreaM2": 242.18,
+   "eaveM": 43.9323,
+   "rakeM": 35.3602,
+   "ridgeM": 26.9671,
    "hipM": 0.0,
-   "valleyM": 7.1998,
+   "valleyM": 7.482,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -428,8 +427,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.58,
-  "areaSquaresPm": 1.043,
+  "areaPct": 3.537,
+  "areaSquaresPm": 1.031,
   "pitches": [
    26.5651,
    26.5651,
@@ -462,15 +461,15 @@
    }
   ],
   "expect": {
-   "areaM2": 255.2898,
-   "areaFt2": 2747.9167,
-   "squares": 27.4792,
-   "planAreaM2": 242.1892,
-   "eaveM": 44.4698,
-   "rakeM": 34.0156,
-   "ridgeM": 27.0496,
+   "areaM2": 255.2801,
+   "areaFt2": 2747.8125,
+   "squares": 27.4781,
+   "planAreaM2": 242.18,
+   "eaveM": 43.9323,
+   "rakeM": 33.3392,
+   "ridgeM": 26.9671,
    "hipM": 0.0,
-   "valleyM": 6.9722,
+   "valleyM": 7.2447,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -487,8 +486,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.406,
-  "areaSquaresPm": 0.936,
+  "areaPct": 3.361,
+  "areaSquaresPm": 0.924,
   "pitches": [
    18.4349,
    18.4349,
