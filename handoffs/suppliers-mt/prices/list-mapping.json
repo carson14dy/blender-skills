@@ -1,8 +1,8 @@
 {
  "homedepot-3102": {
   "covering": "cheapest",
-  "ridgeCap": "substitute",
-  "starter": "substitute",
+  "ridgeCap": "brandMatch",
+  "starter": "brandMatch",
   "underlayment": "exact",
   "iceWater": "exact",
   "dripEdge": "substitute",
@@ -11,8 +11,8 @@
  },
  "homedepot-3106": {
   "covering": "cheapest",
-  "ridgeCap": "substitute",
-  "starter": "substitute",
+  "ridgeCap": "brandMatch",
+  "starter": "brandMatch",
   "underlayment": "exact",
   "iceWater": "exact",
   "dripEdge": "substitute",
@@ -21,8 +21,8 @@
  },
  "homedepot-3105": {
   "covering": "cheapest",
-  "ridgeCap": "substitute",
-  "starter": "substitute",
+  "ridgeCap": "brandMatch",
+  "starter": "brandMatch",
   "underlayment": "exact",
   "iceWater": "exact",
   "dripEdge": "substitute",

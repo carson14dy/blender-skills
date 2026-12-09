@@ -166,6 +166,30 @@ for store in STORES:
         suggested[store]['covering'] = {'id': best['id'], 'exact': False, 'rule': 'cheapest'}
         report[store]['covering'] = 'cheapest'
 
+# Owner rule (2026-12-09): hip and ridge cap and starter match the default shingle's brand (manufacturer system warranty).
+# Ridge cap: same colour as the shingle first, then in stock, then lowest $ per foot. Starter: in stock, then lowest $ per foot.
+# A store with no priced same-brand product keeps the closest-match default above.
+byid = {p['id']: p for p in plist}
+for store in STORES:
+    cov = suggested[store].get('covering') or {}
+    shingle = byid.get(cov.get('id'))
+    if not shingle or not shingle.get('brand'): continue
+    brand, colour = shingle['brand'].lower(), (shingle.get('color') or '').lower()
+    for slot, kind in (('ridgeCap', 'shingleCap'), ('starter', 'starter')):
+        cands = []
+        for p in plist:
+            pr = p['prices'].get(store) or {}
+            lf = (p.get('coverage') or {}).get('lf')
+            if p['layer'] != slot or p['kind'] != kind or (p.get('brand') or '').lower() != brand or pr.get('shelf') is None or not lf: continue
+            cap_colour = (p.get('color') or '').lower()
+            # the shingle's colour field can be empty: then look for the cap's colour name in the shingle's name
+            same_colour = slot == 'ridgeCap' and bool(cap_colour) and (cap_colour == colour or (not colour and cap_colour in shingle['name'].lower()))
+            cands.append((not same_colour, not (pr.get('st') or {}).get('inStock'), round(pr['shelf'] / lf, 4), p['name'], p))
+        if cands:
+            best = min(cands, key=lambda r: r[:4])[-1]
+            suggested[store][slot] = {'id': best['id'], 'exact': False, 'rule': 'brandMatch'}
+            report[store][slot] = 'brandMatch'
+
 # the old Sioux Falls default colour for the shingle was 'Charcoal'; keep the listed colour of whichever product is chosen
 stores = {}
 for sid in STORES:

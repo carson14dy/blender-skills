@@ -126,9 +126,17 @@ test('suggested basket per store: cheapest shingle, exact, substitute (marked, w
         assert.ok(Math.abs(perSq(sp) - Math.min(...arch.map(perSq))) < 1e-9, `covering at ${store} is not the cheapest`);
         continue;
       }
+      if (slot === 'ridgeCap' || slot === 'starter') {
+        // owner rule: hip and ridge cap and starter match the default shingle's brand (system warranty)
+        const shingle = P.findProduct(catalog, sel.covering[store].productId);
+        assert.ok(!c.sub, `${slot} brand match is not a substitute`);
+        assert.equal((sp.brand || '').toLowerCase(), (shingle.brand || '').toLowerCase(), `${slot} at ${store} does not match the shingle brand`);
+        if (slot === 'ridgeCap') assert.ok(/onyx black/i.test(sp.name) && /onyx black/i.test(shingle.name), `ridge cap colour at ${store}`);
+        continue;
+      }
       if (c.sub) { sub++; assert.ok(c.sub.for && /closest priced/.test(c.sub.why)); } else exact++;
     }
-    assert.deepEqual([exact, sub, none], [3, 4, 0], store);
+    assert.deepEqual([exact, sub, none], [3, 2, 0], store);
   }
 });
 
