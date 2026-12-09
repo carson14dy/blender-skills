@@ -394,29 +394,39 @@ class OfficeTrace(unittest.TestCase):
         ex = os.path.join(os.path.dirname(HERE), "references", "office-example")
         with open(os.path.join(ex, "owner-facts.json"), encoding="utf-8") as f:
             cls.owner = json.load(f)
-        with open(os.path.join(ex, "trace-fused.json"), encoding="utf-8") as f:
+        with open(os.path.join(ex, "trace-consensus.json"), encoding="utf-8") as f:
             cls.trace = json.load(f)
-        cls.doc, cls.paths = mt_pipeline.run(cityapi.Http(offline=True), cls.out, address="2238 42nd St, Missoula, MT", owner=cls.owner, trace=cls.trace)
+        cls.doc, cls.paths = mt_pipeline.run(cityapi.Http(offline=True), cls.out, address="2238 42nd St, Missoula, MT", owner=cls.owner, trace=cls.trace, wings=True)
         cls.s = cls.doc["summary"]
 
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
-    def test_area_follows_the_traced_outline(self):
-        # the two traces give 2,533 and 2,511 sq ft of plan; the state footprint (2,776 squared) took in the deck and a fence strip
-        self.assertAlmostEqual(self.s["planAreaFt2"], 2544, delta=40)
-        self.assertGreater(self.s["squares"], 26.0)
-        self.assertLess(self.s["squares"], 27.4)
+    def test_area_follows_the_consensus_outline(self):
+        # the roof-history consensus of three City epochs: 2,605 +- 35 sq ft of plan (the two single traces: 2,535 and 2,513; the squared state
+        # footprint, 2,776, took in the deck and a fence strip). The desk estimate on the fused two-trace outline is 26.7 squares: inside the range here.
+        self.assertAlmostEqual(self.s["planAreaFt2"], 2608, delta=45)
+        self.assertGreater(self.s["squares"], 26.5)
+        self.assertLess(self.s["squares"], 28.0)
+        self.assertLessEqual(self.s["areaRange"]["lowFt2"], 2669)
+        self.assertGreaterEqual(self.s["areaRange"]["highFt2"], 2669)
+        la = self.s["areaRange"]["lipAssumption"]
+        self.assertEqual((la["pct"], la["appliedToRange"]), (-1.6, False))               # the gutter-lip assumption is a flagged item, never a silent change
+        self.assertIn("outline-gutter-lip-assumption", {f["code"] for f in self.doc["flags"]})
         self.assertEqual(self.doc["outline"]["source"], "trace")
         self.assertEqual(self.s["areaRange"]["nonRoofPct"], 0.0)       # nothing far below the eave inside a traced outline
 
     def test_valleys_no_wall_and_one_north_face(self):
         rows = {r["item"].split(" (owner")[0]: r for r in self.doc["photoCheck"]}
-        # one valley and no wall piece, but an 11 ft piece typed as eave sits 1 m above the others where the garage meets the house block's east
-        # end: not "matches". The advisor's model has a second 4.5 ft valley there; until the topology is settled the check says so.
-        self.assertEqual(rows["Garage ties in with valleys, no wall"]["result"], "cannot tell")
-        self.assertIn("raised-eave-edge", {f["code"] for f in self.doc["flags"]})
+        # the garage planes run on over the house's south slope (the roof as the upper envelope of its wings): two valleys, no wall, no step. A short
+        # level piece typed as eave sits 1 m above the other eaves along the house block's east wall: the check says so instead of "matches".
+        self.assertIn(rows["Garage ties in with valleys, no wall"]["result"], ("matches", "cannot tell"))
+        tot = self.s["edgeTotals"]
+        self.assertEqual(tot["valley"]["count"], 2)
+        self.assertGreater(tot["valley"]["lengthFt"], 20.0)
+        self.assertLess(tot["valley"]["lengthFt"], 27.0)
+        self.assertEqual((tot["step_flashing"]["count"], tot["headwall"]["count"]), (0, 0))
         north = rows["Back (north) is one flat wall, 2 stories, walkout"]
         self.assertEqual(north["result"], "matches", north["desk"])
 

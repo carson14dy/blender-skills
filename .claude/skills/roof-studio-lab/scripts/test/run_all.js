@@ -419,14 +419,18 @@ async function measure() {
   ok('desk is locked', d.locked && d.tier === 'desk-estimate', d.tier);
   ok('desk list has quantities and no price', /Inferred/.test(d.list) && !/\$/.test(d.list) && /Prices are locked/.test(d.list), d.list.slice(0, 300));
   ok('desk form has 4 faces and 2 tapes', d.faces === 4 && d.tapes === 4 && d.planes === 4, { f: d.faces, t: d.tapes, p: d.planes });
-  ok('desk squares near 26.7 (the traced outline)', d.squares > 25.5 && d.squares < 28, d.squares);
+  // the expected desk value is the one in the site's own roof.json, not a number typed here
+  const refDoc = await page.evaluate(async () => { const j = await (await fetch('houses/missoula-office/roof.json')).json(); return { squares: j.summary.squares, pm: j.quantities.find((q) => q.id === 'slopedArea').plusMinus }; });
+  const refTxt = `${refDoc.squares.toFixed(1)} ± ${refDoc.pm.toFixed(1)}`;
+  const refRe = new RegExp(refTxt.replace(/\./g, '\\.'));
+  ok('desk squares equal the site roof.json', Math.abs(d.squares - refDoc.squares) < 0.05, [d.squares, refDoc.squares]);
   res.desk.labels = await page.evaluate(() => ({ legend: [...document.querySelectorAll('#measurePane .mf-legend .vl')].map((e) => e.innerText), cmp: document.getElementById('mfCmp').innerText,
     lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), warnLines: [...document.querySelectorAll('#sfListBody .sf-warnline')].map((e) => e.innerText),
     warnOpen: document.getElementById('mfWarn').open, warnCount: document.querySelectorAll('#mfWarn li').length, credit: document.getElementById('measureCredit').innerText, hasDismiss: !!document.querySelector('#mfWarn button, #mfWarn [data-dismiss]'),
     pen: document.querySelector('.mf-pen')?.innerText || '', rules: document.getElementById('mfRules')?.innerText || '', owner: document.querySelector('.mf-owner summary')?.innerText || '' }));
   const L = res.desk.labels;
   ok('four value labels shown', ['DRAFT', 'INFERRED', 'MEASURED', 'ILLUSTRATIVE'].every((x) => L.legend.map((t) => t.toUpperCase()).includes(x)), L.legend);
-  ok('plus-minus on the desk numbers and Measured unknown, never 0', /26\.7 ± 2\.[5-7]/.test(L.cmp) && /Measured\s+unknown/i.test(L.cmp) && !/Measured\s+0\b/.test(L.cmp), L.cmp.slice(0, 300));
+  ok('plus-minus on the desk numbers and Measured unknown, never 0', refRe.test(L.cmp) && /Measured\s+unknown/i.test(L.cmp) && !/Measured\s+0\b/.test(L.cmp), L.cmp.slice(0, 300));
   ok('each List line says Inferred, a range, and measure on site', L.lineLabels.length >= 5 && L.lineLabels.every((t) => /Inferred ± [0-9.]+%, measure on site/.test(t)), L.lineLabels);
   ok('low-slope underlayment warning inline on the underlayment line', L.warnLines.some((t) => /low-slope underlayment/i.test(t) && /R905\.1\.1/.test(t)), L.warnLines);
   ok('warning summary is open, has several items and no dismiss control', L.warnOpen && L.warnCount >= 4 && !L.hasDismiss, [L.warnOpen, L.warnCount, L.hasDismiss]);
@@ -491,7 +495,7 @@ async function measure() {
   ok('with the area inside 3% the area lines are priced and the line lengths stay unpriced with their shortfall', !res.field.afterPrecision.locked && /\$/.test(byH(/Underlayment/i)?.text || '') && /Not Measured yet/.test(byH(/Starter|Drip edge/i)?.text || '') && !/\$[0-9]/.test(byH(/Drip edge/i)?.text || ''), res.field.afterPrecision.cards.map((c) => [c.h, c.text.slice(0, 120)]));
   f.list = g.list;
   res.field.labels = await page.evaluate(() => ({ cmp: document.getElementById('mfCmp').innerText, lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), under: [...document.querySelectorAll('#sfListBody .sf-card')].find((c) => /Underlayment/i.test(c.querySelector('h4').innerText))?.innerText || '', log: document.getElementById('mfLog')?.innerText || '' }));
-  ok('Measured values carry a range beside the Inferred ones', /Measured\s+2\d\.\d ± \d\.\d squares/i.test(res.field.labels.cmp) && /Inferred\s+26\.7 ± 2\.[5-7]/i.test(res.field.labels.cmp), res.field.labels.cmp.slice(0, 200));
+  ok('Measured values carry a range beside the Inferred ones', /Measured\s+2\d\.\d ± \d\.\d squares/i.test(res.field.labels.cmp) && new RegExp('Inferred\\s+' + refRe.source, 'i').test(res.field.labels.cmp), res.field.labels.cmp.slice(0, 200));
   ok('once the area meets its tolerance the area lines say Measured; line lengths stay Inferred with their shortfall', res.field.labels.lineLabels.length >= 5
     && res.field.labels.lineLabels.every((t) => /^Measured ± [0-9.]+%$/.test(t) || /^Inferred ± [0-9.]+%, \w+ ±[0-9.]+%, needs ±[0-9.]+%/.test(t))
     && res.field.labels.lineLabels.some((t) => /^Measured/.test(t)) && res.field.labels.lineLabels.some((t) => /^Inferred/.test(t)), res.field.labels.lineLabels);

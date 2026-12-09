@@ -2,12 +2,12 @@
  "address": "2238 42nd St, Missoula, MT",
  "modelFrame": "x true east, y true north, z up (metres); the GLB is Y up, north = -Z",
  "verified": {
-  "areaM2": 248.06,
-  "eaveM": 44.41,
-  "rakeM": 33.168,
-  "ridgeM": 26.472,
+  "areaM2": 253.67,
+  "eaveM": 44.472,
+  "rakeM": 33.787,
+  "ridgeM": 27.05,
   "hipM": 0.0,
-  "valleyM": 6.191,
+  "valleyM": 6.946,
   "stepFlashingM": 0.0,
   "headwallM": 0.0
  },

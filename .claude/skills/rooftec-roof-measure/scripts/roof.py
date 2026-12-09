@@ -70,7 +70,7 @@ def _desk(a):
             print(mt_towns.message(r), file=sys.stderr)
             return 4
         doc, paths = mt_pipeline.run(http, a.out, address=a.address, latlon=_latlon(a.latlon), trace=trace,
-                                     with_property=not a.no_property, log=log, route=r, owner=owner, regularize=not a.no_regularize)
+                                     with_property=not a.no_property, log=log, route=r, owner=owner, regularize=not a.no_regularize, wings=bool(a.wings))
     except cityapi.LookupError_ as e:
         print("Could not measure: %s" % e, file=sys.stderr)
         return 2
@@ -118,6 +118,7 @@ def main(argv=None):
     p.add_argument("--trace", help="JSON file with a traced outline to use instead of the state footprint (see references/missoula.md)")
     p.add_argument("--no-property", action="store_true", help="skip the county property record (year built, permits)")
     p.add_argument("--owner-facts", help="JSON of facts from the owner (attached garage, street side, chimneys, vents...): tags roof parts, adds counted penetrations and the owner photo check")
+    p.add_argument("--wings", action="store_true", help="the roof as the upper envelope of its wings (a cross-gable junction with valleys, no wall): needs --trace with vertexNames NW NE E3 GNE GSE GSW J7 SW (the office; references/office-example/trace-consensus.json)")
     p.add_argument("--no-regularize", action="store_true", help="keep the raw state footprint outline (default: turn it onto the roof axes and square its edges)")
     p.add_argument("--force-desk", action="store_true", help="run the raster desk estimate in a 3DEP point-cloud town or outside the valley floor")
     p.add_argument("--json", action="store_true", help="print the summary as JSON")

@@ -54,7 +54,7 @@ def outline_from_trace(trace, frame, aerial_info=None):
     return np.column_stack([x, y])
 
 
-def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0, route=None, owner=None, regularize=True):
+def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0, route=None, owner=None, regularize=True, wings=None):
     log = log or (lambda m: None)
     probe_dir = os.path.join(out_root, "_probe")
     where = locate(http, address, latlon, os.path.join(probe_dir, "raw"))
@@ -89,6 +89,16 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
         outline_source = "trace"
         if F.is_empty or F.geom_type != "Polygon":
             raise LookupError_("the traced outline is not a simple polygon")
+    wing_supports = None
+    if wings:       # True: the office's two wings from the named corners of the trace; or a list of supports (see mt_wings)
+        from . import mt_wings
+        if wings is True:
+            names = (trace or {}).get("vertexNames")
+            if not (trace and names):
+                raise LookupError_("wings=True needs a trace with vertexNames (the office's NW NE E3 GNE GSE GSW J7 SW)")
+            wing_supports = mt_wings.office_supports(dict(zip(names, np.array(outline_from_trace(trace, frame, aer_info)))))
+        else:
+            wing_supports = wings
     # rasters
     ex = np.array(F.exterior.coords)
     gxs, gys = frame.to_grid(ex[:, 0], ex[:, 1])
@@ -111,14 +121,14 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     if len(P) < mt_desk.MIN_PLANE_CELLS:
         raise LookupError_("only %d raster cells fall inside the outline: too small for a desk estimate" % len(P))
     log("%d raster cells inside the outline, ground %.1f m" % (len(P), ground))
-    res = mt_desk.estimate(F, P)
+    res = mt_desk.estimate(F, P, wings=wing_supports)
     filled = []
     if outline_source == "state-footprint":
         F2, filled = mt_desk.canopy_fill(F, res["planes"], X, Y, Z)
         if filled:
             log("filled %d notch(es) under tree canopy" % len(filled))
             F = F2
-            res = mt_desk.estimate(F, P)
+            res = mt_desk.estimate(F, P, wings=wing_supports)
     res["info"]["canopyFilled"] = filled
     model = PL.build_model(res["faces"] + res["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
     raw_metrics = _outline_metrics(model, F)
@@ -132,7 +142,7 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
         if reg_info["applied"] or reg_info["turnedDeg"]:
             inner = shapely.contains_xy(F_reg.buffer(-mt_desk.ERODE_M), X, Y)
             P2 = np.column_stack([X[inner], Y[inner], Z[inner]])
-            res2 = mt_desk.estimate(F_reg, P2)
+            res2 = mt_desk.estimate(F_reg, P2, wings=wing_supports)
             res2["info"]["canopyFilled"] = filled
             model2 = PL.build_model(res2["faces"] + res2["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
             F, P, res, model = F_reg, P2, res2, model2
@@ -170,7 +180,10 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
         flags.append({"code": "outline-includes-non-roof", "severity": "review", "message": "%d of the %d raster cells inside the outline (%.1f%%, about %.0f sq ft) are well below the eave (under it less 0.5 m): ground, a fence strip or a deck. Check the outline there; the range stays symmetric because an outline errs both ways (a deck in, a tree-hidden end out)." % (non_roof["cells"], non_roof["total"], non_roof["pct"], non_roof["areaFt2"])})
     if non_roof.get("treeCellsAtEdge", 0) >= 3:
         flags.append({"code": "tree-height-cells-at-outline-edge", "severity": "review", "message": "%d raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof." % non_roof["treeCellsAtEdge"]})
-    ctx = {"nonRoofPct": non_roof["pct"], "nonRoof": non_roof, "dims": dims, "eastJogM": east_jog, "eastMainPieces": east_pieces, "frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
+    lip = (trace or {}).get("lipAssumption")
+    if lip:
+        flags.append({"code": "outline-gutter-lip-assumption", "severity": "review", "message": lip["text"] + " (%.1f%% of the area, %.2f +- %.2f m inward)." % (lip["pct"], lip["inwardM"], lip["plusMinusM"])})
+    ctx = {"lipAssumption": lip, "nonRoofPct": non_roof["pct"], "nonRoof": non_roof, "dims": dims, "eastJogM": east_jog, "eastMainPieces": east_pieces, "frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
            "outlineSource": outline_source, "attribution": S.ATTRIBUTION,
            "aerial": dict(aer_info, file="aerial.jpg"),
            "owner": owner,

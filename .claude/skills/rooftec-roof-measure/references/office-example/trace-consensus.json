@@ -1,0 +1,101 @@
+{
+ "coords": "local",
+ "outline": [
+  [
+   -7.204,
+   8.127
+  ],
+  [
+   8.222,
+   4.503
+  ],
+  [
+   6.532,
+   -4.032
+  ],
+  [
+   10.652,
+   -5.405
+  ],
+  [
+   8.78,
+   -13.365
+  ],
+  [
+   -0.361,
+   -11.178
+  ],
+  [
+   1.139,
+   -4.905
+  ],
+  [
+   -9.786,
+   -2.345
+  ]
+ ],
+ "vertexNames": [
+  "NW",
+  "NE",
+  "E3",
+  "GNE",
+  "GSE",
+  "GSW",
+  "J7",
+  "SW"
+ ],
+ "cornerSigmaM": [
+  0.107,
+  0.106,
+  0.127,
+  0.128,
+  0.126,
+  0.126,
+  0.104,
+  0.101
+ ],
+ "ring6514": [
+  [
+   254397.27,
+   296642.888
+  ],
+  [
+   254412.449,
+   296638.38
+  ],
+  [
+   254410.27,
+   296629.964
+  ],
+  [
+   254414.3,
+   296628.355
+  ],
+  [
+   254411.972,
+   296620.523
+  ],
+  [
+   254402.98,
+   296623.233
+  ],
+  [
+   254404.839,
+   296629.405
+  ],
+  [
+   254394.088,
+   296632.591
+  ]
+ ],
+ "epsg": 6514,
+ "frame": "local GROUND metres in the measure frame (grid metres through the grid scale and elevation factor), from the roof-history lane's EPSG:6514 ring",
+ "source": "roof-history lane consensus of the City 2020, 2023-04-15 and 2026 epochs (claude/roof-history d7d6975, handoffs/roof-history/office/consensus.geojson): plan 2,605 +- 35 ft2 in its own frame",
+ "sigmaNote": "cornerSigmaM is the shape-relative part (sdEast/sdNorth without the common lean); the common lean (about 0.4 m, one shift for the whole outline) moves the outline, not its size",
+ "lipAssumption": {
+  "pct": -1.6,
+  "inwardM": 0.11,
+  "plusMinusM": 0.03,
+  "text": "If the traced edges are gutter lips and the shingle drip edge sits 0.11 +- 0.03 m inside them (assumed, 4 to 5 in), the plan and sloped area are 1.6% smaller. Not applied: lip or drip is not resolved from above."
+ }
+}

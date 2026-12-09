@@ -171,6 +171,8 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
             pred = p["pitchDeg"]
             break
     ar = area_range_desk(model, fits, ctx.get("nonRoofPct", 0.0))
+    if ar and ctx.get("lipAssumption"):
+        ar["lipAssumption"] = dict(ctx["lipAssumption"], appliedToRange=False, slopedFt2IfDrip=_r(m2_to_ft2(model.sloped_area) * (1 + ctx["lipAssumption"]["pct"] / 100.0), 0))
     rec_res = ((record or {}).get("dwellings") or [{}])[0]
     owner = ctx.get("owner")
     roles = tag_owner_roles(model, owner)
@@ -320,6 +322,9 @@ def takeoff_markdown(doc):
         L.append("| Likely range of the sloped area | %s to %s sq ft (minus %.1f%% / plus %.1f%%: outline %.1f%%, pitch %.1f%%%s) |"
                  % ("{:,.0f}".format(ar["lowFt2"]), "{:,.0f}".format(ar["highFt2"]), ar.get("lowPct", ar["plusMinusPct"]), ar.get("highPct", ar["plusMinusPct"]),
                     ar["outlinePct"], ar["pitchPct"], ", cells that are not roof %.1f%% (low side only)" % ar["nonRoofPct"] if ar.get("nonRoofPct") else ""))
+        if ar.get("lipAssumption"):
+            L.append("| Flagged assumption: gutter lip against drip edge | %.1f%% (%s sq ft if every traced edge is a gutter lip and the drip edge is %.2f +- %.2f m inside it); not applied, not in the range above |" % (
+                ar["lipAssumption"]["pct"], "{:,.0f}".format(s["slopedAreaFt2"] * (1 + ar["lipAssumption"]["pct"] / 100.0)), ar["lipAssumption"]["inwardM"], ar["lipAssumption"]["plusMinusM"]))
         uo = ar.get("underOverhang") or {}
         if (uo.get("areaFt2") or 0) >= 5:
             L.append("| Not counted: roof hidden under an upper roof's overhang | up to about %s sq ft more (%.1f%%), if the overhang "

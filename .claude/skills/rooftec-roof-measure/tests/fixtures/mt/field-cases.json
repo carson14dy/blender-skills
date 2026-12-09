@@ -2,38 +2,38 @@
  {
   "name": "identity",
   "gauges": {
-   "0": 3.82,
-   "1": 3.82,
-   "2": 3.99,
-   "3": 3.51
+   "0": 3.8,
+   "1": 3.8,
+   "2": 3.62,
+   "3": 3.62
   },
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 52.51
+    "lengthFt": 52.72
    },
    {
     "edgeId": 6,
-    "lengthFt": 26.08
+    "lengthFt": 27.4
    }
   ],
   "expect": {
-   "areaM2": 248.127,
-   "areaFt2": 2670.8172,
-   "squares": 26.7082,
-   "planAreaM2": 236.5195,
-   "eaveM": 44.4107,
-   "rakeM": 33.1749,
-   "ridgeM": 26.4734,
+   "areaM2": 253.6752,
+   "areaFt2": 2730.5375,
+   "squares": 27.3054,
+   "planAreaM2": 242.1892,
+   "eaveM": 44.4698,
+   "rakeM": 33.7883,
+   "ridgeM": 27.0496,
    "hipM": 0.0,
-   "valleyM": 6.1917,
+   "valleyM": 6.9461,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
   "complete": true,
   "scale": {
-   "s1": 0.99994,
-   "s2": 1.00027,
+   "s1": 0.99995,
+   "s2": 1.00002,
    "applied": true
   },
   "conflicts": [],
@@ -48,19 +48,19 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.435,
-  "areaSquaresPm": 0.917,
+  "areaPct": 3.382,
+  "areaSquaresPm": 0.924,
   "pitches": [
-   17.658,
-   17.658,
-   18.392,
-   16.3042
+   17.5713,
+   17.5713,
+   16.7868,
+   16.7868
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.201,
-   283.1
+   100.4,
+   282.1
   ]
  },
  {
@@ -74,30 +74,30 @@
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 54.0853
+    "lengthFt": 54.3016
    },
    {
     "edgeId": 6,
-    "lengthFt": 26.862399999999997
+    "lengthFt": 28.221999999999998
    }
   ],
   "expect": {
-   "areaM2": 264.4966,
-   "areaFt2": 2847.0178,
-   "squares": 28.4702,
-   "planAreaM2": 250.9235,
-   "eaveM": 45.743,
-   "rakeM": 34.3128,
-   "ridgeM": 27.2676,
+   "areaM2": 270.837,
+   "areaFt2": 2915.2648,
+   "squares": 29.1526,
+   "planAreaM2": 256.9385,
+   "eaveM": 45.8039,
+   "rakeM": 35.0361,
+   "ridgeM": 27.8611,
    "hipM": 0.0,
-   "valleyM": 6.4052,
+   "valleyM": 7.1813,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
   "complete": true,
   "scale": {
-   "s1": 1.02994,
-   "s2": 1.03027,
+   "s1": 1.02995,
+   "s2": 1.03002,
    "applied": true
   },
   "conflicts": [
@@ -109,8 +109,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.366,
-  "areaSquaresPm": 0.958,
+  "areaPct": 3.321,
+  "areaSquaresPm": 0.968,
   "pitches": [
    18.4349,
    18.4349,
@@ -118,10 +118,10 @@
    18.4349
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.201,
-   283.1
+   100.4,
+   282.1
   ]
  },
  {
@@ -135,30 +135,30 @@
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 50.4096
+    "lengthFt": 50.6112
    },
    {
     "edgeId": 6,
-    "lengthFt": 25.036799999999996
+    "lengthFt": 26.304
    }
   ],
   "expect": {
-   "areaM2": 231.1531,
-   "areaFt2": 2488.1112,
-   "squares": 24.8811,
-   "planAreaM2": 217.9763,
-   "eaveM": 42.6342,
-   "rakeM": 32.1988,
-   "ridgeM": 25.4145,
+   "areaM2": 236.6015,
+   "areaFt2": 2546.7571,
+   "squares": 25.4676,
+   "planAreaM2": 223.2015,
+   "eaveM": 42.691,
+   "rakeM": 32.8334,
+   "ridgeM": 25.9676,
    "hipM": 0.0,
-   "valleyM": 5.9928,
+   "valleyM": 6.7106,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
   "complete": true,
   "scale": {
-   "s1": 0.95994,
-   "s2": 0.96026,
+   "s1": 0.95995,
+   "s2": 0.96002,
    "applied": true
   },
   "conflicts": [
@@ -173,8 +173,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.595,
-  "areaSquaresPm": 0.894,
+  "areaPct": 3.545,
+  "areaSquaresPm": 0.903,
   "pitches": [
    20.556,
    16.2602,
@@ -182,10 +182,10 @@
    22.6199
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.201,
-   283.1
+   100.4,
+   282.1
   ]
  },
  {
@@ -196,30 +196,30 @@
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 52.51
+    "lengthFt": 52.72
    },
    {
     "edgeId": 6,
-    "lengthFt": 26.08
+    "lengthFt": 27.4
    }
   ],
   "expect": {
-   "areaM2": 248.5386,
-   "areaFt2": 2675.2471,
-   "squares": 26.7525,
-   "planAreaM2": 236.5195,
-   "eaveM": 44.4107,
-   "rakeM": 33.2263,
-   "ridgeM": 26.4734,
+   "areaM2": 254.1202,
+   "areaFt2": 2735.327,
+   "squares": 27.3533,
+   "planAreaM2": 242.1892,
+   "eaveM": 44.4698,
+   "rakeM": 33.8439,
+   "ridgeM": 27.0496,
    "hipM": 0.0,
-   "valleyM": 6.1918,
+   "valleyM": 6.946,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
   "complete": false,
   "scale": {
-   "s1": 0.99994,
-   "s2": 1.00027,
+   "s1": 0.99995,
+   "s2": 1.00002,
    "applied": true
   },
   "conflicts": [],
@@ -233,56 +233,56 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.353,
-  "areaSquaresPm": 0.897,
+  "areaPct": 3.297,
+  "areaSquaresPm": 0.902,
   "pitches": [
    18.4349,
-   17.65,
-   18.37,
-   16.32
+   17.56,
+   16.79,
+   16.79
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.201,
-   283.1
+   100.4,
+   282.1
   ]
  },
  {
   "name": "tape-50pct-off-applied-with-conflict",
   "gauges": {
-   "0": 3.82,
-   "1": 3.82,
-   "2": 3.99,
-   "3": 3.51
+   "0": 3.8,
+   "1": 3.8,
+   "2": 3.62,
+   "3": 3.62
   },
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 78.765
+    "lengthFt": 79.08
    },
    {
     "edgeId": 6,
-    "lengthFt": 39.12
+    "lengthFt": 41.099999999999994
    }
   ],
   "expect": {
-   "areaM2": 558.2858,
-   "areaFt2": 6009.3387,
-   "squares": 60.0934,
-   "planAreaM2": 532.1688,
-   "eaveM": 66.616,
-   "rakeM": 49.7624,
-   "ridgeM": 39.7102,
+   "areaM2": 570.7693,
+   "areaFt2": 6143.7094,
+   "squares": 61.4371,
+   "planAreaM2": 544.9257,
+   "eaveM": 66.7048,
+   "rakeM": 50.6825,
+   "ridgeM": 40.5744,
    "hipM": 0.0,
-   "valleyM": 9.2876,
+   "valleyM": 10.4191,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
   "complete": true,
   "scale": {
-   "s1": 1.49991,
-   "s2": 1.5004,
+   "s1": 1.49993,
+   "s2": 1.50003,
    "applied": true
   },
   "conflicts": [
@@ -300,49 +300,49 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 2.458,
-  "areaSquaresPm": 1.477,
+  "areaPct": 2.421,
+  "areaSquaresPm": 1.488,
   "pitches": [
-   17.658,
-   17.658,
-   18.392,
-   16.3042
+   17.5713,
+   17.5713,
+   16.7868,
+   16.7868
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.201,
-   283.1
+   100.4,
+   282.1
   ]
  },
  {
   "name": "tape-3x-ignored",
   "gauges": {
-   "0": 3.82,
-   "1": 3.82,
-   "2": 3.99,
-   "3": 3.51
+   "0": 3.8,
+   "1": 3.8,
+   "2": 3.62,
+   "3": 3.62
   },
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 157.53
+    "lengthFt": 158.16
    },
    {
     "edgeId": 6,
-    "lengthFt": 78.24
+    "lengthFt": 82.19999999999999
    }
   ],
   "expect": {
-   "areaM2": 248.0752,
-   "areaFt2": 2670.2592,
-   "squares": 26.7026,
-   "planAreaM2": 236.4701,
-   "eaveM": 44.4075,
-   "rakeM": 33.1711,
-   "ridgeM": 26.4715,
+   "areaM2": 253.6819,
+   "areaFt2": 2730.6095,
+   "squares": 27.3061,
+   "planAreaM2": 242.1956,
+   "eaveM": 44.4708,
+   "rakeM": 33.7886,
+   "ridgeM": 27.0502,
    "hipM": 0.0,
-   "valleyM": 6.1912,
+   "valleyM": 6.9462,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
@@ -364,19 +364,19 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 9.731,
-  "areaSquaresPm": 2.598,
+  "areaPct": 9.579,
+  "areaSquaresPm": 2.616,
   "pitches": [
-   17.658,
-   17.658,
-   18.392,
-   16.3042
+   17.5713,
+   17.5713,
+   16.7868,
+   16.7868
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.2,
-   283.1
+   100.4,
+   282.1
   ]
  },
  {
@@ -390,30 +390,30 @@
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 52.51
+    "lengthFt": 52.72
    },
    {
     "edgeId": 6,
-    "lengthFt": 26.08
+    "lengthFt": 27.4
    }
   ],
   "expect": {
-   "areaM2": 264.4368,
-   "areaFt2": 2846.3742,
-   "squares": 28.4637,
-   "planAreaM2": 236.5195,
-   "eaveM": 44.4107,
-   "rakeM": 35.2985,
-   "ridgeM": 26.4734,
+   "areaM2": 270.7757,
+   "areaFt2": 2914.6058,
+   "squares": 29.1461,
+   "planAreaM2": 242.1892,
+   "eaveM": 44.4698,
+   "rakeM": 36.0777,
+   "ridgeM": 27.0496,
    "hipM": 0.0,
-   "valleyM": 6.4206,
+   "valleyM": 7.1998,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
   "complete": true,
   "scale": {
-   "s1": 0.99994,
-   "s2": 1.00027,
+   "s1": 0.99995,
+   "s2": 1.00002,
    "applied": true
   },
   "conflicts": [
@@ -428,8 +428,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.625,
-  "areaSquaresPm": 1.032,
+  "areaPct": 3.58,
+  "areaSquaresPm": 1.043,
   "pitches": [
    26.5651,
    26.5651,
@@ -437,10 +437,10 @@
    26.5651
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.201,
-   283.1
+   100.4,
+   282.1
   ]
  },
  {
@@ -454,30 +454,30 @@
   "tapes": [
    {
     "edgeId": 4,
-    "lengthFt": 52.51
+    "lengthFt": 52.72
    },
    {
     "edgeId": 6,
-    "lengthFt": 26.08
+    "lengthFt": 27.4
    }
   ],
   "expect": {
-   "areaM2": 249.3134,
-   "areaFt2": 2683.5873,
-   "squares": 26.8359,
-   "planAreaM2": 236.5195,
-   "eaveM": 44.4107,
-   "rakeM": 33.3134,
-   "ridgeM": 26.4734,
+   "areaM2": 255.2898,
+   "areaFt2": 2747.9167,
+   "squares": 27.4792,
+   "planAreaM2": 242.1892,
+   "eaveM": 44.4698,
+   "rakeM": 34.0156,
+   "ridgeM": 27.0496,
    "hipM": 0.0,
-   "valleyM": 6.2186,
+   "valleyM": 6.9722,
    "stepFlashingM": 0.0,
    "headwallM": 0.0
   },
   "complete": true,
   "scale": {
-   "s1": 0.99994,
-   "s2": 1.00027,
+   "s1": 0.99995,
+   "s2": 1.00002,
    "applied": true
   },
   "conflicts": [],
@@ -487,8 +487,8 @@
    "steepChargeUnknown": [],
    "steepCharge": []
   },
-  "areaPct": 3.453,
-  "areaSquaresPm": 0.927,
+  "areaPct": 3.406,
+  "areaSquaresPm": 0.936,
   "pitches": [
    18.4349,
    18.4349,
@@ -496,10 +496,10 @@
    18.4349
   ],
   "azimuths": [
-   13.5,
+   13.4,
    193.4,
-   100.201,
-   283.1
+   100.4,
+   282.1
   ]
  }
 ]

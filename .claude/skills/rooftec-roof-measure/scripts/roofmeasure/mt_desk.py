@@ -533,7 +533,7 @@ def _solve_corner(x0, y0, abcs, on_edges):
 
 # ------------------------------------------------------------------ the whole estimate
 
-def tie_symmetric(planes, stats):
+def tie_symmetric(planes, stats, max_diff_deg=None):
     """Opposite faces (about 180 degrees apart, pitches within TIE_PITCH_DEG) share one pitch: the cell-weighted mean.
     Returns the number of planes tied. The fit planes are rotated about their own centroid line (azimuth kept)."""
     tied = 0
@@ -546,7 +546,7 @@ def tie_symmetric(planes, stats):
             if si["azimuthDeg"] is None or sj["azimuthDeg"] is None:
                 continue
             dz = abs(((si["azimuthDeg"] - sj["azimuthDeg"]) + 180) % 360 - 180)
-            if abs(dz - 180.0) > 12.0 or abs(si["pitchDeg"] - sj["pitchDeg"]) > TIE_PITCH_DEG:
+            if abs(dz - 180.0) > 12.0 or abs(si["pitchDeg"] - sj["pitchDeg"]) > (TIE_PITCH_DEG if max_diff_deg is None else max_diff_deg):
                 continue
             wi, wj = si["cells"], sj["cells"]
             mean = (si["pitchDeg"] * wi + sj["pitchDeg"] * wj) / (wi + wj)
@@ -601,7 +601,7 @@ def canopy_fill(F, planes, X, Y, Z, min_m2=1.5, max_m2=40.0, max_thick_m=3.0, ca
     return shapely.set_precision(out, 1e-6), filled
 
 
-def estimate(F, P, tie=True):
+def estimate(F, P, tie=True, wings=None):
     """F: shapely outline polygon (local m). P: Nx3 raster cell centres inside the outline (local m, z above ground).
     Returns dict(faces, walls, planes, stats, labels, info) or raises ValueError when nothing could be fitted."""
     planes = ransac_planes(P)
@@ -614,12 +614,16 @@ def estimate(F, P, tie=True):
         pl["centroid"] = P[pl["idx"]].mean(0)
         pl["cellsxy"] = P[pl["idx"], :2]
     stats = [plane_stats(pl) for pl in planes]
-    n_tied = tie_symmetric(planes, stats) if tie else 0
+    from . import mt_wings
+    n_tied = tie_symmetric(planes, stats, mt_wings.TIE_MAX_DEG if wings else None) if tie else 0
     if n_tied:
         stats = [dict(plane_stats(pl), tied=bool(pl.get("tied"))) for pl in planes]
     xs, ys, lab, info = label_grid(F, planes, P)
     lab = clean_labels(lab, int(MIN_FACE_M2 / FINE_M ** 2))
     polys = region_polygons(F, xs, ys, lab)
+    if wings:       # the roof as the upper envelope of its wings (cross-gable junction): faces from the planes, not from the cell labels
+        polys, winfo = mt_wings.envelope_polys(F, planes, stats, wings, use={i for i, _ in polys})
+        info = dict(info, wings=winfo)
     faces, walls = build_faces(F, polys, planes)
     return {"faces": faces, "walls": walls, "planes": planes, "stats": stats, "labels": lab, "grid": (xs, ys),
             "polys": polys, "info": dict(info, tied=n_tied, droppedPlaneCells=dropped)}
