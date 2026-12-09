@@ -9,9 +9,9 @@ stage is `gpu_smoke` (Blender 5.3.0 CLI + `test_rtx6000/run_tests.py --gpu`): an
 
 | What | Id / file | sha256 |
 |---|---|---|
-| runner | `bundles/render_chain.sh` | `@@SHA_CHAIN@@` |
-| main bundle (kit incl. profile + smoke tests, Sioux Falls, 2 studio-model check variants, J4 scripts) | `bundles/@@CHAIN@@.zip` | `@@SHA_BUNDLE@@` |
-| office | pending: not in this chain (`OFFICE_ONLY=1` later, see below; the interim office zip of v2 is not used) | |
+| runner | `bundles/render_chain.sh` | `c13ddd6733f1575f8f29aa252171f1cbcd50374e689721402d02c3b1cf6be453` |
+| main bundle (kit incl. profile + smoke tests, Sioux Falls, 2 studio-model check variants, J4 scripts) | `bundles/rj-e72a46.zip` | `5d566d340fb2082332fbfb00eccbeb2476e3d4f60a54e5eedc64f7fa541a4ef6` |
+| office (later, own run) | `bundles/rj-8f1258.zip` + runner `bundles/render_chain_v31.sh` (see "Office later") | zip `faf817ce63bb059e472e461a7c2c8e472e689e962e2977fb3699757be1489317`, runner `9f8869edb7f2c3d8be7b4a0d5e3e8127b83110cfe218e13242f0d4724c2e869b` |
 
 Raw URLs: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/<file>`. The office is not in this chain: when the final office roof (and body) exist I rebuild a wrapped office zip with a new id (`prep_office_bundle.py`, about 10 minutes) and it runs later on the same box ("Office later").
 
@@ -86,11 +86,26 @@ sleep 8; tail -5 /workspace/rl/logs/rj-e72a46.status
 Optional env before `nohup`: `SKIP_J3=1`, `SKIP_J4=1`, `J3_SAMPLES`,
 `J3_MAX_S`, `TOTAL_CAP_S`, `J4_BUDGET_S`, `RTX6000_HEAVY=1` (2048 samples), `OWNER_DISPLACEMENT=0` (off). Never set `RTX6000_ALLOW_CPU`, `SKIP_SMOKE` or `SKIP_ENV` on the box. The job refuses a second copy of itself for the same id.
 
-### Office later
-The chain ends `office: pending` (DONE, results uploaded). When the final office roof (and body) exist I rebuild a wrapped office zip with a new id; while the box is
-still up: new slots for `office_checks.zip` / `office_media.zip`, then the same start exec plus `OFFICE_ONLY=1 OFFICE_BUNDLE_URL=.. OFFICE_BUNDLE_SHA256=..`: it skips the
-smoke, J3, J4 and the main models, reuses the cached venv/code/Blender and writes its own DONE.marker (stills 3 x still_s + crops + J2, no turntable unless it fits). If an upload fails, DONE.marker says `uploads_failed=...`; make
-new slots and add `UPLOAD_ONLY=1` (re-sends the zips already built, no rendering).
+### Office later (own short run, same box, after the main DONE and its results are uploaded)
+The main chain ends `office: pending`. The office model is its own zip, **rj-8f1258** (measure lane's roof rj-9555a9 @ 7b4be4e + the house-body lane's final body 1ed1daa, walls
+replaced, plus a `kit/` overlay of four fixed scripts that the runner copies over the cached kit). It needs the runner **render_chain_v31.sh** (a new file; the v3
+runner above is untouched, so its pinned sha still verifies). Not for a fresh box: needs the main run's cached venv, code and bundle. Slots: new presigned PUTs
+for `office_checks.zip` and `office_media.zip` only.
+```bash
+cd /workspace/rl && cat > put_office.json <<'EOF2'
+{"office_checks.zip": "<url>", "office_media.zip": "<url>"}
+EOF2
+curl -fsSL -o render_chain_v31.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain_v31.sh' && echo '9f8869edb7f2c3d8be7b4a0d5e3e8127b83110cfe218e13242f0d4724c2e869b  render_chain_v31.sh' | sha256sum -c - &&
+OFFICE_ONLY=1 PUT_JSON=/workspace/rl/put_office.json \
+BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-e72a46.zip' BUNDLE_SHA256=5d566d340fb2082332fbfb00eccbeb2476e3d4f60a54e5eedc64f7fa541a4ef6 \
+OFFICE_BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-8f1258.zip' OFFICE_BUNDLE_SHA256=faf817ce63bb059e472e461a7c2c8e472e689e962e2977fb3699757be1489317 \
+  nohup bash render_chain_v31.sh rj-8f1258 > logs/rj-8f1258.log 2>&1 < /dev/null &
+sleep 8; tail -5 /workspace/rl/logs/rj-8f1258.status
+```
+Poll the same way with id `rj-8f1258` (status file `logs/rj-8f1258.status`, markers in `out/rj-8f1258/`). Expect 3 stills at 4K/1024 (about 5 min if a still is
+60-90 s), the deterministic J2 passes (4 min) and the displacement check; the turntable is skipped by the same policy (`tt_skipped`, with the estimate). No GPU
+smoke and no environment build on this run (about 12-15 min, about 25 credits). Stop the box when DONE.marker or FAIL.marker appears. If an upload fails: new slots plus
+`UPLOAD_ONLY=1` re-sends the zips already built.
 
 ## 3. Poll every <= 50 s (each exec blocks at most ~42 s)
 ```bash

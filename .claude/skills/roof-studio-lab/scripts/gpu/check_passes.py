@@ -124,6 +124,12 @@ def setup_scene(spec, device, samples):
     return sc, desc
 
 
+def is_roof(o):
+    """roof facet object: build_models' 'Roof' / 'Roof F<i>' names, or any mesh in the 'Roof facets' collection (the pipeline's own office model
+    names them 'F1 3.8-12'...)"""
+    return o.name == "Roof" or o.name.startswith("Roof F") or any(c.name == "Roof facets" for c in o.users_collection)
+
+
 def assign_materials(spec):
     col = spec["colours"]
     fm = [emission_material(f"id-facet-{i}", c) for i, c in enumerate(col["facets"])]
@@ -136,9 +142,14 @@ def assign_materials(spec):
         if o.name.startswith(("Ground", "Terrain")) or any(c.name == "Site" for c in o.users_collection):
             o.hide_render = True                  # grade plane / lidar terrain / draped site: not part of the roof check
             continue
+        if o.hide_render:                         # hidden in the model itself (the house body replaces the pipeline Walls/Details)
+            continue
+        if any(c.name == "HouseBody" for c in o.users_collection) and o.name.startswith("ground_patch"):
+            o.hide_render = True                  # bare earth under the footprint: ground, not part of the roof check
+            continue
         me = o.data
         me.materials.clear()
-        if o.name == "Roof" or o.name.startswith("Roof F"):
+        if is_roof(o):
             for m in fm:
                 me.materials.append(m)
             me.materials.append(prop_m)          # roof faces outside every kept facet (clutter)
@@ -150,12 +161,12 @@ def assign_materials(spec):
                     n_unlabelled += 1
                 else:
                     p.material_index = fid
-        elif o.name.startswith("Walls"):
+        elif o.name.startswith("Walls") or (any(c.name == "HouseBody" for c in o.users_collection) and o.name.startswith("wall_")):
             me.materials.append(wall_m)
         else:
             me.materials.append(prop_m)
         for p in me.polygons:
-            if not (o.name == "Roof" or o.name.startswith("Roof F")):
+            if not (is_roof(o)):
                 p.material_index = 0
     return n_unlabelled
 

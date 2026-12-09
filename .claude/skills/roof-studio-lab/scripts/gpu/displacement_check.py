@@ -86,11 +86,12 @@ def main(argv):
         a, b = tops(plain[c["name"]]), tops(m)
         both = (a >= 0) & (b >= 0)
         top_diff = int(np.abs(a[both] - b[both]).max()) if both.any() else 0
+        n_over = int((np.abs(a[both] - b[both]) > 1).sum()) if both.any() else 0     # columns above the 1 px gate (isolated single columns = sampling noise, a run = real)
         xor = int((plain[c["name"]] ^ m).sum())
         # silhouette (any boundary): largest distance in px between the masks' boundaries (rows and columns)
         side = max(top_diff, 0)
         ok = top_diff <= 1
-        res["views"][c["name"]] = {"top_silhouette_max_px": top_diff, "pixels_differing": xor, "ok": ok}
+        res["views"][c["name"]] = {"top_silhouette_max_px": top_diff, "pixels_differing": xor, "ok": ok, "columns_over_1px": n_over, "columns": int(both.sum())}
         res["ok"] &= ok
         bpy.data.objects.remove(cam, do_unlink=True)
     res["displacement"] = {k: v for k, v in info.items() if k != "facets"}

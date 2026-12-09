@@ -63,7 +63,7 @@ def import_gltf(path):
 
 
 def roof_objects(objs):
-    return [o for o in objs if o.type == "MESH" and (o.name == "Roof" or o.name.startswith("Roof F"))]
+    return [o for o in objs if o.type == "MESH" and (o.name == "Roof" or o.name.startswith("Roof F") or any(c.name == "Roof facets" for c in o.users_collection))]
 
 
 def wall_objects(objs):

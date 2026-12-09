@@ -111,6 +111,39 @@ def render_sets(bpy, sc, plan, paths, a, out, timings, device_desc):
         write_manifest()
 
 
+_scene_bboxes = RDM.scene_bboxes
+
+
+def scene_bboxes(bpy):
+    """render_demo takes the walls bbox from the Walls collection's NON-hidden meshes. With the house body the pipeline Walls are hidden
+    (the body replaces them), so the walls bbox is the body's own wall_* objects (same frame, same height reference)."""
+    wb, rb, cb = _scene_bboxes(bpy)
+    col = bpy.data.collections.get("HouseBody")
+    if col is not None and wb is None:
+        ws = [o for o in col.all_objects if o.type == "MESH" and not o.hide_render and o.name.startswith("wall_")]
+        wb = RDM.world_bbox(ws) if ws else None
+        MANIFEST["walls_bbox_source"] = "HouseBody wall_* objects (%d)" % len(ws)
+    return wb, rb, cb
+
+
+_make_ground_fn = RDM.make_ground_fn
+
+
+def make_ground_fn(bpy, terrain, fallback_z):
+    """render_demo's ground function returns the terrain minimum for any xy outside the terrain tile, which puts an eye-height camera that
+    sits beyond the tile (the street hero is ~8 m outside a 60 m tile) UNDER the terrain's rim. Clamp xy to the tile (0.5 m inside), so
+    the eye is 1.7 m above the nearest tile-edge ground."""
+    fn, zmin = _make_ground_fn(bpy, terrain, fallback_z)
+    box = RDM.world_bbox([o for o in terrain if o.data.vertices]) if terrain else None
+    if not box:
+        return fn, zmin
+    lo, hi = box
+    MANIFEST["ground_fn"] = "terrain, xy clamped to the tile (%.1f..%.1f, %.1f..%.1f)" % (lo[0], hi[0], lo[1], hi[1])
+    return (lambda x, y: fn(min(max(x, lo[0] + 0.5), hi[0] - 0.5), min(max(y, lo[1] + 0.5), hi[1] - 0.5))), zmin
+
+
+RDM.make_ground_fn = make_ground_fn
+RDM.scene_bboxes = scene_bboxes
 RDM.apply_overrides = apply_overrides
 RDM.open_scene = open_scene
 RDM.setup_device = setup_device

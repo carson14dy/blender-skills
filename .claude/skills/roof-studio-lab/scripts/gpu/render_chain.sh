@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One chained job on one rented GPU box (v3). A wrapper around Blender-Suite's scripts/gpu/gpu_job.sh, render_demo.py and
+# One chained job on one rented GPU box (v3.1: office bundle may carry a kit/ overlay). A wrapper around Blender-Suite's scripts/gpu/gpu_job.sh, render_demo.py and
 # virtual-homes make_house.py (none of them edited; wrappers apply the owner's rtx6000/1 profile, render_rtx6000.py, unedited):
 #   gpu_smoke  FIRST: Blender 5.3.0 CLI downloaded (sha256 checked) + test_rtx6000/run_tests.py --gpu; any FAIL = FAIL.marker, so no chain is
 #              paid for that is not on OptiX
@@ -572,6 +572,9 @@ if [ -n "${OFFICE_BUNDLE_URL:-}" ]; then
   CURRENT=office; status office "start $(redact "$OFFICE_BUNDLE_URL")"
   fetch_bundle office "$OFFICE_BUNDLE_URL" "${OFFICE_BUNDLE_SHA256:-}" "$IN/office"
   status office "bundle ok (chain $(cfg "$IN/office" chain_id), source commit $(cfg "$IN/office" source.commit))"
+  if [ "$DRY" != 1 ] && [ -d "$IN/office/kit" ]; then      # kit overlay: scripts fixed after the main bundle was built (the main bundle itself is untouched)
+    for f in "$IN/office/kit"/*.py; do [ -e "$f" ] && cp -f "$f" "$KIT/" && status office "kit overlay $(basename "$f") $(sha256sum "$f" | cut -c1-12)"; done
+  fi
   process_models "$IN/office" office
   OFFICE_STATE="done ($(cfg "$IN/office" chain_id))"
 fi

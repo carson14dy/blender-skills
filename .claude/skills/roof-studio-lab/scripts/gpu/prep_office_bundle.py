@@ -60,6 +60,9 @@ def main():
     ap.add_argument("--scratch", default=os.path.join(HERE, "..", "..", "..", "..", "handoffs", "gpu-render", "scratch"))
     ap.add_argument("--expect-walls", default="")
     ap.add_argument("--chain-id")
+    ap.add_argument("--body-dir", default="", help="house-body lane out/ dir (body.blend + body.json): appended with its append_body.py and the pipeline Walls/Details hidden")
+    ap.add_argument("--overlay", action="store_true", help="ship the kit/ overlay (check_passes, rg_common, displacement_check) even without a body")
+    ap.add_argument("--body-script", default="", help="the lane's append_body.py (unmodified)")
     a = ap.parse_args()
     suite = os.path.abspath(a.blender_suite)
     tmp = tempfile.mkdtemp(prefix="ob_")
@@ -210,6 +213,27 @@ def main():
         json.dump(spec, open(os.path.join(md, "check_spec.json"), "w"), indent=1)
         BM.scrub_props()
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(md, "model_site.blend"), compress=False)
+        body_info = None
+        if a.body_dir:
+            ter_name = terr[0].name if terr else None
+            ab = os.path.abspath(a.body_script)
+            mb = os.path.join(md, "model_site.blend")
+            cmd = [sys.executable, ab, "--model", mb, "--body", os.path.join(os.path.abspath(a.body_dir), "body.blend"), "--out", mb,
+                   "--shift-xy", repr(-sx), repr(-sy)] + (["--terrain", ter_name] if ter_name else [])
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-600:])
+            if r.returncode != 0:
+                print("prep_office_bundle: append_body failed:", r.stderr[-800:], file=sys.stderr)
+                return 5
+            r = subprocess.run([sys.executable, os.path.join(HERE, "body_apply.py"), mb], capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-300:])
+            if r.returncode != 0:
+                print("prep_office_bundle: body_apply failed:", r.stderr[-800:], file=sys.stderr)
+                return 5
+            bj = json.load(open(os.path.join(os.path.abspath(a.body_dir), "body.json")))
+            body_info = {"elements": len(bj.get("elements", [])), "checks": [(c["id"], c["status"]) for c in bj.get("checks", [])],
+                         "labels": sorted({e.get("label", "") for e in bj.get("elements", [])}), "shift_xy_applied": [-sx, -sy]}
+            g6["body"] = body_info
         for c in g6["checks"]:
             c.pop("source", None)
             if "note" in c:
@@ -218,9 +242,18 @@ def main():
         g6["measure_mesh_m2"] = mm["roof_area_m2"]
         json.dump(g6, open(os.path.join(md, "g6.json"), "w"), indent=1)
         json.dump({"schema": "render_chain/1", "chain_id": chain_id, "models_order": ["o1"],
-                   "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"])}},
+                   "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None}},
                    "source": {"commit": a.source_commit, "bundle": mid, "bundle_sha256": hashlib.sha256(open(a.bundle, "rb").read()).hexdigest()},
                    "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}, open(os.path.join(root, "chain.json"), "w"), indent=1)
+        for dp, _, fs in os.walk(root):               # Blender's .blend1 backups from the repeated saves
+            for f in fs:
+                if f.endswith(".blend1"):
+                    os.remove(os.path.join(dp, f))
+        if a.body_dir or a.overlay:                  # scripts fixed after the main bundle (roof objects by collection, body colours, displacement report)
+            kd = os.path.join(root, "kit")
+            os.makedirs(kd, exist_ok=True)
+            for f in ("check_passes.py", "rg_common.py", "displacement_check.py", "render_demo_owner.py"):
+                shutil.copy(os.path.join(HERE, f), os.path.join(kd, f))
         rx = re.compile("|".join(BB.TOKENS), re.I)
         sums = []
         for dp, _, fs in os.walk(root):
