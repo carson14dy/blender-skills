@@ -80,18 +80,44 @@ def write_obs_csv(results, path, joint=()):
     return rows
 
 
+def summary_lines(joint_rows, photos, n_photos):
+    by = {r["derived"]: r for r in joint_rows}
+    L = ["## Summary", ""]
+    g, a = by.get("garage"), by.get("apex_fraction")
+    if g and a:
+        cg, ca = g["comparison"], a["comparison"]
+        L.append("From %d owner screenshots (a joint camera and model solve, assumption spread included in every sigma):" % len(photos))
+        L.append("")
+        L.append("- **Garage gable pitch %.2f +- %.2f in 12** against the desk's %.2f +- %.2f: %s (z %+.1f). Entered in `photo-obs.csv` as `G.pitch`, a cross-check and not a gauge reading." % (
+            g["value"], g["sigma"], cg["desk_value"], cg["desk_sigma"], cg["status"], cg["z"]))
+        L.append("- **Garage ridge position %.3f +- %.3f of the gable span from the left** against the desk's %.3f +- %.3f: %s (z %+.1f). Square-on, the picked gable columns alone give 0.417; "
+                 "the desk's value needs the wall turned about 50 degrees or more from the camera (`photomeasure/gable.py`), which the door tops and rake slopes do not show." % (
+                     a["value"], a["sigma"], ca["desk_value"], ca["desk_sigma"], ca["status"], ca["z"]))
+        for k, label in (("main", "Main roof pitch"), ("front_eave_ft", "Front eave height (ft)"), ("main_ridge_ft", "Main ridge height (ft)"), ("garage_ridge_ft", "Garage ridge height (ft)")):
+            r = by.get(k)
+            if r and r.get("comparison"):
+                c = r["comparison"]
+                L.append("- %s: %s +- %s against the desk's %s +- %s: %s (z %+.1f)." % (label, _fmt(r["unit"], r["value"]), _fmt(r["unit"], r["sigma"]), _fmt(r["unit"], c["desk_value"]), _fmt(r["unit"], c["desk_sigma"]), c["status"], c["z"]))
+        L.append("- Not measurable from these photos: overhang depth (a level street view cannot pin it), and anything on the roof behind the front plane beyond what the joint solve ties to the model.")
+        L.append("- The level-camera brief (pitch and roll 0 +- 1 degree, one focal length, shared street level) does not fit the picks; those runs are listed under the joint solve and are not averaged.")
+        L.append("")
+    return L
+
+
 def markdown(manifest, compared, flags=(), desk_rows=(), cross_checks=(), title="Photo measurements: Rooftec office", joint=()):
     L = ["# %s" % title, ""]
     L.append("Photo evidence for the 2238 42nd St office, set against the desk estimate (2019 3-ft DSM + state footprint). "
              "Every photo reading is a rectified-plane or camera-match value with a Monte-Carlo 1-sigma; the desk's own 1-sigma is shown beside it. "
              "`inside` = within the desk's own +-1 sigma, `outside` = beyond it, `CONFLICT` = |difference| over %.0f combined sigma." % CONFLICT_SIGMAS)
     L.append("")
-    n = len(manifest.get("photos", []))
-    got = [p for p in manifest.get("photos", []) if p.get("measured")]
+    photos = manifest.get("photos", [])
+    got = [p for p in photos if p.get("measured")]
+    if joint:
+        L += summary_lines(joint[0], got, len(photos))
     L.append("## Photos")
     L.append("")
-    L.append("%d public photo(s) of this building were found and measured; %d entries in the manifest." % (len(got), n))
-    for p in manifest.get("photos", []):
+    L.append("No public photo of this building was found (see below). %d owner-supplied screenshot(s) were measured; %d photo entries in the manifest." % (len(got), len(photos)))
+    for p in photos:
         L.append("- `%s`: %s, %s, licence: %s (%s)" % (p["id"], p["source"], p.get("capture_date") or "date unknown", p["licence"], p["status"]))
     L.append("")
     L.append("## Where the search came up empty")
@@ -101,7 +127,9 @@ def markdown(manifest, compared, flags=(), desk_rows=(), cross_checks=(), title=
     L.append("")
     L.append("## Measurements against the desk estimate")
     L.append("")
-    if not compared:
+    if not compared and joint:
+        L.append("No single-photo rectified reading yet (that needs a filled `office/picks/streetview_front_elevation.json`; the template is beside it). The numbers from the owner screenshots are in the Summary and in the joint solve below.")
+    elif not compared:
         L.append("No photo has been measured yet. See `README.md` (\"How to measure the coordinator's screenshot\"): the picks file for it is `office/picks/streetview_front_elevation.TEMPLATE.json`.")
     else:
         L.append("| Target | Photo | Desk | Diff | z | Result | Method | Assumed size |")
@@ -119,7 +147,7 @@ def markdown(manifest, compared, flags=(), desk_rows=(), cross_checks=(), title=
                 L.append("| %s | %s | no desk comparable | | | | %s | %s %s |" % (r["name"], photo, r["method"], ref, wh))
     if joint:
         rows, ok, bad = joint
-        L += ["", "## Joint camera solve of the three owner screenshots", "",
+        L += ["", "## Joint camera solve of the owner screenshots (photos B and C)", "",
               "Photos B (garage gable) and C (eave side) solved together against the desk model with its own numbers free "
               "(`pm_photo.py solve`, `photomeasure/bundle.py`). Photo A has one usable point and teaches nothing. Each value is the median over the "
               "assumption sets whose fit is sound (chi2 per residual up to %.1f); sigma = within-run bootstrap and spread between the runs, in quadrature. "

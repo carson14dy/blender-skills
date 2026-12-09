@@ -2,10 +2,25 @@
 
 Photo evidence for the 2238 42nd St office, set against the desk estimate (2019 3-ft DSM + state footprint). Every photo reading is a rectified-plane or camera-match value with a Monte-Carlo 1-sigma; the desk's own 1-sigma is shown beside it. `inside` = within the desk's own +-1 sigma, `outside` = beyond it, `CONFLICT` = |difference| over 3 combined sigma.
 
+## Summary
+
+From 2 owner screenshots (a joint camera and model solve, assumption spread included in every sigma):
+
+- **Garage gable pitch 4.57 +- 0.60 in 12** against the desk's 3.68 +- 0.30: outside (z +1.3). Entered in `photo-obs.csv` as `G.pitch`, a cross-check and not a gauge reading.
+- **Garage ridge position 0.395 +- 0.051 of the gable span from the left** against the desk's 0.605 +- 0.060: outside (z -2.7). Square-on, the picked gable columns alone give 0.417; the desk's value needs the wall turned about 50 degrees or more from the camera (`photomeasure/gable.py`), which the door tops and rake slopes do not show.
+- Main roof pitch: 3.49/12 +- 0.40/12 against the desk's 3.82/12 +- 0.30/12: outside (z -0.7).
+- Front eave height (ft): 10.68 ft +- 1.77 ft against the desk's 10.34 ft +- 0.98 ft: inside (z +0.2).
+- Main ridge height (ft): 15.04 ft +- 1.78 ft against the desk's 15.12 ft +- 0.98 ft: inside (z -0.0).
+- Garage ridge height (ft): 16.65 ft +- 1.64 ft against the desk's 14.38 ft +- 0.98 ft: outside (z +1.2).
+- Not measurable from these photos: overhang depth (a level street view cannot pin it), and anything on the roof behind the front plane beyond what the joint solve ties to the model.
+- The level-camera brief (pitch and roll 0 +- 1 degree, one focal length, shared street level) does not fit the picks; those runs are listed under the joint solve and are not averaged.
+
 ## Photos
 
-0 public photo(s) of this building were found and measured; 1 entries in the manifest.
-- `owner-streetview-2025-08`: owner-supplied screenshot of Google Street View imagery, 2025-08, licence: Google imagery, all rights reserved; owner-supplied, used for internal measurement only, not redistributed (awaiting the coordinator: the image has not been given to this lane; picks template ready in office/picks/)
+No public photo of this building was found (see below). 2 owner-supplied screenshot(s) were measured; 3 photo entries in the manifest.
+- `owner-streetview-A-front-of-office`: owner-supplied screenshot of Google Street View imagery, 2025-08, licence: Google imagery, all rights reserved; owner-supplied screenshot, used for internal measurement only, not redistributed (recorded only, not measured: the one usable point (garage gable apex, partly behind a tree) teaches the joint solve nothing; picks in office/picks/joint_streetview.json (numbers only); the image is not in this repo)
+- `owner-streetview-B-garage-gable`: owner-supplied screenshot of Google Street View imagery, 2025-08, licence: Google imagery, all rights reserved; owner-supplied screenshot, used for internal measurement only, not redistributed (measured from the coordinator's pixel picks (numbers only in office/picks/joint_streetview.json); the image is not in this repo and never left the coordinator's session; used: apex, rake ends, wall corners, door tops (picks by the coordinator, +-3 px))
+- `owner-streetview-C-eave-side`: owner-supplied screenshot of Google Street View imagery, 2025-08, licence: Google imagery, all rights reserved; owner-supplied screenshot, used for internal measurement only, not redistributed (measured from the coordinator's pixel picks (numbers only in office/picks/joint_streetview.json); the image is not in this repo and never left the coordinator's session; used: west gable apex and corner, front eave fascia points, ridge point)
 
 ## Where the search came up empty
 
@@ -21,9 +36,9 @@ Photo evidence for the 2238 42nd St office, set against the desk estimate (2019 
 
 ## Measurements against the desk estimate
 
-No photo has been measured yet. See `README.md` ("How to measure the coordinator's screenshot"): the picks file for it is `office/picks/streetview_front_elevation.TEMPLATE.json`.
+No single-photo rectified reading yet (that needs a filled `office/picks/streetview_front_elevation.json`; the template is beside it). The numbers from the owner screenshots are in the Summary and in the joint solve below.
 
-## Joint camera solve of the three owner screenshots
+## Joint camera solve of the owner screenshots (photos B and C)
 
 Photos B (garage gable) and C (eave side) solved together against the desk model with its own numbers free (`pm_photo.py solve`, `photomeasure/bundle.py`). Photo A has one usable point and teaches nothing. Each value is the median over the assumption sets whose fit is sound (chi2 per residual up to 1.5); sigma = within-run bootstrap and spread between the runs, in quadrature. Single-run bootstrap sigmas are optimistic when a solution sits against a prior or a pitch limit, so they are not used alone.
 

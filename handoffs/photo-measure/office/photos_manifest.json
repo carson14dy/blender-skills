@@ -1,28 +1,132 @@
 {
   "schema": "photomeasure.manifest/1",
-  "location": {"label": "Rooftec office, Missoula MT (the owner's own building)", "address": "2238 42nd St, Missoula, MT", "lat": 46.829448, "lon": -114.034806,
-               "note": "point from the Montana state address locator (references/missoula.md); lat/lon of the owner's office only"},
+  "location": {
+    "label": "Rooftec office, Missoula MT (the owner's own building)",
+    "address": "2238 42nd St, Missoula, MT",
+    "lat": 46.829448,
+    "lon": -114.034806,
+    "note": "point from the Montana state address locator (references/missoula.md); lat/lon of the owner's office only"
+  },
   "searched_on": "2026-12-09",
-  "rules": ["public pages only, no login, no bot-wall or captcha workaround, no alternate hosts", "Google Street View and Google Maps pages are never fetched",
-            "image files are never committed (photos/ is git-ignored); only this manifest, the picks and the numbers are", "no people, faces or plates in anything saved; real photos stay on the CPU here, never on the GPU box or at Higgsfield"],
+  "rules": [
+    "public pages only, no login, no bot-wall or captcha workaround, no alternate hosts",
+    "Google Street View and Google Maps pages are never fetched",
+    "image files are never committed (photos/ is git-ignored); only this manifest, the picks and the numbers are",
+    "no people, faces or plates in anything saved; real photos stay on the CPU here, never on the GPU box or at Higgsfield"
+  ],
   "attempts": [
-    {"source": "Zillow home page for the address", "method": "one plain GET", "outcome": "blocked: PerimeterX captcha page (HTTP 403)", "detail": "Left alone."},
-    {"source": "Trulia home page for the address", "method": "one plain GET", "outcome": "blocked: PerimeterX captcha page (HTTP 403)", "detail": "Left alone."},
-    {"source": "Homes.com property page for the address", "method": "one plain GET", "outcome": "blocked: Access Denied (HTTP 403)", "detail": "Left alone."},
-    {"source": "Realtor.com detail page for the address", "method": "one plain GET", "outcome": "blocked: HTTP 429 interstitial", "detail": "Left alone."},
-    {"source": "Redfin home page and street index", "method": "one plain GET each", "outcome": "blocked: HTTP 202 / 302 challenge, no content", "detail": "A web search shows Redfin's street index lists the address with no photos. Left alone."},
-    {"source": "Web search for the exact address on listing and brokerage sites", "method": "two searches", "outcome": "no listing page for this address found", "detail": "Results were other houses on the street (one sold listing and two active ones across the street); none is this building, so none was read."},
-    {"source": "Mapillary (graph.mapillary.com images by bounding box)", "method": "one API call at the building", "outcome": "needs a client token: 'Invalid OAuth 2.0 Access Token' (code 190)", "detail": "A free Mapillary client token as a network secret for graph.mapillary.com unblocks it. Not requested by this lane."},
-    {"source": "KartaView (api.openstreetcam.org 2.0 photo list)", "method": "one API call", "outcome": "TLS certificate is for another host name (wildcard of apolloservice.openstreetcam.org); the old kartaview.org/1.0 list endpoint answers 404", "detail": "Not bypassed: no verification switched off, no alternate host guessed."},
-    {"source": "Montana Cadastral API (svc.mt.gov/msl/cadastralapi swagger)", "method": "read the public API description", "outcome": "no photo, image or sketch field in any endpoint", "detail": "Fields the measure lane already reads (year built, stories, roof, additions) are unchanged; no owner fields were read."}
+    {
+      "source": "Zillow home page for the address",
+      "method": "one plain GET",
+      "outcome": "blocked: PerimeterX captcha page (HTTP 403)",
+      "detail": "Left alone."
+    },
+    {
+      "source": "Trulia home page for the address",
+      "method": "one plain GET",
+      "outcome": "blocked: PerimeterX captcha page (HTTP 403)",
+      "detail": "Left alone."
+    },
+    {
+      "source": "Homes.com property page for the address",
+      "method": "one plain GET",
+      "outcome": "blocked: Access Denied (HTTP 403)",
+      "detail": "Left alone."
+    },
+    {
+      "source": "Realtor.com detail page for the address",
+      "method": "one plain GET",
+      "outcome": "blocked: HTTP 429 interstitial",
+      "detail": "Left alone."
+    },
+    {
+      "source": "Redfin home page and street index",
+      "method": "one plain GET each",
+      "outcome": "blocked: HTTP 202 / 302 challenge, no content",
+      "detail": "A web search shows Redfin's street index lists the address with no photos. Left alone."
+    },
+    {
+      "source": "Web search for the exact address on listing and brokerage sites",
+      "method": "two searches",
+      "outcome": "no listing page for this address found",
+      "detail": "Results were other houses on the street (one sold listing and two active ones across the street); none is this building, so none was read."
+    },
+    {
+      "source": "Mapillary (graph.mapillary.com images by bounding box)",
+      "method": "one API call at the building",
+      "outcome": "needs a client token: 'Invalid OAuth 2.0 Access Token' (code 190)",
+      "detail": "A free Mapillary client token as a network secret for graph.mapillary.com unblocks it. Not requested by this lane."
+    },
+    {
+      "source": "KartaView (api.openstreetcam.org 2.0 photo list)",
+      "method": "one API call",
+      "outcome": "TLS certificate is for another host name (wildcard of apolloservice.openstreetcam.org); the old kartaview.org/1.0 list endpoint answers 404",
+      "detail": "Not bypassed: no verification switched off, no alternate host guessed."
+    },
+    {
+      "source": "Montana Cadastral API (svc.mt.gov/msl/cadastralapi swagger)",
+      "method": "read the public API description",
+      "outcome": "no photo, image or sketch field in any endpoint",
+      "detail": "Fields the measure lane already reads (year built, stories, roof, additions) are unchanged; no owner fields were read."
+    }
   ],
   "photos": [
-    {"id": "owner-streetview-2025-08",
-     "origin": "screenshot supplied by the owner to the coordinator (Street View front elevation: eave side of the house, garage gable at the right behind a van, entry door visible)",
-     "url": null, "source": "owner-supplied screenshot of Google Street View imagery", "capture_date": "2025-08", "listing_date": null,
-     "licence": "Google imagery, all rights reserved; owner-supplied, used for internal measurement only, not redistributed",
-     "status": "awaiting the coordinator: the image has not been given to this lane; picks template ready in office/picks/",
-     "committed": false, "stored_locally": "photos/owner-streetview-2025-08.png (git-ignored)", "people_visible": false, "measured": false,
-     "used_for": ["garage gable pitch", "front eave height", "wall and garage widths", "penetration count"]}
+    {
+      "id": "owner-streetview-A-front-of-office",
+      "origin": "screenshot of the Google Maps Street View viewer (iPhone, 1206 x 2622 px, portrait) supplied by the owner to the coordinator: front elevation from in front of the office",
+      "url": null,
+      "source": "owner-supplied screenshot of Google Street View imagery",
+      "capture_date": "2025-08",
+      "listing_date": null,
+      "licence": "Google imagery, all rights reserved; owner-supplied screenshot, used for internal measurement only, not redistributed",
+      "status": "recorded only, not measured: the one usable point (garage gable apex, partly behind a tree) teaches the joint solve nothing; picks in office/picks/joint_streetview.json (numbers only); the image is not in this repo",
+      "committed": false,
+      "stored_locally": "coordinator's git-ignored photos/ folder",
+      "width": 1206,
+      "height": 2622,
+      "people_visible": false,
+      "measured": false,
+      "used_for": [
+        "recorded only"
+      ]
+    },
+    {
+      "id": "owner-streetview-B-garage-gable",
+      "origin": "screenshot of the Google Maps Street View viewer (iPhone, 1206 x 2622 px, portrait) supplied by the owner to the coordinator: from across the street, looking at the street-facing garage gable",
+      "url": null,
+      "source": "owner-supplied screenshot of Google Street View imagery",
+      "capture_date": "2025-08",
+      "listing_date": null,
+      "licence": "Google imagery, all rights reserved; owner-supplied screenshot, used for internal measurement only, not redistributed",
+      "status": "measured from the coordinator's pixel picks (numbers only in office/picks/joint_streetview.json); the image is not in this repo and never left the coordinator's session; used: apex, rake ends, wall corners, door tops (picks by the coordinator, +-3 px)",
+      "committed": false,
+      "stored_locally": "coordinator's git-ignored photos/ folder",
+      "width": 1206,
+      "height": 2622,
+      "people_visible": false,
+      "measured": true,
+      "used_for": [
+        "joint camera + model solve (pm_photo.py solve)"
+      ]
+    },
+    {
+      "id": "owner-streetview-C-eave-side",
+      "origin": "screenshot of the Google Maps Street View viewer (iPhone, 1206 x 2622 px, portrait) supplied by the owner to the coordinator: from across the street, oblique, long front eave side with the west gable end at the left",
+      "url": null,
+      "source": "owner-supplied screenshot of Google Street View imagery",
+      "capture_date": "2025-08",
+      "listing_date": null,
+      "licence": "Google imagery, all rights reserved; owner-supplied screenshot, used for internal measurement only, not redistributed",
+      "status": "measured from the coordinator's pixel picks (numbers only in office/picks/joint_streetview.json); the image is not in this repo and never left the coordinator's session; used: west gable apex and corner, front eave fascia points, ridge point",
+      "committed": false,
+      "stored_locally": "coordinator's git-ignored photos/ folder",
+      "width": 1206,
+      "height": 2622,
+      "people_visible": false,
+      "measured": true,
+      "used_for": [
+        "joint camera + model solve (pm_photo.py solve)"
+      ]
+    }
   ]
 }
