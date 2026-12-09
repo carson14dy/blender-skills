@@ -571,6 +571,15 @@ def penetrations(owner, record):
         rows.append({"kind": "flue", "item": "Flue boot / storm collar", "count": owner["flues"], "valueLabel": "Inferred", "source": "owner", "note": note})
     if owner.get("plumbingVents") is not None:
         rows.append({"kind": "pipe", "item": "Pipe boot", "count": owner["plumbingVents"], "valueLabel": "Inferred", "source": "owner", "note": note + " (2 or 3 seen)"})
+    pos = owner.get("penetrationPositions") or []
+    for r_ in rows:
+        mine = [dict(x, positionSigmaM={"reading": x["sdReadingM"], "commonShift": x["sdCommonLeanM"]}, valueLabel="Inferred") for x in pos if x["kind"] == r_["kind"]]
+        for x in mine:
+            x.pop("kind", None)
+        if mine:
+            r_["positions"] = mine
+            r_["positionNote"] = owner.get("penetrationPositionsNote")
+            r_["positionSource"] = owner.get("penetrationPositionsSource")
     stacks = None
     for d in (record or {}).get("dwellings", []):
         stacks = d.get("fireplaceStacks")
@@ -735,6 +744,26 @@ def owner_check(model, fits, owner, record, ctx, flags):
         diff = abs(dv - rd["valueIn12"])
         add("%s pitch, %s (cross-check, not a gauge)" % (rd["faces"].capitalize(), rd["source"]), "%.2f +- %.2f in 12" % (rd["valueIn12"], rd["sigmaIn12"]),
             "desk %.2f +- %.2f in 12 (1 sigma), %.2f apart, 3 sigma is %.2f" % (dv, ds, diff, lim), "CONFLICT" if diff > lim else "agrees")
+    gh = owner.get("garageRidgeHistory")
+    garage_ids = [pid for pid, role in (roles_ or {}).items() if "garage" in role]
+    if gh and garage_ids and len(ridges) > 1:
+        r1 = ridges[1]
+        e1 = next(e for e in model.edges if e["id"] == r1["id"])
+        south = e1["a"] if e1["a"][1] < e1["b"][1] else e1["b"]
+        u = np.array([e1["b"][0] - e1["a"][0], e1["b"][1] - e1["a"][1]])
+        u = u / np.hypot(*u)
+        if u[1] < 0:
+            u = -u                                           # points north
+        n_e = np.array([u[1], -u[0]])                         # points east
+        pts = np.array([[c[0], c[1]] for pid in garage_ids for c in model.planes[pid]["polygon"]])
+        near = pts[(pts @ u) < (pts @ u).min() + 0.6]
+        if len(near) >= 2:
+            vw, ve, va = (near @ n_e).min(), (near @ n_e).max(), float(np.array(south[:2]) @ n_e)
+            frac = (va - vw) / max(ve - vw, 1e-6)
+            sd = 0.05
+            diff = abs(frac - gh["fractionFromWestCorner"])
+            add("Garage ridge position along the gable span, from the west corner (roof-history lane)", "%.2f +- %.2f (City 2026 lit/unlit boundary)" % (gh["fractionFromWestCorner"], gh["fractionSd"]),
+                "desk %.2f of the span (%.2f apart; 3 sigma is %.2f)" % (frac, diff, 3 * math.hypot(sd, gh["fractionSd"])), "CONFLICT" if diff > 3 * math.hypot(sd, gh["fractionSd"]) else "agrees")
     rp = owner.get("reroofPermit") or {}
     add("Reroofed 2022 (owner; the owner's year wins over the county's)", "reroof 2022, weathered gray-brown shingles",
         "owner: %s%s; county record: remodelled %s%s, roof material %s" % (owner.get("reroofYear"), " (permit final %s)" % rp["final"] if rp.get("final") else "",

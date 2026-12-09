@@ -115,6 +115,7 @@ Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM
 | Plan area, Microsoft Global ML Building Footprints, 2026-02-03 (alt-sources lane) (cross-check) | 2555 +- 255 sq ft | outline in use: 2607 sq ft plan, 52 apart, 3 sigma is 781 | **agrees** |
 | Plan area, FEMA / ORNL USA Structures with about 130 sq ft of deck masked out (alt-sources lane) (cross-check) | 2461 +- 260 sq ft | outline in use: 2607 sq ft plan, 146 apart, 3 sigma is 796 | **agrees** |
 | Plan area, Overture / OSM, 2020 (alt-sources lane) (cross-check) | 2796 +- 280 sq ft | outline in use: 2607 sq ft plan, 189 apart, 3 sigma is 854 | **agrees** |
+| Garage ridge position along the gable span, from the west corner (roof-history lane) | 0.51 +- 0.05 (City 2026 lit/unlit boundary) | desk 0.47 of the span (0.04 apart; 3 sigma is 0.21) | **agrees** |
 | Reroofed 2022 (owner; the owner's year wins over the county's) | reroof 2022, weathered gray-brown shingles | owner: 2022 (permit final 2022-03-10); county record: remodelled 2021 (the permit was applied 2021-12-17, so the county year is the application year), roof material 10 - Asphalt Shingle | **matches** |
 
 ## Field confirm

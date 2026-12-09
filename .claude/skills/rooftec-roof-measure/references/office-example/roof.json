@@ -1662,6 +1662,105 @@
    }
   ],
   "chimneysOnSlope": "north",
+  "penetrationPositions": [
+   {
+    "kind": "chimney",
+    "name": "chimney 1: north cap of the east brick structure",
+    "xyM": [
+     1.74,
+     3.49
+    ],
+    "topHeightAboveGroundM": 6.5,
+    "sdReadingM": 0.15,
+    "sdCommonLeanM": 0.57,
+    "confidence": 0.55,
+    "plane": "north"
+   },
+   {
+    "kind": "chimney",
+    "name": "chimney 2: south cap of the east brick structure",
+    "xyM": [
+     1.58,
+     2.93
+    ],
+    "topHeightAboveGroundM": 6.66,
+    "sdReadingM": 0.15,
+    "sdCommonLeanM": 0.58,
+    "confidence": 0.55,
+    "plane": "north",
+    "note": "the two caps are the same size (0.41 x 0.51 m lit tops, structure 0.8 x 1.4 m): which is the 2x2 and which the 2x3 cannot be told from the air; alternative (confidence 0.40): one stack with two flue caps (county: 1 stack, 2 openings). On-site check: one crown with two flue liners = one stack, two crowns with a joint = two chimneys."
+   },
+   {
+    "kind": "flue",
+    "name": "flue: tall pipe A on the main south slope (1.1 m above the roof by shadow)",
+    "xyM": [
+     -3.68,
+     -0.65
+    ],
+    "topHeightAboveGroundM": 5.24,
+    "sdReadingM": 0.15,
+    "sdCommonLeanM": 0.45,
+    "confidence": 0.6,
+    "plane": "south"
+   },
+   {
+    "kind": "pipe",
+    "name": "pipe boot B",
+    "xyM": [
+     -1.87,
+     -1.53
+    ],
+    "topHeightAboveGroundM": 4.98,
+    "sdReadingM": 0.15,
+    "sdCommonLeanM": 0.43,
+    "confidence": 0.7,
+    "plane": "south"
+   },
+   {
+    "kind": "pipe",
+    "name": "pipe boot C (garage east plane)",
+    "xyM": [
+     5.33,
+     -8.88
+    ],
+    "topHeightAboveGroundM": 5.0,
+    "sdReadingM": 0.15,
+    "sdCommonLeanM": 0.43,
+    "confidence": 0.8,
+    "plane": "garage east"
+   },
+   {
+    "kind": "pipe",
+    "name": "pipe boot D candidate (dark 2 px spot)",
+    "xyM": [
+     -2.98,
+     -1.05
+    ],
+    "topHeightAboveGroundM": null,
+    "sdReadingM": 0.15,
+    "sdCommonLeanM": 0.45,
+    "confidence": 0.35,
+    "plane": "south"
+   }
+  ],
+  "penetrationPositionsSource": "roof-history lane (claude/roof-history 174675f; handoffs/roof-history/office/penetrations.json, garage_ridge.json); local frame identical to the roof.json frame (vertices differ by 0.002 m, scatter 5 mm)",
+  "penetrationPositionsNote": "Positions of the tops in the roof.json local frame, Inferred. The 2020-only white box with a round metal cap at (-2.30, 4.41) was removed in the 2022 re-roof and is not one of the present chimneys. The given counts (2 chimneys, 1 flue, 3 boots) override.",
+  "garageRidgeHistory": {
+   "southEndXY": [
+    4.31,
+    -12.29
+   ],
+   "northEndXY": [
+    7.08,
+    -0.58
+   ],
+   "directionDegEastOfSouth": 13.3,
+   "lengthM": 12.03,
+   "fractionFromWestCorner": 0.51,
+   "fractionSd": 0.05,
+   "sdAcrossM": 0.46,
+   "source": "roof-history lane, City 2026 lit/unlit boundary"
+  },
   "note": "owner facts override lidar and photo readings; they are inputs, not measurements"
  },
  "penetrations": [
@@ -1675,7 +1774,46 @@
    ],
    "valueLabel": "Inferred",
    "source": "owner",
-   "note": "owner photo count, confirm on site; both on the north slope near the ridge (owner photo of a 3D view from the back; slope only, plan positions to come from the roof-history lane)"
+   "note": "owner photo count, confirm on site; both on the north slope near the ridge (owner photo of a 3D view from the back; slope only, plan positions to come from the roof-history lane)",
+   "positions": [
+    {
+     "name": "chimney 1: north cap of the east brick structure",
+     "xyM": [
+      1.74,
+      3.49
+     ],
+     "topHeightAboveGroundM": 6.5,
+     "sdReadingM": 0.15,
+     "sdCommonLeanM": 0.57,
+     "confidence": 0.55,
+     "plane": "north",
+     "positionSigmaM": {
+      "reading": 0.15,
+      "commonShift": 0.57
+     },
+     "valueLabel": "Inferred"
+    },
+    {
+     "name": "chimney 2: south cap of the east brick structure",
+     "xyM": [
+      1.58,
+      2.93
+     ],
+     "topHeightAboveGroundM": 6.66,
+     "sdReadingM": 0.15,
+     "sdCommonLeanM": 0.58,
+     "confidence": 0.55,
+     "plane": "north",
+     "note": "the two caps are the same size (0.41 x 0.51 m lit tops, structure 0.8 x 1.4 m): which is the 2x2 and which the 2x3 cannot be told from the air; alternative (confidence 0.40): one stack with two flue caps (county: 1 stack, 2 openings). On-site check: one crown with two flue liners = one stack, two crowns with a joint = two chimneys.",
+     "positionSigmaM": {
+      "reading": 0.15,
+      "commonShift": 0.58
+     },
+     "valueLabel": "Inferred"
+    }
+   ],
+   "positionNote": "Positions of the tops in the roof.json local frame, Inferred. The 2020-only white box with a round metal cap at (-2.30, 4.41) was removed in the 2022 re-roof and is not one of the present chimneys. The given counts (2 chimneys, 1 flue, 3 boots) override.",
+   "positionSource": "roof-history lane (claude/roof-history 174675f; handoffs/roof-history/office/penetrations.json, garage_ridge.json); local frame identical to the roof.json frame (vertices differ by 0.002 m, scatter 5 mm)"
   },
   {
    "kind": "flue",
@@ -1683,7 +1821,28 @@
    "count": 1,
    "valueLabel": "Inferred",
    "source": "owner",
-   "note": "owner photo count, confirm on site"
+   "note": "owner photo count, confirm on site",
+   "positions": [
+    {
+     "name": "flue: tall pipe A on the main south slope (1.1 m above the roof by shadow)",
+     "xyM": [
+      -3.68,
+      -0.65
+     ],
+     "topHeightAboveGroundM": 5.24,
+     "sdReadingM": 0.15,
+     "sdCommonLeanM": 0.45,
+     "confidence": 0.6,
+     "plane": "south",
+     "positionSigmaM": {
+      "reading": 0.15,
+      "commonShift": 0.45
+     },
+     "valueLabel": "Inferred"
+    }
+   ],
+   "positionNote": "Positions of the tops in the roof.json local frame, Inferred. The 2020-only white box with a round metal cap at (-2.30, 4.41) was removed in the 2022 re-roof and is not one of the present chimneys. The given counts (2 chimneys, 1 flue, 3 boots) override.",
+   "positionSource": "roof-history lane (claude/roof-history 174675f; handoffs/roof-history/office/penetrations.json, garage_ridge.json); local frame identical to the roof.json frame (vertices differ by 0.002 m, scatter 5 mm)"
   },
   {
    "kind": "pipe",
@@ -1691,7 +1850,62 @@
    "count": 3,
    "valueLabel": "Inferred",
    "source": "owner",
-   "note": "owner photo count, confirm on site (2 or 3 seen)"
+   "note": "owner photo count, confirm on site (2 or 3 seen)",
+   "positions": [
+    {
+     "name": "pipe boot B",
+     "xyM": [
+      -1.87,
+      -1.53
+     ],
+     "topHeightAboveGroundM": 4.98,
+     "sdReadingM": 0.15,
+     "sdCommonLeanM": 0.43,
+     "confidence": 0.7,
+     "plane": "south",
+     "positionSigmaM": {
+      "reading": 0.15,
+      "commonShift": 0.43
+     },
+     "valueLabel": "Inferred"
+    },
+    {
+     "name": "pipe boot C (garage east plane)",
+     "xyM": [
+      5.33,
+      -8.88
+     ],
+     "topHeightAboveGroundM": 5.0,
+     "sdReadingM": 0.15,
+     "sdCommonLeanM": 0.43,
+     "confidence": 0.8,
+     "plane": "garage east",
+     "positionSigmaM": {
+      "reading": 0.15,
+      "commonShift": 0.43
+     },
+     "valueLabel": "Inferred"
+    },
+    {
+     "name": "pipe boot D candidate (dark 2 px spot)",
+     "xyM": [
+      -2.98,
+      -1.05
+     ],
+     "topHeightAboveGroundM": null,
+     "sdReadingM": 0.15,
+     "sdCommonLeanM": 0.45,
+     "confidence": 0.35,
+     "plane": "south",
+     "positionSigmaM": {
+      "reading": 0.15,
+      "commonShift": 0.45
+     },
+     "valueLabel": "Inferred"
+    }
+   ],
+   "positionNote": "Positions of the tops in the roof.json local frame, Inferred. The 2020-only white box with a round metal cap at (-2.30, 4.41) was removed in the 2022 re-roof and is not one of the present chimneys. The given counts (2 chimneys, 1 flue, 3 boots) override.",
+   "positionSource": "roof-history lane (claude/roof-history 174675f; handoffs/roof-history/office/penetrations.json, garage_ridge.json); local frame identical to the roof.json frame (vertices differ by 0.002 m, scatter 5 mm)"
   },
   {
    "kind": "note",
@@ -1815,6 +2029,12 @@
    "item": "Plan area, Overture / OSM, 2020 (alt-sources lane) (cross-check)",
    "photo": "2796 +- 280 sq ft",
    "desk": "outline in use: 2607 sq ft plan, 189 apart, 3 sigma is 854",
+   "result": "agrees"
+  },
+  {
+   "item": "Garage ridge position along the gable span, from the west corner (roof-history lane)",
+   "photo": "0.51 +- 0.05 (City 2026 lit/unlit boundary)",
+   "desk": "desk 0.47 of the span (0.04 apart; 3 sigma is 0.21)",
    "result": "agrees"
   },
   {

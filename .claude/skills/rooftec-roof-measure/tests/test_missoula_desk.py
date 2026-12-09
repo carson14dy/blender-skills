@@ -456,6 +456,21 @@ class OfficeTrace(unittest.TestCase):
         self.assertEqual([o["layers"] for o in r["options"]], [1, 2])      # both options are shown
         self.assertTrue(self.s["lowSlopeUnderlaymentUnknown"])
 
+    def test_penetration_positions_from_the_roof_history_lane(self):
+        pen = {p["kind"]: p for p in self.doc["penetrations"]}
+        self.assertEqual(len(pen["chimney"]["positions"]), 2)
+        self.assertEqual(len(pen["pipe"]["positions"]), 3)
+        self.assertEqual(len(pen["flue"]["positions"]), 1)
+        for p in pen.values():
+            for x in p.get("positions", []):
+                self.assertEqual(x["valueLabel"], "Inferred")
+                self.assertGreater(x["positionSigmaM"]["commonShift"], x["positionSigmaM"]["reading"])
+        # both chimneys sit on the north slope: inside the house block's north half of the outline
+        for x in pen["chimney"]["positions"]:
+            self.assertGreater(x["xyM"][1], 2.0)
+        row = next(r for r in self.doc["photoCheck"] if r["item"].startswith("Garage ridge position along"))
+        self.assertEqual(row["result"], "agrees")
+
     def test_lidar_dimensions_table(self):
         dm = self.doc["lidarDimensions"]
         rows = {r["id"]: r for r in dm["rows"]}
