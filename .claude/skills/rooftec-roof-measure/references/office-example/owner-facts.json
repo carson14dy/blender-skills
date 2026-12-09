@@ -1,0 +1,17 @@
+{
+  "source": "owner",
+  "about": "Rooftec Missoula office, facts from the owner and one street-level photo (Aug 2025). Inputs, not measurements: they tag roof parts, add counted penetrations and feed the owner photo check. Never fetch or commit street imagery.",
+  "photoDate": "2025-08",
+  "frontFacesDeg": 180,
+  "garageAttached": true,
+  "garageGableFacesStreet": true,
+  "garageRoofLowerThanHouse": true,
+  "garageTiesInWithValleys": true,
+  "mainRidgeParallelToStreet": true,
+  "chimneys": 2,
+  "chimneySizesFt": ["2x2", "2x3"],
+  "flues": 1,
+  "plumbingVents": 3,
+  "reroofYear": 2022,
+  "notes": "Footprint 2,721 sq ft includes the attached garage; the county's 1,288 sq ft is living area only. Pitch looks about 3/12 to 4/12 by eye."
+}

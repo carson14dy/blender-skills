@@ -150,7 +150,12 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
             pred = p["pitchDeg"]
             break
     ar = area_range_desk(model, fits)
-    rec_res = ((record or {}).get("Residentials") or [{}])[0]
+    rec_res = ((record or {}).get("dwellings") or [{}])[0]
+    owner = ctx.get("owner")
+    roles = tag_owner_roles(model, owner)
+    ar_ = area_range_desk(model, fits)
+    quantities = quantity_records(model, fits, ar_, ctx)
+    rules = take_off_rules(model, fits)
     doc = {
         "format": "rooftec-roof", "version": 1,
         "generator": "rooftec-roof-measure %s (missoula desk estimate)" % __version__,
@@ -167,7 +172,12 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
                    "lat": _r(fr.lat0, 7), "lon": _r(fr.lon0, 7), "gridConvergenceDeg": _r(fr.conv, 3),
                    "frame": "local x true east, y true north (state-plane axes rotated by the grid convergence)",
                    "verticalDatum": "NAVD88"},
-        "building": {"stories": rec_res.get("StoryHeight"), "yearBuilt": None if not rec_res.get("YearBuilt") else int(rec_res["YearBuilt"]),
+        "building": {"stories": rec_res.get("storyHeight"), "yearBuilt": None if not rec_res.get("yearBuilt") else int(rec_res["yearBuilt"]),
+                     "yearRemodel": None if not rec_res.get("yearRemodel") else int(rec_res["yearRemodel"]),
+                     "roofType": rec_res.get("roofTypeDescription"), "roofMaterial": rec_res.get("roofMaterialDescription"),
+                     "livingAreaSqft": rec_res.get("sfla"), "fireplaceStacks": rec_res.get("fireplaceStacks"),
+                     "additions": [{"what": a.get("firstDescription"), "areaSqft": a.get("area"), "year": a.get("year") or None} for a in (record or {}).get("additions", [])],
+                     "note": "county living area excludes garages and porches; it is never the roof footprint. Unknown years are null, never 0.",
                      "groundElevationM": _r(ctx["ground_m"], 2), "footprintAreaFt2": _r(fp.get("areaFt2"), 1),
                      "footprintAvgHeightFt": _r(fp.get("avgHeightFt"), 1),
                      "permits": [{"type": p.get("Type"), "issued": str(p.get("IssueDate") or "")[:10], "status": p.get("Status")}
@@ -198,6 +208,23 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
     }
     if ctx.get("aerial"):
         doc["aerial"] = ctx["aerial"]
+    for rec in doc["planes"]:
+        rec["valueLabel"] = "Inferred"
+        if roles.get(rec["id"]):
+            rec["ownerTag"] = {"role": roles[rec["id"]], "source": "owner", "note": "tagged from the owner's facts; the DSM fit alone does not say which roof is the garage"}
+    for e in doc["edges"]:
+        e["valueLabel"] = "Inferred"
+    doc["summary"]["valueLabel"] = "Inferred"
+    doc["summary"]["lowSlopeUnderlayment"] = any(r["id"] == "low-slope-underlayment" for r in rules)
+    doc["valueLabels"] = VALUE_LABELS
+    doc["credits"] = CREDITS
+    doc["quantities"] = quantities
+    doc["takeoffRules"] = rules
+    doc["outline"] = ctx.get("outline")
+    if owner:
+        doc["ownerFacts"] = dict(owner, source="owner", note="owner facts override lidar and photo readings; they are inputs, not measurements")
+        doc["penetrations"] = penetrations(owner, record)
+        doc["ownerCheck"] = owner_check(model, fits, owner, record, ctx, flags)
     return doc
 
 
@@ -277,7 +304,13 @@ def takeoff_markdown(doc):
     L.append("| Roof planes | %d |" % s["planeCount"])
     b = doc.get("building") or {}
     L.append("| Year built (county record) | %s |" % (b.get("yearBuilt") or "not in the record"))
-    L.append("| State lidar footprint | %s, %s sq ft, mean height %s ft |" % (doc.get("footprintId"), "{:,.0f}".format(b.get("footprintAreaFt2") or 0), b.get("footprintAvgHeightFt")))
+    L.append("| State lidar footprint | %s, %s sq ft, mean height %s ft%s |" % (doc.get("footprintId"), "{:,.0f}".format(b.get("footprintAreaFt2") or 0), b.get("footprintAvgHeightFt"),
+             "; includes the attached garage (owner); the county's %s sq ft is living area only" % "{:,.0f}".format(b["livingAreaSqft"]) if doc.get("ownerFacts", {}).get("garageAttached") and b.get("livingAreaSqft") else ""))
+    tagged = [p_ for p_ in doc["planes"] if p_.get("ownerTag")]
+    if tagged:
+        ga = sum(p_["areaFt2"] for p_ in tagged)
+        L.append("| Attached garage roof (owner), faces %s | %s sq ft = %.1f squares of the total; house roof %s sq ft |" % (
+            ", ".join(str(p_["id"] + 1) for p_ in tagged), "{:,.0f}".format(ga), ga / 100.0, "{:,.0f}".format(s["slopedAreaFt2"] - ga)))
     L.append("")
     L.append("## Lines")
     L.append("")
@@ -297,6 +330,48 @@ def takeoff_markdown(doc):
             p["id"], pitch_label(p["pitchDeg"]), p["pitchDeg"], f["nearestStepIn12"], f["offsetFromStepIn12"], _compass(p["azimuthDeg"]),
             p["areaFt2"], f["cells"], "n/a" if f["pitchSeDeg"] is None else "%.2f" % f["pitchSeDeg"], f["rating"], ", tied" if f["tied"] else ""))
     L.append("")
+    L.append("## Every number, with its label and range")
+    L.append("")
+    L.append("Labels: " + "; ".join("**%s** = %s" % (k, v) for k, v in doc["valueLabels"].items()) + ". Only Measured values may price.")
+    L.append("")
+    L.append("| Quantity | Value | Label | Source and method |")
+    L.append("|---|---|---|---|")
+    for q in doc["quantities"]:
+        pm = "" if q["plusMinus"] is None else " ± %s" % q["plusMinus"]
+        L.append("| %s | %s%s %s | %s | %s; %s; %s |" % (q["label"], q["value"], pm, q["unit"], q["valueLabel"], q["source"], q["method"], q["capturedOn"]))
+    L.append("")
+    L.append("Ranges are the likely half-width (about two standard deviations), not a guarantee. Unknown is never zero: a value that is not known is written \"unknown\".")
+    L.append("")
+    ol = doc.get("outline") or {}
+    if ol.get("raw"):
+        r, g = ol["raw"], ol["regularised"]
+        L.append("**Outline.** %s." % ol["basis"].capitalize())
+        reg = ol.get("regularisation") or {}
+        if reg.get("applied"):
+            L.append("Squared: turned %.1f degrees onto the roof axes (%s), edges snapped, jogs under 1 m dropped. Before and after: rake %d pieces %.0f ft to %d pieces %.0f ft, eave %d pieces %.0f ft to %d pieces %.0f ft, sloped area %s to %s sq ft; corners %d to %d." % (
+                reg["turnedDeg"], "roof axis %s, footprint axis %s" % (reg.get("roofAxisDeg"), reg.get("footprintAxisDeg")), r["rakePieces"], r["rakeFt"], g["rakePieces"], g["rakeFt"],
+                r["eavePieces"], r["eaveFt"], g["eavePieces"], g["eaveFt"], "{:,.0f}".format(r["slopedAreaFt2"]), "{:,.0f}".format(g["slopedAreaFt2"]), r["corners"], g["corners"]))
+        L.append("")
+    if doc.get("takeoffRules"):
+        L.append("## Takeoff rules from the pitch")
+        L.append("")
+        for r in doc["takeoffRules"]:
+            L.append("- **%s** (%s, faces %s): %s" % (r["id"], r["valueLabel"], ", ".join(str(i + 1) for i in r.get("planes", [])), r["text"]))
+        L.append("")
+    if doc.get("penetrations"):
+        L.append("## Roof penetrations (owner photo count, confirm on site)")
+        L.append("")
+        for p_ in doc["penetrations"]:
+            L.append("- %s%s: %s" % (p_["item"], "" if p_["count"] is None else ", %s" % p_["count"], p_["note"]))
+        L.append("")
+    if doc.get("ownerCheck"):
+        L.append("## Owner photo check")
+        L.append("")
+        L.append("| Item | Owner photo | Desk estimate | Result |")
+        L.append("|---|---|---|---|")
+        for r in doc["ownerCheck"]:
+            L.append("| %s | %s | %s | **%s** |" % (r["item"], r["owner"], r["desk"], r["result"]))
+        L.append("")
     L.append("## Field confirm")
     L.append("")
     fc = doc["fieldConfirm"]
@@ -319,6 +394,186 @@ def takeoff_markdown(doc):
     L.append("- Pitch is fitted per plane; opposite faces of one gable are tied to the same pitch. \"Nearest step\" shows the whole-number pitch a roofer would likely call it; confirm with a gauge.")
     L.append("- The model does not show chimneys, pipe boots, skylights or small dormers, or anything built after the 2019 flight.")
     L.append("")
-    L.append("_%s_" % doc["attribution"][0])
+    L.append("_%s_" % doc["credits"])
     L.append("")
     return "\n".join(L)
+
+
+# --------------------------------------------------------------------------- value labels, plus-minus, provenance per quantity (owner rules)
+
+VALUE_LABELS = {
+    "Draft": "from the outline only (footprint or traced outline), nothing fitted",
+    "Inferred": "fitted from public data (the desk estimate)",
+    "Measured": "entered by the owner with a gauge or a tape on site, or recomputed from those entries (only Measured values may price)",
+    "Illustrative": "the 3D look only, not a quantity",
+}
+CREDITS = ("Aerial: City of Missoula 2026. Lidar surface: Montana State Library 2019 (3-ft). Footprints: Montana State Library. "
+           "Parcel and building record: Montana State Library cadastral. Not a survey.")
+LINE_PM_PER_PIECE_M = 0.42      # each piece is known to 0.30 m at each end (outline tolerance): 0.30 * sqrt(2)
+STEEP_IN12 = 7.0
+LOW_SLOPE_IN12 = 4.0
+MIN_SHINGLE_IN12 = 2.0
+
+
+def pitch_pm_in12(P, fit):
+    """Half-width of the pitch range in inches per 12: max(1 degree, twice the fit's standard error), turned into rise per 12."""
+    se = fit["pitchSeDeg"]
+    tol = max(PITCH_TOLERANCE_MIN_DEG, 2.0 * (se if se == se else 0.0))
+    return 12.0 * (1.0 + math.tan(math.radians(P["pitchDeg"])) ** 2) * math.radians(tol)
+
+
+def quantity_records(model, fits, ar, ctx):
+    """Every number the studio or a report shows, with its label, range, source, method, units, date and version."""
+    ver = "rooftec-roof-measure %s" % __version__
+    today = datetime.date.today().isoformat()
+
+    def q(qid, label, value, unit, pm, vlabel="Inferred", source="montana-lidar-dsm-3ft + state-footprint", method="plane fit and plane intersections",
+          date="2019-05 (lidar), 2026 (aerial)", extra=None):
+        r = {"id": qid, "label": label, "value": _r(value, 2), "unit": unit, "plusMinus": _r(pm, 2),
+             "sigma": _r(pm / 2.0, 2) if pm is not None else None, "valueLabel": vlabel, "source": source, "method": method,
+             "capturedOn": date, "version": ver, "computedOn": today, "override": None}
+        if extra:
+            r.update(extra)
+        return r
+    sloped = model.sloped_area
+    out = [q("slopedArea", "Roof area", m2_to_ft2(sloped) / 100.0, "squares", ar["plusMinusFt2"] / 100.0 if ar else None,
+             extra={"note": "outline basis: the lidar footprint is the roof drip edge, not the wall line, so overhang is already included; do not add it again"}),
+           q("outlinePlanArea", "Outline plan area", m2_to_ft2(model.plan_area), "sq ft", m2_to_ft2(model.plan_area) * (ar["outlinePct"] / 100.0) if ar else None,
+             vlabel="Draft", source="state-footprint", method="outline only, no fit", date="2019-05")]
+    tot = model.totals()
+    n_by = {t: v["count"] for t, v in tot.items()}
+    for t, lab in (("eave", "Eaves"), ("rake", "Rakes"), ("ridge", "Ridges"), ("hip", "Hips"), ("valley", "Valleys")):
+        if not n_by.get(t):
+            continue
+        ft = m_to_ft(tot[t]["lengthM"])
+        pm = m_to_ft(LINE_PM_PER_PIECE_M * math.sqrt(n_by[t]))
+        out.append(q("line-" + t, lab, ft, "ft", pm, extra={"pieces": n_by[t]}))
+    for P, f in zip(model.planes, fits):
+        out.append(q("pitch-%d" % P["id"], "Pitch, face %d" % (P["id"] + 1), P["pitchIn12"], "in 12", pitch_pm_in12(P, f),
+                     method="plane fit to %d raster cells" % f["cells"], extra={"planeId": P["id"], "rating": pitch_rating(f["cells"], f["pitchSeDeg"])}))
+    return out
+
+
+def take_off_rules(model, fits):
+    """Rules that change the takeoff, from the fitted pitches. Unknown stays unknown: a range that includes 7 in 12 makes the steep tier unknown."""
+    rules = []
+    lows = [P for P in model.planes if MIN_SHINGLE_IN12 <= P["pitchIn12"] < LOW_SLOPE_IN12]
+    if lows:
+        share = sum(P["areaM2"] for P in lows) / max(model.sloped_area, 1e-9)
+        rules.append({"id": "low-slope-underlayment", "applies": True, "planes": [P["id"] for P in lows], "areaShare": _r(share, 3),
+                      "text": "Pitch under 4 in 12: low-slope underlayment. Two layers of underlayment (IRC R905.1.1), or ice and water over the whole deck, "
+                              "as the shingle maker requires (IRC R905.2.2 sets 2 in 12 as the minimum for shingles). A gauge reading of 4 in 12 or more on every face removes this.",
+                      "quantityEffect": {"underlaymentArea": 2.0, "alternative": "iceWater over the whole deck"}, "valueLabel": "Inferred"})
+    flat = [P for P in model.planes if 0.5 < P["pitchIn12"] < MIN_SHINGLE_IN12]
+    if flat:
+        rules.append({"id": "below-minimum-pitch", "applies": True, "planes": [P["id"] for P in flat],
+                      "text": "Pitch under 2 in 12: shingles are not allowed (IRC R905.2.2). Check the manufacturer's low-slope options.", "valueLabel": "Inferred"})
+    steep_unknown = []
+    for P, f in zip(model.planes, fits):
+        pm = pitch_pm_in12(P, f)
+        if P["pitchIn12"] - pm <= STEEP_IN12 <= P["pitchIn12"] + pm:
+            steep_unknown.append(P["id"])
+    if steep_unknown:
+        rules.append({"id": "steep-charge-unknown", "applies": True, "planes": steep_unknown,
+                      "text": "The pitch range of face(s) %s includes 7 in 12 (the steep-charge line): the steep-charge tier is unknown until gauged." % ", ".join(str(i + 1) for i in steep_unknown),
+                      "valueLabel": "Inferred"})
+    steep = [P["id"] for P, f in zip(model.planes, fits) if P["pitchIn12"] - pitch_pm_in12(P, f) > STEEP_IN12]
+    if steep:
+        rules.append({"id": "steep-charge", "applies": True, "planes": steep, "text": "Pitch over 7 in 12 on face(s) %s: steep-charge tier applies." % ", ".join(str(i + 1) for i in steep), "valueLabel": "Inferred"})
+    return rules
+
+
+def penetrations(owner, record):
+    """Roof penetrations from the owner's photo. The DSM cannot see them: counts are the owner's, to be confirmed on site."""
+    if not owner:
+        return []
+    note = "owner photo count, confirm on site"
+    rows = []
+    if owner.get("chimneys") is not None:
+        rows.append({"kind": "chimney", "item": "Chimney flashing kit", "count": owner["chimneys"], "defaultSizesFt": owner.get("chimneySizesFt", ["2x2", "2x3"]),
+                     "valueLabel": "Inferred", "source": "owner", "note": note})
+    if owner.get("flues") is not None:
+        rows.append({"kind": "flue", "item": "Flue boot / storm collar", "count": owner["flues"], "valueLabel": "Inferred", "source": "owner", "note": note})
+    if owner.get("plumbingVents") is not None:
+        rows.append({"kind": "pipe", "item": "Pipe boot", "count": owner["plumbingVents"], "valueLabel": "Inferred", "source": "owner", "note": note + " (2 or 3 seen)"})
+    stacks = None
+    for d in (record or {}).get("dwellings", []):
+        stacks = d.get("fireplaceStacks")
+    if stacks is not None and owner.get("chimneys") is not None and stacks != owner["chimneys"]:
+        rows.append({"kind": "note", "item": "County record shows %s fireplace stack(s); the owner photo shows %s chimneys (one may be unused)." % (stacks, owner["chimneys"]),
+                     "count": None, "valueLabel": "Inferred", "source": "county record vs owner", "note": "not a quantity"})
+    return rows
+
+
+def _ridge_info(model):
+    """Ridges with their azimuth (line direction, true), length and mean height above ground."""
+    out = []
+    for e in model.edges:
+        if e["type"] != "ridge":
+            continue
+        dx, dy = e["b"][0] - e["a"][0], e["b"][1] - e["a"][1]
+        out.append({"id": e["id"], "azDeg": math.degrees(math.atan2(dx, dy)) % 180.0, "lengthM": e["lengthM"], "zM": (e["a"][2] + e["b"][2]) / 2.0, "planes": e["planes"]})
+    return sorted(out, key=lambda r: -r["lengthM"])
+
+
+def tag_owner_roles(model, owner):
+    """Wing (the attached garage) = the planes of the ridge that is not the main one. Tag from owner facts; nothing is guessed without them."""
+    if not owner or not owner.get("garageAttached"):
+        return {}
+    ridges = _ridge_info(model)
+    if len(ridges) < 2:
+        return {}
+    main = ridges[0]
+    roles = {}
+    for r in ridges[1:]:
+        d = abs(((r["azDeg"] - main["azDeg"]) + 90.0) % 180.0 - 90.0)
+        if 60.0 <= d <= 90.0:        # runs across the main ridge
+            for pid in r["planes"]:
+                roles[pid] = "attached garage (owner)"
+    return roles
+
+
+def owner_check(model, fits, owner, record, ctx, flags):
+    """The 'owner photo check' table: each thing the owner sees in the street photo against what the desk estimate found."""
+    if not owner:
+        return []
+    rows = []
+
+    def add(item, seen, found, result):
+        rows.append({"item": item, "owner": seen, "desk": found, "result": result})
+    ridges = _ridge_info(model)
+    front = owner.get("frontFacesDeg")
+    main = ridges[0] if ridges else None
+    if main and front is not None:
+        off = abs(((main["azDeg"] - (front + 90.0)) + 90.0) % 180.0 - 90.0)
+        add("Main ridge parallel to the street", "long front plane, ridge parallel to the street", "main ridge runs %d degrees true, the street line is %d degrees: %.0f degrees apart" % (round(main["azDeg"]), round((front + 90) % 180), off),
+            "matches" if off <= 20 else "differs")
+    if len(ridges) > 1 and front is not None and main:
+        w = ridges[1]
+        across = abs(((w["azDeg"] - main["azDeg"]) + 90.0) % 180.0 - 90.0)
+        toward = abs(((w["azDeg"] - front) + 90.0) % 180.0 - 90.0)
+        add("Garage gable faces the street (owner)", "front-facing gable on the right, ridge across the main ridge", "wing ridge runs %d degrees true, %.0f degrees across the main ridge and %.0f degrees from the street-facing line" % (round(w["azDeg"]), across, toward),
+            "matches" if across >= 60 and toward <= 25 else "differs")
+        diff = main["zM"] - w["zM"]
+        add("Garage ridge slightly lower than the house ridge (owner)", "slightly lower", "main ridge %.1f ft above ground, wing ridge %.1f ft, %.1f ft lower" % (m_to_ft(main["zM"]), m_to_ft(w["zM"]), m_to_ft(diff)),
+            "matches" if 0 < diff < 1.0 else "differs")
+    tot = model.totals()
+    walls = tot["step_flashing"]["count"] + tot["headwall"]["count"]
+    add("Garage ties in with valleys, no wall (owner)", "cross-gable valleys, no wall", "%d valley piece(s), %d wall-flashing piece(s)" % (tot["valley"]["count"], walls),
+        "matches" if tot["valley"]["count"] >= 1 and walls == 0 else "differs")
+    ps = [P["pitchIn12"] for P in model.planes]
+    add("Pitch looks low, 3/12 to 4/12", "about 3/12 to 4/12", "fitted %.1f to %.1f in 12 (see each face's range)" % (min(ps), max(ps)), "matches" if 2.8 <= min(ps) and max(ps) <= 4.6 else "differs")
+    stories = [d.get("storyHeight") for d in (record or {}).get("dwellings", [])]
+    add("Single-story ranch", "one story", "county record: %s" % (stories[0] if stories else "unknown"), "matches" if stories and str(stories[0]).startswith("1") else "cannot check")
+    pen = penetrations(owner, record)
+    cnt = {p["kind"]: p["count"] for p in pen if p.get("count") is not None}
+    add("Penetrations: %s chimneys, %s flue, %s vents" % (owner.get("chimneys"), owner.get("flues"), owner.get("plumbingVents")), "2 brick chimneys, 1 metal flue, 2 or 3 plumbing vents",
+        "the 3-ft raster cannot see them; county fireplace stacks: %s" % ((record or {}).get("dwellings") or [{}])[0].get("fireplaceStacks"), "cannot check")
+    codes = {f["code"] for f in flags}
+    add("Trees behind the right end and at the front left", "large conifer behind, deciduous behind, branch at front left",
+        "canopy over the roof raises: %s" % (", ".join(sorted(codes & {"tree-over-roof", "outline-filled-under-trees", "weak-pitch-fit", "unfitted-cells"})) or "no tree flag"),
+        "matches" if codes & {"tree-over-roof", "outline-filled-under-trees", "weak-pitch-fit", "unfitted-cells"} else "cannot check")
+    rem = [d.get("yearRemodel") for d in (record or {}).get("dwellings", [])]
+    add("Reroofed 2022", "reroof 2022, weathered gray-brown shingles", "county record: remodelled %s, roof material %s" % (rem[0] if rem and rem[0] else "unknown", ((record or {}).get("dwellings") or [{}])[0].get("roofMaterialDescription") or "unknown"),
+        "differs" if rem and rem[0] and rem[0] != owner.get("reroofYear") else ("matches" if rem and rem[0] else "cannot check"))
+    return rows

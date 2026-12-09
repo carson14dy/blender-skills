@@ -54,7 +54,7 @@ def outline_from_trace(trace, frame, aerial_info=None):
     return np.column_stack([x, y])
 
 
-def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0, route=None):
+def run(http, out_root, address=None, latlon=None, trace=None, with_property=True, log=None, fp_radius_m=60.0, route=None, owner=None, regularize=True):
     log = log or (lambda m: None)
     probe_dir = os.path.join(out_root, "_probe")
     where = locate(http, address, latlon, os.path.join(probe_dir, "raw"))
@@ -121,16 +121,38 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
             res = mt_desk.estimate(F, P)
     res["info"]["canopyFilled"] = filled
     model = PL.build_model(res["faces"] + res["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
+    raw_metrics = _outline_metrics(model, F)
+    reg_info = {"applied": False}
+    F_raw = F
+    if regularize:
+        axis = mt_desk.roof_axis_deg(res["stats"])
+        F_reg, reg_info = mt_desk.regularize_outline(F, axis)
+        reg_info["roofAxisDeg"] = None if axis is None else round(axis, 2)
+        reg_info["footprintAxisDeg"] = round(mt_desk.edge_axis_deg(F), 2)
+        if reg_info["applied"] or reg_info["turnedDeg"]:
+            inner = shapely.contains_xy(F_reg.buffer(-mt_desk.ERODE_M), X, Y)
+            P2 = np.column_stack([X[inner], Y[inner], Z[inner]])
+            res2 = mt_desk.estimate(F_reg, P2)
+            res2["info"]["canopyFilled"] = filled
+            model2 = PL.build_model(res2["faces"] + res2["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
+            F, P, res, model = F_reg, P2, res2, model2
+    reg_metrics = _outline_metrics(model, F)
+    res["info"]["stepArtifacts"] = _drop_step_artifacts(model)
     fits = _fits_for(model, res)
-    # property record (year built, permits)
+    # property record (year built, remodel, stories, roof: Montana Cadastral API, no owner fields)
     record, rec_err = None, None
     if with_property:
         try:
             gc = S.parcel_geocode(http, clon, clat, raw)
             record = S.property_record(http, gc, raw) if gc else None
-        except Exception as e:   # the county API is a convenience; the estimate stands without it
+        except Exception as e:   # the cadastral API is a convenience; the estimate stands without it
             rec_err = "%s: %s" % (type(e).__name__, e)
     flags = assess(model, fits, res, F, P, Z, X, Y, inner, fp, record, rec_err, (dx, dy), outline_source, ground, where)
+    shift = 100.0 * (reg_metrics['slopedAreaFt2'] - raw_metrics['slopedAreaFt2']) / max(raw_metrics['slopedAreaFt2'], 1.0)
+    if reg_info.get('applied') and abs(shift) > 3.0:
+        flags.append({'code': 'outline-regularised-area-shift', 'severity': 'review', 'message': 'Squaring the outline moved the sloped area by %.1f%% (%.0f to %.0f sq ft). Check the overlay; the raw footprint numbers are in checks.outline.raw.' % (shift, raw_metrics['slopedAreaFt2'], reg_metrics['slopedAreaFt2'])})
+    if reg_info.get('applied'):
+        flags.append({'code': 'outline-regularised', 'severity': 'info', 'message': 'The outline was turned %.1f degrees onto the roof axes and its edges squared (%d snapped, %d jogs under 1 m dropped): rake %d pieces %.0f ft, eave %d pieces %.0f ft, against %d / %.0f and %d / %.0f from the raw footprint.' % (reg_info['turnedDeg'], reg_info['edgesSnapped'], reg_info['jogsDropped'], reg_metrics['rakePieces'], reg_metrics['rakeFt'], reg_metrics['eavePieces'], reg_metrics['eaveFt'], raw_metrics['rakePieces'], raw_metrics['rakeFt'], raw_metrics['eavePieces'], raw_metrics['eaveFt'])})
     if route and route.get("path") != "desk":
         from . import mt_towns
         flags.append({"code": "wrong-path-for-area", "severity": "review", "message": mt_towns.message(route)})
@@ -140,11 +162,15 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     ctx = {"frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
            "outlineSource": outline_source, "attribution": S.ATTRIBUTION,
            "aerial": dict(aer_info, file="aerial.jpg"),
+           "owner": owner,
+           "outline": {"basis": "the lidar footprint is the roof drip edge (eaves included), not the wall line: overhang is already in every area and length",
+                       "source": outline_source, "regularisation": reg_info, "raw": raw_metrics, "regularised": reg_metrics},
            "checks": {"rasterCells": int(len(P)), "datumShiftMercM": [round(dx, 3), round(dy, 3)],
                       "footprintPlanDiffPct": round(100.0 * (model.plan_area - F.area) / F.area, 2),
                       "stateFootprintAreaFt2": round(fp["areaFt2"], 1), "propertyRecordError": rec_err,
                       "lidar": {"project": "MISSOULA_2019_ClrkFrkBttrtRvr", "collected": "2019-04 to 2019-06", "cellM": S.NATIVE_PS},
-                      "fit": res["info"] | {"snapped": len(res["info"]["snapped"]), "steps": len(res["info"]["steps"])}}}
+                      "fit": res["info"] | {"snapped": len(res["info"]["snapped"]), "steps": len(res["info"]["steps"])},
+                      "outline": {"raw": raw_metrics, "regularised": reg_metrics, "turnedDeg": reg_info.get("turnedDeg", 0.0)}}}
     doc = mt_export.build_roof_json(model, ctx, fits, flags, site_check, record)
     # outputs
     paths = {"roof": os.path.join(house, "roof.json"), "glb": os.path.join(house, "roof.glb"),
@@ -163,6 +189,24 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     with open(paths["report"], "w", encoding="utf-8") as f:
         f.write(mt_export.takeoff_markdown(doc))
     return doc, paths
+
+
+def _drop_step_artifacts(model, max_len_m=1.5):
+    """Wall-flashing pieces under 1.5 m are where two faces' corners differ by 0.35 to 0.5 m at a junction (a few centimetres of
+    fit error turned into a step), not a roof meeting a wall. They are taken out of the lines and counted in a flag. A real
+    step is longer and higher."""
+    keep, gone = [], []
+    for e in model.edges:
+        (gone if e["type"] in ("step_flashing", "headwall") and e["lengthM"] < max_len_m else keep).append(e)
+    model.edges = keep
+    return {"pieces": len(gone), "lengthFt": round(sum(e["lengthM"] for e in gone) / 0.3048, 1)}
+
+
+def _outline_metrics(model, F):
+    t = model.totals()
+    return {"outlineAreaFt2": round(F.area / M2_PER_FT2, 1), "slopedAreaFt2": round(model.sloped_area / M2_PER_FT2, 1),
+            "rakePieces": t["rake"]["count"], "rakeFt": round(t["rake"]["lengthM"] / 0.3048, 1),
+            "eavePieces": t["eave"]["count"], "eaveFt": round(t["eave"]["lengthM"] / 0.3048, 1), "corners": len(F.exterior.coords) - 1}
 
 
 def _crop_overlay(img, geo, frame, F, path):
@@ -196,23 +240,32 @@ def assess(model, fits, res, F, P, Z, X, Y, inner, fp, record, rec_err, shift, o
 
     def flag(code, sev, msg):
         flags.append({"code": code, "severity": sev, "message": msg})
-    pred, why = S.survey_predates(record)
-    if pred:
-        flag("survey-predates-building", "site-check",
-             "Survey predates this building: the county record shows %s, after the 2019 lidar flight. Measure on site." % "; ".join(why))
+    sev, why = S.survey_predates(record)
+    if sev:
+        flag("survey-predates-building", sev,
+             "Survey predates this building (or part of it): the county record shows %s, after the 2019 lidar flight. %s" % (
+                 "; ".join(why), "Measure on site." if sev == "site-check" else "A remodel can be a reroof that leaves the shape alone: compare the overlay with the roof and confirm on site."))
     if record is None:
-        flag("no-property-record", "info", "The county property record could not be read%s, so a build or remodel after 2019 cannot be ruled out. "
-             "Check the year built before using this estimate." % ((" (%s)" % rec_err) if rec_err else ""))
+        flag("no-property-record", "info", "The county building record could not be read%s, so the year built is unknown (not zero) and a build or remodel after 2019 cannot be ruled out. "
+             "Check it before using this estimate." % ((" (%s)" % rec_err) if rec_err else ""))
     flag("desk-estimate", "info", mt_export.TIER_LABEL + ". No order list until the field-confirm form is filled.")
     sloped = model.sloped_area
     for P_, f in zip(model.planes, fits):
         rating = mt_export.pitch_rating(f["cells"], f["pitchSeDeg"])
         if rating == "poor" and P_["areaM2"] >= 0.05 * sloped:
+            flags_planes = [P_["id"]]
             flag("weak-pitch-fit", "review", "Plane %d (%s, %.0f sq ft) was fitted on %d raster cells only: its pitch is uncertain, read it with a gauge."
                  % (P_["id"], "flat" if P_["azimuthGridDeg"] is None else "faces %d deg" % round(P_["azimuthGridDeg"]),
                     P_["areaM2"] / M2_PER_FT2, f["cells"]))
-        if P_["pitchDeg"] < math.degrees(math.atan(2 / 12)) and P_["pitchDeg"] > 0.5:
-            flag("low-slope", "review", "Plane %d is lower than 2 in 12 (%.1f/12): shingles may not be allowed; check the manufacturer's minimum." % (P_["id"], P_["pitchIn12"]))
+            flags[-1]["planes"] = flags_planes
+        if f["rmsM"] == f["rmsM"] and f["rmsM"] > 0.10:
+            flag("plane-fit-rms", "review", "Plane %d fits its raster cells to %.2f m rms (over 0.10 m): the roof there is not one flat plane, or a tree is in the cells." % (P_["id"], f["rmsM"]))
+            flags[-1]["planes"] = [P_["id"]]
+    for r in mt_export.take_off_rules(model, fits):
+        flags.append({"code": r["id"], "severity": "review", "message": r["text"], "planes": r.get("planes")})
+    if res["info"].get("stepArtifacts", {}).get("pieces"):
+        sa = res["info"]["stepArtifacts"]
+        flag("step-artifacts-ignored", "info", "%d wall-flashing piece(s), %.1f ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m." % (sa["pieces"], sa["lengthFt"]))
     if res["info"].get("droppedPlaneCells"):
         flag("small-planes-merged", "info", "%d small roof part(s) (under %d raster cells, about 7 m2 each) were too small to fit and are counted with the neighbouring plane."
              % (len(res["info"]["droppedPlaneCells"]), mt_desk.MIN_PLANE_CELLS))

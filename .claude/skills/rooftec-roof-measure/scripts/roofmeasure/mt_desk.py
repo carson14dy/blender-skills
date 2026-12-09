@@ -623,3 +623,123 @@ def estimate(F, P, tie=True):
     faces, walls = build_faces(F, polys, planes)
     return {"faces": faces, "walls": walls, "planes": planes, "stats": stats, "labels": lab, "grid": (xs, ys),
             "polys": polys, "info": dict(info, tied=n_tied, droppedPlaneCells=dropped)}
+
+
+# ------------------------------------------------------------------ outline regularisation
+
+def _wrap90(a):
+    """Angle in (-45, 45]: the smallest turn that maps a direction onto the nearest of four right-angle directions."""
+    return (a + 45.0) % 90.0 - 45.0
+
+
+def roof_axis_deg(stats):
+    """The roof's own axis (true azimuth of a contour line, modulo 90): the cell-weighted circular mean of every sloped
+    plane's contour direction. Ridge, eave and rake directions of a gable or hip roof all fall on it or 90 degrees from it."""
+    sx = sy = 0.0
+    for s in stats:
+        if s["azimuthDeg"] is None:
+            continue
+        a = math.radians(((s["azimuthDeg"] + 90.0) % 90.0) * 4.0)
+        sx += s["cells"] * math.cos(a)
+        sy += s["cells"] * math.sin(a)
+    if sx == 0 and sy == 0:
+        return None
+    return (math.degrees(math.atan2(sy, sx)) / 4.0) % 90.0
+
+
+def edge_axis_deg(F):
+    """Length-weighted dominant edge direction of the outline (true azimuth modulo 90)."""
+    c = np.asarray(F.exterior.coords)
+    sx = sy = 0.0
+    for a, b in zip(c[:-1], c[1:]):
+        L = float(np.hypot(*(b - a)))
+        az = math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 90.0
+        sx += L * math.cos(math.radians(az * 4.0))
+        sy += L * math.sin(math.radians(az * 4.0))
+    return (math.degrees(math.atan2(sy, sx)) / 4.0) % 90.0
+
+
+def _line(p, az_deg):
+    return np.array(p, float), np.array([math.sin(math.radians(az_deg)), math.cos(math.radians(az_deg))])
+
+
+def _meet(l1, l2):
+    (p1, d1), (p2, d2) = l1, l2
+    den = d1[0] * d2[1] - d1[1] * d2[0]
+    if abs(den) < 1e-6:
+        return None
+    t = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / den
+    return p1 + t * d1
+
+
+def regularize_outline(F, axis_deg, max_turn=12.0, snap_deg=15.0, notch_m=1.0, move_m=1.5):
+    """Turn the outline onto the roof's own axes and square its edges. The state footprint is drawn from lidar and is
+    jagged and often a few degrees off the roof (the office: 6 degrees). Steps:
+    1. rotate about the centroid by the difference between the roof axis and the outline's dominant edge direction (1 to 12 degrees);
+    2. snap every edge within 15 degrees of an axis (or 90 degrees from it) onto it, keeping its midpoint;
+    3. rebuild corners as the crossing of neighbouring snapped lines (a corner that would move over 1.5 m stays);
+    4. drop jogs shorter than 1 m (the two corners of a short edge become their midpoint) and straight-through corners.
+    Returns (outline, info). The outline is the input when nothing applies or the result is not a valid polygon."""
+    info = {"turnedDeg": 0.0, "edgesSnapped": 0, "jogsDropped": 0, "applied": False}
+    if axis_deg is None:
+        return F, info
+    delta = _wrap90(axis_deg - edge_axis_deg(F))
+    G = F
+    if 1.0 <= abs(delta) <= max_turn:
+        from shapely import affinity
+        G = affinity.rotate(F, -delta, origin=F.centroid)      # compass degrees run clockwise, shapely's run counter-clockwise
+        info["turnedDeg"] = round(delta, 2)
+    ring = np.asarray(G.exterior.coords)[:-1]
+    n = len(ring)
+    lines = []
+    snapped = 0
+    for k in range(n):
+        a, b = ring[k], ring[(k + 1) % n]
+        mid = (a + b) / 2.0
+        az = math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 180.0
+        d_ax = abs(_wrap90(az - axis_deg))
+        if d_ax <= snap_deg:
+            tgt = axis_deg if abs(((az - axis_deg + 90) % 180) - 90) <= 45 else axis_deg + 90.0
+            # which of the two perpendicular axes is nearer in the 180-degree sense
+            cand = [axis_deg % 180.0, (axis_deg + 90.0) % 180.0]
+            tgt = min(cand, key=lambda c: abs(((az - c) + 90.0) % 180.0 - 90.0))
+            if abs(((az - tgt) + 90.0) % 180.0 - 90.0) <= snap_deg:
+                lines.append(_line(mid, tgt))
+                snapped += 1
+                continue
+        lines.append(_line(mid, az))
+    new = []
+    for k in range(n):
+        v = _meet(lines[k - 1], lines[k])
+        if v is None or float(np.hypot(*(v - ring[k]))) > move_m:
+            v = ring[k]
+        new.append(v)
+    new = _drop_jogs(np.array(new), notch_m, info)
+    new = _drop_collinear(new, tol=0.05)
+    try:
+        R = Polygon(new)
+        if not R.is_valid:
+            R = R.buffer(0)
+        if R.geom_type != "Polygon" or R.is_empty or abs(R.area - F.area) / F.area > 0.15:
+            return G if info["turnedDeg"] else F, info
+    except Exception:
+        return F, info
+    info.update(edgesSnapped=snapped, applied=True)
+    return shapely.set_precision(R, 1e-6), info
+
+
+def _drop_jogs(ring, min_len, info):
+    ring = [np.array(p) for p in ring]
+    changed = True
+    while changed and len(ring) > 4:
+        changed = False
+        for k in range(len(ring)):
+            a, b = ring[k], ring[(k + 1) % len(ring)]
+            if float(np.hypot(*(b - a))) < min_len:
+                mid = (a + b) / 2.0
+                ring[k] = mid
+                del ring[(k + 1) % len(ring)]
+                info["jogsDropped"] += 1
+                changed = True
+                break
+    return np.array(ring)

@@ -1,28 +1,42 @@
 {
- "Residentials": [
+ "dwellings": [
   {
-   "ResType": "SFR",
-   "YearBuilt": 1965.0,
-   "StoryHeight": "1.0",
-   "RoofType": "3",
-   "SFLA": 1288.0
+   "type": "SFR",
+   "styleDescription": "08 - Conventional",
+   "yearBuilt": 1965,
+   "effectiveYear": 1990,
+   "storyHeight": "1.0",
+   "roofTypeDescription": "3 - Gable",
+   "roofMaterialDescription": "10 - Asphalt Shingle",
+   "yearRemodel": 2021,
+   "degreeRemodeled": null,
+   "garageCapacity": 0,
+   "fireplaceStacks": 1,
+   "sfla": 1288
   }
  ],
- "Permits": [
+ "additions": [
   {
-   "Type": "DECK",
-   "Status": "Closed",
-   "IssueDate": "2016-05-31T00:00:00",
-   "Description": "SFR REPLACE EXISITNG DECK WITH LARGER DECK"
+   "firstDescription": "11 - Porch, Frame, Open",
+   "area": 25,
+   "year": null
   },
   {
-   "Type": "ROOF",
-   "Status": "Closed",
-   "IssueDate": "2022-01-10T00:00:00",
-   "Description": "REROOF"
+   "firstDescription": "11 - Porch, Frame, Open",
+   "area": 48,
+   "year": null
+  },
+  {
+   "firstDescription": "69 - Garage, Frame, Unfinished",
+   "area": 528,
+   "year": null
+  },
+  {
+   "firstDescription": "33 - Deck, Wood",
+   "area": 320,
+   "year": null
   }
  ],
- "TaxYear": 2026,
- "LivUnits": 1.0,
- "geocode": "04209306115140000"
+ "geocode": "04-2093-06-1-15-14-0000",
+ "taxYear": 2026
 }

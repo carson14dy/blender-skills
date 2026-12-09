@@ -3,7 +3,8 @@
 This is the reference implementation of what the studio's `measure.js` does in the browser; both read the same
 roof.json and must give the same numbers (tests/test_missoula_field.py writes a fixture the studio's node test reads).
 
-Rules (all in plan view first, heights after):
+Rules (all in plan view first, heights after). Warnings never block: a reading that disagrees with the 2019 survey is applied
+and raised as a CONFLICT (more than 3 sigma), because the owner's entry overrides the fit.
 1. Each main face's gauge reading (inches of rise per 12 in. of run) replaces its raster pitch. Faces with no
    reading keep the raster pitch.
 2. The two tapes (an eave or a rake each) rescale the outline: the first tape sets the scale along its own edge,
@@ -16,8 +17,15 @@ Rules (all in plan view first, heights after):
 """
 import math
 
+
 FT_M = 0.3048
-SCALE_MIN, SCALE_MAX = 0.7, 1.3
+SCALE_MIN, SCALE_MAX = 0.5, 2.0          # sanity limit only: outside it the tape is ignored (a warning, never a block)
+GAUGE_SIGMA_IN12 = 0.25                  # accuracy budget: a pitch gauge reading, 1 sigma, inches per 12
+DSM_SIGMA_FLOOR_IN12 = 0.30              # a plane fitted to the 3-ft raster is good to about 0.3 in 12 (plan section 4.1)
+TAPE_SIGMA_M = 0.01                      # a tape length, 1 sigma (budget: 0.5 to 2 cm)
+OUTLINE_SIGMA_M = 0.15                   # the desk outline, 1 sigma (0.30 m is two sigma)
+OUTLINE_AFTER_TAPES_M = 0.10             # outline edges nobody taped, 2 sigma, after the two tapes fixed the scale
+CONFLICT_SIGMAS = 3.0
 LEVEL_TYPES = ("eave", "ridge", "top", "headwall")
 
 
@@ -28,6 +36,10 @@ def _shoelace(poly):
         x2, y2 = poly[(i + 1) % len(poly)][0], poly[(i + 1) % len(poly)][1]
         a += x1 * y2 - x2 * y1
     return abs(a) / 2.0
+
+
+def hypot2(v):
+    return math.hypot(v[0], v[1])
 
 
 def _unit(v):
@@ -50,6 +62,7 @@ def recompute(doc, gauges, tapes):
     planes = {p["id"]: p for p in doc["planes"]}
     edges = {e["id"]: e for e in doc["edges"]}
     warnings = []
+    conflicts = []
     # 1. pitches
     pitch = {}
     for pid, p in planes.items():
@@ -86,10 +99,15 @@ def recompute(doc, gauges, tapes):
         else:
             s2 = math.sqrt(max(tB * tB - (s1 * bA) ** 2, 0.0)) / abs(bP)
         if not (SCALE_MIN <= s1 <= SCALE_MAX and SCALE_MIN <= s2 <= SCALE_MAX):
-            warnings.append("A taped length is more than 30%% away from the model (scale %.2f along, %.2f across): check that the right edge was taped. The outline was not rescaled." % (s1, s2))
+            warnings.append("A taped length is far from the model (scale %.2f along, %.2f across): check that the right edge was taped. The tapes were not used to rescale the outline." % (s1, s2))
             s1 = s2 = 1.0
         else:
             sc["applied"] = True
+            for k, (L, sx) in enumerate(((hypot2(vA), s1), (hypot2(vB), s2))):
+                sig = OUTLINE_SIGMA_M / max(L, 1e-9)
+                if abs(sx - 1.0) > CONFLICT_SIGMAS * sig:
+                    conflicts.append({"what": "tape %d" % (k + 1), "scale": sx, "limit": CONFLICT_SIGMAS * sig,
+                                      "text": "Tape %d is %.1f%% away from the model; the desk outline is good to about %.1f%% there (3 sigma %.1f%%). Applied as typed; check the taped edge." % (k + 1, 100 * (sx - 1), 100 * sig, 300 * sig)})
         sc.update(s1=s1, s2=s2)
         # M = R^T diag(s1, s2) R with R = rows (uA, uP)
         S = ((s1 * uA[0] * uA[0] + s2 * uP[0] * uP[0], s1 * uA[0] * uA[1] + s2 * uP[0] * uP[1]),
@@ -165,4 +183,46 @@ def recompute(doc, gauges, tapes):
               "stepFlashingM": tot["step_flashing"], "headwallM": tot["headwall"]}
     need = [f["planeId"] for f in doc.get("fieldConfirm", {}).get("faces", [])]
     complete = all(gauges.get(pid, gauges.get(str(pid))) not in (None, "") for pid in need) and len(tapes) >= 2 and sc["applied"]
-    return {"planes": new_planes, "edges": new_edges, "totals": totals, "scale": sc, "warnings": warnings, "complete": complete}
+    # fusion: the gauge and the DSM fit are two observations of one pitch; the owner's reading overrides (it is the working value)
+    # and the pair gives the cross-check, the post-fit sigma and the conflict test
+    fused = {}
+    for pid, p in planes.items():
+        if not any(np_["id"] == pid and np_["gauged"] for np_ in new_planes):
+            continue
+        d_in12 = p["pitchIn12"]
+        se = (p.get("pitchFit") or {}).get("pitchSeDeg")
+        sd = max(DSM_SIGMA_FLOOR_IN12, 12.0 * (1 + math.tan(math.radians(p["pitchDeg"])) ** 2) * math.radians(2.0 * se) if se else 0.0)
+        g = float(gauges.get(pid, gauges.get(str(pid))))
+        w1, w2 = 1.0 / GAUGE_SIGMA_IN12 ** 2, 1.0 / sd ** 2
+        fused[pid] = {"gaugeIn12": g, "dsmIn12": d_in12, "dsmSigmaIn12": sd, "gaugeSigmaIn12": GAUGE_SIGMA_IN12,
+                      "fusedIn12": (g * w1 + d_in12 * w2) / (w1 + w2), "fusedSigmaIn12": math.sqrt(1.0 / (w1 + w2))}
+        lim = CONFLICT_SIGMAS * math.hypot(GAUGE_SIGMA_IN12, sd)
+        if abs(g - d_in12) > lim:
+            conflicts.append({"what": "face %d" % (pid + 1), "planeId": pid, "gauge": g, "dsm": d_in12, "limit": lim,
+                              "text": "Face %d: gauge %.2f in 12 against %.2f from the 2019 survey, %.2f apart (3 sigma is %.2f). Applied as read; check the gauge and the face." % (pid + 1, g, d_in12, abs(g - d_in12), lim)})
+    plan_total = sum(p["planAreaM2"] for p in new_planes)
+    open_m = sum(e["lengthM"] if e["type"] in ("eave",) else math.hypot(e["b"][0] - e["a"][0], e["b"][1] - e["a"][1]) for e in new_edges if e["type"] in ("eave", "rake", "top"))
+    outline_pct = 100.0 * open_m * OUTLINE_AFTER_TAPES_M / plan_total if sc["applied"] else 100.0 * open_m * 0.30 / plan_total
+    pitch_pct = 0.0
+    per_plane = []
+    for np_, p in zip(new_planes, planes.values()):
+        if np_["gauged"]:
+            pm_in12, src = 2.0 * GAUGE_SIGMA_IN12, "gauge"
+        else:
+            se = (p.get("pitchFit") or {}).get("pitchSeDeg") or 0.0
+            tol = max(1.0, 2.0 * se)
+            pm_in12, src = 12.0 * (1 + math.tan(math.radians(np_["pitchDeg"])) ** 2) * math.radians(tol), "desk"
+        dth = pm_in12 / 12.0 / (1 + (np_["pitchIn12"] / 12.0) ** 2)
+        pitch_pct += np_["areaM2"] * math.tan(math.radians(np_["pitchDeg"])) * dth
+        per_plane.append({"id": np_["id"], "pitchPmIn12": pm_in12, "source": src})
+    pitch_pct = 100.0 * pitch_pct / max(area, 1e-9)
+    area_pct = math.hypot(outline_pct, pitch_pct)
+    uncertainty = {"areaPct": area_pct, "outlinePct": outline_pct, "pitchPct": pitch_pct, "areaSquaresPm": totals["squares"] * area_pct / 100.0,
+                   "perPlane": per_plane, "tapeSigmaM": TAPE_SIGMA_M,
+                   "linePmM": {t: math.sqrt(max(1, sum(1 for e in new_edges if e["type"] == t))) * 0.14 for t in ("eave", "rake", "ridge", "hip", "valley")}}
+    lows = [np_["id"] for np_ in new_planes if 2.0 <= np_["pitchIn12"] < 4.0]
+    steep_unknown = [np_["id"] for np_, u in zip(new_planes, per_plane) if abs(np_["pitchIn12"] - 7.0) <= u["pitchPmIn12"]]
+    rules = {"lowSlopeUnderlayment": bool(lows), "lowSlopePlanes": lows, "steepChargeUnknown": steep_unknown,
+             "steepCharge": [np_["id"] for np_, u in zip(new_planes, per_plane) if np_["pitchIn12"] - u["pitchPmIn12"] > 7.0]}
+    return {"planes": new_planes, "edges": new_edges, "totals": totals, "scale": sc, "warnings": warnings, "conflicts": conflicts,
+            "fused": fused, "uncertainty": uncertainty, "rules": rules, "complete": complete}

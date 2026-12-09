@@ -39,7 +39,10 @@ def cases(doc):
         {"name": "four-twelve-and-3pct", "gauges": {p: 4.0 for p in base}, "tapes": model_tapes(doc, 1.03)},
         {"name": "mixed-gauges-tapes-down-4pct", "gauges": {0: 4.5, 1: 3.5, 2: 4.0, 3: 5.0}, "tapes": model_tapes(doc, 0.96)},
         {"name": "one-face-gauged", "gauges": {0: 4.0}, "tapes": model_tapes(doc, 1.0)},
-        {"name": "tape-far-off", "gauges": base, "tapes": model_tapes(doc, 1.5)},
+        {"name": "tape-50pct-off-applied-with-conflict", "gauges": base, "tapes": model_tapes(doc, 1.5)},
+        {"name": "tape-3x-ignored", "gauges": base, "tapes": model_tapes(doc, 3.0)},
+        {"name": "gauges-6-conflict", "gauges": {p: 6.0 for p in base}, "tapes": model_tapes(doc)},
+        {"name": "gauges-4-low-slope-off", "gauges": {p: 4.0 for p in base}, "tapes": model_tapes(doc)},
     ]
 
 
@@ -70,11 +73,44 @@ class Field(unittest.TestCase):
         self.assertAlmostEqual(r["totals"]["areaM2"] / base["totals"]["areaM2"], 1.05 ** 2, delta=0.01)
         self.assertAlmostEqual(r["totals"]["eaveM"] / base["totals"]["eaveM"], 1.05, delta=0.01)
 
-    def test_a_wrong_edge_is_refused(self):
+    def test_warnings_never_block(self):
+        # a tape 50% off is applied as typed (the owner's entry overrides) and raised as a conflict
         r = mt_field.recompute(self.doc, raster_gauges(self.doc), model_tapes(self.doc, 1.5))
+        self.assertTrue(r["complete"])
+        self.assertAlmostEqual(r["scale"]["s1"], 1.5, delta=0.01)
+        self.assertEqual(len([c for c in r["conflicts"] if c["what"].startswith("tape")]), 2)
+        # beyond the sanity limit the tapes are ignored, with a warning, and nothing else is blocked
+        r = mt_field.recompute(self.doc, raster_gauges(self.doc), model_tapes(self.doc, 3.0))
         self.assertFalse(r["complete"])
         self.assertTrue(r["warnings"])
         self.assertEqual(r["scale"]["s1"], 1.0)
+
+    def test_gauge_conflict_past_three_sigma_and_fusion(self):
+        r = mt_field.recompute(self.doc, {p: 6.0 for p in raster_gauges(self.doc)}, model_tapes(self.doc))
+        faces = [c for c in r["conflicts"] if c["what"].startswith("face")]
+        self.assertEqual(len(faces), 4)
+        near = mt_field.recompute(self.doc, {p: 4.0 for p in raster_gauges(self.doc)}, model_tapes(self.doc))
+        self.assertEqual([c for c in near["conflicts"] if c["what"].startswith("face")], [])
+        f = near["fused"][0]
+        self.assertAlmostEqual(f["gaugeIn12"], 4.0)
+        self.assertTrue(f["dsmIn12"] < f["fusedIn12"] < f["gaugeIn12"])          # the pair sits between the two
+        self.assertLess(f["fusedSigmaIn12"], mt_field.GAUGE_SIGMA_IN12)        # and is tighter than either
+        # the working pitch is the owner's reading, not the fused value
+        self.assertAlmostEqual(near["planes"][0]["pitchIn12"], 4.0, places=9)
+
+    def test_uncertainty_after_field_confirm_is_smaller_than_the_desk_range(self):
+        r = mt_field.recompute(self.doc, {p: 4.0 for p in raster_gauges(self.doc)}, model_tapes(self.doc))
+        self.assertLess(r["uncertainty"]["areaPct"], self.doc["summary"]["areaRange"]["plusMinusPct"])
+        self.assertGreater(r["uncertainty"]["areaPct"], 1.0)
+        self.assertTrue(all(u["source"] == "gauge" for u in r["uncertainty"]["perPlane"]))
+
+    def test_low_slope_rule_follows_the_gauge(self):
+        low = mt_field.recompute(self.doc, {p: 3.5 for p in raster_gauges(self.doc)}, model_tapes(self.doc))
+        self.assertTrue(low["rules"]["lowSlopeUnderlayment"])
+        ok = mt_field.recompute(self.doc, {p: 4.0 for p in raster_gauges(self.doc)}, model_tapes(self.doc))
+        self.assertFalse(ok["rules"]["lowSlopeUnderlayment"])
+        steep = mt_field.recompute(self.doc, {p: 7.0 for p in raster_gauges(self.doc)}, model_tapes(self.doc))
+        self.assertEqual(len(steep["rules"]["steepChargeUnknown"]), 4)         # 7 in 12 is inside every range: unknown, not guessed
 
     def test_missing_reading_is_incomplete(self):
         r = mt_field.recompute(self.doc, {0: 4.0}, model_tapes(self.doc))
@@ -95,6 +131,8 @@ class Field(unittest.TestCase):
             out.append({"name": c["name"], "gauges": {str(k): v for k, v in c["gauges"].items()}, "tapes": c["tapes"],
                         "expect": {k: round(v, 4) for k, v in r["totals"].items()}, "complete": r["complete"],
                         "scale": {k: (round(v, 5) if isinstance(v, float) else v) for k, v in r["scale"].items()},
+                        "conflicts": sorted(c["what"] for c in r["conflicts"]), "rules": r["rules"],
+                        "areaPct": round(r["uncertainty"]["areaPct"], 3), "areaSquaresPm": round(r["uncertainty"]["areaSquaresPm"], 3),
                         "pitches": [round(p["pitchDeg"], 4) for p in r["planes"]],
                         "azimuths": [None if p["azimuthDeg"] is None else round(p["azimuthDeg"], 3) for p in r["planes"]]})
         if os.environ.get("UPDATE_FIELD_CASES"):

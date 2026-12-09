@@ -79,33 +79,48 @@ class Frame(unittest.TestCase):
 
 
 class PropertyRecord(unittest.TestCase):
-    RAW = {"Property": {"TaxYear": 2026, "LivUnits": 1.0, "OwnerName": "SECRET"},
-           "Owners": [{"Party": "SECRET"}], "Deeds": [{"Book": "1"}],
-           "Residentials": [{"ResType": "SFR", "YearBuilt": 1965.0, "StoryHeight": 1.0, "RoofType": 3, "SFLA": 1288.0, "RCN": 1}],
-           "Permits": [{"Type": "ROOF", "Status": "Closed", "IssueDate": "2022-01-10T00:00:00", "Amount": 16000.0,
-                        "Description": "REROOF"},
-                       {"Type": "DECK", "Status": "Closed", "IssueDate": "2016-05-31T00:00:00", "Description": "owner John built it"}]}
+    # a FAKE cadastral payload with owner-like extras: the filter must drop everything it does not name
+    RAW = {"Dwelling": [{"details": [{"type": "SFR", "yearBuilt": 1965, "yearRemodel": 2021, "degreeRemodeled": "", "storyHeight": "1.0",
+                                      "roofTypeDescription": "3 - Gable", "fireplaceStacks": 1, "sfla": 1288, "ownerName": "SECRET", "comments": "secret note"}],
+                         "additions": [{"firstDescription": "69 - Garage", "area": 528, "year": 0, "cost": 9999, "who": "SECRET"},
+                                       {"firstDescription": "Deck", "area": 100, "year": 2022}], "otherFeatures": [{"typeDescription": "x"}]}],
+           "Owners": [{"Party": "SECRET"}]}
 
-    def test_only_allowed_fields_survive(self):
+    def test_only_allowed_fields_survive_and_zero_is_unknown(self):
         kept = S.keep_property_fields(self.RAW)
         text = repr(kept)
-        self.assertNotIn("SECRET", text)
-        self.assertNotIn("Book", text)
-        self.assertNotIn("16000", text)
-        self.assertEqual(kept["Residentials"][0]["YearBuilt"], 1965.0)
-        self.assertEqual(kept["Permits"][0]["Description"], "REROOF")
-        self.assertEqual(kept["Permits"][1]["Description"], "")       # description that mentions an owner is dropped
+        for bad in ("SECRET", "secret", "9999", "Owners", "who", "comments"):
+            self.assertNotIn(bad, text)
+        self.assertEqual(kept["dwellings"][0]["yearBuilt"], 1965)
+        self.assertIsNone(kept["dwellings"][0]["degreeRemodeled"])
+        self.assertIsNone(kept["additions"][0]["year"])          # 0 means unknown, never a date
+        self.assertEqual(kept["dwellings"][0]["fireplaceStacks"], 1)
 
-    def test_survey_predates(self):
+    def test_survey_predates_levels(self):
         kept = S.keep_property_fields(self.RAW)
-        self.assertEqual(S.survey_predates(kept), (False, []))      # built 1965, reroof 2022 does not count
-        newer = S.keep_property_fields(dict(self.RAW, Residentials=[{"YearBuilt": 2021.0}]))
-        flag, why = S.survey_predates(newer)
-        self.assertTrue(flag)
-        self.assertIn("year built 2021", why[0])
-        add = S.keep_property_fields(dict(self.RAW, Permits=[{"Type": "ADDITION", "IssueDate": "2022-03-01", "Status": "Closed"}]))
-        self.assertTrue(S.survey_predates(add)[0])
-        self.assertFalse(S.survey_predates({})[0])
+        sev, why = S.survey_predates(kept)
+        self.assertEqual(sev, "site-check")                      # a 2022 addition
+        self.assertTrue(any("addition 2022" in w for w in why))
+        only_remodel = S.keep_property_fields({"Dwelling": [{"details": [{"yearBuilt": 1965, "yearRemodel": 2021}], "additions": []}]})
+        self.assertEqual(S.survey_predates(only_remodel)[0], "review")
+        newer = S.keep_property_fields({"Dwelling": [{"details": [{"yearBuilt": 2021}], "additions": []}]})
+        self.assertEqual(S.survey_predates(newer)[0], "site-check")
+        old = S.keep_property_fields({"Dwelling": [{"details": [{"yearBuilt": 1965, "yearRemodel": 2015}], "additions": [{"year": 0}]}]})
+        self.assertEqual(S.survey_predates(old), (None, []))
+        self.assertEqual(S.survey_predates(None), (None, []))
+
+    def test_every_arcgis_query_names_its_fields(self):
+        S.check_out_fields({"outFields": "A,B"})
+        for bad in ({}, {"outFields": ""}, {"outFields": "*"}, {"outFields": "A,*"}):
+            with self.assertRaises(ValueError):
+                S.check_out_fields(bad)
+
+    def test_only_the_four_cadastral_endpoints_are_callable(self):
+        from roofmeasure.cityapi import Http
+        for ep in ("api/v1/Properties/Summary", "api/v1/Properties/Owner", "api/v1/Properties/Search"):
+            with self.assertRaises(ValueError):
+                S._cadastral(Http(offline=True), ep, {"geocode": "x"}, None)
+        self.assertEqual(set(S.CADASTRAL_ENDPOINTS), {"api/v1/TaxYear", "api/Dwelling", "api/v1/Buildings", "api/MarketLand"})
 
 
 class Footprint(unittest.TestCase):

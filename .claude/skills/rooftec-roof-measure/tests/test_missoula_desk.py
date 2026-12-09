@@ -226,7 +226,9 @@ class Office(unittest.TestCase):
         cls.out = os.path.join(cls.tmp, "out")
         shutil.copytree(FIX, cls.out)
         http = cityapi.Http(offline=True)
-        cls.doc, cls.paths = mt_pipeline.run(http, cls.out, address="2238 42nd St, Missoula, MT")
+        with open(os.path.join(os.path.dirname(HERE), "references", "office-example", "owner-facts.json"), encoding="utf-8") as f:
+            cls.owner = json.load(f)
+        cls.doc, cls.paths = mt_pipeline.run(http, cls.out, address="2238 42nd St, Missoula, MT", owner=cls.owner)
         cls.s = cls.doc["summary"]
 
     @classmethod
@@ -271,8 +273,11 @@ class Office(unittest.TestCase):
     def test_flags(self):
         codes = {f["code"] for f in self.doc["flags"]}
         self.assertIn("desk-estimate", codes)
-        self.assertNotIn("survey-predates-building", codes)   # built 1965; the 2022 permit is a reroof
+        sp = [f for f in self.doc["flags"] if f["code"] == "survey-predates-building"]
+        self.assertEqual([f["severity"] for f in sp], ["review"])    # built 1965; the county shows a 2021 remodel (a review, not a block)
         self.assertFalse(self.s["siteCheckRequired"])
+        self.assertIn("low-slope-underlayment", codes)               # all four faces fit under 4 in 12
+        self.assertIn("outline-regularised", codes)
 
     def test_area_range_matches_the_label(self):
         ar = self.s["areaRange"]
@@ -304,6 +309,51 @@ class Office(unittest.TestCase):
         txt = json.dumps(self.doc)
         for bad in ("Owner", "Deed", "Party", "Amount"):
             self.assertNotIn(bad, txt)
+        self.assertEqual(self.doc["building"]["yearBuilt"], 1965)
+        self.assertEqual(self.doc["building"]["yearRemodel"], 2021)
+        self.assertTrue(all(a["year"] is None for a in self.doc["building"]["additions"]))   # unknown is never 0
+
+    def test_labels_ranges_and_provenance_on_every_quantity(self):
+        qs = self.doc["quantities"]
+        self.assertTrue(qs)
+        for q in qs:
+            self.assertIn(q["valueLabel"], ("Draft", "Inferred", "Measured", "Illustrative"))
+            self.assertNotEqual(q["valueLabel"], "Measured")      # nothing is measured by a desk estimate
+            for k in ("source", "method", "unit", "capturedOn", "version", "override"):
+                self.assertIn(k, q)
+            self.assertIsNotNone(q["plusMinus"])
+        area = next(q for q in qs if q["id"] == "slopedArea")
+        self.assertEqual(area["valueLabel"], "Inferred")
+        self.assertAlmostEqual(area["value"], self.s["squares"], delta=0.01)
+        self.assertEqual(next(q for q in qs if q["id"] == "outlinePlanArea")["valueLabel"], "Draft")
+        self.assertIn("drip edge", self.doc["outline"]["basis"])
+        self.assertIn("Aerial: City of Missoula 2026", self.doc["credits"])
+
+    def test_outline_regularised_with_before_and_after(self):
+        o = self.doc["outline"]
+        self.assertTrue(o["regularisation"]["applied"])
+        self.assertAlmostEqual(o["regularisation"]["turnedDeg"], 7.3, delta=1.5)
+        self.assertLess(o["regularised"]["corners"], o["raw"]["corners"])
+        self.assertLess(abs(o["regularised"]["slopedAreaFt2"] / o["raw"]["slopedAreaFt2"] - 1), 0.03)
+
+    def test_owner_facts_tags_penetrations_and_photo_check(self):
+        tagged = [p for p in self.doc["planes"] if p.get("ownerTag")]
+        self.assertEqual(len(tagged), 2)
+        self.assertEqual(tagged[0]["ownerTag"]["source"], "owner")
+        counts = {p["kind"]: p["count"] for p in self.doc["penetrations"] if p["count"] is not None}
+        self.assertEqual(counts, {"chimney": 2, "flue": 1, "pipe": 3})
+        rows = {r["item"].split(" (")[0]: r["result"] for r in self.doc["ownerCheck"]}
+        self.assertEqual(rows["Main ridge parallel to the street"], "matches")
+        self.assertEqual(rows["Garage gable faces the street"], "matches")
+        self.assertEqual(rows["Garage ridge slightly lower than the house ridge"], "matches")
+        self.assertEqual(rows["Garage ties in with valleys, no wall"], "matches")
+        self.assertEqual(self.doc["building"]["livingAreaSqft"], 1288)
+
+    def test_takeoff_rules_low_slope(self):
+        r = {x["id"]: x for x in self.doc["takeoffRules"]}
+        self.assertIn("low-slope-underlayment", r)
+        self.assertIn("R905.1.1", r["low-slope-underlayment"]["text"])
+        self.assertNotIn("steep-charge-unknown", r)
 
 
 if __name__ == "__main__":

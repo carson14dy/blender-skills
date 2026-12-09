@@ -30,8 +30,10 @@ FOOTPRINT_LAYER = MSL + "/LidarInventory/MapServer/3"        # state lidar build
 GEOCODER = "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_address_locator_geocode_v1/GeocodeServer/findAddressCandidates"
 AERIAL_2026 = "https://tiles.arcgis.com/tiles/HfwHS0BxZBQ1E5DY/arcgis/rest/services/CityOfMissoulaAerial2026/MapServer/tile"
 AERIAL_ITEM = "https://www.arcgis.com/sharing/rest/content/items/15547ba3496140538227bea74a8dc4f7"
-PARCELS = "https://gis.missoulacounty.us/arcgis/rest/services/StateCadastral/State_Cadastral_Parcels/MapServer/0"
-PROPERTY_API = "https://gis.missoulacounty.us/dev/propertyinfoapi/api/propertyinfo/GetByGeocode/"
+PARCELS = "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_cadastral_map_v1/MapServer/1"   # state MSDI parcels (layer has owner fields: never asked for)
+PARCEL_FIELDS = "PARCELID,PropertyID,TaxYear,PropType"
+CADASTRAL_API = "https://svc.mt.gov/msl/cadastralapi"   # documented Montana Cadastral API; only the four endpoints below are ever called
+CADASTRAL_ENDPOINTS = ("api/v1/TaxYear", "api/Dwelling", "api/v1/Buildings", "api/MarketLand")   # never Properties/Summary, Owner or Search (they return names)
 
 NATIVE_PS = 0.9144               # 3 ft; the rasters' native cell, edges at multiples of 0.9144 m in EPSG 6514
 LIDAR_YEAR = 2019
@@ -42,12 +44,6 @@ FT_US = 1200.0 / 3937.0
 
 ATTRIBUTION = ("Aerial: City of Missoula 2026. Surface model: Montana State Library lidar 2019 (3-ft). "
                "Footprint: Montana DNRC / State Library lidar building footprints. Not a survey.")
-
-# fields the property record is allowed to keep; anything that could name a person is never read
-PROPERTY_KEEP = {"Residentials": ("ResType", "YearBuilt", "StoryHeight", "RoofType", "SFLA"),
-                 "Permits": ("Type", "Status", "IssueDate", "Description")}
-_NAME_LIKE = re.compile(r"\b(mr|mrs|ms|owner|llc|inc|trust)\b", re.I)
-
 
 class LocalFrame:
     """Local metres: x true east, y true north, origin at a lon/lat. z is left to the caller."""
@@ -100,9 +96,9 @@ def footprints_near(http, lon, lat, radius_m, cache_dir):
     """State lidar building footprints within a square of +-radius_m, rings in EPSG 6514 metres.
     Returns a list of dict(id, avgHeightFt, minLagFt, areaFt2, ring)."""
     gx, gy = (float(v) for v in mt_proj.lonlat_to_mt(lon, lat))
-    q = urllib.parse.urlencode({"geometry": "%.2f,%.2f,%.2f,%.2f" % (gx - radius_m, gy - radius_m, gx + radius_m, gy + radius_m),
+    q = urllib.parse.urlencode(check_out_fields({"geometry": "%.2f,%.2f,%.2f,%.2f" % (gx - radius_m, gy - radius_m, gx + radius_m, gy + radius_m),
                                 "geometryType": "esriGeometryEnvelope", "inSR": 6514, "spatialRel": "esriSpatialRelIntersects",
-                                "outFields": "OBJECTID,AVG_HEIGHT,MIN_LAG,area_sq_ft", "returnGeometry": "true", "outSR": 6514, "f": "json"})
+                                "outFields": "OBJECTID,AVG_HEIGHT,MIN_LAG,area_sq_ft", "returnGeometry": "true", "outSR": 6514, "f": "json"}))
     raw = http.get_bytes(FOOTPRINT_LAYER + "/query?" + q, os.path.join(cache_dir, "footprints-%d-%d-%d.json" % (radius_m, round(gx), round(gy))))
     d = json.loads(raw.decode("utf-8"))
     if d.get("error"):
@@ -122,9 +118,9 @@ def datum_shift(http, lon, lat, radius_m, cache_dir):
     (a datum shift of about 1 to 2 m in Montana), so the aerial overlay and any trace on it use this shift. Taken as the
     median over all footprint corners in the query, so it also catches a bad footprint."""
     gx, gy = (float(v) for v in mt_proj.lonlat_to_mt(lon, lat))
-    q = urllib.parse.urlencode({"geometry": "%.2f,%.2f,%.2f,%.2f" % (gx - radius_m, gy - radius_m, gx + radius_m, gy + radius_m),
+    q = urllib.parse.urlencode(check_out_fields({"geometry": "%.2f,%.2f,%.2f,%.2f" % (gx - radius_m, gy - radius_m, gx + radius_m, gy + radius_m),
                                 "geometryType": "esriGeometryEnvelope", "inSR": 6514, "spatialRel": "esriSpatialRelIntersects",
-                                "outFields": "OBJECTID", "returnGeometry": "true", "outSR": 3857, "f": "json"})
+                                "outFields": "OBJECTID", "returnGeometry": "true", "outSR": 3857, "f": "json"}))
     raw = http.get_bytes(FOOTPRINT_LAYER + "/query?" + q, os.path.join(cache_dir, "footprints-3857-%d-%d-%d.json" % (radius_m, round(gx), round(gy))))
     d3 = json.loads(raw.decode("utf-8"))
     g6 = {f["id"]: f for f in footprints_near(http, lon, lat, radius_m, cache_dir)}
@@ -206,65 +202,97 @@ def aerial(http, lon, lat, half_m, cache_dir, level=AERIAL_LEVEL):
     return img, dict(ox=c0 * 256 * res - MERC_ORIGIN, oy=MERC_ORIGIN - r0 * 256 * res, res=res, level=level, tiles=[r0, r1, c0, c1])
 
 
+def check_out_fields(params):
+    """Every ArcGIS query names its fields: a missing outFields or '*' is a programming error, not a request."""
+    f = str(params.get("outFields", "")).strip()
+    if not f or "*" in f:
+        raise ValueError("outFields must name its fields (never '*'): got %r" % (params.get("outFields"),))
+    return params
+
+
 def parcel_geocode(http, lon, lat, cache_dir):
-    """Montana parcel geocode (17 digits) at a point from the county's copy of the state cadastral layer.
-    Only the geocode and tax id are asked for: the layer has no owner fields, and we name them explicitly."""
-    q = urllib.parse.urlencode({"geometry": "%.6f,%.6f" % (lon, lat), "geometryType": "esriGeometryPoint", "inSR": 4326,
-                                "spatialRel": "esriSpatialRelIntersects", "outFields": "name,taxid", "returnGeometry": "false", "f": "json"})
+    """(dashed geocode for the Montana Cadastral API, PARCELID) at a point, from the state MSDI parcel layer with an explicit
+    field list (parcel id, property id, tax year, property type: no owner, address or value fields). None if there is no parcel."""
+    q = urllib.parse.urlencode(check_out_fields({"geometry": "%.6f,%.6f" % (lon, lat), "geometryType": "esriGeometryPoint", "inSR": 4326,
+                                                  "spatialRel": "esriSpatialRelIntersects", "outFields": PARCEL_FIELDS, "returnGeometry": "false", "f": "json"}))
     raw = http.get_bytes(PARCELS + "/query?" + q, os.path.join(cache_dir, "parcel.json"))
     feats = json.loads(raw.decode("utf-8")).get("features", [])
-    return feats[0]["attributes"]["name"] if feats else None
+    if not feats:
+        return None
+    pid = str(feats[0]["attributes"]["PARCELID"])
+    if len(pid) != 17 or not pid.isdigit():
+        return None
+    return "%s-%s-%s-%s-%s-%s-%s" % (pid[0:2], pid[2:6], pid[6:8], pid[8:9], pid[9:11], pid[11:13], pid[13:17])
 
 
-def keep_property_fields(rec):
-    """Reduce a county property answer to the allowed fields (no owners, parties, deeds, addresses, values)."""
-    out = {"Residentials": [], "Permits": []}
-    for part, fields in PROPERTY_KEEP.items():
-        for row in rec.get(part) or []:
-            kept = {k: row.get(k) for k in fields}
-            if part == "Permits" and kept.get("Description"):
-                d = str(kept["Description"])[:80]
-                kept["Description"] = "" if _NAME_LIKE.search(d) else d
-            out[part].append(kept)
-    p = rec.get("Property") or {}
-    out["TaxYear"] = p.get("TaxYear")
-    out["LivUnits"] = p.get("LivUnits")
-    return out
+def _cadastral(http, endpoint, params, cache_path):
+    if endpoint not in CADASTRAL_ENDPOINTS:
+        raise ValueError("endpoint %r is not one of the allowed cadastral endpoints %s" % (endpoint, CADASTRAL_ENDPOINTS))
+    raw = http.get_bytes("%s/%s?%s" % (CADASTRAL_API, endpoint, urllib.parse.urlencode(params)), cache_path)
+    return json.loads(raw.decode("utf-8"))
 
 
 def property_record(http, geocode, cache_dir):
-    """County property record reduced to year built, stories, roof type, floor area and permits.
-    The raw answer (which has owner names) is never written to disk: only the filtered record is cached."""
+    """Year built, remodel year, stories, roof and additions from the Montana Cadastral API (api/v1/TaxYear, api/Dwelling).
+    Those answers carry no owner, deed or address fields; `keep_property_fields` keeps only what the desk estimate uses anyway.
+    Returns None-valued fields as 'unknown' never 0."""
     path = os.path.join(cache_dir, "property.json")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             return json.load(f)
-    q = urllib.parse.urlencode({"geocode": geocode, "getAll": "false", "getAddressAndPermit": "false"})
     if http.offline:
         raise LookupError_("offline and not cached: property record")
-    raw = http.get_bytes(PROPERTY_API + "?" + q, None)
-    d = json.loads(raw.decode("utf-8"))
-    rec = d[0] if isinstance(d, list) and d else (d if isinstance(d, dict) else {})
-    kept = keep_property_fields(rec)
-    kept["geocode"] = geocode
+    years = _cadastral(http, "api/v1/TaxYear", {"geocode": geocode}, None)
+    if not years:
+        raise LookupError_("the Montana Cadastral API has no tax year for this parcel")
+    ty = max(int(y) for y in years)
+    dw = _cadastral(http, "api/Dwelling", {"geocode": geocode, "taxYear": ty}, None)
+    kept = keep_property_fields({"Dwelling": dw})
+    kept.update(geocode=geocode, taxYear=ty)
     os.makedirs(cache_dir, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(kept, f, indent=1)
     return kept
 
 
+# what the desk estimate may keep of a dwelling answer (names of the API's own fields); anything else is dropped on read
+DWELLING_KEEP = ("type", "styleDescription", "yearBuilt", "effectiveYear", "storyHeight", "roofTypeDescription", "roofMaterialDescription",
+                 "yearRemodel", "degreeRemodeled", "garageCapacity", "fireplaceStacks", "sfla")
+ADDITION_KEEP = ("firstDescription", "area", "year")
+
+
+def keep_property_fields(rec):
+    """Reduce a cadastral answer ({"Dwelling": [ {details, additions, otherFeatures} ]}) to the fields the desk estimate uses.
+    A missing value stays None (shown as 'unknown'), never 0."""
+    out = {"dwellings": [], "additions": []}
+    for d in (rec.get("Dwelling") or []):
+        det = d.get("details")
+        det = det[0] if isinstance(det, list) and det else (det if isinstance(det, dict) else {})
+        row = {k: (det.get(k) if det.get(k) not in ("", 0) or k in ("garageCapacity", "fireplaceStacks") else None) for k in DWELLING_KEEP}
+        out["dwellings"].append(row)
+        for a in d.get("additions") or []:
+            out["additions"].append({k: (a.get(k) if a.get(k) not in ("", 0) else None) for k in ADDITION_KEEP})   # a year of 0 is "unknown", never a date
+    return out
+
+
 def survey_predates(record, lidar_year=LIDAR_YEAR):
-    """(flag, reasons): 'survey predates this building' when the record shows a build year after the 2019 flight
-    or a permit for new construction, addition or remodel issued after it. Reroof permits do not count."""
-    reasons = []
-    for r in (record or {}).get("Residentials", []):
-        y = r.get("YearBuilt")
+    """(severity, reasons). 'site-check' when the record shows a build year or an addition after the 2019 flight; 'review' when
+    it shows a remodel after it (the shape may be unchanged: a reroof is a remodel); None when nothing is after 2019.
+    Years of 0 or missing mean unknown, never a date."""
+    hard, soft = [], []
+    for r in (record or {}).get("dwellings", []):
+        y = r.get("yearBuilt")
         if y and y > lidar_year:
-            reasons.append("year built %d" % y)
-    for p in (record or {}).get("Permits", []):
-        iy = int(str(p.get("IssueDate") or "0")[:4] or 0)
-        t = (p.get("Type") or "").upper()
-        desc = (p.get("Description") or "").upper()
-        if iy > lidar_year and (any(w in t for w in ("NEW", "ADD", "REMODEL", "ALTER")) or "ADDITION" in desc or "REMODEL" in desc):
-            reasons.append("%s permit %d" % (p.get("Type"), iy))
-    return bool(reasons), reasons
+            hard.append("year built %d" % y)
+        yr = r.get("yearRemodel")
+        if yr and yr > lidar_year:
+            soft.append("remodelled %d (county record)" % yr)
+    for a in (record or {}).get("additions", []):
+        y = a.get("year")
+        if y and y > lidar_year:
+            hard.append("addition %d (%s)" % (y, a.get("firstDescription") or "unnamed"))
+    if hard:
+        return "site-check", hard + soft
+    if soft:
+        return "review", soft
+    return None, []
