@@ -78,7 +78,7 @@ function selectedIds(selections) {
  * }
  * While job.snapshot is set (the list shows saved prices), the project keeps that snapshot's date, sources and items.
  */
-export function buildProject({ job = {}, site = {}, house = {}, sun = {}, layers = {}, roof = {}, measured = {}, measure = null, catalog = null, quote = null, savedAt, today } = {}) {
+export function buildProject({ job = {}, site = {}, house = {}, sun = {}, layers = {}, roof = {}, measured = {}, measure = null, jobtools = null, catalog = null, quote = null, savedAt, today } = {}) {
   const at = savedAt ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const kept = job.snapshot || null;
   const byId = new Map((catalog?.products || []).map((p) => [p.id, p]));
@@ -103,6 +103,7 @@ export function buildProject({ job = {}, site = {}, house = {}, sun = {}, layers
     typed: Object.fromEntries(TYPED_LINES.map((k) => [k, job.typed?.[k] ?? null])),
     measured: roundDeep(measured),
     ...(measure ? { measure: roundDeep(measure) } : {}), // Missoula tier: the field-confirm readings (js/measure.js)
+    ...(jobtools ? { jobtools } : {}), // Job tools: the owner's crew rates, code-sheet entries and calculator inputs (js/jobtools.js)
     priceSnapshot: {
       savedOn: kept?.savedOn ?? today ?? at.slice(0, 10),
       sources: kept?.sources ?? snapshotSources(catalog),

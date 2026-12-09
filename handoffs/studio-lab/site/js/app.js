@@ -24,6 +24,7 @@ import { pitchLabel, slugify, rgbToHex, clamp } from './util.js';
 import { LabelOverlay, drawCallouts, labelReserve, SCREEN_INSETS } from './labels.js';
 import { createStoreUI } from './supplier-ui.js';
 import { createMeasureUI } from './measure.js';
+import { createJobTools } from './jobtools.js';
 import { expandCatalog } from './supplier-products.js';
 import { createTap } from './tap.js';
 
@@ -1092,7 +1093,7 @@ function updateChips() {
   $('chipName').textContent = p ? p.name : 'Default shingles';
   $('chipSwatch').style.backgroundImage = p ? `url("${thumbFor(p)}")` : '';
   $('chipSquares').textContent = `${layers.measure.squares.toFixed(1)} sq`;
-  measureUI.render();
+  measureUI.render(); jobTools?.refresh();
   const steepest = Math.max(...layers.planes.map((pl) => pl.slope));
   $('chipPitch').textContent = S.glb ? pitchLabel(Math.tan(steepest) * 12) : pitchLabel(S.pitch);
 }
@@ -1392,6 +1393,7 @@ const stores = createStoreUI({
     sun: sunUI.save(),
     layers: { options: { ...layers.options }, custom: layers.custom.map(({ texSet, ...c }) => c), hidden: [...layers.layers.values()].filter((r) => !r.userVisible).map((r) => r.id) },
     measure: measureUI.save(),
+    jobtools: jobTools.save(),
   }),
   applyProjectState: (p, o) => applyProjectState(p, o),
 });
@@ -1401,6 +1403,10 @@ const measureUI = createMeasureUI({
   S, toast, selectTab, onChange: () => { renderTakeoff(); updateChips(); },
   loadModel: (url, opts) => loadHouseModel(url, opts),
 });
+
+// Job tools tab (js/jobtools.js): crew and safety, calculators, code sheet, storm history, presentation mode, daylight.
+const jobTools = createJobTools({ S, $, getFaces: () => solarUI.compute()?.faces, getMeasureM: () => layers?.measure, getAreaM2: () => layers?.measure?.areaM2, toast, selectTab, onSave: () => { if (S.job) S.job.dirty = true; } });
+jobTools.init();
 
 // Tap a roof plane: its area, pitch, facing and covering (read-only).
 const tapper = createTap({ dom: renderer.domElement, stage, camera, scene, layers: () => layers, facing: () => trueFacing(), invalidate,
@@ -1422,6 +1428,7 @@ async function applyProjectState(p, { fresh = false } = {}) {
   layers._customSeq = layers.custom.reduce((n, c) => Math.max(n, Number(String(c.id).replace(/\D/g, '')) || 0), 0);
   await stores.applyJob(p, { fresh });
   if (p.measure) await measureUI.load(p.measure);
+  jobTools.load(p.jobtools);
   for (const id of p.layers?.hidden || []) layers.setVisible(id, false);
   renderStack(); updateSun();
   if (p.house?.source !== 'glb') frameView(false);

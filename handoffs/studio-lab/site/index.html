@@ -226,6 +226,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
 <link rel="stylesheet" href="css/lab.css">
 <link rel="stylesheet" href="css/sun.css">
 <link rel="stylesheet" href="css/measure.css">
+<link rel="stylesheet" href="css/jobtools.css">
 <script type="importmap">
 {
   "imports": {
@@ -289,6 +290,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
       <button class="tab" role="tab" aria-selected="false" data-tab="build">Build</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="render">Render</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="project">Project</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="jobs">Job tools</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="lab">Lab</button>
     </div>
     <div class="tabpanes">
@@ -460,6 +462,9 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
           <p class="hint" id="glbHint">Layer meshes named RT_layer_* open in Blender for Cycles renders (see roof-blender).</p>
         </div>
       </div>
+
+      <!-- JOB TOOLS (js/jobtools.js) -->
+      <div class="pane" data-pane="jobs" hidden><div id="jobPane"></div></div>
 
       <!-- LAB: four free tools tested side by side (js/lab.js) -->
       <div class="pane" data-pane="lab" hidden><div id="labPane" class="lab"></div></div>

@@ -1,0 +1,47 @@
+/* Job tools tab (js/jobtools*.js). Uses the studio's colour tokens, so light and dark follow the page. */
+.jt { display: grid; gap: 14px; min-width: 0; }
+.jt * { min-width: 0; }
+.jt h3 { margin: 0; font: 700 14px/1.2 var(--font-ui); letter-spacing: 0.02em; text-transform: none; color: var(--fg); }
+.jt h4 { margin: 10px 0 4px; font: 700 11.5px/1 var(--font-ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--fg-dim); }
+.jt-head { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel-2); font-size: 13px; overflow-wrap: anywhere; }
+.jt-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--panel); display: grid; gap: 8px; align-content: start; }
+.jt-card > .hint { margin-top: -4px; }
+.jt-chip { display: inline-block; font: 600 10.5px/1 var(--font-ui); letter-spacing: 0.04em; padding: 3px 6px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 1px; }
+.jt-measured { color: var(--ok); }
+.jt-inferred { color: var(--accent); }
+.jt-draft { color: var(--caution); }
+.jt-illustrative { color: var(--fg-dim); border-style: dashed; }
+.jt-to-confirm { color: var(--caution); }
+.jt-confirmed { color: var(--ok); }
+.jt-you-enter { color: var(--accent); border-style: dashed; }
+.jt-row { display: grid; grid-template-columns: minmax(84px, 0.8fr) minmax(0, 1.4fr) auto; gap: 2px 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.jt-row .jt-k { color: var(--fg-dim); }
+.jt-row .jt-v { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.jt-row .jt-note { grid-column: 1 / -1; color: var(--fg-dim); font-size: 12px; }
+.jt-out { display: grid; }
+.jt-faces { display: grid; gap: 8px; }
+.jt-face { border: 1px solid var(--line); border-left-width: 4px; border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; background: var(--panel-2); }
+.jt-face.is-steep { border-left-color: var(--caution); }
+.jt-face.is-low { border-left-color: var(--ok); }
+.jt-face-h { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.jt-face-h b { font: 600 13.5px/1.2 var(--font-ui); }
+.jt-cls { font: 600 12px/1.2 var(--font-ui); }
+.jt-cls.steep { color: var(--caution); }
+.jt-cls.low { color: var(--ok); }
+.jt-setup, .jt-cite, .jt-warn { margin: 0; font-size: 13px; }
+.jt-warn { color: var(--caution); }
+.jt-cite { color: var(--fg-dim); font-size: 12.5px; margin-top: 6px; }
+.jt-cites summary, .jt-rates summary { cursor: pointer; font: 600 12.5px/1.4 var(--font-ui); color: var(--fg-dim); }
+.jt-rates { border-top: 1px solid var(--line); padding-top: 6px; }
+.jt-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+.jt-table th { text-align: left; font: 600 11px/1.2 var(--font-ui); color: var(--fg-dim); padding: 3px 4px; }
+.jt-table td { padding: 3px 4px; border-top: 1px solid var(--line); vertical-align: middle; }
+.jt-table input { max-width: 100%; }
+.jt-src { font-size: 12px; }
+.jt a { color: var(--accent); }
+.jt-credits { border-top: 1px solid var(--line); padding-top: 6px; }
+.jt-credits .hint { margin: 2px 0; }
+@media (max-width: 480px) {
+  .jt-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .jt-row .jt-k { grid-column: 1 / -1; }
+}
