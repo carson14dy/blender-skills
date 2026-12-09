@@ -71,7 +71,11 @@
  },
  "note": "Stills and video are made from the measured model; the report and roof.json are the source of truth for every number. The 4K 16-bit PNGs are not in the site.",
  "body": {
-  "status": "pending",
-  "text": "The house body (walls, foundation line, openings, deck, steps, soffit and gutters) is built from this roof and the lidar ground by the house-body lane and has not been added to this project yet. The studio shows the roof alone until it is."
+  "status": "ready",
+  "src": "houses/missoula-office/body.gltf.json",
+  "glbBytes": 550024,
+  "packedBytes": 206460,
+  "sha256": "a044aabac666ed134fb800f084fa846dbfb0ccac308c337c31d36c7082840059",
+  "text": "House body packed from body.glb (sha256 a044aabac666ed134fb800f084fa846dbfb0ccac308c337c31d36c7082840059). Walls, foundation line, openings, deck, steps, soffit and gutters stand under and around the measured roof; the openings are typical for the building's era and are Illustrative (the 3D look only). Nothing in the body is Measured, so nothing in it prices. Built on the final roof by the render lead (branch claude/render-missoula); passed the body lane's 9 checks."
  }
 }

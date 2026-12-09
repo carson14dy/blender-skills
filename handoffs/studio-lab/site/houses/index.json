@@ -87,7 +87,7 @@
           ],
           [
             "House body",
-            "pending (the walls, openings and deck come from the house-body lane)"
+            "walls, openings, deck (Illustrative, 3D look only) \u00b7 body sha256 a044aaba"
           ]
         ]
       },
@@ -98,7 +98,8 @@
         "note": "from the south-east corner"
       },
       "report": "houses/missoula-office/report.html",
-      "media": "houses/missoula-office/media.json"
+      "media": "houses/missoula-office/media.json",
+      "body": "houses/missoula-office/body.gltf.json"
     }
   ]
 }
