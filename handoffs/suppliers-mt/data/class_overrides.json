@@ -1,0 +1,27 @@
+{
+ "note": "Owner overrides of the computed class. Each is shown in the data and in the app (ownerOverride).",
+ "abc-supply-missoula": {
+  "class": "total",
+  "classConfidence": "medium",
+  "basis": "owner knowledge + chain pages",
+  "classNote": "Total per owner; full catalog not online",
+  "ownerOverride": true,
+  "ownerOverrideDate": "2026-12-08"
+ },
+ "abc-supply-kalispell": {
+  "class": "total",
+  "classConfidence": "medium",
+  "basis": "owner knowledge + chain pages",
+  "classNote": "Total per owner; full catalog not online",
+  "ownerOverride": true,
+  "ownerOverrideDate": "2026-12-08"
+ },
+ "srs-building-products-missoula": {
+  "class": "total",
+  "classConfidence": "medium",
+  "basis": "owner knowledge + chain pages",
+  "classNote": "Total per owner; full catalog not online",
+  "ownerOverride": true,
+  "ownerOverrideDate": "2026-12-08"
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "slug": "gambles-hot-springs",
+ "name": "Gambles Store - Hot Springs",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    },
+    {
+     "url": "https://www.doitbest.com/category/building-materials/roofing-materials/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best national catalogue nav lists roofing shingles, underlayments, flashing, ridge caps, corrugated panels; ordering catalogue, not store stock"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/",
+     "kind": "directory",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Do it Best store page for Hot Springs: generic Do it Best blurb; page body is the national catalogue menu, no roofing stock list"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "directory": 1,
+  "supplier-catalogue": 1
+ },
+ "notes": "Do it Best store, 218 Main St. Search snippet lists gutters, siding, deck boards, dimensional lumber; no roofing item seen. Yellow Pages open/closed status conflicts.",
+ "sourcesTried": [
+  "https://www.doitbest.com/find-a-store/montana/2494-gambles-store/ 200"
+ ]
+}

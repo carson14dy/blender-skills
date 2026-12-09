@@ -1,0 +1,23 @@
+{
+ "default": "missoula",
+ "regions": [
+  {
+   "id": "missoula",
+   "name": "Missoula, MT",
+   "file": "missoula.json",
+   "kind": "suppliers"
+  },
+  {
+   "id": "products",
+   "name": "Products and prices (Home Depot Missoula, Helena, Kalispell)",
+   "file": "missoula-products.json",
+   "kind": "priced catalog"
+  },
+  {
+   "id": "prices",
+   "name": "Supplier shelf prices",
+   "file": "missoula-prices.json",
+   "kind": "price panels"
+  }
+ ]
+}

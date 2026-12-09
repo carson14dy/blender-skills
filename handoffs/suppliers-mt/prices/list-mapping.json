@@ -1,0 +1,32 @@
+{
+ "homedepot-3102": {
+  "covering": "cheapest",
+  "ridgeCap": "brandMatch",
+  "starter": "brandMatch",
+  "underlayment": "exact",
+  "iceWater": "exact",
+  "dripEdge": "substitute (galvanized steel)",
+  "ridgeVent": "exact",
+  "valley": "substitute"
+ },
+ "homedepot-3106": {
+  "covering": "cheapest",
+  "ridgeCap": "brandMatch",
+  "starter": "brandMatch",
+  "underlayment": "exact",
+  "iceWater": "exact",
+  "dripEdge": "substitute (galvanized steel)",
+  "ridgeVent": "exact",
+  "valley": "substitute"
+ },
+ "homedepot-3105": {
+  "covering": "cheapest",
+  "ridgeCap": "brandMatch",
+  "starter": "brandMatch",
+  "underlayment": "exact",
+  "iceWater": "exact",
+  "dripEdge": "substitute (galvanized steel)",
+  "ridgeVent": "exact",
+  "valley": "substitute"
+ }
+}

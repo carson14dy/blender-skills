@@ -1,0 +1,28 @@
+{
+ "https://www.donshomecentermt.com/roofing": {
+  "url": "https://www.donshomecentermt.com/roofing",
+  "at": "2026-12-08T21:12:02.538Z",
+  "status": 404,
+  "finalUrl": "https://www.donshomecentermt.com/roofing",
+  "title": "404 Error: Page Not Found",
+  "textLen": 67,
+  "text": "ERROR: PAGE NOT FOUND\n404\nThis page isn’t available.\nGo to Homepage",
+  "prices": [],
+  "priceCount": 0,
+  "gates": [],
+  "links": []
+ },
+ "https://www.donshomecentermt.com/departments": {
+  "url": "https://www.donshomecentermt.com/departments",
+  "at": "2026-12-08T21:12:11.756Z",
+  "status": 404,
+  "finalUrl": "https://www.donshomecentermt.com/departments",
+  "title": "404 Error: Page Not Found",
+  "textLen": 67,
+  "text": "ERROR: PAGE NOT FOUND\n404\nThis page isn’t available.\nGo to Homepage",
+  "prices": [],
+  "priceCount": 0,
+  "gates": [],
+  "links": []
+ }
+}

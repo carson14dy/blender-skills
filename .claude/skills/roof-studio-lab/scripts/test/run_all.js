@@ -1,0 +1,403 @@
+// End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
+// node run_all.js [part]   parts: tabs, suppliers, prices, list, lab, wasm, phone, dark, webgpu, iframe (default: all)
+const fs = require('fs');
+const { open, errors } = require('./lib');
+// LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
+// LAB_HOUSE: the measured house id from houses/index.json that the Lab tools use.
+const path = require('path');
+const BASE = process.env.LAB_URL || 'http://127.0.0.1:8765';
+const DIR = process.env.LAB_TEST_OUT || path.join(process.cwd(), 'lab-test-output');
+const OUT = DIR + '/results';
+const SH = DIR + '/shots';
+fs.mkdirSync(SH, { recursive: true });
+const HOUSE = process.env.LAB_HOUSE || '1601-s-discovery-ave';
+fs.mkdirSync(OUT, { recursive: true });
+const save = (n, o) => fs.writeFileSync(`${OUT}/${n}.json`, JSON.stringify(o, null, 1));
+const only = process.argv[2];
+const want = (p) => !only || only.split(',').includes(p);
+
+async function tabs() {
+  const { browser, page, logs, readyMs } = await open({ url: `${BASE}/?measured=${HOUSE}` });
+  page.setDefaultTimeout(240000);
+  const out = { readyMs, tabs: {} };
+  for (const t of ['materials', 'layers', 'list', 'build', 'render', 'project', 'lab']) {
+    await page.click(`.tab[data-tab="${t}"]`);
+    await page.waitForTimeout(400);
+    out.tabs[t] = await page.evaluate((t) => { const p = document.querySelector(`.pane[data-pane="${t}"]`); return { visible: !p.hidden, text: p.innerText.length, controls: p.querySelectorAll('button,input,select').length }; }, t);
+    await page.screenshot({ path: `${SH}/tab-${t}.png` });
+  }
+  // toolbar: layers view, cutaway, before, build playback, tap
+  await page.click('#tbExplode'); await page.waitForTimeout(1500); await page.screenshot({ path: `${SH}/tool-explode.png` });
+  await page.click('#tbExplode'); await page.click('#tbCut'); await page.waitForTimeout(1500); await page.screenshot({ path: `${SH}/tool-cutaway.png` });
+  await page.click('#tbCut'); await page.click('#tbBefore'); await page.waitForTimeout(1000); await page.screenshot({ path: `${SH}/tool-before.png` });
+  await page.click('#tbBefore');
+  out.build = await page.evaluate(async () => { const s = window.roofStudio; s.seek(0.4); await new Promise((r) => setTimeout(r, 300)); const st = s.state; s.seek(1); return { t: st.t, duration: st.duration, layers: st.layers.length }; });
+  // product change, layer option, takeoff present
+  out.product = await page.evaluate(async () => { const before = window.roofStudio.state.product; await window.roofStudio.setProduct('arch-charcoal'); return { before, after: window.roofStudio.state.product }; });
+  out.takeoffRows = await page.evaluate(() => document.querySelectorAll('#takeoff tr').length);
+  // snapshot (small), GLB export button state
+  out.snapshot = await page.evaluate(async () => { const u = await window.roofStudio.snapshot(640, 360); document.getElementById('dlgSnap').close(); return !!u; });
+  out.glbButtonDisabled = await page.evaluate(() => document.getElementById('btnGlb').disabled);
+  // switch to a preset and back to the measured house
+  await page.click('.tab[data-tab="project"]');
+  await page.selectOption('#pHouse', 'ranch-hip'); await page.waitForTimeout(1500);
+  out.preset = await page.evaluate(() => window.roofStudio.state.measure.squares);
+  await page.selectOption('#pHouse', `m:${HOUSE}`); await page.waitForTimeout(3000);
+  out.measured = await page.evaluate(() => window.roofStudio.state.measure.squares);
+  out.errors = errors(logs); out.logs = logs.slice(0, 60);
+  save('tabs', out); console.log('tabs', JSON.stringify({ readyMs, errors: out.errors, snap: out.snapshot, preset: out.preset, measured: out.measured }));
+  await browser.close();
+}
+
+async function lab(path = '', name = 'lab') {
+  const { browser, page, logs, readyMs } = await open({ url: `${BASE}${path}/?measured=${HOUSE}&tab=lab`, width: 1280, height: 800 });
+  page.setDefaultTimeout(300000);
+  const res = { readyMs };
+  for (const k of ['mvTest', 'compareTest', 'tilesTest', 'splatTest']) {
+    const t0 = Date.now();
+    res[k] = await page.evaluate(async (k) => { try { return await window.roofStudio.lab.tests[k](); } catch (e) { return { error: e.message }; } }, k);
+    res[k + 'WallMs'] = Date.now() - t0;
+    const sec = { mvTest: 'lab-modelViewer', compareTest: 'lab-webgpu', tilesTest: 'lab-tiles', splatTest: 'lab-splat' }[k];
+    await page.evaluate((id) => document.getElementById(id).scrollIntoView(), sec);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${SH}/${name}-${k}.png`, timeout: 240000 });
+    if (k === 'compareTest') await page.evaluate(() => window.roofStudio.lab.tests.compareToggle(false));
+    console.log(name, k, 'done in', res[k + 'WallMs'], 'ms', res[k]?.error || '');
+  }
+  res.resultsJson = await page.evaluate(() => window.roofStudio.lab.results);
+  // a wide view with tiles + splats on, after the sort settles
+  await page.evaluate(() => { const { camera, controls } = window.roofStudio.three; camera.position.set(45, 38, 75); controls.target.set(0, 2, 0); controls.update(); window.roofStudio.lab.invalidate(2000); });
+  await page.waitForTimeout(25000);
+  await page.evaluate(() => window.roofStudio.lab.invalidate(800));
+  await page.waitForTimeout(6000);
+  await page.screenshot({ path: `${SH}/${name}-context.png`, timeout: 240000 });
+  res.errors = errors(logs); res.logs = logs.filter((l) => !/Merged metalnessMap/.test(l)).slice(0, 80);
+  save(name, res); console.log(name, 'errors', JSON.stringify(res.errors));
+  await browser.close();
+}
+
+async function phone(scheme) {
+  const { browser, page, logs } = await open({ url: `${BASE}/wasm/?measured=${HOUSE}&tab=lab`, width: 390, height: 844, mobile: true, scheme });
+  page.setDefaultTimeout(300000);
+  await page.screenshot({ path: `${SH}/phone-${scheme}-lab.png` });
+  const tabs = await page.evaluate(() => [...document.querySelectorAll('.tab')].map((t) => ({ t: t.textContent, w: t.getBoundingClientRect().width, clipped: t.scrollWidth > t.clientWidth })));
+  const hscroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  // the studio's phone drawer: tap the handle to hide, tap again to show
+  let drawer = null;
+  if (await page.$('#sheetHandle')) {
+    await page.click('#sheetHandle'); await page.waitForTimeout(500);
+    const hidden = await page.evaluate(() => document.getElementById('panel').classList.contains('collapsed'));
+    await page.screenshot({ path: `${SH}/phone-${scheme}-drawer-hidden.png` });
+    await page.click('#sheetHandle'); await page.waitForTimeout(500);
+    const shown = await page.evaluate(() => !document.getElementById('panel').classList.contains('collapsed'));
+    drawer = { hidden, shown };
+  }
+  await page.evaluate(async () => { await window.roofStudio.lab.tests.tilesToggle(true); document.getElementById('tlOn').checked = true; await window.roofStudio.lab.tests.splatToggle(true); document.getElementById('spOn').checked = true; });
+  await page.evaluate(() => { const { camera, controls } = window.roofStudio.three; camera.position.set(40, 45, 70); controls.target.set(0, 2, 0); controls.update(); window.roofStudio.lab.invalidate(2000); });
+  await page.waitForTimeout(25000);
+  await page.evaluate(() => window.roofStudio.lab.invalidate(800));
+  await page.waitForTimeout(5000);
+  await page.screenshot({ path: `${SH}/phone-${scheme}-context.png`, timeout: 240000 });
+  await page.evaluate(() => document.getElementById('lab-tiles').scrollIntoView());
+  await page.screenshot({ path: `${SH}/phone-${scheme}-tiles.png`, timeout: 240000 });
+  await page.click('.tab[data-tab="materials"]'); await page.waitForTimeout(500);
+  await page.screenshot({ path: `${SH}/phone-${scheme}-materials.png`, timeout: 240000 });
+  const out = { tabs, hscroll, drawer, errors: errors(logs) };
+  save(`phone-${scheme}`, out); console.log('phone', scheme, JSON.stringify(out));
+  await browser.close();
+}
+
+async function dark() {
+  const { browser, page, logs } = await open({ url: `${BASE}/?measured=${HOUSE}&tab=lab`, scheme: 'dark' });
+  page.setDefaultTimeout(300000);
+  await page.evaluate(async () => { document.getElementById('tlOn').checked = true; await window.roofStudio.lab.tests.tilesToggle(true); });
+  await page.waitForTimeout(4000);
+  await page.screenshot({ path: `${SH}/desktop-dark-lab.png` });
+  await page.evaluate(() => { document.querySelectorAll('#labPane details').forEach((d) => { d.open = true; }); document.getElementById('lab-tiles').scrollIntoView(); });
+  await page.screenshot({ path: `${SH}/desktop-dark-findings.png` });
+  save('dark', { errors: errors(logs) }); console.log('dark', JSON.stringify(errors(logs)));
+  await browser.close();
+}
+
+async function webgpu() {
+  const { browser, page, logs } = await open({ url: `${BASE}/?measured=${HOUSE}&tab=lab&quality=standard`, width: 1100, height: 700, webgpu: true });
+  page.setDefaultTimeout(300000);
+  const r = await page.evaluate(async () => { try { return await window.roofStudio.lab.tests.compareTest(); } catch (e) { return { error: e.message, partial: window.roofStudio.lab.results.webgpu }; } });
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => document.getElementById('lab-webgpu').scrollIntoView());
+  await page.screenshot({ path: `${SH}/webgpu-swiftshader.png`, timeout: 240000 });
+  save('webgpu-swiftshader', { r, errors: errors(logs), logs: logs.slice(0, 40) }); console.log('webgpu', JSON.stringify(r).slice(0, 600));
+  await browser.close();
+}
+
+
+// Supplier directory (default) and the Home Depot products and prices: region switch, city dropdown, radius, centre, filters, map.
+async function suppliers() {
+  const res = { steps: {} };
+  const shot = (page, n) => page.screenshot({ path: `${SH}/sup-${n}.png` });
+  const view = (page) => page.evaluate(() => { const v = window.roofStudio.directory().view(); return { n: v.list.length, outside: v.outside.length, names: v.list.slice(0, 4).map((s) => s.name), cards: document.querySelectorAll('#supDir .dir-card').length }; });
+  const { browser, page, logs } = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 1280, height: 900 });
+  page.setDefaultTimeout(120000);
+  await page.waitForSelector('#supDir .dir-card');
+  res.region = await page.evaluate(() => window.roofStudio.region());
+  res.steps.radius30 = await view(page); await shot(page, 'desktop-radius30');
+  await page.click('#supDir .sf-seg button:has-text("50 mi")'); res.steps.radius50 = await view(page);
+  await page.click('#supDir .sf-seg button:has-text("100 mi")'); res.steps.radius100 = await view(page); await shot(page, 'desktop-radius100');
+  await page.selectOption('#dirCentre', 'missoula'); res.steps.cityCentre100 = await view(page);
+  await page.selectOption('#dirCentre', 'office');
+  await page.click('#supDir .dir-filters summary'); // filters and sort sit in a closed details
+  await page.click('#supDir .sf-seg button:has-text("Total only")'); res.steps.totalOnly100 = await view(page); await shot(page, 'desktop-total-only');
+  res.ownerOverrides = await page.evaluate(() => ({ notes: [...document.querySelectorAll('#supDir .dir-own')].map((e) => e.innerText), lowConfidence: [...document.querySelectorAll('#supDir .dir-low')].map((e) => e.innerText.slice(0, 60)) }));
+  await page.click('#supDir .sf-seg button:has-text("Total + semi")');
+  await page.click('#supDir .sf-seg button:has-text("By city")');
+  await page.selectOption('#dirCity', 'Missoula'); res.steps.cityMissoula = await view(page); await shot(page, 'desktop-city-missoula');
+  const opts = await page.evaluate(() => [...document.querySelectorAll('#dirCity option')].map((o) => o.textContent));
+  res.cityOptions = opts; res.unincorporatedInDropdown = opts.filter((o) => /unincorporated/.test(o)).length;
+  await page.selectOption('#dirCity', 'Lolo'); res.steps.cityLolo = await view(page);
+  await page.selectOption('#dirCity', 'Helena'); res.steps.cityHelena = await view(page);
+  await page.click('#supDir .sf-seg button:has-text("Within a radius")');
+  await page.click('#supDir .sf-seg button:has-text("30 mi")');
+  // satellite map (MapLibre over the packed USGS tiles); the dot map is the fallback
+  await page.waitForSelector('#dirSat .maplibregl-canvas'); await page.waitForTimeout(6000);
+  res.sat = await page.evaluate(() => { const st = window.roofStudio.directory().satStats(); return { ...st, workerBlob: performance.getEntriesByType('resource').filter((r) => /blob:/.test(r.name)).length, canvas: !!document.querySelector('#dirSat canvas'), credit: document.querySelector('#dirSat .maplibregl-ctrl-attrib')?.innerText }; });
+  await shot(page, 'desktop-sat30');
+  await page.click('#supDir .sf-seg button:has-text("100 mi")'); await page.waitForTimeout(5000); await shot(page, 'desktop-sat100');
+  await page.click('#supDir .sf-seg button:has-text("30 mi")'); await page.waitForTimeout(3000);
+  res.pinsVisible = await page.evaluate(() => [...document.querySelectorAll('#dirSat .dir-pin')].filter((p) => p.style.display !== 'none').length);
+  await page.evaluate(() => document.querySelector('#dirSat .dir-pin.total:not([style*="none"])').click()); await page.waitForSelector('.maplibregl-popup');
+  res.popup = await page.evaluate(() => document.querySelector('.maplibregl-popup')?.innerText);
+  await shot(page, 'desktop-sat-popup');
+  await page.click('.maplibregl-popup .btn'); await page.waitForTimeout(800);
+  res.cardFlash = await page.evaluate(() => !!document.querySelector('#supDir .dir-card.flash'));
+  res.unverified = await page.evaluate(() => document.querySelector('#dirUnver summary')?.innerText);
+  await page.evaluate(() => { document.querySelector('#dirUnver').open = true; document.querySelector('#dirUnver').scrollIntoView(); }); await shot(page, 'desktop-unverified');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#supDir .sf-seg button:has-text("Dots")'); await page.waitForSelector('#supDir .dir-svg');
+  res.mapDots = await page.evaluate(() => document.querySelectorAll('#supDir .dir-dot').length); await shot(page, 'desktop-map');
+  await page.click('#supDir .sf-seg button:has-text("Satellite")'); await page.waitForSelector('#dirSat .maplibregl-canvas');
+  // typed point (a Missoula job address as lat, lon)
+  await page.click('#supDir .dir-point summary'); await page.fill('#dirPoint', '46.80, -114.10'); await page.click('#supDir .dir-point button:has-text("Use this point")');
+  res.steps.typedPoint = await view(page);
+  res.typedEstimated = await page.evaluate(() => document.querySelector('#supDir .dir-dist')?.innerText);
+  await page.selectOption('#dirCentre', 'office');
+  // a card: delivery placeholder is labelled, phone link, logo
+  res.card = await page.evaluate(() => { const c = document.querySelector('#supDir .dir-card'); return { del: c.querySelector('.dir-del')?.innerText, tel: c.querySelector('a[href^="tel:"]')?.getAttribute('href'), logo: !!c.querySelector('.dir-logo img'), imgOk: c.querySelector('.dir-logo img')?.complete && c.querySelector('.dir-logo img').naturalWidth > 0 }; });
+  res.brokenLogos = await page.evaluate(() => [...document.querySelectorAll('#supDir .dir-logo img')].filter((i) => i.complete && i.naturalWidth === 0).length);
+  // switch to Sioux Falls and back
+  await page.click('#region-products'); await page.waitForTimeout(300);
+  res.productsRegion = await page.evaluate(() => ({ region: window.roofStudio.region(), text: document.querySelector('#storePicker').innerText.slice(0, 200), dir: !!document.querySelector('#supDir .dir-card') }));
+  await shot(page, 'desktop-products');
+  res.hdProducts = await page.evaluate(async () => { window.roofStudio.materialsNav({ level: 2, supplier: 'homedepot-3102' }); await new Promise((r) => setTimeout(r, 200)); return document.querySelector('#matBody').innerText.slice(0, 120); });
+  await page.evaluate(() => window.roofStudio.materialsNav({ level: 1 }));
+  await page.click('#region-missoula'); await page.waitForSelector('#supDir .dir-card');
+  res.backToMissoula = await page.evaluate(() => window.roofStudio.region());
+  res.tabsStillWork = await page.evaluate(() => { document.querySelector('.tab[data-tab="list"]').click(); return !document.querySelector('.pane[data-pane="list"]').hidden; });
+  res.errors = errors(logs); res.logs = logs.slice(0, 40);
+  save('suppliers-desktop', res); console.log('suppliers desktop', JSON.stringify({ steps: res.steps, errors: res.errors }).slice(0, 900));
+  await browser.close();
+  for (const scheme of ['light', 'dark']) {
+    const p = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 390, height: 844, mobile: true, scheme });
+    p.page.setDefaultTimeout(120000);
+    await p.page.waitForSelector('#supDir .dir-card');
+    const o = await p.page.evaluate(() => ({ hscroll: document.documentElement.scrollWidth > window.innerWidth, panelScroll: (() => { const e = document.querySelector('#supDir'); return e.scrollWidth > e.clientWidth; })(), cards: document.querySelectorAll('#supDir .dir-card').length }));
+    await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}.png` });
+    await p.page.evaluate(() => document.querySelector('#supDir .dir-card').scrollIntoView({ block: 'start' })); await p.page.waitForTimeout(300);
+    await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}-card.png` });
+    await p.page.waitForSelector('#dirSat .maplibregl-canvas'); await p.page.waitForTimeout(6000);
+    await p.page.evaluate(() => document.querySelector('#dirSat').scrollIntoView({ block: 'center' }));
+    o.pins = await p.page.evaluate(() => document.querySelectorAll('#dirSat .dir-pin').length);
+    await p.page.screenshot({ path: `${SH}/sup-phone-${scheme}-map.png` });
+    o.errors = errors(p.logs); save(`suppliers-phone-${scheme}`, o); console.log('suppliers phone', scheme, JSON.stringify(o));
+    await p.browser.close();
+  }
+}
+
+// Missoula shelf prices on the supplier cards: panel, $/sq math, badges for non-public suppliers, estimate, no external requests.
+async function prices() {
+  const res = { steps: {} };
+  const shot = (page, n) => page.screenshot({ path: `${SH}/px-${n}.png` });
+  const cardSel = (slug) => `#supDir .dir-card[data-slug="${slug}"]`;
+  const { browser, page, logs } = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 1280, height: 900 });
+  page.setDefaultTimeout(120000);
+  const ext = [];
+  page.on('request', (r) => { try { const u = new URL(r.url()); if (/^https?:$/.test(u.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(u.hostname)) ext.push(r.url()); } catch (_) { /* data: or blob: */ } });
+  await page.waitForSelector('#supDir .dir-card');
+  await page.click('#supDir .sf-seg button:has-text("100 mi")');
+  await page.waitForTimeout(500);
+  // 1. no card is blank: each has a price panel (public) or a one-line badge
+  res.cards = await page.evaluate(() => [...document.querySelectorAll('#supDir .dir-card')].map((c) => ({ slug: c.dataset.slug, panel: !!c.querySelector('.dir-price'), badge: c.querySelector('.dir-nopx .px-badge')?.innerText || null, pricing: c.querySelector('.dir-nopx')?.dataset.pricing || (c.querySelector('.dir-price') ? 'public' : null) })));
+  res.blank = res.cards.filter((c) => !c.panel && !c.badge).map((c) => c.slug);
+  res.badgeTexts = [...new Set(res.cards.filter((c) => c.badge).map((c) => c.pricing + ': ' + c.badge))];
+  res.byPricing = res.cards.reduce((o, c) => { o[c.pricing] = (o[c.pricing] || 0) + 1; return o; }, {});
+  // 2. a Home Depot card: panel text, labels, rows, $/sq recomputed from the numbers on screen
+  const hd = cardSel('home-depot-missoula');
+  await page.evaluate((sel) => { const c = document.querySelector(sel); c.scrollIntoView({ block: 'start' }); c.querySelector('details.dir-price').open = true; }, hd);
+  await page.waitForTimeout(300);
+  res.hd = await page.evaluate((sel) => {
+    const c = document.querySelector(sel); const d = c.querySelector('details.dir-price');
+    const num = (t) => Number(String(t).replace(/[^0-9.]/g, ''));
+    const rows = [...d.querySelectorAll('tr.px-r')].map((r) => ({ line: r.dataset.line, role: r.dataset.role, price: r.querySelector('.px-price b')?.innerText, norm: r.querySelector('.px-norm b')?.innerText, cov: r.querySelector('.px-norm .dir-dim')?.innerText, bulk: r.querySelector('.px-bulk')?.innerText || null, stock: r.querySelector('.px-stock')?.innerText, fetched: r.querySelector('.px-fa')?.innerText, ub: !!r.querySelector('.px-ub'), href: r.querySelector('a')?.href }));
+    const bad = rows.filter((r) => /\/sq$/.test(r.norm || '') && r.cov && Math.abs(num(r.norm) - Math.round((num(r.price) / num(r.cov)) * 10000) / 100) > 0.011).map((r) => r.line + ' ' + r.price + ' ' + r.norm + ' ' + r.cov);
+    return { summary: d.querySelector('summary').innerText, label: d.querySelector('.px-label').innerText, notes: [...d.querySelectorAll('.px-note')].map((n) => n.innerText), lines: [...d.querySelectorAll('tbody.px-line')].length, rows: rows.length, mathBad: bad, ubRows: rows.filter((r) => r.ub).map((r) => r.line), iceWater: rows.filter((r) => r.line === 'iceWater'), shingles: rows.filter((r) => r.line === 'architecturalShingle'), allHaveFetched: rows.every((r) => /\d{4}$/.test(r.fetched || '')), allLinksStore: rows.every((r) => /^https:\/\/www\.homedepot\.com\//.test(r.href || '')) };
+  }, hd);
+  await shot(page, 'desktop-hd-table');
+  await page.evaluate((sel) => document.querySelector(sel + ' tbody[data-line="iceWater"]').scrollIntoView({ block: 'center' }), hd); await shot(page, 'desktop-hd-icewater');
+  // 3. basket estimate: studio squares are the default; type 25 squares, 10% waste, 300 sq ft ice and water
+  res.studioSquares = await page.evaluate(() => window.roofStudio.state.measure.squares);
+  await page.evaluate((sel) => { const e = document.querySelector(sel + ' details.px-est'); e.open = true; e.scrollIntoView({ block: 'center' }); }, hd);
+  await page.waitForTimeout(400);
+  res.estDefault = await page.evaluate((sel) => ({ squares: document.querySelector(sel + ' input[data-k="squares"]').value, waste: document.querySelector(sel + ' input[data-k="waste"]').value, text: document.querySelector(sel + ' .px-eout').innerText.slice(0, 400) }), hd);
+  await page.fill(hd + ' input[data-k="squares"]', '25'); await page.fill(hd + ' input[data-k="ice"]', '300'); await page.fill(hd + ' input[data-k="waste"]', '10'); await page.selectOption(hd + ' select[data-k="mode"]', 'cheapest'); await page.waitForTimeout(200);
+  res.est = await page.evaluate((sel) => ({ total: document.querySelector(sel + ' .px-etotal').innerText, rows: [...document.querySelectorAll(sel + ' .px-etable tbody tr[data-line]')].map((r) => r.innerText.replace(/\s+/g, ' ')), text: document.querySelector(sel + ' .px-est').innerText, waste: document.querySelector(sel + ' input[data-k="waste"]').value }), hd);
+  await shot(page, 'desktop-hd-estimate');
+  await page.fill(hd + ' input[data-k="waste"]', '0'); await page.waitForTimeout(150);
+  res.estWaste0 = await page.evaluate((sel) => document.querySelector(sel + ' .px-etotal').innerText, hd);
+  await page.fill(hd + ' input[data-k="waste"]', '10');
+  // 4. Murdoch's (online price, three lines) and the three kinds of badge
+  const mu = cardSel('murdochs-missoula');
+  await page.evaluate((sel) => { const c = document.querySelector(sel); c.scrollIntoView({ block: 'start' }); c.querySelector('details.dir-price').open = true; }, mu); await page.waitForTimeout(200);
+  res.murdochs = await page.evaluate((sel) => { const d = document.querySelector(sel + ' details.dir-price'); return { summary: d.querySelector('summary').innerText, lines: [...d.querySelectorAll('tbody.px-line')].map((t) => t.dataset.line), label: d.querySelector('.px-label').innerText, noEstimate: !d.querySelector('.px-est') }; }, mu);
+  await shot(page, 'desktop-murdochs');
+  res.badges = await page.evaluate(() => Object.fromEntries(['abc-supply-missoula', 'lowes-missoula', 'tractor-supply-lolo', 'power-townsend-helena', 'epic-steel'].map((s) => { const n = document.querySelector(`#supDir .dir-card[data-slug="${s}"] .dir-nopx`); return [s, n ? n.innerText.replace(/\s+/g, ' ') : null]; })));
+  await page.evaluate(() => document.querySelector('#supDir .dir-card[data-slug="abc-supply-missoula"]').scrollIntoView({ block: 'center' })); await shot(page, 'desktop-badge-private');
+  await page.evaluate(() => document.querySelector('#supDir .dir-card[data-slug="lowes-missoula"]').scrollIntoView({ block: 'center' })); await shot(page, 'desktop-badge-blocked');
+  // 5. Helena and Kalispell stores have their own panels and dates
+  res.otherStores = await page.evaluate(() => Object.fromEntries(['hd-helena', 'hd-kalispell'].map((s) => { const d = document.querySelector(`#supDir .dir-card[data-slug="${s}"] details.dir-price`); return [s, d ? d.querySelector('summary').innerText : null]; })));
+  // 6. nothing went to another site while all this ran, and no store page was fetched
+  res.externalRequests = ext;
+  res.storeHostsInResources = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => { try { return new URL(r.name).hostname; } catch (_) { return ''; } }).filter((h) => /homedepot|murdochs|lowes|tractorsupply|doitbest/.test(h)));
+  res.hscroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  res.errors = errors(logs); res.logs = logs.slice(0, 30);
+  save('prices-desktop', res);
+  console.log('prices desktop', JSON.stringify({ blank: res.blank, byPricing: res.byPricing, hdRows: res.hd.rows, mathBad: res.hd.mathBad, estTotal: res.est.total, ext: res.externalRequests.length, errors: res.errors }));
+  await browser.close();
+  for (const scheme of ['light', 'dark']) {
+    const p = await open({ url: `${BASE}/?measured=${HOUSE}&tab=materials`, width: 390, height: 844, mobile: true, scheme });
+    p.page.setDefaultTimeout(120000);
+    await p.page.waitForSelector('#supDir .dir-card');
+    await p.page.click('#supDir .sf-seg button:has-text("100 mi")'); await p.page.waitForTimeout(400);
+    await p.page.evaluate((sel) => { const c = document.querySelector(sel); c.scrollIntoView({ block: 'start' }); c.querySelector('details.dir-price').open = true; }, hd);
+    await p.page.waitForTimeout(300);
+    const o = { hscroll: await p.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), panelOverflow: await p.page.evaluate((sel) => { const e = document.querySelector(sel + ' .px-scroll'); return e.scrollWidth > e.clientWidth + 1; }, hd) };
+    await p.page.screenshot({ path: `${SH}/px-phone-${scheme}-table.png` });
+    await p.page.evaluate((sel) => { const e = document.querySelector(sel + ' details.px-est'); e.open = true; e.scrollIntoView({ block: 'start' }); }, hd);
+    await p.page.fill(hd + ' input[data-k="squares"]', '25'); await p.page.waitForTimeout(200);
+    o.estTotal = await p.page.evaluate((sel) => document.querySelector(sel + ' .px-etotal')?.innerText, hd);
+    o.hscrollAfter = await p.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await p.page.screenshot({ path: `${SH}/px-phone-${scheme}-estimate.png` });
+    await p.page.evaluate(() => document.querySelector('#supDir .dir-card[data-slug="abc-supply-missoula"]').scrollIntoView({ block: 'center' }));
+    await p.page.screenshot({ path: `${SH}/px-phone-${scheme}-badge.png` });
+    o.errors = errors(p.logs); save(`prices-phone-${scheme}`, o); console.log('prices phone', scheme, JSON.stringify(o));
+    await p.browser.close();
+  }
+}
+
+// The priced List tab (Home Depot Missoula, Helena, Kalispell): store picker, header, substitutes, bulk tier, no-price lines, nails hints,
+// agreement with the supplier card basket estimate, no Sioux Falls price, screenshots (desktop and phone, light and dark).
+async function list() {
+  const res = { steps: {} };
+  const money = (t) => Number(String(t).replace(/[^0-9.]/g, ''));
+  const open1 = async (scheme, width, height, mobile) => {
+    const o = await open({ url: `${BASE}/?measured=${HOUSE}&tab=list`, width, height, scheme, mobile });
+    o.page.setDefaultTimeout(120000);
+    o.reqs = []; o.page.on('request', (r) => o.reqs.push(r.url()));
+    await o.page.waitForSelector('#sfListBody .sf-card');
+    return o;
+  };
+  const { browser, page, logs, reqs } = await open1('light', 1280, 900, false);
+  const read = () => page.evaluate(() => {
+    const q = window.roofStudio.quote();
+    return { header: document.querySelector('#sfLHead .sf-hd')?.innerText, age: document.querySelector('#sfLHead .hint')?.innerText, text: document.querySelector('#quotePane').innerText,
+      stores: q.stores.map((s) => s.id), shown: q.shownStore, totals: Object.fromEntries(q.stores.map((s) => [s.id, q.totals[s.id].text])),
+      lines: q.lines.map((l) => { const c = l.cells[q.shownStore]; return { slot: l.slot, status: c.status, product: c.name, qty: c.qty, unit: c.unit, unitPrice: c.unitPrice, total: c.lineTotal, substitute: !!c.substitute, bulk: c.bulkApplied, fetched: c.fetched, why: c.why }; }) };
+  });
+  res.picker = await page.evaluate(() => [...document.querySelectorAll('#sfLCtl .sf-roofsw button')].map((b) => b.innerText));
+  res.missoula = await read();
+  await page.screenshot({ path: `${SH}/list-desktop-light.png` });
+  await page.evaluate(() => document.querySelector('#sfListBody .sf-card').scrollIntoView());
+  // 1. every store: header names the store, every product line priced from that store, counts of exact / substitute / no price
+  res.byStore = {};
+  for (const [id, label] of [['homedepot-3102', 'Missoula'], ['homedepot-3106', 'Helena'], ['homedepot-3105', 'Kalispell']]) {
+    await page.click(`#sfLCtl .sf-roofsw button:has-text("${label}")`); await page.waitForTimeout(400);
+    const r = await read();
+    const prod = r.lines.filter((l) => !['nails', 'deckRepair'].includes(l.slot));
+    res.byStore[id] = { header: r.header, shown: r.shown, stores: r.stores, exact: prod.filter((l) => l.status === 'priced' && !l.substitute).length, substitute: prod.filter((l) => l.substitute).length,
+      noPrice: prod.filter((l) => l.status !== 'priced').length, lines: prod.map((l) => `${l.slot}:${l.status}${l.substitute ? ':sub' : ''}${l.bulk ? ':bulk' : ''}`), fetched: prod.every((l) => /^2026-12-0[89]$/.test(l.fetched || '')), total: r.totals[id], menards: /Menards|#4301/.test(r.text) };
+  }
+  await page.click('#sfLCtl .sf-roofsw button:has-text("Missoula")'); await page.waitForTimeout(300);
+  // 2. a Browse Only shingle: the line says no online price and stays out of the total
+  const hdzId = await page.evaluate(() => window.roofStudio.suppliers().then((c) => c.products.find((p) => p.store === 'homedepot-3102' && /Timberline HDZ Charcoal/.test(p.name))?.id));
+  await page.evaluate(async (id) => { await window.roofStudio.pickStore('covering', id); }, hdzId); await page.waitForTimeout(500);
+  res.hdz = await read();
+  res.hdzCard = await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Shingles / panels"]').innerText);
+  await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Shingles / panels"]').scrollIntoView({ block: 'start' })); await page.screenshot({ path: `${SH}/list-desktop-noprice.png` });
+  res.twinFollows = await page.evaluate(async () => { const q = window.roofStudio.project(); return Object.fromEntries(['homedepot-3102', 'homedepot-3106', 'homedepot-3105'].map((s) => [s, q.selections.covering[s]?.productId])); });
+  // 2b. brand follow (owner rule): HDZ is GAF, so hip and ridge cap and starter became GAF at every store; picking the
+  // Owens Corning default back brings Owens Corning ones back
+  const brandsNow = () => page.evaluate(async () => {
+    const c = await window.roofStudio.suppliers(); const q = window.roofStudio.project();
+    const b = (id) => c.products.find((p) => p.id === id)?.brand || null;
+    return Object.fromEntries(['homedepot-3102', 'homedepot-3106', 'homedepot-3105'].map((s) => [s, ['covering', 'ridgeCap', 'starter'].map((k) => b(q.selections[k][s]?.productId))]));
+  });
+  res.brandFollow = { gaf: await brandsNow() };
+  res.brandFollow.toast = await page.evaluate(() => document.getElementById('toast')?.innerText || '');
+  const ocId = await page.evaluate(() => window.roofStudio.suppliers().then((c) => c.products.find((p) => p.store === 'homedepot-3102' && /Oakridge Onyx Black Algae/.test(p.name))?.id));
+  await page.evaluate(async (id) => { await window.roofStudio.pickStore('covering', id); }, ocId); await page.waitForTimeout(400);
+  res.brandFollow.oc = await brandsNow();
+  res.brandFollow.ok = Object.values(res.brandFollow.gaf).every((v) => v.every((x) => /^gaf$/i.test(x || ''))) && Object.values(res.brandFollow.oc).every((v) => v.every((x) => /owens/i.test(x || '')));
+  if (!res.brandFollow.ok) logs.push(`[error] brand-follow failed: ${JSON.stringify(res.brandFollow)}`);
+  await page.evaluate(async (id) => { await window.roofStudio.pickStore('covering', id); }, hdzId); await page.waitForTimeout(300); // back to HDZ for the steps below
+  // 3. nails: the two reference prices, Murdoch's labelled online price; using one fills the typed amount
+  await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Fasteners"]').scrollIntoView({ block: 'center' }));
+  res.nails = await page.evaluate(() => [...document.querySelectorAll('#sfListBody .sf-nailrow')].map((n) => n.innerText));
+  await page.click('#sfListBody .sf-nailrow[data-store="murdochs-online"] button'); await page.waitForTimeout(300);
+  res.nailsUsed = await page.evaluate(() => { const q = window.roofStudio.quote(); const l = q.lines.find((x) => x.slot === 'nails'); const c = l.cells[q.shownStore]; return { status: c.status, total: c.lineTotal, text: c.totalText }; });
+  await page.screenshot({ path: `${SH}/list-desktop-nails.png` });
+  // 4. no Sioux Falls: no request for its catalog, nothing from the store sites, the list text names none of it
+  res.requests = await page.evaluate(() => { const n = performance.getEntriesByType('resource').map((r) => r.name); return { siouxCatalog: n.filter((u) => /sioux-falls/.test(u)).length, missoulaCatalog: n.filter((u) => /missoula-products\.json/.test(u)).length, storeSites: n.filter((u) => { try { return /homedepot\.com|murdochs\.com/.test(new URL(u).hostname); } catch (_) { return false; } }).length }; });
+  res.noSioux = await page.evaluate(() => ({ list: !/Menards|#4301|menards/.test(document.querySelector('#quotePane').innerText), materials: !/Menards|menards-3064/.test(document.querySelector('.pane[data-pane="materials"]').innerText) }));
+  res.errors = errors(logs);
+  await browser.close();
+  // 5. agreement: a fresh page, the supplier card estimate (the List's choices, the studio roof and the List's waste) vs the List lines
+  const a = await open1('light', 1280, 900, false);
+  await a.page.click('#sfLCtl .sf-roofsw button:has-text("Missoula")');
+  const listLines = await a.page.evaluate(() => { const q = window.roofStudio.quote(); const c = (s) => q.lines.find((l) => l.slot === s)?.cells[q.shownStore]; return { covering: c('covering').lineTotal, underlayment: c('underlayment').lineTotal, iceWater: c('iceWater').lineTotal }; });
+  await a.page.click('.tab[data-tab="materials"]'); await a.page.waitForSelector('#supDir .dir-card');
+  await a.page.click('#supDir .sf-seg button:has-text("100 mi")'); await a.page.waitForTimeout(300);
+  const sel = '#supDir .dir-card[data-slug="home-depot-missoula"]';
+  await a.page.evaluate((s) => { const c = document.querySelector(s); c.querySelector('details.dir-price').open = true; const e = c.querySelector('details.px-est'); e.open = true; e.scrollIntoView({ block: 'center' }); }, sel);
+  await a.page.waitForTimeout(500);
+  res.agreement = await a.page.evaluate((s) => ({ mode: document.querySelector(s + ' select[data-k="mode"]').value, squares: document.querySelector(s + ' input[data-k="squares"]').value, waste: document.querySelector(s + ' input[data-k="waste"]').value, ice: document.querySelector(s + ' input[data-k="ice"]').value,
+    lines: Object.fromEntries([...document.querySelectorAll(s + ' .px-etable tbody tr[data-line]')].map((r) => [r.dataset.line, r.querySelector('td[data-l="Cost"]').innerText])), total: document.querySelector(s + ' .px-etotal').innerText }), sel);
+  res.agreement.list = listLines;
+  res.agreement.listSum = Math.round((listLines.covering + listLines.underlayment + listLines.iceWater) * 100) / 100;
+  res.agreement.estimateSum = money(res.agreement.total);
+  await a.page.screenshot({ path: `${SH}/list-agreement-card.png` });
+  res.agreement.errors = errors(a.logs);
+  await a.browser.close();
+  // 6. screenshots of the List tab: desktop dark, phone light and dark
+  for (const [scheme, w, h, mobile, name] of [['dark', 1280, 900, false, 'list-desktop-dark'], ['light', 390, 844, true, 'list-phone-light'], ['dark', 390, 844, true, 'list-phone-dark']]) {
+    const o = await open1(scheme, w, h, mobile);
+    await o.page.waitForTimeout(400);
+    const hs = await o.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await o.page.screenshot({ path: `${SH}/${name}.png` });
+    await o.page.evaluate(() => document.querySelector('#sfListBody .sf-card').scrollIntoView({ block: 'start' })); await o.page.waitForTimeout(300);
+    await o.page.screenshot({ path: `${SH}/${name}-lines.png` });
+    res.steps[name] = { hscroll: hs, errors: errors(o.logs) };
+    await o.browser.close();
+  }
+  save('list', res);
+  console.log('list', JSON.stringify({ brandFollow: res.brandFollow.ok, picker: res.picker, byStore: Object.fromEntries(Object.entries(res.byStore).map(([k, v]) => [k, [v.exact, v.substitute, v.noPrice]])), requests: res.requests, noSioux: res.noSioux, agreement: [res.agreement.listSum, res.agreement.estimateSum], errors: res.errors, steps: res.steps }));
+}
+
+(async () => {
+  if (want('tabs')) await tabs();
+  if (want('suppliers')) await suppliers();
+  if (want('prices')) await prices();
+  if (want('list')) await list();
+  if (want('lab')) await lab('', 'lab');
+  if (want('wasm')) await lab('/wasm', 'lab-wasm');
+  if (want('phone')) { await phone('light'); await phone('dark'); }
+  if (want('dark')) await dark();
+  if (want('webgpu')) await webgpu();
+})().catch((e) => { console.error(e); process.exit(1); });

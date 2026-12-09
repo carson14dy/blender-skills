@@ -1,0 +1,363 @@
+{
+ "slug": "builders-firstsource-missoula",
+ "name": "Builders FirstSource – Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "asphalt shingles (brands not named)"
+   ],
+   "missing": [
+    "asphalt shingle brands/lines, hip/ridge caps, starter strip not named in chain catalogue (no roofing brand named anywhere on bldr.com)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Roofing catalogue: Asphalt, Metal, Ventilation (gable, soffit, ridge vent), Underlayments (felt, ice and water, synthetic), Flashing/Trim (drip caps, drip edges, roof canals, roof flashing). No brands, ridge caps, starter or nails named. 'Products vary by location'"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "felt",
+    "ice and water",
+    "synthetic underlayment"
+   ],
+   "missing": [
+    "brands not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Roofing catalogue: Asphalt, Metal, Ventilation (gable, soffit, ridge vent), Underlayments (felt, ice and water, synthetic), Flashing/Trim (drip caps, drip edges, roof canals, roof flashing). No brands, ridge caps, starter or nails named. 'Products vary by location'"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "drip edge",
+    "drip caps",
+    "roof flashing",
+    "roof canals"
+   ],
+   "missing": [
+    "step flashing, valley metal, pipe boots not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Roofing catalogue: Asphalt, Metal, Ventilation (gable, soffit, ridge vent), Underlayments (felt, ice and water, synthetic), Flashing/Trim (drip caps, drip edges, roof canals, roof flashing). No brands, ridge caps, starter or nails named. 'Products vary by location'"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "ridge vent",
+    "soffit vent",
+    "gable vent"
+   ],
+   "missing": [
+    "box vent, turbine not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Roofing catalogue: Asphalt, Metal, Ventilation (gable, soffit, ridge vent), Underlayments (felt, ice and water, synthetic), Flashing/Trim (drip caps, drip edges, roof canals, roof flashing). No brands, ridge caps, starter or nails named. 'Products vary by location'"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "adhesives, caulks, tapes and sealants (general hardware)",
+    "nails, staples, screws, collated fasteners (general hardware, not roofing-specific)"
+   ],
+   "missing": [
+    "roofing nails, coil nails, cap nails, roof cement not named; chain page says products vary by location"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/hardware-home-center-supplies",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Hardware catalogue: Fasteners (anchors, nails, rivets, staples, screws, collated fasteners), Adhesives/caulks/sealants, Safety gear (helmets, vests, goggles, dust masks). Roofing nails/cap nails/roof cement not named. 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/products/tools",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Tools catalogue: hand tools, pneumatic tools (nailers, collated fasteners), power tools. No roofing-specific tools named"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal panels and shingles (brands not named)"
+   ],
+   "missing": [
+    "trim and screws not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Roofing catalogue: Asphalt, Metal, Ventilation (gable, soffit, ridge vent), Underlayments (felt, ice and water, synthetic), Flashing/Trim (drip caps, drip edges, roof canals, roof flashing). No brands, ridge caps, starter or nails named. 'Products vary by location'"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no TPO/EPDM/mod-bit/roll roofing named in chain catalogue (roofing page only says residential or commercial)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Roofing: asphalt, metal, ventilation (gable/soffit/ridge), underlayments (felt, ice&water, synthetic), flashing/trim (drip caps, drip edge, roof canals, flashing). 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/products/roofing",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Roofing catalogue: Asphalt, Metal, Ventilation (gable, soffit, ridge vent), Underlayments (felt, ice and water, synthetic), Flashing/Trim (drip caps, drip edges, roof canals, roof flashing). No brands, ridge caps, starter or nails named. 'Products vary by location'"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Siding & Exterior Building Materials category",
+    "Windows category",
+    "gutters and accessories",
+    "soffit and fascia",
+    "exterior trim",
+    "siding"
+   ],
+   "missing": [
+    "skylights not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/exterior-building-materials",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Siding & Exterior catalogue: siding, Gutters and accessories, Soffit and fascia, exterior trim, shutters. 'Products vary by location'"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "Tools category",
+    "delivery via fleet drivers with scheduling and photo confirmation",
+    "pick-up available",
+    "safety gear (helmets, vests, goggles, dust masks)",
+    "pneumatic nailers and collated fasteners (tools category)"
+   ],
+   "missing": [
+    "delivery radius, price not published",
+    "boom/rooftop loading not stated",
+    "roofing-specific tools and fall-protection harnesses not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.bldr.com/services/delivery-pickup",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Fleet drivers, scheduling, photo confirmation; no radius, equipment or price; not all services at all locations"
+    },
+    {
+     "url": "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store page lists Roofing among its product categories and Hardware & Home Center Supplies"
+    },
+    {
+     "url": "https://www.bldr.com/products/hardware-home-center-supplies",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Hardware catalogue: Fasteners (anchors, nails, rivets, staples, screws, collated fasteners), Adhesives/caulks/sealants, Safety gear (helmets, vests, goggles, dust masks). Roofing nails/cap nails/roof cement not named. 'Products vary by location'"
+    },
+    {
+     "url": "https://www.bldr.com/products/tools",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Chain Tools catalogue: hand tools, pneumatic tools (nailers, collated fasteners), power tools. No roofing-specific tools named"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge/hip caps and starter not named in chain catalogue or store page",
+  "roofing nails/coil/cap nails not named (only generic nails/collated fasteners on the Hardware page)"
+ ],
+ "basis": {
+  "supplier-page": 3,
+  "supplier-catalogue": 4
+ },
+ "notes": "Roofing is listed at this store, but chain text says products vary by location and no brands are named. Store lists Install Services. Chain re-check 2026-12-08: bldr.com roofing, hardware, exterior and tools category pages name no roofing brand, ridge cap or roofing nail; every category page says products vary by location, so catalogue evidence is chain-level only.",
+ "sourcesTried": [
+  "https://www.bldr.com/location/missoula-mt-lumber-yard/MISSMTYD 200",
+  "https://www.bldr.com/products/roofing 200",
+  "https://www.bldr.com/services/delivery-pickup 200",
+  "https://www.bldr.com/ 200",
+  "https://www.bldr.com/products 200",
+  "https://www.bldr.com/products/hardware-home-center-supplies 200",
+  "https://www.bldr.com/products/exterior-building-materials 200",
+  "https://www.bldr.com/products/tools 200",
+  "https://www.bldr.com/resources/catalogs-literature 200",
+  "https://www.bldr.com/products/roofing/asphalt 404 (no such page)",
+  "https://www.bldr.com/sitemap.xml 200 (index only, no roofing product list)"
+ ]
+}

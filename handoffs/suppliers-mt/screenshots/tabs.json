@@ -1,0 +1,61 @@
+{
+ "readyMs": 4767,
+ "tabs": {
+  "materials": {
+   "visible": true,
+   "text": 9478,
+   "controls": 145
+  },
+  "layers": {
+   "visible": true,
+   "text": 1708,
+   "controls": 31
+  },
+  "list": {
+   "visible": true,
+   "text": 3178,
+   "controls": 26
+  },
+  "build": {
+   "visible": true,
+   "text": 664,
+   "controls": 10
+  },
+  "render": {
+   "visible": true,
+   "text": 458,
+   "controls": 9
+  },
+  "project": {
+   "visible": true,
+   "text": 1695,
+   "controls": 19
+  },
+  "lab": {
+   "visible": true,
+   "text": 3727,
+   "controls": 15
+  }
+ },
+ "build": {
+  "t": 18.64,
+  "duration": 46.6,
+  "layers": 12
+ },
+ "product": {
+  "before": "mn-1444450489132::sierra-gray",
+  "after": "arch-charcoal"
+ },
+ "takeoffRows": 13,
+ "snapshot": true,
+ "glbButtonDisabled": false,
+ "preset": 27.432455141999498,
+ "measured": 23.880009602707403,
+ "errors": [],
+ "logs": [
+  "[warning] [.WebGL-0x283c0038ee00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x283c00f6f800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x283c00f6f800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[warning] [.WebGL-0x283c00f6f800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ]
+}

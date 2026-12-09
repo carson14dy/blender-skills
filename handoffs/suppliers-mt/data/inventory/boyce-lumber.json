@@ -1,0 +1,208 @@
+{
+ "slug": "boyce-lumber",
+ "name": "Boyce Lumber & Design Center",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "composite (asphalt) roofing - logos GAF, Malarkey, Pabco"
+   ],
+   "missing": [
+    "specific shingle lines, ridge caps, starter not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024-04-01",
+     "fetched": "2026-12-08",
+     "note": "Roofing page: 'top brands', metal or composite roof; brand logos shown: GAF, Malarkey, Pabco, Metal Sales, Fabral, ASC, Edco"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no underlayment or ice & water named; looked at roofing page"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024-04-01",
+     "fetched": "2026-12-08",
+     "note": "Roofing page: 'top brands', metal or composite roof; brand logos shown: GAF, Malarkey, Pabco, Metal Sales, Fabral, ASC, Edco"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "Edco logo only; no drip edge/step flashing named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024-04-01",
+     "fetched": "2026-12-08",
+     "note": "Roofing page: 'top brands', metal or composite roof; brand logos shown: GAF, Malarkey, Pabco, Metal Sales, Fabral, ASC, Edco"
+    },
+    {
+     "url": "https://boycelumber.com/building-materials/siding-soffit/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Siding & Soffit: James Hardie, Edco, LP, Diamond Kote, Cedar Valley, Thermory, Shakertown"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "none named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024-04-01",
+     "fetched": "2026-12-08",
+     "note": "Roofing page: 'top brands', metal or composite roof; brand logos shown: GAF, Malarkey, Pabco, Metal Sales, Fabral, ASC, Edco"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "fastener brands listed (Grip Rite, Senco, Bostitch) but roofing nails, roof cement not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/hardware-fasteners/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Fasteners: GRK, Senco, Grip Rite, Big Timber, Bostitch, Kreg, Midwest, Simpson"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal roofing (page text)",
+    "Metal Sales, Fabral, ASC logos"
+   ],
+   "missing": [
+    "panel profiles, trim, screws not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024-04-01",
+     "fetched": "2026-12-08",
+     "note": "Roofing page: 'top brands', metal or composite roof; brand logos shown: GAF, Malarkey, Pabco, Metal Sales, Fabral, ASC, Edco"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "none named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": "2024-04-01",
+     "fetched": "2026-12-08",
+     "note": "Roofing page: 'top brands', metal or composite roof; brand logos shown: GAF, Malarkey, Pabco, Metal Sales, Fabral, ASC, Edco"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "siding: James Hardie, LP, Edco, Diamond Kote",
+    "soffit (category title)",
+    "windows"
+   ],
+   "missing": [
+    "gutters, skylights not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/siding-soffit/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Siding & Soffit: James Hardie, Edco, LP, Diamond Kote, Cedar Valley, Thermory, Shakertown"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "tools: DeWalt, Makita, Senco, Bostitch, Festool",
+    "drive-thru lumber yard"
+   ],
+   "missing": [
+    "no delivery text published on site",
+    "boom/rooftop loading not stated",
+    "safety gear not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://boycelumber.com/building-materials/tools/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Tools: Diablo/Freud, Festool, DeWalt, Makita, Senco, Max, Bostitch, Metabo, Stiletto"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "underlayment, ice&water, drip edge/flashing, vents, ridge caps, roofing nails all unconfirmed"
+ ],
+ "basis": {
+  "supplier-page": 4
+ },
+ "notes": "Roofing page is short and brand evidence is logo images only (2024 edit date). Web search found no dealer listing; a different business, Boyce Roofing & Construction, also exists in Missoula.",
+ "sourcesTried": [
+  "https://boycelumber.com/ 200",
+  "https://boycelumber.com/building-materials/roofing/ 200",
+  "https://boycelumber.com/building-materials/siding-soffit/ 200",
+  "https://boycelumber.com/building-materials/hardware-fasteners/ 200",
+  "https://boycelumber.com/building-materials/tools/ 200",
+  "https://boycelumber.com/about/ 200",
+  "WebSearch: no GAF/Malarkey/Pabco dealer page found"
+ ]
+}

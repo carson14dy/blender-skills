@@ -1,0 +1,403 @@
+{
+ "slug": "macon-supply-missoula",
+ "name": "MaCon Supply - Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "shingles (category)",
+    "GAF",
+    "IKO",
+    "Malarkey",
+    "Owens Corning",
+    "Decra metal shingles",
+    "SHINGLES (line card)"
+   ],
+   "missing": [
+    "lines not named",
+    "ridge caps",
+    "starter strip"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    },
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Re-read 2026-12-08. Company-wide Products page, 'Commercial Roofing' list names SHINGLES, ROOFING FASTENERS, SHEET METAL, WATERPROOFING MEMBRANES, METAL ROOFING, SINGLE-PLY ROOFING, ROOF COATINGS, ROOF DRAINS, SKYLIGHTS. No ridge cap, felt/synthetic underlayment, ice & water, drip edge, step flashing or roof vent item named. Not split by branch."
+    },
+    {
+     "url": "https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company line card (PDF linked from /line-card), Division 7: SHINGLES, ROOFING TOOLS, ROOF DRAINS, SINGLE-PLY ROOFING, WATERPROOFING MEMBRANES, FLASHING MEMBRANE, INSULATION RIGID & VENTED; Division 4: FLASHING & REGLET (masonry). No ridge caps, roofing underlayment, drip edge or roof vents named."
+    },
+    {
+     "url": "https://www.maconsupply.net/essential-building-supplies-helena-mt",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Helena blog post lists 'Roofing shingles, membranes, and accessories' generically; no named items."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [
+    "waterproofing membranes (category)",
+    "WATERPROOFING MEMBRANES (category; wall/deck waterproofing, not named as roof underlayment)"
+   ],
+   "missing": [
+    "synthetic roof underlayment",
+    "felt",
+    "ice & water shield not named (Protecto Wrap/window and door wrap and flashing membrane are wall products)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Re-read 2026-12-08. Company-wide Products page, 'Commercial Roofing' list names SHINGLES, ROOFING FASTENERS, SHEET METAL, WATERPROOFING MEMBRANES, METAL ROOFING, SINGLE-PLY ROOFING, ROOF COATINGS, ROOF DRAINS, SKYLIGHTS. No ridge cap, felt/synthetic underlayment, ice & water, drip edge, step flashing or roof vent item named. Not split by branch."
+    },
+    {
+     "url": "https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company line card (PDF linked from /line-card), Division 7: SHINGLES, ROOFING TOOLS, ROOF DRAINS, SINGLE-PLY ROOFING, WATERPROOFING MEMBRANES, FLASHING MEMBRANE, INSULATION RIGID & VENTED; Division 4: FLASHING & REGLET (masonry). No ridge caps, roofing underlayment, drip edge or roof vents named."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [
+    "sheet metal (category)",
+    "SHEET METAL (category)"
+   ],
+   "missing": [
+    "drip edge",
+    "step flashing",
+    "valley",
+    "pipe boots not named",
+    "FLASHING & REGLET on line card is masonry flashing, not roof drip edge/step flashing"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Re-read 2026-12-08. Company-wide Products page, 'Commercial Roofing' list names SHINGLES, ROOFING FASTENERS, SHEET METAL, WATERPROOFING MEMBRANES, METAL ROOFING, SINGLE-PLY ROOFING, ROOF COATINGS, ROOF DRAINS, SKYLIGHTS. No ridge cap, felt/synthetic underlayment, ice & water, drip edge, step flashing or roof vent item named. Not split by branch."
+    },
+    {
+     "url": "https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company line card (PDF linked from /line-card), Division 7: SHINGLES, ROOFING TOOLS, ROOF DRAINS, SINGLE-PLY ROOFING, WATERPROOFING MEMBRANES, FLASHING MEMBRANE, INSULATION RIGID & VENTED; Division 4: FLASHING & REGLET (masonry). No ridge caps, roofing underlayment, drip edge or roof vents named."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "all vent types",
+    "line card lists INSULATION RIGID & VENTED only (not a roof vent)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Re-read 2026-12-08. Company-wide Products page, 'Commercial Roofing' list names SHINGLES, ROOFING FASTENERS, SHEET METAL, WATERPROOFING MEMBRANES, METAL ROOFING, SINGLE-PLY ROOFING, ROOF COATINGS, ROOF DRAINS, SKYLIGHTS. No ridge cap, felt/synthetic underlayment, ice & water, drip edge, step flashing or roof vent item named. Not split by branch."
+    },
+    {
+     "url": "https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company line card (PDF linked from /line-card), Division 7: SHINGLES, ROOFING TOOLS, ROOF DRAINS, SINGLE-PLY ROOFING, WATERPROOFING MEMBRANES, FLASHING MEMBRANE, INSULATION RIGID & VENTED; Division 4: FLASHING & REGLET (masonry). No ridge caps, roofing underlayment, drip edge or roof vents named."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "roofing fasteners",
+    "OMG Fasteners",
+    "Geocel",
+    "Tremco",
+    "Titebond sealants"
+   ],
+   "missing": [
+    "roof cement",
+    "specific nails"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    },
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Re-read 2026-12-08. Company-wide Products page, 'Commercial Roofing' list names SHINGLES, ROOFING FASTENERS, SHEET METAL, WATERPROOFING MEMBRANES, METAL ROOFING, SINGLE-PLY ROOFING, ROOF COATINGS, ROOF DRAINS, SKYLIGHTS. No ridge cap, felt/synthetic underlayment, ice & water, drip edge, step flashing or roof vent item named. Not split by branch."
+    },
+    {
+     "url": "https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company line card (PDF linked from /line-card), Division 7: SHINGLES, ROOFING TOOLS, ROOF DRAINS, SINGLE-PLY ROOFING, WATERPROOFING MEMBRANES, FLASHING MEMBRANE, INSULATION RIGID & VENTED; Division 4: FLASHING & REGLET (masonry). No ridge caps, roofing underlayment, drip edge or roof vents named."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "metal roofing (category)",
+    "Fabral",
+    "Decra"
+   ],
+   "missing": [
+    "trim/screws not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "EPDM",
+    "Evalon PVC",
+    "single-ply",
+    "Hypalon",
+    "roof coatings",
+    "Mule-Hide",
+    "Gen Flex"
+   ],
+   "missing": [
+    "TPO",
+    "mod-bit",
+    "roll roofing not named"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    },
+    {
+     "url": "https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company line card (PDF linked from /line-card), Division 7: SHINGLES, ROOFING TOOLS, ROOF DRAINS, SINGLE-PLY ROOFING, WATERPROOFING MEMBRANES, FLASHING MEMBRANE, INSULATION RIGID & VENTED; Division 4: FLASHING & REGLET (masonry). No ridge caps, roofing underlayment, drip edge or roof vents named."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "skylights",
+    "Skylites",
+    "Skyline"
+   ],
+   "missing": [
+    "gutters",
+    "siding",
+    "soffit/fascia"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://www.maconsupply.net/manufacturers",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Manufacturer list includes GAF Materials, IKO, Malarkey, Owens-Corning, Mule-Hide Roofing, Decra Metal Shingles, Fabral Metal, Flex Roofing, Gaco Western, Gen Flex, Henry, OMG Fasteners, Skylites, Geocel, Tremco, Titebond."
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "safety harnesses (roofing category)",
+    "pickup and delivery (no radius)",
+    "snow tarps",
+    "ROOFING TOOLS (line card)"
+   ],
+   "missing": [
+    "boom truck"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.maconsupply.net/snow-tarps-missoula-mt",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "'Concrete and roofing supplies across Montana ... pickup or delivery'; snow tarps."
+    },
+    {
+     "url": "https://www.maconsupply.net/products",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company-wide Products page, 'Commercial Roofing': EPDM, Evalon PVC, Hypalon, metal roofing, polyiso, roof coatings, roof drains, roofing fasteners, safety harnesses, sheet metal, shingles, single-ply, skylights, waterproofing membranes. Not split by branch."
+    },
+    {
+     "url": "https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Company line card (PDF linked from /line-card), Division 7: SHINGLES, ROOFING TOOLS, ROOF DRAINS, SINGLE-PLY ROOFING, WATERPROOFING MEMBRANES, FLASHING MEMBRANE, INSULATION RIGID & VENTED; Division 4: FLASHING & REGLET (masonry). No ridge caps, roofing underlayment, drip edge or roof vents named."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "yes"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents"
+ ],
+ "basis": {
+  "supplier-catalogue": 4,
+  "supplier-page": 2
+ },
+ "notes": "Contractor supply (concrete, forming, commercial roofing). Roofing evidence is company-wide (chain scope), while the Missoula branch page and nav list only concrete chemicals, so Missoula stock is unconfirmed. Mostly commercial and low-slope; shingles are only a category name. Chain-catalogue re-check 2026-12-08 (products page, manufacturers page, line-card PDF, sitemap, blog): only SHINGLES (category, brands GAF/IKO/Malarkey/Owens Corning/Decra) and ROOFING FASTENERS are named for a steep-slope re-roof; ridge caps, underlayment, ice & water, drip edge/flashing and roof vents are not named anywhere, so they stay unclear. Chain catalogue is not split by branch; branch stock unpublished.",
+ "sourcesTried": [
+  "https://www.maconsupply.net/missoula (200)",
+  "https://www.maconsupply.net/products (200)",
+  "https://www.maconsupply.net/manufacturers (200)",
+  "https://www.maconsupply.net/line-card (200, no content)",
+  "https://www.maconsupply.net/snow-tarps-missoula-mt (200)",
+  "WebSearch (superpages, bbb snippets)",
+  "https://www.maconsupply.net/products (200, re-read 2026-12-08)",
+  "https://www.maconsupply.net/manufacturers (200, re-read)",
+  "https://www.maconsupply.net/line-card (200) -> PDF https://cdn.website.thryv.com/ac5ee006de4040d69a4387ebd893068d//files/uploaded/image1dba.pdf (200, read as text)",
+  "https://www.maconsupply.net/sitemap.xml (200)",
+  "https://www.maconsupply.net/essential-building-supplies-helena-mt (200)",
+  "https://www.maconsupply.net/press-release (200)"
+ ]
+}

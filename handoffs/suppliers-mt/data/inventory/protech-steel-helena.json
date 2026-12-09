@@ -1,0 +1,222 @@
+{
+ "slug": "protech-steel-helena",
+ "name": "Protech Steel – Helena",
+ "categories": {
+  "steepSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "asphalt shingles"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "not mentioned"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "'wide range of trim in stock'",
+    "trim options explorer"
+   ],
+   "missing": [
+    "items not named (trim page is JS)"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://protechsteel.com/trim_options",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "JS trim explorer, content not readable",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "not mentioned"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "screws not mentioned on readable pages; panel guide PDF is images"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Tuff Rib",
+    "Rugged Rib",
+    "PBR",
+    "7/8 Corrugated",
+    "Nail Strip",
+    "Snap Lock",
+    "Mechanical Lock",
+    "Trap T"
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "no",
+   "confirmed": [],
+   "missing": [
+    "TPO, EPDM, mod-bit"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "siding panels (Board & Batten, Dutch Lap, Lo-Pro, corrugated)",
+    "soffit (1\" flush soffit project)"
+   ],
+   "missing": [
+    "gutters, skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-catalogue",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Panel lines: Tuff Rib, Rugged Rib, PBR, 7/8 corrugated, 1\" nail strip, snap lock, 1.5/2\" mechanical lock, 7.2, Trap T; siding panels",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "delivery and run-on-site (roll on jobsite) options",
+    "panels dropped at yard, rolled on site, or delivered to the roofline",
+    "order produced in about two days"
+   ],
+   "missing": [
+    "no radius or price; no tools or safety gear"
+   ],
+   "evidence": [
+    {
+     "url": "https://protechsteel.com/",
+     "kind": "supplier-page",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "FAQ 'Do You Deliver?'",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://protechsteel.com/helena/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Helena branch 6940 N Montana Ave, Helena MT 59602",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "no",
+  "ridgeCaps": "no",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "yes",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "notes": "Montana metal panel maker with Great Falls, Billings and Helena branches; metal only. Helena branch address and page confirmed. Delivery text names run-on-site and roofline delivery.",
+ "sourcesTried": [
+  "https://protechsteel.com/ 200",
+  "https://protechsteel.com/helena/ 200",
+  "https://protechsteel.com/trim_options 200 (JS only)",
+  "panel guide PDF (image only, no text)"
+ ],
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "supplier-catalogue": 8,
+  "supplier-page": 3
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "slug": "home-resource",
+ "name": "Home ReSource",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "no stock list; used asphalt shingles are refused"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/retail/materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Acceptance policy: donations accepted incl. asphalt/rubber/terracotta/cedar shingles in good condition, corrugated plastic and metal roofing, sheet metal; used asphalt shingles refused. Shows what is taken in, not current stock."
+    },
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "donations of corrugated metal roofing accepted, stock not shown"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/retail/materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Acceptance policy: donations accepted incl. asphalt/rubber/terracotta/cedar shingles in good condition, corrugated plastic and metal roofing, sheet metal; used asphalt shingles refused. Shows what is taken in, not current stock."
+    },
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "siding and cedar shakes accepted as donations"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/retail/materials/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Acceptance policy: donations accepted incl. asphalt/rubber/terracotta/cedar shingles in good condition, corrugated plastic and metal roofing, sheet metal; used asphalt shingles refused. Shows what is taken in, not current stock."
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://www.homeresource.org/store/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Reuse store: 'we stock a wide variety of building materials... inventory changes daily'."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "supplier-page": 2
+ },
+ "notes": "Nonprofit reuse store, not a roofing supplier: stock is donated, random and changes daily; acceptance policy takes metal roofing and some shingles but no stock list exists. Practically a 'remove' candidate for a re-roof supplier list; marked unclear because absence is not proven.",
+ "sourcesTried": [
+  "https://www.homeresource.org/ (200)",
+  "https://www.homeresource.org/store/ (200)",
+  "https://www.homeresource.org/retail/ (429 rate limit)",
+  "https://www.homeresource.org/retail/materials/ (200)",
+  "WebSearch x2"
+ ]
+}

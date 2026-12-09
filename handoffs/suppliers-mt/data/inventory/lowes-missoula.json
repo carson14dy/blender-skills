@@ -1,0 +1,307 @@
+{
+ "slug": "lowes-missoula",
+ "name": "Lowe's – Missoula",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Timberline HDZ",
+    "Owens Corning TruDefinition Duration",
+    "CertainTeed shingles listing",
+    "GAF Seal-A-Ridge hip and ridge",
+    "GAF Pro-Start starter",
+    "Owens Corning ProEdge"
+   ],
+   "missing": [
+    "Malarkey, TAMKO, IKO not seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/store/1682-missoula-mt/roofing-supply",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store 1682 roofing-supply page (HTTP 403 to curl; text seen in search result): carries shingles, underlayment, ridge vents, roof flashing; bulk buying for contractors",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/roofing/roof-shingles/gaf/timberline-hdz/4294524358-4294513075-964208033",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "GAF Timberline HDZ listing",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/roofing/roof-shingles/gaf/hip-ridge/4294524358-4294513075-4294512595",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "GAF hip & ridge page shows Pro-Start starter",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "yes",
+   "confirmed": [
+    "Grip-Rite ShingleLayment synthetic 48in x 250ft",
+    "RELIABILT #15 felt",
+    "rubberized asphalt peel-and-stick ice and water shield (~$75)",
+    "GAF and Owens Corning synthetic listings"
+   ],
+   "missing": [
+    "CertainTeed RoofRunner shown as no longer sold on Lowes.com"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/store/1682-missoula-mt/roofing-supply",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store 1682 roofing-supply page (HTTP 403 to curl; text seen in search result): carries shingles, underlayment, ridge vents, roof flashing; bulk buying for contractors",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/roofing/roofing-underlayment/4294858150",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Underlayment category: synthetic, felt, ice and water",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "yes",
+   "confirmed": [
+    "drip edge: Union Corrugating aluminum, Amerimax galvanized",
+    "Perma-Boot and IPS pipe boots",
+    "galvanized step and roll flashing"
+   ],
+   "missing": [
+    "valley metal not specifically seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/store/1682-missoula-mt/roofing-supply",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store 1682 roofing-supply page (HTTP 403 to curl; text seen in search result): carries shingles, underlayment, ridge vents, roof flashing; bulk buying for contractors",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/roofing/flashings/drip-edge-flashing/drip-edge/4294524189-1121583561989",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Drip edge listing",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/roofing/flashings/perma-boot/4294524190-4294516096",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Perma-Boot flashings",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "yes",
+   "confirmed": [
+    "GAF Cobra ridge vents",
+    "Owens Corning VentSure ridge and soffit vents",
+    "Air Vent ridge and soffit vents",
+    "CertainTeed, Stick RidgeVent"
+   ],
+   "missing": [
+    "box/turbine vents not specifically seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/store/1682-missoula-mt/roofing-supply",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store 1682 roofing-supply page (HTTP 403 to curl; text seen in search result): carries shingles, underlayment, ridge vents, roof flashing; bulk buying for contractors",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/ventilation/roof-vents-accessories/roof-ridge-vents/4294512317",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Ridge vent category with GAF, Air Vent, VentSure",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "yes",
+   "confirmed": [
+    "Grip-Rite, Fas-n-Tite, Metabo HPT 1-in roofing nails",
+    "APOC 501 flashing sealant",
+    "APOC 5070/365 roof cement"
+   ],
+   "missing": [
+    "cap nails and coil nails not specifically seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/pl/fasteners/nails/roofing-nails/1-in/4294710858-4290744214",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roofing nails 1-in listing",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/roofing/roof-coatings/clear/4294524368-4294819895",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof coatings page mentions cement",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Union Corrugating corrugated and 5V Galvalume panels",
+    "Gibraltar 31-gauge corrugated panels"
+   ],
+   "missing": [
+    "screws and trim not seen"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/pl/roofing/roof-panels-accessories/roof-panels/union-corrugating/galvanized-steel/4294806361-4294964961-4294892567",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Union Corrugating panels",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pd/Union-Corrugating-2-16-ft-x-8-ft-Ribbed-Metal-Roof-Panel/3359386",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Union Corrugating 5V panel",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "yes",
+   "confirmed": [
+    "APOC 243 elastomeric, Henry and black roof coatings",
+    "Roll Roofing category exists"
+   ],
+   "missing": [
+    "TPO, EPDM, mod-bit not seen; roll roofing products not read"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/pl/roofing/roof-coatings/4294524368",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roof coatings category",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/pl/roofing/roll-roofing/4294934230-811377065904",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Roll Roofing page (snippet only)",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "Amerimax aluminum downspouts and gutters"
+   ],
+   "missing": [
+    "siding, soffit/fascia, skylights not confirmed"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/pl/gutters-accessories/amerimax/4294524350-4294964987",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "Amerimax gutters and accessories",
+     "fetched": "2026-12-08"
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [
+    "product page text: 'Delivery is on us for orders over $45' (CertainTeed shingles, snippet)",
+    "store roofing installation service page"
+   ],
+   "missing": [
+    "roofing tools and safety gear not seen",
+    "rooftop/boom delivery: no official Lowe's text found; third-party blogs conflict",
+    "delivery radius/equipment not published"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.lowes.com/pd/CertainTeed-Roof-Shingles/3599258",
+     "kind": "search-snippet",
+     "scope": "chain",
+     "pageDate": null,
+     "note": "delivery line",
+     "fetched": "2026-12-08"
+    },
+    {
+     "url": "https://www.lowes.com/store/services/MT-Missoula/1682/roofing",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": null,
+     "note": "Store roofing installation page (403; snippet only)",
+     "fetched": "2026-12-08"
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "yes",
+  "underlayment": "yes",
+  "iceWater": "yes",
+  "dripEdgeFlashing": "yes",
+  "vents": "yes",
+  "nailsFasteners": "yes"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "total",
+ "missingForTotal": [
+  "page text not read: lowes.com returns 403 to curl, all evidence is search-snippet",
+  "no store inventory page",
+  "rooftop delivery policy"
+ ],
+ "notes": "lowes.com blocked (403) for store, category and product pages; evidence is search-index text only (weak). Store roofing-supply page for this store says it carries shingles, underlayment, ridge vents and roof flashing. One Lowe's listing shows a different Missoula address (901 Appleway Ave); others show 3100 N Reserve St.",
+ "sourcesTried": [
+  "https://www.lowes.com/store/MT-Missoula/1682 (403)",
+  "https://www.lowes.com/store/1682-missoula-mt/roofing-supply (403)",
+  "https://www.lowes.com/pl/roofing/roofing-underlayment/4294858150 (403)",
+  "https://www.lowes.com/pl/roofing/flashings/drip-edge-flashing/drip-edge/4294524189-1121583561989 (403)",
+  "https://www.lowes.com/pl/roofing/roof-shingles/4294934230 (403)",
+  "https://www.lowes.com/pl/ventilation/roof-vents-accessories/roof-ridge-vents/4294512317 (403)",
+  "https://www.gaf.com/en-us/where-to-buy (403, locator blocked)"
+ ],
+ "basis": {
+  "search-snippet": 19
+ },
+ "fullReroofNote": "all seven yes; Lowe's flags rest on search snippets only"
+}

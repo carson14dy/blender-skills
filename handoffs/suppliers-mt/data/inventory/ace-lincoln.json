@@ -1,0 +1,95 @@
+{
+ "slug": "ace-lincoln",
+ "name": "Valley Ace Hardware – Lincoln (formerly Grizzly Hardware / Grizzly Home Center)",
+ "categories": {
+  "steepSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "metalRoofing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  },
+  "otherExterior": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": [
+    {
+     "url": "https://blackfootvalleydispatch.com/story/2020/07/15/viewpoints/hey-howdy-hey-grizzly-hardware/2035.html",
+     "kind": "search-snippet",
+     "scope": "store",
+     "pageDate": "2020-07-15",
+     "note": "Ownership history only; no product info."
+    }
+   ]
+  },
+  "service": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [],
+   "evidence": []
+  }
+ },
+ "fullReroof": {
+  "shingles": "unclear",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "unknown",
+ "suggestedClass": "unclear",
+ "missingForTotal": [
+  "shingles",
+  "ridgeCaps",
+  "underlayment",
+  "iceWater",
+  "dripEdgeFlashing",
+  "vents",
+  "nailsFasteners"
+ ],
+ "basis": {
+  "search-snippet": 1
+ },
+ "notes": "acehardware.com blocked (403); no store site or readable locator found; roofing stock not determinable. Listing name says formerly Grizzly Hardware/Home Center (Blackfoot Valley Dispatch 2020 column: Foleys bought Grizzly Home Center 2004); Ace page title now 'Valley Ace Hardware Lincoln'. Roofing not confirmed.",
+ "sourcesTried": [
+  "https://www.acehardware.com/store-details/19695 (403 Cloudflare)"
+ ]
+}

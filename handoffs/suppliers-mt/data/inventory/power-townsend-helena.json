@@ -1,0 +1,214 @@
+{
+ "slug": "power-townsend-helena",
+ "name": "Power Townsend (Do it Best) - Helena",
+ "categories": {
+  "steepSlope": {
+   "status": "yes",
+   "confirmed": [
+    "Malarkey shingles",
+    "IKO shingles",
+    "Owens Corning shingles"
+   ],
+   "missing": [
+    "specific lines not named",
+    "hip/ridge caps",
+    "starter strip (ridge caps only appear as a Do it Best catalogue category)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store-branded roofing page lists Malarkey, IKO, Owens Corning (asphalt/architectural shingles), Epic Steel, ASC Building Products, Metal Sales (metal roof panels); shop-by-category links: Flashing, Ridge Caps, Roof Underlayments, Roofing Membrane & Accessories, Snow Guards (Do it Best national catalogue)."
+    }
+   ]
+  },
+  "underlayment": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "underlayment only appears as a Do it Best catalogue category link, no brand or stock statement"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store-branded roofing page lists Malarkey, IKO, Owens Corning (asphalt/architectural shingles), Epic Steel, ASC Building Products, Metal Sales (metal roof panels); shop-by-category links: Flashing, Ridge Caps, Roof Underlayments, Roofing Membrane & Accessories, Snow Guards (Do it Best national catalogue)."
+    }
+   ]
+  },
+  "metalFlashing": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "flashing appears only as a catalogue category link"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store-branded roofing page lists Malarkey, IKO, Owens Corning (asphalt/architectural shingles), Epic Steel, ASC Building Products, Metal Sales (metal roof panels); shop-by-category links: Flashing, Ridge Caps, Roof Underlayments, Roofing Membrane & Accessories, Snow Guards (Do it Best national catalogue)."
+    }
+   ]
+  },
+  "ventilation": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "ridge/soffit vents only in the national catalogue menu"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store-branded roofing page lists Malarkey, IKO, Owens Corning (asphalt/architectural shingles), Epic Steel, ASC Building Products, Metal Sales (metal roof panels); shop-by-category links: Flashing, Ridge Caps, Roof Underlayments, Roofing Membrane & Accessories, Snow Guards (Do it Best national catalogue)."
+    }
+   ]
+  },
+  "fastenersSealants": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "roofing nails, cement"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store-branded roofing page lists Malarkey, IKO, Owens Corning (asphalt/architectural shingles), Epic Steel, ASC Building Products, Metal Sales (metal roof panels); shop-by-category links: Flashing, Ridge Caps, Roof Underlayments, Roofing Membrane & Accessories, Snow Guards (Do it Best national catalogue)."
+    }
+   ]
+  },
+  "metalRoofing": {
+   "status": "yes",
+   "confirmed": [
+    "Epic Steel",
+    "ASC Building Products",
+    "Metal Sales"
+   ],
+   "missing": [
+    "trim and screws not itemised"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store-branded roofing page lists Malarkey, IKO, Owens Corning (asphalt/architectural shingles), Epic Steel, ASC Building Products, Metal Sales (metal roof panels); shop-by-category links: Flashing, Ridge Caps, Roof Underlayments, Roofing Membrane & Accessories, Snow Guards (Do it Best national catalogue)."
+    }
+   ]
+  },
+  "lowSlope": {
+   "status": "unclear",
+   "confirmed": [],
+   "missing": [
+    "TPO, EPDM, mod-bit, coatings (membrane category link only)"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/roofing/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Store-branded roofing page lists Malarkey, IKO, Owens Corning (asphalt/architectural shingles), Epic Steel, ASC Building Products, Metal Sales (metal roof panels); shop-by-category links: Flashing, Ridge Caps, Roof Underlayments, Roofing Membrane & Accessories, Snow Guards (Do it Best national catalogue)."
+    }
+   ]
+  },
+  "otherExterior": {
+   "status": "yes",
+   "confirmed": [
+    "LP SmartSide siding",
+    "James Hardie siding",
+    "CertainTeed siding",
+    "metal siding (Epic, ASC, Metal Sales)",
+    "moulding"
+   ],
+   "missing": [
+    "gutters",
+    "skylights"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/siding/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Siding: LP SmartSide, James Hardie, CertainTeed, Epic Steel, ASC, Metal Sales."
+    }
+   ]
+  },
+  "service": {
+   "status": "yes",
+   "confirmed": [
+    "in-town and out-of-town delivery of building materials and lumber (fleet)",
+    "free ship-to-store",
+    "special order via warehouse"
+   ],
+   "missing": [
+    "delivery radius/fee",
+    "boom truck",
+    "roofing tools/safety gear"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.doitbest.com/power-townsend/",
+     "kind": "supplier-page",
+     "scope": "store",
+     "pageDate": null,
+     "fetched": "2026-12-08",
+     "note": "Home: delivery fleet with in-town and out-of-town delivery of building materials and lumber, free ship-to-store, special order from warehouse; services: paint matching, key cutting, pipe cutting, local delivery."
+    }
+   ]
+  }
+ },
+ "fullReroof": {
+  "shingles": "yes",
+  "ridgeCaps": "unclear",
+  "underlayment": "unclear",
+  "iceWater": "unclear",
+  "dripEdgeFlashing": "unclear",
+  "vents": "unclear",
+  "nailsFasteners": "unclear"
+ },
+ "roofingSales": "sells",
+ "suggestedClass": "semi",
+ "missingForTotal": [
+  "ridge caps",
+  "underlayment",
+  "ice & water shield",
+  "drip edge/flashing",
+  "roof vents",
+  "roofing nails/fasteners"
+ ],
+ "basis": {
+  "supplier-page": 3
+ },
+ "notes": "Only store in this batch with its own roofing page naming brands (Malarkey, IKO, Owens Corning, three metal-panel makers). Accessories (underlayment, ridge caps, flashing) appear as category links into the Do it Best catalogue, so not counted as in stock.",
+ "sourcesTried": [
+  "https://www.doitbest.com/power-townsend/ (200)",
+  "https://www.doitbest.com/power-townsend/roofing/ (200)",
+  "https://www.doitbest.com/power-townsend/siding/ (200)",
+  "https://www.doitbest.com/power-townsend/our-history/ (200)",
+  "https://www.doitbest.com/power-townsend/services/ (200)",
+  "https://www.malarkeyroofing.com/professionals/find-a-distributor/ (200, distributor locator not readable, JS app)",
+  "https://www.owenscorning.com/en-us/roofing/where-to-buy (200, JS app, not readable)"
+ ]
+}
