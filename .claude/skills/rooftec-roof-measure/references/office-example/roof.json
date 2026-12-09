@@ -1076,6 +1076,11 @@
    "code": "outline-regularised",
    "severity": "info",
    "message": "The outline was turned 0.0 degrees onto the roof axes and its edges squared (8 snapped, 0 jogs under 1 m dropped): rake 8 pieces 109 ft, eave 5 pieces 146 ft, against 9 / 108 and 5 / 144 from the raw footprint."
+  },
+  {
+   "code": "tree-height-cells-at-outline-edge",
+   "severity": "review",
+   "message": "58 raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof."
   }
  ],
  "attribution": [
@@ -1584,6 +1589,11 @@
     "id": "F11",
     "text": "No solar panels on the roof yet. The 2026-08 electrical permit is not panels on the roof.",
     "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F13",
+    "text": "The garage sticks out east past the house, with steps behind it. The owner does not know the distance; it stays a measured value from imagery.",
+    "source": "owner, 2026-12-09"
    }
   ],
   "backWallFlat": true,
@@ -1599,6 +1609,12 @@
    "valueM": 1.4,
    "plusMinusM": 0.5,
    "source": "shadow method on the City of Missoula aerials (alt-sources lane: 1.27 +- 0.35 m on the 2023 aerial, 1.4 +- 0.5 m from the coordinator's reading)"
+  },
+  "garageSticksOutEast": true,
+  "reroofPermit": {
+   "applied": "2021-12-17",
+   "final": "2022-03-10",
+   "source": "City of Missoula permit layer, read by the alt-sources lane"
   },
   "note": "owner facts override lidar and photo readings; they are inputs, not measurements"
  },
@@ -1702,10 +1718,16 @@
    "result": "matches"
   },
   {
-   "item": "East wall runs straight with no jogs, deck to garage (owner, F8)",
-   "photo": "one straight east wall",
-   "desk": "the roof outline steps 4.5 m (15 ft) where the garage meets the house block on the east side",
-   "result": "differs"
+   "item": "House block's east wall runs straight, deck to garage, no jogs or bump-outs (owner, F8)",
+   "photo": "one straight east wall on the house block",
+   "desk": "1 east wall segment(s) on the house block in the outline",
+   "result": "matches"
+  },
+  {
+   "item": "The garage sticks out east past the house, steps behind it (owner, F13; distance not known by the owner)",
+   "photo": "garage east wall past the house block's east wall",
+   "desk": "the garage's east eave is 4.5 m (15 ft) past the house block's east edge in the traced outline (leaf-off 2023 trace: 4.65 +- 0.3 m)",
+   "result": "matches"
   },
   {
    "item": "Steps and a door behind the garage, A/C condenser on the east side (owner, F9, F10)",
@@ -1720,10 +1742,10 @@
    "result": "cannot check"
   },
   {
-   "item": "Reroofed 2022",
+   "item": "Reroofed 2022 (owner; the owner's year wins over the county's)",
    "photo": "reroof 2022, weathered gray-brown shingles",
-   "desk": "county record: remodelled 2021, roof material 10 - Asphalt Shingle",
-   "result": "differs"
+   "desk": "owner: 2022 (permit final 2022-03-10); county record: remodelled 2021 (the permit was applied 2021-12-17, so the county year is the application year), roof material 10 - Asphalt Shingle",
+   "result": "matches"
   }
  ]
 }

@@ -52,6 +52,11 @@
       "id": "F11",
       "text": "No solar panels on the roof yet. The 2026-08 electrical permit is not panels on the roof.",
       "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F13",
+      "text": "The garage sticks out east past the house, with steps behind it. The owner does not know the distance; it stays a measured value from imagery.",
+      "source": "owner, 2026-12-09"
     }
   ],
   "backWallFlat": true,
@@ -67,5 +72,11 @@
     "valueM": 1.4,
     "plusMinusM": 0.5,
     "source": "shadow method on the City of Missoula aerials (alt-sources lane: 1.27 +- 0.35 m on the 2023 aerial, 1.4 +- 0.5 m from the coordinator's reading)"
+  },
+  "garageSticksOutEast": true,
+  "reroofPermit": {
+    "applied": "2021-12-17",
+    "final": "2022-03-10",
+    "source": "City of Missoula permit layer, read by the alt-sources lane"
   }
 }

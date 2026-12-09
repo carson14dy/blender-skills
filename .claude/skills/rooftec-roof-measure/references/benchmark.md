@@ -27,7 +27,7 @@ A "main plane" is a plane of 215 sq ft (20 m²) or more. That is the size from w
 | 7 | 235248 | Complex hip and gable mix, 11 planes, 6/12 with one 4.3/12 plane. |
 | 8 | 176864 | Twin home (structure code 121): one footprint and one solid for both units, 6 planes, 5/12. |
 | 9 | 204065 | 1911 house, now 3 units. The solid holds extra faces under the roof, and the plan area is 10% under the footprint. Must end as `site-check`. |
-| 10 | 250390 | City Hall. Flat roofs, parapets and rooftop equipment. Must end as `site-check`. |
+| 10 | 250390 | the civic building. Flat roofs, parapets and rooftop equipment. Must end as `site-check`. |
 | 11 | 363469 | House occupied September 2023, after the June 2023 capture and after the 2020 lidar. The city has a solid, but lidar has no roof points. Must end as `site-check`. |
 | 12 | 363456 | House occupied December 2025. Lidar sees the lot before the house. Must end as `site-check`. |
 | 13 | lat/lon 43.4460, -96.8390 | A point outside the city data. Must fail with the "no city footprint within 100 ft" message and write nothing. |
@@ -124,12 +124,12 @@ No area and no pitch changed on any building: sloped area 0.00%, every main-plan
 
 - The `lidar-pitch` info flag is gone from all ten buildings that had it.
 - The range grew by 0.1 point on four buildings because free plane tops now count as outline, and by 0.5 on the three buildings whose edges were re-classed.
-- The studio check passes on 12 of 13 buildings against `rooftec-lab` at commit `39fe9e1` (same plane count, area within 0.14%, City Hall 0.58%). It fails on 204065 as in round 1.
+- The studio check passes on 12 of 13 buildings against `rooftec-lab` at commit `39fe9e1` (same plane count, area within 0.14%, the civic building 0.58%). It fails on 204065 as in round 1.
 - Both runs read the same cached city answers and lidar points, offline. The baseline was tag `roof-measure-v4`.
 
 ### Round 5 (2026-11-16)
 
-Nothing changed in `roof.json` on any of the 13 buildings: sloped area 0.00%, every main-plane pitch 0.00 in 12, every line total 0.0 ft, the same flags with the same severity, and the same result. The one benchmark file that changed is City Hall's `roof.glb`, which now holds the same area as its `roof.json`.
+Nothing changed in `roof.json` on any of the 13 buildings: sloped area 0.00%, every main-plane pitch 0.00 in 12, every line total 0.0 ft, the same flags with the same severity, and the same result. The one benchmark file that changed is the civic building's `roof.glb`, which now holds the same area as its `roof.json`.
 
 | Footprint | Area | Pitch | Line totals | Flags | Result | GLB area against `roof.json` (round 4, round 5) |
 |---|---|---|---|---|---|---|

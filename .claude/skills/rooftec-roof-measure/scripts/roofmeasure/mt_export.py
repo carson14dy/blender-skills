@@ -43,9 +43,9 @@ def nearest_step(pitch_deg):
 def area_range_desk(model, fits, non_roof_pct=0.0):
     """Likely range of the sloped area: the outline (0.30 m on every open edge) and each plane's pitch (its fit error,
     at least 1 degree). Same arithmetic as tier A, different tolerances; see references/missoula.md.
-    The range is lopsided when the outline takes in cells that are not roof (a fence strip, ground, a deck, tree tops): a footprint made
-    from lidar can only overshoot there, so `non_roof_pct` (the share of the outline's cells far below the eave or far above the
-    ridge) is added to the low side only."""
+    The range stays symmetric (the coordinator withdrew the lopsided range: the footprint errs both ways, a deck in and a tree-hidden end
+    out). `non_roof_pct`, the share of the outline's whole cells well under the eave, is reported (`nonRoofPct`) and flagged, not used to
+    move the range."""
     plan, sloped = model.plan_area, model.sloped_area
     if plan <= 0 or sloped <= 0:
         return None
@@ -57,7 +57,7 @@ def area_range_desk(model, fits, non_roof_pct=0.0):
         pitch_pct += P["areaM2"] * math.tan(math.radians(P["pitchDeg"])) * math.radians(tol)
     pitch_pct = 100.0 * pitch_pct / sloped
     pct = math.hypot(outline_pct, pitch_pct)
-    low_pct = pct + max(non_roof_pct, 0.0)
+    low_pct = pct
     ft2 = m2_to_ft2(sloped)
     ar = area_range(model)          # reuse the overhang strip
     half = max(low_pct, pct)       # the printed plus-minus is the larger side; lowPct and highPct are the two sides
@@ -661,14 +661,23 @@ def owner_check(model, fits, owner, record, ctx, flags):
                 nr.get("footprintOnlyCells", "unknown"), nr.get("footprintOnlyLow", "unknown"), nr.get("footprintOnlyTree", "unknown"), ctx.get("outlineSource")),
             "matches" if (nr.get("footprintOnlyLow") or 0) >= 5 else "cannot check")
     if owner.get("eastWallStraight") and ctx.get("eastJogM") is not None:
+        n_ = ctx.get("eastMainPieces")
+        add("House block's east wall runs straight, deck to garage, no jogs or bump-outs (owner, F8)", "one straight east wall on the house block",
+            "%s east wall segment(s) on the house block in the outline" % n_, "matches" if n_ == 1 else "differs")
+    if owner.get("garageSticksOutEast") and ctx.get("eastJogM") is not None:
         j = ctx["eastJogM"]
-        add("East wall runs straight with no jogs, deck to garage (owner, F8)", "one straight east wall", "the roof outline steps %.1f m (%.0f ft) where the garage meets the house block on the east side" % (j, m_to_ft(j)),
-            "differs" if j > 1.0 else "matches")
+        add("The garage sticks out east past the house, steps behind it (owner, F13; distance not known by the owner)", "garage east wall past the house block's east wall",
+            "the garage's east eave is %.1f m (%.0f ft) past the house block's east edge in the traced outline (leaf-off 2023 trace: 4.65 +- 0.3 m)" % (j, m_to_ft(j)),
+            "matches" if j > 0.5 else "differs")
     if owner.get("jobSiteNotes"):
         add("Steps and a door behind the garage, A/C condenser on the east side (owner, F9, F10)", "not roof; protect the condenser at tear-off", "job-site notes only; no roof number changes", "cannot check")
     if owner.get("solarPanelsOnRoof") is False:
         add("No solar panels on the roof yet (owner, F11)", "none", "the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner)", "cannot check")
     rem = [d.get("yearRemodel") for d in (record or {}).get("dwellings", [])]
-    add("Reroofed 2022", "reroof 2022, weathered gray-brown shingles", "county record: remodelled %s, roof material %s" % (rem[0] if rem and rem[0] else "unknown", ((record or {}).get("dwellings") or [{}])[0].get("roofMaterialDescription") or "unknown"),
-        "differs" if rem and rem[0] and rem[0] != owner.get("reroofYear") else ("matches" if rem and rem[0] else "cannot check"))
+    rp = owner.get("reroofPermit") or {}
+    add("Reroofed 2022 (owner; the owner's year wins over the county's)", "reroof 2022, weathered gray-brown shingles",
+        "owner: %s%s; county record: remodelled %s%s, roof material %s" % (owner.get("reroofYear"), " (permit final %s)" % rp["final"] if rp.get("final") else "",
+            rem[0] if rem and rem[0] else "unknown", " (the permit was applied %s, so the county year is the application year)" % rp["applied"] if rp.get("applied") else "",
+            ((record or {}).get("dwellings") or [{}])[0].get("roofMaterialDescription") or "unknown"),
+        "matches" if owner.get("reroofYear") and (rp.get("final") or not rem or not rem[0]) else ("differs" if rem and rem[0] and rem[0] != owner.get("reroofYear") else "cannot check"))
     return rows

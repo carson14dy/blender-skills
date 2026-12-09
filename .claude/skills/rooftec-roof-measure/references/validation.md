@@ -25,7 +25,7 @@ The line totals differ from the research note on purpose. The note's rough class
 The table of all 12 buildings, with areas, pitches, line totals and results, is in `references/benchmark.md`. In short:
 
 - Eight houses and twin homes measure cleanly: 2 to 12 planes, 11 to 48 squares, pitches from 3.5 to 8 in 12.
-- Four hard cases end as `site-check`, as they should: a 1911 house with extra faces in its solid (plan area 10% under the footprint), City Hall (flat roofs and equipment), and two houses occupied after the June 2023 capture.
+- Four hard cases end as `site-check`, as they should: a 1911 house with extra faces in its solid (plan area 10% under the footprint), the civic building (flat roofs and equipment), and two houses occupied after the June 2023 capture.
 - A point outside the city data fails with a clear message and writes nothing.
 - Address lookup was tested in v1 on houses 235247 and 177261, and lat/lon lookup on 218452 from 55 ft away; all picked the right footprint.
 
@@ -82,7 +82,7 @@ Review round 3 measured the roof-edge position on 38 houses (the 8 clean benchma
 - House averages scatter by 0.09 m, of which 0.08 m is lidar noise. The real spread between houses is about 0.05 m.
 - A single edge scatters by 0.15 m. Edge lengths are therefore good to about 1 ft, even where the area is fine.
 - So the city outline is the roof edge and not the wall line, which would sit 0.3 to 0.6 m further in. Lidar cannot say whether the line follows the shingle edge or the gutter lip, which are 4 to 5 in apart.
-- On City Hall, where a parapet stands on the outline, the count stops 0.33 m inside. The method does not push edges outward by itself.
+- On the civic building, where a parapet stands on the outline, the count stops 0.33 m inside. The method does not push edges outward by itself.
 - NAIP 2025 photos (0.3 m) were tried as a second source. Roofs are shifted 0.3 to 1.5 m in them because the photo is not a true orthophoto, and one clean eave-to-eave length agreed with the city within 0.15 m. They cannot narrow the outline.
 
 The details are in the research note `review-round-3.md`. The range the tool prints is explained in `references/accuracy.md`.
@@ -91,11 +91,11 @@ The details are in the research note `review-round-3.md`. The range the tool pri
 
 `scripts/studio_check.mjs` loads `roof.glb` with the studio's own `GLTFLoader` path, `extractRoofPlanes()`, `analyzeRoof()` and `measureRoof()` from branch `rooftec-lab` (three 0.186.1), headless in Node.
 
-- On 11 of the 12 benchmark buildings the unmodified studio used the mesh named `Roof`, found the same number of planes as `roof.json`, and measured the same area within 0.15% (0.6% on City Hall). This now includes planes whose pitch came from lidar, because the GLB is re-tilted with the numbers.
-- Review round 4 ran it again on 2026-11-16 against `rooftec-lab` at commit `39fe9e1`, whose `roof-geometry.js` has changed since round 1. Result: 12 of 13 benchmark buildings pass (building 14 included), with the same plane count and the area within 0.14% (0.58% on City Hall). Three houses measured from a cold cache and three held-out houses pass too.
+- On 11 of the 12 benchmark buildings the unmodified studio used the mesh named `Roof`, found the same number of planes as `roof.json`, and measured the same area within 0.15% (0.6% on the civic building). This now includes planes whose pitch came from lidar, because the GLB is re-tilted with the numbers.
+- Review round 4 ran it again on 2026-11-16 against `rooftec-lab` at commit `39fe9e1`, whose `roof-geometry.js` has changed since round 1. Result: 12 of 13 benchmark buildings pass (building 14 included), with the same plane count and the area within 0.14% (0.58% on the civic building). Three houses measured from a cold cache and three held-out houses pass too.
 - It fails on 204065, where the studio finds 8 of 9 planes. That building is `site-check`.
-- Review round 5 ran it on 51 random houses. 43 pass. The other 8 fail on the plane count alone (the studio groups triangles within 4 degrees and 6 cm into one plane), and their area agrees within 0.3%. Before round 5, four more failed on area: a city face with a twisted corner was triangulated wrongly and the GLB held up to 2.9% more roof than `roof.json`. City Hall's 0.6% was the same bug and is now 0.00%.
-- The studio's own ridge, hip and valley totals match `roof.json` on four buildings only (the three simplest roofs and City Hall). It treats any edge that slopes more than 0.6 degrees as not level, and it has no wall-flashing class. The one-line patch in `patches/` closes most of the gap; it was tested in v1 and not re-tested in review round 1.
+- Review round 5 ran it on 51 random houses. 43 pass. The other 8 fail on the plane count alone (the studio groups triangles within 4 degrees and 6 cm into one plane), and their area agrees within 0.3%. Before round 5, four more failed on area: a city face with a twisted corner was triangulated wrongly and the GLB held up to 2.9% more roof than `roof.json`. the civic building's 0.6% was the same bug and is now 0.00%.
+- The studio's own ridge, hip and valley totals match `roof.json` on four buildings only (the three simplest roofs and the civic building). It treats any edge that slopes more than 0.6 degrees as not level, and it has no wall-flashing class. The one-line patch in `patches/` closes most of the gap; it was tested in v1 and not re-tested in review round 1.
 
 The check was not run in a real browser. That takes about 5 minutes with `?glb=roof.glb` on the studio's local server.
 

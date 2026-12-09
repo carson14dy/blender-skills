@@ -64,7 +64,7 @@ Tests: 51, all passing (v1 had 43).
 |---|---|---|---|
 | 1 | The city pitch reads low and lidar should set the pitch | **Confirmed, kept unchanged.** The bias is 0.12 to 0.15 in 12, a little less than the 0.16 round 1 gave. | 30 random houses, 94 precise main planes: lidar is within 0.15 of a whole-number pitch on 85%, the city on 50% (chance 30%). Lidar pitches of one house are closer together than its city pitches on 29 of 33 houses. Two flight lines 22 degrees apart agree within 0.04 in 12. Edge insets from 0.3 to 1.0 m move large planes by 0.1 at most. |
 | 1a | Snow on 19 and 20 December 2020 | **No snow.** | NOAA daily summaries, station `USW00014944`: snowfall 0 and snow depth 0 every day from 15 November to 22 December 2020. Lidar ground heights match the city's; only roofs sit 0.1 m higher, which snow would not do. |
-| 1b | The re-tilt is consistent | **Confirmed.** | On all 12 buildings the GLB area equals `roof.json` within 0.003% (0.6% on City Hall), each plane's area equals plan area over cos(pitch), edge lengths match their end points to 1 mm, and the re-tilt starts from the delivered corners each time, so nothing is adjusted twice. |
+| 1b | The re-tilt is consistent | **Confirmed.** | On all 12 buildings the GLB area equals `roof.json` within 0.003% (0.6% on the civic building), each plane's area equals plan area over cos(pitch), edge lengths match their end points to 1 mm, and the re-tilt starts from the delivered corners each time, so nothing is adjusted twice. |
 | 2 | The fit-quality test is calibrated and can fail | **Confirmed.** | Pitches fitted to the two halves of a plane differ by 0.8 times the predicted standard error (median, 18 planes). The test refuses the plane that needs it (235248 plane 0, a bump 0.6 to 0.9 m high on it). |
 | 3 | Edge classes after the fixes | **Confirmed on 218452 and 176864, with one doubtful edge.** | Every edge of both was read by hand. On 176864 a 9.2 ft outer edge of a small skewed plane is called rake and is more likely eave (open issue 5). |
 | 4 | The outline is the roof edge within about 0.07 m | **Right in kind, too tight in number.** | Round 1's script re-run on 8 houses: mean 0.02 m inside, scatter 0.07 m, worst 0.14 m. And 0.1 m is 2 to 4% of plan area, so this check cannot confirm the 2% area target. The docs said "roughly 2%, no bias" as if that settled plan area. |
@@ -89,7 +89,7 @@ Tests: 51, all passing (v1 had 43).
 
 ### Benchmark before and after
 
-The table is in `references/benchmark.md`. Largest sloped-area change: 0.00%. Largest main-plane pitch change: 0.00 in 12. Line totals: unchanged. New flags: `lidar-surface` on 3 of the 8 clean houses, `permit-since-capture` on City Hall and on building 14. The baseline was the round 1 code run on the same cached city answers and lidar points.
+The table is in `references/benchmark.md`. Largest sloped-area change: 0.00%. Largest main-plane pitch change: 0.00 in 12. Line totals: unchanged. New flags: `lidar-surface` on 3 of the 8 clean houses, `permit-since-capture` on the civic building and on building 14. The baseline was the round 1 code run on the same cached city answers and lidar points.
 
 Tests: 60, all passing (round 1 had 51). The studio check was not run again, because the roof geometry in the GLB did not change.
 
@@ -100,7 +100,7 @@ Tests: 60, all passing (round 1 had 51). The studio check was not run again, bec
 3. **"One house, one pitch" for small planes.** City pitches of imprecise planes are 0.40 in 12 from the house's common pitch.
 4. **Additions without a permit.** NAIP 2025 photos (0.3 m, July 2025) are free and newer than the solid.
 5. **Open edges on skewed planes.** An outer edge 11 to 35 degrees off its plane's contour is called a rake. On 235248 that is 55 ft on one plane, and on 176864 a 9 ft eave. The city model is the cause; the tool could at least flag such edges.
-6. **Faces partly under the roof** (204065), and the GLB of City Hall holding 0.6% more area than `roof.json`. Both buildings are site checks.
+6. **Faces partly under the roof** (204065), and the GLB of the civic building holding 0.6% more area than `roof.json`. Both buildings are site checks.
 7. **The permit rule is a first guess.** The 1 January 2023 cut-off is not tested, commercial `Demolition` permits may be interior work, and `Remodel/Renovation` is ignored.
 8. **`OCCUPIEDDATE` can be years after the build.** 363456 is "occupied December 2025" and has a new-house permit from February 2021, so its `newer-than-solid` flag may be a false alarm.
 9. Cleaning still moves outline corners (plan area up to 0.33% off the footprint).
@@ -143,7 +143,7 @@ Tests: 60, all passing (round 1 had 51). The studio check was not run again, bec
 
 ### Checked and found correct
 
-- **Re-tilt consistency after the new rule.** On all 12 buildings but City Hall the GLB holds the same sloped area as `roof.json` within 0.004%; each plane's area is its plan area over cos(pitch) within 0.13%; edge lengths match their end points to 1.4 mm.
+- **Re-tilt consistency after the new rule.** On all 12 buildings but the civic building the GLB holds the same sloped area as `roof.json` within 0.004%; each plane's area is its plan area over cos(pitch) within 0.13%; edge lengths match their end points to 1.4 mm.
 - **Benchmark rules.** Buildings 9 to 12 and 14 are site checks, building 14 also without `--lidar`; point 13 fails cleanly; plan area is within 0.33% of the footprint on buildings 1 to 8; precise main planes show their lidar pitch within 0.19 degree.
 - **Permit classes.** `New%` matches new houses, town homes and duplexes only. Sheds and accessory buildings have their own classes.
 
@@ -167,7 +167,7 @@ Tests: 69, all passing (round 2 had 60). The studio check was not run; the GLB a
 2. **House 235247: the main eave may be drawn 0.4 m too far out.** Lidar has no roof returns in the outer 0.25 m of a 14 m eave. That is 2 standard errors, so it is a lead, not a finding. It would be about 6% of that plane.
 3. **Slanted open edges.** Decide with photos or a tape whether edges 10 to 45 degrees off level should count as eaves. On 235248 it moves 71 ft.
 4. **The confirmed-by-another-plane rule stops at planes that agree.** A sharp fit that is 1.5 to 4 degrees from the city and is confirmed by another plane is still a site check. Letting it override would remove some site checks; it needs more than the 4 cases seen so far.
-5. **Faces partly under the roof** (204065) and City Hall's GLB holding 0.6% more area than `roof.json`. Both are site checks.
+5. **Faces partly under the roof** (204065) and the civic building's GLB holding 0.6% more area than `roof.json`. Both are site checks.
 6. **Ridge against hip on low-slope hip roofs** (235246) is still unstable by a few feet. Not looked at in this round.
 7. **Cleaning moves outline corners.** Plan area is up to 0.33% off the footprint (176864). The area range is ten times that, so this is no longer urgent.
 8. **The permit rule's 1 January 2023 cut-off is untested**, and a permit whose address point lies off the building would be missed without a word.
@@ -247,7 +247,7 @@ The tool's range is wider than the outer outline alone on the last two because i
 ### Checked and found correct
 
 - **End to end from a cold cache.** Three houses by id, by lat/lon and by address: 7 to 9 seconds each, the same numbers as the benchmark run, and a GLB identical to the cached run.
-- **Studio check.** Run against `rooftec-lab` at commit `39fe9e1` with `three` 0.186.1. 12 of 13 benchmark buildings pass with the same plane count and the area within 0.14% (City Hall 0.58%). 204065 fails as in round 1 (8 of 9 planes; it is a site check). Three cold-cache houses and three held-out houses pass.
+- **Studio check.** Run against `rooftec-lab` at commit `39fe9e1` with `three` 0.186.1. 12 of 13 benchmark buildings pass with the same plane count and the area within 0.14% (the civic building 0.58%). 204065 fails as in round 1 (8 of 9 planes; it is a site check). Three cold-cache houses and three held-out houses pass.
 - **Benchmark rules.** GLB and `roof.json` hold the same area within 0.004% on buildings 1 to 8; plan area is within 0.33% of the footprint; precise main planes show their lidar pitch within 0.19 degree.
 - **Edge cases.** Empty lidar, lidar heights that are not numbers, a flat box and an 80 degree plane all run and give sensible output.
 
@@ -278,7 +278,7 @@ Tests: 75, all passing (round 3 had 69). The six new ones fail on the round 3 co
 1. **Line classes that flip when the lidar pitch is applied** (7 of 64 houses, see above). A wall probe that does not depend on a few centimetres would help.
 2. **Site checks on main planes where a sharp fit is 1.5 to 4 degrees off and another plane confirms it** (3 of the 6 that are left). Round 3 listed this; 11 confirmed cases now support the rule, none of them in this band on a main plane.
 3. **The permit checks on the 31 older sample houses** were never run, so the count of permit flags on random houses is unknown.
-4. **Faces partly under the roof** (204065), and City Hall's GLB holding 0.6% more area than `roof.json`. Both are site checks.
+4. **Faces partly under the roof** (204065), and the civic building's GLB holding 0.6% more area than `roof.json`. Both are site checks.
 5. **The studio's own line totals** and a check in a real browser are where round 1 left them.
 
 ## Round 5 (2026-11-16)
@@ -295,7 +295,7 @@ Tests: 75, all passing (round 3 had 69). The six new ones fail on the round 3 co
 
 | # | Severity | Finding | Evidence | Fix |
 |---|---|---|---|---|
-| 1 | High | **The GLB held more roof than `roof.json` wherever a city face crosses itself.** The city draws about one roof face in 25 with a twisted corner, so two of its edges cross. The triangle routine cannot handle such a ring and covered ground that is not roof. The studio measures the GLB, so the studio showed more area than the report. | 17 of 444 roof faces, on 12 of 64 houses (11 of 51 random). GLB against `roof.json`: +2.9%, +2.3%, +1.7%, +1.5%, +1.5%, +1.3%, +1.1% and five under 1%. The studio check failed on area on 7 random houses. City Hall's +0.58%, listed since round 1, was the same bug. | `planes.simple_loops` cuts a ring at each crossing and leaves out the small loop the twist encloses. Largest difference now 0.39%; the GLB of the other 52 houses is identical byte for byte. `checks.glb.roofAreaM2` records the mesh area. |
+| 1 | High | **The GLB held more roof than `roof.json` wherever a city face crosses itself.** The city draws about one roof face in 25 with a twisted corner, so two of its edges cross. The triangle routine cannot handle such a ring and covered ground that is not roof. The studio measures the GLB, so the studio showed more area than the report. | 17 of 444 roof faces, on 12 of 64 houses (11 of 51 random). GLB against `roof.json`: +2.9%, +2.3%, +1.7%, +1.5%, +1.5%, +1.3%, +1.1% and five under 1%. The studio check failed on area on 7 random houses. the civic building's +0.58%, listed since round 1, was the same bug. | `planes.simple_loops` cuts a ring at each crossing and leaves out the small loop the twist encloses. Largest difference now 0.39%; the GLB of the other 52 houses is identical byte for byte. `checks.glb.roofAreaM2` records the mesh area. |
 | 2 | Medium | **The wall test looked at cleaned corners, so a low wall could come and go.** The test asks whether a wall rises 10 cm above the middle of a roof edge. It was asked after cleaning and after the lidar re-tilt, which move corners by centimetres. | 239951: a wall 11 cm tall at the probe became 9.5 cm after the re-tilt, and 22 ft of step flashing turned into rake. 190679: cleaning moved an edge 8.7 cm off its wall (the limit is 8 cm), so 19 ft of step flashing was counted as rake with and without lidar. | The test now reads the city faces as delivered. Lidar supplies a pitch and says nothing about walls. Four random houses change (22, 19, 2 and 0.5 ft); no benchmark building does. |
 | 3 | Medium | **The small-plane rule did not enforce what its flag says.** It allowed any small planes up to 10% of the roof, 4 degrees apart, and said "the total area moves by under 0.5%". It also never looked at which side of 2 in 12 the two pitches fall. | Worst case by arithmetic: 10% of the roof at 60 degrees, 4 degrees apart, is 1.2% of the area. The IRC allows asphalt shingles only from 2 in 12 (R905.2.2). The three relaxed houses are far from both limits: 4.3 to 5.8 in 12, and 0.11 to 0.21% of the area. | The rule computes the area effect and stays a site check above 0.5%, and when one pitch is under 2 in 12 and the other is not. The flag prints both pitches. |
 | 4 | Low | **An info-level `regularize` flag hid a 0.8% loss of plan area.** | Sample house 220518: a corner moved 1.4 ft and the plan area fell 0.79%. On 64 houses cleaning changes the plan area by 0.03% on average and by more than 0.5% on this one house only. | `regularize` is a review flag when the plan area changed by more than 0.5%, and says by how much. |
@@ -320,7 +320,7 @@ Tests: 75, all passing (round 3 had 69). The six new ones fail on the round 3 co
 
 - **Line classes that flip with the lidar pitch.** Finding 2 removed the largest one. Nine of 64 houses still move 3 ft or more (14 ft at most). On the six looked at edge by edge, the edge is within 2 degrees of a class line (10 degrees off the contour for eave against rake), or sits on a plane that lidar re-tilted by more than 2 degrees. The other three trade ridge for hip at the 3 degree line, and both take the same cap. A hard line always has edges next to it; left alone.
 - **Permit checks on the older sample houses.** Run on all 31. None has a permit that changes the roof shape since January 2023; 5 have a repair or remodel permit (info). On 51 random houses the count is 0 permit site checks and 8 permit info flags.
-- **City Hall's GLB.** Closed by finding 1.
+- **the civic building's GLB.** Closed by finding 1.
 - **Not touched:** site checks on main planes where a sharp fit is 1.5 to 4 degrees off (needs a tape), faces partly under the roof on 204065, and the studio's own line totals.
 
 ### Checked and found correct
@@ -346,7 +346,7 @@ The full table is in `references/benchmark.md`. The baseline was tag `roof-measu
 | Line totals | 0.0 ft on all 13 |
 | Flags and severities | The same on all 13 |
 | Estimate or site check | The same on all 13 |
-| GLB area against `roof.json` | City Hall +0.58% to 0.00%; the other 12 were and are 0.00% |
+| GLB area against `roof.json` | the civic building +0.58% to 0.00%; the other 12 were and are 0.00% |
 
 On the 51 random houses: site checks 7 before and 7 after; review flags per house 1.7 before and after; line classes changed on 4 houses (finding 2); one flag changed from info to review (finding 4).
 

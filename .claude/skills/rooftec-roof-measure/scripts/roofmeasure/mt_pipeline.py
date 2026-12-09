@@ -139,7 +139,7 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     reg_metrics = _outline_metrics(model, F)
     non_roof = _non_roof(model, F, Polygon(ring_local).buffer(0), X, Y, Z)
     dims = mt_dims.compute(model, X, Y, Z, dtm, ground, F, outline_source, chimney=(owner or {}).get("chimneyHeightAboveRoof"))
-    east_jog = _east_jog(model, F)
+    east_jog, east_pieces = _east_jog(model, F)
     res["info"]["stepArtifacts"] = _drop_step_artifacts(model)
     fits = _fits_for(model, res)
     # property record (year built, remodel, stories, roof: Montana Cadastral API, no owner fields)
@@ -163,8 +163,10 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     site_check = (blocked[0]["message"] if blocked else
                   "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.")
     if non_roof["pct"] >= 2.0:
-        flags.append({"code": "outline-includes-non-roof", "severity": "review", "message": "%d of the %d raster cells inside the outline (%.1f%%, about %.0f sq ft) are well below the eave (under it less 0.5 m): ground, a fence strip or a deck. A lidar footprint can only overshoot there, so the area range is extended on the low side by %.1f%%." % (non_roof["cells"], non_roof["total"], non_roof["pct"], non_roof["areaFt2"], non_roof["pct"])})
-    ctx = {"nonRoofPct": non_roof["pct"], "nonRoof": non_roof, "dims": dims, "eastJogM": east_jog, "frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
+        flags.append({"code": "outline-includes-non-roof", "severity": "review", "message": "%d of the %d raster cells inside the outline (%.1f%%, about %.0f sq ft) are well below the eave (under it less 0.5 m): ground, a fence strip or a deck. Check the outline there; the range stays symmetric because an outline errs both ways (a deck in, a tree-hidden end out)." % (non_roof["cells"], non_roof["total"], non_roof["pct"], non_roof["areaFt2"])})
+    if non_roof.get("treeCellsAtEdge", 0) >= 3:
+        flags.append({"code": "tree-height-cells-at-outline-edge", "severity": "review", "message": "%d raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof." % non_roof["treeCellsAtEdge"]})
+    ctx = {"nonRoofPct": non_roof["pct"], "nonRoof": non_roof, "dims": dims, "eastJogM": east_jog, "eastMainPieces": east_pieces, "frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
            "outlineSource": outline_source, "attribution": S.ATTRIBUTION,
            "aerial": dict(aer_info, file="aerial.jpg"),
            "owner": owner,
@@ -209,6 +211,8 @@ def _non_roof(model, F, F_state, X, Y, Z):
     n_in, n_bad = int(inF.sum()), int(bad.sum())
     out = {"cells": n_bad, "total": n_in, "pct": round(100.0 * n_bad / max(n_in, 1), 1), "areaFt2": round(n_bad * 0.9144 ** 2 / M2_PER_FT2, 0),
            "eaveM": round(eave, 2), "ridgeM": round(top, 2), "treeCellsInside": trees}
+    edge_band = shapely.contains_xy(F.buffer(0.9), X, Y) & ~shapely.contains_xy(F.buffer(-0.9), X, Y) & fin
+    out["treeCellsAtEdge"] = int((edge_band & (Z > top + 0.5)).sum())
     only = shapely.contains_xy(F_state, X, Y) & fin & ~shapely.contains_xy(F, X, Y)
     z = Z[only]
     out.update({"footprintOnlyCells": int(only.sum()), "footprintOnlyLow": int((z < eave - 0.5).sum()), "footprintOnlyRoofHeight": int(((z >= eave - 0.5) & (z <= top + 0.5)).sum()),
@@ -217,11 +221,11 @@ def _non_roof(model, F, F_state, X, Y, Z):
 
 
 def _east_jog(model, F):
-    """The step in the east side of the outline, in metres along the main ridge: edges that run across the main ridge and face its east end.
-    Zero when the east side is one line."""
+    """(step, pieces): the step in the east side of the outline in metres along the main ridge (edges that run across the main ridge and face
+    its east end), and how many of those pieces make up the main block's own east wall (1 = one straight segment)."""
     ridges = sorted((e for e in model.edges if e["type"] == "ridge"), key=lambda e: -e["lengthM"])
     if not ridges:
-        return None
+        return None, 0
     e0 = ridges[0]
     u = np.array([e0["b"][0] - e0["a"][0], e0["b"][1] - e0["a"][1]])
     u = u / np.hypot(*u)
@@ -241,7 +245,7 @@ def _east_jog(model, F):
             outward = -outward
         if outward @ u > 0.7:
             pos.append(float(((a + b) / 2) @ u))
-    return round(max(pos) - min(pos), 2) if len(pos) >= 2 else 0.0
+    return (round(max(pos) - min(pos), 2), sum(1 for q in pos if q - min(pos) < 1.0)) if len(pos) >= 2 else (0.0, len(pos))
 
 
 def _drop_step_artifacts(model, max_len_m=1.5):

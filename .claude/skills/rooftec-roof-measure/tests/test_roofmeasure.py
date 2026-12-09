@@ -861,10 +861,10 @@ class AccuracyStudy(unittest.TestCase):
 class Lookup(unittest.TestCase):
     def test_address_normalising(self):
         n = cityapi.normalize_address
-        self.assertEqual(n("224 West 9th Street, Sioux Falls, SD 57104"), "224 W 9TH ST")
-        self.assertEqual(n("  7112 s. redstone ave "), "7112 S REDSTONE AVE")
+        self.assertEqual(n("100 West 1st Street, Sioux Falls, SD 57104"), "100 W 1ST ST")
+        self.assertEqual(n("  1 s. example ave "), "1 S EXAMPLE AVE")
         self.assertEqual(n("100 N West Ave"), "100 N WEST AVE")         # a street that is named after a direction
-        self.assertEqual(n("500 E 41st Street North"), "500 E 41ST ST N")
+        self.assertEqual(n("100 E 1st Street North"), "100 E 1ST ST N")
 
     def test_pick_solid_prefers_the_matching_building(self):
         fp, solid = fixture_house()
@@ -1060,7 +1060,7 @@ class Round5(unittest.TestCase):
     def test_a_face_drawn_with_a_twisted_corner_is_not_bigger_in_the_glb(self):
         # Held-out house 190679: a city face whose last two corners are swapped, so two of its edges cross. Ear
         # clipping covered 4.4 m2 that is not roof, and the GLB held 2.3% more area than roof.json (up to 2.9%
-        # on 12 of 64 houses; City Hall's 0.6% since round 1 was the same thing, with a spike instead of a twist).
+        # on 12 of 64 houses; the civic building's 0.6% since round 1 was the same thing, with a spike instead of a twist).
         def tri_area(loops):
             return sum(float(np.linalg.norm(planes.newell(q[list(t)]))) for q in loops for t in planes.triangulate(q[:, :2]))
         square = np.array([(0, 0, 0), (10, 0, 0), (10, 10, 0), (0, 10, 0)], float)

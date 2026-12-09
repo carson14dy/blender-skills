@@ -106,10 +106,11 @@ Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM
 | Trees behind the right end and at the front left | large conifer behind, deciduous behind, branch at front left | canopy over the roof raises: no tree flag | **cannot check** |
 | Back (north) is one flat wall, 2 stories, walkout (owner, F5) | one straight north eave, about 2 stories at the back and 1 at the front | 1 north-facing roof face(s), 1 north eave line(s); eave above grade 16.4 ft north, 9.8 ft south | **matches** |
 | Uncovered deck on the back is not roof (owner, F6) | deck of about 320 sq ft (county record) north of the house | state footprint cells outside the outline in use: 41; of those low (under the eave less 0.5 m): 19, tree height: 5. Outline in use: trace | **matches** |
-| East wall runs straight with no jogs, deck to garage (owner, F8) | one straight east wall | the roof outline steps 4.5 m (15 ft) where the garage meets the house block on the east side | **differs** |
+| House block's east wall runs straight, deck to garage, no jogs or bump-outs (owner, F8) | one straight east wall on the house block | 1 east wall segment(s) on the house block in the outline | **matches** |
+| The garage sticks out east past the house, steps behind it (owner, F13; distance not known by the owner) | garage east wall past the house block's east wall | the garage's east eave is 4.5 m (15 ft) past the house block's east edge in the traced outline (leaf-off 2023 trace: 4.65 +- 0.3 m) | **matches** |
 | Steps and a door behind the garage, A/C condenser on the east side (owner, F9, F10) | not roof; protect the condenser at tear-off | job-site notes only; no roof number changes | **cannot check** |
 | No solar panels on the roof yet (owner, F11) | none | the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner) | **cannot check** |
-| Reroofed 2022 | reroof 2022, weathered gray-brown shingles | county record: remodelled 2021, roof material 10 - Asphalt Shingle | **differs** |
+| Reroofed 2022 (owner; the owner's year wins over the county's) | reroof 2022, weathered gray-brown shingles | owner: 2022 (permit final 2022-03-10); county record: remodelled 2021 (the permit was applied 2021-12-17, so the county year is the application year), roof material 10 - Asphalt Shingle | **matches** |
 
 ## Field confirm
 
@@ -127,6 +128,7 @@ Tape 2 (optional check): the full eave run from (10.813, -5.247) to (9.011, -12.
 - **step-artifacts-ignored** (info): 1 wall-flashing piece(s), 3.9 ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m.
 - **outline-traced** (info): The outline was traced on the 2026 aerial instead of using the state footprint. Roof edges lean away from the camera, up to about 3 ft.
 - **outline-regularised** (info): The outline was turned 0.0 degrees onto the roof axes and its edges squared (8 snapped, 0 jogs under 1 m dropped): rake 8 pieces 109 ft, eave 5 pieces 146 ft, against 9 / 108 and 5 / 144 from the raw footprint.
+- **tree-height-cells-at-outline-edge** (review): 58 raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof.
 
 ## How to read this
 

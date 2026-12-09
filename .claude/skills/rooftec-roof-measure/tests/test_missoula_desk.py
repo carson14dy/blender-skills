@@ -283,8 +283,8 @@ class Office(unittest.TestCase):
         ar = self.s["areaRange"]
         self.assertGreaterEqual(ar["highPct"], 4.0)
         self.assertLessEqual(ar["highPct"], 12.0)
-        # the state footprint takes in the fence strip, the deck and tree tops on the north: the low side is wider than the high side
-        self.assertGreater(ar["lowPct"], ar["highPct"])
+        # the state footprint takes in the fence strip and the deck on the north: counted and flagged, and the range stays symmetric
+        self.assertEqual(ar["lowPct"], ar["highPct"])
         self.assertGreater(ar["nonRoofPct"], 0)
         self.assertIn("outline-includes-non-roof", {f["code"] for f in self.doc["flags"]})
 
@@ -417,11 +417,20 @@ class OfficeTrace(unittest.TestCase):
         north = rows["Back (north) is one flat wall, 2 stories, walkout"]
         self.assertEqual(north["result"], "matches", north["desk"])
 
-    def test_east_wall_jog_is_reported_not_forced(self):
-        east = [r for r in self.doc["photoCheck"] if r["item"].startswith("East wall runs straight")]
-        self.assertEqual(len(east), 1)
-        self.assertEqual(east[0]["result"], "differs")          # the garage's east eave is 4.5 m past the house block's east edge in both traces
-        self.assertIn("4.5 m", east[0]["desk"])
+    def test_garage_sticks_out_east_and_the_house_east_wall_is_one_segment(self):
+        # owner F8 and F13: the house block's east wall is one straight segment from the deck to the garage; the garage sticks out east past it
+        rows = {r["item"][:40]: r for r in self.doc["photoCheck"]}
+        wall = next(r for r in self.doc["photoCheck"] if r["item"].startswith("House block's east wall"))
+        self.assertEqual(wall["result"], "matches", wall["desk"])
+        out = next(r for r in self.doc["photoCheck"] if r["item"].startswith("The garage sticks out east"))
+        self.assertEqual(out["result"], "matches")
+        self.assertIn("4.5 m", out["desk"])
+        # and straight from the trace itself, independent of the fit: NE and E3 are the only vertices on the house block's east side
+        ring = np.array(self.trace["outline"])
+        ne, e3, gne = ring[1], ring[2], ring[3]
+        u = np.array([math.sin(math.radians(103.4)), math.cos(math.radians(103.4))])
+        self.assertGreater(float(gne @ u) - float(e3 @ u), 1.0)                  # the garage protrudes east of the house block
+        self.assertLess(abs(float(ne @ u) - float(e3 @ u)), 0.5)               # NE to E3 is one line across the ridge
 
     def test_deck_cells_are_not_roof(self):
         deck = [r for r in self.doc["photoCheck"] if r["item"].startswith("Uncovered deck")]
