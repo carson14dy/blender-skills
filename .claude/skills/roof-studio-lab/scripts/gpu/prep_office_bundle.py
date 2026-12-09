@@ -219,13 +219,14 @@ def main():
             ab = os.path.abspath(a.body_script)
             mb = os.path.join(md, "model_site.blend")
             cmd = [sys.executable, ab, "--model", mb, "--body", os.path.join(os.path.abspath(a.body_dir), "body.blend"), "--out", mb,
-                   "--shift-xy", repr(-sx), repr(-sy)] + (["--terrain", ter_name] if ter_name else [])
+                   "--shift-xy", repr(-sx), repr(-sy), "--keep-patch"]          # no --terrain: body_apply.py makes the (gap-free) cut
             r = subprocess.run(cmd, capture_output=True, text=True)
             sys.stdout.write(r.stdout[-600:])
             if r.returncode != 0:
                 print("prep_office_bundle: append_body failed:", r.stderr[-800:], file=sys.stderr)
                 return 5
-            r = subprocess.run([sys.executable, os.path.join(HERE, "body_apply.py"), mb], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, os.path.join(HERE, "body_apply.py"), mb] + (["--terrain", ter_name, "--body-json", os.path.join(os.path.abspath(a.body_dir), "body.json"),
+                                                                                            "--shift-xy", repr(-sx), repr(-sy)] if ter_name else []), capture_output=True, text=True)
             sys.stdout.write(r.stdout[-300:])
             if r.returncode != 0:
                 print("prep_office_bundle: body_apply failed:", r.stderr[-800:], file=sys.stderr)
@@ -249,7 +250,7 @@ def main():
             for f in fs:
                 if f.endswith(".blend1"):
                     os.remove(os.path.join(dp, f))
-        if a.body_dir or a.overlay:                  # scripts fixed after the main bundle (roof objects by collection, body colours, displacement report)
+        if a.overlay:                                # scripts fixed after the main bundle (roof objects by collection, body colours, displacement report)
             kd = os.path.join(root, "kit")
             os.makedirs(kd, exist_ok=True)
             for f in ("check_passes.py", "rg_common.py", "displacement_check.py", "render_demo_owner.py"):

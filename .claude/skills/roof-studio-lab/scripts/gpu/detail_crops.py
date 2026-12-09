@@ -27,6 +27,10 @@ def main(argv):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     OL.apply_owner_settings(bpy, sc)
+    if os.environ.get("RTX6000_ALLOW_CPU") == "1" and os.environ.get("CROP_SAMPLES"):        # CPU rehearsal only (the box never sets RTX6000_ALLOW_CPU)
+        sc.cycles.device, sc.cycles.samples, sc.cycles.adaptive_threshold = "CPU", int(os.environ["CROP_SAMPLES"]), 0.0
+        sc.cycles.use_denoising = False
+        sc.render.resolution_x, sc.render.resolution_y = int(os.environ.get("CROP_W", "1600")), int(os.environ.get("CROP_H", "900"))
     info = OL.apply_roof_displacement(bpy, sc, HERE, dicing_px=1.0)
     w = bpy.data.worlds.new("w")
     sc.world = w
@@ -68,8 +72,26 @@ def main(argv):
         cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
         sc.collection.objects.link(cam)
         cam.data.lens = 35
-        cam.location = t + perp * 1.3 + Vector((0, 0, 0.9))
-        cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
+        if name == "valley":
+            # the first valley crop looked along the valley from 1.3 m beside it at a grazing angle, where the courses of a steep plane are foreshortened
+            # to long diagonal bands and the tab slots read as floating dashes. Look at the valley from above, along the mean of the two planes' normals
+            # (both planes seen at <= ~30 degrees off face-on), image up = up the valley. The pattern itself was verified per plane (UV frame check).
+            nrm = Vector((0, 0, 0))
+            normals = {f["id"]: Vector(f["normal"]) for f in fac["facets"]}
+            for fid_ in e["facets"]:
+                nrm += normals[fid_]
+            nrm = nrm.normalized() if nrm.length > 1e-6 else Vector((0, 0, 1))
+            up_dir = (d - nrm * d.dot(nrm)).normalized()
+            if up_dir.z < 0:
+                up_dir = -up_dir
+            back = nrm
+            right = up_dir.cross(back).normalized()
+            from mathutils import Matrix
+            cam.matrix_world = Matrix(((right.x, up_dir.x, back.x, 0), (right.y, up_dir.y, back.y, 0), (right.z, up_dir.z, back.z, 0), (0, 0, 0, 1)))
+            cam.location = t + nrm * 1.7
+        else:
+            cam.location = t + perp * 1.3 + Vector((0, 0, 0.9))
+            cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.camera = cam
         sc.render.filepath = os.path.join(out, f"crop_{name}.png")
         vram.reset()

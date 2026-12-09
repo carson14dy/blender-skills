@@ -224,6 +224,64 @@ def _base_colour(objs):
     return (0.13, 0.125, 0.12)
 
 
+def _facet_faces(vset, n, c0):
+    """Faces of ONE facet that touch the vertex set vset: coplanar with the facet (normal and plane offset), so the faces of a neighbouring facet that
+    shares a ridge/hip vertex are not picked up."""
+    out, seen = [], set()
+    for v in vset:
+        if not v.is_valid:
+            continue
+        for fc in v.link_faces:
+            if fc in seen or not fc.is_valid:
+                continue
+            if abs(fc.normal.dot(n)) > 0.9999 and abs((fc.calc_center_median() - c0).dot(n)) < 2e-3:
+                seen.add(fc)
+                out.append(fc)
+    return out
+
+
+def _quadrangulate(bm, faces, n, c0):
+    """Merge the facet's coplanar triangle pairs into convex quads (bmesh join_triangles). The measured model is triangulated with long sliver
+    triangles whose shared diagonals run from ridge to eave: Cycles' adaptive subdivision dices the two sides of such an INTERNAL edge with different
+    patch shapes and leaves a dashed dark seam along it (aerial_34 of the first GPU run). A quad is Cycles' native patch: no internal edge, no seam,
+    and the relief is as in the triangle case. The outline of the facet (every boundary edge and vertex) is untouched. Returns the facet's faces."""
+    import bmesh
+    vset = {v for fc in faces for v in fc.verts}
+    bmesh.ops.join_triangles(bm, faces=list(faces), angle_face_threshold=0.01, angle_shape_threshold=math.pi)
+    return _facet_faces(vset, n, c0)
+
+
+def uv_frame_check(bm, uvl, facets_frames, tol=1e-6):
+    """UV-space check of the shingle mapping, per roof plane: u must run along the plane's eave (the courses are lines of constant v), v up the slope,
+    and one UV unit must be one metre in both directions (no stretch, no shear). For every face of the plane: the 3D derivatives dP/du and dP/dv of
+    the face's UV map are measured; |dP/du| = |dP/dv| = 1 and dP/du . dP/dv = 0 (tol), and dP/du is parallel to the plane's own eave edge direction
+    (the facet's eave edges when it has them, else the horizontal contour). Returns {facet: {"faces","max_scale_err","max_shear","max_eave_angle_deg"}}."""
+    import numpy as np
+    out = {}
+    for fid, faces, eave_dirs in facets_frames:
+        worst = {"faces": 0, "max_scale_err": 0.0, "max_shear": 0.0, "max_eave_angle_deg": 0.0}
+        for fc in faces:
+            if not fc.is_valid or len(fc.verts) < 3:
+                continue
+            loops = list(fc.loops)
+            P = [np.array(lp.vert.co[:]) for lp in loops[:3]]
+            Q = [np.array(lp[uvl].uv[:]) for lp in loops[:3]]
+            B = np.array([Q[1] - Q[0], Q[2] - Q[0]]).T
+            if abs(np.linalg.det(B)) < 1e-12:
+                continue
+            J = np.array([P[1] - P[0], P[2] - P[0]]).T @ np.linalg.inv(B)
+            ju, jv = J[:, 0], J[:, 1]
+            worst["faces"] += 1
+            worst["max_scale_err"] = max(worst["max_scale_err"], abs(np.linalg.norm(ju) - 1.0), abs(np.linalg.norm(jv) - 1.0))
+            worst["max_shear"] = max(worst["max_shear"], abs(float(ju @ jv)))
+            for d in eave_dirs:
+                cosang = abs(float(ju @ d)) / (np.linalg.norm(ju) * np.linalg.norm(d))
+                worst["max_eave_angle_deg"] = max(worst["max_eave_angle_deg"], math.degrees(math.acos(min(1.0, cosang))))
+        worst["ok"] = worst["max_scale_err"] <= tol * 1e3 and worst["max_shear"] <= tol * 1e3 and worst["max_eave_angle_deg"] <= 0.1
+        out[str(fid)] = worst
+    return out
+
+
 def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, flat_white=False):
     """Replace the roof in the RENDER by a displaced shingle copy. Returns an info dict (for the manifest)."""
     import sys
@@ -243,6 +301,17 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
         v[dm] = 0.0
     inner_all = []
     info_f = []
+    merge_info = []
+    facet_frames = []
+    facet_faces_out = {}
+    eave_by_facet = {}
+    for e in C.geometric_edges(bm, label, res["facets"]):
+        if e["kind"] == "eave":
+            import numpy as np
+            d_ = np.array(e["b"]) - np.array(e["a"])
+            if np.linalg.norm(d_) > 1e-6:
+                for fid_ in e["facets"]:
+                    eave_by_facet.setdefault(fid_, []).append(d_ / np.linalg.norm(d_))
     bm.faces.ensure_lookup_table()
     facet_faces = [[bm.faces[i] for i in f["faces"]] for f in res["facets"]]   # BMFace objects: they survive the insets
     for f, faces in zip(res["facets"], facet_faces):
@@ -258,6 +327,13 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
         a = s.cross(n).normalized()
         verts = {v for fc in faces for v in fc.verts}
         v0 = min((p.co.dot(-s)) for p in verts)
+        n_tri_in = len(faces)
+        if os.environ.get("OWNER_QUADS", "1") == "1":
+            faces = _quadrangulate(bm, faces, n, Vector(f["centre"]))
+            facet_faces_out[f["id"]] = faces
+            verts = {v for fc in faces for v in fc.verts}
+        merge_info.append({"facet": f["id"], "faces_in": n_tri_in, "faces_out": len(faces), "quads": sum(1 for fc in faces if len(fc.verts) == 4)})
+        facet_frames.append((f["id"], faces, [e_dir for e_dir in eave_by_facet.get(f["id"], [])] or [a]))
         for fc in faces:
             for lp in fc.loops:
                 lp[uvl].uv = (lp.vert.co.dot(a), lp.vert.co.dot(-s) - v0)
@@ -274,6 +350,10 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
         inner_all.extend(inner)
         info_f.append({"facet": f["id"], "area_m2": f["area_m2"], "pitch_in12": f["pitch_in12"]})
     bm.normal_update()
+    uv_check = uv_frame_check(bm, uvl, facet_frames)
+    uv_ok = all(v["ok"] for v in uv_check.values())
+    print("owner_look: shingle UV frame per plane (courses parallel to the eave, tabs perpendicular, 1 UV = 1 m):", "PASS" if uv_ok else "FAIL",
+          json.dumps({k: {"eave_deg": round(v["max_eave_angle_deg"], 4), "scale": round(v["max_scale_err"], 7), "shear": round(v["max_shear"], 7)} for k, v in uv_check.items()}), flush=True)
     me = bpy.data.meshes.new("roof-displaced")
     bm.to_mesh(me)
     bm.free()
@@ -295,4 +375,5 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
             "scene_dicing_rate": sc.cycles.dicing_rate, "feature_set": "n/a in Blender 5.3 (adaptive subdivision is a modifier option)",
             "shingle": {"strip_in": [39.375, 13.25], "exposure_in": 5.625, "tab_in": 39.375 / 3, "starter_course": True, "stagger": "random per course"},
             "not_modelled": "ridge/hip cap shingles, drip edge geometry, closed-cut valley detail, pipe boots (no positions given)",
+            "quadrangulation": merge_info, "uv_check": uv_check, "uv_check_ok": uv_ok,
             "facets": info_f, "original_roof_meshes_hidden_from_render": [o.name for o in objs]}
