@@ -131,7 +131,17 @@ def main(argv=None):
     p.add_argument("--office-field", help="filled-in field numbers for the office (template: references/study/office-field-input.json); reruns the study against them")
     p.add_argument("--out", default="out/study", help="folder for study.json and study.md")
     p.add_argument("--phases", type=int, default=4, help="raster offsets per axis for the desk runs on Sioux Falls (default 4, so 16 grid placements)")
+    p = sub.add_parser("sixinch", help="6-inch check: per line type, the share of lines within 0.152 m, the bias and the coverage of the printed +-")
+    p.add_argument("--records", required=True, help='JSON list of {"type","measuredM","truthM","printedPmM"} (one per line or per line total; printedPmM optional)')
+    p.add_argument("--title", default="6-inch check")
     a = ap.parse_args(argv)
+    if a.cmd == "sixinch":
+        from roofmeasure import study
+        with open(a.records, encoding="utf-8") as f:
+            recs = json.load(f)
+        r = study.six_inch_check(recs["records"] if isinstance(recs, dict) else recs)
+        print(study.six_inch_markdown(r, a.title))
+        return 0 if r["allWithin"] else 1
     if a.cmd == "desk":
         return _desk(a)
     if a.cmd == "study":

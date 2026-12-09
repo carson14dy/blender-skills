@@ -309,6 +309,12 @@ class OfficeStudy(unittest.TestCase):
             self.assertIn(c["result"], ("consistent", "inconsistent", "can't tell"))
             self.assertTrue(re.search(r"\d", c["numbers"]))
 
+    def test_sioux_results_carry_the_sigma_and_six_inch_checks(self):
+        for k in ("b", "c"):
+            self.assertIn("rmsInSigma", self.res["sioux"][k]["sigmaCheck"]["area"])
+            self.assertEqual(self.res["sioux"][k]["sixInch"]["tolM"], study.SIX_INCH_M)
+        self.assertFalse(self.res["sioux"]["a"]["sixInch"]["allWithin"])
+
     def test_the_two_sioux_falls_desk_tests_use_the_same_truth(self):
         for k in ("b", "c"):
             self.assertEqual(self.res["sioux"][k]["share"]["runs"], len(self.res["sioux"][k]["perRun"]))
@@ -382,6 +388,45 @@ class FieldRerun(unittest.TestCase):
         self.assertTrue(55 < ft["T1"] < 70)                          # the north eave now runs to the straight east wall
         self.assertTrue(30 < ft["T3"] < 40 and ft["T3footprint"] > ft["T3"])
         self.assertTrue(ft["T4"] > 50)
+
+
+class SixInchAndSigma(unittest.TestCase):
+    def test_six_inch_fraction_bias_and_coverage_per_type(self):
+        recs = [{"type": "ridge", "measuredM": 10.10, "truthM": 10.0, "printedPmM": 0.2},      # +0.10 m: within 6 in, inside its +-
+                {"type": "ridge", "measuredM": 9.70, "truthM": 10.0, "printedPmM": 0.2},       # -0.30 m: outside both
+                {"type": "ridge", "measuredM": 10.15, "truthM": 10.0, "printedPmM": 0.2},      # +0.15 m: just within 0.152
+                {"type": "eave", "measuredM": 5.0, "truthM": 5.0},
+                {"type": "eave", "measuredM": 5.2, "truthM": None}]                             # unknown truth: skipped, not zero
+        r = study.six_inch_check(recs)
+        self.assertEqual(r["perType"]["ridge"]["n"], 3)
+        self.assertAlmostEqual(r["perType"]["ridge"]["fractionWithin"], 2 / 3, places=2)
+        self.assertAlmostEqual(r["perType"]["ridge"]["biasM"], -0.05 / 3, places=3)
+        self.assertAlmostEqual(r["perType"]["ridge"]["coverage"], 2 / 3, places=2)
+        self.assertEqual(r["perType"]["eave"]["n"], 1)
+        self.assertIsNone(r["perType"]["eave"]["coverage"])
+        self.assertFalse(r["allWithin"])
+        self.assertTrue(study.six_inch_check([recs[3]])["allWithin"])
+
+    def test_six_inch_limit_is_0_152_m(self):
+        self.assertAlmostEqual(study.SIX_INCH_M, 0.1524, delta=0.0005)
+        r = study.six_inch_check([{"type": "valley", "measuredM": 3.1519, "truthM": 3.0}, {"type": "valley", "measuredM": 3.1521, "truthM": 3.0}])
+        self.assertEqual(r["perType"]["valley"]["withinCount"], 1)
+
+    def test_totals_become_records_in_metres_and_skip_unknown(self):
+        s = summary(edges={"ridge": 66.1})
+        recs = study.totals_as_records(s, {"ridge": 66.1, "valley": None}, {"ridge": 1.0})
+        self.assertEqual(len(recs), 1)
+        self.assertAlmostEqual(recs[0]["measuredM"], 66.1 * 0.3048, places=6)
+        self.assertAlmostEqual(recs[0]["printedPmM"], 0.3048, places=6)
+
+    def test_sigma_check_reports_bias_spread_and_rms_in_sigma_units(self):
+        runs = [summary(area=2388 + d, pitch=5.95) for d in (-38.0, 0.0, 38.0)]
+        sc = study.sigma_check(runs, TRUTH | {"pitchSigmaIn12": 0.05, "edgesSigmaFt": {"eave": 1.1}})
+        self.assertAlmostEqual(sc["area"]["bias"], 0.0, places=6)
+        self.assertAlmostEqual(sc["area"]["spreadInSigma"], 1.0, places=1)
+        self.assertAlmostEqual(sc["area"]["rmsInSigma"], 0.8, places=1)
+        self.assertEqual(sc["eave"]["bias"], 0.0)
+        self.assertIsNone(sc["hip"]["rmsInSigma"])                  # a truth sigma of 0 gives no ratio, not a division error
 
 
 class Compare(unittest.TestCase):

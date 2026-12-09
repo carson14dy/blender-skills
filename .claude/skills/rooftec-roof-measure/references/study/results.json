@@ -156,6 +156,139 @@
      "allLines": false
     },
     "pass": false
+   },
+   "sigmaCheck": {
+    "area": {
+     "n": 1,
+     "truth": 2388.0,
+     "sigmaTruth": 38,
+     "bias": -40.1,
+     "spreadSd": null,
+     "rms": 40.1,
+     "rmsInSigma": 1.1,
+     "spreadInSigma": null
+    },
+    "pitch": {
+     "n": 1,
+     "truth": 5.95,
+     "sigmaTruth": 0.05,
+     "bias": 0.05,
+     "spreadSd": null,
+     "rms": 0.05,
+     "rmsInSigma": 1.0,
+     "spreadInSigma": null
+    },
+    "ridge": {
+     "n": 1,
+     "truth": 66.1,
+     "sigmaTruth": 1.1,
+     "bias": -21.0,
+     "spreadSd": null,
+     "rms": 21.0,
+     "rmsInSigma": 19.1,
+     "spreadInSigma": null
+    },
+    "hip": {
+     "n": 1,
+     "truth": 0.0,
+     "sigmaTruth": 0.0,
+     "bias": 3.9,
+     "spreadSd": null,
+     "rms": 3.9,
+     "rmsInSigma": null,
+     "spreadInSigma": null
+    },
+    "valley": {
+     "n": 1,
+     "truth": 28.4,
+     "sigmaTruth": 1.5,
+     "bias": -28.4,
+     "spreadSd": null,
+     "rms": 28.4,
+     "rmsInSigma": 18.9,
+     "spreadInSigma": null
+    },
+    "eave": {
+     "n": 1,
+     "truth": 100.0,
+     "sigmaTruth": 1.1,
+     "bias": -3.0,
+     "spreadSd": null,
+     "rms": 3.0,
+     "rmsInSigma": 2.7,
+     "spreadInSigma": null
+    },
+    "rake": {
+     "n": 1,
+     "truth": 150.5,
+     "sigmaTruth": 3.0,
+     "bias": 11.7,
+     "spreadSd": null,
+     "rms": 11.7,
+     "rmsInSigma": 3.9,
+     "spreadInSigma": null
+    }
+   },
+   "sixInch": {
+    "tolM": 0.152,
+    "perType": {
+     "eave": {
+      "n": 1,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -0.9144,
+      "rmsM": 0.9144,
+      "maxAbsM": 0.9144,
+      "p95AbsM": 0.9144,
+      "coverage": null,
+      "printedN": 0
+     },
+     "hip": {
+      "n": 1,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": 1.1887,
+      "rmsM": 1.1887,
+      "maxAbsM": 1.1887,
+      "p95AbsM": 1.1887,
+      "coverage": null,
+      "printedN": 0
+     },
+     "rake": {
+      "n": 1,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": 3.5662,
+      "rmsM": 3.5662,
+      "maxAbsM": 3.5662,
+      "p95AbsM": 3.5662,
+      "coverage": null,
+      "printedN": 0
+     },
+     "ridge": {
+      "n": 1,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -6.4008,
+      "rmsM": 6.4008,
+      "maxAbsM": 6.4008,
+      "p95AbsM": 6.4008,
+      "coverage": null,
+      "printedN": 0
+     },
+     "valley": {
+      "n": 1,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -8.6563,
+      "rmsM": 8.6563,
+      "maxAbsM": 8.6563,
+      "p95AbsM": 8.6563,
+      "coverage": null,
+      "printedN": 0
+     }
+    },
+    "allWithin": false
    }
   },
   "b": {
@@ -711,7 +844,140 @@
      "planes": 6,
      "rangePct": 11.5
     }
-   ]
+   ],
+   "sigmaCheck": {
+    "area": {
+     "n": 16,
+     "truth": 2388.0,
+     "sigmaTruth": 38,
+     "bias": -52.137,
+     "spreadSd": 16.524,
+     "rms": 54.537,
+     "rmsInSigma": 1.4,
+     "spreadInSigma": 0.4
+    },
+    "pitch": {
+     "n": 16,
+     "truth": 5.95,
+     "sigmaTruth": 0.05,
+     "bias": -0.087,
+     "spreadSd": 0.091,
+     "rms": 0.124,
+     "rmsInSigma": 2.5,
+     "spreadInSigma": 1.8
+    },
+    "ridge": {
+     "n": 16,
+     "truth": 66.1,
+     "sigmaTruth": 1.1,
+     "bias": -17.369,
+     "spreadSd": 8.872,
+     "rms": 19.377,
+     "rmsInSigma": 17.6,
+     "spreadInSigma": 8.1
+    },
+    "hip": {
+     "n": 16,
+     "truth": 0.0,
+     "sigmaTruth": 0.0,
+     "bias": 21.312,
+     "spreadSd": 7.365,
+     "rms": 22.474,
+     "rmsInSigma": null,
+     "spreadInSigma": null
+    },
+    "valley": {
+     "n": 16,
+     "truth": 28.4,
+     "sigmaTruth": 1.5,
+     "bias": -3.994,
+     "spreadSd": 12.859,
+     "rms": 13.075,
+     "rmsInSigma": 8.7,
+     "spreadInSigma": 8.6
+    },
+    "eave": {
+     "n": 16,
+     "truth": 100.0,
+     "sigmaTruth": 1.1,
+     "bias": 0.662,
+     "spreadSd": 5.797,
+     "rms": 5.652,
+     "rmsInSigma": 5.1,
+     "spreadInSigma": 5.3
+    },
+    "rake": {
+     "n": 16,
+     "truth": 150.5,
+     "sigmaTruth": 3.0,
+     "bias": -1.056,
+     "spreadSd": 19.88,
+     "rms": 19.278,
+     "rmsInSigma": 6.4,
+     "spreadInSigma": 6.6
+    }
+   },
+   "sixInch": {
+    "tolM": 0.152,
+    "perType": {
+     "eave": {
+      "n": 16,
+      "fractionWithin": 0.125,
+      "withinCount": 2,
+      "biasM": 0.2019,
+      "rmsM": 1.7228,
+      "maxAbsM": 3.9014,
+      "p95AbsM": 3.0099,
+      "coverage": null,
+      "printedN": 0
+     },
+     "hip": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": 6.4961,
+      "rmsM": 6.85,
+      "maxAbsM": 10.0279,
+      "p95AbsM": 9.2278,
+      "coverage": null,
+      "printedN": 0
+     },
+     "rake": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -0.3219,
+      "rmsM": 5.8759,
+      "maxAbsM": 11.43,
+      "p95AbsM": 9.967,
+      "coverage": null,
+      "printedN": 0
+     },
+     "ridge": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -5.294,
+      "rmsM": 5.9061,
+      "maxAbsM": 8.5039,
+      "p95AbsM": 8.4811,
+      "coverage": null,
+      "printedN": 0
+     },
+     "valley": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -1.2173,
+      "rmsM": 3.9854,
+      "maxAbsM": 8.6563,
+      "p95AbsM": 8.6563,
+      "coverage": null,
+      "printedN": 0
+     }
+    },
+    "allWithin": false
+   }
   },
   "b-mean": {
    "label": "Inferred",
@@ -1266,7 +1532,140 @@
      "planes": 5,
      "rangePct": 10.8
     }
-   ]
+   ],
+   "sigmaCheck": {
+    "area": {
+     "n": 16,
+     "truth": 2388.0,
+     "sigmaTruth": 38,
+     "bias": -51.844,
+     "spreadSd": 5.022,
+     "rms": 52.071,
+     "rmsInSigma": 1.4,
+     "spreadInSigma": 0.1
+    },
+    "pitch": {
+     "n": 16,
+     "truth": 5.95,
+     "sigmaTruth": 0.05,
+     "bias": -0.018,
+     "spreadSd": 0.028,
+     "rms": 0.033,
+     "rmsInSigma": 0.7,
+     "spreadInSigma": 0.6
+    },
+    "ridge": {
+     "n": 16,
+     "truth": 66.1,
+     "sigmaTruth": 1.1,
+     "bias": -20.306,
+     "spreadSd": 5.716,
+     "rms": 21.047,
+     "rmsInSigma": 19.1,
+     "spreadInSigma": 5.2
+    },
+    "hip": {
+     "n": 16,
+     "truth": 0.0,
+     "sigmaTruth": 0.0,
+     "bias": 20.938,
+     "spreadSd": 8.0,
+     "rms": 22.324,
+     "rmsInSigma": null,
+     "spreadInSigma": null
+    },
+    "valley": {
+     "n": 16,
+     "truth": 28.4,
+     "sigmaTruth": 1.5,
+     "bias": -7.412,
+     "spreadSd": 0.91,
+     "rms": 7.465,
+     "rmsInSigma": 5.0,
+     "spreadInSigma": 0.6
+    },
+    "eave": {
+     "n": 16,
+     "truth": 100.0,
+     "sigmaTruth": 1.1,
+     "bias": 2.325,
+     "spreadSd": 4.902,
+     "rms": 5.285,
+     "rmsInSigma": 4.8,
+     "spreadInSigma": 4.5
+    },
+    "rake": {
+     "n": 16,
+     "truth": 150.5,
+     "sigmaTruth": 3.0,
+     "bias": -10.656,
+     "spreadSd": 12.672,
+     "rms": 16.251,
+     "rmsInSigma": 5.4,
+     "spreadInSigma": 4.2
+    }
+   },
+   "sixInch": {
+    "tolM": 0.152,
+    "perType": {
+     "eave": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": 0.7087,
+      "rmsM": 1.611,
+      "maxAbsM": 3.749,
+      "p95AbsM": 3.1775,
+      "coverage": null,
+      "printedN": 0
+     },
+     "hip": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": 6.3818,
+      "rmsM": 6.8045,
+      "maxAbsM": 11.0947,
+      "p95AbsM": 9.3574,
+      "coverage": null,
+      "printedN": 0
+     },
+     "rake": {
+      "n": 16,
+      "fractionWithin": 0.062,
+      "withinCount": 1,
+      "biasM": -3.248,
+      "rmsM": 4.9533,
+      "maxAbsM": 9.6622,
+      "p95AbsM": 8.3591,
+      "coverage": null,
+      "printedN": 0
+     },
+     "ridge": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -6.1893,
+      "rmsM": 6.4151,
+      "maxAbsM": 8.8697,
+      "p95AbsM": 8.2982,
+      "coverage": null,
+      "printedN": 0
+     },
+     "valley": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -2.2593,
+      "rmsM": 2.2752,
+      "maxAbsM": 3.1394,
+      "p95AbsM": 2.6822,
+      "coverage": null,
+      "printedN": 0
+     }
+    },
+    "allWithin": false
+   }
   },
   "b-raw": {
    "label": "Inferred",
@@ -1821,7 +2220,140 @@
      "planes": 5,
      "rangePct": 14.3
     }
-   ]
+   ],
+   "sigmaCheck": {
+    "area": {
+     "n": 16,
+     "truth": 2388.0,
+     "sigmaTruth": 38,
+     "bias": -56.719,
+     "spreadSd": 10.126,
+     "rms": 57.56,
+     "rmsInSigma": 1.5,
+     "spreadInSigma": 0.3
+    },
+    "pitch": {
+     "n": 16,
+     "truth": 5.95,
+     "sigmaTruth": 0.05,
+     "bias": -0.066,
+     "spreadSd": 0.083,
+     "rms": 0.104,
+     "rmsInSigma": 2.1,
+     "spreadInSigma": 1.7
+    },
+    "ridge": {
+     "n": 16,
+     "truth": 66.1,
+     "sigmaTruth": 1.1,
+     "bias": -20.012,
+     "spreadSd": 11.527,
+     "rms": 22.914,
+     "rmsInSigma": 20.8,
+     "spreadInSigma": 10.5
+    },
+    "hip": {
+     "n": 16,
+     "truth": 0.0,
+     "sigmaTruth": 0.0,
+     "bias": 21.85,
+     "spreadSd": 7.603,
+     "rms": 23.057,
+     "rmsInSigma": null,
+     "spreadInSigma": null
+    },
+    "valley": {
+     "n": 16,
+     "truth": 28.4,
+     "sigmaTruth": 1.5,
+     "bias": -5.206,
+     "spreadSd": 3.536,
+     "rms": 6.231,
+     "rmsInSigma": 4.2,
+     "spreadInSigma": 2.4
+    },
+    "eave": {
+     "n": 16,
+     "truth": 100.0,
+     "sigmaTruth": 1.1,
+     "bias": 1.55,
+     "spreadSd": 3.509,
+     "rms": 3.735,
+     "rmsInSigma": 3.4,
+     "spreadInSigma": 3.2
+    },
+    "rake": {
+     "n": 16,
+     "truth": 150.5,
+     "sigmaTruth": 3.0,
+     "bias": -1.325,
+     "spreadSd": 24.649,
+     "rms": 23.903,
+     "rmsInSigma": 8.0,
+     "spreadInSigma": 8.2
+    }
+   },
+   "sixInch": {
+    "tolM": 0.152,
+    "perType": {
+     "eave": {
+      "n": 16,
+      "fractionWithin": 0.125,
+      "withinCount": 2,
+      "biasM": 0.4724,
+      "rmsM": 1.1383,
+      "maxAbsM": 3.0785,
+      "p95AbsM": 1.9355,
+      "coverage": null,
+      "printedN": 0
+     },
+     "hip": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": 6.6599,
+      "rmsM": 7.0277,
+      "maxAbsM": 10.8204,
+      "p95AbsM": 10.4318,
+      "coverage": null,
+      "printedN": 0
+     },
+     "rake": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -0.4039,
+      "rmsM": 7.2856,
+      "maxAbsM": 17.0688,
+      "p95AbsM": 14.2342,
+      "coverage": null,
+      "printedN": 0
+     },
+     "ridge": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -6.0998,
+      "rmsM": 6.9843,
+      "maxAbsM": 14.2037,
+      "p95AbsM": 10.1803,
+      "coverage": null,
+      "printedN": 0
+     },
+     "valley": {
+      "n": 16,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -1.5869,
+      "rmsM": 1.8992,
+      "maxAbsM": 2.4079,
+      "p95AbsM": 2.4079,
+      "coverage": null,
+      "printedN": 0
+     }
+    },
+    "allWithin": false
+   }
   },
   "c": {
    "label": "Inferred",
@@ -2824,7 +3356,140 @@
      "planes": 6,
      "rangePct": 12.6
     }
-   ]
+   ],
+   "sigmaCheck": {
+    "area": {
+     "n": 48,
+     "truth": 2388.0,
+     "sigmaTruth": 38,
+     "bias": -77.975,
+     "spreadSd": 139.921,
+     "rms": 158.903,
+     "rmsInSigma": 4.2,
+     "spreadInSigma": 3.7
+    },
+    "pitch": {
+     "n": 48,
+     "truth": 5.95,
+     "sigmaTruth": 0.05,
+     "bias": -0.122,
+     "spreadSd": 0.163,
+     "rms": 0.202,
+     "rmsInSigma": 4.0,
+     "spreadInSigma": 3.3
+    },
+    "ridge": {
+     "n": 48,
+     "truth": 66.1,
+     "sigmaTruth": 1.1,
+     "bias": -22.525,
+     "spreadSd": 13.372,
+     "rms": 26.124,
+     "rmsInSigma": 23.7,
+     "spreadInSigma": 12.2
+    },
+    "hip": {
+     "n": 48,
+     "truth": 0.0,
+     "sigmaTruth": 0.0,
+     "bias": 13.965,
+     "spreadSd": 13.488,
+     "rms": 19.317,
+     "rmsInSigma": null,
+     "spreadInSigma": null
+    },
+    "valley": {
+     "n": 48,
+     "truth": 28.4,
+     "sigmaTruth": 1.5,
+     "bias": -11.102,
+     "spreadSd": 16.699,
+     "rms": 19.907,
+     "rmsInSigma": 13.3,
+     "spreadInSigma": 11.1
+    },
+    "eave": {
+     "n": 48,
+     "truth": 100.0,
+     "sigmaTruth": 1.1,
+     "bias": -4.415,
+     "spreadSd": 13.999,
+     "rms": 14.539,
+     "rmsInSigma": 13.2,
+     "spreadInSigma": 12.7
+    },
+    "rake": {
+     "n": 48,
+     "truth": 150.5,
+     "sigmaTruth": 3.0,
+     "bias": 14.317,
+     "spreadSd": 42.313,
+     "rms": 44.25,
+     "rmsInSigma": 14.8,
+     "spreadInSigma": 14.1
+    }
+   },
+   "sixInch": {
+    "tolM": 0.152,
+    "perType": {
+     "eave": {
+      "n": 48,
+      "fractionWithin": 0.021,
+      "withinCount": 1,
+      "biasM": -1.3456,
+      "rmsM": 4.4314,
+      "maxAbsM": 11.8262,
+      "p95AbsM": 10.7747,
+      "coverage": null,
+      "printedN": 0
+     },
+     "hip": {
+      "n": 48,
+      "fractionWithin": 0.25,
+      "withinCount": 12,
+      "biasM": 4.2564,
+      "rmsM": 5.8878,
+      "maxAbsM": 17.1602,
+      "p95AbsM": 12.1173,
+      "coverage": null,
+      "printedN": 0
+     },
+     "rake": {
+      "n": 48,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": 4.3637,
+      "rmsM": 13.4874,
+      "maxAbsM": 52.5475,
+      "p95AbsM": 29.8887,
+      "coverage": null,
+      "printedN": 0
+     },
+     "ridge": {
+      "n": 48,
+      "fractionWithin": 0.021,
+      "withinCount": 1,
+      "biasM": -6.8656,
+      "rmsM": 7.9626,
+      "maxAbsM": 18.7452,
+      "p95AbsM": 12.5821,
+      "coverage": null,
+      "printedN": 0
+     },
+     "valley": {
+      "n": 48,
+      "fractionWithin": 0.0,
+      "withinCount": 0,
+      "biasM": -3.3839,
+      "rmsM": 6.0677,
+      "maxAbsM": 12.5273,
+      "p95AbsM": 8.6563,
+      "coverage": null,
+      "printedN": 0
+     }
+    },
+    "allWithin": false
+   }
   }
  },
  "office": {

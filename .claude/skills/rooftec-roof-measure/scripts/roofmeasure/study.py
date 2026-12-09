@@ -426,7 +426,12 @@ def run_sioux_falls(run_dir, truth, phases=4, seeds=(0, 1, 2)):
                     "desk": score(ag["median"], truth, "desk"), "stage1": score(ag["median"], truth, "stage1"),
                     "share": share_passing(runs, truth, "desk"),
                     "areaErrPct": sorted(round(100.0 * (r["slopedAreaFt2"] - truth["slopedAreaFt2"]) / truth["slopedAreaFt2"], 1) for r in runs),
-                    "perRun": [_brief(r) for r in runs]}
+                    "perRun": [_brief(r) for r in runs],
+                    "sigmaCheck": sigma_check([_brief(r) for r in runs], truth),
+                    "sixInch": six_inch_check([rec for r in runs for rec in totals_as_records(r, truth.get("edgesFt"))])}
+    if "a" in out:
+        out["a"]["sigmaCheck"] = sigma_check([out["a"]["summary"]], truth)
+        out["a"]["sixInch"] = six_inch_check(totals_as_records({"edgeTotals": {k: {"lengthFt": v} for k, v in out["a"]["summary"]["edges"].items()}}, truth.get("edgesFt")))
     return out
 
 
@@ -995,4 +1000,97 @@ def study_markdown(res):
     for c in o.get("ownerChecks", []):
         L.append("- **%s**: %s. %s" % (c["result"], c["fact"], c["numbers"]))
     L += ["", "Field: %s" % res["field"].get("text", res["field"]["status"]), ""]
+    return "\n".join(L)
+
+
+# ======================================================================================================================
+# 6-inch check (owner target: every roof line within +-6 in) and the sigma cross-check
+# ======================================================================================================================
+SIX_INCH_M = 0.152
+FT_M = 0.3048
+
+
+def _quantile(v, q):
+    v = sorted(v)
+    if not v:
+        return None
+    k = (len(v) - 1) * q
+    lo, hi = int(math.floor(k)), int(math.ceil(k))
+    return v[lo] + (v[hi] - v[lo]) * (k - lo)
+
+
+def six_inch_check(records, tol_m=SIX_INCH_M):
+    """The owner's 6-inch target, scored per line type, independently of whoever measured.
+
+    records: list of dict(type, measuredM, truthM, printedPmM). `type` is ridge, hip, valley, eave, rake (or any label); the
+    caller decides whether a record is one piece of line or a line total, and says which in its report. `printedPmM` is the
+    printed 95% half-width of that line in metres (omit or None when the method prints none).
+    Per type: n, fractionWithin (|error| <= tol_m), biasM (mean signed error), rmsM, maxAbsM, p95AbsM (the empirical 95% half-width:
+    the +- that would have been honest on these lines), and coverage (the share of lines with a printed +- whose true value is inside
+    it; None when none print one). Unknown truth is skipped, never read as 0."""
+    by = {}
+    for r in records:
+        if r.get("truthM") is None or r.get("measuredM") is None:
+            continue
+        by.setdefault(r["type"], []).append(r)
+    out = {}
+    for t, rs in sorted(by.items()):
+        err = [float(r["measuredM"]) - float(r["truthM"]) for r in rs]
+        a = [abs(e) for e in err]
+        cov = [abs(float(r["measuredM"]) - float(r["truthM"])) <= float(r["printedPmM"]) for r in rs if r.get("printedPmM") is not None]
+        out[t] = {"n": len(rs), "fractionWithin": round(sum(1 for x in a if x <= tol_m) / len(a), 3), "withinCount": sum(1 for x in a if x <= tol_m),
+                  "biasM": round(sum(err) / len(err), 4), "rmsM": round(math.sqrt(sum(e * e for e in err) / len(err)), 4),
+                  "maxAbsM": round(max(a), 4), "p95AbsM": round(_quantile(a, 0.95), 4),
+                  "coverage": None if not cov else round(sum(cov) / len(cov), 3), "printedN": len(cov)}
+    return {"tolM": tol_m, "perType": out,
+            "allWithin": bool(out) and all(v["withinCount"] == v["n"] for v in out.values())}
+
+
+def totals_as_records(summary, truth_edges_ft, printed_pm_ft=None):
+    """Line totals of one summary (edgeTotals lengthFt) as `six_inch_check` records, against truth line totals in feet."""
+    rs = []
+    for k, t in (truth_edges_ft or {}).items():
+        if t is None or k not in summary["edgeTotals"]:
+            continue
+        pm = (printed_pm_ft or {}).get(k)
+        rs.append({"type": k, "measuredM": _edge_ft(summary, k) * FT_M, "truthM": float(t) * FT_M, "printedPmM": None if pm is None else pm * FT_M})
+    return rs
+
+
+def sigma_check(runs, truth):
+    """Realised error of a set of runs of one roof against the truth's own sigma. For each quantity (area, pitch, each line): the
+    truth sigma, the mean error (bias), the spread of the runs (standard deviation), the rms error, and the rms error and the spread
+    in units of the truth sigma. A pipeline whose printed sigma were realistic would give rms near 1 sigma; a value far above 1
+    means the printed sigma is smaller than what the method delivers on this roof."""
+    def one(vals, t, sig):
+        n = len(vals)
+        mean = sum(vals) / n
+        sd = math.sqrt(sum((x - mean) ** 2 for x in vals) / (n - 1)) if n > 1 else None
+        rms = math.sqrt(sum((x - t) ** 2 for x in vals) / n)
+        return {"n": n, "truth": t, "sigmaTruth": sig, "bias": round(mean - t, 3), "spreadSd": None if sd is None else round(sd, 3),
+                "rms": round(rms, 3), "rmsInSigma": None if not sig else round(rms / sig, 1), "spreadInSigma": None if not sig or sd is None else round(sd / sig, 1)}
+    out = {}
+    if truth.get("slopedAreaFt2"):
+        out["area"] = one([r["slopedAreaFt2"] for r in runs], float(truth["slopedAreaFt2"]), truth.get("slopedAreaSigmaFt2"))
+    if truth.get("predominantPitchIn12") is not None:
+        out["pitch"] = one([r["predominantPitchIn12"] for r in runs], float(truth["predominantPitchIn12"]), truth.get("pitchSigmaIn12"))
+    for k, t in (truth.get("edgesFt") or {}).items():
+        if t is None:
+            continue
+        vals = [r["edges"][k] if "edges" in r else r["edgeTotals"][k]["lengthFt"] for r in runs if ("edges" in r and k in r["edges"]) or ("edgeTotals" in r and k in r["edgeTotals"])]
+        if vals:
+            out[k] = one(vals, float(t), (truth.get("edgesSigmaFt") or {}).get(k))
+    return out
+
+
+def six_inch_markdown(res, title="6-inch check"):
+    """Text table of `six_inch_check` output: per line type, how many lines are within 6 in, the bias, the empirical 95% half-width
+    and the coverage of the printed +-."""
+    L = ["### %s (tolerance %.3f m = 6 in)" % (title, res["tolM"]), "",
+         "| Type | Lines | Within 6 in | Bias m | RMS m | Max m | Honest 95% +- m | Printed +- covers |", "|---|---|---|---|---|---|---|---|"]
+    for t, v in res["perType"].items():
+        L.append("| %s | %d | %d (%.0f%%) | %+.3f | %.3f | %.3f | %.3f | %s |" % (
+            t, v["n"], v["withinCount"], 100 * v["fractionWithin"], v["biasM"], v["rmsM"], v["maxAbsM"], v["p95AbsM"],
+            "no +- printed" if v["coverage"] is None else "%.0f%% of %d" % (100 * v["coverage"], v["printedN"])))
+    L += ["", "Every line within 6 in: **%s**." % ("yes" if res["allWithin"] else "no"), ""]
     return "\n".join(L)

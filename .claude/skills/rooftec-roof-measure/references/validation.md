@@ -96,6 +96,39 @@ No tape or gauge reading exists, so nothing is scored. Two tests were made: the 
 **Is the printed ±8.9% honest?** Not contradicted, not confirmed. (1) On Sioux Falls the desk method's real area error was 2.5% against a printed ±11.8%, so on a clean outline the range is far too wide. (2) On the office two independent outlines, the footprint and the aerial trace with the owner's straight east wall, give desk areas 3.9% apart, well inside the range, and each sits inside the other's range. (3) The footprint's errors go both ways: it includes the deck and rail (over by about 2 m along the north edge) and probably misses the east end of the house block under the tree (under), so they partly cancel in the area but not in the lines. (4) The trace has ±5% of its own and its east position rests on a fact and on a raster slope extended past the last roof cell. Only a taped east wall (T4 on the field sheet), a taped depth (T3) and the two form tapes can say which outline is right; until then the printed ±8.9% stands as a reasonable width, and a lopsided range has no support (the earlier hint that the footprint only overshoots was an effect of version 1 and is withdrawn).
 
 
+### Sigma cross-check against the property-model-pipeline (Sioux Falls)
+
+The question: does the pipeline's per-value σ (area, pitch, lines) match the spread measured here? Source: `property-model-pipeline/references/accuracy-budget.md` and its report format (branch `origin/claude/upbeat-franklin-at23bw`, the copy of Blender-Suite). What I could and could not do: I read the σ table and the report format. I did **not** run `pm.py` on Sioux Falls: its fit needs a hand-written wing spec (a judgement step), and the Sioux Falls "truth" came out of that pipeline's accuracy tier, so a rerun would not be independent. So this compares the σ the pipeline attaches to the Sioux Falls truth (area ±38 sq ft, pitch ±0.05 in 12, ridge ±1.1, valley ±1.5, eave ±1.1, rake ±3.0 ft, all 1σ) with what the public-data paths of this skill actually delivered on the same house. `study.sigma_check` computes it; numbers are in `references/study/results.json` (`sigmaCheck`).
+
+| Quantity | Truth σ | (a) skill: error in σ | (b) desk, 16 offsets: rms error in σ (spread SD in σ) | (c) half density, 48 draws: rms in σ |
+|---|---|---|---|---|
+| Area | 38 sq ft (1.6%) | -40 sq ft = 1.1σ | 1.4σ (0.4σ) | 4.2σ |
+| Pitch | 0.05 in 12 | +0.05 = 1.0σ | 2.5σ (1.8σ) | 4.0σ |
+| Ridge | 1.1 ft | -21.0 ft = 19σ | 17.6σ (8.1σ) | 23.7σ |
+| Valley | 1.5 ft | -28.4 ft = 19σ | 8.7σ (8.6σ) | 13.3σ |
+| Eave | 1.1 ft | -3.0 ft = 2.7σ | 5.1σ (5.3σ) | 13.2σ |
+| Rake | 3.0 ft | +11.7 ft = 3.9σ | 6.4σ (6.6σ) | 14.8σ |
+| Hip | 0 (no hips) | +3.9 ft | +21 ft | +14 ft |
+
+Reading it:
+
+1. **Area and pitch: the σ class is not contradicted.** The skill is 1.1σ and 1.0σ off; the desk method is 1.4σ and 2.5σ off with a spread of a fraction of σ in area. That is what a σ of about 1.6% and 0.05 in 12 would predict for one house, and the pipeline's σ is about the size of what public data can deliver here. It is one house, and the truth is the pipeline's own model.
+2. **Lines: no public-data path gets near the pipeline's printed line σ.** The pipeline prints ridge ±1.2 on 80 ft, valley ±1.7 on 31 ft, rake ±2.6 on 142 ft and eave ±1.8 on 125 ft for its Ames demo, i.e. 1.4 to 5.5% of the line. On Sioux Falls the city-solid path misses ridge and valley by 19σ and the 3-ft desk path by 9σ to 18σ, with grid-offset spread alone of 5σ to 8σ. Those σ come from point-level fits with a wing spec and photos; they are model-conditional, as step 6 of the measure lane also says ("conditional on the spec"). They must not be attached to a desk or city-solid line.
+3. **The σ table's own default inputs against what I saw** (one house each, indicative): the table's "LiDAR roof outline" σ of spacing/2 + 0.15 m is about 0.37 m at Sioux Falls' 5 points per m², while the city footprint here sits about 0.03 m from the model's roof edge (its plan area is 1% under the model's over 79 m of open edge): the table is conservative for a clean outline, and on the office the footprint's real error was a class error (a 2 m deck, a tree-hidden end), which no edge σ describes. The ortho-trace σ of 0.5 to 1.0 m fits what I saw on the office (the aerial's north edge within about 0.5 m of the raster, the garage's west edge 0.4 to 0.8 m). The QL1 pitch σ of ±0.05 in 12 per facet is 2 to 10 times tighter than the 3-ft raster gives (spread SD 0.09 in 12 over grid offsets, small planes up to 0.9 off), and the 0.30 in 12 floor in `mt_field.py` is the right size. The σ table's 0.10 to 0.15 m height σ for QL2 is about three times the model's 4 cm robust spread, as step 6's variance factor of 0.12 to 0.18 also suggests.
+4. **What would settle it:** run `pm.py` on Sioux Falls with a wing spec written *without* the photos and compare its area, pitch and line σ with this table, then score it with `study.score` over the same truth. Not done.
+
+### The 6-inch check (owner target: every roof line within ±6 in = 0.152 m)
+
+`study.six_inch_check` (and `python3 scripts/roof.py sixinch --records <json>`) scores any method per line type, independently: the share of lines within 0.152 m, the bias, the RMS, the empirical 95% half-width (the ± that would have been honest on those lines) and the coverage of the method's own printed 95% ±. A record is one line (or one line total: say which). Applied to Sioux Falls line totals against the model's totals, with no printed ± on any of them:
+
+| Run | Ridge | Hip | Valley | Eave | Rake |
+|---|---|---|---|---|---|
+| (a) skill, within 6 in | 0 of 1 | 0 of 1 | 0 of 1 | 0 of 1 | 0 of 1 |
+| (b) desk, 16 offsets: within 6 in; honest 95% ± | 0 of 16; ±8.5 m | 0 of 16; ±9.2 m | 0 of 16; ±8.7 m | 2 of 16; ±3.0 m | 0 of 16; ±10.0 m |
+| (c) half density, 48 draws | 1 of 48; ±12.6 m | 12 of 48; ±12.1 m | 0 of 48; ±8.7 m | 1 of 48; ±10.8 m | 0 of 48; ±29.9 m |
+
+(Totals, not pieces; the honest ± here is of a whole line total in metres.) No existing path comes near 6 in on any line, so the target is a different method's job (Worker P's, scored independently when it reports); this check was written and run before reading its claims.
+
 ### Recommended changes (recommendations only; no code in `mt_*.py` or `missoula.md` was touched)
 
 1. **Keep the range symmetric for now.** An earlier version of this study suggested a lopsided range; the redone trace shows the footprint errs both ways on the office (the deck in, the tree-covered east end out), so there is no support for it. Keep ±8.8% to ±8.9% until the tape arrives, and widen it, not tilt it, when a flag below fires.
