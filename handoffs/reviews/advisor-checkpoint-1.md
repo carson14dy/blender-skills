@@ -228,3 +228,18 @@ Three of five edges are outside its own range. Either the range is too tight or 
   eave-to-eave width reads up to 9 in long, and plan area gains about 139 ft × 0.37 ft = 51 ft², roughly 0.5 square (2%).
 - That is inside the ±2 squares for ordering but is larger than the 6-inch target on its own. One tape from drip edge to drip edge across a
   gable end settles it.
+
+## Recheck of finding 1 at the new head (missoula-measure 31d8492)
+
+**Finding 1 is closed.** Checked from a clean export of 31d8492:
+
+- `references/office-example/roof.json` and `site/houses/missoula-office/roof.json`: 26.69 squares, plan 2,543.5 ft², outline source `trace`,
+  pitches 3.82 / 3.82 / 3.99 / 3.52, ridge 86.9, valley 20.3, eave 145.6, rake 108.9. `takeoff.md` reads 26.7 squares, range 2,410 to 2,927 ft².
+- `references/office-example/trace-fused.json` is there: 8 corners, local and EPSG:6514. Advisor shoelace: 2,543.8 ft².
+  With the advisor's own planes on that ring: about 26.8 squares (0.4% above the lane).
+- The `41x43` DSM and DTM windows are in the fixtures. `roof.py desk --offline --trace trace-fused.json` now runs with 0 requests and
+  returns 26.69 squares and the same four line totals. `pytest tests/test_missoula*.py`: 62 passed.
+- The printed area range is now ±9.7% (about ±2.6 squares), which also answers finding 3 for the desk figure. The pipeline's ±0.84 is a separate number.
+
+Still open at 31d8492: finding 2 (one valley, 20.33 ft; the east valley and the step are unchanged), finding 4 (garage pitch 3.52 / 3.99
+still ±0.23), finding 5, finding 6, and the bundle rj-3d1c6f. Those go to checkpoint 2.
