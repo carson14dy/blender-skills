@@ -215,3 +215,51 @@ test('storm history: recent events of all kinds, newest first, capped', () => {
   assert.match(ev[0].text, /52 kt wind \(60 mph\)/); assert.match(ev[2].text, /1 in hail/);
   assert.deepEqual(M.stormEvents({}, 5), []); assert.match(M.stormEvents({ hail: { recent: [{ date: '2020-01-01' }] } })[0].text, /size not recorded/);
 });
+
+// ---------------------------------------------------------------------------
+// step 4: daylight planner and the presentation hash
+const Solar = await import(path.join(site, 'js', 'solar.js'));
+const MSO_LL = [46.8294, -114.0348, 'America/Denver'];
+
+test('daylight: Missoula on the December solstice has about 8.5 h of sun and 9.8 h of working daylight, twilight about 35 min each end', () => {
+  const d = M.daylightDay(2026, 12, 21, ...MSO_LL);
+  assert.ok(d.sunMin > 505 && d.sunMin < 520, `sun ${d.sunMin}`); assert.ok(d.workMin > 580 && d.workMin < 600, `work ${d.workMin}`);
+  const twi = (d.sunrise - d.dawn) / 60000; assert.ok(twi > 30 && twi < 45, `twilight ${twi}`);
+  assert.ok(d.dawn < d.sunrise && d.sunrise < d.sunset && d.sunset < d.dusk);
+  assert.equal(d.dow, 1); // 21 December 2026 is a Monday
+});
+test('daylight: the sun is 6 degrees below the horizon at civil dawn and dusk', () => {
+  const d = M.daylightDay(2026, 6, 20, ...MSO_LL);
+  for (const ms of [d.dawn, d.dusk]) close(Solar.sunAt(ms, MSO_LL[0], MSO_LL[1]).exoElevation, M.CIVIL_DEG, 0.01);
+  assert.ok(d.workMin > d.sunMin);
+});
+test('daylight: June is longer than December; the equator is about 12 h of sun all year', () => {
+  const jun = M.daylightDay(2026, 6, 21, ...MSO_LL), dec = M.daylightDay(2026, 12, 21, ...MSO_LL);
+  assert.ok(jun.workMin > dec.workMin + 400, `${jun.workMin} vs ${dec.workMin}`);
+  const eq = M.daylightDay(2026, 3, 20, 0, -78.5, 'America/Guayaquil');
+  assert.ok(Math.abs(eq.sunMin - 727) < 8, `equator ${eq.sunMin}`);
+});
+test('daylight: the next 14 days are consecutive local dates across a month end and a clock change; the day length changes smoothly', () => {
+  const a = M.daylightDays(Date.UTC(2026, 11, 25, 18), 14, ...MSO_LL);
+  assert.equal(a.length, 14); assert.deepEqual([a[0].m, a[0].d, a[13].m, a[13].d, a[13].y], [12, 25, 1, 7, 2027]);
+  const b = M.daylightDays(Date.UTC(2026, 2, 3, 18), 14, ...MSO_LL); // US clocks go forward on 8 March 2026
+  assert.deepEqual(b.map((d) => d.d), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+  assert.equal(Solar.formatLocal(b[0].sunrise, MSO_LL[2]).abbr, 'MST'); assert.equal(Solar.formatLocal(b[13].sunrise, MSO_LL[2]).abbr, 'MDT');
+  assert.equal((b[5].dayEnd - b[5].dayStart) / 3600000, 23); // 8 March is 23 hours long
+  for (let i = 1; i < b.length; i++) assert.ok(Math.abs(b[i].workMin - b[i - 1].workMin) < 6, `jump at ${i}`);
+});
+test('daylight: no place, no days; polar night has no sun and no number of zero twilight pretended', () => {
+  assert.deepEqual(M.daylightDays(Date.now(), 14, null, null, null), []); assert.deepEqual(M.daylightDays(Date.now(), 14, 46, -114, ''), []);
+  const n = M.daylightDay(2026, 12, 21, 78, 15, 'Arctic/Longyearbyen'); assert.equal(n.polar, 'night'); assert.equal(n.sunMin, 0); assert.equal(n.sunrise, null);
+  const dayp = M.daylightDay(2026, 6, 21, 78, 15, 'Arctic/Longyearbyen'); assert.equal(dayp.polar, 'day'); assert.equal(dayp.sunMin, 1440); assert.equal(dayp.dawn, null);
+});
+test('hm: minutes as h:mm; unknown stays unknown', () => { assert.equal(M.hm(581), '9:41'); assert.equal(M.hm(600), '10:00'); assert.equal(M.hm(5), '0:05'); assert.equal(M.hm(null), null); });
+
+test('presentation hash: parse, build, keep other keys, off removes it', () => {
+  assert.deepEqual(M.parsePresentHash('#present=1'), { on: true, before: false }); assert.deepEqual(M.parsePresentHash('#present'), { on: true, before: false });
+  assert.deepEqual(M.parsePresentHash('#present=1&view=before'), { on: true, before: true }); assert.deepEqual(M.parsePresentHash('#present=0'), { on: false, before: false });
+  assert.deepEqual(M.parsePresentHash(''), { on: false, before: false }); assert.deepEqual(M.parsePresentHash(null), { on: false, before: false }); assert.deepEqual(M.parsePresentHash('#view=before'), { on: false, before: true });
+  assert.equal(M.presentHash('', { on: true }), '#present=1'); assert.equal(M.presentHash('', { on: true, before: true }), '#present=1&view=before');
+  assert.equal(M.presentHash('#a=1', { on: true }), '#a=1&present=1'); assert.equal(M.presentHash('#a=1&present=1&view=before', { on: false }), '#a=1'); assert.equal(M.presentHash('#present=1', { on: false }), '');
+  assert.deepEqual(M.parsePresentHash(M.presentHash('#x=2', { on: true, before: true })), { on: true, before: true }); // round trip
+});

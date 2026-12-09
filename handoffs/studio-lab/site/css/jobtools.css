@@ -63,3 +63,31 @@
 .jt-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 6px; vertical-align: -1px; }
 .jt-legend { margin: 2px 0 0; }
 .jt-ev { margin: 0; font-size: 13px; padding: 2px 0; border-bottom: 1px solid var(--line); }
+.jt-presrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.jt-presrow .hint { flex: 1 1 200px; margin: 0; }
+.jt-days { font-size: 12px; }
+.jt-days th[scope="row"] { font: 600 12px/1.2 var(--font-ui); white-space: nowrap; color: var(--fg); }
+.jt-days td { white-space: nowrap; }
+.jt-days td:last-child { white-space: normal; }
+.jt-daybar { display: block; position: relative; height: 5px; margin-top: 3px; border-radius: 3px; background: var(--panel-2); border: 1px solid var(--line); }
+.jt-daybar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.jt-daybar .jt-twi { background: var(--accent); opacity: 0.35; }
+.jt-daybar .jt-sun { background: var(--accent); }
+.jt-daynote { margin: 0; }
+
+/* customer presentation mode (js/jobtools-present.js): the studio hides everything internal and keeps the 3D view */
+.pres-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 6px; background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 70%, transparent 100%); pointer-events: none; }
+.pres-bar > * { pointer-events: auto; }
+.pres-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.pres-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+.pres-seg .btn { border: 0; border-radius: 0; padding: 11px 22px; font-size: 15px; background: var(--panel); }
+.pres-seg .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+#presExit { background: var(--panel); box-shadow: var(--shadow); padding: 11px 14px; }
+.pres-est { margin: 0; font: 600 14px/1.3 var(--font-ui); }
+.pres-cred { margin: 0; font-size: 11.5px; line-height: 1.35; color: var(--fg-dim); max-width: 72ch; }
+.pres-bar[hidden] { display: none; }
+#tbPresent[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+body.presenting .panel, body.presenting .toolbar, body.presenting #chipTier, body.presenting #chipMeasure, body.presenting #measureBar,
+body.presenting .jt-internal, body.presenting #toast, body.presenting .caption, body.presenting #labCompare, body.presenting .sheet-handle { display: none !important; }
+body.presenting #app { grid-template-columns: 1fr; }
+@media (max-width: 480px) { .pres-seg .btn { padding: 11px 18px; } }

@@ -11,6 +11,8 @@ import { el, chip } from './jobtools-ui.js';
 import { crewCard } from './jobtools-crew.js';
 import { calcCard } from './jobtools-calc.js';
 import { codeCard, stormCard } from './jobtools-code.js';
+import { daylightCard } from './jobtools-daylight.js';
+import { createPresentation } from './jobtools-present.js';
 
 export const JOBTOOLS_VERSION = 1;
 const DATA = { safety: 'catalog/jobtools/safety.json', code: 'catalog/jobtools/code-sheet.json', storm: 'catalog/jobtools/storm-history.json' };
@@ -31,7 +33,7 @@ export function createJobTools(ctx) {
   const data = { safety: normalizeSafety(null), code: null, storm: null };
   const detailCache = new Map();
   const cards = [];
-  let root = null, head = null, dirty = true, houseCache = null, raf = 0;
+  let root = null, head = null, present = null, dirty = true, houseCache = null, raf = 0;
 
   const entryNow = () => S.measuredHouses?.find((x) => `m:${x.id}` === $('pHouse')?.value) || null;
   const measureNow = () => (S.measure && S.glb && S.measure.glbToken === S.glb ? S.measure : null);
@@ -74,8 +76,13 @@ export function createJobTools(ctx) {
     root = $('jobPane');
     if (!root) return;
     root.classList.add('jt');
+    present = createPresentation({ $, toast: ctx.toast, credits: creditLines });
+    const presBtn = present.toggleButton({ class: 'btn primary', id: 'jtPresent' }, 'Customer presentation');
+    root.append(el('div', { class: 'jt-presrow' }, presBtn, el('span', { class: 'hint' }, 'Hides prices, crew notes and code cards, enlarges the 3D view. Esc exits. The link keeps the mode.')));
+    const tb = document.querySelector('.toolbar');
+    if (tb) tb.append(present.toggleButton({ class: 'tb', id: 'tbPresent', title: 'Customer presentation: hides prices and notes' }, el('span', {}, 'Present')));
     root.append(buildHead());
-    cards.push(crewCard(api), calcCard(api), codeCard(api), stormCard(api));
+    cards.push(crewCard(api), calcCard(api), codeCard(api), stormCard(api), daylightCard(api));
     for (const c of cards) root.append(c.el);
     root.append(el('div', { class: 'jt-credits', id: 'jtCredits' }));
     // data files, optional
@@ -109,6 +116,8 @@ export function createJobTools(ctx) {
     for (const c of cards) c.update();
     updateCredits();
   }
+  /** The credits for the house on screen, for the presentation bar. */
+  function creditLines() { const H = houseCache || house(); return [...new Set(H.credits || [])]; }
   function updateCredits() {
     const box = $('jtCredits');
     if (!box) return;
@@ -130,5 +139,5 @@ export function createJobTools(ctx) {
     refresh(true);
   }
   api.house = () => houseCache || (houseCache = house());
-  return { init, refresh, save, load, house: () => api.house(), state, data, api };
+  return { init, refresh, save, load, house: () => api.house(), state, data, api, present: () => present };
 }

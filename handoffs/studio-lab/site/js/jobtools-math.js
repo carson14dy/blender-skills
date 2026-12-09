@@ -364,3 +364,64 @@ export function stormEvents(county, limit = 6) {
   for (const e of county?.winter?.recent || []) ev.push({ type: 'winter', date: e.date, text: `winter storm${e.place ? ', ' + e.place : ''}` });
   return ev.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, limit);
 }
+
+// ---------------------------------------------------------------------------
+// step 4: daylight planner. Reuses js/solar.js (NOAA algorithm, the same code as the Sun tab): sunrise and sunset from
+// Solar.sunTimes, civil dawn and dusk found with Solar.sunAt where the sun is 6 degrees below the horizon.
+
+export const CIVIL_DEG = -6;
+const MS_MIN = 60000;
+
+/** Civil dawn and dusk (UTC ms) on one local day: where the sun's centre crosses 6 degrees below the horizon. Null when it never does. */
+export function civilTwilight(y, mo, d, lat, lon, tz) {
+  const { start, end } = Solar.dayBounds(y, mo, d, tz);
+  const noon = Solar.sunTimes(y, mo, d, lat, lon, tz).solarNoon ?? (start + end) / 2;
+  const el = (ms) => Solar.sunAt(ms, lat, lon).exoElevation;
+  const cross = (a, b, rising) => { // a bisection on [a, b]; the sun is below the line at one end and above it at the other
+    if (!(rising ? el(a) < CIVIL_DEG && el(b) >= CIVIL_DEG : el(a) >= CIVIL_DEG && el(b) < CIVIL_DEG)) return null;
+    for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if ((el(m) >= CIVIL_DEG) === rising) b = m; else a = m; }
+    return (a + b) / 2;
+  };
+  return { dawn: cross(start, noon, true), dusk: cross(noon, end, false) };
+}
+
+/** One day's light: sunrise, sunset, civil dawn and dusk (UTC ms or null), minutes of working daylight (dawn to dusk) and of sun (rise to set). */
+export function daylightDay(y, mo, d, lat, lon, tz) {
+  const t = Solar.sunTimes(y, mo, d, lat, lon, tz), c = civilTwilight(y, mo, d, lat, lon, tz);
+  const { start, end, minutes } = Solar.dayBounds(y, mo, d, tz);
+  const mins = (a, b) => (a != null && b != null ? Math.round((b - a) / MS_MIN) : null);
+  let work = mins(c.dawn, c.dusk), sun = mins(t.sunrise, t.sunset);
+  if (t.polar === 'day') { work = sun = minutes; } else if (t.polar === 'night') { work = work ?? 0; sun = 0; }
+  return { y, m: mo, d, dow: new Date(Date.UTC(y, mo - 1, d)).getUTCDay(), dawn: c.dawn, sunrise: t.sunrise, sunset: t.sunset, dusk: c.dusk, workMin: work, sunMin: sun, dayStart: start, dayEnd: end, polar: t.polar };
+}
+
+/** The next n local days starting with the day that holds `nowMs` in the house's zone. */
+export function daylightDays(nowMs, n, lat, lon, tz) {
+  if (!isNum(lat) || !isNum(lon) || !tz) return [];
+  const t = Solar.localYMD(nowMs, tz), out = [];
+  for (let k = 0; k < n; k++) {
+    const dt = new Date(Date.UTC(t.y, t.m - 1, t.d + k));
+    out.push(daylightDay(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), lat, lon, tz));
+  }
+  return out;
+}
+
+/** "9:41" for 581 minutes; null stays null (shown as unknown). */
+export const hm = (min) => (isNum(min) ? `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, '0')}` : null);
+
+// ---------------------------------------------------------------------------
+// presentation mode: the URL hash it lives in
+
+/** { on, before } from a hash like "#present=1&view=before" or "#present". */
+export function parsePresentHash(hash) {
+  const p = new URLSearchParams(String(hash || '').replace(/^#/, ''));
+  return { on: p.has('present') && p.get('present') !== '0', before: p.get('view') === 'before' };
+}
+/** The hash for a state, keeping any other keys already in the hash. */
+export function presentHash(hash, { on, before = false }) {
+  const p = new URLSearchParams(String(hash || '').replace(/^#/, ''));
+  p.delete('present'); p.delete('view');
+  if (on) { p.set('present', '1'); if (before) p.set('view', 'before'); }
+  const s = p.toString();
+  return s ? `#${s}` : '';
+}
