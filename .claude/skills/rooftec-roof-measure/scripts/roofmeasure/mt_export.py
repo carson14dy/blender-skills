@@ -559,8 +559,9 @@ def penetrations(owner, record):
     note = "owner photo count, confirm on site"
     rows = []
     if owner.get("chimneys") is not None:
+        on = owner.get("chimneysOnSlope")
         rows.append({"kind": "chimney", "item": "Chimney flashing kit", "count": owner["chimneys"], "defaultSizesFt": owner.get("chimneySizesFt", ["2x2", "2x3"]),
-                     "valueLabel": "Inferred", "source": "owner", "note": note})
+                     "valueLabel": "Inferred", "source": "owner", "note": note + ("; both on the %s slope near the ridge (owner photo of a 3D view from the back; slope only, plan positions to come from the roof-history lane)" % on if on else "")})
     if owner.get("flues") is not None:
         rows.append({"kind": "flue", "item": "Flue boot / storm collar", "count": owner["flues"], "valueLabel": "Inferred", "source": "owner", "note": note})
     if owner.get("plumbingVents") is not None:
@@ -710,6 +711,13 @@ def owner_check(model, fits, owner, record, ctx, flags):
         add("No solar panels on the roof yet (owner, F11)", "none", "the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner)", "cannot check")
     rem = [d.get("yearRemodel") for d in (record or {}).get("dwellings", [])]
     for rd in owner.get("otherReadings") or []:
+        if rd.get("what") == "plan area":
+            plan_ft2 = m2_to_ft2(model.plan_area)
+            diff = abs(plan_ft2 - rd["valueFt2"])
+            lim = 3.0 * math.hypot(0.04 * plan_ft2 / 2.0, rd["sigmaFt2"])
+            add("Plan area, %s (cross-check)" % rd["source"], "%.0f +- %.0f sq ft" % (rd["valueFt2"], rd["sigmaFt2"]),
+                "outline in use: %.0f sq ft plan, %.0f apart, 3 sigma is %.0f" % (plan_ft2, diff, lim), "CONFLICT" if diff > lim else "agrees")
+            continue
         if rd.get("what") != "pitch":
             continue
         pl = [(P, f) for P, f in zip(model.planes, fits) if (("attached garage" in (roles_ or {}).get(P["id"], "")) == (rd.get("faces") == "garage"))]

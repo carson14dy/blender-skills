@@ -87,7 +87,7 @@ Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM
 
 ## Roof penetrations (owner photo count, confirm on site)
 
-- Chimney flashing kit, 2: owner photo count, confirm on site
+- Chimney flashing kit, 2: owner photo count, confirm on site; both on the north slope near the ridge (owner photo of a 3D view from the back; slope only, plan positions to come from the roof-history lane)
 - Flue boot / storm collar, 1: owner photo count, confirm on site
 - Pipe boot, 3: owner photo count, confirm on site (2 or 3 seen)
 - County record shows 1 fireplace stack(s); the owner photo shows 2 chimneys (one may be unused).: not a quantity
@@ -112,6 +112,9 @@ Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM
 | No solar panels on the roof yet (owner, F11) | none | the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner) | **cannot check** |
 | Main pitch, street photo, photo-measure lane, joint mode (cross-check, not a gauge) | 3.49 +- 0.40 in 12 | desk 3.82 +- 0.12 in 12 (1 sigma), 0.33 apart, 3 sigma is 1.25 | **agrees** |
 | Garage pitch, street photo, photo-measure lane, joint mode (cross-check, not a gauge) | 4.57 +- 0.60 in 12 | desk 3.77 +- 0.25 in 12 (1 sigma), 0.80 apart, 3 sigma is 1.95 | **agrees** |
+| Plan area, Microsoft Global ML Building Footprints, 2026-02-03 (alt-sources lane) (cross-check) | 2555 +- 255 sq ft | outline in use: 2545 sq ft plan, 10 apart, 3 sigma is 780 | **agrees** |
+| Plan area, FEMA / ORNL USA Structures with about 130 sq ft of deck masked out (alt-sources lane) (cross-check) | 2461 +- 260 sq ft | outline in use: 2545 sq ft plan, 84 apart, 3 sigma is 795 | **agrees** |
+| Plan area, Overture / OSM, 2020 (alt-sources lane) (cross-check) | 2796 +- 280 sq ft | outline in use: 2545 sq ft plan, 251 apart, 3 sigma is 854 | **agrees** |
 | Reroofed 2022 (owner; the owner's year wins over the county's) | reroof 2022, weathered gray-brown shingles | owner: 2022 (permit final 2022-03-10); county record: remodelled 2021 (the permit was applied 2021-12-17, so the county year is the application year), roof material 10 - Asphalt Shingle | **matches** |
 
 ## Field confirm

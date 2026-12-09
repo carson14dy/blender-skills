@@ -57,6 +57,11 @@
       "id": "F13",
       "text": "The garage sticks out east past the house, with steps behind it. The owner does not know the distance; it stays a measured value from imagery.",
       "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F14",
+      "text": "Both chimneys are on the north slope near the ridge (red brick with a light cap, centre-east; a wider box with a metal top, centre-west), with a vent cluster east of them. Qualitative: slope assignment only, not positions; the roof-history lane gives plan positions with a plus-minus.",
+      "source": "owner photo (3D view from the back), 2026-12-09"
     }
   ],
   "backWallFlat": true,
@@ -93,6 +98,25 @@
       "source": "street photo, photo-measure lane, joint mode",
       "valueIn12": 4.57,
       "sigmaIn12": 0.6
+    },
+    {
+      "what": "plan area",
+      "source": "Microsoft Global ML Building Footprints, 2026-02-03 (alt-sources lane)",
+      "valueFt2": 2555,
+      "sigmaFt2": 255
+    },
+    {
+      "what": "plan area",
+      "source": "FEMA / ORNL USA Structures with about 130 sq ft of deck masked out (alt-sources lane)",
+      "valueFt2": 2461,
+      "sigmaFt2": 260
+    },
+    {
+      "what": "plan area",
+      "source": "Overture / OSM, 2020 (alt-sources lane)",
+      "valueFt2": 2796,
+      "sigmaFt2": 280
     }
-  ]
+  ],
+  "chimneysOnSlope": "north"
 }

@@ -1616,6 +1616,11 @@
     "id": "F13",
     "text": "The garage sticks out east past the house, with steps behind it. The owner does not know the distance; it stays a measured value from imagery.",
     "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F14",
+    "text": "Both chimneys are on the north slope near the ridge (red brick with a light cap, centre-east; a wider box with a metal top, centre-west), with a vent cluster east of them. Qualitative: slope assignment only, not positions; the roof-history lane gives plan positions with a plus-minus.",
+    "source": "owner photo (3D view from the back), 2026-12-09"
    }
   ],
   "backWallFlat": true,
@@ -1652,8 +1657,27 @@
     "source": "street photo, photo-measure lane, joint mode",
     "valueIn12": 4.57,
     "sigmaIn12": 0.6
+   },
+   {
+    "what": "plan area",
+    "source": "Microsoft Global ML Building Footprints, 2026-02-03 (alt-sources lane)",
+    "valueFt2": 2555,
+    "sigmaFt2": 255
+   },
+   {
+    "what": "plan area",
+    "source": "FEMA / ORNL USA Structures with about 130 sq ft of deck masked out (alt-sources lane)",
+    "valueFt2": 2461,
+    "sigmaFt2": 260
+   },
+   {
+    "what": "plan area",
+    "source": "Overture / OSM, 2020 (alt-sources lane)",
+    "valueFt2": 2796,
+    "sigmaFt2": 280
    }
   ],
+  "chimneysOnSlope": "north",
   "note": "owner facts override lidar and photo readings; they are inputs, not measurements"
  },
  "penetrations": [
@@ -1667,7 +1691,7 @@
    ],
    "valueLabel": "Inferred",
    "source": "owner",
-   "note": "owner photo count, confirm on site"
+   "note": "owner photo count, confirm on site; both on the north slope near the ridge (owner photo of a 3D view from the back; slope only, plan positions to come from the roof-history lane)"
   },
   {
    "kind": "flue",
@@ -1789,6 +1813,24 @@
    "item": "Garage pitch, street photo, photo-measure lane, joint mode (cross-check, not a gauge)",
    "photo": "4.57 +- 0.60 in 12",
    "desk": "desk 3.77 +- 0.25 in 12 (1 sigma), 0.80 apart, 3 sigma is 1.95",
+   "result": "agrees"
+  },
+  {
+   "item": "Plan area, Microsoft Global ML Building Footprints, 2026-02-03 (alt-sources lane) (cross-check)",
+   "photo": "2555 +- 255 sq ft",
+   "desk": "outline in use: 2545 sq ft plan, 10 apart, 3 sigma is 780",
+   "result": "agrees"
+  },
+  {
+   "item": "Plan area, FEMA / ORNL USA Structures with about 130 sq ft of deck masked out (alt-sources lane) (cross-check)",
+   "photo": "2461 +- 260 sq ft",
+   "desk": "outline in use: 2545 sq ft plan, 84 apart, 3 sigma is 795",
+   "result": "agrees"
+  },
+  {
+   "item": "Plan area, Overture / OSM, 2020 (alt-sources lane) (cross-check)",
+   "photo": "2796 +- 280 sq ft",
+   "desk": "outline in use: 2545 sq ft plan, 251 apart, 3 sigma is 854",
    "result": "agrees"
   },
   {
