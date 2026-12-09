@@ -1022,6 +1022,13 @@ export function createStoreUI(ctx) {
 
   function renderOffice(body, quote) {
     for (const l of quote.lines) body.append(lineCard(l, quote, true));
+    const extras = ctx.extraLines?.() || [];
+    if (extras.length) {       // counted items and flashing lines from roof.json: quantities and their basis, never in the total
+      const box = el('section', { class: 'sf-card', id: 'sfExtras', 'aria-label': 'Counted items and flashing' }, el('h4', {}, 'Counted items and flashing'),
+        el('p', { class: 'hint' }, 'Not priced and not in the total: counts come from the owner and the roof geometry until someone counts them on the roof.'));
+      for (const x of extras) box.append(el('p', { class: 'sf-basis sf-extra' }, el('b', {}, x.label), ': ', x.value, el('span', { class: 'hint' }, ` ${x.note}`)));
+      body.append(box);
+    }
     body.append(totalsBlock(quote));
     body.append(el('p', { class: 'hint' }, NOT_INCLUDED));
   }

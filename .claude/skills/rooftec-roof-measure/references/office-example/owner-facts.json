@@ -78,5 +78,21 @@
     "applied": "2021-12-17",
     "final": "2022-03-10",
     "source": "City of Missoula permit layer, read by the alt-sources lane"
-  }
+  },
+  "otherReadings": [
+    {
+      "what": "pitch",
+      "faces": "main",
+      "source": "street photo, photo-measure lane, joint mode",
+      "valueIn12": 3.49,
+      "sigmaIn12": 0.4
+    },
+    {
+      "what": "pitch",
+      "faces": "garage",
+      "source": "street photo, photo-measure lane, joint mode",
+      "valueIn12": 4.57,
+      "sigmaIn12": 0.6
+    }
+  ]
 }

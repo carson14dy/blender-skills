@@ -40,42 +40,67 @@ LIDAR_YEAR = 2019
 AERIAL_LEVEL = 20                # Web Mercator level 20 = 0.149 m per pixel = 0.102 m on the ground at 46.8 N
 MERC_ORIGIN = 20037508.342787
 MERC_RES0 = 156543.033928
-FT_US = 1200.0 / 3937.0
+FT_M = 0.3048                    # Montana state plane and its services use the international foot; no US survey foot anywhere on the Missoula path
 
 ATTRIBUTION = ("Aerial: City of Missoula 2026. Surface model: Montana State Library lidar 2019 (3-ft). "
                "Footprint: Montana DNRC / State Library lidar building footprints. Not a survey.")
 
 class LocalFrame:
-    """Local metres: x true east, y true north, origin at a lon/lat. z is left to the caller."""
+    """Local ground metres: x true east, y true north, origin at a lon/lat. z is left to the caller.
 
-    def __init__(self, lon0, lat0):
+    Grid metres (EPSG 6514) and Web Mercator metres are not ground metres, and the frame corrects both (the 6-inch work needs it):
+      grid:     ground = grid / (k * ef)  with k the state plane's point scale (0.99940 at Missoula) and ef = R / (R + h) the elevation factor
+                (0.99985 at 970 m): together 1.00075, so a 100 ft wall is 0.075 ft longer on the ground than on the grid;
+      Web Mercator: ground east-west = merc * N cos(lat) / a and north-south = merc * M cos(lat) / a (N and M the ellipsoid's radii), times
+                (R + h) / R for the height of the ground above the ellipsoid. Web Mercator itself assumes a sphere, which is 0.18% off east-west
+                and 0.14% off north-south at 47 N: a 1 mm per 50 cm effect that was left in before.
+    `elev_m` is the ground height used for the elevation factor (NAVD88 is within 20 m of the ellipsoid height here, 3 ppm: ignored)."""
+
+    DEFAULT_ELEV_M = 970.0          # Missoula valley; a 100 m error in it is 0.3 mm over 16 m
+
+    def __init__(self, lon0, lat0, elev_m=None):
         self.lon0, self.lat0 = lon0, lat0
+        self.elev_m = self.DEFAULT_ELEV_M if elev_m is None else float(elev_m)
         self.gx0, self.gy0 = (float(v) for v in mt_proj.lonlat_to_mt(lon0, lat0))
         self.conv = mt_proj.convergence_deg(lon0)       # grid north minus true north (degrees)
         c, s = math.cos(math.radians(self.conv)), math.sin(math.radians(self.conv))
         # grid vector -> true vector: rotate by +conv (true azimuth = grid azimuth + conv, clockwise)
         self._r = np.array([[c, s], [-s, c]])
         self.mx0, self.my0 = (float(v) for v in mt_proj.lonlat_to_webmerc(lon0, lat0))
-        self.merc_k = 1.0 / math.cos(math.radians(lat0))   # Web Mercator metres per ground metre
+        self.grid_k = mt_proj.grid_scale(lat0)
+        self.elev_factor = mt_proj.elevation_factor(self.elev_m)
+        self.grid_to_ground = 1.0 / (self.grid_k * self.elev_factor)
+        Nr, Mr = mt_proj.ellipsoid_radii(lat0)
+        up = 1.0 / self.elev_factor
+        cl = math.cos(math.radians(lat0))
+        self._mscale = (Nr * cl / mt_proj._A * up, Mr * cl / mt_proj._A * up)    # ground metres per Web Mercator metre, east-west and north-south
+        self.merc_k = 1.0 / cl                            # kept for callers that need the nominal metres-per-pixel: use mscale_mean for ground
+        self.mscale_mean = 0.5 * (self._mscale[0] + self._mscale[1])
         self.merc_shift = (0.0, 0.0)   # Mercator metres to add to NAD83(2011)-as-WGS84 positions to line up with the aerial
+
+    def scale_info(self):
+        return {"gridScaleFactor": round(self.grid_k, 6), "elevationFactor": round(self.elev_factor, 6), "combined": round(self.grid_k * self.elev_factor, 6),
+                "elevationUsedM": self.elev_m, "appliedToLocalMetres": True,
+                "webMercatorGroundPerMerc": [round(self._mscale[0], 6), round(self._mscale[1], 6)],
+                "note": "local metres are ground metres: grid distances are divided by gridScaleFactor x elevationFactor, Web Mercator distances are multiplied by webMercatorGroundPerMerc"}
 
     def from_grid(self, gx, gy):
         d = np.stack([np.asarray(gx, float) - self.gx0, np.asarray(gy, float) - self.gy0], -1)
-        e = d @ self._r.T
+        e = (d @ self._r.T) * self.grid_to_ground
         return e[..., 0], e[..., 1]
 
     def to_grid(self, x, y):
-        d = np.stack([np.asarray(x, float), np.asarray(y, float)], -1)
+        d = np.stack([np.asarray(x, float), np.asarray(y, float)], -1) / self.grid_to_ground
         g = d @ self._r
         return g[..., 0] + self.gx0, g[..., 1] + self.gy0
 
     def from_merc(self, mx, my):
-        return ((np.asarray(mx, float) - self.mx0 - self.merc_shift[0]) / self.merc_k,
-                (np.asarray(my, float) - self.my0 - self.merc_shift[1]) / self.merc_k)
+        return ((np.asarray(mx, float) - self.mx0 - self.merc_shift[0]) * self._mscale[0],
+                (np.asarray(my, float) - self.my0 - self.merc_shift[1]) * self._mscale[1])
 
     def to_merc(self, x, y):
-        return (np.asarray(x, float) * self.merc_k + self.mx0 + self.merc_shift[0],
-                np.asarray(y, float) * self.merc_k + self.my0 + self.merc_shift[1])
+        return (np.asarray(x, float) / self._mscale[0] + self.mx0 + self.merc_shift[0],
+                np.asarray(y, float) / self._mscale[1] + self.my0 + self.merc_shift[1])
 
 
 def geocode(http, address, cache_dir):

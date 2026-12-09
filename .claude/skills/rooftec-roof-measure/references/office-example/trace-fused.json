@@ -2,36 +2,36 @@
  "coords": "local",
  "outline": [
   [
-   -7.088,
-   8.328
+   -7.102,
+   8.318
   ],
   [
-   8.566,
-   4.537
+   8.582,
+   4.532
   ],
   [
-   6.479,
-   -4.081
+   6.492,
+   -4.076
   ],
   [
-   10.816,
-   -5.406
+   10.837,
+   -5.4
   ],
   [
-   8.965,
-   -13.022
+   8.982,
+   -13.006
   ],
   [
    0.059,
-   -10.876
+   -10.862
   ],
   [
-   1.133,
-   -4.637
+   1.135,
+   -4.632
   ],
   [
-   -9.302,
-   -1.977
+   -9.32,
+   -1.974
   ]
  ],
  "cornerSigmaM": [
@@ -58,43 +58,43 @@
   "J7",
   "SW"
  ],
- "frame": "local metres: x true east, y true north, origin at lon -114.0348359 lat 46.8294329 (EPSG:6514 grid E 254403.987 N 296634.364); grid north is 3.317 deg west of true north here",
+ "frame": "local GROUND metres: x true east, y true north, origin lon -114.0348359 lat 46.8294329 (EPSG:6514 grid E 254403.987 N 296634.364); grid north is 3.317 deg west of true north; grid metres are divided by grid scale 0.999398 x elevation factor 0.999848 to get ground metres",
  "ring6514": [
   [
-   254397.392,
-   296643.088
+   254397.383,
+   296643.072
   ],
   [
-   254412.801,
-   296638.397
+   254412.81,
+   296638.388
   ],
   [
-   254410.219,
-   296629.915
+   254410.227,
+   296629.922
   ],
   [
-   254414.472,
-   296628.341
+   254414.485,
+   296628.35
   ],
   [
-   254412.183,
-   296620.845
+   254412.195,
+   296620.87
   ],
   [
-   254403.416,
-   296623.502
+   254403.417,
+   296623.525
   ],
   [
-   254404.849,
-   296629.669
+   254404.851,
+   296629.677
   ],
   [
-   254394.586,
-   296632.928
+   254394.575,
+   296632.933
   ]
  ],
+ "ring6514Note": "the same vertices as grid metres in EPSG:6514 (NAD83(2011) Montana State Plane, metres): ground local metres turned back through the scale factors",
  "epsg": 6514,
- "verticalNote": "plan outline only (no heights); metres, EPSG:6514 NAD83(2011) Montana State Plane, international foot units elsewhere",
  "sourceTraces": [
   {
    "name": "City of Missoula 2023-04-15 aerial, 5 cm, leaf-off",
@@ -103,7 +103,7 @@
   },
   {
    "name": "City of Missoula 2026 aerial, 10 cm",
-   "by": "accuracy lane (references/study/office-trace.json, claude/accuracy-study)",
+   "by": "accuracy lane (references/study/office-trace.json, claude/accuracy-study); its pixels are those of the 5f3faad aerial crop",
    "cornerSigmaM": [
     0.3,
     0.8,

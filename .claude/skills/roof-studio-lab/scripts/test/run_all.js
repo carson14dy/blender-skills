@@ -467,9 +467,9 @@ async function measure() {
   res.steps.conflict = await page.evaluate(() => ({ inline: [...document.querySelectorAll('.mf-conflict')].map((e) => e.innerText), summary: [...document.querySelectorAll('#mfWarn .mf-w-conflict')].map((e) => e.innerText), locked: window.roofStudio.measure.locked() }));
   ok('a tape 30% off is applied (never blocks) and shown as a CONFLICT inline and in the summary', !res.steps.conflict.locked && res.steps.conflict.inline.length >= 2 && res.steps.conflict.summary.length >= 2, res.steps.conflict);
   await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(600);
-  // 3. a good set of readings: 4/12 on every face, the two tapes 3% longer than the model
+  // 3. a good set of readings: 4/12 on every face, the two tapes 1.5% longer than the model (a 52 ft traced eave is good to 0.9%, so 3% would be a CONFLICT)
   for (const f of spec.faces) await page.fill(`#mfG${f.id}`, '4');
-  await fillTapes(1.03);
+  await fillTapes(1.015);
   const before = await read();
   await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(1200);
   const f = await read();
@@ -478,11 +478,13 @@ async function measure() {
   ok('field tier shown', /Field-confirmed/.test(f.bar) && /Field-confirmed/.test(f.chip) && f.tier === 'field-confirmed' && !f.locked, { bar: f.bar, tier: f.tier });
   ok('studio roof area matches the recompute', Math.abs(f.squares - expect.squares) / expect.squares < 0.01, [f.squares, expect.squares]);
   ok('studio eaves match the recompute', Math.abs(f.eaveM - expect.eaveM) / expect.eaveM < 0.001, [f.eaveM, expect.eaveM]);
-  ok('area grew with 4/12 and 3% longer tapes', f.squares > before.squares * 1.05, [before.squares, f.squares]);
+  ok('area grew with 4/12 and 1.5% longer tapes', f.squares > before.squares * 1.02, [before.squares, f.squares]);
   ok('priced list is unlocked', /\$/.test(f.list) && !/Prices are locked/.test(f.list), f.list.slice(0, 300));
   res.field.labels = await page.evaluate(() => ({ cmp: document.getElementById('mfCmp').innerText, lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), under: [...document.querySelectorAll('#sfListBody .sf-card')].find((c) => /Underlayment/i.test(c.querySelector('h4').innerText))?.innerText || '', log: document.getElementById('mfLog')?.innerText || '' }));
   ok('Measured values carry a range beside the Inferred ones', /Measured\s+2\d\.\d ± \d\.\d squares/i.test(res.field.labels.cmp) && /Inferred\s+26\.7 ± 2\.[5-7]/i.test(res.field.labels.cmp), res.field.labels.cmp.slice(0, 200));
-  ok('List lines say Measured with a range once confirmed', res.field.labels.lineLabels.length >= 5 && res.field.labels.lineLabels.every((t) => /^Measured ± [0-9.]+%$/.test(t)), res.field.labels.lineLabels);
+  ok('after a field confirm only the area lines say Measured; line lengths stay Inferred (rescaled, not measured)', res.field.labels.lineLabels.length >= 5
+    && res.field.labels.lineLabels.every((t) => /^Measured ± [0-9.]+%$/.test(t) || /^Inferred ± [0-9.]+%, rescaled by the tapes, not measured$/.test(t))
+    && res.field.labels.lineLabels.some((t) => /^Measured/.test(t)) && res.field.labels.lineLabels.some((t) => /^Inferred/.test(t)), res.field.labels.lineLabels);
   ok('4/12 on every face drops the low-slope doubling', !/two layers/.test(res.field.labels.under) && !/low-slope underlayment/i.test(res.field.labels.under), res.field.labels.under.slice(0, 300));
   ok('validation log written', /Validation log: \d+ field confirmation/.test(res.field.labels.log), res.field.labels.log);
   res.field.totals = await page.evaluate(() => { const q = window.roofStudio.quote(); return Object.fromEntries(q.stores.map((s) => [s.id, q.totals[s.id].text])); });
@@ -515,7 +517,11 @@ async function measure() {
   // 6. back to the desk estimate
   await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
   const b = await read();
-  ok('back to the desk estimate', b.locked && Math.abs(b.squares - before.squares) < 0.05 && !/\$/.test(b.list), [b.squares, before.squares]);
+  // the value to come back to is the desk squares in the site's own roof.json (not a number typed here), on screen, with its label and range
+  const deskSq = await page.evaluate(async () => (await (await fetch('houses/missoula-office/roof.json')).json()).summary.squares);
+  const deskCmp = await page.evaluate(() => document.getElementById('mfCmp')?.innerText || '');
+  ok('back to the desk estimate', b.locked && Math.abs(b.squares - before.squares) < 0.05 && Math.abs(b.squares - deskSq) < 0.05 && !/\$/.test(b.list)
+    && /Measured\s+unknown/i.test(deskCmp) && /inferred/i.test(b.chip + ' ' + deskCmp), [b.squares, before.squares, deskSq, deskCmp.slice(0, 120)]);
   // 7. leaving for a preset house hides the tier; the Sioux Falls test house keeps its priced list
   await page.click('.tab[data-tab="project"]'); await page.selectOption('#pHouse', 'ranch-hip'); await page.waitForTimeout(1200);
   res.steps.preset = await page.evaluate(() => ({ barHidden: document.getElementById('measureBar').hidden, locked: window.roofStudio.measure.locked() }));

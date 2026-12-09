@@ -55,7 +55,16 @@ class Frame(unittest.TestCase):
 
     def test_lengths_kept(self):
         x, y = self.fr.from_grid(OFFICE_6514[0] + 3.0, OFFICE_6514[1] + 4.0)
-        self.assertAlmostEqual(float(math.hypot(x, y)), 5.0, places=6)
+        # local metres are ground metres: 5 grid metres are 5 * 1.00075 on the ground (grid scale 0.99940, elevation factor 0.99985)
+        self.assertAlmostEqual(float(math.hypot(x, y)), 5.0 * self.fr.grid_to_ground, places=6)
+        self.assertAlmostEqual(self.fr.grid_to_ground, 1.00075, delta=0.00005)
+        self.assertAlmostEqual(self.fr.grid_k, 0.999398, delta=0.00002)
+        self.assertAlmostEqual(self.fr.elev_factor, 0.999848, delta=0.00002)
+
+    def test_ground_scale_is_exposed(self):
+        info = self.fr.scale_info()
+        self.assertTrue(info["appliedToLocalMetres"])
+        self.assertAlmostEqual(info["combined"], 0.999246, delta=0.00003)
 
     def test_grid_north_vector_points_3_3_deg_west_of_true_north(self):
         # a point 100 m north on the grid lies at true azimuth -3.3 degrees (grid north is west of true north)
@@ -71,9 +80,13 @@ class Frame(unittest.TestCase):
         self.assertAlmostEqual(float(y), 100.0, delta=0.3)
 
     def test_mercator_stretch(self):
-        # 10 ground metres east is 10 / cos(lat) Mercator metres
+        # 10 ground metres east is 10 / (N cos(lat) / a) Mercator metres on the ellipsoid, a little less for the ground height (Web Mercator itself
+        # assumes a sphere: 0.18% off east-west here)
+        Nr, Mr = mt_proj.ellipsoid_radii(OFFICE[1])
         mx, my = self.fr.to_merc(10.0, 0.0)
-        self.assertAlmostEqual(float(mx - self.fr.mx0), 10.0 / math.cos(math.radians(OFFICE[1])), places=6)
+        east = Nr * math.cos(math.radians(OFFICE[1])) / mt_proj._A * (1.0 / self.fr.elev_factor)
+        self.assertAlmostEqual(float(mx - self.fr.mx0), 10.0 / east, places=6)
+        self.assertGreater(abs(10.0 / math.cos(math.radians(OFFICE[1])) - float(mx - self.fr.mx0)), 0.01)      # not the spherical figure
         x, y = self.fr.from_merc(mx, my)
         self.assertAlmostEqual(float(x), 10.0, places=9)
 

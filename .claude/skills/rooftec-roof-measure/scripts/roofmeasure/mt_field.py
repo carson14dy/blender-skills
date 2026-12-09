@@ -211,6 +211,8 @@ def recompute(doc, gauges, tapes):
         else:
             se = (p.get("pitchFit") or {}).get("pitchSeDeg") or 0.0
             tol = max(1.0, 2.0 * se)
+            if ((p.get("pitchFit") or {}).get("cells") or 0) < 30:
+                tol = max(tol, math.degrees(0.5 / 12.0 / (1.0 + (np_["pitchIn12"] / 12.0) ** 2)))
             pm_in12, src = 12.0 * (1 + math.tan(math.radians(np_["pitchDeg"])) ** 2) * math.radians(tol), "desk"
         dth = pm_in12 / 12.0 / (1 + (np_["pitchIn12"] / 12.0) ** 2)
         pitch_pct += np_["areaM2"] * math.tan(math.radians(np_["pitchDeg"])) * dth

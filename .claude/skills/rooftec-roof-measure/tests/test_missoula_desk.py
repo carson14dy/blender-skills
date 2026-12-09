@@ -276,7 +276,7 @@ class Office(unittest.TestCase):
         sp = [f for f in self.doc["flags"] if f["code"] == "survey-predates-building"]
         self.assertEqual([f["severity"] for f in sp], ["review"])    # built 1965; the county shows a 2021 remodel (a review, not a block)
         self.assertFalse(self.s["siteCheckRequired"])
-        self.assertIn("low-slope-underlayment", codes)               # all four faces fit under 4 in 12
+        self.assertIn("low-slope-underlayment-unknown", codes)       # every face's pitch range includes 4 in 12: unknown until gauged
         self.assertIn("outline-regularised", codes)
 
     def test_area_range_matches_the_label(self):
@@ -350,13 +350,13 @@ class Office(unittest.TestCase):
         self.assertEqual(rows["Main ridge parallel to the street"], "matches")
         self.assertEqual(rows["Garage gable faces the street"], "matches")
         self.assertEqual(rows["Garage ridge slightly lower than the house ridge"], "matches")
-        self.assertEqual(rows["Garage ties in with valleys, no wall"], "matches")
+        self.assertIn(rows["Garage ties in with valleys, no wall"], ("matches", "cannot tell"))     # cannot tell when an eave piece sits 1 m above the others (raised-eave-edge)
         self.assertEqual(self.doc["building"]["livingAreaSqft"], 1288)
 
     def test_takeoff_rules_low_slope(self):
         r = {x["id"]: x for x in self.doc["takeoffRules"]}
-        self.assertIn("low-slope-underlayment", r)
-        self.assertIn("R905.1.1", r["low-slope-underlayment"]["text"])
+        self.assertIn("low-slope-underlayment-unknown", r)
+        self.assertIn("R905.1.1", r["low-slope-underlayment-unknown"]["text"])
         self.assertNotIn("steep-charge-unknown", r)
 
 
@@ -413,7 +413,10 @@ class OfficeTrace(unittest.TestCase):
 
     def test_valleys_no_wall_and_one_north_face(self):
         rows = {r["item"].split(" (owner")[0]: r for r in self.doc["photoCheck"]}
-        self.assertEqual(rows["Garage ties in with valleys, no wall"]["result"], "matches")
+        # one valley and no wall piece, but an 11 ft piece typed as eave sits 1 m above the others where the garage meets the house block's east
+        # end: not "matches". The advisor's model has a second 4.5 ft valley there; until the topology is settled the check says so.
+        self.assertEqual(rows["Garage ties in with valleys, no wall"]["result"], "cannot tell")
+        self.assertIn("raised-eave-edge", {f["code"] for f in self.doc["flags"]})
         north = rows["Back (north) is one flat wall, 2 stories, walkout"]
         self.assertEqual(north["result"], "matches", north["desk"])
 

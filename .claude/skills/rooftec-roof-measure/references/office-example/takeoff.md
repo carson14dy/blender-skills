@@ -7,14 +7,14 @@
 
 | Measure | Value |
 |---|---|
-| Sloped roof area | 2,668 sq ft = **26.7 squares** (no waste added) |
-| Likely range of the sloped area | 2,410 to 2,927 sq ft (minus 9.7% / plus 9.7%: outline 9.7%, pitch 0.6%) |
-| Plan (flat) area | 2,544 sq ft |
-| Predominant pitch | **3.8/12** (17.7 deg) |
+| Sloped roof area | 2,670 sq ft = **26.7 squares** (no waste added) |
+| Likely range of the sloped area | 2,412 to 2,929 sq ft (minus 9.7% / plus 9.7%: outline 9.7%, pitch 0.7%) |
+| Plan (flat) area | 2,545 sq ft |
+| Predominant pitch | **3.8/12** (17.6 deg) |
 | Roof planes | 4 |
 | Year built (county record) | 1965 |
 | State lidar footprint | 83288, 2,721 sq ft, mean height 12.7 ft; includes the attached garage (owner); the county's 1,288 sq ft is living area only |
-| Attached garage roof (owner), faces 3, 4 | 906 sq ft = 9.1 squares of the total; house roof 1,762 sq ft |
+| Attached garage roof (owner), faces 3, 4 | 907 sq ft = 9.1 squares of the total; house roof 1,763 sq ft |
 
 ## Lines
 
@@ -30,10 +30,10 @@
 
 | # | Pitch | Nearest step | Faces (compass) | Sloped sq ft | Fit (cells, std error, rating) |
 |---|---|---|---|---|---|
-| 0 | 3.8/12 (17.7 deg) | 4/12 (-0.18) | N (13 deg) | 1013 | 69 cells, 0.18 deg, good, tied |
-| 1 | 3.8/12 (17.7 deg) | 4/12 (-0.18) | S (193 deg) | 749 | 64 cells, 0.20 deg, good, tied |
-| 2 | 4.0/12 (18.4 deg) | 4/12 (-0.01) | E (100 deg) | 493 | 17 cells, 0.70 deg, fair |
-| 3 | 3.5/12 (16.3 deg) | 4/12 (-0.48) | W (283 deg) | 414 | 34 cells, 0.50 deg, good |
+| 0 | 3.8/12 (17.6 deg) | 4/12 (-0.18) | N (14 deg) | 1014 | 68 cells, 0.17 deg, good, tied |
+| 1 | 3.8/12 (17.6 deg) | 4/12 (-0.18) | S (193 deg) | 748 | 64 cells, 0.20 deg, good, tied |
+| 2 | 4.0/12 (18.4 deg) | 4/12 (-0.01) | E (100 deg) | 494 | 17 cells, 0.70 deg, fair |
+| 3 | 3.5/12 (16.3 deg) | 4/12 (-0.49) | W (283 deg) | 413 | 34 cells, 0.50 deg, good |
 
 ## Every number, with its label and range
 
@@ -41,38 +41,38 @@ Labels: **Draft** = from the outline only (footprint or traced outline), nothing
 
 | Quantity | Value | Label | Source and method |
 |---|---|---|---|
-| Roof area | 26.69 ± 2.58 squares | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit and plane intersections; 2019-05 (lidar), 2026 (aerial) |
-| Outline plan area | 2543.54 ± 246.72 sq ft | Draft | state-footprint; outline only, no fit; 2019-05 |
-| Eaves | 145.57 ± 36.39 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
-| Rakes | 108.95 ± 27.24 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
-| Ridges | 86.92 ± 34.77 ft | Draft | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; ridge and hip can swap in a desk fit; 2019-05 (lidar), 2026 (aerial) |
-| Valleys | 20.33 ± 12.2 ft | Draft | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
-| Ridge and hip (cap run) | 86.92 ± 13.04 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; ridge plus hip as one number; the desk fit can call a ridge a hip, the sum is steadier; 2019-05 (lidar), 2026 (aerial) |
-| Pitch, face 1 | 3.82 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 69 raster cells; 2019-05 (lidar), 2026 (aerial) |
+| Roof area | 26.7 ± 2.58 squares | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit and plane intersections; 2019-05 (lidar), 2026 (aerial) |
+| Outline plan area | 2545.3 ± 246.89 sq ft | Draft | state-footprint; outline only, no fit; 2019-05 |
+| Eaves | 145.7 ± 36.43 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
+| Rakes | 108.82 ± 27.2 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
+| Ridges | 86.85 ± 34.74 ft | Draft | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; ridge and hip can swap in a desk fit; 2019-05 (lidar), 2026 (aerial) |
+| Valleys | 20.31 ± 12.19 ft | Draft | montana-lidar-dsm-3ft + state-footprint; plane intersections; the +- is from the accuracy study, not the end points; 2019-05 (lidar), 2026 (aerial) |
+| Ridge and hip (cap run) | 86.85 ± 13.03 ft | Inferred | montana-lidar-dsm-3ft + state-footprint; ridge plus hip as one number; the desk fit can call a ridge a hip, the sum is steadier; 2019-05 (lidar), 2026 (aerial) |
+| Pitch, face 1 | 3.82 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 68 raster cells; 2019-05 (lidar), 2026 (aerial) |
 | Pitch, face 2 | 3.82 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 64 raster cells; 2019-05 (lidar), 2026 (aerial) |
-| Pitch, face 3 | 3.99 ± 0.33 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 17 raster cells; 2019-05 (lidar), 2026 (aerial) |
-| Pitch, face 4 | 3.52 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 34 raster cells; 2019-05 (lidar), 2026 (aerial) |
+| Pitch, face 3 | 3.99 ± 0.5 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 17 raster cells; 2019-05 (lidar), 2026 (aerial) |
+| Pitch, face 4 | 3.51 ± 0.23 in 12 | Inferred | montana-lidar-dsm-3ft + state-footprint; plane fit to 34 raster cells; 2019-05 (lidar), 2026 (aerial) |
 
 Ranges are the likely half-width (about two standard deviations), not a guarantee. Unknown is never zero: a value that is not known is written "unknown".
 
 **Outline.** The lidar footprint is the roof drip edge (eaves included), not the wall line: overhang is already in every area and length.
-Squared: turned 0.0 degrees onto the roof axes (roof axis 13.09, footprint axis 13.38), edges snapped, jogs under 1 m dropped. Before and after: rake 9 pieces 108 ft to 8 pieces 109 ft, eave 5 pieces 144 ft to 5 pieces 146 ft, sloped area 2,669 to 2,668 sq ft; corners 8 to 8.
+Squared: turned 0.0 degrees onto the roof axes (roof axis 13.08, footprint axis 13.37), edges snapped, jogs under 1 m dropped. Before and after: rake 9 pieces 108 ft to 8 pieces 109 ft, eave 5 pieces 144 ft to 5 pieces 146 ft, sloped area 2,671 to 2,670 sq ft; corners 8 to 8.
 
 ## Lidar dimensions (from the 2019 rasters and the fitted roof, not from tapes)
 
 | Dimension | Value | Label | Method |
 |---|---|---|---|
-| house block, length along the ridge (103 deg true) | 52.5 ft (16.01 m) +- 2.3 ft | Inferred | drip edge to drip edge in the fitted roof (outline fused from the aerial traces); aerial trace + 2019 DSM |
-| house block, length along the ridge (103 deg true): from the 2019 DSM alone (+2.1 ft against the fitted outline) | 54.7 ft (16.66 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
+| house block, length along the ridge (103 deg true) | 52.6 ft (16.04 m) +- 2.3 ft | Inferred | drip edge to drip edge in the fitted roof (outline fused from the aerial traces); aerial trace + 2019 DSM |
+| house block, length along the ridge (103 deg true): from the 2019 DSM alone (+2.1 ft against the fitted outline) | 54.7 ft (16.67 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
 | house block, depth across the ridge at the drip edge | 35.0 ft (10.67 m) +- 2.3 ft | Inferred | drip edge to drip edge in the fitted roof (outline fused from the aerial traces); aerial trace + 2019 DSM |
-| house block, depth across the ridge at the drip edge: from the 2019 DSM alone (+4.4 ft against the fitted outline) | 39.4 ft (12.02 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
+| house block, depth across the ridge at the drip edge: from the 2019 DSM alone (+4.4 ft against the fitted outline) | 39.5 ft (12.03 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
 | garage wing, length along the ridge (12 deg true) | 37.4 ft (11.40 m) +- 2.3 ft | Inferred | drip edge to drip edge in the fitted roof (outline fused from the aerial traces); the garage's north end under the house roof is not visible, so its length stops at the junction; aerial trace + 2019 DSM |
-| garage wing, length along the ridge (12 deg true): from the 2019 DSM alone (+6.2 ft against the fitted outline) | 43.6 ft (13.30 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
-| garage wing, depth across the ridge at the drip edge | 32.2 ft (9.82 m) +- 2.3 ft | Inferred | drip edge to drip edge in the fitted roof (outline fused from the aerial traces); the garage's north end under the house roof is not visible, so its length stops at the junction; aerial trace + 2019 DSM |
-| garage wing, depth across the ridge at the drip edge: from the 2019 DSM alone (+2.3 ft against the fitted outline) | 34.5 ft (10.53 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
-| eave height above grade, north side | 16.4 ft (4.99 m) +- 1.0 ft | Inferred | eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM); Montana State Library 2019 DSM + DTM |
+| garage wing, length along the ridge (12 deg true): from the 2019 DSM alone (+6.3 ft against the fitted outline) | 43.7 ft (13.31 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
+| garage wing, depth across the ridge at the drip edge | 32.2 ft (9.83 m) +- 2.3 ft | Inferred | drip edge to drip edge in the fitted roof (outline fused from the aerial traces); the garage's north end under the house roof is not visible, so its length stops at the junction; aerial trace + 2019 DSM |
+| garage wing, depth across the ridge at the drip edge: from the 2019 DSM alone (+2.3 ft against the fitted outline) | 34.6 ft (10.54 m) +- 3.0 ft | Draft | extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m; Montana State Library 2019 DSM |
+| eave height above grade, north side | 16.4 ft (5.00 m) +- 1.0 ft | Inferred | eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM); Montana State Library 2019 DSM + DTM |
 | eave height above grade, south side | 9.8 ft (2.98 m) +- 1.0 ft | Inferred | eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM); Montana State Library 2019 DSM + DTM |
-| eave height above grade, east side | 8.3 ft (2.52 m) +- 1.0 ft | Inferred | eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM); Montana State Library 2019 DSM + DTM |
+| eave height above grade, east side | 8.2 ft (2.50 m) +- 1.0 ft | Inferred | eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM); Montana State Library 2019 DSM + DTM |
 | eave height above grade, west side | 11.6 ft (3.54 m) +- 1.0 ft | Inferred | eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM); Montana State Library 2019 DSM + DTM |
 | ground drop, south (front) to north (back), outside the walls | 7.3 ft (2.22 m) +- 0.5 ft | Inferred | median bare earth 1 to 3 m outside the eaves on each side (2019 DTM); Montana State Library 2019 DTM |
 | garage ridge below the house ridge | 0.7 ft (0.23 m) +- 0.7 ft | Inferred | difference of the two fitted ridge heights; Montana State Library 2019 DSM |
@@ -99,7 +99,7 @@ Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM
 | Main ridge parallel to the street | long front plane, ridge parallel to the street | main ridge runs 103 degrees true, the street line is 90 degrees: 13 degrees apart | **matches** |
 | Garage gable faces the street (owner) | front-facing gable on the right, ridge across the main ridge | wing ridge runs 12 degrees true, 88 degrees across the main ridge and 12 degrees from the street-facing line | **matches** |
 | Garage ridge slightly lower than the house ridge (owner) | slightly lower | main ridge 15.0 ft above ground, wing ridge 14.2 ft, 0.7 ft lower | **matches** |
-| Garage ties in with valleys, no wall (owner) | cross-gable valleys, no wall | 1 valley piece(s), 0 wall-flashing piece(s) | **matches** |
+| Garage ties in with valleys, no wall (owner) | cross-gable valleys, no wall | 1 valley piece(s), 0 wall-flashing piece(s); but 1 piece(s) typed as eave (11 ft) sit 1.0 to 1.0 m above the other eaves: a roof meeting a wall, or a valley the cell grid did not resolve | **cannot tell** |
 | Pitch looks low, 3/12 to 4/12 | about 3/12 to 4/12 | fitted 3.5 to 4.0 in 12 (see each face's range) | **matches** |
 | Single-story ranch | one story | county record: 1.0 | **matches** |
 | Penetrations: 2 chimneys, 1 flue, 3 vents | 2 brick chimneys, 1 metal flue, 2 or 3 plumbing vents | the 3-ft raster cannot see them; county fireplace stacks: 1 | **cannot check** |
@@ -110,14 +110,16 @@ Read from the 2019 3-ft rasters and the fitted roof, not from tapes. Where a DSM
 | The garage sticks out east past the house, steps behind it (owner, F13; distance not known by the owner) | garage east wall past the house block's east wall | the garage's east eave is 4.5 m (15 ft) past the house block's east edge in the traced outline (leaf-off 2023 trace: 4.65 +- 0.3 m) | **matches** |
 | Steps and a door behind the garage, A/C condenser on the east side (owner, F9, F10) | not roof; protect the condenser at tear-off | job-site notes only; no roof number changes | **cannot check** |
 | No solar panels on the roof yet (owner, F11) | none | the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner) | **cannot check** |
+| Main pitch, street photo, photo-measure lane, joint mode (cross-check, not a gauge) | 3.49 +- 0.40 in 12 | desk 3.82 +- 0.12 in 12 (1 sigma), 0.33 apart, 3 sigma is 1.25 | **agrees** |
+| Garage pitch, street photo, photo-measure lane, joint mode (cross-check, not a gauge) | 4.57 +- 0.60 in 12 | desk 3.77 +- 0.25 in 12 (1 sigma), 0.80 apart, 3 sigma is 1.95 | **agrees** |
 | Reroofed 2022 (owner; the owner's year wins over the county's) | reroof 2022, weathered gray-brown shingles | owner: 2022 (permit final 2022-03-10); county record: remodelled 2021 (the permit was applied 2021-12-17, so the county year is the application year), roof material 10 - Asphalt Shingle | **matches** |
 
 ## Field confirm
 
 The gauge readings are what the priced list needs. The tapes are a check on the outline above (full wall runs, corner to corner); the desk dimensions stand without them.
 Pitch gauge on: N face (plane 0, raster 3.8/12), S face (plane 1, raster 3.8/12), E face (plane 2, raster 4.0/12), W face (plane 3, raster 3.5/12).
-Tape 1 (optional check): the full eave run from (-7.018, 8.236) to (8.543, 4.618), modelled at 52.4 ft.
-Tape 2 (optional check): the full eave run from (10.813, -5.247) to (9.011, -12.995), modelled at 26.1 ft.
+Tape 1 (optional check): the full eave run from (-7.036, 8.231) to (8.555, 4.61), modelled at 52.5 ft.
+Tape 2 (optional check): the full eave run from (10.83, -5.241) to (9.032, -12.982), modelled at 26.1 ft.
 
 ## Flags
 
@@ -125,10 +127,11 @@ Tape 2 (optional check): the full eave run from (10.813, -5.247) to (9.011, -12.
 - **desk-estimate** (info): Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve. No order list until the field-confirm form is filled.
 - **low-slope-underlayment-unknown** (review): The pitch range of face(s) 1, 2, 3 includes 4 in 12: whether low-slope underlayment is needed is unknown until a gauge reading. Under 4 in 12 it is two layers (IRC R905.1.1) or ice and water over the whole deck; at 4 in 12 or more it is one layer. Both quantities are shown; neither is counted until gauged.
 - **low-slope-underlayment** (review): Pitch under 4 in 12: low-slope underlayment. Two layers of underlayment (IRC R905.1.1), or ice and water over the whole deck, as the shingle maker requires (IRC R905.2.2 sets 2 in 12 as the minimum for shingles). A gauge reading of 4 in 12 or more on every face removes this.
-- **step-artifacts-ignored** (info): 1 wall-flashing piece(s), 3.9 ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m.
+- **step-artifacts-ignored** (info): 2 wall-flashing piece(s), 4.0 ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m.
 - **outline-traced** (info): The outline was traced on the 2026 aerial instead of using the state footprint. Roof edges lean away from the camera, up to about 3 ft.
 - **outline-regularised** (info): The outline was turned 0.0 degrees onto the roof axes and its edges squared (8 snapped, 0 jogs under 1 m dropped): rake 8 pieces 109 ft, eave 5 pieces 146 ft, against 9 / 108 and 5 / 144 from the raw footprint.
-- **tree-height-cells-at-outline-edge** (review): 58 raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof.
+- **raised-eave-edge** (review): 1 edge(s) typed as eave (11 ft) sit 1.0 m or more above the other eaves: a roof meeting a wall, or a valley the 3-ft cells did not resolve. Look at it on site before ordering flashing.
+- **tree-height-cells-at-outline-edge** (review): 59 raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof.
 
 ## How to read this
 

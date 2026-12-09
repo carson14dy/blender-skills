@@ -15,7 +15,8 @@ import numpy as np
 
 from . import __version__
 from .export import EDGE_LABEL, _compass, _prov, _r, area_range
-from .units import FT2_PER_SQUARE, m2_to_ft2, m_to_ft, pitch_label
+from .units import FT2_PER_SQUARE, pitch_label
+from .mt_units import m2_to_ft2, m_to_ft
 
 TIER_LABEL = "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve"
 FIELD_LABEL = "Field-confirmed: pitch gauge readings and two tape lengths entered on site"
@@ -23,6 +24,19 @@ LIDAR_CAPTURED = "2019-05"
 AERIAL_CAPTURED = "2026"
 OUTLINE_TOLERANCE_M = 0.30      # the state footprint is good to 0.49 m (RMSE, absolute); its shape is better than that
 PITCH_TOLERANCE_MIN_DEG = 1.0
+SMALL_FACE_CELLS = 30           # a face fitted to fewer cells moves with the outline and the cell choice (garage faces: 3.0 to 4.6 in 12 across variants)
+SMALL_FACE_PITCH_PM_IN12 = 0.5
+
+
+def pitch_tol_deg(pitch_deg, fit):
+    """Half-width of the pitch range in degrees: at least 1 degree, twice the fit's standard error, and for a face fitted to fewer than 30 cells
+    the equivalent of 0.5 in 12 (the accuracy and advisor reviews: the garage faces read 3.0 to 4.6 depending on the outline and the cells)."""
+    se = fit["pitchSeDeg"]
+    tol = max(PITCH_TOLERANCE_MIN_DEG, 2.0 * (se if se == se else 0.0))
+    if fit.get("cells", 0) < SMALL_FACE_CELLS:
+        t = math.tan(math.radians(pitch_deg))
+        tol = max(tol, math.degrees(SMALL_FACE_PITCH_PM_IN12 / 12.0 / (1.0 + t * t)))
+    return tol
 MAIN_FACE_SHARE = 0.08          # a plane with at least this share of the sloped area is a "main" face for the field form
 MAIN_FACE_MIN_M2 = 8.0
 RATINGS = (("good", 20, 0.8), ("fair", 10, 2.0))     # (name, min cells, max pitch standard error in degrees)
@@ -53,7 +67,7 @@ def area_range_desk(model, fits, non_roof_pct=0.0):
     outline_pct = 100.0 * open_m * OUTLINE_TOLERANCE_M / plan
     pitch_pct = 0.0
     for P, f in zip(model.planes, fits):
-        tol = max(PITCH_TOLERANCE_MIN_DEG, 2.0 * (f["pitchSeDeg"] if f["pitchSeDeg"] == f["pitchSeDeg"] else 0.0))
+        tol = pitch_tol_deg(P["pitchDeg"], f)
         pitch_pct += P["areaM2"] * math.tan(math.radians(P["pitchDeg"])) * math.radians(tol)
     pitch_pct = 100.0 * pitch_pct / sloped
     pct = math.hypot(outline_pct, pitch_pct)
@@ -177,7 +191,8 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
                   "note": "feet and squares are repeated in summary and in edges for reports"},
         "origin": {"epsg": 6514, "eastingM": _r(ox, 3), "northingM": _r(oy, 3), "elevationM": _r(ctx["ground_m"], 3),
                    "lat": _r(fr.lat0, 7), "lon": _r(fr.lon0, 7), "gridConvergenceDeg": _r(fr.conv, 3),
-                   "frame": "local x true east, y true north (state-plane axes rotated by the grid convergence)",
+                   "frame": "local x true east, y true north, GROUND metres (state-plane axes rotated by the grid convergence and divided by the grid scale and elevation factors)",
+                   "groundScale": fr.scale_info(),
                    "verticalDatum": "NAVD88"},
         "building": {"stories": rec_res.get("storyHeight"), "yearBuilt": None if not rec_res.get("yearBuilt") else int(rec_res["yearBuilt"]),
                      "yearRemodel": None if not rec_res.get("yearRemodel") else int(rec_res["yearRemodel"]),
@@ -268,7 +283,7 @@ def crop_aerial(img, georef, frame, center_local, half_m):
     """Crop the aerial to +-half_m ground metres around a local point. Returns (jpeg bytes, info dict) where info maps the
     picture onto the local frame: local x = x0 + col * mPerPx, local y = y0 - row * mPerPx."""
     from PIL import Image
-    mPerPx = georef["res"] / frame.merc_k
+    mPerPx = georef["res"] * frame.mscale_mean
     mx, my = frame.to_merc(center_local[0], center_local[1])
     cx, cy = (float(mx) - georef["ox"]) / georef["res"], (georef["oy"] - float(my)) / georef["res"]
     h = half_m / mPerPx
@@ -453,8 +468,7 @@ MIN_SHINGLE_IN12 = 2.0
 
 def pitch_pm_in12(P, fit):
     """Half-width of the pitch range in inches per 12: max(1 degree, twice the fit's standard error), turned into rise per 12."""
-    se = fit["pitchSeDeg"]
-    tol = max(PITCH_TOLERANCE_MIN_DEG, 2.0 * (se if se == se else 0.0))
+    tol = pitch_tol_deg(P["pitchDeg"], fit)
     return 12.0 * (1.0 + math.tan(math.radians(P["pitchDeg"])) ** 2) * math.radians(tol)
 
 
@@ -588,6 +602,23 @@ def tag_owner_roles(model, owner):
     return roles
 
 
+def raised_eaves(model, rise_m=0.8, min_len_m=1.5):
+    """Edges typed eave whose height is more than `rise_m` above the median eave height: not a drip edge but a roof meeting something higher
+    (a wall) or a valley the 3-ft cells did not resolve. Each gets `_rise`, metres above the median eave."""
+    eaves = [e for e in model.edges if e["type"] == "eave" and e["lengthM"] >= min_len_m]
+    if len(eaves) < 3:
+        return []
+    zs = sorted((e["a"][2] + e["b"][2]) / 2.0 for e in eaves)
+    med = zs[len(zs) // 2]
+    out = []
+    for e in eaves:
+        r = (e["a"][2] + e["b"][2]) / 2.0 - med
+        if r > rise_m:
+            e["_rise"] = r
+            out.append(e)
+    return out
+
+
 def _edge_faces(e, model, az_true, tol=45.0):
     """True when the edge's outward side faces compass `az_true` (the side away from its planes)."""
     a, b = np.array(e["a"][:2]), np.array(e["b"][:2])
@@ -608,6 +639,7 @@ def owner_check(model, fits, owner, record, ctx, flags):
     if not owner:
         return []
     rows = []
+    roles_ = tag_owner_roles(model, owner)
 
     def add(item, seen, found, result):
         rows.append({"item": item, "photo": seen, "desk": found, "result": result})
@@ -629,8 +661,11 @@ def owner_check(model, fits, owner, record, ctx, flags):
             "matches" if 0 < diff < 1.0 else "differs")
     tot = model.totals()
     walls = tot["step_flashing"]["count"] + tot["headwall"]["count"]
-    add("Garage ties in with valleys, no wall (owner)", "cross-gable valleys, no wall", "%d valley piece(s), %d wall-flashing piece(s)" % (tot["valley"]["count"], walls),
-        "matches" if tot["valley"]["count"] >= 1 and walls == 0 else "differs")
+    raised = raised_eaves(model)
+    add("Garage ties in with valleys, no wall (owner)", "cross-gable valleys, no wall",
+        "%d valley piece(s), %d wall-flashing piece(s)%s" % (tot["valley"]["count"], walls, "" if not raised else "; but %d piece(s) typed as eave (%s ft) sit %.1f to %.1f m above the other eaves: a roof meeting a wall, or a valley the cell grid did not resolve" % (
+            len(raised), ", ".join("%.0f" % m_to_ft(e["lengthM"]) for e in raised), min(h for _, h in [(e, e["_rise"]) for e in raised]), max(e["_rise"] for e in raised))),
+        "matches" if tot["valley"]["count"] >= 1 and walls == 0 and not raised else ("cannot tell" if tot["valley"]["count"] >= 1 and walls == 0 else "differs"))
     ps = [P["pitchIn12"] for P in model.planes]
     add("Pitch looks low, 3/12 to 4/12", "about 3/12 to 4/12", "fitted %.1f to %.1f in 12 (see each face's range)" % (min(ps), max(ps)), "matches" if 2.8 <= min(ps) and max(ps) <= 4.6 else "differs")
     stories = [d.get("storyHeight") for d in (record or {}).get("dwellings", [])]
@@ -674,6 +709,19 @@ def owner_check(model, fits, owner, record, ctx, flags):
     if owner.get("solarPanelsOnRoof") is False:
         add("No solar panels on the roof yet (owner, F11)", "none", "the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner)", "cannot check")
     rem = [d.get("yearRemodel") for d in (record or {}).get("dwellings", [])]
+    for rd in owner.get("otherReadings") or []:
+        if rd.get("what") != "pitch":
+            continue
+        pl = [(P, f) for P, f in zip(model.planes, fits) if (("attached garage" in (roles_ or {}).get(P["id"], "")) == (rd.get("faces") == "garage"))]
+        if not pl:
+            continue
+        w = sum(P["areaM2"] for P, _ in pl)
+        dv = sum(P["areaM2"] * P["pitchIn12"] for P, _ in pl) / w
+        ds = max(pitch_pm_in12(P, f) for P, f in pl) / 2.0
+        lim = 3.0 * math.hypot(ds, rd["sigmaIn12"])
+        diff = abs(dv - rd["valueIn12"])
+        add("%s pitch, %s (cross-check, not a gauge)" % (rd["faces"].capitalize(), rd["source"]), "%.2f +- %.2f in 12" % (rd["valueIn12"], rd["sigmaIn12"]),
+            "desk %.2f +- %.2f in 12 (1 sigma), %.2f apart, 3 sigma is %.2f" % (dv, ds, diff, lim), "CONFLICT" if diff > lim else "agrees")
     rp = owner.get("reroofPermit") or {}
     add("Reroofed 2022 (owner; the owner's year wins over the county's)", "reroof 2022, weathered gray-brown shingles",
         "owner: %s%s; county record: remodelled %s%s, roof material %s" % (owner.get("reroofYear"), " (permit final %s)" % rp["final"] if rp.get("final") else "",

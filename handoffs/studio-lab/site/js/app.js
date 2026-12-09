@@ -1386,7 +1386,7 @@ const stores = createStoreUI({
   builtinThumbs: (id) => S.catalog.filter((p) => inCatalogFilter(p, id)).slice(0, 4).map(thumbFor),
   glbName: () => S.glb?.fileName ?? null,
   priceLocked: () => measureUI.locked(),
-  lineLabel: (slot) => measureUI.lineLabel(slot), lineWarnings: (slot) => measureUI.lineWarnings(slot), lowSlope: () => measureUI.lowSlope(),
+  lineLabel: (slot) => measureUI.lineLabel(slot), lineWarnings: (slot) => measureUI.lineWarnings(slot), lowSlope: () => measureUI.lowSlope(), extraLines: () => measureUI.extraLines(),
   projectState: () => ({
     site: { location: $('pLoc').value === 'custom' ? null : $('pLoc').selectedOptions[0]?.textContent ?? null, ...sunUI.site() },
     house: S.glb ? { source: 'glb', fileName: S.glb.fileName ?? null, units: Number($('pUnits').value) || 1 } : { source: 'preset', presetId: S.presetId, pitch: S.pitch },

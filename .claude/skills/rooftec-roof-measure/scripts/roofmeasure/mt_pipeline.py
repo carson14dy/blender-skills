@@ -13,7 +13,7 @@ import numpy as np
 from . import mt_desk, mt_dims, mt_export, mt_proj, mt_sources as S, planes as PL
 from .cityapi import LookupError_
 from .export import write_glb
-from .units import M2_PER_FT2
+from .mt_units import M2_PER_FT2, FT_M
 
 import shapely
 from shapely.geometry import Polygon
@@ -162,6 +162,10 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     blocked = [f for f in flags if f["severity"] == "site-check"]
     site_check = (blocked[0]["message"] if blocked else
                   "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.")
+    rz = mt_export.raised_eaves(model)
+    if rz:
+        flags.append({"code": "raised-eave-edge", "severity": "review", "message": "%d edge(s) typed as eave (%s ft) sit %.1f m or more above the other eaves: a roof meeting a wall, or a valley the 3-ft cells did not resolve. Look at it on site before ordering flashing." % (
+            len(rz), ", ".join("%.0f" % (e["lengthM"] / FT_M) for e in rz), min(e["_rise"] for e in rz))})
     if non_roof["pct"] >= 2.0:
         flags.append({"code": "outline-includes-non-roof", "severity": "review", "message": "%d of the %d raster cells inside the outline (%.1f%%, about %.0f sq ft) are well below the eave (under it less 0.5 m): ground, a fence strip or a deck. Check the outline there; the range stays symmetric because an outline errs both ways (a deck in, a tree-hidden end out)." % (non_roof["cells"], non_roof["total"], non_roof["pct"], non_roof["areaFt2"])})
     if non_roof.get("treeCellsAtEdge", 0) >= 3:
@@ -256,19 +260,19 @@ def _drop_step_artifacts(model, max_len_m=1.5):
     for e in model.edges:
         (gone if e["type"] in ("step_flashing", "headwall") and e["lengthM"] < max_len_m else keep).append(e)
     model.edges = keep
-    return {"pieces": len(gone), "lengthFt": round(sum(e["lengthM"] for e in gone) / 0.3048, 1)}
+    return {"pieces": len(gone), "lengthFt": round(sum(e["lengthM"] for e in gone) / FT_M, 1)}
 
 
 def _outline_metrics(model, F):
     t = model.totals()
     return {"outlineAreaFt2": round(F.area / M2_PER_FT2, 1), "slopedAreaFt2": round(model.sloped_area / M2_PER_FT2, 1),
-            "rakePieces": t["rake"]["count"], "rakeFt": round(t["rake"]["lengthM"] / 0.3048, 1),
-            "eavePieces": t["eave"]["count"], "eaveFt": round(t["eave"]["lengthM"] / 0.3048, 1), "corners": len(F.exterior.coords) - 1}
+            "rakePieces": t["rake"]["count"], "rakeFt": round(t["rake"]["lengthM"] / FT_M, 1),
+            "eavePieces": t["eave"]["count"], "eaveFt": round(t["eave"]["lengthM"] / FT_M, 1), "corners": len(F.exterior.coords) - 1}
 
 
 def _crop_overlay(img, geo, frame, F, path):
     ext = F.bounds
-    mPerPx = geo["res"] / frame.merc_k
+    mPerPx = geo["res"] * frame.mscale_mean
     cx, cy = (ext[0] + ext[2]) / 2, (ext[1] + ext[3]) / 2
     mx, my = frame.to_merc(cx, cy)
     px, py = (float(mx) - geo["ox"]) / geo["res"], (geo["oy"] - float(my)) / geo["res"]
@@ -367,9 +371,9 @@ def assess(model, fits, res, F, P, Z, X, Y, inner, fp, record, rec_err, shift, o
     # footprint height check: the state's mean building height vs the mean modelled roof height
     zmean = sum(p["areaM2"] * p["centroid"][2] for p in model.planes) / max(sloped, 1e-9)
     hft = fp.get("avgHeightFt")
-    if hft and abs(zmean - hft * 0.3048006) > 1.2:
+    if hft and abs(zmean - hft * FT_M) > 1.2:
         flag("footprint-height-mismatch", "review", "The state footprint's mean building height is %.1f ft; the fitted roof averages %.1f ft above the ground. "
-             "A different building, or the ground level is off." % (hft, zmean / 0.3048006))
+             "A different building, or the ground level is off." % (hft, zmean / FT_M))
     diff = 100.0 * (model.plan_area - F.area) / F.area
     if abs(diff) > 3.0:
         flag("plan-area-mismatch", "review", "The roof planes' plan area differs from the outline by %.1f%%." % diff)

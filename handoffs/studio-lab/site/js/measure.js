@@ -191,7 +191,9 @@ export function recompute(doc, gauges = {}, tapes = []) {
     let pm, src;
     if (np.gauged) { pm = 2 * GAUGE_SIGMA_IN12; src = 'gauge'; } else {
       const se = p.pitchFit?.pitchSeDeg || 0;
-      pm = 12 * (1 + Math.tan(rad(np.pitchDeg)) ** 2) * rad(Math.max(1, 2 * se)); src = 'desk';
+      let tolDeg = Math.max(1, 2 * se);
+      if ((p.pitchFit?.cells ?? 99) < 30) tolDeg = Math.max(tolDeg, deg(0.5 / 12 / (1 + (np.pitchIn12 / 12) ** 2)));   // a face fitted to few cells: at least 0.5 in 12
+      pm = 12 * (1 + Math.tan(rad(np.pitchDeg)) ** 2) * rad(tolDeg); src = 'desk';
     }
     const dth = pm / 12 / (1 + (np.pitchIn12 / 12) ** 2);
     pitchSum += np.areaM2 * Math.tan(rad(np.pitchDeg)) * dth;
@@ -547,8 +549,17 @@ export function createMeasureUI(ctx) {
     if (!qs) return null;
     const pcts = qs.map((q) => pctFor(q)).filter((v) => v != null);
     const pct = pcts.length ? Math.max(...pcts) : null;
-    const label = m.tier === TIER_FIELD ? 'Measured' : 'Inferred';
-    return { label, pct, text: label === 'Measured' ? `Measured${pct != null ? ` ± ${pct.toFixed(1)}%` : ''}` : `Inferred${pct != null ? ` ± ${pct.toFixed(1)}%` : ''}, measure on site, not in any total` };
+    // After a field confirm only what the readings actually measured is Measured: the area (gauges plus the tape-rescaled outline). A line length
+    // is still the desk fit's line on a rescaled outline (nobody taped the ridge or the valley), so it stays Inferred, and a value in CONFLICT
+    // (applied as entered, warnings never block) is never Measured.
+    const isArea = qs.every((q) => q === 'slopedArea');
+    const conflict = !!(m.tier === TIER_FIELD && m.result?.conflicts?.length);
+    const label = m.tier === TIER_FIELD && isArea && !conflict ? 'Measured' : 'Inferred';
+    const pc = pct != null ? ` ± ${pct.toFixed(1)}%` : '';
+    return { label, pct, text: label === 'Measured' ? `Measured${pc}`
+      : m.tier !== TIER_FIELD ? `Inferred${pc}, measure on site, not in any total`
+        : conflict && isArea ? `Inferred${pc}, CONFLICT applied as entered, not Measured`
+          : `Inferred${pc}, rescaled by the tapes, not measured` };
   }
 
   function currentRules() {
@@ -570,6 +581,22 @@ export function createMeasureUI(ctx) {
     if (slot === 'underlayment' && r.lowSlopeUnderlayment) out.push(m.tier === TIER_FIELD ? `${LOW_TEXT(m)} The list below counts two layers.` : `${LOW_TEXT(m)} Counted as one layer here until a gauge confirms the pitch.`);
     if ((slot === 'covering' || slot === 'ridgeCap') && r.steepChargeUnknown.length) out.push(`Steep-charge tier: unknown. The pitch range of face ${r.steepChargeUnknown.map((i) => i + 1).join(', ')} includes 7 in 12; gauge it.`);
     if (slot === 'covering' && m.tier === TIER_FIELD && m.result?.conflicts.length) out.push(`CONFLICT: ${m.result.conflicts.map((c) => c.text).join(' ')}`);
+    return out;
+  }
+  /** Counted items and flashing for the List, from roof.json: penetrations (owner photo counts, to confirm on the roof), step and headwall flashing
+   *  from the geometry (0 when the geometry says 0), box vents and the ridge vent (unknown: nothing in the data says what a 2022 roof has). */
+  function extraLines() {
+    if (!active()) return [];
+    const m = S.measure, doc = m.doc, out = [];
+    const pen = (k) => (doc.penetrations || []).find((p) => p.kind === k && p.count != null);
+    const rows = [['pipe', 'Pipe boots'], ['chimney', 'Chimney flashing kits'], ['flue', 'Flue collars']];
+    for (const [k, label] of rows) { const p = pen(k); out.push({ label, value: p ? String(p.count) : 'unknown', note: p ? `(${p.note})` : '(no count in the data)' }); }
+    const tot = m.tier === TIER_FIELD && m.result ? { step: m.result.totals.stepFlashingM, head: m.result.totals.headwallM }
+      : { step: doc.summary.edgeTotals.step_flashing?.lengthM ?? 0, head: doc.summary.edgeTotals.headwall?.lengthM ?? 0 };
+    out.push({ label: 'Step flashing', value: `${(tot.step / FT_M).toFixed(1)} ft`, note: tot.step === 0 ? '(the geometry has no roof-to-wall step)' : '(from the geometry; confirm on the roof)' });
+    out.push({ label: 'Headwall flashing', value: `${(tot.head / FT_M).toFixed(1)} ft`, note: tot.head === 0 ? '(the geometry has no headwall)' : '(from the geometry; confirm on the roof)' });
+    out.push({ label: 'Box vents', value: 'unknown', note: '(the survey cannot see them; count on the roof)' });
+    out.push({ label: 'Ridge vent', value: 'unknown', note: `(not a length here: ${doc.givenFacts?.reroofYear ? `the roof was redone in ${doc.givenFacts.reroofYear}, so ` : ''}check what is installed before ordering one)` });
     return out;
   }
   const lowSlope = () => active() && S.measure.tier === TIER_FIELD && !!currentRules().lowSlopeUnderlayment;
@@ -652,14 +679,15 @@ export function createMeasureUI(ctx) {
     };
     // desk against measured, side by side
     const area = q(m, 'slopedArea');
-    const row = (label, deskV, deskPm, measV, measPm, unit, d = 1) => `<tr><th scope="row">${esc(label)}</th><td>${badge('Inferred')} ${pmText(deskV, deskPm, d)} ${unit}</td><td>${measV != null ? `${badge('Measured')} ${pmText(measV, measPm, d)} ${unit}` : `${badge('Measured')} unknown`}</td></tr>`;
+    const row = (label, deskV, deskPm, measV, measPm, unit, d = 1, fieldLabel = 'Measured') => `<tr><th scope="row">${esc(label)}</th><td>${badge('Inferred')} ${pmText(deskV, deskPm, d)} ${unit}</td><td>${measV != null ? `${badge(fieldLabel)} ${pmText(measV, measPm, d)} ${unit}${fieldLabel === 'Inferred' ? ' (rescaled, not measured)' : ''}` : `${badge('Measured')} unknown`}</td></tr>`;
     let rows = row('Roof area', area.value, area.plusMinus, res ? res.totals.squares : null, res ? res.uncertainty.areaSquaresPm : null, 'squares');
     const lineRows = [['eave', 'eaveM', 'Eaves'], ['rake', 'rakeM', 'Rakes'], ['ridge', 'ridgeM', 'Ridges'], ['valley', 'valleyM', 'Valleys']];
     for (const [t, key, lab] of lineRows) {
       const lq = q(m, `line-${t}`);
       if (!lq) continue;
       const n = Math.max(1, res ? res.edges.filter((e) => e.type === t).length : 1);
-      rows += row(lab, lq.value, lq.plusMinus, res ? res.totals[key] / FT_M : null, res ? (Math.sqrt(n) * 0.14) / FT_M : null, 'ft');
+      const totFt = res ? res.totals[key] / FT_M : null;
+      rows += row(lab, lq.value, lq.plusMinus, totFt, res ? Math.max((Math.sqrt(n) * 0.14) / FT_M, totFt * (LINE_PM_FRAC[t] ?? 0.25)) : null, 'ft', 1, 'Inferred');
     }
     const rules = currentRules();
     const ruleLines = [];
@@ -733,5 +761,5 @@ export function createMeasureUI(ctx) {
     ctx.toast(`Field-confirmed: ${fmtN(t.squares, 1)} ± ${fmtN(r.result.uncertainty.areaSquaresPm, 1)} squares${r.result.conflicts.length ? ` (${r.result.conflicts.length} conflict warning${r.result.conflicts.length > 1 ? 's' : ''})` : ''}. The priced list is unlocked.`);
   }
 
-  return { open, close, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, creditText, drawCredit, currentRules };
+  return { open, close, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, extraLines, creditText, drawCredit, currentRules };
 }

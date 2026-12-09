@@ -72,3 +72,26 @@ def webmerc_to_lonlat(x, y):
 def lonlat_to_webmerc(lon, lat):
     from .proj import lonlat_to_webmerc as f
     return f(lon, lat)
+
+
+def grid_scale(lat_deg):
+    """Point scale factor k of the state plane at a latitude: grid distance over distance on the ellipsoid (about 0.99940 at Missoula). Grid
+    metres are not ground metres: ground distance = grid distance / (k * elevation factor)."""
+    lat = np.radians(np.asarray(lat_deg, float))
+    rho = _A * _FF * _t(lat) ** _N
+    return float(_N * rho / (_A * _m(lat)))
+
+
+def ellipsoid_radii(lat_deg):
+    """(N, M): prime-vertical and meridian radii of curvature at a latitude, metres."""
+    s2 = np.sin(np.radians(lat_deg)) ** 2
+    e2 = _E ** 2
+    return float(_A / np.sqrt(1 - e2 * s2)), float(_A * (1 - e2) / (1 - e2 * s2) ** 1.5)
+
+
+MEAN_RADIUS_M = 6371000.0
+
+
+def elevation_factor(h_m):
+    """Sea-level to ground factor: ground distances are longer than sea-level ones by (R + h) / R; this is R / (R + h), about 0.99985 at 970 m."""
+    return MEAN_RADIUS_M / (MEAN_RADIUS_M + float(h_m))

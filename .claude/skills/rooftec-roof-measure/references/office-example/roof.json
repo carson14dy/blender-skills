@@ -28,11 +28,23 @@
   "epsg": 6514,
   "eastingM": 254403.986,
   "northingM": 296634.368,
-  "elevationM": 971.543,
+  "elevationM": 971.542,
   "lat": 46.8294329,
   "lon": -114.0348359,
   "gridConvergenceDeg": -3.317,
-  "frame": "local x true east, y true north (state-plane axes rotated by the grid convergence)",
+  "frame": "local x true east, y true north, GROUND metres (state-plane axes rotated by the grid convergence and divided by the grid scale and elevation factors)",
+  "groundScale": {
+   "gridScaleFactor": 0.999398,
+   "elevationFactor": 0.999848,
+   "combined": 0.999246,
+   "elevationUsedM": 970.0,
+   "appliedToLocalMetres": true,
+   "webMercatorGroundPerMerc": [
+    0.685498,
+    0.683343
+   ],
+   "note": "local metres are ground metres: grid distances are divided by gridScaleFactor x elevationFactor, Web Mercator distances are multiplied by webMercatorGroundPerMerc"
+  },
   "verticalDatum": "NAVD88"
  },
  "building": {
@@ -78,20 +90,20 @@
   "siteCheckRequired": false,
   "siteCheck": "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.",
   "planeCount": 4,
-  "planAreaM2": 236.3,
-  "planAreaFt2": 2543.5,
-  "slopedAreaM2": 247.92,
-  "slopedAreaFt2": 2668.5,
-  "squares": 26.69,
+  "planAreaM2": 236.47,
+  "planAreaFt2": 2545.3,
+  "slopedAreaM2": 248.06,
+  "slopedAreaFt2": 2670.1,
+  "squares": 26.7,
   "areaRange": {
    "plusMinusPct": 9.7,
    "plusMinusFt2": 258.0,
    "lowPct": 9.7,
    "highPct": 9.7,
-   "lowFt2": 2410.0,
-   "highFt2": 2927.0,
+   "lowFt2": 2412.0,
+   "highFt2": 2929.0,
    "outlinePct": 9.7,
-   "pitchPct": 0.6,
+   "pitchPct": 0.7,
    "nonRoofPct": 0.0,
    "outlineToleranceM": 0.3,
    "openEdgePlanM": 76.1,
@@ -105,11 +117,11 @@
    },
    "note": "likely range from the state footprint (known to about 1 ft) and each plane's pitch fit; not a guarantee, and it does not cover a roof changed since 2019, a roof part the raster misses, or the strip in underOverhang"
   },
-  "predominantPitchDeg": 17.67,
+  "predominantPitchDeg": 17.65,
   "predominantPitchIn12": 3.82,
   "edgeTotals": {
    "ridge": {
-    "lengthM": 26.493,
+    "lengthM": 26.472,
     "lengthFt": 86.9,
     "count": 3
    },
@@ -119,18 +131,18 @@
     "count": 0
    },
    "valley": {
-    "lengthM": 6.197,
+    "lengthM": 6.191,
     "lengthFt": 20.3,
     "count": 1
    },
    "eave": {
-    "lengthM": 44.369,
-    "lengthFt": 145.6,
+    "lengthM": 44.41,
+    "lengthFt": 145.7,
     "count": 5
    },
    "rake": {
-    "lengthM": 33.208,
-    "lengthFt": 108.9,
+    "lengthM": 33.168,
+    "lengthFt": 108.8,
     "count": 8
    },
    "step_flashing": {
@@ -144,8 +156,8 @@
     "count": 0
    },
    "top": {
-    "lengthM": 0.052,
-    "lengthFt": 0.2,
+    "lengthM": 0.081,
+    "lengthFt": 0.3,
     "count": 1
    }
   },
@@ -165,44 +177,44 @@
    "id": 0,
    "polygon": [
     [
-     6.366,
-     -0.677,
-     4.559
+     4.746,
+     -0.294,
+     4.558
     ],
     [
-     7.238,
-     -0.995,
-     4.593
+     7.256,
+     -0.982,
+     4.584
     ],
     [
-     8.543,
-     4.618,
-     2.757
+     8.555,
+     4.61,
+     2.758
     ],
     [
-     -7.018,
-     8.236,
-     2.789
+     -7.036,
+     8.231,
+     2.794
     ],
     [
-     -8.278,
-     2.818,
+     -8.292,
+     2.823,
      4.561
     ]
    ],
    "holes": [],
-   "pitchDeg": 17.67,
+   "pitchDeg": 17.65,
    "pitchIn12": 3.82,
-   "azimuthDeg": 13.4,
-   "planAreaM2": 89.66,
-   "areaM2": 94.1,
-   "areaFt2": 1012.9,
+   "azimuthDeg": 13.5,
+   "planAreaM2": 89.8,
+   "areaM2": 94.24,
+   "areaFt2": 1014.4,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
-    "cells": 69,
-    "rmsM": 0.04,
-    "pitchSeDeg": 0.18,
+    "cells": 68,
+    "rmsM": 0.038,
+    "pitchSeDeg": 0.17,
     "rating": "good",
     "nearestStepIn12": 4,
     "offsetFromStepIn12": -0.18,
@@ -213,7 +225,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "pitch fitted to 69 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.18 deg); tied to the opposite face (same pitch)"
+    "note": "pitch fitted to 68 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.17 deg); tied to the opposite face (same pitch)"
    },
    "valueLabel": "Inferred"
   },
@@ -221,43 +233,43 @@
    "id": 1,
    "polygon": [
     [
-     6.366,
-     -0.677,
-     4.559
+     4.746,
+     -0.294,
+     4.558
     ],
     [
-     -8.278,
-     2.818,
+     -8.292,
+     2.823,
      4.561
     ],
     [
-     -9.414,
-     -2.068,
-     2.963
+     -9.427,
+     -2.064,
+     2.965
     ],
     [
-     0.943,
-     -4.476,
-     2.981
+     0.953,
+     -4.475,
+     2.984
     ],
     [
-     6.223,
+     6.228,
      -1.509,
      4.291
     ],
     [
-     7.186,
-     -0.995,
-     4.521
+     7.173,
+     -0.982,
+     4.524
     ]
    ],
    "holes": [],
-   "pitchDeg": 17.67,
+   "pitchDeg": 17.65,
    "pitchIn12": 3.82,
    "azimuthDeg": 193.4,
-   "planAreaM2": 66.31,
-   "areaM2": 69.6,
-   "areaFt2": 749.1,
+   "planAreaM2": 66.27,
+   "areaM2": 69.54,
+   "areaFt2": 748.5,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
@@ -282,43 +294,48 @@
    "id": 2,
    "polygon": [
     [
-     4.1,
-     -11.853,
+     4.108,
+     -11.838,
      4.374
     ],
     [
-     9.011,
-     -12.995,
-     2.7
+     9.032,
+     -12.982,
+     2.697
     ],
     [
-     10.813,
-     -5.247,
-     2.569
+     10.83,
+     -5.241,
+     2.567
     ],
     [
-     6.484,
-     -4.24,
-     4.044
+     6.5,
+     -4.235,
+     4.041
     ],
     [
-     7.238,
-     -0.995,
-     3.989
+     7.256,
+     -0.982,
+     3.986
     ],
     [
-     6.223,
+     7.173,
+     -0.982,
+     4.014
+    ],
+    [
+     6.228,
      -1.509,
      4.291
     ]
    ],
    "holes": [],
-   "pitchDeg": 18.38,
+   "pitchDeg": 18.37,
    "pitchIn12": 3.99,
    "azimuthDeg": 100.2,
-   "planAreaM2": 43.44,
-   "areaM2": 45.77,
-   "areaFt2": 492.7,
+   "planAreaM2": 43.54,
+   "areaM2": 45.88,
+   "areaFt2": 493.8,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
@@ -348,38 +365,38 @@
    "id": 3,
    "polygon": [
     [
-     0.943,
-     -4.476,
-     2.981
+     0.953,
+     -4.475,
+     2.984
     ],
     [
-     1.337,
-     -4.568,
-     3.1
+     1.336,
+     -4.564,
+     3.099
     ],
     [
-     -0.128,
-     -10.87,
+     -0.125,
+     -10.855,
      3.102
     ],
     [
-     4.1,
-     -11.853,
+     4.108,
+     -11.838,
      4.374
     ],
     [
-     6.223,
+     6.228,
      -1.509,
      4.291
     ]
    ],
    "holes": [],
-   "pitchDeg": 16.33,
-   "pitchIn12": 3.52,
+   "pitchDeg": 16.32,
+   "pitchIn12": 3.51,
    "azimuthDeg": 283.1,
-   "planAreaM2": 36.89,
-   "areaM2": 38.45,
-   "areaFt2": 413.8,
+   "planAreaM2": 36.86,
+   "areaM2": 38.41,
+   "areaFt2": 413.4,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
@@ -388,7 +405,7 @@
     "pitchSeDeg": 0.5,
     "rating": "good",
     "nearestStepIn12": 4,
-    "offsetFromStepIn12": -0.48,
+    "offsetFromStepIn12": -0.49,
     "tied": false
    },
    "provenance": {
@@ -411,17 +428,17 @@
    "id": 0,
    "type": "ridge",
    "a": [
-    -8.278,
-    2.818,
+    -8.292,
+    2.823,
     4.561
    ],
    "b": [
-    6.366,
-    -0.677,
-    4.559
+    4.746,
+    -0.294,
+    4.558
    ],
-   "lengthM": 15.056,
-   "lengthFt": 49.4,
+   "lengthM": 13.405,
+   "lengthFt": 43.98,
    "planes": [
     0,
     1
@@ -439,17 +456,17 @@
    "id": 1,
    "type": "ridge",
    "a": [
-    6.223,
+    6.228,
     -1.509,
     4.291
    ],
    "b": [
-    4.1,
-    -11.853,
+    4.108,
+    -11.838,
     4.374
    ],
-   "lengthM": 10.561,
-   "lengthFt": 34.65,
+   "lengthM": 10.545,
+   "lengthFt": 34.6,
    "planes": [
     2,
     3
@@ -467,17 +484,17 @@
    "id": 2,
    "type": "ridge",
    "a": [
-    6.366,
-    -0.677,
-    4.559
+    4.746,
+    -0.294,
+    4.558
    ],
    "b": [
-    7.19,
-    -0.977,
-    4.591
+    7.178,
+    -0.961,
+    4.584
    ],
-   "lengthM": 0.877,
-   "lengthFt": 2.88,
+   "lengthM": 2.522,
+   "lengthFt": 8.27,
    "planes": [
     0,
     1
@@ -495,17 +512,17 @@
    "id": 3,
    "type": "valley",
    "a": [
-    6.223,
+    6.228,
     -1.509,
     4.291
    ],
    "b": [
-    0.943,
-    -4.476,
-    2.981
+    0.953,
+    -4.475,
+    2.984
    ],
-   "lengthM": 6.197,
-   "lengthFt": 20.33,
+   "lengthM": 6.191,
+   "lengthFt": 20.31,
    "planes": [
     1,
     3
@@ -523,17 +540,17 @@
    "id": 4,
    "type": "eave",
    "a": [
-    -7.018,
-    8.236,
-    2.789
+    -7.036,
+    8.231,
+    2.794
    ],
    "b": [
-    8.543,
-    4.618,
-    2.757
+    8.555,
+    4.61,
+    2.758
    ],
-   "lengthM": 15.977,
-   "lengthFt": 52.42,
+   "lengthM": 16.006,
+   "lengthFt": 52.51,
    "planes": [
     0
    ],
@@ -550,17 +567,17 @@
    "id": 5,
    "type": "eave",
    "a": [
-    0.943,
-    -4.476,
-    2.981
+    0.953,
+    -4.475,
+    2.984
    ],
    "b": [
-    -9.414,
-    -2.068,
-    2.963
+    -9.427,
+    -2.064,
+    2.965
    ],
-   "lengthM": 10.633,
-   "lengthFt": 34.89,
+   "lengthM": 10.657,
+   "lengthFt": 34.96,
    "planes": [
     1
    ],
@@ -577,17 +594,17 @@
    "id": 6,
    "type": "eave",
    "a": [
-    10.813,
-    -5.247,
-    2.569
+    10.83,
+    -5.241,
+    2.567
    ],
    "b": [
-    9.011,
-    -12.995,
-    2.7
+    9.032,
+    -12.982,
+    2.697
    ],
-   "lengthM": 7.956,
-   "lengthFt": 26.1,
+   "lengthM": 7.948,
+   "lengthFt": 26.08,
    "planes": [
     2
    ],
@@ -604,17 +621,17 @@
    "id": 7,
    "type": "eave",
    "a": [
-    -0.128,
-    -10.87,
+    -0.125,
+    -10.855,
     3.102
    ],
    "b": [
-    1.337,
-    -4.568,
-    3.1
+    1.336,
+    -4.564,
+    3.099
    ],
-   "lengthM": 6.471,
-   "lengthFt": 21.23,
+   "lengthM": 6.458,
+   "lengthFt": 21.19,
    "planes": [
     3
    ],
@@ -631,17 +648,17 @@
    "id": 8,
    "type": "eave",
    "a": [
-    7.238,
-    -0.995,
-    3.989
+    7.256,
+    -0.982,
+    3.986
    ],
    "b": [
-    6.484,
-    -4.24,
-    4.044
+    6.5,
+    -4.235,
+    4.041
    ],
-   "lengthM": 3.332,
-   "lengthFt": 10.93,
+   "lengthM": 3.34,
+   "lengthFt": 10.96,
    "planes": [
     2
    ],
@@ -658,17 +675,17 @@
    "id": 9,
    "type": "rake",
    "a": [
-    8.543,
-    4.618,
-    2.757
+    8.555,
+    4.61,
+    2.758
    ],
    "b": [
-    7.238,
-    -0.995,
-    4.593
+    7.256,
+    -0.982,
+    4.584
    ],
-   "lengthM": 6.048,
-   "lengthFt": 19.84,
+   "lengthM": 6.024,
+   "lengthFt": 19.76,
    "planes": [
     0
    ],
@@ -685,17 +702,17 @@
    "id": 10,
    "type": "rake",
    "a": [
-    -8.278,
-    2.818,
+    -8.292,
+    2.823,
     4.561
    ],
    "b": [
-    -7.018,
-    8.236,
-    2.789
+    -7.036,
+    8.231,
+    2.794
    ],
-   "lengthM": 5.838,
-   "lengthFt": 19.15,
+   "lengthM": 5.826,
+   "lengthFt": 19.12,
    "planes": [
     0
    ],
@@ -712,17 +729,17 @@
    "id": 11,
    "type": "rake",
    "a": [
-    9.011,
-    -12.995,
-    2.7
+    9.032,
+    -12.982,
+    2.697
    ],
    "b": [
-    4.1,
-    -11.853,
+    4.108,
+    -11.838,
     4.374
    ],
-   "lengthM": 5.313,
-   "lengthFt": 17.43,
+   "lengthM": 5.326,
+   "lengthFt": 17.47,
    "planes": [
     2
    ],
@@ -739,13 +756,13 @@
    "id": 12,
    "type": "rake",
    "a": [
-    -9.414,
-    -2.068,
-    2.963
+    -9.427,
+    -2.064,
+    2.965
    ],
    "b": [
-    -8.278,
-    2.818,
+    -8.292,
+    2.823,
     4.561
    ],
    "lengthM": 5.265,
@@ -766,14 +783,14 @@
    "id": 13,
    "type": "rake",
    "a": [
-    6.484,
-    -4.24,
-    4.044
+    6.5,
+    -4.235,
+    4.041
    ],
    "b": [
-    10.813,
-    -5.247,
-    2.569
+    10.83,
+    -5.241,
+    2.567
    ],
    "lengthM": 4.683,
    "lengthFt": 15.36,
@@ -793,17 +810,17 @@
    "id": 14,
    "type": "rake",
    "a": [
-    4.1,
-    -11.853,
+    4.108,
+    -11.838,
     4.374
    ],
    "b": [
-    -0.128,
-    -10.87,
+    -0.125,
+    -10.855,
     3.102
    ],
-   "lengthM": 4.523,
-   "lengthFt": 14.84,
+   "lengthM": 4.528,
+   "lengthFt": 14.85,
    "planes": [
     3
    ],
@@ -820,17 +837,17 @@
    "id": 15,
    "type": "rake",
    "a": [
-    6.223,
+    6.228,
     -1.509,
     4.291
    ],
    "b": [
-    7.186,
-    -0.995,
-    4.521
+    7.173,
+    -0.982,
+    4.524
    ],
-   "lengthM": 1.115,
-   "lengthFt": 3.66,
+   "lengthM": 1.106,
+   "lengthFt": 3.63,
    "planes": [
     1
    ],
@@ -847,17 +864,17 @@
    "id": 16,
    "type": "rake",
    "a": [
-    1.337,
-    -4.568,
-    3.1
+    1.336,
+    -4.564,
+    3.099
    ],
    "b": [
-    0.943,
-    -4.476,
-    2.981
+    0.953,
+    -4.475,
+    2.984
    ],
-   "lengthM": 0.422,
-   "lengthFt": 1.39,
+   "lengthM": 0.41,
+   "lengthFt": 1.34,
    "planes": [
     3
    ],
@@ -871,20 +888,20 @@
    "valueLabel": "Inferred"
   },
   {
-   "id": 18,
+   "id": 19,
    "type": "top",
    "a": [
-    7.19,
-    -0.977,
-    4.591
+    7.178,
+    -0.961,
+    4.584
    ],
    "b": [
-    7.238,
-    -0.995,
-    4.593
+    7.256,
+    -0.982,
+    4.584
    ],
-   "lengthM": 0.052,
-   "lengthFt": 0.17,
+   "lengthM": 0.081,
+   "lengthFt": 0.27,
    "planes": [
     0
    ],
@@ -904,8 +921,8 @@
    {
     "planeId": 0,
     "label": "N face",
-    "azimuthDeg": 13.4,
-    "areaFt2": 1013.0,
+    "azimuthDeg": 13.5,
+    "areaFt2": 1014.0,
     "rasterPitchIn12": 3.82
    },
    {
@@ -919,15 +936,15 @@
     "planeId": 2,
     "label": "E face",
     "azimuthDeg": 100.2,
-    "areaFt2": 493.0,
+    "areaFt2": 494.0,
     "rasterPitchIn12": 3.99
    },
    {
     "planeId": 3,
     "label": "W face",
     "azimuthDeg": 283.1,
-    "areaFt2": 414.0,
-    "rasterPitchIn12": 3.52
+    "areaFt2": 413.0,
+    "rasterPitchIn12": 3.51
    }
   ],
   "tapes": [
@@ -935,34 +952,34 @@
     "edgeId": 4,
     "type": "eave",
     "kind": "full run, corner to corner on the outline",
-    "modelLengthM": 15.977,
-    "modelLengthFt": 52.42,
+    "modelLengthM": 16.006,
+    "modelLengthFt": 52.51,
     "a": [
-     -7.018,
-     8.236,
-     2.789
+     -7.036,
+     8.231,
+     2.794
     ],
     "b": [
-     8.543,
-     4.618,
-     2.757
+     8.555,
+     4.61,
+     2.758
     ]
    },
    {
     "edgeId": 6,
     "type": "eave",
     "kind": "full run, corner to corner on the outline",
-    "modelLengthM": 7.956,
-    "modelLengthFt": 26.1,
+    "modelLengthM": 7.948,
+    "modelLengthFt": 26.08,
     "a": [
-     10.813,
-     -5.247,
-     2.569
+     10.83,
+     -5.241,
+     2.567
     ],
     "b": [
-     9.011,
-     -12.995,
-     2.7
+     9.032,
+     -12.982,
+     2.697
     ]
    }
   ],
@@ -982,7 +999,7 @@
   }
  },
  "checks": {
-  "rasterCells": 231,
+  "rasterCells": 232,
   "datumShiftMercM": [
    -1.47,
    1.047
@@ -1002,35 +1019,35 @@
    "droppedPlaneCells": [],
    "canopyFilled": [],
    "stepArtifacts": {
-    "pieces": 1,
-    "lengthFt": 3.9
+    "pieces": 2,
+    "lengthFt": 4.0
    }
   },
   "outline": {
    "raw": {
-    "outlineAreaFt2": 2543.8,
-    "slopedAreaFt2": 2668.9,
+    "outlineAreaFt2": 2545.6,
+    "slopedAreaFt2": 2671.2,
     "rakePieces": 9,
     "rakeFt": 108.1,
     "eavePieces": 5,
-    "eaveFt": 143.9,
+    "eaveFt": 144.0,
     "corners": 8
    },
    "regularised": {
-    "outlineAreaFt2": 2543.8,
-    "slopedAreaFt2": 2668.5,
+    "outlineAreaFt2": 2545.6,
+    "slopedAreaFt2": 2670.1,
     "rakePieces": 8,
-    "rakeFt": 108.9,
+    "rakeFt": 108.8,
     "eavePieces": 5,
-    "eaveFt": 145.6,
+    "eaveFt": 145.7,
     "corners": 8
    },
    "turnedDeg": 0.0
   },
   "glb": {
-   "roofTriangles": 14,
-   "wallTriangles": 32,
-   "roofAreaM2": 247.92
+   "roofTriangles": 15,
+   "wallTriangles": 31,
+   "roofAreaM2": 248.06
   }
  },
  "flags": [
@@ -1065,7 +1082,7 @@
   {
    "code": "step-artifacts-ignored",
    "severity": "info",
-   "message": "1 wall-flashing piece(s), 3.9 ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m."
+   "message": "2 wall-flashing piece(s), 4.0 ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m."
   },
   {
    "code": "outline-traced",
@@ -1078,9 +1095,14 @@
    "message": "The outline was turned 0.0 degrees onto the roof axes and its edges squared (8 snapped, 0 jogs under 1 m dropped): rake 8 pieces 109 ft, eave 5 pieces 146 ft, against 9 / 108 and 5 / 144 from the raw footprint."
   },
   {
+   "code": "raised-eave-edge",
+   "severity": "review",
+   "message": "1 edge(s) typed as eave (11 ft) sit 1.0 m or more above the other eaves: a roof meeting a wall, or a valley the 3-ft cells did not resolve. Look at it on site before ordering flashing."
+  },
+  {
    "code": "tree-height-cells-at-outline-edge",
    "severity": "review",
-   "message": "58 raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof."
+   "message": "59 raster cells within 0.9 m of the outline stand more than 0.5 m above the ridge: tree crowns at the edge. The edge there may be hidden or pulled out by the canopy; compare the overlay with the roof."
   }
  ],
  "attribution": [
@@ -1094,9 +1116,9 @@
  "aerial": {
   "widthPx": 345,
   "heightPx": 345,
-  "mPerPx": 0.10214,
-  "x0": -17.624,
-  "y0": 15.287,
+  "mPerPx": 0.10218,
+  "x0": -17.658,
+  "y0": 15.268,
   "capturedOn": "2026",
   "note": "north-up city aerial, local x = x0 + col * mPerPx, local y = y0 - row * mPerPx; roof edges lean away from the camera nadir, so outlines can sit up to about 1 m off the aerial edge",
   "file": "aerial.jpg"
@@ -1112,7 +1134,7 @@
   {
    "id": "slopedArea",
    "label": "Roof area",
-   "value": 26.69,
+   "value": 26.7,
    "unit": "squares",
    "plusMinus": 2.58,
    "sigma": 1.29,
@@ -1128,10 +1150,10 @@
   {
    "id": "outlinePlanArea",
    "label": "Outline plan area",
-   "value": 2543.54,
+   "value": 2545.3,
    "unit": "sq ft",
-   "plusMinus": 246.72,
-   "sigma": 123.36,
+   "plusMinus": 246.89,
+   "sigma": 123.45,
    "valueLabel": "Draft",
    "source": "state-footprint",
    "method": "outline only, no fit",
@@ -1143,10 +1165,10 @@
   {
    "id": "line-eave",
    "label": "Eaves",
-   "value": 145.57,
+   "value": 145.7,
    "unit": "ft",
-   "plusMinus": 36.39,
-   "sigma": 18.2,
+   "plusMinus": 36.43,
+   "sigma": 18.21,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points",
@@ -1159,10 +1181,10 @@
   {
    "id": "line-rake",
    "label": "Rakes",
-   "value": 108.95,
+   "value": 108.82,
    "unit": "ft",
-   "plusMinus": 27.24,
-   "sigma": 13.62,
+   "plusMinus": 27.2,
+   "sigma": 13.6,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points",
@@ -1175,10 +1197,10 @@
   {
    "id": "line-ridge",
    "label": "Ridges",
-   "value": 86.92,
+   "value": 86.85,
    "unit": "ft",
-   "plusMinus": 34.77,
-   "sigma": 17.38,
+   "plusMinus": 34.74,
+   "sigma": 17.37,
    "valueLabel": "Draft",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points; ridge and hip can swap in a desk fit",
@@ -1191,10 +1213,10 @@
   {
    "id": "line-valley",
    "label": "Valleys",
-   "value": 20.33,
+   "value": 20.31,
    "unit": "ft",
-   "plusMinus": 12.2,
-   "sigma": 6.1,
+   "plusMinus": 12.19,
+   "sigma": 6.09,
    "valueLabel": "Draft",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points",
@@ -1207,10 +1229,10 @@
   {
    "id": "line-ridgehip",
    "label": "Ridge and hip (cap run)",
-   "value": 86.92,
+   "value": 86.85,
    "unit": "ft",
-   "plusMinus": 13.04,
-   "sigma": 6.52,
+   "plusMinus": 13.03,
+   "sigma": 6.51,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "ridge plus hip as one number; the desk fit can call a ridge a hip, the sum is steadier",
@@ -1229,7 +1251,7 @@
    "sigma": 0.12,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
-   "method": "plane fit to 69 raster cells",
+   "method": "plane fit to 68 raster cells",
    "capturedOn": "2019-05 (lidar), 2026 (aerial)",
    "version": "rooftec-roof-measure 0.1.0",
    "computedOn": "2026-12-09",
@@ -1259,8 +1281,8 @@
    "label": "Pitch, face 3",
    "value": 3.99,
    "unit": "in 12",
-   "plusMinus": 0.33,
-   "sigma": 0.16,
+   "plusMinus": 0.5,
+   "sigma": 0.25,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane fit to 17 raster cells",
@@ -1274,7 +1296,7 @@
   {
    "id": "pitch-3",
    "label": "Pitch, face 4",
-   "value": 3.52,
+   "value": 3.51,
    "unit": "in 12",
    "plusMinus": 0.23,
    "sigma": 0.11,
@@ -1338,25 +1360,25 @@
    "edgesSnapped": 8,
    "jogsDropped": 0,
    "applied": true,
-   "roofAxisDeg": 13.09,
-   "footprintAxisDeg": 13.38
+   "roofAxisDeg": 13.08,
+   "footprintAxisDeg": 13.37
   },
   "raw": {
-   "outlineAreaFt2": 2543.8,
-   "slopedAreaFt2": 2668.9,
+   "outlineAreaFt2": 2545.6,
+   "slopedAreaFt2": 2671.2,
    "rakePieces": 9,
    "rakeFt": 108.1,
    "eavePieces": 5,
-   "eaveFt": 143.9,
+   "eaveFt": 144.0,
    "corners": 8
   },
   "regularised": {
-   "outlineAreaFt2": 2543.8,
-   "slopedAreaFt2": 2668.5,
+   "outlineAreaFt2": 2545.6,
+   "slopedAreaFt2": 2670.1,
    "rakePieces": 8,
-   "rakeFt": 108.9,
+   "rakeFt": 108.8,
    "eavePieces": 5,
-   "eaveFt": 145.6,
+   "eaveFt": 145.7,
    "corners": 8
   }
  },
@@ -1365,8 +1387,8 @@
    {
     "id": "house-length-fit",
     "label": "house block, length along the ridge (103 deg true)",
-    "valueM": 16.01,
-    "valueFt": 52.5,
+    "valueM": 16.04,
+    "valueFt": 52.6,
     "plusMinusM": 0.71,
     "plusMinusFt": 2.3,
     "method": "drip edge to drip edge in the fitted roof (outline fused from the aerial traces)",
@@ -1376,7 +1398,7 @@
    {
     "id": "house-length-dsm",
     "label": "house block, length along the ridge (103 deg true): from the 2019 DSM alone (+2.1 ft against the fitted outline)",
-    "valueM": 16.66,
+    "valueM": 16.67,
     "valueFt": 54.7,
     "plusMinusM": 0.91,
     "plusMinusFt": 3.0,
@@ -1398,8 +1420,8 @@
    {
     "id": "house-depth-dsm",
     "label": "house block, depth across the ridge at the drip edge: from the 2019 DSM alone (+4.4 ft against the fitted outline)",
-    "valueM": 12.02,
-    "valueFt": 39.4,
+    "valueM": 12.03,
+    "valueFt": 39.5,
     "plusMinusM": 0.91,
     "plusMinusFt": 3.0,
     "method": "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m",
@@ -1419,9 +1441,9 @@
    },
    {
     "id": "garage-length-dsm",
-    "label": "garage wing, length along the ridge (12 deg true): from the 2019 DSM alone (+6.2 ft against the fitted outline)",
-    "valueM": 13.3,
-    "valueFt": 43.6,
+    "label": "garage wing, length along the ridge (12 deg true): from the 2019 DSM alone (+6.3 ft against the fitted outline)",
+    "valueM": 13.31,
+    "valueFt": 43.7,
     "plusMinusM": 0.91,
     "plusMinusFt": 3.0,
     "method": "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m",
@@ -1431,7 +1453,7 @@
    {
     "id": "garage-depth-fit",
     "label": "garage wing, depth across the ridge at the drip edge",
-    "valueM": 9.82,
+    "valueM": 9.83,
     "valueFt": 32.2,
     "plusMinusM": 0.71,
     "plusMinusFt": 2.3,
@@ -1442,8 +1464,8 @@
    {
     "id": "garage-depth-dsm",
     "label": "garage wing, depth across the ridge at the drip edge: from the 2019 DSM alone (+2.3 ft against the fitted outline)",
-    "valueM": 10.53,
-    "valueFt": 34.5,
+    "valueM": 10.54,
+    "valueFt": 34.6,
     "plusMinusM": 0.91,
     "plusMinusFt": 3.0,
     "method": "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m",
@@ -1453,7 +1475,7 @@
    {
     "id": "eave-height-north",
     "label": "eave height above grade, north side",
-    "valueM": 4.99,
+    "valueM": 5.0,
     "valueFt": 16.4,
     "plusMinusM": 0.3,
     "plusMinusFt": 1.0,
@@ -1477,8 +1499,8 @@
    {
     "id": "eave-height-east",
     "label": "eave height above grade, east side",
-    "valueM": 2.52,
-    "valueFt": 8.3,
+    "valueM": 2.5,
+    "valueFt": 8.2,
     "plusMinusM": 0.3,
     "plusMinusFt": 1.0,
     "method": "eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM)",
@@ -1616,6 +1638,22 @@
    "final": "2022-03-10",
    "source": "City of Missoula permit layer, read by the alt-sources lane"
   },
+  "otherReadings": [
+   {
+    "what": "pitch",
+    "faces": "main",
+    "source": "street photo, photo-measure lane, joint mode",
+    "valueIn12": 3.49,
+    "sigmaIn12": 0.4
+   },
+   {
+    "what": "pitch",
+    "faces": "garage",
+    "source": "street photo, photo-measure lane, joint mode",
+    "valueIn12": 4.57,
+    "sigmaIn12": 0.6
+   }
+  ],
   "note": "owner facts override lidar and photo readings; they are inputs, not measurements"
  },
  "penetrations": [
@@ -1678,8 +1716,8 @@
   {
    "item": "Garage ties in with valleys, no wall (owner)",
    "photo": "cross-gable valleys, no wall",
-   "desk": "1 valley piece(s), 0 wall-flashing piece(s)",
-   "result": "matches"
+   "desk": "1 valley piece(s), 0 wall-flashing piece(s); but 1 piece(s) typed as eave (11 ft) sit 1.0 to 1.0 m above the other eaves: a roof meeting a wall, or a valley the cell grid did not resolve",
+   "result": "cannot tell"
   },
   {
    "item": "Pitch looks low, 3/12 to 4/12",
@@ -1740,6 +1778,18 @@
    "photo": "none",
    "desk": "the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner)",
    "result": "cannot check"
+  },
+  {
+   "item": "Main pitch, street photo, photo-measure lane, joint mode (cross-check, not a gauge)",
+   "photo": "3.49 +- 0.40 in 12",
+   "desk": "desk 3.82 +- 0.12 in 12 (1 sigma), 0.33 apart, 3 sigma is 1.25",
+   "result": "agrees"
+  },
+  {
+   "item": "Garage pitch, street photo, photo-measure lane, joint mode (cross-check, not a gauge)",
+   "photo": "4.57 +- 0.60 in 12",
+   "desk": "desk 3.77 +- 0.25 in 12 (1 sigma), 0.80 apart, 3 sigma is 1.95",
+   "result": "agrees"
   },
   {
    "item": "Reroofed 2022 (owner; the owner's year wins over the county's)",
