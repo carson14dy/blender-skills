@@ -27,7 +27,12 @@ def main(argv):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     OL.apply_owner_settings(bpy, sc)
+    if os.environ.get("RTX6000_ALLOW_CPU") == "1" and os.environ.get("CROPS_REHEARSAL_SAMPLES"):   # CPU rehearsal only (never on the box)
+        sc.cycles.samples = int(os.environ["CROPS_REHEARSAL_SAMPLES"])
+        sc.render.resolution_percentage = int(os.environ.get("CROPS_REHEARSAL_PCT", "100"))
     info = OL.apply_roof_displacement(bpy, sc, HERE, dicing_px=1.0)
+    if os.environ.get("OWNER_RIDGE_CAPS", "1") == "1":
+        info["ridge_caps"] = OL.build_ridge_caps(bpy, sc)
     w = bpy.data.worlds.new("w")
     sc.world = w
     w.use_nodes = True
@@ -69,10 +74,19 @@ def main(argv):
         sc.collection.objects.link(cam)
         cam.data.lens = 35
         cam.location = t + perp * 1.3 + Vector((0, 0, 0.9))
+        if e["kind"] == "valley":
+            # v4: look UP the valley from beyond its low (eave) end, above the roof, so both planes are seen from their downslope
+            # side and their courses meet the valley as a chevron (the v3 camera sat beside the valley and looked along one
+            # plane's eave at a grazing angle: correct courses that read as long diagonal bands)
+            lo, hi = (a, b) if a.z <= b.z else (b, a)
+            dh = Vector(((hi - lo).x, (hi - lo).y, 0)).normalized()
+            t = lo + (hi - lo) * 0.35
+            cam.location = lo - dh * 1.8 + Vector((0, 0, 1.6))
         cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.camera = cam
         sc.render.filepath = os.path.join(out, f"crop_{name}.png")
         vram.reset()
+        man["label"] = OL.apply_label(sc, os.environ.get("OWNER_LABEL", ""))
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         rb = OL.readback(bpy, sc)

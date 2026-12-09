@@ -42,6 +42,12 @@ import make_check_spec as MS  # noqa: E402
 import rg_common as C  # noqa: E402
 
 
+FULL_KIT = ("render_rtx6000.py", "owner_look.py", "render_demo_owner.py", "detail_crops.py", "check_passes.py", "rg_common.py",
+            "displacement_check.py", "owner_check.py", "test_rtx6000/run_tests.py", "test_rtx6000/make_scenes.py")
+PIN_COMMIT = "ac02c0b0daa8698e44712b9004dada4b8224325b"          # Blender-Suite main: the box clones it and runs these unmodified
+PIN_FILES = ("property-model-pipeline/scripts/blender/render_demo.py", "property-model-pipeline/propmodel/rigs_demo.py")
+
+
 def newell_area(poly):
     P = np.asarray(poly, float)
     c = np.zeros(3)
@@ -63,6 +69,9 @@ def main():
     ap.add_argument("--body-dir", default="", help="house-body lane out/ dir (body.blend + body.json): appended with its append_body.py and the pipeline Walls/Details hidden")
     ap.add_argument("--overlay", action="store_true", help="ship the kit/ overlay (check_passes, rg_common, displacement_check) even without a body")
     ap.add_argument("--body-script", default="", help="the lane's append_body.py (unmodified)")
+    ap.add_argument("--full-kit", action="store_true", help="v4: ship every kit script and the Blender-Suite pins (self-contained bundle)")
+    ap.add_argument("--label", default="rendered from the measured model; openings and trim illustrative", help="caption burnt into the office stills and crops")
+    ap.add_argument("--ground", choices=("conform", "cut"), default="conform", help="conform (v4): the body's bare earth is merged into the terrain mesh; cut (v3): terrain hole + the body's patch cells")
     a = ap.parse_args()
     suite = os.path.abspath(a.blender_suite)
     tmp = tempfile.mkdtemp(prefix="ob_")
@@ -218,13 +227,23 @@ def main():
             ter_name = terr[0].name if terr else None
             ab = os.path.abspath(a.body_script)
             mb = os.path.join(md, "model_site.blend")
+            conform = a.ground == "conform" and ter_name
             cmd = [sys.executable, ab, "--model", mb, "--body", os.path.join(os.path.abspath(a.body_dir), "body.blend"), "--out", mb,
-                   "--shift-xy", repr(-sx), repr(-sy)] + (["--terrain", ter_name] if ter_name else [])
+                   "--shift-xy", repr(-sx), repr(-sy)] + (["--terrain", ter_name] if ter_name and not conform else [])
             r = subprocess.run(cmd, capture_output=True, text=True)
             sys.stdout.write(r.stdout[-600:])
             if r.returncode != 0:
                 print("prep_office_bundle: append_body failed:", r.stderr[-800:], file=sys.stderr)
                 return 5
+            if conform:          # v4: the body's bare earth goes INTO the terrain (one welded surface; no hole, no loose patch cells)
+                gr = os.path.join(tmp, "ground_conform.json")
+                r = subprocess.run([sys.executable, os.path.join(HERE, "ground_conform.py"), mb, os.path.join(os.path.abspath(a.body_dir), "body.json"),
+                                    "--terrain", ter_name, "--shift-xy", repr(-sx), repr(-sy), "--report", gr], capture_output=True, text=True)
+                sys.stdout.write(r.stdout[-700:])
+                if r.returncode != 0:
+                    print("prep_office_bundle: ground_conform failed:", r.stderr[-800:], file=sys.stderr)
+                    return 5
+                ground_rep = json.load(open(gr))
             r = subprocess.run([sys.executable, os.path.join(HERE, "body_apply.py"), mb], capture_output=True, text=True)
             sys.stdout.write(r.stdout[-300:])
             if r.returncode != 0:
@@ -233,6 +252,8 @@ def main():
             bj = json.load(open(os.path.join(os.path.abspath(a.body_dir), "body.json")))
             body_info = {"elements": len(bj.get("elements", [])), "checks": [(c["id"], c["status"]) for c in bj.get("checks", [])],
                          "labels": sorted({e.get("label", "") for e in bj.get("elements", [])}), "shift_xy_applied": [-sx, -sy]}
+            if conform:
+                body_info["ground"] = ground_rep
             g6["body"] = body_info
         for c in g6["checks"]:
             c.pop("source", None)
@@ -241,15 +262,24 @@ def main():
         g6["roof_area_newell_m2"] = total_newell
         g6["measure_mesh_m2"] = mm["roof_area_m2"]
         json.dump(g6, open(os.path.join(md, "g6.json"), "w"), indent=1)
-        json.dump({"schema": "render_chain/1", "chain_id": chain_id, "models_order": ["o1"],
-                   "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None}},
-                   "source": {"commit": a.source_commit, "bundle": mid, "bundle_sha256": hashlib.sha256(open(a.bundle, "rb").read()).hexdigest()},
-                   "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}, open(os.path.join(root, "chain.json"), "w"), indent=1)
+        chain = {"schema": "render_chain/1", "chain_id": chain_id, "models_order": ["o1"],
+                 "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None, "label": a.label}},
+                 "source": {"commit": a.source_commit, "bundle": mid, "bundle_sha256": hashlib.sha256(open(a.bundle, "rb").read()).hexdigest()},
+                 "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}
+        if a.full_kit:
+            chain["pins"] = {"blender_suite_commit": PIN_COMMIT, "files": {rel: hashlib.sha256(open(os.path.join(suite, rel), "rb").read()).hexdigest() for rel in PIN_FILES}}
+            chain["kit"] = "full (v4: render_chain_v4.sh)"
+        json.dump(chain, open(os.path.join(root, "chain.json"), "w"), indent=1)
         for dp, _, fs in os.walk(root):               # Blender's .blend1 backups from the repeated saves
             for f in fs:
                 if f.endswith(".blend1"):
                     os.remove(os.path.join(dp, f))
-        if a.body_dir or a.overlay:                  # scripts fixed after the main bundle (roof objects by collection, body colours, displacement report)
+        if a.full_kit:                               # v4: a self-contained bundle (no main bundle on the box): every script the runner calls
+            kd = os.path.join(root, "kit")
+            os.makedirs(os.path.join(kd, "test_rtx6000"), exist_ok=True)
+            for f in FULL_KIT:
+                shutil.copy(os.path.join(HERE, f), os.path.join(kd, f))
+        elif a.body_dir or a.overlay:                # scripts fixed after the main bundle (roof objects by collection, body colours, displacement report)
             kd = os.path.join(root, "kit")
             os.makedirs(kd, exist_ok=True)
             for f in ("check_passes.py", "rg_common.py", "displacement_check.py", "render_demo_owner.py"):
