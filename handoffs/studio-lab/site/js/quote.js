@@ -32,7 +32,7 @@ export function retailHeader(catalog, storeId) {
 }
 export const HEADER = 'Retail shelf price. Contractor pricing usually lower. Estimate only.';
 export const NOT_INCLUDED = 'Not included: tax, delivery, labor, flashing, pipe boots, vents other than the ridge vent.';
-export const STATUS_TEXT = { priced: 'priced', startingAt: 'starting at', noPrice: 'no price', noQuantity: 'quantity unknown', notChosen: 'not chosen' };
+export const STATUS_TEXT = { priced: 'priced', startingAt: 'starting at', noPrice: 'no price', noQuantity: 'quantity unknown', notChosen: 'not chosen', unmeasured: 'not measured' };
 
 const FT = 0.3048;
 const SQFT_M2 = FT * FT;
@@ -41,9 +41,10 @@ const DASH = '–'; // en dash: the number column for anything unknown
 export const VENT_INSET_M = 0.3;
 export const VENT_MIN_M = VENT_INSET_M * 2 + 0.3;
 
-const MISSING = new Set(['noPrice', 'noQuantity', 'notChosen']);
+const MISSING = new Set(['noPrice', 'noQuantity', 'notChosen', 'unmeasured']);
 const UNKNOWN = {
   noPrice: { why: 'No online price, ask the store', setBy: 'the store (Browse Only item), or type a price' },
+  unmeasured: { why: 'Not Measured yet', setBy: 'a tape, or a precision method checked against answer keys' },
   noPriceTyped: { why: 'No online price, ask the store', setBy: 'you: type the amount for this line' },
   noQuantity: { why: 'quantity unknown: the store does not state the coverage', setBy: 'you: type the coverage from the wrapper or spec sheet' },
   notChosen: { why: 'not chosen', setBy: 'you: pick a product' },
@@ -193,10 +194,10 @@ function resolveProduct(id, byId, priceOverride) {
 
 function emptyCell(status, extra = {}) {
   const u = UNKNOWN[extra.typedLine && status === 'noPrice' ? 'noPriceTyped' : status] || {};
-  const { typedLine, ...rest } = extra;
+  const { typedLine, why: _why, ...rest } = extra;
   return finishTexts({
     status, productId: null, name: null, color: null, suggested: false, qty: null, unit: null, unitPrice: null, priceSource: null,
-    lineTotal: null, rebate: null, stock: null, why: u.why ?? null, setBy: u.setBy ?? null, notes: [], substitute: null, bulkApplied: false, fetched: null,
+    lineTotal: null, rebate: null, stock: null, why: extra.why ?? u.why ?? null, setBy: u.setBy ?? null, notes: [], substitute: null, bulkApplied: false, fetched: null,
     needs: { price: status === 'noPrice', coverage: status === 'noQuantity' }, current: null,
     ...rest,
   });
@@ -373,7 +374,9 @@ export function buildQuote({ q, job = {}, catalog, today, priceOverride = null, 
     // and a 0.004 ft overshoot of a rounded figure must not buy one more bundle or piece
     const need = { value: round2(value * (1 + rule.pct / 100)), unit };
     const cells = {};
-    for (const s of stores) cells[s] = storeCell(rule, need.value, job.selections?.[rule.slot]?.[s] ?? null, ctx);
+    // only Measured quantities price: a line whose quantity has not met its tolerance is shown with its shortfall and left out of the total
+    const unmeasured = job.unmeasured?.[rule.slot];
+    for (const s of stores) cells[s] = unmeasured ? emptyCell('unmeasured', { why: unmeasured }) : storeCell(rule, need.value, job.selections?.[rule.slot]?.[s] ?? null, ctx);
     lines.push({
       slot: rule.slot, label: LINE_LABELS[rule.slot],
       basis: { value, unit, text, source: 'measured' },

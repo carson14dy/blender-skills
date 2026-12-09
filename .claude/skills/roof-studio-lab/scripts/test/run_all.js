@@ -479,11 +479,21 @@ async function measure() {
   ok('studio roof area matches the recompute', Math.abs(f.squares - expect.squares) / expect.squares < 0.01, [f.squares, expect.squares]);
   ok('studio eaves match the recompute', Math.abs(f.eaveM - expect.eaveM) / expect.eaveM < 0.001, [f.eaveM, expect.eaveM]);
   ok('area grew with 4/12 and 1.5% longer tapes', f.squares > before.squares * 1.02, [before.squares, f.squares]);
-  ok('priced list is unlocked', /\$/.test(f.list) && !/Prices are locked/.test(f.list), f.list.slice(0, 300));
+  // the pricing rule: a quantity is Measured, and priceable, only when its plus-minus meets a tolerance (area 3%, a line 6 in or 2%). Two tapes on the traced
+  // outline leave the area at about 3.3%: short of 3%, so prices stay locked and the shortfall is shown.
+  res.field.status = await page.evaluate(() => ({ area: window.roofStudio.measure.status('slopedArea'), eave: window.roofStudio.measure.status('line-eave'), priceLocked: window.roofStudio.measure.priceLocked() }));
+  ok('the area is short of the 3% tolerance after two tapes: prices stay locked and the shortfall is shown', res.field.status.priceLocked && !res.field.status.area.measured && /needs ±3\.0%/.test(res.field.status.area.shortfall) && /Prices are locked/.test(f.list) && !/\$/.test(f.list), [res.field.status, f.list.slice(0, 200)]);
+  // a precision method that was checked against answer keys (the hook roof.json will carry) brings the area inside 3%: the area lines price, the line lengths do not
+  await page.evaluate(() => window.roofStudio.measure.setPrecision({ 'slopedArea': { pct: 2.4, validated: true, source: 'test answer key' } })); await page.waitForTimeout(1200);
+  const g = await read();
+  res.field.afterPrecision = await page.evaluate(() => ({ locked: window.roofStudio.measure.priceLocked(), cards: [...document.querySelectorAll('#sfListBody .sf-card')].map((c) => ({ h: c.querySelector('h4')?.innerText, text: c.innerText.slice(0, 260) })) }));
+  const byH = (re) => res.field.afterPrecision.cards.find((c) => re.test(c.h || ''));
+  ok('with the area inside 3% the area lines are priced and the line lengths stay unpriced with their shortfall', !res.field.afterPrecision.locked && /\$/.test(byH(/Underlayment/i)?.text || '') && /Not Measured yet/.test(byH(/Starter|Drip edge/i)?.text || '') && !/\$[0-9]/.test(byH(/Drip edge/i)?.text || ''), res.field.afterPrecision.cards.map((c) => [c.h, c.text.slice(0, 120)]));
+  f.list = g.list;
   res.field.labels = await page.evaluate(() => ({ cmp: document.getElementById('mfCmp').innerText, lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), under: [...document.querySelectorAll('#sfListBody .sf-card')].find((c) => /Underlayment/i.test(c.querySelector('h4').innerText))?.innerText || '', log: document.getElementById('mfLog')?.innerText || '' }));
   ok('Measured values carry a range beside the Inferred ones', /Measured\s+2\d\.\d ± \d\.\d squares/i.test(res.field.labels.cmp) && /Inferred\s+26\.7 ± 2\.[5-7]/i.test(res.field.labels.cmp), res.field.labels.cmp.slice(0, 200));
-  ok('after a field confirm only the area lines say Measured; line lengths stay Inferred (rescaled, not measured)', res.field.labels.lineLabels.length >= 5
-    && res.field.labels.lineLabels.every((t) => /^Measured ± [0-9.]+%$/.test(t) || /^Inferred ± [0-9.]+%, rescaled by the tapes, not measured$/.test(t))
+  ok('once the area meets its tolerance the area lines say Measured; line lengths stay Inferred with their shortfall', res.field.labels.lineLabels.length >= 5
+    && res.field.labels.lineLabels.every((t) => /^Measured ± [0-9.]+%$/.test(t) || /^Inferred ± [0-9.]+%, \w+ ±[0-9.]+%, needs ±[0-9.]+%/.test(t))
     && res.field.labels.lineLabels.some((t) => /^Measured/.test(t)) && res.field.labels.lineLabels.some((t) => /^Inferred/.test(t)), res.field.labels.lineLabels);
   ok('4/12 on every face drops the low-slope doubling', !/two layers/.test(res.field.labels.under) && !/low-slope underlayment/i.test(res.field.labels.under), res.field.labels.under.slice(0, 300));
   ok('validation log written', /Validation log: \d+ field confirmation/.test(res.field.labels.log), res.field.labels.log);
@@ -514,7 +524,8 @@ async function measure() {
   await page.click('#mfApply'); await page.waitForTimeout(1500);
   res.field.steep = await page.evaluate(() => ({ rules: document.getElementById('mfRules')?.innerText || '', conflicts: document.querySelectorAll('.mf-conflict').length }));
   ok('7 in 12 leaves the steep-charge tier unknown and raises conflicts, without blocking', /Steep-charge tier: unknown/.test(res.field.steep.rules) && res.field.steep.conflicts >= 4 && !(await page.evaluate(() => window.roofStudio.measure.locked())), res.field.steep);
-  // 6. back to the desk estimate
+  // 6. back to the desk estimate (the injected precision result goes first: it belongs to the test, not to the roof)
+  await page.evaluate(() => window.roofStudio.measure.setPrecision(null)); await page.waitForTimeout(300);
   await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
   const b = await read();
   // the value to come back to is the desk squares in the site's own roof.json (not a number typed here), on screen, with its label and range

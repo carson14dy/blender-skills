@@ -228,3 +228,22 @@ def recompute(doc, gauges, tapes):
              "steepCharge": [np_["id"] for np_, u in zip(new_planes, per_plane) if np_["pitchIn12"] - u["pitchPmIn12"] > 7.0]}
     return {"planes": new_planes, "edges": new_edges, "totals": totals, "scale": sc, "warnings": warnings, "conflicts": conflicts,
             "fused": fused, "uncertainty": uncertainty, "rules": rules, "complete": complete}
+
+
+# One rule for what may be priced (coordinator, 2026-12-09), same as `TOLERANCE` / `toleranceFor` in js/measure.js: a quantity is Measured, and so
+# priceable, when its plus-minus meets a tolerance from any source (a tape, or a precision method checked against answer keys). Area within 3%; a line
+# within 6 in or 2% of its total, whichever is larger; a pitch from a gauge or a checked method within 0.25 in 12.
+TOLERANCE = {"areaPct": 3.0, "lineInches": 6.0, "linePct": 2.0, "pitchIn12": 0.25}
+
+
+def tolerance_for(quantity_id, total_m=None):
+    """Tolerance in percent for 'slopedArea' or a 'line-*' id with its total length in metres."""
+    if quantity_id == "slopedArea":
+        return TOLERANCE["areaPct"]
+    m = TOLERANCE["lineInches"] * 0.0254
+    return max(TOLERANCE["linePct"], 100.0 * m / total_m) if total_m and total_m > 0 else TOLERANCE["linePct"]
+
+
+def meets_tolerance(quantity_id, pct, total_m=None):
+    return pct is not None and pct <= tolerance_for(quantity_id, total_m)
+

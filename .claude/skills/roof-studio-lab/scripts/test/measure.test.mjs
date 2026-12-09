@@ -147,3 +147,15 @@ test('plan diagram numbers the main faces and marks both tapes', () => {
   assert.ok(svg.includes('F1') && svg.includes('F4') && svg.includes('T1') && svg.includes('T2'));
   assert.ok(svg.includes('houses/x/aerial.jpg'));
 });
+
+test('pricing rule: tolerances match the Python reference', () => {
+  assert.equal(M.TOLERANCE.areaPct, 3);
+  assert.equal(M.toleranceFor('slopedArea'), 3);
+  assert.equal(M.toleranceFor('line-eave', 44.4), 2);
+  assert.ok(Math.abs(M.toleranceFor('line-valley', 6.1) - 2.5) < 0.05);
+  const g = Object.fromEntries(doc.planes.map((p) => [p.id, p.pitchIn12]));
+  const t = doc.fieldConfirm.tapes.map((x) => ({ edgeId: x.edgeId, lengthFt: x.modelLengthFt }));
+  const r = M.recompute(doc, g, t);
+  assert.ok(r.uncertainty.areaPct > M.TOLERANCE.areaPct, `two tapes leave the area at ${r.uncertainty.areaPct.toFixed(2)}%: short of 3%`);
+});
+

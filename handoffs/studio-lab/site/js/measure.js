@@ -9,6 +9,16 @@
 
 export const FT_M = 0.3048;
 export const SQFT_M2 = FT_M * FT_M;
+// One rule for what may be priced (coordinator, 2026-12-09): a quantity is Measured, and so priceable, when its plus-minus meets a tolerance, from ANY source
+// (a tape, or a remote method whose sigma was checked against answer keys: `doc.precision[quantityId] = { pct, validated: true, source }`).
+// Area within 3%; a line within 6 in or 2% of its total, whichever is larger; a pitch from a gauge, or from a checked method within 0.25 in 12.
+// Until then the quantity stays Inferred and unpriced, and the shortfall is shown.
+export const TOLERANCE = { areaPct: 3.0, lineInches: 6, linePct: 2.0, pitchIn12: 0.25 };
+export function toleranceFor(qid, totalM) {
+  if (qid === 'slopedArea') return TOLERANCE.areaPct;
+  const m = TOLERANCE.lineInches * 0.0254;
+  return totalM > 0 ? Math.max(TOLERANCE.linePct, (100 * m) / totalM) : TOLERANCE.linePct;
+}
 export const SCALE_MIN = 0.5;           // sanity limit only: outside it the tapes are ignored (a warning, never a block)
 export const SCALE_MAX = 2.0;
 export const GAUGE_SIGMA_IN12 = 0.25;   // accuracy budget: a pitch gauge reading, 1 sigma, inches per 12
@@ -435,7 +445,17 @@ export function createMeasureUI(ctx) {
 
   const active = () => !!(S.measure && S.glb && S.measure.glbToken === S.glb);
   const locked = () => active() && S.measure.tier !== TIER_FIELD;
+  /** A precision method's result for this roof: { quantityId: { pct, validated: true, source } }. Only a validated one counts (checked against answer keys). */
+  function setPrecision(p) {
+    if (!active()) return false;
+    S.measure.doc.precision = p || undefined;
+    render();
+    ctx.onChange?.();
+    return true;
+  }
   const desk = () => active() && S.measure.tier !== TIER_FIELD;
+  /** Prices stay locked until at least one quantity has met its tolerance (see TOLERANCE); lines that have not are left out of the total one by one. */
+  const priceLocked = () => active() && Object.keys(unmeasured()).length === Object.keys(SLOT_Q).length;
 
   async function open(h, detailVerified) {
     let doc = null;
@@ -541,25 +561,55 @@ export function createMeasureUI(ctx) {
     const q = m.doc.quantities?.find((x) => x.id === qid);
     return q && q.value ? (100 * q.plusMinus) / q.value : null;
   }
+  /** {measured, pct, tolPct, source, shortfall} for one quantity id ('slopedArea', 'line-eave'...), from the field result or the desk file. */
+  function quantityStatus(qid) {
+    const m = S.measure;
+    const pre = m.doc.precision?.[qid];
+    const field = m.tier === TIER_FIELD && m.result;
+    let totalM = null;
+    if (qid.startsWith('line-')) {
+      const types = qid === 'line-ridgehip' ? ['ridge', 'hip'] : [qid.replace('line-', '')];
+      totalM = (m.result?.edges || []).filter((e) => types.includes(e.type)).reduce((a, e) => a + e.lengthM, 0)
+        || (m.doc.quantities?.find((x) => x.id === qid)?.value ?? 0) * FT_M;
+    }
+    const tolPct = toleranceFor(qid, totalM);
+    let pct = pctFor(qid), source = field ? 'gauges and tapes on site' : 'the desk estimate';
+    if (pre?.validated && pre.pct != null && pre.pct < (pct ?? Infinity)) { pct = pre.pct; source = pre.source || 'a precision method checked against answer keys'; }
+    const measured = pct != null && pct <= tolPct;
+    const name = qid === 'slopedArea' ? 'area' : qid.replace('line-', '');
+    return { measured, pct, tolPct, source, shortfall: measured ? null : `${name} ±${pct == null ? '?' : pct.toFixed(1)}%, needs ±${tolPct.toFixed(1)}%${qid === 'slopedArea' ? ': add the tapes or use the precision outline' : ': tape every piece of it, or use the precision outline'}` };
+  }
+  /** Slots of the List whose quantities have not met the tolerance, with the shortfall: those lines are shown, not priced. */
+  function unmeasured() {
+    if (!active()) return {};
+    const out = {};
+    for (const [slot, qs] of Object.entries(SLOT_Q)) {
+      const bad = qs.map(quantityStatus).filter((st) => !st.measured);
+      if (bad.length) out[slot] = `Not Measured yet: ${bad.map((b) => b.shortfall).join('; ')}. Left out of the total.`;
+    }
+    return out;
+  }
   const SLOT_Q = { covering: ['slopedArea'], underlayment: ['slopedArea'], iceWater: ['slopedArea'], ridgeCap: ['line-ridgehip'], starter: ['line-eave', 'line-rake'], dripEdge: ['line-eave', 'line-rake'], valley: ['line-valley'], ridgeVent: ['line-ridge'] };
 
   function lineLabel(slot) {
     if (!active()) return null;
     const m = S.measure, qs = SLOT_Q[slot];
     if (!qs) return null;
-    const pcts = qs.map((q) => pctFor(q)).filter((v) => v != null);
+    const stat0 = qs.map(quantityStatus);
+    const pcts = stat0.map((x) => x.pct).filter((v) => v != null);
     const pct = pcts.length ? Math.max(...pcts) : null;
     // After a field confirm only what the readings actually measured is Measured: the area (gauges plus the tape-rescaled outline). A line length
     // is still the desk fit's line on a rescaled outline (nobody taped the ridge or the valley), so it stays Inferred, and a value in CONFLICT
     // (applied as entered, warnings never block) is never Measured.
     const isArea = qs.every((q) => q === 'slopedArea');
     const conflict = !!(m.tier === TIER_FIELD && m.result?.conflicts?.length);
-    const label = m.tier === TIER_FIELD && isArea && !conflict ? 'Measured' : 'Inferred';
+    const stat = qs.map(quantityStatus);
+    const label = stat.every((x) => x.measured) && !conflict ? 'Measured' : 'Inferred';
     const pc = pct != null ? ` ± ${pct.toFixed(1)}%` : '';
     return { label, pct, text: label === 'Measured' ? `Measured${pc}`
       : m.tier !== TIER_FIELD ? `Inferred${pc}, measure on site, not in any total`
-        : conflict && isArea ? `Inferred${pc}, CONFLICT applied as entered, not Measured`
-          : `Inferred${pc}, rescaled by the tapes, not measured` };
+        : conflict && stat.every((x) => x.measured) ? `Inferred${pc}, CONFLICT applied as entered, not Measured`
+          : `Inferred${pc}, ${stat.find((x) => !x.measured)?.shortfall || 'not measured'}` };
   }
 
   function currentRules() {
@@ -761,5 +811,5 @@ export function createMeasureUI(ctx) {
     ctx.toast(`Field-confirmed: ${fmtN(t.squares, 1)} ± ${fmtN(r.result.uncertainty.areaSquaresPm, 1)} squares${r.result.conflicts.length ? ` (${r.result.conflicts.length} conflict warning${r.result.conflicts.length > 1 ? 's' : ''})` : ''}. The priced list is unlocked.`);
   }
 
-  return { open, close, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, extraLines, creditText, drawCredit, currentRules };
+  return { open, close, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, extraLines, unmeasured, priceLocked, setPrecision, quantityStatus, creditText, drawCredit, currentRules };
 }

@@ -144,3 +144,22 @@ class Field(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PricingRule(unittest.TestCase):
+    def test_tolerances(self):
+        self.assertEqual(mt_field.tolerance_for("slopedArea"), 3.0)
+        self.assertEqual(mt_field.tolerance_for("line-eave", 44.4), 2.0)            # 146 ft: 6 in is 0.3%, so 2% wins
+        self.assertAlmostEqual(mt_field.tolerance_for("line-valley", 6.1), 2.5, places=1)   # 20 ft: 6 in is 2.5%, so that wins
+        self.assertTrue(mt_field.meets_tolerance("slopedArea", 2.9))
+        self.assertFalse(mt_field.meets_tolerance("slopedArea", 3.3))                 # two tapes on the traced outline: short of 3%
+        self.assertFalse(mt_field.meets_tolerance("line-eave", 25.0, 44.4))           # a desk line printed at 25%
+        self.assertFalse(mt_field.meets_tolerance("slopedArea", None))                # unknown is never met
+
+    def test_two_tapes_on_the_office_leave_the_area_short_of_the_rule(self):
+        doc = json.load(open(ROOF, encoding="utf-8"))
+        g = {p["id"]: p["pitchIn12"] for p in doc["planes"]}
+        t = [{"edgeId": x["edgeId"], "lengthFt": x["modelLengthFt"]} for x in doc["fieldConfirm"]["tapes"]]
+        r = mt_field.recompute(doc, g, t)
+        self.assertFalse(mt_field.meets_tolerance("slopedArea", r["uncertainty"]["areaPct"]), r["uncertainty"]["areaPct"])
+

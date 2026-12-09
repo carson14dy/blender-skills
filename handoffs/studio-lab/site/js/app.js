@@ -1385,8 +1385,8 @@ const stores = createStoreUI({
   builtinCount: (id) => S.catalog.filter((p) => inCatalogFilter(p, id)).length,
   builtinThumbs: (id) => S.catalog.filter((p) => inCatalogFilter(p, id)).slice(0, 4).map(thumbFor),
   glbName: () => S.glb?.fileName ?? null,
-  priceLocked: () => measureUI.locked(),
-  lineLabel: (slot) => measureUI.lineLabel(slot), lineWarnings: (slot) => measureUI.lineWarnings(slot), lowSlope: () => measureUI.lowSlope(), extraLines: () => measureUI.extraLines(),
+  priceLocked: () => measureUI.priceLocked(),
+  lineLabel: (slot) => measureUI.lineLabel(slot), lineWarnings: (slot) => measureUI.lineWarnings(slot), lowSlope: () => measureUI.lowSlope(), extraLines: () => measureUI.extraLines(), unmeasured: () => measureUI.unmeasured(),
   projectState: () => ({
     site: { location: $('pLoc').value === 'custom' ? null : $('pLoc').selectedOptions[0]?.textContent ?? null, ...sunUI.site() },
     house: S.glb ? { source: 'glb', fileName: S.glb.fileName ?? null, units: Number($('pUnits').value) || 1 } : { source: 'preset', presetId: S.presetId, pitch: S.pitch },
@@ -1440,7 +1440,7 @@ window.roofStudio = {
   snapshot: (w, h) => takeSnapshot(w, h),
   loadPlan: (plan) => { S.customPlan = plan; S.planMode = 'file'; refreshPlan(); },
   loadHouse: (url) => loadHouseModel(url),
-  measure: { state: () => measureUI.state(), apply: (r) => measureUI.apply(r), revert: () => measureUI.revert(), recompute: (g, t) => measureUI.recompute(S.measure.doc, g, t), locked: () => measureUI.locked() },
+  measure: { state: () => measureUI.state(), apply: (r) => measureUI.apply(r), revert: () => measureUI.revert(), recompute: (g, t) => measureUI.recompute(S.measure.doc, g, t), locked: () => measureUI.locked(), priceLocked: () => measureUI.priceLocked(), setPrecision: (p) => measureUI.setPrecision(p), status: (q) => measureUI.quantityStatus(q) },
   pathTrace: (on = true) => togglePT(on),
   settle: () => {
     invalidate(3000);

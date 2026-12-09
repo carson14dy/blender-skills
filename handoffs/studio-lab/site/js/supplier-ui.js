@@ -951,6 +951,7 @@ export function createStoreUI(ctx) {
     const w = ctx.waste();
     job().waste = { pct: w.pct, source: w.source };
     const q = { ...(list.measured || L.quantities()), lowSlope: !!(ctx.lowSlope && ctx.lowSlope()) };   // a field-confirmed roof under 4 in 12 counts two layers of underlayment
+    job().unmeasured = (ctx.unmeasured && ctx.unmeasured()) || {};
     return buildQuote({ q, job: job(), catalog, today, priceOverride: job().snapshot?.items || null, roofName: S.product?.name, stores: [job().shownStore] });
   }
 
@@ -1003,7 +1004,7 @@ export function createStoreUI(ctx) {
     const h = $('sfLHead');
     h.innerHTML = '';
     h.append(el('h3', {}, crewNow() ? (priceLocked() ? 'Quantities (desk estimate)' : 'Crew list') : 'Materials list'), el('p', { class: 'sf-job' }, job().name));
-    if (priceLocked()) h.append(el('p', { class: 'sf-note sf-locked', id: 'sfLocked' }, 'Prices are locked. This roof is a desk estimate from a 2019 survey, so the list shows quantities only. Fill in the field-confirm form above (a pitch-gauge reading on every main face and two tape lengths) to unlock the priced order list.'));
+    if (priceLocked()) h.append(el('p', { class: 'sf-note sf-locked', id: 'sfLocked' }, 'Prices are locked. Only Measured quantities are priced: the area within ±3%, each line within 6 in or ±2%. This roof is a desk estimate from a 2019 survey, so the list shows quantities only. The field-confirm form above (a pitch-gauge reading on every main face and two tapes) narrows the area; each line below shows what it still needs.'));
     if (crewNow()) {
       h.append(el('p', { class: 'hint' }, `${storeName(job().shownStore)} products. Quantities come from the 3D model: check them on the roof before ordering.`));
       if (list.measured) h.append(el('p', { class: 'sf-note' }, 'Measurements as saved: the house model is not loaded.'));
