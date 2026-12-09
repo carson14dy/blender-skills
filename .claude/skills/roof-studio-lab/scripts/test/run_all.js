@@ -437,7 +437,8 @@ async function measure() {
   ok('data credits on the 3D view', /Aerial: City of Missoula 2026\. Lidar surface: Montana State Library 2019 \(3-ft\)\. Footprints: Montana State Library\./.test(L.credit), L.credit);
   ok('penetrations counted as owner photo, confirm on site', /Chimney flashing kit: 2/.test(L.pen) && /Pipe boot: 3/.test(L.pen) && /Flue boot \/ storm collar: 1/.test(L.pen) && /confirm on site/.test(L.pen), L.pen);
   ok('owner photo check table', /Owner photo check \(\d+ of \d+ match\)/.test(L.owner), L.owner);
-  ok('low-slope rule listed on the desk estimate', /Low-slope underlayment/.test(L.rules), L.rules);
+  // the rule is the definite one in the form when every pitch range is under 4 in 12, or "unknown until gauged" on the List's underlayment line when a range includes 4 in 12 (the office garage, 3.9 +- 0.5)
+  ok('low-slope rule shown on the desk estimate (listed, or unknown with both options on the underlayment line)', /Low-slope underlayment/.test(L.rules) || L.warnLines.some((t) => /includes 4 in 12/.test(t) && /unknown/i.test(t)), [L.rules, L.warnLines]);
   const collapsed = await page.evaluate(() => { const d = document.getElementById('mfWarn'); d.open = false; const closed = !d.open; d.open = true; return closed && !!document.getElementById('mfWarn') && d.querySelectorAll('li').length > 0; });
   ok('collapsing the warnings is not acknowledging them', collapsed, collapsed);
   res.desk.csvButtons = await page.evaluate(() => [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText));
