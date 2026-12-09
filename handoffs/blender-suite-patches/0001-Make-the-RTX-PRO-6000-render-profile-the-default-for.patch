@@ -1,0 +1,1386 @@
+From 5b019e82b19e84e63a62bd1d0b6b869246b3fc58 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 20:20:03 +0000
+Subject: [PATCH] Make the RTX PRO 6000 render profile the default for beauty
+ renders
+
+Add render_rtx6000.py (OptiX, 4K, adaptive 1024 samples, OIDN GPU, AgX, 16-bit RGBA PNG) with its tests.
+render_demo.py applies it after setup_look: stills and turntable use the beauty tier, train views the dataset
+tier; --device gpu is OptiX only (exit 4), --device cpu is a labelled preview. virtual-homes rig photos use the
+dataset tier via an import by path. Docs, defaults and tests updated.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01P7Y4wsYgvxgE5hxuuZG1UK
+---
+ CLAUDE.md                                     |   6 +
+ property-model-pipeline/SKILL.md              |  23 +
+ .../propmodel/rigs_demo.py                    |   4 +-
+ .../references/demo-runbook.md                |  25 +-
+ .../scripts/blender/build_model.py            |   3 +
+ .../scripts/blender/render_demo.py            | 112 +++--
+ .../scripts/blender/render_rtx6000.py         | 401 ++++++++++++++++++
+ .../scripts/blender/render_thumbnail.py       |   2 +
+ .../blender/test_rtx6000/make_scenes.py       |  26 ++
+ .../scripts/blender/test_rtx6000/run_tests.py | 143 +++++++
+ .../scripts/gpu/gpu_job.sh                    |   4 +-
+ .../scripts/render_bundle.py                  |   2 +-
+ .../tests/test_render_demo.py                 | 117 ++++-
+ virtual-homes/SKILL.md                        |  16 +
+ virtual-homes/scripts/make_house.py           |  12 +-
+ virtual-homes/tests/test_render_profile.py    |  62 +++
+ virtual-homes/vhomes/blender_scene.py         |  57 ++-
+ 17 files changed, 920 insertions(+), 95 deletions(-)
+ create mode 100644 property-model-pipeline/scripts/blender/render_rtx6000.py
+ create mode 100644 property-model-pipeline/scripts/blender/test_rtx6000/make_scenes.py
+ create mode 100644 property-model-pipeline/scripts/blender/test_rtx6000/run_tests.py
+ create mode 100644 virtual-homes/tests/test_render_profile.py
+
+diff --git a/CLAUDE.md b/CLAUDE.md
+index c44e1ba..39a392a 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -48,6 +48,12 @@ This repository is public. These rules apply to every session and every agent wo
+ - Review loops are capped: the demo tier has none; the accuracy tier stops after 3 rounds or when the roof
+   items are clear. Facts from the property owner override LiDAR and photo readings.
+ 
++## Rendering
++
++- Final renders use `property-model-pipeline/scripts/blender/render_rtx6000.py`'s beauty tier on OptiX GPUs
++  (training views use its dataset tier; measurement and check renders are exempt). Turntable length is a cost
++  decision: estimate it from the measured still time before rendering one.
++
+ ## Rented GPUs and paid services
+ 
+ - Rent a GPU box only at an hourly price the user approved; if the listed price differs, ask again. Set
+diff --git a/property-model-pipeline/SKILL.md b/property-model-pipeline/SKILL.md
+index b78cbcd..79b2853 100644
+--- a/property-model-pipeline/SKILL.md
++++ b/property-model-pipeline/SKILL.md
+@@ -220,6 +220,29 @@ studio folder (every card row rebuilt from `report.json`, 15 MB per-file gate, p
+ `scripts/studio/smoke.py --site STUDIO --house S --job JOB` tests it under the artifact's strict CSP
+ (`csp_server.py`). Restore the complete folder before a publish with `scripts/studio/restore_site.md`.
+ 
++## Render profile (RTX PRO 6000)
++
++Every beauty render uses `scripts/blender/render_rtx6000.py` (Blender 4.2 or newer, tested on 5.3.0: run
++`blender --version` first).
++
++* Cycles on OptiX only: every OptiX device on, every CPU device off, persistent data on, auto tile off. No OptiX
++  GPU means exit 4; the CPU is never used (`RTX6000_ALLOW_CPU=1` or `--allow-cpu` is for rehearsals only).
++* 3840x2160 at 100%, adaptive sampling threshold 0.01, 1024 samples (2048 when the scene is heavy: shadow caustics
++  or an enclosed camera). OIDN with RGB_ALBEDO_NORMAL on the GPU, prefilter ACCURATE. Compositor on the GPU.
++* AgX with look "AgX - Medium High Contrast"; PNG 16-bit RGBA (`--post`: EXR half float and look None).
++  Viewport preview 128 samples with preview denoising.
++* Tiers: beauty (stills, turntable, hero images) sets 4K and 1024 samples; dataset (the 3DGRUT training views)
++  keeps its own size and samples and sets the rest. `render_demo.py` applies it after `setup_look`, so the 16-bit
++  RGBA PNG survives; `--device cpu` there is a labelled preview.
++* Exempt on purpose: measurement and check renders (flat emission ids, 1-sample check passes, synthetic sensors),
++  `build_model.py --render` QA renders (24 CPU samples), and the `render_thumbnail.py` CPU project-card preview.
++
++Standalone, on any .blend:
++```bash
++blender -b HOUSE.blend --python property-model-pipeline/scripts/blender/render_rtx6000.py -- [--heavy] [--post] [--animation]
++```
++Tests: `BLENDER=/path/to/blender BPY_PYTHON=/path/to/python python3 property-model-pipeline/scripts/blender/test_rtx6000/run_tests.py WORKDIR`.
++
+ ## Rules
+ 
+ * Never invent observations or σ to make a fit look good; a missing source is just missing.
+diff --git a/property-model-pipeline/propmodel/rigs_demo.py b/property-model-pipeline/propmodel/rigs_demo.py
+index 72990de..b63588b 100644
+--- a/property-model-pipeline/propmodel/rigs_demo.py
++++ b/property-model-pipeline/propmodel/rigs_demo.py
+@@ -31,10 +31,10 @@ import numpy as np
+ EYE_HEIGHT = 1.7
+ 
+ DEFAULTS = {
+-    "stills": {"size": [3840, 2160], "samples": 192, "hero_swing_deg": 18.0, "hero_hfov_deg": 58.0,
++    "stills": {"size": [3840, 2160], "samples": 1024, "hero_swing_deg": 18.0, "hero_hfov_deg": 58.0,
+                "aerial_swing_deg": 38.0, "aerial_elev_deg": 34.0, "aerial_hfov_deg": 42.0, "top_margin": 1.45,
+                "fill": 0.78},
+-    "turntable": {"frames": 240, "fps": 24, "size": [1920, 1080], "samples": 64, "elev_deg": 22.0, "hfov_deg": 42.0,
++    "turntable": {"frames": 240, "fps": 24, "size": [3840, 2160], "samples": 1024, "elev_deg": 22.0, "hfov_deg": 42.0,
+                   "fill": 0.80},
+     "train": {"long_side": 1440, "aspect": 1.5, "samples": 96, "hfov_deg": 62.0, "n_ground": 48, "n_orbit": 72,
+               "orbit_elev_deg": [28.0, 55.0], "n_nadir": 60, "n_holdout": 20, "fill": 0.80, "nadir_overlap": 0.70},
+diff --git a/property-model-pipeline/references/demo-runbook.md b/property-model-pipeline/references/demo-runbook.md
+index 099cd1c..7fdc8a7 100644
+--- a/property-model-pipeline/references/demo-runbook.md
++++ b/property-model-pipeline/references/demo-runbook.md
+@@ -103,7 +103,7 @@ Past effort that belongs here:
+ | S7 roof diagrams (CPU) | < 1 min | 0 |
+ | S8-S9 export, package, PDF, CSP smoke test, publish v1 | 7-9 min | 0 |
+ | **Report + studio page + PDF live** | **40-50 min** (65 with a hard roof) | **0** |
+-| S10 GPU box: bundle, env reuse, 3 stills at 4K, 240-frame 1080p turntable, ~200 training views, encode | 12-15 min | ~22 |
++| S10 GPU box: bundle, env reuse, 3 stills at 4K (1024 samples), 240-frame turntable (1080p measured at 64 samples; see "Measured so far", re-measure at 1024), ~200 training views, encode | 12-15 min at 1080p | ~22 |
+ | S10 3DGRUT splat: train (15k-30k iterations), export, compress | 12-25 min | ~20-40 |
+ | S11 Topaz 2160p upscale of the 10 s turntable (runs while the splat trains) | 5-15 min | unknown until the first run |
+ | S12 media publish v2 | 5 min | 0 |
+@@ -361,14 +361,23 @@ python3 $T/scripts/render_bundle.py $J --out $J/out/render_bundle.zip
+   stage in `logs/<id>.status`; `DONE.marker` or `FAIL.marker` at the end (`SPLAT_SKIPPED` when only the splat
+   failed). `DRY_RUN=1` writes the plan and markers without GPU work.
+ * `render_demo.py BLEND OUTDIR --job render_job.json [--device gpu|cpu] [--only stills,turntable,train] [--dry-run]`
+-  renders with Cycles:
++  renders with Cycles under the RTX PRO 6000 profile (`scripts/blender/render_rtx6000.py`: OptiX only, persistent
++  data, no auto tile, adaptive sampling 0.01, OIDN RGB_ALBEDO_NORMAL on the GPU with ACCURATE prefilter, GPU
++  compositor, AgX "AgX - Medium High Contrast", PNG 16-bit RGBA; Blender 4.2 or newer, tested on 5.3.0; run
++  `blender --version` first):
+   * stills `hero_street` (eye height 1.7 m from the front side), `aerial_34`, `top_down` (orthographic, north
+-    up), 3840x2160, PNG + JPG;
+-  * turntable: 240 frames at 24 fps, 1920x1080, constant sun; encoded H.264 crf 18 yuv420p;
+-  * training set: ~200 pinhole views at 1440 px (ground ring, aerial orbit at two heights, nadir grid, 20
+-    held out) with `cameras.json` and the COLMAP dataset.
+-* Out: stills, `turntable_1080p.mp4`, `splat.ply` and the compressed web file, `timings.json`, markers.
+-* CPU fallback (no box): `render_demo.py ... --device cpu --only stills`.
++    up), 3840x2160, 1024 samples, PNG 16-bit RGBA + JPG (beauty tier);
++  * turntable: 240 frames at 24 fps, 3840x2160, 1024 samples, constant sun; encoded H.264 crf 18 yuv420p (beauty
++    tier). Length and size are a cost decision: estimate from the measured still time (`timings.json`) before
++    rendering it; `TT_SIZE=1920x1080` or fewer frames in `render_job.json` for a cheaper run. The studio page
++    only publishes `turntable_1080p.mp4`, so a 4K turntable is a download link (or encode a 1080p copy);
++  * training set: ~200 pinhole views at 1440 px, 96 samples (dataset tier: its own size and samples, the rest
++    of the profile) with `cameras.json` and the COLMAP dataset (16-bit RGBA PNGs).
++  * `--device gpu` exits 4 with no OptiX GPU and never falls back to the CPU.
++* Out: stills, `turntable_<H>p.mp4` (`turntable_2160p.mp4` at 4K), `splat.ply` and the compressed web file,
++  `timings.json`, markers.
++* CPU fallback (no box): `render_demo.py ... --device cpu --only stills --max-size 960 --samples 64` is a PREVIEW
++  (`timings.json` says "CPU (preview)"), never a final render.
+ * Gate G10.
+ 
+ ### S11 Topaz 4K (5-15 min)
+diff --git a/property-model-pipeline/scripts/blender/build_model.py b/property-model-pipeline/scripts/blender/build_model.py
+index 5f8b7ed..399fbec 100644
+--- a/property-model-pipeline/scripts/blender/build_model.py
++++ b/property-model-pipeline/scripts/blender/build_model.py
+@@ -6,6 +6,9 @@ Runs three ways:
+   python build_model.py ...            (with the `bpy` pip module)
+   via Blender MCP: scripts/blender/send_to_mcp.py prepends `PM_ARGS = [...]` to this file.
+ 
++Render profile: --render makes QA renders (plan.png, hero.png, transparent model overlays on photos) at 24 CPU samples
++to check the fit; they are measurement checks, not final renders, so render_rtx6000.py is not used here.
++
+ Only bpy / bmesh / mathutils / json are used, so it runs on any Blender >= 3.6 (tested 5.x).
+ Scene unit = metre, 1 Blender unit = 1 m, X = East, Y = North, Z = Up (site-local ENU),
+ so measurements taken in Blender (MeasureIt, N-panel) are real-world values.
+diff --git a/property-model-pipeline/scripts/blender/render_demo.py b/property-model-pipeline/scripts/blender/render_demo.py
+index 501f148..423b98e 100644
+--- a/property-model-pipeline/scripts/blender/render_demo.py
++++ b/property-model-pipeline/scripts/blender/render_demo.py
+@@ -9,11 +9,13 @@
+ Sets (counts, sizes and samples from render_job.json, written by scripts/render_bundle.py; defaults in
+ propmodel/rigs_demo.py):
+   stills     hero_street (eye height 1.7 m, front_az side), aerial_34, top_down (orthographic, north up): 3840x2160,
+-             PNG + JPG -> OUTDIR/stills/
+-  turntable  240 frames, 24 fps, 1920x1080 (--tt-size 1280x720), constant-radius orbit from the house bbox, constant
+-             sun -> OUTDIR/turntable/frames/tt_NNNN.png; --encode writes OUTDIR/turntable_<H>p.mp4 (ffmpeg, H.264
+-             crf 18, yuv420p, +faststart; the exact command is in plan.json either way)
+-  train      ~200 pinhole views at 1440 px: ground ring, aerial orbit at two heights, nadir grid (train) + 20 held-out
++             1024 samples, PNG 16-bit RGBA + JPG -> OUTDIR/stills/
++  turntable  240 frames, 24 fps, 3840x2160, 1024 samples (--tt-size 1920x1080 for a cheaper run), constant-radius
++             orbit from the house bbox, constant sun -> OUTDIR/turntable/frames/tt_NNNN.png (16-bit RGBA PNG);
++             --encode writes OUTDIR/turntable_<H>p.mp4 (ffmpeg, H.264 crf 18, yuv420p, +faststart; the exact command
++             is in plan.json either way). Turntable length is a cost decision: estimate it from the measured still
++             time (timings.json) before rendering it, and use --limit or fewer frames in render_job.json to scale it.
++  train      ~200 pinhole views at 1440 px, 96 samples (kept as they are): ground ring, aerial orbit at two heights, nadir grid (train) + 20 held-out
+              views -> ONE COLMAP text dataset OUTDIR/train/colmap/: images/<rig>/<name>.png (train) and
+              images/holdout/<name>.png (held out, also listed in holdout.txt for scripts/gpu/compress_splat.py
+              holdout), sparse/0/{cameras,images,points3D}.txt: OPENCV pinhole cameras, world->camera quaternions,
+@@ -23,13 +25,19 @@ under a camera is ray-cast on the Terrain object (else the grade plane, else the
+ 
+ Presentation only (never saved back): labels, roof-edge curves, LiDAR points and reference planes hidden; the grade
+ plane is removed when a LiDAR terrain exists; a neutral apron disc under the terrain; constant sun (render_job sun,
+-default 35 deg right of the front, 45 deg up); AgX. Cycles: GPU (OptiX, else CUDA / HIP / oneAPI / Metal) with
+-denoising_use_gpu=True, or CPU with --device cpu. With --device gpu and no GPU the script exits 4 at once.
++default 35 deg right of the front, 45 deg up). Render profile: scripts/blender/render_rtx6000.py (RTX PRO 6000:
++Cycles on OptiX only, persistent data, no auto tile, adaptive sampling 0.01, OIDN RGB_ALBEDO_NORMAL on the GPU,
++ACCURATE prefilter, GPU compositor, AgX 'AgX - Medium High Contrast', PNG 16-bit RGBA) is applied after setup_look,
++so its 16-bit RGBA PNG replaces setup_look's 8-bit one. Stills and turntable use its beauty tier (3840x2160 unless
++--max-size / --tt-size / the job say otherwise, 1024 samples, or --samples N); train uses its dataset tier (the
++view size and samples are kept, everything else is the profile). --device gpu is OptiX only and exits 4 at once
++when there is no OptiX GPU. --device cpu is a PREVIEW for tests and layout checks (profile applied with allow_cpu,
++labelled "CPU (preview)" in timings.json and plan.json, never a final render).
+ Frame-level resume: a frame whose final file exists is skipped (renders go to *.part.png and are renamed).
+ OUTDIR/timings.json is rewritten after every frame (per-set and per-frame seconds, mean luminance; frames darker
+ than 0.02 are listed as black). --dry-run writes only plan.json and cameras.json (with --plan-from-job, or without
+ bpy, the plan comes from render_job.json's bbox and ground_z and the blend is not opened).
+-Exit codes: 0 done, 1 input error, 3 black frames found, 4 no GPU.
++Exit codes: 0 done, 1 input error, 3 black frames found, 4 no OptiX GPU, 5 a profile setting did not read back.
+ """
+ from __future__ import annotations
+ 
+@@ -42,6 +50,7 @@ import shutil
+ import subprocess
+ import sys
+ import time
++import importlib.util
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ TOOL = os.path.dirname(os.path.dirname(HERE))
+@@ -51,6 +60,18 @@ import numpy as np  # noqa: E402
+ 
+ from propmodel import rigs_demo as RD  # noqa: E402
+ 
++
++def load_profile():
++    """render_rtx6000.py (the RTX PRO 6000 render profile), loaded from this folder by path."""
++    spec = importlib.util.spec_from_file_location("render_rtx6000", os.path.join(HERE, "render_rtx6000.py"))
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++# the render profile's tier per set (train views are a dataset: they keep their own size and samples)
++TIER = {"stills": "beauty", "turntable": "beauty", "train": "dataset"}
++
+ HIDE_COLLECTIONS = ("Labels", "Roof edges", "LiDAR points", "Reference data")
+ SETS = ("stills", "turntable", "train")
+ BLACK_LUMA = 0.02
+@@ -163,7 +184,8 @@ def write_plan(plan, out, a, job):
+            "job_id": job.get("id"), "front_az": plan["front_az"], "source": plan.get("source"),
+            "ground_model": plan.get("ground_model"), "target": plan["target"], "house_bbox": plan["house_bbox"],
+            "walls_bbox": plan["walls_bbox"], "radii": plan["radii"], "sun": plan["sun"], "counts": counts,
+-           "sets": a.only, "device": a.device, "max_size": a.max_size,
++           "sets": a.only, "device": a.device, "preview": a.device == "cpu",
++           "profile": "render_rtx6000.py (beauty: stills, turntable; dataset: train)", "max_size": a.max_size,
+            "sizes": {"stills": [plan["stills"][0]["intrinsics"]["width"], plan["stills"][0]["intrinsics"]["height"]],
+                      "turntable": [plan["turntable"][0]["intrinsics"]["width"], plan["turntable"][0]["intrinsics"]["height"]]
+                      if plan["turntable"] else None,
+@@ -299,40 +321,27 @@ def setup_look(bpy, sc, plan, terrain, zmin):
+     sc.render.pixel_aspect_x = sc.render.pixel_aspect_y = 1.0
+     sc.render.use_file_extension = False
+     im = sc.render.image_settings
+-    im.file_format, im.color_mode, im.color_depth, im.compression = "PNG", "RGB", "8", 15
++    im.file_format, im.color_mode, im.color_depth, im.compression = "PNG", "RGB", "8", 15   # profile overrides (16-bit RGBA)
+     sc.cycles.max_bounces = 8
+     sc.cycles.use_adaptive_sampling = True
+     sc.cycles.use_denoising = True
+ 
+ 
+-def setup_device(bpy, sc, device):
+-    """-> description string; raises SystemExit(4) when a GPU was asked for and none exists."""
++def apply_set_profile(bpy, sc, set_name, samples, device, profile):
++    """Apply the render profile for ``set_name`` (after setup_look, so its 16-bit RGBA PNG wins). -> (tier, readback,
++    problems). --device gpu: OptiX only, SystemExit(4) when there is none. --device cpu: preview (allow_cpu)."""
++    tier = TIER[set_name]
++    cpu = device == "cpu"
++    samples = int(samples)
++    profile.apply_profile(bpy, sc, tier=tier, samples=samples, heavy=False, set_output=False, allow_cpu=cpu)
++    rb = profile.readback(bpy, sc)
++    return tier, rb, profile.verify(rb, tier=tier, allow_cpu=cpu, samples=samples if tier == "beauty" else None)
++
++
++def device_label(rb, device):
+     if device == "cpu":
+-        sc.cycles.device = "CPU"
+-        return "CPU"
+-    prefs = bpy.context.preferences.addons["cycles"].preferences
+-    for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
+-        try:
+-            prefs.compute_device_type = kind
+-        except TypeError:
+-            continue
+-        try:
+-            prefs.refresh_devices()
+-        except AttributeError:
+-            prefs.get_devices()
+-        devs = [d for d in prefs.devices if d.type == kind]
+-        if devs:
+-            for d in prefs.devices:
+-                d.use = d.type == kind
+-            sc.cycles.device = "GPU"
+-            try:
+-                sc.cycles.denoising_use_gpu = True
+-            except AttributeError:
+-                pass
+-            return f"GPU {kind}: " + ", ".join(sorted({d.name for d in devs}))
+-    print("render_demo: --device gpu but Cycles finds no GPU (OptiX / CUDA / HIP / oneAPI / Metal); "
+-          "use --device cpu for a CPU run", file=sys.stderr)
+-    raise SystemExit(4)
++        return "CPU (preview)"
++    return f"GPU {rb['compute_device_type']}: " + ", ".join(sorted(rb["gpu_devices_active"]))
+ 
+ 
+ def set_camera(bpy, cam_ob, c):
+@@ -355,7 +364,10 @@ def set_camera(bpy, cam_ob, c):
+ def mean_luma(path):
+     try:
+         from PIL import Image
+-        im = Image.open(path).convert("L").resize((64, 36))
++        im = Image.open(path)
++        if im.mode.startswith("I;16"):                       # 16-bit grey: scale to 8 bit
++            im = im.point(lambda v: v / 257.0).convert("L")
++        im = im.convert("L").resize((64, 36))                # RGBA (16-bit PNGs load as 8-bit RGBA): alpha dropped
+         return float(np.asarray(im, float).mean() / 255.0)
+     except Exception:  # noqa: BLE001
+         return None
+@@ -364,7 +376,8 @@ def mean_luma(path):
+ def to_jpg(bpy, sc, png, jpg, quality=90):
+     try:
+         from PIL import Image
+-        Image.open(png).convert("RGB").save(jpg, quality=quality, optimize=True, progressive=True)
++        Image.open(png).convert("RGB").save(jpg,       # 16-bit RGBA PNG -> 8-bit RGB (alpha is opaque)
++                                             quality=quality, optimize=True, progressive=True)
+         return
+     except ImportError:
+         pass
+@@ -377,7 +390,7 @@ def to_jpg(bpy, sc, png, jpg, quality=90):
+     bpy.data.images.remove(img)
+ 
+ 
+-def render_sets(bpy, sc, plan, paths, a, out, timings, device_desc):
++def render_sets(bpy, sc, plan, paths, a, out, timings, device_desc, profile=None):
+     cam_ob = bpy.data.objects.new("RenderDemo camera", bpy.data.cameras.new("RenderDemo camera"))
+     sc.collection.objects.link(cam_ob)
+     sc.camera = cam_ob
+@@ -392,7 +405,12 @@ def render_sets(bpy, sc, plan, paths, a, out, timings, device_desc):
+             cams = cams[:a.limit]
+         st = timings["sets"].setdefault(set_name, {"frames": len(cams), "rendered": 0, "skipped": 0, "seconds": 0.0})
+         st["frames"] = len(cams)
+-        sc.cycles.samples = int(cfg[set_name]["samples"])
++        tier, rb, bad = apply_set_profile(bpy, sc, set_name, cfg[set_name]["samples"], a.device,
++                                          profile or load_profile())
++        st["tier"], st["samples"] = tier, int(cfg[set_name]["samples"])
++        if bad:
++            print("render_demo: profile did not read back:", "; ".join(bad), file=sys.stderr)
++            raise SystemExit(5)
+         t_set = time.time()
+         for c in cams:
+             path = paths[c["name"]]
+@@ -522,7 +540,12 @@ def main(argv=None):
+                           "source": doc["source"]}))
+         return 0
+     setup_look(bpy, sc, plan, terrain, zmin)
+-    device_desc = setup_device(bpy, sc, a.device)
++    profile = load_profile()
++    _, rb0, bad0 = apply_set_profile(bpy, sc, "stills", plan["config"]["stills"]["samples"], a.device, profile)  # exit 4 here
++    if bad0:
++        print("render_demo: profile did not read back:", "; ".join(bad0), file=sys.stderr)
++        return 5
++    device_desc = device_label(rb0, a.device)
+     tp = os.path.join(out, "timings.json")
+     prev = {}
+     if os.path.exists(tp):
+@@ -532,10 +555,11 @@ def main(argv=None):
+         except ValueError:
+             prev = {}
+     timings = {"schema": "render_demo.timings/1", "started": dt.datetime.now().isoformat(timespec="seconds"),
+-               "device": device_desc, "blend_open_s": round(time.time() - t_open, 2),
++               "device": device_desc, "preview": a.device == "cpu", "profile": profile.PROFILE_ID,
++               "blender": rb0["blender"], "blend_open_s": round(time.time() - t_open, 2),
+                "sets": {}, "frames": prev.get("frames", []) if prev else [], "black_frames": [],
+                "_prev_total": float(prev.get("total_s", 0.0)) if prev else 0.0}
+-    render_sets(bpy, sc, plan, paths, a, out, timings, device_desc)
++    render_sets(bpy, sc, plan, paths, a, out, timings, device_desc, profile)
+     if "train" in a.only:
+         pts = colmap_points(bpy, job, job_dir, terrain, plan["target"], max(plan["radii"]["clear"] * 2.5, 25.0),
+                             fallback_z)
+diff --git a/property-model-pipeline/scripts/blender/render_rtx6000.py b/property-model-pipeline/scripts/blender/render_rtx6000.py
+new file mode 100644
+index 0000000..1cfc6cb
+--- /dev/null
++++ b/property-model-pipeline/scripts/blender/render_rtx6000.py
+@@ -0,0 +1,401 @@
++"""render_rtx6000.py - the house render profile for an NVIDIA RTX PRO 6000 (96 GB): Cycles on OptiX RT cores only, 4K,
++adaptive sampling, GPU OpenImageDenoise, GPU compositor, AgX, 16-bit output. Every beauty render uses it from now on.
++
++Standalone (the owner's command; check the Blender version first with `blender --version`):
++
++    blender -b HOUSE.blend --python render_rtx6000.py -- [--heavy | --samples N] [--post] [--animation]
++                                                        [--out //renders/output_####] [--no-save] [--no-render]
++                                                        [--tier beauty|dataset] [--allow-cpu]
++    (or with the bpy module: python3 render_rtx6000.py HOUSE.blend [same flags])
++
++What it sets (the beauty tier; every value is read back and checked before the render starts):
++  1. OptiX + 96 GB VRAM: render.engine CYCLES, cycles.device GPU; Cycles preferences compute_device_type OPTIX;
++     get_devices(); every OPTIX device use=True; every CPU device use=False (the CPU never slows the OptiX frame);
++     render.use_persistent_data True (scene data stays in VRAM between frames); cycles.use_auto_tile False (the whole
++     frame in one pass, no tile stitching). The compute_device_type and the enabled GPU names are printed.
++  2. 4K photoreal: 3840x2160 at 100 %; adaptive sampling on, threshold 0.01, 1024 samples (2048 with --heavy, or when
++     the scene is found to be heavy: shadow caustics flagged on an object or light, or the camera enclosed by geometry,
++     i.e. an interior); denoising on, OPENIMAGEDENOISE, input passes RGB_ALBEDO_NORMAL, on the GPU, prefilter ACCURATE;
++     render.compositor_device GPU (when this Blender has it); view transform AgX with look 'AgX - Medium High Contrast'
++     ('None' with --post); output PNG 16-bit RGBA (OPEN_EXR 16-bit half float, ZIP, with --post).
++     Viewport (the owner's earlier list, unchanged): preview_samples 128 with preview denoising.
++  3. Run: the .blend is saved with these settings (--no-save to skip), then rendered to //renders/output_####
++     (write_still for one frame, animation=True with --animation). renders/rtx6000_manifest.json gets the Blender
++     version, every setting read back, the heavy-scene reason, seconds per frame and the GPU memory peak (nvidia-smi).
++
++The dataset tier (--tier dataset: photogrammetry / training views) keeps the caller's resolution and samples and sets
++everything else above. Measurement check passes (flat emission ids, synthetic sensors) use neither tier.
++
++Exit codes: 0 done; 2 input error; 4 no OptiX GPU (the CPU is never used unless --allow-cpu or RTX6000_ALLOW_CPU=1,
++which are for rehearsals on machines with no GPU, never on the box); 5 a setting did not read back as required.
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import math
++import os
++import subprocess
++import sys
++import threading
++import time
++
++PROFILE_ID = "rtx6000/1"
++BEAUTY = {
++    "engine": "CYCLES", "device": "GPU", "compute_device_type": "OPTIX",
++    "use_persistent_data": True, "use_auto_tile": False,
++    "resolution": [3840, 2160], "resolution_percentage": 100,
++    "use_adaptive_sampling": True, "adaptive_threshold": 0.01, "samples": 1024, "samples_heavy": 2048,
++    "use_denoising": True, "denoiser": "OPENIMAGEDENOISE", "denoising_input_passes": "RGB_ALBEDO_NORMAL",
++    "denoising_use_gpu": True, "denoising_prefilter": "ACCURATE",
++    "compositor_device": "GPU",
++    "view_transform": "AgX", "look": "AgX - Medium High Contrast", "look_post": "None",
++    "file_format": "PNG", "color_depth": "16", "color_mode": "RGBA",
++    "file_format_post": "OPEN_EXR", "exr_codec_post": "ZIP",
++    "preview_samples": 128, "use_preview_denoising": True,
++    "output": "//renders/output_####",
++}
++MIN_VERSION = (4, 2, 0)          # compositor_device, denoising_use_gpu, AgX looks: 4.2 or newer
++
++
++def log(*a):
++    print("render_rtx6000:", *a, flush=True)
++
++
++# ------------------------------------------------------------------------------------------------ version
++def blender_version(bpy) -> dict:
++    v = tuple(bpy.app.version)
++    info = {"version": bpy.app.version_string, "tuple": list(v), "ok": v >= MIN_VERSION,
++            "build_hash": getattr(bpy.app, "build_hash", b"").decode() if isinstance(getattr(bpy.app, "build_hash", ""), bytes) else str(getattr(bpy.app, "build_hash", ""))}
++    log(f"Blender {info['version']} (needs {'.'.join(map(str, MIN_VERSION))} or newer: {'ok' if info['ok'] else 'TOO OLD'})")
++    return info
++
++
++# ------------------------------------------------------------------------------------------------ OptiX
++def enable_optix(bpy, scene, allow_cpu: bool = False) -> dict:
++    """OptiX on every RTX device, CPU devices off. SystemExit(4) when there is no OptiX device (unless allow_cpu)."""
++    scene.render.engine = "CYCLES"
++    prefs = bpy.context.preferences.addons["cycles"].preferences
++    try:
++        prefs.compute_device_type = "OPTIX"
++    except TypeError as e:                     # this build has no OptiX backend
++        log("OptiX is not available in this Blender build:", e)
++    try:
++        prefs.refresh_devices()
++    except AttributeError:
++        pass
++    prefs.get_devices()
++    gpus, cpus = [], []
++    for d in prefs.devices:
++        if d.type == "OPTIX":
++            d.use = True
++            gpus.append(d.name)
++        else:
++            d.use = False                      # CPU (and CUDA twins of the same cards): off
++            if d.type == "CPU":
++                cpus.append(d.name)
++    if gpus:
++        scene.cycles.device = "GPU"
++    elif allow_cpu:
++        scene.cycles.device = "CPU"
++        log("REHEARSAL ONLY: no OptiX device here, rendering on the CPU (--allow-cpu / RTX6000_ALLOW_CPU=1)")
++    else:
++        log("NO OPTIX GPU: Cycles lists", [(d.type, d.name) for d in prefs.devices] or "no devices", "- stopping (exit 4)")
++        raise SystemExit(4)
++    log(f"compute_device_type = {prefs.compute_device_type}")
++    log("OptiX GPUs enabled:", ", ".join(gpus) if gpus else "none (rehearsal on CPU)")
++    log("CPU devices disabled:", ", ".join(cpus) if cpus else "none listed")
++    return {"compute_device_type": prefs.compute_device_type, "gpus": gpus, "cpus_disabled": cpus}
++
++
++# ------------------------------------------------------------------------------------------------ heavy scene
++def detect_heavy(bpy, scene) -> tuple[bool, str]:
++    """2048 samples when the scene is heavy: shadow caustics flagged, or the camera enclosed by geometry (an interior)."""
++    def flag(o, name):                         # object.cycles.<flag> in 4.x/5.x (object.<flag> in older builds)
++        return bool(getattr(getattr(o, "cycles", None), name, False) or getattr(o, name, False))
++    casters = [o.name for o in scene.objects if flag(o, "is_caustics_caster")]
++    receivers = [o.name for o in scene.objects if flag(o, "is_caustics_receiver")]
++    clights = [o.name for o in scene.objects if o.type == "LIGHT" and getattr(getattr(o.data, "cycles", None), "is_caustics_light", False)]
++    if (casters and receivers) or clights:
++        return True, f"shadow caustics flagged (casters {casters[:3]}, receivers {receivers[:3]}, lights {clights[:3]})"
++    cam = scene.camera
++    if cam is not None:
++        from mathutils import Vector
++        dg = bpy.context.evaluated_depsgraph_get()
++        o = cam.matrix_world.translation
++        dirs = [Vector(d).normalized() for d in [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1),
++                                                  (1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1), (-1, 1, 1), (-1, 1, -1), (-1, -1, 1), (-1, -1, -1)]]
++        hits = 0
++        for d in dirs:
++            hit = scene.ray_cast(dg, o, d, distance=60.0)
++            hits += 1 if hit[0] else 0
++        if hits >= 13:                          # an open sky gives at least 2 misses (straight up and the upper diagonals)
++            return True, f"camera enclosed: {hits} of {len(dirs)} rays from the camera hit geometry within 60 m (interior)"
++        return False, f"exterior: {hits} of {len(dirs)} camera rays hit geometry within 60 m; no shadow caustics flagged"
++    return False, "no camera to test; no shadow caustics flagged"
++
++
++# ------------------------------------------------------------------------------------------------ apply
++def apply_profile(bpy, scene, tier: str = "beauty", samples: int | None = None, heavy: bool | None = None, post: bool = False,
++                  set_output: bool = True, output: str | None = None, allow_cpu: bool | None = None) -> dict:
++    """Set the profile on ``scene``. tier 'beauty' sets 4K and 1024/2048 samples; 'dataset' keeps the caller's
++    resolution and samples. Returns {'optix':..., 'heavy':..., 'samples_reason':...}."""
++    if tier not in ("beauty", "dataset"):
++        raise ValueError(f"tier must be beauty or dataset, not {tier!r}")
++    if allow_cpu is None:
++        allow_cpu = os.environ.get("RTX6000_ALLOW_CPU") == "1"
++    P = BEAUTY
++    r, cy = scene.render, scene.cycles
++    optix = enable_optix(bpy, scene, allow_cpu=allow_cpu)
++    r.use_persistent_data = True
++    cy.use_auto_tile = False
++    info = {"profile": PROFILE_ID, "tier": tier, "optix": optix, "post": bool(post)}
++    if tier == "beauty":
++        r.resolution_x, r.resolution_y = P["resolution"]
++        r.resolution_percentage = 100
++        if samples:
++            cy.samples, info["samples_reason"] = int(samples), f"--samples {int(samples)}"
++        else:
++            if heavy is None:
++                heavy, why = detect_heavy(bpy, scene)
++            else:
++                why = "--heavy given" if heavy else "heavy=False given"
++            cy.samples = P["samples_heavy"] if heavy else P["samples"]
++            info["heavy"], info["samples_reason"] = bool(heavy), why
++        log(f"samples {cy.samples} ({info['samples_reason']})")
++    else:
++        r.resolution_percentage = 100
++        if samples:
++            cy.samples = int(samples)
++    cy.use_adaptive_sampling = True
++    cy.adaptive_threshold = P["adaptive_threshold"]
++    cy.preview_samples = P["preview_samples"]
++    cy.use_preview_denoising = True
++    cy.use_denoising = True
++    cy.denoiser = P["denoiser"]
++    cy.denoising_input_passes = P["denoising_input_passes"]
++    cy.denoising_prefilter = P["denoising_prefilter"]
++    if hasattr(cy, "denoising_use_gpu"):
++        cy.denoising_use_gpu = True
++    if hasattr(r, "compositor_device"):
++        r.compositor_device = "GPU"
++    else:
++        log("this Blender has no render.compositor_device: compositor stays on its default device")
++    vs = scene.view_settings
++    vs.view_transform = P["view_transform"]
++    vs.look = P["look_post"] if post else P["look"]
++    im = r.image_settings
++    if hasattr(im, "media_type"):
++        im.media_type = "IMAGE"
++    if post:
++        im.file_format = P["file_format_post"]
++        im.color_depth = "16"                   # half float
++        im.color_mode = "RGBA"
++        im.exr_codec = P["exr_codec_post"]
++    else:
++        im.file_format = P["file_format"]
++        im.color_depth = P["color_depth"]
++        im.color_mode = P["color_mode"]
++    if set_output:
++        r.filepath = output or P["output"]
++        r.use_file_extension = True
++    return info
++
++
++def readback(bpy, scene) -> dict:
++    r, cy, vs, im = scene.render, scene.cycles, scene.view_settings, scene.render.image_settings
++    prefs = bpy.context.preferences.addons["cycles"].preferences
++    devs = [{"type": d.type, "name": d.name, "use": bool(d.use)} for d in prefs.devices]
++    return {
++        "blender": bpy.app.version_string, "engine": r.engine, "device": cy.device, "compute_device_type": prefs.compute_device_type,
++        "devices": devs, "gpu_devices_active": [d["name"] for d in devs if d["use"] and d["type"] != "CPU"],
++        "cpu_devices_active": [d["name"] for d in devs if d["use"] and d["type"] == "CPU"],
++        "use_persistent_data": r.use_persistent_data, "use_auto_tile": cy.use_auto_tile,
++        "resolution": [r.resolution_x, r.resolution_y], "resolution_percentage": r.resolution_percentage,
++        "use_adaptive_sampling": cy.use_adaptive_sampling, "adaptive_threshold": round(float(cy.adaptive_threshold), 6), "samples": cy.samples,
++        "use_denoising": cy.use_denoising, "denoiser": cy.denoiser, "denoising_input_passes": cy.denoising_input_passes,
++        "denoising_use_gpu": getattr(cy, "denoising_use_gpu", None), "denoising_prefilter": cy.denoising_prefilter,
++        "compositor_device": getattr(r, "compositor_device", None),
++        "view_transform": vs.view_transform, "look": vs.look,
++        "file_format": im.file_format, "color_depth": im.color_depth, "color_mode": im.color_mode,
++        "exr_codec": im.exr_codec if im.file_format == "OPEN_EXR" else None,
++        "preview_samples": cy.preview_samples, "use_preview_denoising": cy.use_preview_denoising,
++        "filepath": r.filepath,
++    }
++
++
++def verify(rb: dict, tier: str = "beauty", post: bool = False, allow_cpu: bool = False, samples: int | None = None) -> list[str]:
++    """Every required value, read back. Returns the list of problems (empty = all as required). ``samples``: an explicit
++    --samples the caller asked for (it replaces the 1024 minimum; a value under 1024 is reported as a warning)."""
++    P, bad = BEAUTY, []
++
++    def need(key, want):
++        if rb.get(key) != want:
++            bad.append(f"{key} = {rb.get(key)!r}, required {want!r}")
++    need("engine", "CYCLES")
++    if not (allow_cpu and not rb["gpu_devices_active"]):
++        need("device", "GPU")
++        need("compute_device_type", "OPTIX")
++        if not rb["gpu_devices_active"]:
++            bad.append("no OptiX GPU device is enabled")
++        if any(d["use"] and d["type"] != "OPTIX" for d in rb["devices"]):
++            bad.append("a non-OptiX device is enabled: " + ", ".join(d["name"] for d in rb["devices"] if d["use"] and d["type"] != "OPTIX"))
++    if rb["cpu_devices_active"]:
++        bad.append("CPU device enabled: " + ", ".join(rb["cpu_devices_active"]))
++    for k in ("use_persistent_data", "use_adaptive_sampling", "use_denoising", "denoiser", "denoising_input_passes",
++              "denoising_prefilter", "view_transform", "preview_samples", "use_preview_denoising"):
++        need(k, P[k])
++    need("use_auto_tile", False)
++    need("adaptive_threshold", P["adaptive_threshold"])
++    need("resolution_percentage", 100)
++    if rb["denoising_use_gpu"] is not None:
++        need("denoising_use_gpu", True)
++    if rb["compositor_device"] is not None:
++        need("compositor_device", "GPU")
++    need("look", P["look_post"] if post else P["look"])
++    if post:
++        need("file_format", "OPEN_EXR"); need("color_depth", "16"); need("color_mode", "RGBA")
++    else:
++        need("file_format", "PNG"); need("color_depth", "16"); need("color_mode", "RGBA")
++    if tier == "beauty":
++        need("resolution", P["resolution"])
++        if samples:
++            need("samples", int(samples))
++        elif rb["samples"] < P["samples"]:
++            bad.append(f"samples = {rb['samples']}, required at least {P['samples']}")
++    return bad
++
++
++# ------------------------------------------------------------------------------------------------ GPU memory
++class VramPeak:
++    """Peak GPU memory in MB (nvidia-smi, sampled each second) between reset() and peak(); None without nvidia-smi."""
++
++    def __init__(self):
++        self._cur, self._run = 0.0, True
++        threading.Thread(target=self._loop, daemon=True).start()
++
++    def _loop(self):
++        while self._run:
++            try:
++                out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
++                                     capture_output=True, text=True, timeout=5).stdout.split()
++                if out:
++                    self._cur = max(self._cur, max(float(x) for x in out))
++            except Exception:                   # noqa: BLE001 - no nvidia-smi
++                pass
++            time.sleep(1.0)
++
++    def reset(self):
++        self._cur = 0.0
++
++    def peak(self):
++        return self._cur or None
++
++    def stop(self):
++        self._run = False
++
++
++def still_path(pattern: str, frame: int) -> str:
++    """'//renders/output_####' -> '//renders/output_0001' (Blender fills the '#' run only for animations)."""
++    import re
++    m = list(re.finditer(r"#+", pattern))
++    if not m:
++        return pattern
++    last = m[-1]
++    return pattern[:last.start()] + str(int(frame)).zfill(len(last.group())) + pattern[last.end():]
++
++
++# ------------------------------------------------------------------------------------------------ standalone run
++def _args(argv):
++    ap = argparse.ArgumentParser(prog="render_rtx6000.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    ap.add_argument("blend", nargs="?", help="the .blend (only when run with the bpy module; under blender -b it is the opened file)")
++    ap.add_argument("--heavy", action="store_true", help="2048 samples (heavy interior indirect light or caustics)")
++    ap.add_argument("--samples", type=int, help="explicit sample count (overrides 1024 / 2048)")
++    ap.add_argument("--post", action="store_true", help="for grading in post: look None, 16-bit half-float OpenEXR (ZIP)")
++    ap.add_argument("--animation", action="store_true", help="render the frame range (animation=True)")
++    ap.add_argument("--out", default=BEAUTY["output"], help="output path (default //renders/output_####)")
++    ap.add_argument("--tier", default="beauty", choices=("beauty", "dataset"))
++    ap.add_argument("--no-save", action="store_true", help="do not save the .blend")
++    ap.add_argument("--no-render", action="store_true", help="set, check, save and stop (no render)")
++    ap.add_argument("--allow-cpu", action="store_true", help="REHEARSAL ONLY on a machine with no GPU")
++    return ap.parse_args(argv)
++
++
++def main(argv=None) -> int:
++    import bpy
++    if argv is None:
++        argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ([] if bpy.app.binary_path and os.path.basename(sys.argv[0]).startswith("blender") else sys.argv[1:])
++    a = _args(argv)
++    ver = blender_version(bpy)
++    if not ver["ok"]:
++        log("this script needs Blender 4.2 or newer")
++        return 2
++    if a.blend:
++        if not os.path.exists(a.blend):
++            log("no such .blend:", a.blend)
++            return 2
++        bpy.ops.wm.open_mainfile(filepath=os.path.abspath(a.blend))
++    if not bpy.data.filepath:
++        log("open a saved .blend first (blender -b HOUSE.blend --python render_rtx6000.py)")
++        return 2
++    sc = bpy.context.scene
++    if sc.camera is None:
++        log("the scene has no camera")
++        return 2
++    allow_cpu = a.allow_cpu or os.environ.get("RTX6000_ALLOW_CPU") == "1"
++    info = apply_profile(bpy, sc, tier=a.tier, samples=a.samples, heavy=True if a.heavy else None, post=a.post,
++                         output=a.out, allow_cpu=allow_cpu)
++    rb = readback(bpy, sc)
++    problems = verify(rb, a.tier, a.post, allow_cpu=allow_cpu, samples=a.samples)
++    if a.samples and a.samples < BEAUTY["samples"] and a.tier == "beauty":
++        log(f"WARNING: --samples {a.samples} is under the profile's 1024 (a test or preview, not a final render)")
++    print(json.dumps({"render_rtx6000_settings": rb}, indent=1), flush=True)
++    if problems:
++        log("SETTINGS DO NOT READ BACK AS REQUIRED:\n  " + "\n  ".join(problems))
++        return 5
++    log("all settings read back as required")
++    if not a.no_save:
++        bpy.ops.wm.save_mainfile()
++        log("saved", bpy.data.filepath)
++    manifest = {"profile": PROFILE_ID, "blender": ver, "blend": os.path.basename(bpy.data.filepath), "info": info,
++                "settings": rb, "frames": [], "rehearsal_cpu": allow_cpu and not rb["gpu_devices_active"]}
++    out_dir = os.path.dirname(bpy.path.abspath(a.out)) or "."
++    os.makedirs(out_dir, exist_ok=True)
++    man_path = os.path.join(out_dir, "rtx6000_manifest.json")
++    if a.no_render:
++        json.dump(manifest, open(man_path, "w"), indent=1)
++        return 0
++    vram, t = VramPeak(), {"t0": 0.0}
++
++    def pre(scene, *_):
++        t["t0"] = time.time()
++        vram.reset()
++
++    def post(scene, *_):
++        manifest["frames"].append({"frame": scene.frame_current, "seconds": round(time.time() - t["t0"], 2),
++                                   "gpu_memory_peak_mb": vram.peak(), "file": os.path.basename(scene.render.frame_path(frame=scene.frame_current)) if a.animation
++                                   else os.path.basename(bpy.path.abspath(scene.render.filepath)) + scene.render.file_extension})
++        json.dump(manifest, open(man_path, "w"), indent=1)
++    bpy.app.handlers.render_pre.append(pre)
++    bpy.app.handlers.render_post.append(post)
++    t_all = time.time()
++    if a.animation:
++        bpy.ops.render.render(animation=True)
++    else:
++        pattern = sc.render.filepath
++        sc.render.filepath = still_path(pattern, sc.frame_current)
++        try:
++            bpy.ops.render.render(write_still=True)
++        finally:
++            sc.render.filepath = pattern           # the saved .blend keeps the #### pattern
++    vram.stop()
++    manifest["seconds_total"] = round(time.time() - t_all, 2)
++    json.dump(manifest, open(man_path, "w"), indent=1)
++    log(f"done: {len(manifest['frames'])} frame(s) in {manifest['seconds_total']} s -> {out_dir}; manifest {man_path}")
++    return 0
++
++
++if __name__ == "__main__":
++    rc = main()
++    if rc:
++        sys.exit(rc)
+diff --git a/property-model-pipeline/scripts/blender/render_thumbnail.py b/property-model-pipeline/scripts/blender/render_thumbnail.py
+index 2763742..8aadce5 100644
+--- a/property-model-pipeline/scripts/blender/render_thumbnail.py
++++ b/property-model-pipeline/scripts/blender/render_thumbnail.py
+@@ -10,6 +10,8 @@ With --terrain the LiDAR terrain stays and so does the hardscape that meets the
+ (concrete, street, rock beds), curbs, retaining walls, piers, landscape steps and paths (Site objects
+ tagged by add_site.py's "site_kind"), so a garage opens onto its driveway. The crop follows the house alone.
+ The blend is not saved back.
++Render profile: exempt on purpose. This is a small CPU preview for a project card (1600x1200, cropped, JPG), not a
++final render, so it does not use render_rtx6000.py; final beauty renders do.
+ """
+ import argparse, math, sys
+ import bpy
+diff --git a/property-model-pipeline/scripts/blender/test_rtx6000/make_scenes.py b/property-model-pipeline/scripts/blender/test_rtx6000/make_scenes.py
+new file mode 100644
+index 0000000..8e7431d
+--- /dev/null
++++ b/property-model-pipeline/scripts/blender/test_rtx6000/make_scenes.py
+@@ -0,0 +1,26 @@
++import bpy, sys, os, math
++out = sys.argv[sys.argv.index("--")+1]
++def reset():
++    bpy.ops.wm.read_factory_settings(use_empty=True)
++    return bpy.context.scene
++def cam(sc, loc, rot):
++    c = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam")); sc.collection.objects.link(c); c.location = loc; c.rotation_euler = rot; sc.camera = c
++def sun(sc):
++    l = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN")); l.data.energy = 3; l.rotation_euler = (0.7, 0.2, 0.6); sc.collection.objects.link(l)
++# exterior: a house box with a gable roof on a ground plane, camera outside
++sc = reset(); w = bpy.data.worlds.new("W"); sc.world = w
++bpy.ops.mesh.primitive_plane_add(size=80); bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,1.5)); bpy.context.object.scale=(10,7,3)
++bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=7.5, depth=2.5, location=(0,0,4.25)); bpy.context.object.rotation_euler=(0,0,math.radians(45)); bpy.context.object.scale=(1.4,1,1)
++sun(sc); cam(sc, (22,-22,9), (math.radians(72),0,math.radians(45)))
++bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,"exterior.blend"))
++# interior: camera inside a closed room
++sc = reset(); bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,1.5)); bpy.context.object.scale=(8,6,3)
++bpy.ops.object.modifier_add(type="SOLIDIFY")
++l = bpy.data.objects.new("Lamp", bpy.data.lights.new("Lamp","POINT")); l.location=(0,0,2.5); l.data.energy=300; sc.collection.objects.link(l)
++cam(sc, (0,-2,1.6), (math.radians(90),0,0))
++bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,"interior.blend"))
++# caustics: exterior + shadow-caustic caster/receiver
++sc = reset(); bpy.ops.mesh.primitive_plane_add(size=20); bpy.context.object.cycles.is_caustics_receiver=True
++bpy.ops.mesh.primitive_uv_sphere_add(location=(0,0,1)); bpy.context.object.cycles.is_caustics_caster=True
++sun(sc); sc.objects["Sun"].data.cycles.is_caustics_light=True; cam(sc,(8,-8,5),(math.radians(65),0,math.radians(45)))
++bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,"caustics.blend"))
+diff --git a/property-model-pipeline/scripts/blender/test_rtx6000/run_tests.py b/property-model-pipeline/scripts/blender/test_rtx6000/run_tests.py
+new file mode 100644
+index 0000000..be212e2
+--- /dev/null
++++ b/property-model-pipeline/scripts/blender/test_rtx6000/run_tests.py
+@@ -0,0 +1,143 @@
++#!/usr/bin/env python3
++"""Tests for render_rtx6000.py with a real Blender CLI (synthetic scenes only: a box house, a closed room, a caustics
++sphere). No GPU is needed: the CPU rehearsal switch is used for everything except T1 (which checks the no-GPU stop) and
++--gpu (on the box: OptiX must be active, no rehearsal switch).
++
++    BLENDER=/path/to/blender python3 run_tests.py WORKDIR [--gpu]
++
++T1 no OptiX GPU and no rehearsal switch -> exit 4 (skipped with --gpu)
++T2 --no-render on exterior / interior / caustics: every setting reads back; samples 1024 / 2048 / 2048
++T3 the saved .blend keeps the settings when reopened
++T4 a 4K still: renders/output_0001.png is 3840x2160, 16-bit, RGBA; manifest has the frame
++T5 --post: renders/output_0001.exr, half float RGBA, ZIP; look None
++T6 --animation over frames 1-2: output_0001.png and output_0002.png
++T7 the bpy-module form (python3 render_rtx6000.py BLEND) when BPY_PYTHON is set
++T8 --tier dataset keeps the scene's 1440x960 and 96 samples
++--gpu: T4 on the GPU with no rehearsal switch: compute_device_type OPTIX, an OptiX GPU listed, no CPU device in use,
++       GPU memory peak recorded.
++"""
++import json
++import os
++import shutil
++import struct
++import subprocess
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++SCRIPT = os.path.join(os.path.dirname(HERE), "render_rtx6000.py")
++BL = os.environ.get("BLENDER", "blender")
++WORK = os.path.abspath(sys.argv[1])
++GPU = "--gpu" in sys.argv
++FAILS = []
++
++
++def check(name, ok, detail=""):
++    print(("PASS " if ok else "FAIL ") + name + (f": {detail}" if detail else ""), flush=True)
++    if not ok:
++        FAILS.append(name)
++
++
++def run(blend, *args, env=None, py=None):
++    e = dict(os.environ, **(env or {}))
++    cmd = [py, SCRIPT, blend, *args] if py else [BL, "-b", blend, "--python", SCRIPT, "--", *args]
++    p = subprocess.run(cmd, capture_output=True, text=True, env=e, timeout=1800)
++    return p.returncode, p.stdout + p.stderr
++
++
++def settings(log):
++    i = log.find('{\n "render_rtx6000_settings"')
++    return json.JSONDecoder().raw_decode(log[i:])[0]["render_rtx6000_settings"] if i >= 0 else {}
++
++
++def copy(name, sub):
++    d = os.path.join(WORK, sub)
++    os.makedirs(d, exist_ok=True)
++    dst = os.path.join(d, name)
++    shutil.copy(os.path.join(WORK, "scenes", name), dst)
++    return dst
++
++
++os.makedirs(os.path.join(WORK, "scenes"), exist_ok=True)
++subprocess.run([BL, "-b", "--factory-startup", "--python", os.path.join(HERE, "make_scenes.py"), "--", os.path.join(WORK, "scenes")],
++               capture_output=True, text=True, check=True)
++print(subprocess.run([BL, "--version"], capture_output=True, text=True).stdout.splitlines()[0])
++CPU = [] if GPU else ["--allow-cpu"]
++
++if not GPU:
++    rc, log = run(copy("exterior.blend", "t1"), "--no-render")
++    check("T1 no GPU -> exit 4", rc == 4 and "NO OPTIX GPU" in log, f"rc {rc}")
++
++for scene, want in (("exterior", 1024), ("interior", 2048), ("caustics", 2048)):
++    b = copy(f"{scene}.blend", f"t2_{scene}")
++    rc, log = run(b, "--no-render", *CPU)
++    s = settings(log)
++    check(f"T2 {scene} settings read back", rc == 0 and "all settings read back as required" in log, f"rc {rc}")
++    check(f"T2 {scene} samples {want}", s.get("samples") == want, f"samples {s.get('samples')}")
++    if scene == "exterior":
++        out = subprocess.run([BL, "-b", b, "--python-expr",
++                              "import bpy,sys;sys.path.insert(0,%r);import render_rtx6000 as R;import json;"
++                              "print('RB'+json.dumps(R.readback(bpy,bpy.context.scene)))" % os.path.dirname(SCRIPT)],
++                             capture_output=True, text=True).stdout
++        rb = json.loads(out.split("RB", 1)[1].splitlines()[0])
++        keep = all(rb[k] == s[k] for k in ("samples", "adaptive_threshold", "use_auto_tile", "use_persistent_data", "denoiser",
++                                           "denoising_input_passes", "denoising_prefilter", "compositor_device", "view_transform",
++                                           "look", "file_format", "color_depth", "color_mode", "resolution", "filepath"))
++        check("T3 saved .blend keeps the settings", keep)
++
++b = copy("exterior.blend", "t4")
++rc, log = run(b, *CPU, "--samples", "16" if GPU else "4")
++png = os.path.join(WORK, "t4", "renders", "output_0001.png")
++ok = os.path.exists(png)
++if ok:
++    w, h, bd, ct = struct.unpack(">IIBB", open(png, "rb").read(26)[16:26])
++    ok = (w, h, bd, ct) == (3840, 2160, 16, 6)
++man = json.load(open(os.path.join(WORK, "t4", "renders", "rtx6000_manifest.json"))) if os.path.exists(os.path.join(WORK, "t4", "renders", "rtx6000_manifest.json")) else {}
++check("T4 4K 16-bit RGBA still at //renders/output_0001.png", rc == 0 and ok and len(man.get("frames", [])) == 1, f"rc {rc}")
++if GPU:
++    s = man.get("settings", {})
++    check("GPU compute_device_type OPTIX", s.get("compute_device_type") == "OPTIX" and s.get("device") == "GPU", str(s.get("compute_device_type")))
++    check("GPU OptiX device enabled", bool(s.get("gpu_devices_active")), ", ".join(s.get("gpu_devices_active", [])))
++    check("GPU no CPU device in use", not s.get("cpu_devices_active"), str(s.get("cpu_devices_active")))
++    check("GPU memory peak recorded", bool(man.get("frames") and man["frames"][0].get("gpu_memory_peak_mb")), str(man.get("frames")))
++    print("GPU frame seconds:", [f["seconds"] for f in man.get("frames", [])])
++
++if not GPU:
++    b = copy("exterior.blend", "t5")
++    rc, log = run(b, *CPU, "--samples", "2", "--post")
++    exr = os.path.join(WORK, "t5", "renders", "output_0001.exr")
++    ok = os.path.exists(exr)
++    if ok:
++        d = open(exr, "rb").read(4000)
++        i = d.find(b"channels\x00chlist\x00") + len(b"channels\x00chlist\x00") + 4
++        types = []
++        while d[i] != 0:
++            k = d.index(b"\x00", i)
++            types.append(int.from_bytes(d[k + 1:k + 5], "little"))
++            i = k + 17
++        c = d.find(b"compression\x00compression\x00")
++        ok = types == [1, 1, 1, 1] and d[c + 28] == 3
++    check("T5 --post: half-float RGBA EXR, ZIP, look None", rc == 0 and ok and settings(log).get("look") == "None", f"rc {rc}")
++
++    b = copy("exterior.blend", "t6")
++    subprocess.run([BL, "-b", b, "--python-expr", "import bpy;s=bpy.context.scene;s.frame_start=1;s.frame_end=2;bpy.ops.wm.save_mainfile()"],
++                   capture_output=True, check=True)
++    rc, log = run(b, *CPU, "--samples", "2", "--animation")
++    have = sorted(os.listdir(os.path.join(WORK, "t6", "renders"))) if os.path.isdir(os.path.join(WORK, "t6", "renders")) else []
++    check("T6 --animation frames 1-2", rc == 0 and "output_0001.png" in have and "output_0002.png" in have, str(have))
++
++    if os.environ.get("BPY_PYTHON"):
++        b = copy("exterior.blend", "t7")
++        rc, log = run(b, "--no-render", env={"RTX6000_ALLOW_CPU": "1"}, py=os.environ["BPY_PYTHON"])
++        check("T7 bpy module form", rc == 0 and "all settings read back as required" in log, f"rc {rc}")
++    else:
++        print("SKIP T7 (set BPY_PYTHON to a python with the bpy module)")
++
++    b = copy("exterior.blend", "t8")
++    subprocess.run([BL, "-b", b, "--python-expr", "import bpy;s=bpy.context.scene;s.render.resolution_x=1440;s.render.resolution_y=960;"
++                    "s.cycles.samples=96;bpy.ops.wm.save_mainfile()"], capture_output=True, check=True)
++    rc, log = run(b, *CPU, "--tier", "dataset", "--no-render")
++    s = settings(log)
++    check("T8 dataset tier keeps 1440x960 / 96 samples", rc == 0 and s.get("resolution") == [1440, 960] and s.get("samples") == 96)
++
++print(("ALL PASS" if not FAILS else "FAILED: " + ", ".join(FAILS)), flush=True)
++sys.exit(1 if FAILS else 0)
+diff --git a/property-model-pipeline/scripts/gpu/gpu_job.sh b/property-model-pipeline/scripts/gpu/gpu_job.sh
+index fbf1c86..909c3ad 100755
+--- a/property-model-pipeline/scripts/gpu/gpu_job.sh
++++ b/property-model-pipeline/scripts/gpu/gpu_job.sh
+@@ -14,7 +14,7 @@
+ #   PUT_RESULTS  presigned PUT URL for results.zip
+ #   PUT_JSON     optional file {"turntable.mp4": URL, "hero_street.jpg": URL, ..., "results.zip": URL}
+ #   PUT_HEADERS  optional extra headers for every PUT, '|'-separated, copied from media_upload's curl
+-#   SKIP_SPLAT=1 renders only (no 3DGRUT); TT_SIZE=1280x720 (default: render_job.json, 1920x1080)
++#   SKIP_SPLAT=1 renders only (no 3DGRUT); TT_SIZE=1280x720 (default: render_job.json, 3840x2160)
+ #   DRY_RUN=1    print the plan and write status lines and markers, no downloads, renders or uploads;
+ #                DRY_FAIL=<stage> simulates that stage failing (tests: FAIL and SPLAT_SKIPPED paths)
+ #   Also: RL_ROOT (/workspace/rl), DEVICE (gpu|cpu), MIN_PSNR (28), SPLAT_ITERS (15000), SPLAT_CONFIG
+@@ -66,7 +66,7 @@ if [[ "$ID" =~ ^[0-9]+[-_][a-z] ]]; then
+   echo "gpu_job: '$ID' looks like a house number and street; use a neutral id" >&2; exit 2
+ fi
+ if [ -n "${TT_SIZE:-}" ] && ! [[ "$TT_SIZE" =~ ^[0-9]{3,4}x[0-9]{3,4}$ ]]; then
+-  echo "gpu_job: TT_SIZE must look like 1920x1080" >&2; exit 2
++  echo "gpu_job: TT_SIZE must look like 1920x1080 or 3840x2160" >&2; exit 2
+ fi
+ [ "${DEVICE:-gpu}" = gpu ] || [ "${DEVICE:-gpu}" = cpu ] || { echo "gpu_job: DEVICE is gpu or cpu" >&2; exit 2; }
+ 
+diff --git a/property-model-pipeline/scripts/render_bundle.py b/property-model-pipeline/scripts/render_bundle.py
+index 2c9e347..f0a4633 100644
+--- a/property-model-pipeline/scripts/render_bundle.py
++++ b/property-model-pipeline/scripts/render_bundle.py
+@@ -323,7 +323,7 @@ def main(argv=None):
+     ap.add_argument("--blend")
+     ap.add_argument("--no-pack", action="store_true")
+     ap.add_argument("--extra", action="append", help="another file to include (refused from JOB/data/)")
+-    ap.add_argument("--tt-size", help="turntable size WxH (default 1920x1080)")
++    ap.add_argument("--tt-size", help="turntable size WxH (default 3840x2160)")
+     ap.add_argument("--seed-points", type=int, default=40000)
+     a = ap.parse_args(argv)
+     out = a.out or os.path.join(a.job, "out", "render_bundle.zip")
+diff --git a/property-model-pipeline/tests/test_render_demo.py b/property-model-pipeline/tests/test_render_demo.py
+index 220e54e..7107c5e 100644
+--- a/property-model-pipeline/tests/test_render_demo.py
++++ b/property-model-pipeline/tests/test_render_demo.py
+@@ -4,6 +4,7 @@ counts, one small CPU frame + a pose check against a rendered marker (bpy only),
+ import importlib.util
+ import json
+ import os
++import shutil
+ import subprocess
+ import sys
+ import zipfile
+@@ -52,8 +53,10 @@ def test_counts_and_sizes():
+     assert {c["split"] for c in p["holdout"]} == {"holdout"}
+     k = p["stills"][0]["intrinsics"]
+     assert (k["width"], k["height"]) == (3840, 2160)
+-    assert (p["turntable"][0]["intrinsics"]["width"], p["turntable"][0]["intrinsics"]["height"]) == (1920, 1080)
++    assert (p["turntable"][0]["intrinsics"]["width"], p["turntable"][0]["intrinsics"]["height"]) == (3840, 2160)
+     assert max(p["train"][0]["intrinsics"]["width"], p["train"][0]["intrinsics"]["height"]) == 1440
++    assert p["config"]["stills"]["samples"] == 1024 and p["config"]["turntable"]["samples"] == 1024
++    assert p["config"]["train"]["samples"] == 96                              # train stays as it was
+     small = _plan(scale=64)
+     assert max(small["stills"][0]["intrinsics"]["width"], small["stills"][0]["intrinsics"]["height"]) == 64
+ 
+@@ -134,6 +137,8 @@ def test_dry_run_frame_counts_from_job(tmp_path):
+     plan = json.load(open(out / "plan.json"))
+     assert plan["counts"] == {"stills": 3, "turntable": 240, "train": 180, "holdout": 20}
+     assert plan["sizes"]["turntable"] == [1280, 720] and plan["sizes"]["stills"] == [3840, 2160]
++    assert plan["samples"] == {"stills": 1024, "turntable": 1024, "train": 96}
++    assert plan["preview"] is False and "dataset" in plan["profile"]
+     assert plan["fps"] == 24 and plan["encode"][-1].endswith("turntable_720p.mp4")
+     cams = json.load(open(out / "cameras.json"))["cameras"]
+     assert len(cams) == 443
+@@ -142,6 +147,15 @@ def test_dry_run_frame_counts_from_job(tmp_path):
+     assert not (out / "stills").exists() and not (out / "timings.json").exists()     # nothing rendered
+ 
+ 
++def test_dry_run_turntable_defaults_to_4k(tmp_path):
++    out = tmp_path / "o4"
++    r = subprocess.run([sys.executable, RENDER, "x.blend", str(out), "--job", _job_file(tmp_path), "--dry-run",
++                        "--plan-from-job"], capture_output=True, text=True, timeout=120)
++    assert r.returncode == 0, r.stderr
++    plan = json.load(open(out / "plan.json"))
++    assert plan["sizes"]["turntable"] == [3840, 2160] and plan["encode"][-1].endswith("turntable_2160p.mp4")
++
++
+ def test_dry_run_counts_follow_the_job(tmp_path):
+     job = _job_file(tmp_path, turntable={"frames": 96}, train={"n_ground": 24, "n_orbit": 36, "n_nadir": 30,
+                                                                "n_holdout": 10})
+@@ -212,13 +226,82 @@ def test_one_64px_cpu_frame_and_resume(tmp_path, tiny_blend):
+     im = Image.open(out / "stills" / "hero_street.png")
+     assert im.size[0] == 64 and (out / "stills" / "hero_street.jpg").exists()
+     t = json.load(open(out / "timings.json"))
+-    assert t["device"] == "CPU" and t["sets"]["stills"]["rendered"] == 1 and not t["black_frames"]
++    assert t["device"] == "CPU (preview)" and t["sets"]["stills"]["rendered"] == 1 and not t["black_frames"]
+     plan = json.load(open(out / "plan.json"))
+     assert plan["source"].startswith("blend") and plan["ground_model"]["kind"] == "terrain ray-cast"
+     r2 = subprocess.run(cmd, capture_output=True, text=True, timeout=600)            # resume: nothing re-rendered
+     assert r2.returncode == 0
+     assert json.load(open(out / "timings.json"))["sets"]["stills"] == {"frames": 1, "rendered": 0, "skipped": 1,
+-                                                                       "seconds": 0.0}
++                                                                       "seconds": 0.0, "tier": "beauty", "samples": 2}
++
++
++def _png_header(path):
++    """(width, height, bit depth, colour type) from the PNG IHDR."""
++    import struct
++    with open(path, "rb") as f:
++        head = f.read(26)
++    return struct.unpack(">IIBB", head[16:26])
++
++
++@pytest.mark.skipif(not HAVE_BPY, reason="bpy not installed")
++def test_stills_and_turntable_use_the_beauty_tier_train_the_dataset_tier(tmp_path, tiny_blend):
++    """16-bit RGBA PNGs (the profile is applied after setup_look's 8-bit PNG), 1024 samples unless --samples, the
++    train views keep their own samples; the CPU run is labelled a preview. (--samples 2 keeps it fast.)"""
++    job = _job_file(tmp_path, front_az=180.0)
++    out = tmp_path / "tier"
++    base = [sys.executable, RENDER, tiny_blend, str(out), "--job", job, "--device", "cpu", "--max-size", "64",
++            "--limit", "1"]
++    r = subprocess.run(base + ["--samples", "2", "--only", "stills,turntable,train"], capture_output=True, text=True,
++                       timeout=900)
++    assert r.returncode == 0, r.stderr[-2000:]
++    t = json.load(open(out / "timings.json"))
++    assert t["device"] == "CPU (preview)" and t["preview"] is True and t["profile"] == "rtx6000/1"
++    assert t["sets"]["stills"]["tier"] == "beauty" and t["sets"]["turntable"]["tier"] == "beauty"
++    assert t["sets"]["train"]["tier"] == "dataset" and t["sets"]["train"]["samples"] == 2     # --samples overrides all
++    frames = [out / "stills" / "hero_street.png", next((out / "turntable" / "frames").glob("tt_*.png")),
++              next((out / "train" / "colmap" / "images").glob("*/*.png"))]
++    for f in frames:
++        w, h, depth, ctype = _png_header(f)
++        assert (depth, ctype) == (16, 6), f"{f.name}: bit depth {depth}, colour type {ctype} (want 16-bit RGBA)"
++        assert max(w, h) == 64                                  # --max-size, the caller's size, not forced to 4K
++    assert (out / "stills" / "hero_street.jpg").exists()        # JPG made from the 16-bit RGBA PNG
++    from PIL import Image
++    assert Image.open(out / "stills" / "hero_street.jpg").mode == "RGB"
++    assert t["frames"][0]["mean_luma"] is not None and 0.02 < t["frames"][0]["mean_luma"] < 1.0
++    plan = json.load(open(out / "plan.json"))
++    assert plan["samples"] == {"stills": 2, "turntable": 2, "train": 2} and plan["preview"] is True
++
++
++@pytest.mark.skipif(not HAVE_BPY, reason="bpy not installed")
++@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
++def test_ffmpeg_encodes_16bit_rgba_frames(tmp_path, tiny_blend):
++    job = _job_file(tmp_path, front_az=180.0)
++    out = tmp_path / "enc"
++    r = subprocess.run([sys.executable, RENDER, tiny_blend, str(out), "--job", job, "--device", "cpu", "--max-size",
++                        "64", "--samples", "2", "--only", "turntable", "--limit", "1"], capture_output=True, text=True,
++                       timeout=600)
++    assert r.returncode == 0, r.stderr[-2000:]
++    frames = out / "turntable" / "frames"
++    first = sorted(frames.glob("tt_*.png"))[0]
++    for i in range(1, 7):                                       # tt_0001.. (the encode pattern is tt_%04d.png)
++        if first.name != f"tt_{i:04d}.png":
++            shutil.copy(first, frames / f"tt_{i:04d}.png")
++    cmd = json.load(open(out / "plan.json"))["encode"]
++    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
++    assert r.returncode == 0, r.stderr[-1500:]
++    mp4 = [p for p in out.glob("turntable_*p.mp4")]
++    assert len(mp4) == 1 and mp4[0].stat().st_size > 0
++
++
++@pytest.mark.skipif(not HAVE_BPY, reason="bpy not installed")
++def test_device_gpu_with_no_optix_gpu_exits_4(tmp_path, tiny_blend):
++    out = tmp_path / "g"
++    env = {k: v for k, v in os.environ.items() if k != "RTX6000_ALLOW_CPU"}
++    r = subprocess.run([sys.executable, RENDER, tiny_blend, str(out), "--job", _job_file(tmp_path), "--device", "gpu",
++                        "--max-size", "64", "--samples", "2", "--only", "stills", "--limit", "1"],
++                       capture_output=True, text=True, timeout=600, env=env)
++    assert r.returncode == 4, (r.returncode, r.stderr[-1500:])
++    assert not (out / "stills").exists()                        # stopped before any frame; never fell back to the CPU
+ 
+ 
+ @pytest.mark.skipif(not HAVE_BPY, reason="bpy not installed")
+@@ -326,3 +409,31 @@ def test_bundle_scrubs_text_objects_and_names_in_the_blend(tmp_path, tiny_blend)
+     pack = json.load(open(j / "out" / "render_bundle.json"))["pack"]
+     assert pack["packed"] and pack["fonts_to_mesh"] >= 1 and pack["texts_removed"] >= 1
+     assert pack["renamed"] >= 2 and pack["props_dropped"] >= 1        # object + material names, the scene note
++
++
++@pytest.mark.skipif(not HAVE_BPY, reason="bpy not installed")
++def test_set_profile_defaults_in_process():
++    """Without --samples the plan's own numbers reach Cycles: 1024 on the beauty tier (4K), 96 on the dataset tier
++    (the view size untouched), 16-bit RGBA PNG on both, CPU rehearsal only with --device cpu."""
++    import bpy
++    spec = importlib.util.spec_from_file_location("render_demo_under_test", RENDER)
++    rdm = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(rdm)
++    prof = rdm.load_profile()
++    bpy.ops.wm.read_factory_settings(use_empty=True)
++    sc = bpy.context.scene
++    sc.render.image_settings.file_format, sc.render.image_settings.color_depth = "PNG", "8"      # setup_look's 8-bit
++    cfg = RD.merged({})
++    tier, rb, bad = rdm.apply_set_profile(bpy, sc, "stills", cfg["stills"]["samples"], "cpu", prof)
++    assert tier == "beauty" and bad == []
++    assert rb["samples"] == 1024 and rb["resolution"] == [3840, 2160] and rb["resolution_percentage"] == 100
++    assert (rb["file_format"], rb["color_depth"], rb["color_mode"]) == ("PNG", "16", "RGBA")
++    assert rb["look"] == "AgX - Medium High Contrast" and rb["denoising_input_passes"] == "RGB_ALBEDO_NORMAL"
++    sc.render.resolution_x, sc.render.resolution_y = 1440, 960
++    tier, rb, bad = rdm.apply_set_profile(bpy, sc, "train", cfg["train"]["samples"], "cpu", prof)
++    assert tier == "dataset" and bad == [] and rb["samples"] == 96 and rb["resolution"] == [1440, 960]
++    assert (rb["file_format"], rb["color_depth"], rb["color_mode"]) == ("PNG", "16", "RGBA")
++    assert rdm.device_label(rb, "cpu") == "CPU (preview)"
++    with pytest.raises(SystemExit) as e:                       # --device gpu with no OptiX GPU
++        rdm.apply_set_profile(bpy, sc, "stills", 1024, "gpu", prof)
++    assert e.value.code == 4
+diff --git a/virtual-homes/SKILL.md b/virtual-homes/SKILL.md
+index b3037b9..3a4c420 100644
+--- a/virtual-homes/SKILL.md
++++ b/virtual-homes/SKILL.md
+@@ -33,6 +33,22 @@ Output: `house_NNN/{answer_key.json, cameras.json, house.json, scene.blend, rend
+   device metadata with realistic GPS / compass error (never ground truth).
+ * Frame: x east, y north, z up, metres, origin = house centre at grade; `geo_origin` maps it to lat/lon.
+ 
++## Render profile (RTX PRO 6000)
++
++The rig photos are photogrammetry / training views, so `make_house.py` renders them with the DATASET tier of
++`property-model-pipeline/scripts/blender/render_rtx6000.py`, imported by path (one copy; `vhomes/blender_scene.py`
++`load_profile()`). Needs Blender 4.2 or newer, tested on 5.3.0: run `blender --version` first.
++
++* Cycles on OptiX only (every OptiX device on, CPU devices off), persistent data on, auto tile off, adaptive
++  sampling 0.01, OIDN RGB_ALBEDO_NORMAL on the GPU with ACCURATE prefilter, GPU compositor, AgX with "AgX - Medium
++  High Contrast", raw PNG 16-bit RGBA, viewport preview 128 with preview denoising.
++* Dataset tier: the image size (`--long-side`) and `--samples` are yours; the profile does not force 4K / 1024.
++  The final photos stay 8-bit RGB (`post.finish` adds the lens model, blur and noise).
++* `--device gpu`: OptiX only, exit 4 with no OptiX GPU. `--device cpu` and `auto` without a GPU are previews.
++* A beauty or hero image of a house (4K, 1024 samples) is a different job: use the beauty tier, e.g.
++  `blender -b scene.blend --python property-model-pipeline/scripts/blender/render_rtx6000.py -- [--heavy] [--post] [--animation]`.
++* Exempt: measurement and check renders (flat emission ids, 1-sample check passes, synthetic sensors).
++
+ ## Rigs
+ 
+ * ground: ~40 phone photos walking around the house at eye height, 4-12 m outside the eaves.
+diff --git a/virtual-homes/scripts/make_house.py b/virtual-homes/scripts/make_house.py
+index 18309f2..67ffe99 100644
+--- a/virtual-homes/scripts/make_house.py
++++ b/virtual-homes/scripts/make_house.py
+@@ -6,6 +6,10 @@
+     python3 scripts/make_house.py --seed 1 --out vh --no-render                   # files only (no Cycles)
+     python3 scripts/make_house.py --seed 1 --out vh --max-per-rig 3 --long-side 480 --samples 8   # smoke test
+ 
++Renders use the RTX PRO 6000 profile (property-model-pipeline/scripts/blender/render_rtx6000.py), DATASET tier: the rig
++photos are photogrammetry / training views, so size and samples stay yours. --device gpu is OptiX only (exit 4 with no
++OptiX GPU); --device cpu is a preview.
++
+ Needs Python 3.13 with ``pip install bpy==5.3.0 numpy shapely pillow`` (or run the Blender stage under
+ ``blender -b -P`` after installing shapely + pillow into Blender's Python). Output layout:
+     <out>/house_NNN/{house.json, answer_key.json, cameras.json, scene.blend, render_log.json, renders/<rig>/*.png}
+@@ -34,7 +38,8 @@ def main(argv=None):
+     ap.add_argument("--out", default="virtual_homes")
+     ap.add_argument("--long-side", type=int, default=None, help="long side of the output images in px (default: device full res)")
+     ap.add_argument("--samples", type=int, default=128)
+-    ap.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
++    ap.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"],
++                    help="gpu: OptiX only, exit 4 with no OptiX GPU; cpu: preview; auto: OptiX if present, else a CPU preview")
+     ap.add_argument("--rigs", default="ground,roof,drone")
+     ap.add_argument("--n-ground", type=int, default=40)
+     ap.add_argument("--n-roof", type=int, default=60)
+@@ -63,9 +68,8 @@ def main(argv=None):
+     from vhomes import blender_scene, render  # needs bpy
+     built = blender_scene.build(house, key)
+     used = blender_scene.setup_render(a.samples, a.device, seed=sp["seed"])
+-    print(f"render device: {used}", flush=True)
+-    if a.device == "gpu" and used == "CPU":
+-        raise SystemExit("--device gpu was asked for but Cycles found no GPU; stopping instead of rendering on CPU")
++    print(f"render device: {used}" + (" (PREVIEW: no OptiX GPU used; --device gpu stops with exit 4 instead)"
++                                        if used == "CPU" else " (render_rtx6000.py dataset tier)"), flush=True)
+     render.add_rig_cameras(cams)
+     if not a.no_blend:
+         import bpy
+diff --git a/virtual-homes/tests/test_render_profile.py b/virtual-homes/tests/test_render_profile.py
+new file mode 100644
+index 0000000..c3c45ee
+--- /dev/null
++++ b/virtual-homes/tests/test_render_profile.py
+@@ -0,0 +1,62 @@
++"""The rig photos use render_rtx6000.py's DATASET tier (imported by path from property-model-pipeline, one copy)."""
++import importlib.util
++import json
++import os
++import subprocess
++import sys
++
++import pytest
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++HAVE_BPY = importlib.util.find_spec("bpy") is not None
++MAKE = os.path.join(ROOT, "scripts", "make_house.py")
++pytestmark = pytest.mark.skipif(not HAVE_BPY, reason="bpy not installed")
++
++
++def _env(**kw):
++    env = {k: v for k, v in os.environ.items() if k != "RTX6000_ALLOW_CPU"}
++    env.update(kw)
++    return env
++
++
++def test_setup_render_uses_the_dataset_tier():
++    sys.path.insert(0, ROOT)
++    import bpy
++    from vhomes import blender_scene
++    bpy.ops.wm.read_factory_settings(use_empty=True)
++    sc = bpy.context.scene
++    sc.render.resolution_x, sc.render.resolution_y = 640, 480
++    assert blender_scene.setup_render(samples=7, device="cpu", seed=3) == "CPU"
++    prof = blender_scene.load_profile()
++    assert os.path.samefile(prof.__file__, os.path.join(ROOT, "..", "property-model-pipeline", "scripts", "blender",
++                                                       "render_rtx6000.py"))
++    rb = prof.readback(bpy, sc)
++    assert rb["samples"] == 7 and rb["resolution"] == [640, 480]               # the caller's size and samples
++    assert (rb["file_format"], rb["color_depth"], rb["color_mode"]) == ("PNG", "16", "RGBA")
++    assert rb["compute_device_type"] == "OPTIX" and rb["denoiser"] == "OPENIMAGEDENOISE"
++    assert rb["look"] == "AgX - Medium High Contrast" and rb["use_persistent_data"] and not rb["use_auto_tile"]
++    assert rb["cpu_devices_active"] == []
++    with pytest.raises(SystemExit) as e:                                      # gpu: OptiX only, no CPU fallback
++        blender_scene.setup_render(samples=7, device="gpu")
++    assert e.value.code == 4
++
++
++def test_make_house_device_gpu_exits_4_without_optix(tmp_path):
++    r = subprocess.run([sys.executable, MAKE, "--seed", "1", "--out", str(tmp_path), "--max-per-rig", "1",
++                        "--long-side", "96", "--samples", "2", "--device", "gpu", "--no-blend"],
++                       capture_output=True, text=True, timeout=600, env=_env())
++    assert r.returncode == 4, r.stderr[-1500:]
++    assert not list(tmp_path.glob("house_*/renders/*/*.png"))
++
++
++def test_make_house_cpu_preview_renders_a_small_set(tmp_path):
++    r = subprocess.run([sys.executable, MAKE, "--seed", "1", "--out", str(tmp_path), "--max-per-rig", "1",
++                        "--long-side", "96", "--samples", "2", "--device", "cpu", "--no-blend"],
++                       capture_output=True, text=True, timeout=900, env=_env())
++    assert r.returncode == 0, r.stderr[-1500:]
++    assert "PREVIEW" in r.stdout
++    pngs = list(tmp_path.glob("house_*/renders/*/*.png"))
++    assert len(pngs) == 3
++    from PIL import Image
++    assert all(Image.open(p).mode == "RGB" for p in pngs)                     # post.finish reads the 16-bit RGBA raw
++    assert json.loads(r.stdout.strip().splitlines()[-1])["device"] == "CPU"
+diff --git a/virtual-homes/vhomes/blender_scene.py b/virtual-homes/vhomes/blender_scene.py
+index 948b2b6..52d0af0 100644
+--- a/virtual-homes/vhomes/blender_scene.py
++++ b/virtual-homes/vhomes/blender_scene.py
+@@ -522,43 +522,38 @@ def setup_world(house):
+     sun.rotation_euler = (-to_sun).to_track_quat("-Z", "Y").to_euler()
+ 
+ 
++def load_profile():
++    """The RTX PRO 6000 render profile, imported by path from property-model-pipeline (one copy, no duplicate)."""
++    import importlib.util
++    import os
++    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "property-model-pipeline", "scripts",
++                        "blender", "render_rtx6000.py")
++    spec = importlib.util.spec_from_file_location("render_rtx6000", os.path.normpath(path))
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
+ def setup_render(samples=64, device="auto", seed=0):
++    """Render profile for the rig photos: render_rtx6000.py's DATASET tier (these are photogrammetry / training
++    views: the caller's size and samples are kept; OptiX, adaptive sampling, OIDN on the GPU, AgX, 16-bit RGBA raw
++    PNG). device 'gpu' is OptiX only and exits 4 with no OptiX GPU; 'cpu' and 'auto' without a GPU are PREVIEWS
++    (the CPU rehearsal switch). Returns 'OPTIX' or 'CPU' (preview)."""
+     sc = bpy.context.scene
+-    sc.render.engine = "CYCLES"
++    prof = load_profile()
+     sc.cycles.samples = samples
+     sc.cycles.seed = seed
+-    sc.cycles.use_denoising = True
+-    try:
+-        sc.cycles.denoiser = "OPENIMAGEDENOISE"
+-    except Exception:
+-        pass
+     sc.cycles.max_bounces = 6
+-    sc.render.image_settings.file_format = "PNG"
+-    sc.render.image_settings.color_depth = "8"
+-    try:
+-        sc.view_settings.view_transform = "AgX"
+-        sc.view_settings.look = "None"
+-    except Exception:
+-        pass
+-    used = "CPU"
+-    if device in ("auto", "gpu"):
+-        prefs = bpy.context.preferences.addons["cycles"].preferences
+-        for dt in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+-            try:
+-                prefs.compute_device_type = dt
+-                prefs.get_devices()
+-                devs = [d for d in prefs.devices if d.type == dt]
+-                if devs:
+-                    for d in prefs.devices:
+-                        d.use = d.type == dt
+-                    sc.cycles.device = "GPU"
+-                    used = dt
+-                    break
+-            except Exception:
+-                continue
+-    if used == "CPU":
++    sc.view_settings.view_transform = "AgX"
++    prof.apply_profile(bpy, sc, tier="dataset", samples=samples, set_output=False, allow_cpu=device != "gpu")
++    rb = prof.readback(bpy, sc)
++    if device == "cpu" or not rb["gpu_devices_active"]:
+         sc.cycles.device = "CPU"
+-    return used
++        return "CPU"
++    bad = prof.verify(rb, tier="dataset", samples=None)
++    if bad:
++        raise SystemExit("render profile did not read back: " + "; ".join(bad))
++    return "OPTIX"
+ 
+ 
+ def build(house: dict, key: dict, blend_path: str | None = None) -> dict:
+-- 
+2.43.0
+
