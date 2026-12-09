@@ -93,3 +93,14 @@ def test_follow_up_files():
     assert er["N_eave"]["reading"].startswith("outer lip") and er["S_main"]["reading"].startswith("outer lip")
     ef = json.load(open(os.path.join(OFFICE, "edge_fits.json")))
     assert ef["edges"]["N_eave"]["edgeReading2023"]["inwardToDripEdgeM"][0] == 0.11
+
+
+def test_garage_ridge_and_mapping():
+    gr = json.load(open(os.path.join(OFFICE, "garage_ridge.json")))
+    s = gr["southEndAtGableEdge"]["local_m"]
+    assert abs(s[0] - 4.3) < 0.3 and abs(s[1] + 12.3) < 0.3
+    assert 0.4 < gr["gableFractionFromWestCorner"][0] < 0.6
+    assert abs(gr["lidarPlanesEstimate"]["southEnd_local_m"][0] - s[0]) < 0.5
+    pen = json.load(open(os.path.join(OFFICE, "penetrations.json")))
+    m = pen["mappingToOwnerFacts"]["map"]
+    assert any(x["owner"] == "flue" for x in m) and all(0 < x["confidence"] <= 1 for x in m)

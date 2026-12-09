@@ -225,3 +225,23 @@ about ± 0.5 m; the precision lane should cut at least a 0.6 m radius disc round
 The east structure sits 2.8 m below the ridge on the north slope, 2.3 m east of the ridge's mid point; the box (2020) 1.7 m west of it. The
 agreement of every object between epochs to 0.07 to 0.27 m (uncorrected: up to 1.1 m for the chimney) is an independent check of the lean
 correction at roof height.
+
+## 8. Garage ridge line and the chimney / flue mapping (second follow-up)
+
+**Garage ridge** (`garage_ridge.json`, Inferred): fitted on the City 2026 lit/unlit boundary (rms 0.48 px, 62 of 69 profiles), moved to the
+lean-free frame with the 2026 registration and lean, direction corrected for the ridge's fall to the south. South end at the garage south
+gable edge **(4.31, −12.29) m local = EPSG:6514 (254407.58, 296621.85) ± (0.45 E, 0.12 N)**; north end where the line crosses the main ridge line
+**(7.08, −0.58) m = (254411.03, 296633.37) ± (0.46, 0.11)**; direction 13.3° east of south, length 12.03 m (39.5 ft, the north end is where the line meets
+the main ridge line, so this is an upper bound: the garage ridge really joins the main south slope below the main ridge); across-line ± 0.46 m,
+almost all the common lean at a 5.1 m height; the gable fraction from the west corner is 0.51 ± 0.05. The lidar planes (moved by the
+lidar-frame shift) give (4.10, −12.24) and (7.39, −0.65): within 0.2 and 0.3 m, so the two sources agree.
+
+**Chimney, flue and boots against the owner's count** (`penetrations.json`, `mappingToOwnerFacts`; owner facts override, so this is a mapping,
+not a count): chimney 1 = the north cap of the east brick structure (1.74, 3.49), chimney 2 = its south cap (1.58, 2.93), confidence 0.55
+each, ± 0.15 m reading and ± 0.55 m common lean; the two caps are the same size (0.41 x 0.51 m lit tops), so which is the 2 x 2 ft and which
+the 2 x 3 ft is **not** determinable from the air. Alternative (0.40): one stack with two flue caps, which is what the county record says
+(1 stack, 2 openings). Flue = the tall pipe A on the main south slope (−3.68, −0.65), about 1.1 m above the roof by its shadow, confidence
+0.60. Pipe boots: B (−1.87, −1.53) 0.70, C on the garage east plane (5.33, −8.88) 0.80, D a dark 2-px spot (−2.6, −0.9) 0.35. The 2020-only white
+box (−2.30, 4.41) is a roof-mounted unit removed in the re-roof (0.70), absent on every image after it including NAIP 2025-09-20 (0.3 m) and
+Wayback 2024-09, 2025-05 and 2025-10, so it is not one of the owner's present chimneys. **The one on-site check:** look at the top of the east
+brick structure: one crown with two flue liners (one stack) or two crowns with a joint (two chimneys), and measure each cap's two sides.

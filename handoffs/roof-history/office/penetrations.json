@@ -241,6 +241,142 @@
    "sdReadingM": 0.15,
    "sdCommonLeanM": 0.43,
    "valueLabel": "Inferred"
+  },
+  {
+   "name": "pipe boot D candidate (dark 2 px spot, main south slope)",
+   "plane": "S",
+   "epochs": {
+    "city-2023-04-15": {
+     "cropPx": [
+      308.3,
+      383.7
+     ],
+     "leanFreeLocalM": [
+      -2.98,
+      -1.05
+     ],
+     "topHeightAboveGroundM": 5.05
+    }
+   },
+   "meanLocalM": [
+    -2.98,
+    -1.05
+   ],
+   "sdBetweenEpochsM": null,
+   "sdReadingM": 0.2,
+   "sdCommonLeanM": 0.44,
+   "valueLabel": "Inferred"
   }
- ]
+ ],
+ "mappingToOwnerFacts": {
+  "ownerFacts": "2 chimneys (about 2x2 ft and 2x3 ft), 1 flue, 3 pipe boots; county record: 1 fireplace stack, 2 openings",
+  "valueLabel": "Inferred",
+  "confidenceScale": "probability this lane assigns that the object is what is named (not a statistic)",
+  "imageryChecked": "City 2020, 2023, 2026; NAIP 2025-09-20 (0.3 m); Wayback 2024-09-19, 2025-05-27, 2025-10-06: one chimney object on the north slope on every image after the re-roof, nothing at the 2020 box position",
+  "map": [
+   {
+    "owner": "chimney 1",
+    "object": "north cap of the east brick structure",
+    "localM": [
+     1.74,
+     3.49
+    ],
+    "sdM": [
+     0.15,
+     0.55
+    ],
+    "sdNote": "reading, common lean",
+    "confidence": 0.55,
+    "note": "lit top 0.41 x 0.51 m"
+   },
+   {
+    "owner": "chimney 2",
+    "object": "south cap of the east brick structure",
+    "localM": [
+     1.58,
+     2.93
+    ],
+    "sdM": [
+     0.15,
+     0.55
+    ],
+    "confidence": 0.55,
+    "note": "lit top 0.41 x 0.51 m, same size as cap 1; which cap is the 2x2 and which the 2x3 cannot be told from the air (both caps measure alike, the whole structure 0.8 x 1.4 m)"
+   },
+   {
+    "owner": "(alternative reading)",
+    "object": "the structure is ONE stack with two flue caps",
+    "confidence": 0.4,
+    "note": "fits the county record (1 stack, 2 openings); then the owner's second chimney is not a separate object on any image"
+   },
+   {
+    "owner": "flue",
+    "object": "tall pipe A on the main south slope, 1.1 m above the roof (shadow length 1.3 m at 33 deg sun elevation on 2026, long thin shadow on 2020 and 2023)",
+    "localM": [
+     -3.68,
+     -0.65
+    ],
+    "sdM": [
+     0.15,
+     0.45
+    ],
+    "confidence": 0.6,
+    "note": "a metal flue (B-vent) is typically 1 m, a plumbing vent 0.3 to 0.5 m"
+   },
+   {
+    "owner": "pipe boot 1",
+    "object": "pipe B, main south slope",
+    "localM": [
+     -1.87,
+     -1.53
+    ],
+    "sdM": [
+     0.15,
+     0.43
+    ],
+    "confidence": 0.7
+   },
+   {
+    "owner": "pipe boot 2",
+    "object": "pipe C, garage east plane (also found by the alt-sources lane)",
+    "localM": [
+     5.33,
+     -8.88
+    ],
+    "sdM": [
+     0.15,
+     0.43
+    ],
+    "confidence": 0.8
+   },
+   {
+    "owner": "pipe boot 3",
+    "object": "dark 2 px spot D, main south slope (a black boot without a lit cap)",
+    "localM": [
+     -2.98,
+     -1.05
+    ],
+    "sdM": [
+     0.2,
+     0.45
+    ],
+    "confidence": 0.35
+   },
+   {
+    "owner": "none (2020 only)",
+    "object": "white box with a round metal cap, 0.7 x 0.9 m",
+    "localM": [
+     -2.3,
+     4.41
+    ],
+    "sdM": [
+     0.15,
+     0.53
+    ],
+    "confidence": 0.7,
+    "note": "a roof-mounted unit (fan or vent hood) taken off in the 2022 re-roof; absent on every later image through 2025-10-06, so it is not one of the owner's present chimneys. The street photo and listing mesh that show a box chimney with a metal top were made from pre-2022 imagery or the box is a different object"
+   }
+  ],
+  "onSiteCheck": "Look at the top of the east brick structure from the north deck or a ladder: one crown with two flue liners = one stack (the county record); two separate crowns with a joint between = two chimneys; measure each cap's two sides (2x2 vs 2x3 ft settles which is which). Also read tall pipe A: single-wall or double-wall metal = the flue."
+ }
 }

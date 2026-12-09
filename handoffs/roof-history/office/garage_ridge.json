@@ -1,0 +1,65 @@
+{
+ "about": "Garage ridge line from the City 2026 aerial (lit/unlit boundary), lean-free, Inferred. Local frame x east, y north (m) from the state address point; grid = EPSG:6514 (m).",
+ "valueLabel": "Inferred",
+ "epoch": "city-2026",
+ "fitRmsPx": 0.48,
+ "profiles": "62/69",
+ "heightAboveGroundM": 5.12,
+ "pointLocal_m": [
+  5.153,
+  -8.728
+ ],
+ "directionLocal": [
+  -0.23068,
+  -0.97303
+ ],
+ "angleFromEastDeg": -103.34,
+ "offsetSdAcrossM": 0.46,
+ "southEndAtGableEdge": {
+  "local_m": [
+   4.31,
+   -12.29
+  ],
+  "grid6514": [
+   254407.578,
+   296621.848
+  ],
+  "sdEastNorth_m": [
+   0.45,
+   0.12
+  ]
+ },
+ "northEndAtMainRidgeLine": {
+  "local_m": [
+   7.08,
+   -0.58
+  ],
+  "grid6514": [
+   254411.025,
+   296633.372
+  ],
+  "sdEastNorth_m": [
+   0.46,
+   0.11
+  ]
+ },
+ "lengthM": 12.03,
+ "lengthFt": 39.5,
+ "gableFractionFromWestCorner": [
+  0.511,
+  0.049
+ ],
+ "lidarPlanesEstimate": {
+  "southEnd_local_m": [
+   4.1,
+   -12.24
+  ],
+  "northEnd_local_m": [
+   7.39,
+   -0.65
+  ],
+  "note": "intersection of the two garage planes moved by the lidar-frame shift (\u00b10.5 m)",
+  "gableFraction": 0.488
+ },
+ "note": "Sloped line: its height falls toward the south end, so the lean-free direction is corrected by s_h n.a. The north end depends on where the ridge ends (it joins the main south slope below the main ridge), so use the south end and the direction; the north end is where the line crosses the main ridge line, an upper bound on length."
+}
