@@ -200,9 +200,11 @@ def main():
         root = os.path.join(tmp, chain_id)
         md = os.path.join(root, "models", "o1")
         os.makedirs(md)
-        job["samples_note"] = "the chain's render_demo_owner.py forces 128 samples"
-        for k in ("stills", "turntable", "train"):
-            job.setdefault(k, {})["samples"] = 128
+        job["samples_note"] = "the chain's render_demo_owner.py applies the rtx6000/1 beauty tier (1024 samples, 3840x2160)"
+        for k in ("stills", "turntable"):
+            job.setdefault(k, {})["samples"] = 1024
+            job[k]["size"] = [3840, 2160]
+        job.setdefault("train", {})["samples"] = 1024
         json.dump(job, open(os.path.join(md, "render_job.json"), "w"), indent=1)
         json.dump(facets, open(os.path.join(md, "facets.json"), "w"), indent=1)
         json.dump(spec, open(os.path.join(md, "check_spec.json"), "w"), indent=1)

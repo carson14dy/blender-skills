@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# One chained job on one rented GPU box (v2). A wrapper around Blender-Suite's scripts/gpu/gpu_job.sh, render_demo.py and
-# virtual-homes make_house.py (none of them edited; wrappers add the owner's settings):
-#   J1  beauty renders per model: gpu_job.sh (SKIP_SPLAT=1) with RENDER_DEMO=render_demo_owner.py: Cycles, 128 samples, adaptive
-#       threshold 0.1, viewport preview 128 + denoise, GPU ONLY (fails without a GPU), true-displacement shingle roof, manifest of
-#       every setting read back per image, then owner_check.py (the settings check) and the eave/valley detail crops
-#   J2  deterministic check passes per model (check_passes.py: flat emission, 1 sample, no denoiser, UNDISPLACED mesh) and the
-#       displacement silhouette check (<= 1 px)
-#   J3  virtual homes (make_house_owner.py: 128 samples, threshold 0.1, GPU only) + export_colmap.py, time-budgeted
-#   J4  synthetic sensors for the answer-keyed precision tests (Worker P's scripts in the bundle kit/j4), time-budgeted
-# Order: main bundle models (env comes with the first J1) -> J3 -> J4 -> the OFFICE bundle (its own zip, swappable at launch).
+# One chained job on one rented GPU box (v3). A wrapper around Blender-Suite's scripts/gpu/gpu_job.sh, render_demo.py and
+# virtual-homes make_house.py (none of them edited; wrappers apply the owner's rtx6000/1 profile, render_rtx6000.py, unedited):
+#   gpu_smoke  FIRST: Blender 5.3.0 CLI downloaded (sha256 checked) + test_rtx6000/run_tests.py --gpu; any FAIL = FAIL.marker, so no chain is
+#              paid for that is not on OptiX
+#   J1  beauty renders per model, beauty tier (3840x2160, 1024 samples, threshold 0.01, OptiX only, GPU OIDN accurate, AgX MHC, 16-bit RGBA PNG):
+#       stills first; the turntable (240 frames, same quality) only if 240 x still_s x 1.1 fits what is left of J12_BUDGET_S, else
+#       'tt_skipped estimate_min=.. est_credits=..' (98 credits/h); true-displacement shingle roof; owner_check.py asserts render_rtx6000.verify()
+#       on every image; eave/valley detail crops
+#   J2  deterministic check passes per model (check_passes.py: flat emission, 1 sample, no denoiser, UNDISPLACED mesh): measurement checks,
+#       exempt from the profile; displacement silhouette check (<= 1 px)
+#   J4  synthetic sensors (Worker P's script, unmodified): measurement inputs, exempt from the profile
+#   J3  virtual homes, dataset tier (their 1440 px + samples kept, everything else of the profile) + export_colmap.py, time-budgeted
+# Order: gpu_smoke -> env -> main models (J1, J2) -> J4 -> J3 -> the OFFICE bundle if given (its own zip, swappable at launch).
 #
 #   render_chain.sh CHAIN_ID [--dry-run]
 #
@@ -20,8 +23,8 @@
 #   PUT_JSON                                {"checks.zip","media.zip","vh_a.zip".."vh_d.zip","j4.zip","office_checks.zip","office_media.zip"}: presigned PUT URLs
 #   PUT_HEADERS ('|'-separated extra headers)   RL_ROOT (/workspace/rl)   CODE (RL_ROOT/code: Blender-Suite)   DEVICE (gpu|cpu)   DRY_RUN=1
 #   SEEDS (J3 seeds, default 1..24, capped by 3 per vh_ slot)   J3_MAX_S (2700)   J4_BUDGET_S (600)   TOTAL_CAP_S (4500)   J3_PAR (2)
-#   J3_SAMPLES (128)   J3_JPEG (1)   J12_BUDGET_S (1500)   SKIP_J1 / SKIP_J2 / SKIP_J3 / SKIP_J4 = 1   UPLOAD_ONLY=1
-#   OWNER_DISPLACEMENT (1)   OWNER_DICING_PX (1.0)   SKIP_CROPS=1   TT_SIZE   RENDER_ARGS (CPU smoke only)   J2_ARGS   J3_ARGS   OWNER_ALLOW_CPU=1 (rehearsal only)
+#   J3_SAMPLES (64: the virtual homes' own; dataset tier)   J3_JPEG (1)   SKIP_SMOKE=1 (rehearsal)   RTX6000_HEAVY=1 (2048 samples)   TT_REMAIN_CAP (test: seconds)   J12_BUDGET_S (1500)   SKIP_J1 / SKIP_J2 / SKIP_J3 / SKIP_J4 = 1   UPLOAD_ONLY=1
+#   OWNER_DISPLACEMENT (1)   OWNER_DICING_PX (1.0)   SKIP_CROPS=1   RENDER_ARGS (CPU rehearsal only)   J2_ARGS   J3_ARGS   RTX6000_ALLOW_CPU=1 (rehearsal only, never on the box)
 #
 # Polling like gpu_job.sh: logs/<CHAIN_ID>.status gets one line per stage event and a progress line at least every 30 s while the
 # output grows (silence = stall); out/<CHAIN_ID>/DONE.marker or FAIL.marker ends it (stop the box).
@@ -57,18 +60,18 @@ except Exception: d={}
 print(sum(1 for k in d if k.startswith("vh_") and k.endswith(".zip")))' "${PUT_JSON:-/dev/null}" 2>/dev/null || echo 0)"
 if [ "${NSLOT:-0}" -gt 0 ]; then SEEDS="$(echo $SEEDS | tr ' ' '\n' | head -n $((NSLOT * 3)) | tr '\n' ' ')"; fi
 J12_BUDGET_S="${J12_BUDGET_S:-1500}"; J3_MAX_S="${J3_MAX_S:-2700}"; J4_BUDGET_S="${J4_BUDGET_S:-600}"; TOTAL_CAP_S="${TOTAL_CAP_S:-4500}"
-J3_PAR="${J3_PAR:-2}"; J3_SAMPLES="${J3_SAMPLES:-128}"; J3_JPEG="${J3_JPEG:-1}"; OFFICE_ONLY="${OFFICE_ONLY:-0}"
+J3_PAR="${J3_PAR:-2}"; J3_SAMPLES="${J3_SAMPLES:-64}"; J3_JPEG="${J3_JPEG:-1}"; OFFICE_ONLY="${OFFICE_ONLY:-0}"
 T0=$(date +%s); CURRENT=init; LOCKED=0; HB_PID=""
 mkdir -p "$OUT" "$SLOG" "$IN" "$LOGS"
 export PATH="$HOME/.local/bin:$PATH"
 export RENDER_DEMO_ORIG="$RD_ORIG" VH OWNER_DISPLACEMENT="${OWNER_DISPLACEMENT:-1}" OWNER_DICING_PX="${OWNER_DICING_PX:-1.0}"
 
-status() { local line; line="$(date -u +%Y-%m-%dT%H:%M:%SZ) +$(( $(date +%s) - T0 ))s $1 $2"; echo "$line" >> "$STATUS"; echo "$line"; }
+status() { local line; line="$(date -u +%Y-%m-%dT%H:%M:%SZ) +$(( $(date +%s) - T0 ))s $1 $2"; echo "$line" >> "$STATUS"; echo "$line"; case "$1" in progress|job) ;; *) echo "$1" > "$OUT/.stage" 2>/dev/null ;; esac; }
 kv() { printf '%s=%s\n' "$1" "$2"; }
 redact() { local u="$1"; [[ "$u" == *\?* ]] && echo "${u%%\?*}?<signature>" || echo "$u"; }
 plan() { echo "PLAN $1: $2" | tee -a "$OUT/plan.txt"; }
 sig() { find "$OUT" "$RL_ROOT/out" -maxdepth 6 -type f -printf '%s\n' 2>/dev/null | awk '{n++; s+=$1} END {printf "%d files %d KB", n, s/1024}'; }
-heartbeat() { local last=""; while sleep 30; do local s; s="$(sig)"; if [ "$s" != "$last" ]; then status "$CURRENT" "progress $s"; last="$s"; fi; done; }
+heartbeat() { local last=""; while sleep 30; do local s; s="$(sig)"; if [ "$s" != "$last" ]; then status "$(cat "$OUT/.stage" 2>/dev/null || echo "$CURRENT")" "progress $s"; last="$s"; fi; done; }
 stop_hb() { [ -n "$HB_PID" ] && kill "$HB_PID" 2>/dev/null; HB_PID=""; }
 
 fail() {
@@ -185,6 +188,9 @@ if has:
             for f in files:
                 if not f.endswith(".mp4"):
                     p = os.path.join(root, f); z.write(p, os.path.relpath(p, out))
+    for root, _, files in os.walk(os.path.join(out, "smoke")):
+        for f in files:
+            p = os.path.join(root, f); z.write(p, os.path.relpath(p, out))
     for name in ("timings.json", "uploads.tsv", "plan.txt", "chain_summary.json", "box.txt", "pins.json"):
         p = os.path.join(out, name)
         if os.path.isfile(p): z.write(p, name)
@@ -272,8 +278,65 @@ if [ "$DRY" != 1 ] && [ "$PINS_OK" = 0 ]; then fail bundle "Blender-Suite script
 mkdir -p "$OUT/j1" "$OUT/j2" "$OUT/models" "$OUT/vh" "$OUT/j4"
 [ "$DRY" = 1 ] || { heartbeat & HB_PID=$!; }
 
+# ------------------------------------------------------------------------------ gpu_smoke (first paid stage) and env
+APT_PKGS=(libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libglib2.0-0 libx11-6 libxext6 ffmpeg curl ca-certificates xz-utils)
+BL_VER=5.3.0; BL_BASE="https://download.blender.org/release/Blender5.3"; BL_TAR="blender-$BL_VER-linux-x64.tar.xz"
+BL_DIR="$RL_ROOT/blender"; BL="$BL_DIR/blender-$BL_VER-linux-x64/blender"
+export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-$RL_ROOT/uv/python}" UV_CACHE_DIR="${UV_CACHE_DIR:-$RL_ROOT/uv/cache}"
+if [ "$OFFICE_ONLY" != 1 ]; then
+  CURRENT=gpu_smoke; status gpu_smoke "start (Blender $BL_VER CLI + test_rtx6000 --gpu)"
+  if [ "$DRY" = 1 ]; then
+    plan gpu_smoke "apt-get install ${APT_PKGS[*]}; curl $BL_BASE/$BL_TAR + $BL_TAR.sha256 -> sha256 check -> tar -xf into $BL_DIR; $BL --version; BLENDER=$BL python3 $KIT/test_rtx6000/run_tests.py $RL_ROOT/smoke --gpu"
+  elif [ "${SKIP_SMOKE:-0}" = 1 ]; then
+    status gpu_smoke "skipped (SKIP_SMOKE=1: rehearsal only)"
+  else
+    (
+      need_apt=0
+      for lib in libXrender.so.1 libxkbcommon.so.0 libSM.so.6 libEGL.so.1 libXi.so.6; do ldconfig -p 2>/dev/null | grep -q "$lib" || need_apt=1; done
+      command -v xz >/dev/null && command -v ffmpeg >/dev/null || need_apt=1
+      if [ "$need_apt" = 1 ]; then
+        mkdir -p "$RL_ROOT/apt/partial"
+        apt-get -o DPkg::Lock::Timeout=600 -o "Dir::Cache::archives=$RL_ROOT/apt" update -qq && DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 -o "Dir::Cache::archives=$RL_ROOT/apt" install -y -qq "${APT_PKGS[@]}" || { echo "apt-get failed"; exit 11; }
+      fi
+      nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader || { echo "no GPU visible"; exit 12; }
+      mkdir -p "$BL_DIR"
+      if [ ! -x "$BL" ]; then
+        curl -fsSL --retry 3 --connect-timeout 20 --max-time 900 -o "$BL_DIR/$BL_TAR" "$BL_BASE/$BL_TAR" || { echo "Blender download failed"; exit 13; }
+        curl -fsSL --retry 3 --connect-timeout 20 -o "$BL_DIR/$BL_TAR.sha256" "$BL_BASE/blender-$BL_VER.sha256" 2>/dev/null || curl -fsSL --retry 3 --connect-timeout 20 -o "$BL_DIR/$BL_TAR.sha256" "$BL_BASE/$BL_TAR.sha256" || { echo "sha256 file download failed"; exit 14; }
+        want="$(grep "$BL_TAR" "$BL_DIR/$BL_TAR.sha256" | awk '{print $1}' | head -1)"; got="$(sha256sum "$BL_DIR/$BL_TAR" | cut -d' ' -f1)"
+        [ -n "$want" ] && [ "$want" = "$got" ] || { echo "Blender sha256 mismatch: want '$want' got '$got'"; exit 15; }
+        tar -xf "$BL_DIR/$BL_TAR" -C "$BL_DIR" || { echo "tar failed"; exit 16; }
+      fi
+      "$BL" --version | head -3
+      rm -rf "$RL_ROOT/smoke"; mkdir -p "$RL_ROOT/smoke"
+      BLENDER="$BL" python3 "$KIT/test_rtx6000/run_tests.py" "$RL_ROOT/smoke" --gpu
+    ) > "$SLOG/gpu_smoke.log" 2>&1
+    rc=$?
+    mkdir -p "$OUT/smoke"; cp "$SLOG/gpu_smoke.log" "$OUT/smoke/"; find "$RL_ROOT/smoke" -name "*.json" -size -2M -exec cp --parents {} "$OUT/smoke/" \; 2>/dev/null
+    if [ "$rc" -ne 0 ] || grep -q "^FAIL" "$SLOG/gpu_smoke.log"; then fail gpu_smoke "the OptiX smoke test failed (rc $rc): $(grep -E '^FAIL|failed|mismatch|no GPU' "$SLOG/gpu_smoke.log" | head -3 | tr '\n' ' ' | cut -c1-240)"; fi
+    status gpu_smoke "ok: $(grep -c '^PASS' "$SLOG/gpu_smoke.log") checks PASS; $(grep -h 'Blender 5' "$SLOG/gpu_smoke.log" | head -1 | cut -c1-60); $(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
+  fi
+  CURRENT=env; status env start
+  if [ "$DRY" = 1 ]; then
+    plan env "pip install uv; uv venv -p 3.13 $VENV; uv pip install bpy==5.3.0 numpy pillow shapely scipy (reused when it imports); nvidia-smi -> box.txt"
+  elif [ "${SKIP_ENV:-0}" = 1 ]; then
+    status env "skipped (SKIP_ENV=1: rehearsal only)"
+  else
+    (
+      command -v uv >/dev/null || pip install -q uv || { echo "no uv"; exit 21; }
+      if ! "$PY" -c 'import bpy, numpy, PIL, shapely, scipy' 2>/dev/null; then
+        [ -x "$PY" ] || uv venv -q -p 3.13 "$VENV" || { echo "uv venv failed"; exit 22; }
+        uv pip install -q -p "$PY" "bpy==5.3.0" numpy pillow shapely scipy || { echo "pip install bpy failed"; exit 23; }
+      fi
+      "$PY" -c 'import bpy; print("bpy", bpy.app.version_string)'
+      { printf 'gpu=%s\n' "$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"; printf 'cores=%s\n' "$(nproc)"; } > "$OUT/box.txt"
+    ) > "$SLOG/env.log" 2>&1 || fail env "environment setup failed ($(tail -1 "$SLOG/env.log" | cut -c1-120))"
+    status env "ok ($(tail -1 "$SLOG/env.log" | cut -c1-60))"
+  fi
+fi
+
 # ------------------------------------------------------------------------------ models: J1 + J2
-J1_FAILED=""; J2_FAILED=""; SKIPPED=""; J12_S=0
+J1_FAILED=""; J2_FAILED=""; SKIPPED=""; J12_S=0; TT_SKIPPED=""
 process_models() {   # process_models BUNDLE_DIR LABEL
   local BD="$1" LBL="$2" MODELS M MID BEAUTY CHECK MD rc J12_START
   MODELS="$(cfg "$BD" models_order)"
@@ -284,7 +347,7 @@ process_models() {   # process_models BUNDLE_DIR LABEL
     MD="$BD/models/$M"
     if [ "$DRY" != 1 ] && [ $(( $(date +%s) - J12_START )) -ge "$J12_BUDGET_S" ]; then SKIPPED="$SKIPPED $M"; status "j12" "SKIP $M: J1+J2 budget ${J12_BUDGET_S}s used"; continue; fi
     if [ "$BEAUTY" = 1 ] && [ "${SKIP_J1:-0}" != 1 ]; then
-      CURRENT="j1_$M"; status "j1_$M" "start ($LBL; owner settings, GPU only, displaced roof)"
+      CURRENT="j1_$M"; status "j1_$M" "start ($LBL; rtx6000/1 beauty tier, OptiX only, displaced roof)"
       if [ "$DRY" = 1 ]; then
         plan "j1_$M" "zip model_site.blend + render_job.json -> $IN/$MID.zip; RENDER_DEMO=$KIT/render_demo_owner.py RENDER_DEMO_ORIG=$RD_ORIG BUNDLE_URL=file://$IN/$MID.zip SKIP_SPLAT=1 DEVICE=gpu bash $GPU_JOB $MID; owner_check.py; detail_crops.py"
         RENDER_DEMO="$KIT/render_demo_owner.py" BUNDLE_URL="file://$IN/$MID.zip" SKIP_SPLAT=1 DRY_RUN=1 RL_ROOT="$RL_ROOT" bash "$GPU_JOB" "$MID" > "$SLOG/j1_$M.log" 2>&1 || status "j1_$M" "dry gpu_job.sh failed: $(tail -2 "$SLOG/j1_$M.log" | tr '\n' ' ')"
@@ -297,19 +360,48 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:
     for n in ("model_site.blend", "render_job.json"):
         z.write(os.path.join(md, n), f"{mid}/{n}")
 PY
-        RENDER_DEMO="$KIT/render_demo_owner.py" BUNDLE_URL="file://$IN/$MID.zip" SKIP_SPLAT=1 RL_ROOT="$RL_ROOT" DEVICE="$DEVICE" PUT_JSON="" \
-          PUT_STILLS="" PUT_MP4="" PUT_RESULTS="" TT_SIZE="${TT_SIZE:-}" RENDER_ARGS="${RENDER_ARGS:-}" \
-          bash "$GPU_JOB" "$MID" > "$SLOG/j1_$M.log" 2>&1
+        # 1) stills first, straight through render_demo_owner.py into the directory gpu_job.sh will use (render_demo skips frames that exist)
+        RD_OUT="$RL_ROOT/out/$MID/render"; mkdir -p "$RD_OUT" "$OUT/j1/$M"
+        "$PY" "$KIT/render_demo_owner.py" "$MD/model_site.blend" "$RD_OUT" --job "$MD/render_job.json" --device "$DEVICE" --only stills ${RENDER_ARGS:-} > "$SLOG/j1_${M}_stills.log" 2>&1
         rc=$?
-        if [ "$rc" -ne 0 ] || [ ! -f "$RL_ROOT/out/$MID/DONE.marker" ]; then
-          J1_FAILED="$J1_FAILED $M"; status "j1_$M" "FAIL rc=$rc (continuing: $(head -3 "$RL_ROOT/out/$MID/FAIL.marker" 2>/dev/null | tr '\n' ' '))"
-          if grep -q "NO GPU DEVICE\|no GPU device is active" "$RL_ROOT/logs/$MID/"*.log 2>/dev/null; then fail "j1_$M" "no GPU device active: the owner's settings are GPU only"; fi
+        if [ "$rc" = 4 ] || grep -q "NO OPTIX GPU" "$SLOG/j1_${M}_stills.log"; then fail "j1_$M" "no OptiX GPU: the owner's profile is OptiX only"; fi
+        if [ "$rc" -ne 0 ]; then
+          J1_FAILED="$J1_FAILED $M"; status "j1_$M" "FAIL stills rc=$rc (continuing): $(tail -2 "$SLOG/j1_${M}_stills.log" | tr '\n' ' ' | cut -c1-200)"
         else
-          mkdir -p "$OUT/j1/$M"
-          cp -r "$RL_ROOT/out/$MID/media" "$OUT/j1/$M/" 2>/dev/null
-          cp "$RL_ROOT/out/$MID/timings.json" "$RL_ROOT/out/$MID/qa.json" "$RL_ROOT/out/$MID/encode.json" "$OUT/j1/$M/" 2>/dev/null
-          cp "$RL_ROOT/out/$MID/render/timings.json" "$OUT/j1/$M/render_timings.json" 2>/dev/null
-          cp "$RL_ROOT/out/$MID/render/"owner_manifest_*.json "$OUT/j1/$M/" 2>/dev/null
+          # 2) the turntable policy: 240 x seconds-per-still x 1.1 must fit what is left of J12_BUDGET_S; never lower frames or quality
+          read -r STILL_S TT_FRAMES_N <<<"$("$PY" - "$RD_OUT/owner_manifest_stills.json" "$MD/render_job.json" <<'PY'
+import json, sys
+m = json.load(open(sys.argv[1])); secs = [i["seconds"] for i in m["images"] if i.get("seconds")]
+j = json.load(open(sys.argv[2])); n = int((j.get("turntable") or {}).get("frames", 240))
+print(round(sum(secs) / len(secs), 2) if secs else 0, n)
+PY
+)"
+          TT_EST_S="$(awk -v s="$STILL_S" -v n="$TT_FRAMES_N" 'BEGIN{printf "%d", n * s * 1.1}')"
+          REMAIN=$(( J12_BUDGET_S - ($(date +%s) - J12_START) )); [ -n "${TT_REMAIN_CAP:-}" ] && [ "$TT_REMAIN_CAP" -lt "$REMAIN" ] && REMAIN="$TT_REMAIN_CAP"
+          status "j1_$M" "stills done: ${STILL_S} s per still; turntable estimate ${TT_FRAMES_N} x ${STILL_S} x 1.1 = $(( TT_EST_S / 60 )) min against ${REMAIN} s left of the J1+J2 budget"
+          if [ "$TT_EST_S" -le "$REMAIN" ]; then
+            RENDER_DEMO="$KIT/render_demo_owner.py" BUNDLE_URL="file://$IN/$MID.zip" SKIP_SPLAT=1 RL_ROOT="$RL_ROOT" DEVICE="$DEVICE" PUT_JSON="" \
+              PUT_STILLS="" PUT_MP4="" PUT_RESULTS="" TT_SIZE="${TT_SIZE:-}" RENDER_ARGS="${RENDER_ARGS:-}" \
+              bash "$GPU_JOB" "$MID" > "$SLOG/j1_$M.log" 2>&1
+            rc=$?
+            if [ "$rc" -eq 0 ] && [ -f "$RL_ROOT/out/$MID/DONE.marker" ]; then
+              cp -r "$RL_ROOT/out/$MID/media" "$OUT/j1/$M/" 2>/dev/null
+              cp "$RL_ROOT/out/$MID/timings.json" "$RL_ROOT/out/$MID/qa.json" "$RL_ROOT/out/$MID/encode.json" "$OUT/j1/$M/" 2>/dev/null
+              cp "$RL_ROOT/out/$MID/render/timings.json" "$OUT/j1/$M/render_timings.json" 2>/dev/null
+            else
+              J1_FAILED="$J1_FAILED $M(turntable)"; status "j1_$M" "FAIL turntable/encode rc=$rc (continuing): $(head -3 "$RL_ROOT/out/$MID/FAIL.marker" 2>/dev/null | tr '\n' ' ')"
+            fi
+          else
+            TT_EST_MIN="$(awk -v s="$TT_EST_S" 'BEGIN{printf "%.0f", s/60}')"; TT_CREDITS="$(awk -v s="$TT_EST_S" 'BEGIN{printf "%.0f", s/3600*98}')"
+            TT_SKIPPED="$TT_SKIPPED $M"
+            status "j1_$M" "tt_skipped estimate_min=${TT_EST_MIN} est_credits=${TT_CREDITS} (240 frames at the full profile do not fit; frames and quality are not lowered)"
+            printf '{"model": "%s", "still_seconds": %s, "frames": %s, "estimate_min": %s, "est_credits": %s, "credits_per_hour": 98, "remaining_budget_s": %s}\n' \
+              "$M" "$STILL_S" "$TT_FRAMES_N" "$TT_EST_MIN" "$TT_CREDITS" "$REMAIN" > "$OUT/j1/$M/tt_skipped.json"
+            mkdir -p "$OUT/j1/$M/media"
+            for f in hero_street aerial_34 top_down; do [ -f "$RD_OUT/stills/$f.jpg" ] && cp "$RD_OUT/stills/$f.jpg" "$OUT/j1/$M/media/"; [ -f "$RD_OUT/stills/$f.png" ] && cp "$RD_OUT/stills/$f.png" "$OUT/j1/$M/media/${f}_16bit.png"; done
+            cp "$RD_OUT/timings.json" "$OUT/j1/$M/render_timings.json" 2>/dev/null
+          fi
+          cp "$RD_OUT/"owner_manifest_*.json "$OUT/j1/$M/" 2>/dev/null
           cp "$RL_ROOT/out/$MID/box.txt" "$OUT/box.txt" 2>/dev/null
           if "$PY" "$KIT/owner_check.py" "$OUT/j1/$M/"owner_manifest_*.json --out "$OUT/j1/$M/settings_check.json" > "$SLOG/owner_check_$M.log" 2>&1; then
             status "j1_$M" "ok; settings check PASS ($(head -1 "$SLOG/owner_check_$M.log" | cut -c1-120))"
@@ -366,6 +458,46 @@ if [ "$OFFICE_ONLY" != 1 ]; then
   if [ "$DRY" != 1 ] && [ "${SKIP_J2:-0}" != 1 ] && [ -n "$J2_FAILED" ] && [ "$(echo $(cfg "$IN/bundle" models_order) | wc -w)" -eq "$(echo $J2_FAILED | wc -w)" ]; then fail j2 "every check pass failed"; fi
 fi
 
+# ------------------------------------------------------------------------------ J4 synthetic sensors
+J4_OK=""; J4_FAILED=""
+J4_SCRIPT="$KIT/j4/handoffs/precision-6in/j4_synthetic_sensor.py"
+if [ "$OFFICE_ONLY" != 1 ] && [ "${SKIP_J4:-0}" != 1 ]; then
+  CURRENT=j4
+  if [ -f "$J4_SCRIPT" ] || [ "$DRY" = 1 ]; then
+    J4_HOUSES="${J4_HOUSES:-$(cfg "$IN/bundle" j4.houses | grep . || echo 24)}"; J4_CHUNK="${J4_CHUNK:-4}"; J4_PAR="${J4_PAR:-2}"; J4_SAMPLES="${J4_SAMPLES:-128}"
+    J4_DEV="$([ "$DEVICE" = gpu ] && echo GPU || echo CPU)"
+    status j4 "start budget ${J4_BUDGET_S}s houses 0..$((J4_HOUSES - 1)) in chunks of $J4_CHUNK, $J4_PAR at a time, ${J4_SAMPLES} samples, DSM variants mean,max,tin (Worker P's j4_synthetic_sensor.py, unmodified)"
+    if [ "$DRY" = 1 ]; then
+      plan j4 "for first in 0 $J4_CHUNK ..: $PY $J4_SCRIPT --out $OUT/j4 --first F --count $J4_CHUNK --samples $J4_SAMPLES --device $J4_DEV"
+    else
+      J4_START=$(date +%s); set +u; declare -A J4P
+      f=0
+      while [ "$f" -lt "$J4_HOUSES" ] || [ "${#J4P[@]}" -gt 0 ]; do
+        for k in "${!J4P[@]}"; do
+          if ! kill -0 "${J4P[$k]}" 2>/dev/null; then
+            wait "${J4P[$k]}" 2>/dev/null; rc=$?
+            if [ "$rc" = 0 ]; then J4_OK="$J4_OK $k"; status "j4_$k" "ok (4 houses from $k)"; else J4_FAILED="$J4_FAILED $k"; status "j4_$k" "FAIL rc=$rc: $(tail -1 "$SLOG/j4_$k.log" | cut -c1-150)"; fi
+            unset "J4P[$k]"
+          fi
+        done
+        if [ "$f" -lt "$J4_HOUSES" ] && [ "${#J4P[@]}" -lt "$J4_PAR" ] && [ $(( $(date +%s) - J4_START )) -lt "$J4_BUDGET_S" ]; then
+          n=$(( J4_HOUSES - f < J4_CHUNK ? J4_HOUSES - f : J4_CHUNK ))
+          status "j4_$f" "start houses $f..$((f + n - 1))"
+          "$PY" "$J4_SCRIPT" --out "$OUT/j4" --first "$f" --count "$n" --samples "$J4_SAMPLES" --device "$J4_DEV" > "$SLOG/j4_$f.log" 2>&1 & J4P[$f]=$!
+          f=$((f + n)); continue
+        elif [ "$f" -lt "$J4_HOUSES" ] && [ $(( $(date +%s) - J4_START )) -ge "$J4_BUDGET_S" ]; then
+          status j4 "budget ${J4_BUDGET_S}s used: no new chunk after house $((f - 1))"; f="$J4_HOUSES"
+        fi
+        sleep 2
+      done
+      set -u
+    fi
+    status j4 "done chunks ok:${J4_OK:- none} failed:${J4_FAILED:- none}; houses written: $(ls -d "$OUT"/j4/h* 2>/dev/null | wc -l)"
+  else
+    status j4 "SKIPPED: no kit/j4 in the bundle"
+  fi
+fi
+
 # ------------------------------------------------------------------------------ J3 virtual homes
 SEEDS_DONE=""; SEEDS_FAILED=""
 run_seed() {
@@ -382,10 +514,10 @@ J3_BUDGET_S=0
 if [ "$OFFICE_ONLY" != 1 ] && [ "${SKIP_J3:-0}" != 1 ]; then
   CURRENT=j3
   # what is left of the whole-job cap after the reserved J4, office and results time
-  J4_RES=$J4_BUDGET_S; [ "${SKIP_J4:-0}" = 1 ] && J4_RES=0
-  RESERVE=$(( 300 + J4_RES + 900 ))
+  OFF_RES=0; [ -n "${OFFICE_BUNDLE_URL:-}" ] && OFF_RES=900          # the office stage is reserved only when a bundle is given (v3: pending)
+  RESERVE=$(( 300 + OFF_RES ))                                       # J4 already ran (it comes before J3): only the results time is left
   J3_BUDGET_S=$(( TOTAL_CAP_S - ($(date +%s) - T0) - RESERVE )); [ "$J3_BUDGET_S" -gt "$J3_MAX_S" ] && J3_BUDGET_S="$J3_MAX_S"; [ "$J3_BUDGET_S" -lt 120 ] && J3_BUDGET_S=120
-  status j3 "start budget ${J3_BUDGET_S}s (cap ${TOTAL_CAP_S}s - used - reserve ${RESERVE}s) seeds ${SEEDS} samples ${J3_SAMPLES} threshold 0.1 par ${J3_PAR}"
+  status j3 "start budget ${J3_BUDGET_S}s (cap ${TOTAL_CAP_S}s - used - reserve ${RESERVE}s) seeds ${SEEDS} samples ${J3_SAMPLES} (dataset tier: their own), profile threshold 0.01, par ${J3_PAR}"
   J3_START=$(date +%s); EST=0; SEEDLIST=($SEEDS)
   if [ "$DRY" = 1 ]; then
     for n in "${SEEDLIST[@]:0:3}"; do plan "j3_seed_$n" "$PY $KIT/make_house_owner.py --seed $n --out $OUT/vh --long-side 1440 --samples $J3_SAMPLES --device $DEVICE && $PY $VH/scripts/export_colmap.py $OUT/vh/house_$(printf '%03d' "$n")"; done
@@ -434,46 +566,6 @@ if [ "$OFFICE_ONLY" != 1 ] && [ "${SKIP_J3:-0}" != 1 ]; then
   status j3 "done seeds ok:${SEEDS_DONE:- none} failed:${SEEDS_FAILED:- none} in $(( $(date +%s) - J3_START ))s"
 fi
 
-# ------------------------------------------------------------------------------ J4 synthetic sensors
-J4_OK=""; J4_FAILED=""
-J4_SCRIPT="$KIT/j4/handoffs/precision-6in/j4_synthetic_sensor.py"
-if [ "$OFFICE_ONLY" != 1 ] && [ "${SKIP_J4:-0}" != 1 ]; then
-  CURRENT=j4
-  if [ -f "$J4_SCRIPT" ] || [ "$DRY" = 1 ]; then
-    J4_HOUSES="${J4_HOUSES:-$(cfg "$IN/bundle" j4.houses | grep . || echo 24)}"; J4_CHUNK="${J4_CHUNK:-4}"; J4_PAR="${J4_PAR:-2}"; J4_SAMPLES="${J4_SAMPLES:-128}"
-    J4_DEV="$([ "$DEVICE" = gpu ] && echo GPU || echo CPU)"
-    status j4 "start budget ${J4_BUDGET_S}s houses 0..$((J4_HOUSES - 1)) in chunks of $J4_CHUNK, $J4_PAR at a time, ${J4_SAMPLES} samples, DSM variants mean,max,tin (Worker P's j4_synthetic_sensor.py, unmodified)"
-    if [ "$DRY" = 1 ]; then
-      plan j4 "for first in 0 $J4_CHUNK ..: $PY $J4_SCRIPT --out $OUT/j4 --first F --count $J4_CHUNK --samples $J4_SAMPLES --device $J4_DEV"
-    else
-      J4_START=$(date +%s); set +u; declare -A J4P
-      f=0
-      while [ "$f" -lt "$J4_HOUSES" ] || [ "${#J4P[@]}" -gt 0 ]; do
-        for k in "${!J4P[@]}"; do
-          if ! kill -0 "${J4P[$k]}" 2>/dev/null; then
-            wait "${J4P[$k]}" 2>/dev/null; rc=$?
-            if [ "$rc" = 0 ]; then J4_OK="$J4_OK $k"; status "j4_$k" "ok (4 houses from $k)"; else J4_FAILED="$J4_FAILED $k"; status "j4_$k" "FAIL rc=$rc: $(tail -1 "$SLOG/j4_$k.log" | cut -c1-150)"; fi
-            unset "J4P[$k]"
-          fi
-        done
-        if [ "$f" -lt "$J4_HOUSES" ] && [ "${#J4P[@]}" -lt "$J4_PAR" ] && [ $(( $(date +%s) - J4_START )) -lt "$J4_BUDGET_S" ]; then
-          n=$(( J4_HOUSES - f < J4_CHUNK ? J4_HOUSES - f : J4_CHUNK ))
-          status "j4_$f" "start houses $f..$((f + n - 1))"
-          "$PY" "$J4_SCRIPT" --out "$OUT/j4" --first "$f" --count "$n" --samples "$J4_SAMPLES" --device "$J4_DEV" > "$SLOG/j4_$f.log" 2>&1 & J4P[$f]=$!
-          f=$((f + n)); continue
-        elif [ "$f" -lt "$J4_HOUSES" ] && [ $(( $(date +%s) - J4_START )) -ge "$J4_BUDGET_S" ]; then
-          status j4 "budget ${J4_BUDGET_S}s used: no new chunk after house $((f - 1))"; f="$J4_HOUSES"
-        fi
-        sleep 2
-      done
-      set -u
-    fi
-    status j4 "done chunks ok:${J4_OK:- none} failed:${J4_FAILED:- none}; houses written: $(ls -d "$OUT"/j4/h* 2>/dev/null | wc -l)"
-  else
-    status j4 "SKIPPED: no kit/j4 in the bundle"
-  fi
-fi
-
 # ------------------------------------------------------------------------------ office bundle (last, swappable)
 OFFICE_STATE="pending (no OFFICE_BUNDLE_URL)"
 if [ -n "${OFFICE_BUNDLE_URL:-}" ]; then
@@ -489,7 +581,7 @@ CURRENT=results; status results start
 {
   kv chain "$ID"; kv j1_failed "${J1_FAILED:-none}"; kv j2_failed "${J2_FAILED:-none}"; kv skipped "${SKIPPED:-none}"
   kv seeds_ok "${SEEDS_DONE:-none}"; kv seeds_failed "${SEEDS_FAILED:-none}"; kv j3_budget_s "$J3_BUDGET_S"; kv j4_ok "${J4_OK:-none}"; kv j4_failed "${J4_FAILED:-none}"
-  kv office "$OFFICE_STATE"; kv j12_s "$J12_S"; kv total_s "$(( $(date +%s) - T0 ))"
+  kv tt_skipped "${TT_SKIPPED:-none}"; kv office "$OFFICE_STATE"; kv j12_s "$J12_S"; kv total_s "$(( $(date +%s) - T0 ))"
 } > "$OUT/chain_summary.txt"
 python3 -I - "$OUT" <<'PY'
 import json, os, sys
@@ -510,7 +602,7 @@ stop_hb
 failed_up="$(awk -F'\t' '$2=="failed"{print $1}' "$OUT/uploads.tsv" 2>/dev/null | paste -sd, -)"
 {
   kv status done; kv id "$ID"; kv j1_failed "${J1_FAILED:-none}"; kv j2_failed "${J2_FAILED:-none}"; kv skipped "${SKIPPED:-none}"
-  kv seeds_ok "${SEEDS_DONE:-none}"; kv seeds_failed "${SEEDS_FAILED:-none}"; kv j4_ok "${J4_OK:-none}"; kv j4_failed "${J4_FAILED:-none}"; kv office "$OFFICE_STATE"
+  kv seeds_ok "${SEEDS_DONE:-none}"; kv seeds_failed "${SEEDS_FAILED:-none}"; kv j4_ok "${J4_OK:-none}"; kv j4_failed "${J4_FAILED:-none}"; kv tt_skipped "${TT_SKIPPED:-none}"; kv office "$OFFICE_STATE"
   kv uploads_failed "${failed_up:-none}"; kv uploads "$(awk -F'\t' '{print $1":"$2}' "$OUT/uploads.tsv" | paste -sd, -)"
   kv total_s "$(( $(date +%s) - T0 ))"; kv time "$(date -u +%FT%TZ)"; kv dry_run "$DRY"
 } > "$OUT/DONE.marker.part"

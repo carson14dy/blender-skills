@@ -29,7 +29,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = ("check_passes.py", "rg_common.py", "owner_look.py", "render_demo_owner.py", "make_house_owner.py", "owner_check.py", "detail_crops.py",
-       "displacement_check.py")
+       "displacement_check.py", "render_rtx6000.py")
 PIN_FILES = ("property-model-pipeline/scripts/gpu/gpu_job.sh", "property-model-pipeline/scripts/blender/render_demo.py",
              "property-model-pipeline/propmodel/rigs_demo.py", "property-model-pipeline/scripts/blender/measure_mesh.py",
              "virtual-homes/scripts/make_house.py", "virtual-homes/scripts/export_colmap.py", "virtual-homes/vhomes/blender_scene.py")
@@ -83,6 +83,7 @@ def main():
         os.makedirs(os.path.join(root, "kit"))
         for k in KIT:
             shutil.copy2(os.path.join(HERE, k), os.path.join(root, "kit", k))
+        shutil.copytree(os.path.join(HERE, "test_rtx6000"), os.path.join(root, "kit", "test_rtx6000"), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         if a.j4_dir:
             shutil.copytree(a.j4_dir, os.path.join(root, "kit", "j4"), ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git"))
         suite = os.path.abspath(a.blender_suite)
@@ -104,7 +105,8 @@ def main():
             house = [[min(bbw[0][i], bbr[0][i]) for i in range(3)], [max(bbw[1][i], bbr[1][i]) for i in range(3)]]
             job = {"schema": "render_job/1", "id": ids[m], "front_az": faz, "front_az_source": "house record (front side)",
                    "bbox": {"walls": bbw, "roof": bbr, "house": house}, "ground_z": fac["ground_z"],
-                   **{k: {**dict(v), "samples": 128} if k in ("stills", "turntable", "train") else dict(v) for k, v in RD.DEFAULTS.items()},
+                   **{k: {**dict(v), "samples": 1024, "size": [3840, 2160]} if k in ("stills", "turntable") else ({**dict(v), "samples": 1024} if k == "train" else dict(v))
+                   for k, v in RD.DEFAULTS.items()},
                    "note": "Rendered from the measured model. Cameras are derived from the bbox and front_az by "
                            "scripts/blender/render_demo.py; the blend is the source of truth for geometry. Constant neutral sun."}
             json.dump(job, open(os.path.join(md, "render_job.json"), "w"), indent=1)

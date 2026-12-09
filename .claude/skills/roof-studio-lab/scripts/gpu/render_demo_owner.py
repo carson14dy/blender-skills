@@ -5,13 +5,13 @@ true-displacement shingle roof. gpu_job.sh calls it through its RENDER_DEMO vari
     RENDER_DEMO_ORIG=<Blender-Suite>/property-model-pipeline/scripts/blender/render_demo.py python3 render_demo_owner.py BLEND OUTDIR --job JOB ...
 
 What is added (nothing in render_demo.py is edited; its functions are wrapped):
-  * every set renders at 128 samples (the job's own samples are overridden), adaptive threshold 0.1, viewport preview 128 + preview denoise;
-  * GPU ONLY (owner_look.apply_owner_settings): the stage fails (exit 4) when no GPU device is active; CPU devices use=False;
+  * the owner's rtx6000/1 profile (render_rtx6000.py, unedited), beauty tier: every set at 3840x2160 and 1024 samples, adaptive threshold 0.01,
+    OIDN on the GPU, AgX Medium High Contrast, 16-bit RGBA PNG, viewport preview 128 + denoise. It is applied in setup_device, i.e. AFTER
+    render_demo's setup_look, which would otherwise leave 8-bit RGB PNG;
+  * OptiX only: the stage fails (exit 4) when there is no OptiX GPU; every CPU device use=False;
   * the roof is replaced, in memory and for the render only, by the displaced shingle copy (OWNER_DISPLACEMENT=0 turns it off);
-  * OUTDIR/owner_manifest.json: the settings read back at render time for EVERY image (samples, threshold, preview, device list,
-    CPU devices active, denoise, dicing, time, GPU memory peak in MB from nvidia-smi), the displacement info and the sha256 of
-    render_demo.py. owner_check.py asserts the manifest.
-Final-render denoising is not on the owner's list: it stays as render_demo.py sets it (on; the manifest names the denoiser).
+  * OUTDIR/owner_manifest_<set>.json: the full profile readback for EVERY image (render_rtx6000.readback + time + GPU memory peak in MB from
+    nvidia-smi), the displacement info and the sha256 of render_demo.py. owner_check.py asserts render_rtx6000.verify() on each image.
 """
 import atexit
 import hashlib
@@ -30,14 +30,14 @@ sys.path.insert(0, os.path.dirname(ORIG))
 import render_demo as RDM  # noqa: E402  (Blender-Suite's, unmodified)
 import owner_look as OL  # noqa: E402
 
-MANIFEST = {"schema": "owner_manifest/1", "render_demo_sha256": hashlib.sha256(open(ORIG, "rb").read()).hexdigest(),
+MANIFEST = {"schema": "owner_manifest/2", "profile": OL.RR.PROFILE_ID, "render_demo_sha256": hashlib.sha256(open(ORIG, "rb").read()).hexdigest(),
             "required": OL.OWNER, "displacement": None, "images": [], "argv": sys.argv[1:], "note": {
-                "final_denoise": "kept as render_demo.py sets it", "check_passes": "J2 flat-colour passes are measurement checks, not beauty renders: the owner list does not apply"}}
+                "profile": "render_rtx6000.py rtx6000/1, beauty tier, unedited", "check_passes": "J2 flat-colour passes and the J4 synthetic sensor are measurement checks, not beauty renders: the profile does not apply"}}
 OUT = {"dir": None, "name": "owner_manifest.json"}
 
 
 def write_manifest():
-    if OUT["dir"]:
+    if OUT["dir"] and (MANIFEST["images"] or not os.path.exists(os.path.join(OUT["dir"], OUT["name"]))):   # a resumed run that skipped every frame keeps the earlier manifest
         tmp = os.path.join(OUT["dir"], OUT["name"] + ".tmp")
         with open(tmp, "w") as f:
             json.dump(MANIFEST, f, indent=1, default=float)
@@ -51,8 +51,13 @@ _apply_overrides = RDM.apply_overrides
 
 def apply_overrides(job, a):
     job = _apply_overrides(job, a)
-    for k in ("stills", "turntable", "train"):
-        job.setdefault(k, {})["samples"] = OL.OWNER["samples"]
+    # rtx6000/1 beauty tier: stills, turntable (and the crops) at 3840x2160 and 1024 samples (2048 with RTX6000_HEAVY=1); an explicit
+    # --samples (a rehearsal) is kept
+    n = a.samples or (2048 if os.environ.get("RTX6000_HEAVY") == "1" else OL.OWNER["samples_min"])
+    for k in ("stills", "turntable"):
+        job.setdefault(k, {})["samples"] = n
+        job[k]["size"] = list(OL.OWNER["resolution"])
+    job.setdefault("train", {})["samples"] = n
     return job
 
 
@@ -71,11 +76,11 @@ def open_scene(bpy, blend):
 
 
 def setup_device(bpy, sc, device):
-    if device != "gpu" and os.environ.get("OWNER_ALLOW_CPU") != "1":
-        raise SystemExit("render_demo_owner: the owner's settings are GPU only (--device gpu)")
-    kind = OL.apply_owner_settings(bpy, sc)
+    if device != "gpu" and os.environ.get("RTX6000_ALLOW_CPU") != "1":
+        raise SystemExit("render_demo_owner: the owner's profile is OptiX GPU only (--device gpu)")
+    kind = OL.apply_owner_settings(bpy, sc)        # AFTER setup_look (PNG 8-bit RGB / its AgX look): the profile has the last word
     names = sorted({d.name for d in bpy.context.preferences.addons["cycles"].preferences.devices if d.type == kind}) if kind else ["CPU (rehearsal)"]
-    return f"GPU {kind}: " + ", ".join(names) if kind else "CPU (OWNER_ALLOW_CPU rehearsal)"
+    return f"GPU {kind}: " + ", ".join(names) if kind else "CPU (RTX6000_ALLOW_CPU rehearsal)"
 
 
 _render_sets = RDM.render_sets
@@ -95,9 +100,7 @@ def render_sets(bpy, sc, plan, paths, a, out, timings, device_desc):
     def post(scene, *_):
         rb = OL.readback(bpy, scene)
         MANIFEST["images"].append({"image": os.path.basename(scene.render.filepath).replace(".part.png", ".png"), "seconds": round(time.time() - state["t"], 2),
-                                   "gpu_memory_peak_mb": vram.peak(), "size": rb["resolution"], **{k: rb[k] for k in (
-                                       "engine", "samples", "use_adaptive_sampling", "adaptive_threshold", "preview_samples", "use_preview_denoising", "device",
-                                       "compute_device_type", "cpu_devices_active", "gpu_devices_active", "final_denoise", "dicing_rate", "view_transform")}})
+                                   "gpu_memory_peak_mb": vram.peak(), "tier": "beauty", **rb})
         if len(MANIFEST["images"]) % 10 == 0:
             write_manifest()
     bpy.app.handlers.render_pre.append(pre)

@@ -1,46 +1,48 @@
-# GPU job v2: render + check the measured models, owner settings, one chained job, one box
+# GPU job v3: render + check the measured models with the owner's RTX PRO 6000 profile, one chained job, one box
 
 Rules that do not bend are in Blender-Suite `CLAUDE.md` ("Rented GPUs and paid services"): 98 credits/h approved,
 `max_credits_per_hour: 98`, `auto_pause_minutes: 10`, poll every <= 50 s, stop the box first on DONE / FAIL / stall / over time.
-The box clones only the public Blender-Suite repo (anonymous https, no token, as in the two earlier jobs); every script of ours
-rides in the bundle. The runner checks the sha256 of the Blender-Suite scripts it runs unmodified (commit `ac02c0b`) and fails
-at once if they differ.
+The box clones only the public Blender-Suite repo (anonymous https, no token); every script of ours rides in the bundle. The runner checks the
+sha256 of the Blender-Suite scripts it runs unmodified (commit `ac02c0b`) and fails at once if they differ.
+**New in v3:** the owner's profile `rtx6000/1` (`render_rtx6000.py`, shipped unedited in the kit) replaces the 128-sample list, and the first paid
+stage is `gpu_smoke` (Blender 5.3.0 CLI + `test_rtx6000/run_tests.py --gpu`): any FAIL = FAIL.marker, nothing else runs.
 
 | What | Id / file | sha256 |
 |---|---|---|
-| runner | `bundles/render_chain.sh` | `cda554d0a53daf02db30fe122fe319fc284d92d204b3df712123fc5f863368da` |
-| main bundle (kit, Sioux Falls, 2 studio-model check variants, J4 scripts) | `bundles/rj-ca1da6.zip` | `75ae0a334e9ef6e3b73ac20e2b22524dfc9b017615b2df672a21fae96fd822cf` |
-| office bundle (**INTERIM**: measure lane `rj-3d1c6f` @ 8721c33, wrapped with the J2 inputs) | `bundles/rj-59f2ad.zip` | `ada7d19a01af783391ef6665282c0c109d494b16ea63344c31886842ec582863` |
+| runner | `bundles/render_chain.sh` | `@@SHA_CHAIN@@` |
+| main bundle (kit incl. profile + smoke tests, Sioux Falls, 2 studio-model check variants, J4 scripts) | `bundles/@@CHAIN@@.zip` | `@@SHA_BUNDLE@@` |
+| office | pending: not in this chain (`OFFICE_ONLY=1` later, see below; the interim office zip of v2 is not used) | |
 
-Raw URLs: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/<file>`. The office bundle is its own zip so it can be swapped at launch (or run afterwards, see "Office later");
-for the final office model send me its bundle id and I rebuild the office zip in about 10 minutes (`prep_office_bundle.py`).
+Raw URLs: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/<file>`. The office is not in this chain: when the final office roof (and body) exist I rebuild a wrapped office zip with a new id (`prep_office_bundle.py`, about 10 minutes) and it runs later on the same box ("Office later").
 
 ## What runs, in this order
 
-| Stage | What | Box minutes (estimate, not measured on GPU) |
+| Stage | What | Box minutes (estimate; the 4K/1024 per-still time is the unknown, see below) |
 |---|---|---|
 | bundle + pins | download, sha256, SHA256SUMS, Blender-Suite script pins | 0.5 |
-| J1 Sioux Falls beauty | `gpu_job.sh` (SKIP_SPLAT=1) with `RENDER_DEMO=render_demo_owner.py`: stills 3840x2160 + 240-frame 1080p turntable, **owner settings**, **true-displacement shingle roof**; env stage (apt, uv, bpy 5.3) runs here first | env 1-1.5; stills 3 x 10-20 s; turntable 4-8; encode 0.2 = 6-10 |
-| close-ups | eave and valley crops 1600x900 (`detail_crops.py`, same settings) | 0.5 |
-| J2 check passes: Sioux Falls, 2 studio-model variants | `check_passes.py`, undisplaced, flat colours, no denoiser; displacement silhouette check for the beauty model | 3 x ~1 + 1 = 4 |
-| J3 virtual homes | `make_house_owner.py` (128 samples, threshold 0.1, GPU only, 1440 px, all rigs) + `export_colmap.py`; budget = what is left of the 75 min after the reserved J4, office and results time (about 30-38 min), 2 seeds side by side; no new seed when the next would not fit | ~30-38 (about 6-10 seeds; see below) |
-| J4 synthetic sensors | Worker P's `j4_synthetic_sensor.py` (unmodified, sha256 recorded): 24 houses, 2048 px Cycles 128 samples, DSM mean/max/TIN, in chunks of 4, 2 at a time, budget 10 min | 5-8 |
-| office bundle, last | J1 beauty (same settings, displaced roof) + crops + J2 + displacement check | 9-14 |
+| `gpu_smoke` | apt libs, Blender 5.3.0 tarball (sha256 from download.blender.org's `blender-5.3.0.sha256`), `blender --version`, `run_tests.py --gpu` (T1-T8 style on the real card: OptiX, no CPU device, 4K 16-bit RGBA still, GPU memory peak) | 3-5 |
+| `env` | uv venv + `bpy==5.3.0` (cached in /workspace) | 1-1.5 |
+| J1 Sioux Falls beauty, **beauty tier** | stills 3840x2160, 1024 samples, threshold 0.01 (2048 with `RTX6000_HEAVY=1`), OIDN accurate on the GPU, AgX MHC, 16-bit RGBA PNG, displaced shingle roof; then the **turntable policy** | stills 3 x still_s; crops 2 x still_s |
+| turntable policy | after the stills: estimate = 240 x still_s x 1.1; rendered at the full profile only if it fits what is left of `J12_BUDGET_S` (25 min), else `tt_skipped estimate_min=.. est_credits=..` in the status, DONE.marker and `j1/m1/tt_skipped.json`. Frames and quality are never lowered | 0 (skipped) unless still_s < ~5 s |
+| J2 check passes: Sioux Falls + 2 studio-model variants | `check_passes.py`, undisplaced, flat colours, 1 sample, no denoiser (**exempt from the profile**); displacement silhouette check | 4 |
+| J4 synthetic sensors | Worker P's script, unmodified (**exempt**): 24 houses, 2048 px, 128 samples, DSM mean/max/TIN | 5-8 |
+| J3 virtual homes, **dataset tier** | `make_house_owner.py`: their 1440 px and `--samples` (64) kept, everything else of the profile (threshold 0.01, OptiX only, GPU OIDN accurate, GPU compositor, AgX MHC, 16-bit RGBA); budget what is left of the 75 min (about 45 min, capped `J3_MAX_S=2700`) | up to 45 (cap) |
 | results | zips + PUT | 3-5 |
-| whole job | cap 75 min: `TOTAL_CAP_S=4500` | ~65-75 |
 
-J3 seeds: the 45-min budget at 64 samples would be 8-12 seeds; at the owner's 128 samples with threshold 0.1 and the time that J1, J4
-and the office stage need, expect **6-10 seeds**. If you want 12 or more, add `J3_MAX_S=2700 TOTAL_CAP_S=5400` (90 min total) or split
-the work across two execs in the same rental (first exec `SKIP_J3=1 SKIP_J4=1`, second `OFFICE_ONLY=0 SKIP_J1=1 SKIP_J2=1` with its own id).
-J3 samples: `J3_SAMPLES` default 128 (owner list); say if you prefer 64 to get more seeds.
+**Estimate for the main bundle:** fixed part about 3-5 (smoke) + 1.5 (env) + J1 6-12 (3 stills + 2 crops at 4K/1024, if one frame takes 30-90 s; turntable skipped) + 4 (J2) +
+5-8 (J4) = **20-31 min**, J3 gets the rest up to 45 min, results 3-5: **whole job 70-80 min, hard cap 75** (`TOTAL_CAP_S=4500` shrinks the J3 budget so the cap holds).
+At 98 credits/h that is **about 115-125 credits** (about 20-30 credits without J3). A 240-frame 4K/1024 turntable at 60 s per frame would be 4.4 h = about 430 credits: that is
+why it is skipped by policy. If the real still time is under ~5 s the turntable runs and is paid for within the budget.
 
-### Owner's mandatory render settings (J1, the turntable, the crops, J3)
-Cycles; render samples 128; adaptive sampling on, noise threshold 0.1; viewport preview 128 samples with preview denoising; **GPU only**
-(OptiX, CUDA fallback; CPU devices `use=False`; the device list is printed; the stage FAILS with no GPU device, never falls back).
-Every value is read back from the scene at render time and written per image to `owner_manifest_*.json` (with the GPU memory peak per image,
-the dicing, the time); `owner_check.py` asserts them and its result is in the status line (`settings check PASS`). Final-render denoising is not on the
-owner's list and stays as `render_demo.py` sets it (on, the manifest names the denoiser). **J2 check passes are measurement checks**
-(flat emission, 1 sample, no denoiser, exact colours): the owner list does not apply to them, and they always run on the UNDISPLACED mesh.
+### The owner's profile (render_rtx6000.py "rtx6000/1", unedited)
+Beauty tier (J1 stills, detail crops, turntable): Cycles on OptiX only (every OptiX device use=True, every CPU device use=False), persistent data on, auto tile off, 3840x2160 at 100 %,
+adaptive sampling on with threshold 0.01, 1024 samples (2048 when heavy), OIDN RGB_ALBEDO_NORMAL on the GPU with ACCURATE prefilter, GPU compositor, AgX with look
+'AgX - Medium High Contrast', PNG 16-bit RGBA, viewport preview 128 + denoise. `render_demo_owner.py` applies it in `setup_device`, i.e. after `render_demo.py`'s `setup_look`
+(which sets 8-bit RGB PNG), and sets the job's stills/turntable to 3840x2160 / 1024. The 16-bit RGBA PNGs go through `render_demo`'s JPEG, luminance and
+the ffmpeg encode without trouble (rehearsed here). Dataset tier (J3): see the table. Every image's settings are read back at render time into `owner_manifest_*.json`
+(with seconds and GPU memory peak) and `owner_check.py` asserts `render_rtx6000.verify()` on each; its FAIL text names the profile (`rtx6000/1 profile violated`).
+Exit 4 = no OptiX GPU (`RTX6000_ALLOW_CPU=1` is rehearsal only and is never set on the box). **Exempt on purpose:** J2 check passes (flat emission ids, 1 sample, no denoiser,
+exact colours, undisplaced mesh) and the J4 synthetic sensor (measurement checks and test inputs, not beauty renders); the manifests say so.
 
 ### Roof displacement (J1 only)
 `displacement_method = DISPLACEMENT` (true, not bump, not both), driven by a Displacement node from a procedural shingle height map at real scale:
@@ -65,43 +67,42 @@ ridge and hip cap shingles, drip-edge geometry, closed-cut valley detail, pipe b
 Seeds are capped at 3 per `vh_*` slot present in put.json. A missing slot = that zip is not uploaded (it stays under `/workspace/rl/out/<id>/results/`).
 
 ## 1. Before renting (no credits)
-`media_upload {files: [checks.zip, media.zip, office_checks.zip, office_media.zip, j4.zip, vh_a.zip, vh_b.zip, vh_c.zip, vh_d.zip]}` (URLs last 24 h); the box does the PUTs.
+`media_upload {files: [checks.zip, media.zip, j4.zip, vh_a.zip, vh_b.zip, vh_c.zip, vh_d.zip]}` (plus `office_checks.zip`, `office_media.zip` only if the office is run later) (URLs last 24 h); the box does the PUTs.
 `media_confirm` after the box has stopped.
 
 ## 2. Rent, then start at once (`gpu_rental_exec`, `timeout_s: 60`)
 ```bash
 mkdir -p /workspace/rl/logs /workspace/rl/in && cd /workspace/rl &&
 cat > put.json <<'EOF'
-{"checks.zip": "<url>", "media.zip": "<url>", "office_checks.zip": "<url>", "office_media.zip": "<url>", "j4.zip": "<url>", "vh_a.zip": "<url>", "vh_b.zip": "<url>", "vh_c.zip": "<url>", "vh_d.zip": "<url>"}
+{"checks.zip": "<url>", "media.zip": "<url>", "j4.zip": "<url>", "vh_a.zip": "<url>", "vh_b.zip": "<url>", "vh_c.zip": "<url>", "vh_d.zip": "<url>"}
 EOF
 if [ -d code/.git ]; then git -C code fetch -q --depth 1 origin main && git -C code reset -q --hard FETCH_HEAD;
 else git clone -q --depth 1 https://github.com/carson14dy/Blender-Suite code; fi && git -C code log --oneline -1 &&
-curl -fsSL -o render_chain.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain.sh' && echo 'cda554d0a53daf02db30fe122fe319fc284d92d204b3df712123fc5f863368da  render_chain.sh' | sha256sum -c - &&
-BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-ca1da6.zip' BUNDLE_SHA256=75ae0a334e9ef6e3b73ac20e2b22524dfc9b017615b2df672a21fae96fd822cf \
-OFFICE_BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-59f2ad.zip' OFFICE_BUNDLE_SHA256=ada7d19a01af783391ef6665282c0c109d494b16ea63344c31886842ec582863 PUT_JSON=/workspace/rl/put.json \
-  nohup bash render_chain.sh rj-ca1da6 > logs/rj-ca1da6.log 2>&1 < /dev/null &
-sleep 8; tail -5 /workspace/rl/logs/rj-ca1da6.status
+curl -fsSL -o render_chain.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain.sh' && echo 'c13ddd6733f1575f8f29aa252171f1cbcd50374e689721402d02c3b1cf6be453  render_chain.sh' | sha256sum -c - &&
+BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-e72a46.zip' BUNDLE_SHA256=5d566d340fb2082332fbfb00eccbeb2476e3d4f60a54e5eedc64f7fa541a4ef6 PUT_JSON=/workspace/rl/put.json \
+  nohup bash render_chain.sh rj-e72a46 > logs/rj-e72a46.log 2>&1 < /dev/null &
+sleep 8; tail -5 /workspace/rl/logs/rj-e72a46.status
 ```
-For the final office bundle replace the two `OFFICE_BUNDLE_*` values. Optional env before `nohup`: `SKIP_J3=1`, `SKIP_J4=1`, `J3_SAMPLES=64`,
-`J3_MAX_S`, `TOTAL_CAP_S`, `J4_BUDGET_S`, `OWNER_DISPLACEMENT=0` (off), `TT_SIZE=1280x720`. The job refuses a second copy of itself for the same id.
+Optional env before `nohup`: `SKIP_J3=1`, `SKIP_J4=1`, `J3_SAMPLES`,
+`J3_MAX_S`, `TOTAL_CAP_S`, `J4_BUDGET_S`, `RTX6000_HEAVY=1` (2048 samples), `OWNER_DISPLACEMENT=0` (off). Never set `RTX6000_ALLOW_CPU`, `SKIP_SMOKE` or `SKIP_ENV` on the box. The job refuses a second copy of itself for the same id.
 
-### Office later (the final office bundle arrives after the rental started)
-Leave `OFFICE_BUNDLE_URL` out of the start exec (the chain then ends `office: pending`, DONE, results uploaded). While the box is still up: new
-slots for `office_checks.zip` and `office_media.zip` only, and the same start exec with `OFFICE_ONLY=1` plus the two office variables: it skips everything
-else, reuses the cached venv and code (about 10-14 min) and writes its own DONE.marker. If an upload fails, DONE.marker says `uploads_failed=...`; make
+### Office later
+The chain ends `office: pending` (DONE, results uploaded). When the final office roof (and body) exist I rebuild a wrapped office zip with a new id; while the box is
+still up: new slots for `office_checks.zip` / `office_media.zip`, then the same start exec plus `OFFICE_ONLY=1 OFFICE_BUNDLE_URL=.. OFFICE_BUNDLE_SHA256=..`: it skips the
+smoke, J3, J4 and the main models, reuses the cached venv/code/Blender and writes its own DONE.marker (stills 3 x still_s + crops + J2, no turntable unless it fits). If an upload fails, DONE.marker says `uploads_failed=...`; make
 new slots and add `UPLOAD_ONLY=1` (re-sends the zips already built, no rendering).
 
 ## 3. Poll every <= 50 s (each exec blocks at most ~42 s)
 ```bash
-cd /workspace/rl; f=logs/rj-ca1da6.status; s=$(stat -c %s $f 2>/dev/null || echo 0);
+cd /workspace/rl; f=logs/rj-e72a46.status; s=$(stat -c %s $f 2>/dev/null || echo 0);
 timeout 40 bash -c "while [ \"\$(stat -c %s $f 2>/dev/null || echo 0)\" = $s ]; do sleep 2; done";
-date -u +now=%FT%TZ; tail -3 $f; ls out/rj-ca1da6/*.marker 2>/dev/null; head -8 out/rj-ca1da6/FAIL.marker 2>/dev/null
+date -u +now=%FT%TZ; tail -3 $f; ls out/rj-e72a46/*.marker 2>/dev/null; head -8 out/rj-e72a46/FAIL.marker 2>/dev/null
 ```
 `gpu_rental_exec {session_id, timeout_s: 55, command: <above>}`. A `progress N files K KB` line appears at least every 30 s while the output grows
 (silence = stall). Stop at once on: `DONE.marker`; `FAIL.marker` (`stage=`, `reason=`; a best-effort `checks.zip` was still PUT); the newest status line older than 6 min;
-75 min since the start exec. Stage names: `bundle`, `j1_m1`, `crops_m1`, `j2_m1`/`m2`/`m3`, `j12`, `j3`, `seed_<n>`, `j4`, `j4_<first>`, `office`, `j1_o1`, `crops_o1`, `j2_o1`, `results`.
-Shown in the status but NOT a stop: `SETTINGS CHECK FAILED` (a render ran without the owner's settings: tell me, those images are not beauty renders),
-`DISPLACEMENT SILHOUETTE CHECK FAILED`, a failed seed, J4 chunk or J2 model (recorded, the chain goes on). Only a missing GPU, a bad bundle or script pin, or every
+75 min since the start exec. Stage names: `bundle`, `gpu_smoke`, `env`, `j1_m1`, `crops_m1`, `j2_m1`/`m2`/`m3`, `j12`, `j3`, `seed_<n>`, `j4`, `j4_<first>`, `office`, `j1_o1`, `crops_o1`, `j2_o1`, `results`.
+Shown in the status but NOT a stop: `tt_skipped ...` (turntable policy, expected), `SETTINGS CHECK FAILED` (a render did not read back as the rtx6000/1 profile: tell me, those images are not beauty renders),
+`DISPLACEMENT SILHOUETTE CHECK FAILED`, a failed seed, J4 chunk or J2 model (recorded, the chain goes on). Only a failed `gpu_smoke`, no OptiX GPU, a bad bundle or script pin, or every
 check pass failing is FAIL.
 
 ## 4. Stop first, then everything else

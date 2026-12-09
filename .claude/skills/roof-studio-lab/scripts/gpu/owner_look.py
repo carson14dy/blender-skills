@@ -1,12 +1,11 @@
-"""owner_look.py - the owner's mandatory render settings and the true-displacement shingle roof, for the BEAUTY renders (J1).
+"""owner_look.py - the owner's RTX PRO 6000 render profile (render_rtx6000.py, "rtx6000/1") and the true-displacement shingle roof, for the BEAUTY renders (J1).
 
 Not used by the J2 check passes (flat emission IDs, 1 sample, no denoiser: measurement checks, not beauty renders).
 
-apply_owner_settings(bpy, sc):  Cycles; render samples 128; adaptive sampling on, threshold 0.1 (it was 0.01); viewport
-    preview_samples 128 with preview denoising on; GPU ONLY: compute_device_type OPTIX (CUDA fallback), scene device GPU,
-    use=False on every CPU device and use=True on the GPU(s); the device list is printed; SystemExit(4) if no GPU device is
-    active (OWNER_ALLOW_CPU=1 is a rehearsal-only switch for machines without a GPU, never set on the box).
-    Final-render denoising is what render_demo.py sets (on, Cycles default denoiser); the manifest says which.
+apply_owner_settings(bpy, sc, tier="beauty"):  render_rtx6000.apply_profile (never edited here): OptiX only (every CPU device off),
+    persistent data, no auto tile, 3840x2160, adaptive threshold 0.01, 1024 samples (2048 with RTX6000_HEAVY=1), OIDN RGB_ALBEDO_NORMAL on
+    the GPU with ACCURATE prefilter, GPU compositor, AgX Medium High Contrast, 16-bit RGBA PNG, viewport preview 128 + denoise.
+    SystemExit(4) without an OptiX GPU (RTX6000_ALLOW_CPU=1 is a rehearsal-only switch, never set on the box).
 readback(bpy, sc): every setting read back from the scene at render time (what is written into the manifest).
 apply_roof_displacement(bpy, sc, ...): the roof as true displacement of real-scale architectural laminated asphalt shingles:
     strips 39 3/8 x 13 1/4 in, 5 5/8 in exposure, laminated tab pattern, staggered offset per course, a starter course at the
@@ -24,8 +23,10 @@ import subprocess
 import threading
 import time
 
-OWNER = {"engine": "CYCLES", "samples": 128, "adaptive_threshold": 0.1, "use_adaptive_sampling": True,
-         "preview_samples": 128, "use_preview_denoising": True, "device": "GPU"}
+import render_rtx6000 as RR   # the owner's RTX PRO 6000 profile ("rtx6000/1"): values live there, never copied here
+
+OWNER = {"profile": RR.PROFILE_ID, "tier": "beauty", "samples_min": RR.BEAUTY["samples"], "adaptive_threshold": RR.BEAUTY["adaptive_threshold"],
+         "resolution": RR.BEAUTY["resolution"], "preview_samples": RR.BEAUTY["preview_samples"]}
 MAX_DISP_M = 0.006
 EDGE_GUARD_M = 0.01
 # real-scale architectural shingle (metres): strip 39 3/8 x 13 1/4 in, exposure 5 5/8 in, tab = a third of the strip
@@ -36,66 +37,22 @@ TAB_W = STRIP_L / 3.0
 
 
 # ------------------------------------------------------------------------------------------------ settings
-def apply_owner_settings(bpy, sc):
-    sc.render.engine = "CYCLES"
-    cy = sc.cycles
-    cy.samples = OWNER["samples"]
-    cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = OWNER["adaptive_threshold"]
-    cy.preview_samples = OWNER["preview_samples"]
-    cy.use_preview_denoising = True
-    prefs = bpy.context.preferences.addons["cycles"].preferences
-    kind = None
-    for k in ("OPTIX", "CUDA"):
-        try:
-            prefs.compute_device_type = k
-        except TypeError:
-            continue
-        try:
-            prefs.refresh_devices()
-        except AttributeError:
-            prefs.get_devices()
-        if any(d.type == k for d in prefs.devices):
-            kind = k
-            break
-    allow_cpu = os.environ.get("OWNER_ALLOW_CPU") == "1"
-    lines = []
-    if kind is None:
-        if not allow_cpu:
-            print("owner_look: NO GPU DEVICE (OptiX / CUDA): the owner's settings are GPU only; failing the stage", flush=True)
-            raise SystemExit(4)
-        print("owner_look: REHEARSAL ONLY (OWNER_ALLOW_CPU=1): no GPU, rendering on CPU", flush=True)
-        cy.device = "CPU"
-    else:
-        for d in prefs.devices:
-            d.use = d.type == kind
-            lines.append(f"  device {d.type:6s} use={d.use} {d.name}")
-        cy.device = "GPU"
-        try:
-            cy.denoising_use_gpu = True
-        except AttributeError:
-            pass
-    print("owner_look: cycles device list (GPU only):\n" + "\n".join(lines) if lines else "owner_look: no devices listed", flush=True)
-    if kind is not None and not any(d.use and d.type == kind for d in prefs.devices):
-        print("owner_look: no GPU device is active: failing the stage", flush=True)
-        raise SystemExit(4)
+def apply_owner_settings(bpy, sc, tier="beauty"):
+    """The rtx6000/1 profile (beauty tier: 3840x2160, 1024 samples, threshold 0.01, OptiX only, GPU OIDN accurate, GPU compositor, AgX
+    Medium High Contrast, 16-bit RGBA PNG). SystemExit(4) without an OptiX GPU. Returns 'OPTIX' (or None in a CPU rehearsal)."""
+    heavy = True if os.environ.get("RTX6000_HEAVY") == "1" else False
+    info = RR.apply_profile(bpy, sc, tier=tier, heavy=heavy if tier == "beauty" else None, set_output=False)
+    kind = info["optix"]["compute_device_type"] if info["optix"]["gpus"] else None
+    print("owner_look: rtx6000/1 applied:", json.dumps({"tier": tier, "optix": info["optix"], "samples_reason": info.get("samples_reason")}), flush=True)
     return kind
 
 
 def readback(bpy, sc):
-    cy = sc.cycles
-    prefs = bpy.context.preferences.addons["cycles"].preferences
-    devs = [{"type": d.type, "name": d.name, "use": bool(d.use)} for d in prefs.devices]
-    return {"engine": sc.render.engine, "samples": cy.samples, "use_adaptive_sampling": cy.use_adaptive_sampling,
-            "adaptive_threshold": round(float(cy.adaptive_threshold), 6), "adaptive_min_samples": cy.adaptive_min_samples,
-            "preview_samples": cy.preview_samples, "use_preview_denoising": cy.use_preview_denoising,
-            "device": cy.device, "compute_device_type": prefs.compute_device_type, "devices": devs,
-            "cpu_devices_active": [d["name"] for d in devs if d["type"] == "CPU" and d["use"]],
-            "gpu_devices_active": [d["name"] for d in devs if d["type"] != "CPU" and d["use"]],
-            "final_denoise": {"use_denoising": cy.use_denoising, "denoiser": cy.denoiser, "denoising_use_gpu": getattr(cy, "denoising_use_gpu", None),
-                              "note": "kept as render_demo.py sets it (not on the owner's list)"},
-            "dicing_rate": cy.dicing_rate, "preview_dicing_rate": cy.preview_dicing_rate,
-            "resolution": [sc.render.resolution_x, sc.render.resolution_y], "view_transform": sc.view_settings.view_transform}
+    rb = RR.readback(bpy, sc)
+    rb["profile"] = RR.PROFILE_ID
+    rb["dicing_rate"] = sc.cycles.dicing_rate
+    rb["final_denoise"] = {"use_denoising": rb["use_denoising"], "denoiser": rb["denoiser"], "denoising_use_gpu": rb["denoising_use_gpu"]}
+    return rb
 
 
 class Vram:

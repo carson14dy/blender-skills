@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """detail_crops.py - close-ups of the displaced shingle roof near an eave and near a valley (owner: see the finer detail).
 
-    python3 detail_crops.py MODEL.blend FACETS.json OUTDIR [--device gpu]      (owner settings, GPU only, true displacement)
+    python3 detail_crops.py MODEL.blend FACETS.json OUTDIR [--device gpu]      (rtx6000/1 profile, OptiX only, true displacement)
 
-Writes OUTDIR/crop_eave.png and crop_valley.png (1600x900, about 2x the zoom of the aerial_34 still: the camera is 1.3 m from the
-roof edge), the manifest owner_manifest_crops.json (settings read back, GPU memory peak) and crops.json (where the cameras are).
+Writes OUTDIR/crop_eave.png and crop_valley.png (3840x2160 at the rtx6000/1 profile, the camera 1.3 m from the roof edge), the manifest owner_manifest_crops.json (settings read back, GPU memory peak) and crops.json (where the cameras are).
 """
 import json
 import math
@@ -27,7 +26,6 @@ def main(argv):
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend))
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
-    sc.view_settings.view_transform = "AgX"
     OL.apply_owner_settings(bpy, sc)
     info = OL.apply_roof_displacement(bpy, sc, HERE, dicing_px=1.0)
     w = bpy.data.worlds.new("w")
@@ -42,10 +40,7 @@ def main(argv):
     so = bpy.data.objects.new("sun", sd)
     sc.collection.objects.link(so)
     so.rotation_euler = (math.radians(45), 0, math.radians(215))
-    sc.cycles.use_denoising = True
-    sc.render.resolution_x, sc.render.resolution_y = 1600, 900
-    sc.render.image_settings.media_type = "IMAGE"
-    sc.render.image_settings.file_format = "PNG"
+    sc.render.use_file_extension = False            # the profile's 3840x2160 / 16-bit RGBA PNG stays as apply_owner_settings set it
     centres = {f["id"]: Vector(f["centre"]) for f in fac["facets"]}
     edges = fac["edges"]
 
@@ -57,7 +52,7 @@ def main(argv):
         return None
     vram = OL.Vram()
     man = {"schema": "owner_manifest/1", "required": OL.OWNER, "displacement": {k: v for k, v in info.items() if k != "facets"}, "images": [],
-           "static": OL.readback(bpy, sc)}
+           "static": OL.readback(bpy, sc), "profile": OL.RR.PROFILE_ID}
     where = {}
     for name, kinds, away in (("eave", ("eave",), True), ("valley", ("valley", "hip", "ridge"), False)):
         e = pick(kinds)
@@ -81,9 +76,7 @@ def main(argv):
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         rb = OL.readback(bpy, sc)
-        man["images"].append({"image": f"crop_{name}.png", "seconds": round(time.time() - t0, 2), "gpu_memory_peak_mb": vram.peak(), "size": rb["resolution"],
-                              **{k: rb[k] for k in ("engine", "samples", "use_adaptive_sampling", "adaptive_threshold", "preview_samples", "use_preview_denoising",
-                                                     "device", "compute_device_type", "cpu_devices_active", "gpu_devices_active", "final_denoise", "dicing_rate", "view_transform")}})
+        man["images"].append({"image": f"crop_{name}.png", "seconds": round(time.time() - t0, 2), "gpu_memory_peak_mb": vram.peak(), "tier": "beauty", **rb})
         where[name] = {"edge_kind": e["kind"], "edge_length_m": e["length_m"], "target": list(t), "camera": list(cam.location)}
     json.dump(man, open(os.path.join(out, "owner_manifest_crops.json"), "w"), indent=1, default=float)
     json.dump(where, open(os.path.join(out, "crops.json"), "w"), indent=1)
