@@ -65,7 +65,11 @@
 .jt-ev { margin: 0; font-size: 13px; padding: 2px 0; border-bottom: 1px solid var(--line); }
 .jt-presrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .jt-presrow .hint { flex: 1 1 200px; margin: 0; }
-.jt-days { font-size: 12px; }
+.jt-days { font-size: 11.5px; table-layout: fixed; }
+.jt-days th:first-child { width: 19%; }
+.jt-days th:nth-child(n+2):nth-child(-n+5) { width: 16.5%; }
+.jt-days th:last-child { width: 15%; }
+.jt-days th, .jt-days td { padding-left: 2px; padding-right: 2px; }
 .jt-days th[scope="row"] { font: 600 12px/1.2 var(--font-ui); white-space: nowrap; color: var(--fg); }
 .jt-days td { white-space: nowrap; }
 .jt-days td:last-child { white-space: normal; }
@@ -91,3 +95,6 @@ body.presenting .panel, body.presenting .toolbar, body.presenting #chipTier, bod
 body.presenting .jt-internal, body.presenting #toast, body.presenting .caption, body.presenting #labCompare, body.presenting .sheet-handle { display: none !important; }
 body.presenting #app { grid-template-columns: 1fr; }
 @media (max-width: 480px) { .pres-seg .btn { padding: 11px 18px; } }
+.jt-evtype { font: 600 10.5px/1 var(--font-ui); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); }
+.jt-ev-hail { color: var(--accent); }
+.jt-ev-wind { color: var(--caution); }

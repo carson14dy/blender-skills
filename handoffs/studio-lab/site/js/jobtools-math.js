@@ -4,6 +4,7 @@
 // carries the weakest label among them. Unknown is null, never 0.
 
 import * as Solar from './solar.js';
+import { adaptSafety, riseMatches } from './jobtools-adapt.js';
 
 export const LABELS = ['Measured', 'Inferred', 'Draft', 'Illustrative']; // strongest first
 export const LABEL_HELP = {
@@ -104,13 +105,13 @@ export function withPm(value, pct) {
 
 export const SAFETY_DEFAULTS = {
   fallProtection: { triggerFt: 6, steepOver: 4, citations: [], bands: [{ maxPitch: null, class: null, setup: 'No setup text in the data file: follow the rule and your safety plan.', valueLabel: 'Draft' }] },
-  crew: { referenceCrew: 4, bands: [{ maxPitch: null, tearOffSqPerDay: 15, installSqPerDay: 12 }], extraLayerFactor: 0.5, valueLabel: 'Illustrative' },
-  tearOff: { weightsLbPerSq: { threeTab: 240, architectural: 320, shake: 400, underlayment: 20 }, sources: [], valueLabel: 'Illustrative' },
+  crew: { referenceCrew: 4, bands: [{ maxPitch: null, tearOffSqPerDay: 15, installSqPerDay: 12 }], extraLayerFactor: 0.5, extraLayerTearOffMultiplier: null, extraLayerInstallMultiplier: null, valueLabel: 'Illustrative' },
+  tearOff: { weightsLbPerSq: { threeTab: 240, architectural: 320, shake: 400, underlayment: 20 }, ranges: {}, labels: {}, notes: {}, sources: [], wetFactor: null, valueLabel: 'Illustrative' },
   dumpsters: [{ yd: 20, maxTons: 4, valueLabel: 'Illustrative' }],
   ventilation: { ratio: 150, balancedRatio: 300, citation: null, units: {
     ridge: { label: 'Ridge vent, 4 ft piece', nfaPerFt: 18, lengthFt: 4, valueLabel: 'Illustrative' },
     intake: { label: 'Continuous soffit vent, 8 ft strip', nfaPerFt: 9, lengthFt: 8, valueLabel: 'Illustrative' } } },
-  sealing: { minF: 40, source: null, valueLabel: 'Draft' },
+  sealing: { minF: 40, source: null, text: null, url: null, valueLabel: 'Draft' },
   credits: [],
 };
 
@@ -122,13 +123,13 @@ function mergeDefaults(def, raw) {
   for (const k of new Set([...Object.keys(def), ...Object.keys(isObj(raw) ? raw : {})])) out[k] = k in def ? mergeDefaults(def[k], isObj(raw) ? raw[k] : undefined) : raw[k];
   return out;
 }
-/** safety.json with every missing key filled from SAFETY_DEFAULTS. `missing` is true when nothing was loaded. */
+/** safety.json (the data lane's shape or the stand-in shape) with every missing key filled from SAFETY_DEFAULTS. `missing` is true when nothing was loaded. */
 export function normalizeSafety(raw) {
-  const out = mergeDefaults(SAFETY_DEFAULTS, isObj(raw) ? raw : {});
-  out.missing = !isObj(raw);
-  for (const key of ['bands']) { // bands must be ascending, the open-ended band (maxPitch null) last
-    for (const grp of [out.fallProtection, out.crew]) grp[key] = sortBands(grp[key]);
-  }
+  const adapted = adaptSafety(raw);
+  const out = mergeDefaults(SAFETY_DEFAULTS, adapted || {});
+  out.missing = !adapted;
+  out.crew.bands = sortBands(out.crew.bands);
+  if (!out.fallProtection.bands.some((b) => b.rise)) out.fallProtection.bands = sortBands(out.fallProtection.bands); // bands with rise tests keep the file's order
   return out;
 }
 export function sortBands(bands) {
@@ -140,6 +141,8 @@ export function bandIndex(bands, pitch12) {
   for (let i = 0; i < bands.length; i++) if (pitch12 <= (isNum(bands[i].maxPitch) ? bands[i].maxPitch : Infinity)) return i;
   return bands.length - 1;
 }
+/** A crew or fall band's name: the data file's own label when it has one, else worked out from maxPitch. */
+export const bandTitle = (bands, i) => bands[i]?.label ?? bandName(bands, i);
 export const bandName = (bands, i) => {
   const lo = i > 0 && isNum(bands[i - 1].maxPitch) ? bands[i - 1].maxPitch : null, hi = bands[i]?.maxPitch;
   if (lo == null && isNum(hi)) return `up to ${hi}/12`;
@@ -159,15 +162,26 @@ export function faceClass(pitch12, pitchPm, steepOver = 4) {
   return { cls, straddles: pitch12 - pm <= steepOver && pitch12 + pm > steepOver };
 }
 
-/** Per face: the class and the setup text of the pitch band; a face that could be either class takes the steep setup. */
+/** Index of the fall-protection band for a pitch: bands with rise tests ({ lt, lte, gte, gt }) or with maxPitch. */
+export function fallBandIndex(bands, p) {
+  if (!bands.length || !isNum(p)) return -1;
+  const i = bands.findIndex((b) => (b.rise ? riseMatches(b.rise, p) : p <= (isNum(b.maxPitch) ? b.maxPitch : Infinity)));
+  return i >= 0 ? i : bands.length - 1;
+}
+const fallBandName = (bands, i) => (bands[i]?.label ?? (bands[i]?.rise ? '' : bandName(bands, i)));
+
+/**
+ * Per face: the OSHA class (steep is over 4/12), whether the ± crosses that line, and the setup of the pitch band. A setup is read at the
+ * high end of the pitch range (the more protective one); `bandCrossed` says the range reaches into another band.
+ */
 export function fallProtection(house, safety) {
-  const fp = safety.fallProtection;
+  const fp = safety.fallProtection, pm = isNum(house.pitchPm) ? house.pitchPm : 0;
   return house.faces.map((f) => {
     const c = faceClass(f.pitch12, house.pitchPm, fp.steepOver);
-    const pitchForBand = isNum(f.pitch12) ? (c.straddles ? Math.max(f.pitch12, fp.steepOver + 0.01) : f.pitch12) : null;
-    const i = pitchForBand == null ? -1 : bandIndex(fp.bands, pitchForBand);
+    const hi = isNum(f.pitch12) ? f.pitch12 + pm : null;
+    const i = fallBandIndex(fp.bands, hi), lo = fallBandIndex(fp.bands, isNum(f.pitch12) ? Math.max(0, f.pitch12 - pm) : null);
     const b = i >= 0 ? fp.bands[i] : null;
-    return { ...f, cls: c.cls, straddles: c.straddles, setup: b?.setup ?? null, band: i, bandLabel: b ? bandName(fp.bands, i) : null, valueLabel: weakest(house.valueLabel, b?.valueLabel ?? 'Draft') };
+    return { ...f, cls: c.cls, straddles: c.straddles, bandCrossed: i !== lo, setup: b?.setup ?? null, note: b?.note ?? null, band: i, bandLabel: b ? fallBandName(fp.bands, i) : null, valueLabel: weakest(house.valueLabel, b?.valueLabel ?? 'Draft') };
   });
 }
 
@@ -190,19 +204,22 @@ export function effectiveCrewBands(crew, overrides = {}) {
  * One crew-day = one reference crew (4) for one working day. Person-days = crew-days x reference crew.
  * The range moves area by ±areaPct and pitch by ±pitchPm together (the slowest and the fastest case).
  */
-export function crewDays({ house, bands, extraLayers = 0, extraLayerFactor = 0.5, crewSize = 4, referenceCrew = 4 }) {
+export function crewDays({ house, bands, extraLayers = 0, extraLayerFactor = 0.5, extraLayerTearOffMultiplier = null, extraLayerInstallMultiplier = null, crewSize = 4, referenceCrew = 4 }) {
   if (!house?.faces?.length || !isNum(house.squares)) return null;
   const faces = house.faces.filter((f) => isNum(f.areaFt2) && isNum(f.pitch12));
   if (!faces.length) return null;
   const total = faces.reduce((a, f) => a + f.areaFt2, 0);
-  const layerMult = 1 + Math.max(0, extraLayers) * (isNum(extraLayerFactor) ? extraLayerFactor : 0.5);
+  const extra = Math.max(0, extraLayers);
+  // the data file's multiplier compounds per extra layer (each extra layer makes tear-off take that many times longer); else a flat add per layer
+  const layerMult = isNum(extraLayerTearOffMultiplier) && extraLayerTearOffMultiplier > 0 ? extraLayerTearOffMultiplier ** extra : 1 + extra * (isNum(extraLayerFactor) ? extraLayerFactor : 0.5);
+  const installMult = isNum(extraLayerInstallMultiplier) && extraLayerInstallMultiplier > 0 ? extraLayerInstallMultiplier ** extra : 1;
   const run = (areaK, shift) => {
     let tear = 0, inst = 0; const used = new Set();
     for (const f of faces) {
       const sq = house.squares * areaK * (f.areaFt2 / total);
       const i = bandIndex(bands, Math.max(0, f.pitch12 + shift));
       used.add(i);
-      tear += sq / bands[i].tear * layerMult; inst += sq / bands[i].install;
+      tear += sq / bands[i].tear * layerMult; inst += sq / bands[i].install * installMult;
     }
     return { tear, inst, sum: tear + inst, used };
   };
@@ -264,27 +281,37 @@ export function ventilation({ atticFt2, pct = null, ratio = 150, balanced = fals
     ridgeShort: isNum(ridgeAvailFt) ? mid.ridgeFt > ridgeAvailFt + 1e-9 : null, ridgeAvailFt };
 }
 
-/** Tear-off weight in tons: squares x layers x (shingle + underlayment) lb per square / 2000. */
-export function tearOffWeight({ squares, pct = null, layers = 1, type = 'architectural', weights }) {
+/**
+ * Tear-off weight in tons: squares x layers x (shingle + underlayment) lb per square / 2000. The range takes the area's ± and, when the data
+ * gives one, the range of weights per square (public sources disagree widely). wetFactor (rain-soaked roofing weighs more) adds wetTons.
+ */
+export function tearOffWeight({ squares, pct = null, layers = 1, type = 'architectural', weights, ranges = {}, wetFactor = null }) {
   if (!isNum(squares) || squares <= 0) return null;
   const w = weights?.[type];
   if (!isNum(w)) return null;
-  const per = w + (isNum(weights?.underlayment) ? weights.underlayment : 0);
+  const under = isNum(weights?.underlayment) ? weights.underlayment : 0;
+  const per = w + under;
+  const rShingle = Array.isArray(ranges?.[type]) && ranges[type].every(isNum) ? ranges[type] : [w, w];
+  const rUnder = Array.isArray(ranges?.underlayment) && ranges.underlayment.every(isNum) ? ranges.underlayment : [under, under];
+  const perLo = rShingle[0] + rUnder[0], perHi = rShingle[1] + rUnder[1];
   const n = Math.max(1, Math.round(layers || 1));
-  const tons = (sq) => sq * n * per / 2000;
+  const tons = (sq, lb) => sq * n * lb / 2000;
   const k = isNum(pct) ? pct / 100 : 0;
-  return { tons: tons(squares), low: tons(squares * (1 - k)), high: tons(squares * (1 + k)), lbPerSq: per, layers: n, hasPm: k > 0 };
+  const wf = isNum(wetFactor?.value) ? wetFactor.value : null;
+  return { tons: tons(squares, per), low: tons(squares * (1 - k), perLo), high: tons(squares * (1 + k), perHi), lbPerSq: per, lbPerSqRange: [perLo, perHi], layers: n, hasPm: k > 0 || perLo !== per || perHi !== per,
+    weightRange: perLo !== per || perHi !== per, wetTons: wf ? tons(squares, per) * wf : null, wetHigh: wf ? tons(squares * (1 + k), perHi) * (isNum(wetFactor?.range?.[1]) ? wetFactor.range[1] : wf) : null };
 }
 
-/** Smallest single dumpster that holds the tons; over the biggest one, that many of the biggest. */
+/** Smallest single dumpster that holds the tons; over the biggest one, that many of the biggest. `maxTons` is the typical included weight. */
 export function suggestDumpsters(tons, dumpsters) {
   if (!isNum(tons) || tons < 0 || !dumpsters?.length) return null;
-  const list = [...dumpsters].filter((d) => isNum(d.maxTons) && isNum(d.yd)).sort((a, b) => a.maxTons - b.maxTons);
+  const list = [...dumpsters].filter((d) => isNum(d.maxTons) && isNum(d.yd)).sort((a, b) => a.maxTons - b.maxTons || a.yd - b.yd);
   if (!list.length) return null;
+  const pack = (d, count) => ({ count, yd: d.yd, maxTons: d.maxTons, minTons: d.minTons ?? null, maxTonsHi: d.maxTonsHi ?? null, totalTons: count * d.maxTons, note: d.note ?? null, valueLabel: d.valueLabel ?? 'Illustrative' });
   const fit = list.find((d) => d.maxTons >= tons - 1e-9);
-  if (fit) return { count: 1, yd: fit.yd, maxTons: fit.maxTons, totalTons: fit.maxTons, valueLabel: fit.valueLabel ?? 'Illustrative' };
-  const big = list[list.length - 1], n = Math.ceil(tons / big.maxTons - 1e-9);
-  return { count: n, yd: big.yd, maxTons: big.maxTons, totalTons: n * big.maxTons, valueLabel: big.valueLabel ?? 'Illustrative' };
+  if (fit) return pack(fit, 1);
+  const big = list[list.length - 1];
+  return pack(big, Math.ceil(tons / big.maxTons - 1e-9));
 }
 
 // ---------------------------------------------------------------------------
@@ -305,6 +332,8 @@ export function matchAreas(areas, loc) {
     if (!isObj(m)) continue;
     const keys = ['state', 'countyFips', 'county', 'city'].filter((k) => m[k] != null && m[k] !== '');
     if (!keys.length) continue;
+    // outsideCity: a county area for addresses outside every city; it does not apply to a place that has a city (unless that is marked outside)
+    if (m.outsideCity === true && loc?.city && loc?.outsideCity !== true) continue;
     let ok = true;
     for (const k of keys) {
       const have = loc?.[k];
@@ -356,12 +385,18 @@ export function stormSeries(county, years) {
   return out;
 }
 
-/** Recent events of all three kinds, newest first: [{ type, date, text }]. */
+const WIND_TYPE = { TSTM: 'thunderstorm', HIGH: 'high', STRONG: 'strong', MARINE: 'marine' };
+const isZonePlace = (p) => /\(zone\)\s*$/i.test(String(p ?? ''));
+/** Recent events of all three kinds, newest first: [{ type, date, text, zone }]. A place ending "(zone)" is a forecast zone, not a spot. */
 export function stormEvents(county, limit = 6) {
-  const ev = [];
-  for (const e of county?.hail?.recent || []) ev.push({ type: 'hail', date: e.date, text: `${isNum(e.sizeIn) ? e.sizeIn + ' in hail' : 'hail, size not recorded'}${e.place ? ', ' + e.place : ''}` });
-  for (const e of county?.wind?.recent || []) ev.push({ type: 'wind', date: e.date, text: `${isNum(e.kt) ? e.kt + ' kt wind (' + Math.round(e.kt * 1.15078) + ' mph)' : isNum(e.mph) ? e.mph + ' mph wind' : 'wind, speed not recorded'}${e.place ? ', ' + e.place : ''}` });
-  for (const e of county?.winter?.recent || []) ev.push({ type: 'winter', date: e.date, text: `winter storm${e.place ? ', ' + e.place : ''}` });
+  const ev = [], at = (e) => (e.place ? `, ${String(e.place).replace(/\s*\(zone\)\s*$/i, '')}${isZonePlace(e.place) ? ' (forecast zone)' : ''}` : '');
+  const dt = (e) => e.date ?? e.d ?? '';
+  for (const e of county?.hail?.recent || []) ev.push({ type: 'hail', date: dt(e), zone: isZonePlace(e.place), text: `${isNum(e.sizeIn) ? e.sizeIn + ' in hail' : 'hail, size not recorded'}${at(e)}` });
+  for (const e of county?.wind?.recent || []) {
+    const kind = WIND_TYPE[String(e.type || '').toUpperCase()] ? ` ${WIND_TYPE[String(e.type).toUpperCase()]}` : '';
+    ev.push({ type: 'wind', date: dt(e), zone: isZonePlace(e.place), text: `${isNum(e.kt) ? e.kt + ' kt' + kind + ' wind (' + Math.round(e.kt * 1.15078) + ' mph)' : isNum(e.mph) ? e.mph + ' mph' + kind + ' wind' : 'wind, speed not recorded'}${at(e)}` });
+  }
+  for (const e of county?.winter?.recent || []) ev.push({ type: 'winter', date: dt(e), zone: isZonePlace(e.place), text: `${e.type ? String(e.type).toLowerCase() : 'winter storm'}${at(e)}` });
   return ev.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, limit);
 }
 

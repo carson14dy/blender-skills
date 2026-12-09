@@ -2,9 +2,12 @@
 import { matchAreas, factStatus, factValue, stormCounty, stormSeries, stormEvents, isNum } from './jobtools-math.js';
 import { el, chip, card, row, link, fmt, numInput } from './jobtools-ui.js';
 
+let pickedArea = null; // the area chosen in the picker (null: this job's place)
+
 const STATUS_HELP = { confirmed: 'confirmed: read from an official source', 'to confirm': 'to confirm: check with the building office before relying on it', 'you enter': 'you enter: type the value in for this site' };
 const statusChip = (st) => el('span', { class: `jt-chip jt-${st.replace(/\s+/g, '-')}`, title: STATUS_HELP[st] }, st);
 const placeText = (H) => [H.city, H.county ? `${H.county} County${H.countyFips ? ' ' + H.countyFips : ''}` : null, H.state].filter(Boolean).join(', ');
+const zoneNote = (k) => (k?.fromZones > 0 ? `${fmt(k.fromZones)} of ${fmt(k.count)} placed through a forecast zone, so this runs high` : null);
 const fetched = (t) => (t ? `fetched ${t}` : 'fetch date not recorded');
 
 export function codeCard(ctx) {
@@ -12,17 +15,21 @@ export function codeCard(ctx) {
   const root = card('jtCode', 'Code sheet', 'Facts for the job’s area, from the city, county and state. The chips say how sure each one is.');
   root.classList.add('jt-internal');
   const place = el('p', { class: 'jt-place', id: 'jtPlace' });
+  const pick = el('select', { id: 'jtAreaPick', 'aria-label': 'Area shown in the code sheet', onchange: () => { pickedArea = pick.value || null; update(); } });
   const body = el('div', { class: 'jt-areas', id: 'jtAreas' });
   const src = el('p', { class: 'hint jt-src' });
-  root.append(place, body, src);
+  root.append(el('div', { class: 'row' }, el('label', { for: 'jtAreaPick' }, 'Area'), pick), place, body, src);
 
   function update() {
     const H = ctx.house(), sheet = ctx.data.code;
     body.replaceChildren();
     if (!sheet) { place.textContent = ''; body.append(el('p', { class: 'hint' }, 'No code sheet file (catalog/jobtools/code-sheet.json) was found: nothing to show. Nothing here is assumed.')); src.replaceChildren(); return; }
     const where = placeText(H);
-    place.replaceChildren(el('b', {}, where ? `Facts for ${where}` : 'This house has no place on file'), where ? '' : el('span', { class: 'hint' }, ' (a sample house: pick a measured job to see its area)'));
-    const areas = matchAreas(sheet.areas, H);
+    pick.replaceChildren(el('option', { value: '' }, `This job's place${where ? ` (${where})` : ' (none on file)'}`), ...sheet.areas.map((a) => el('option', { value: a.id }, a.name || a.id)));
+    if (pickedArea && !sheet.areas.some((a) => a.id === pickedArea)) pickedArea = null;
+    pick.value = pickedArea || '';
+    place.replaceChildren(pickedArea ? el('b', {}, `Facts for ${sheet.areas.find((a) => a.id === pickedArea)?.name}`) : el('b', {}, where ? `Facts for ${where}` : 'This house has no place on file'), !pickedArea && !where ? el('span', { class: 'hint' }, ' (a sample house: pick an area above, or open a measured job)') : '');
+    const areas = pickedArea ? sheet.areas.filter((a) => a.id === pickedArea) : matchAreas(sheet.areas, H);
     if (!areas.length) body.append(el('p', { class: 'hint' }, where ? 'The file has no facts for this area yet: unknown, not none. Ask the building office.' : 'No area to match.'));
     for (const a of areas) {
       const entries = { ...(state.areas[a.id] || {}) };
@@ -31,7 +38,7 @@ export function codeCard(ctx) {
         const st = factStatus(f);
         const labelSlot = el('span', { class: 'jt-labelslot' }), hintSlot = el('span', { class: 'hint' });
         // typing in a fact never rebuilds the list (that would drop the focus when tabbing to the next field): only this fact's chip and hint change
-        const paint = () => { const fv = factValue(f, entries); labelSlot.replaceChildren(fv.valueLabel ? chip(fv.valueLabel) : ''); hintSlot.textContent = st === 'you enter' && !fv.entered ? ' unknown: not entered' : ''; return fv; };
+        const paint = () => { const fv = factValue(f, entries); labelSlot.replaceChildren(fv.valueLabel ? chip(fv.valueLabel, sheet.labels?.[fv.valueLabel]) : ''); hintSlot.textContent = st === 'you enter' && !fv.entered ? ' unknown: not entered' : ''; return fv; };
         const fv = paint();
         const valueEl = st === 'you enter'
           ? el('span', { class: 'jt-enter' }, numInput({ id: `jtFact-${a.id}-${f.key}`, label: `${f.label}, ${a.name}${f.unit ? ' (' + f.unit + ')' : ''}`, value: entries[f.key] ?? '', min: 0, step: 'any', width: 84,
@@ -70,7 +77,7 @@ export function stormStrip(series) {
       if (h > 0) { y -= h; g.append(sv('rect', { x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), class: `jt-bar-${cls}` })); }
     }
     if (s.missing) g.append(sv('line', { x1: x.toFixed(1), x2: (x + w).toFixed(1), y1: H - padB - 1, y2: H - padB - 1, class: 'jt-bar-missing' }));
-    if (i === 0 || i === n - 1 || n <= 8) { const t = sv('text', { x: (x + w / 2).toFixed(1), y: H - 3, 'text-anchor': 'middle', class: 'jt-strip-t' }); t.textContent = String(s.year).slice(2) === '' ? s.year : `'${String(s.year).slice(2)}`; g.append(t); }
+    if (i === 0 || i === n - 1 || n <= 16) { const t = sv('text', { x: (x + w / 2).toFixed(1), y: H - 3, 'text-anchor': 'middle', class: 'jt-strip-t' }); t.textContent = String(s.year).slice(2) === '' ? s.year : `'${String(s.year).slice(2)}`; g.append(t); }
     svg.append(g);
   });
   svg.append(sv('line', { x1: padL, x2: W - padL, y1: H - padB, y2: H - padB, class: 'jt-strip-axis' }));
@@ -85,8 +92,9 @@ export function stormCard(ctx) {
   const out = el('div', { class: 'jt-out', id: 'jtStormOut' });
   const stripBox = el('div', { class: 'jt-stripbox' });
   const events = el('div', { class: 'jt-events' });
+  const notes = el('details', { class: 'jt-cites', id: 'jtStormNotes' });
   const src = el('p', { class: 'hint jt-src' });
-  root.append(el('div', { class: 'row' }, el('label', { for: 'jtStormCounty' }, 'County'), pick), out, stripBox, events, src);
+  root.append(el('div', { class: 'row' }, el('label', { for: 'jtStormCounty' }, 'County'), pick), out, stripBox, events, notes, src);
 
   function update() {
     const H = ctx.house(), storm = ctx.data.storm;
@@ -106,18 +114,19 @@ export function stormCard(ctx) {
     else {
       const kt = county.wind?.maxKt;
       out.append(
-        row('Hail reports', `${fmt(county.hail?.count)} in ${yrs}`, lab),
+        row('Hail reports', `${fmt(county.hail?.count)} in ${yrs}`, lab, zoneNote(county.hail)),
         row('Largest hail', isNum(county.hail?.maxSizeIn) ? `${county.hail.maxSizeIn} in` : 'unknown', lab),
-        row('Wind reports', `${fmt(county.wind?.count)}`, lab, isNum(kt) ? `strongest ${kt} kt (${Math.round(kt * 1.15078)} mph)` : null),
-        row('Winter-storm reports', `${fmt(county.winter?.count)}`, lab));
+        row('Wind reports', `${fmt(county.wind?.count)}`, lab, [isNum(kt) ? `strongest ${kt} kt (${Math.round(kt * 1.15078)} mph)` : null, zoneNote(county.wind)].filter(Boolean).join('. ') || null),
+        row('Winter-storm reports', `${fmt(county.winter?.count)}`, lab, zoneNote(county.winter)));
       const series = stormSeries(county, storm.years);
       if (series.length) {
         stripBox.append(stormStrip(series), el('p', { class: 'jt-legend hint' }, el('span', { class: 'jt-sw jt-bar-hail' }), 'hail ', el('span', { class: 'jt-sw jt-bar-wind' }), 'wind ', el('span', { class: 'jt-sw jt-bar-winter' }), 'winter. A flat dash means the file has no entry for that year.'));
       }
       const ev = stormEvents(county);
-      if (ev.length) events.append(el('h4', {}, 'Recent events'), ...ev.map((e) => el('p', { class: 'jt-ev' }, el('span', { class: 'mono' }, e.date), ' ', e.text)));
+      if (ev.length) events.append(el('h4', {}, 'Recent events'), ...ev.map((e) => el('p', { class: 'jt-ev' }, el('span', { class: 'mono' }, e.date), ' ', el('span', { class: `jt-evtype jt-ev-${e.type}` }, e.type), ' ', e.text)));
     }
-    src.replaceChildren('Source: ', storm.source?.name ? link(storm.source.name, storm.source.url) : 'not given', ` · ${fetched(storm.source?.fetched_at)}. A report is a spotter or station entry for the county; it does not mean this roof was hit.`);
+    src.replaceChildren(el('span', {}, 'Source: ', storm.source?.name ? link(storm.source.name, storm.source.url) : 'not given', ` · ${fetched(storm.source?.fetched_at)}`,
+      storm.zoneSource?.name ? ['; zones: ', link(storm.zoneSource.name, storm.zoneSource.url)] : '', '. A report is a spotter or station entry for the county; it does not mean this roof was hit.'));
   }
   return { el: root, update, rebuild: update };
 }

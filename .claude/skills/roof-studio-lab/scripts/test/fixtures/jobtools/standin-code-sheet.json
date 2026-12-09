@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "fixture": true,
+  "note": "Small stand-in until the data worker's file lands. Facts are from the plan notes (Private contractor app plan, section 5) and were not re-fetched.",
+  "areas": [
+    {
+      "id": "mt-state", "name": "Montana (state)", "state": "MT", "match": { "state": "MT" },
+      "facts": [
+        { "key": "irc", "label": "Residential code adopted", "value": "2021 International Residential Code", "unit": null, "status": "confirmed", "valueLabel": "Measured",
+          "source": { "name": "Montana Dept. of Labor and Industry, building code adoption", "url": "https://bsd.dli.mt.gov/_docs/building-codes-permits/2024-BUILDING-CODE-ADOPTION-AMENDMENTS.pdf" }, "fetched_at": null, "note": "From the plan notes; check the adoption page for local amendments." },
+        { "key": "snow-min", "label": "Minimum design roof snow load", "value": 30, "unit": "psf", "status": "confirmed", "valueLabel": "Measured",
+          "source": { "name": "Montana Dept. of Labor and Industry, snow load information", "url": "https://bsd.dli.mt.gov/Building-Codes-Permits/snow-load-information" }, "fetched_at": null, "note": "A state minimum. The site's own ground snow load can be higher." },
+        { "key": "ground-snow", "label": "Ground snow load, this site", "value": null, "unit": "psf", "status": "you enter", "valueLabel": "Draft",
+          "source": { "name": "ASCE 7 Hazard Tool (free to read on screen)", "url": "https://ascehazardtool.org/" }, "fetched_at": null, "note": "Read it once for the address and type it here." },
+        { "key": "wind", "label": "Basic design wind speed, this site", "value": null, "unit": "mph", "status": "you enter", "valueLabel": "Draft",
+          "source": { "name": "ASCE 7 Hazard Tool (free to read on screen)", "url": "https://ascehazardtool.org/" }, "fetched_at": null, "note": "Use the risk category for a house (II)." }
+      ]
+    },
+    {
+      "id": "mt-missoula-city", "name": "City of Missoula", "state": "MT", "match": { "city": "Missoula", "county": "Missoula", "countyFips": "30063", "state": "MT" },
+      "facts": [
+        { "key": "reroof-permit", "label": "Permit for a re-roof", "value": "Third-party guides say yes", "unit": null, "status": "to confirm", "valueLabel": "Draft",
+          "source": { "name": "Permit guide (third party)", "url": "https://permitmint.com/permits/montana/missoula/roof/" }, "fetched_at": null, "note": "No official City of Missoula page was reachable. Confirm with the building office on the first permit." },
+        { "key": "ice-barrier", "label": "Ice barrier at the eaves", "value": "Not found for Missoula", "unit": null, "status": "to confirm", "valueLabel": "Draft",
+          "source": { "name": "Bozeman design criteria (a nearby city that does require it)", "url": "https://www.bozemanmt.gov/departments/community-development/building/bozeman-design-criteria" }, "fetched_at": null, "note": "Bozeman lists it as required. Treat it as required in Missoula until the building office says otherwise." },
+        { "key": "permit-office", "label": "Permit office", "value": "City of Missoula for addresses inside the city limits", "unit": null, "status": "to confirm", "valueLabel": "Draft",
+          "source": { "name": "Permit guide (third party)", "url": "https://www.jaspector.com/permits/montana/missoula/missoula-city" }, "fetched_at": null, "note": "An address outside the city limits falls under the county." }
+      ]
+    },
+    {
+      "id": "mt-missoula-county", "name": "Missoula County", "state": "MT", "match": { "county": "Missoula", "countyFips": "30063", "state": "MT" },
+      "facts": [
+        { "key": "permit-office", "label": "Permit office outside the city limits", "value": "Missoula County", "unit": null, "status": "to confirm", "valueLabel": "Draft",
+          "source": { "name": "Permit guide (third party)", "url": "https://www.jaspector.com/permits/montana/missoula/missoula-city" }, "fetched_at": null, "note": "Confirm the jurisdiction for the address on the first permit." }
+      ]
+    },
+    {
+      "id": "sd-sioux-falls", "name": "City of Sioux Falls", "state": "SD", "match": { "city": "Sioux Falls", "county": "Minnehaha", "countyFips": "46099", "state": "SD" },
+      "facts": [
+        { "key": "reroof-permit", "label": "Permit for a re-roof", "value": "Yes: the test house's 2023 tear-off re-roof was permitted", "unit": null, "status": "confirmed", "valueLabel": "Measured",
+          "source": { "name": "Job record for the Sioux Falls test house", "url": null }, "fetched_at": null, "note": "One job's record, not the city's rule text." },
+        { "key": "ground-snow", "label": "Ground snow load, this site", "value": null, "unit": "psf", "status": "you enter", "valueLabel": "Draft",
+          "source": { "name": "ASCE 7 Hazard Tool (free to read on screen)", "url": "https://ascehazardtool.org/" }, "fetched_at": null, "note": "Read it once for the address and type it here." },
+        { "key": "wind", "label": "Basic design wind speed, this site", "value": null, "unit": "mph", "status": "you enter", "valueLabel": "Draft",
+          "source": { "name": "ASCE 7 Hazard Tool (free to read on screen)", "url": "https://ascehazardtool.org/" }, "fetched_at": null, "note": "Use the risk category for a house (II)." }
+      ]
+    }
+  ],
+  "credits": [ "Code facts: Montana Department of Labor and Industry, City of Bozeman, ASCE (links on each line). Third-party permit guides are marked to confirm." ]
+}

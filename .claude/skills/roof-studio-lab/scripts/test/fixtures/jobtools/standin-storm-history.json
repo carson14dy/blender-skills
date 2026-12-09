@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "fixture": true,
+  "valueLabel": "Illustrative",
+  "note": "PLACEHOLDER NUMBERS so the card can be built and tested. These are not NOAA records. The data worker's file replaces this one.",
+  "source": { "name": "Placeholder, not NOAA data (NOAA NCEI Storm Events Database is the real source)", "url": "https://www.ncei.noaa.gov/stormevents/", "fetched_at": null },
+  "years": [2018, 2024],
+  "counties": [
+    {
+      "fips": "30063", "name": "Missoula", "state": "MT",
+      "hail": { "count": 7, "maxSizeIn": 1.0, "recent": [ { "date": "2023-07-14", "sizeIn": 1.0, "place": "placeholder" }, { "date": "2021-08-02", "sizeIn": 0.75, "place": "placeholder" } ] },
+      "wind": { "count": 15, "maxKt": 61, "recent": [ { "date": "2024-06-20", "kt": 52, "place": "placeholder" }, { "date": "2022-08-11", "kt": 61, "place": "placeholder" } ] },
+      "winter": { "count": 9, "recent": [ { "date": "2024-01-12", "place": "placeholder" } ] },
+      "byYear": { "2018": { "hail": 0, "wind": 1, "winter": 1 }, "2019": { "hail": 1, "wind": 2, "winter": 2 }, "2020": { "hail": 1, "wind": 3, "winter": 1 }, "2021": { "hail": 2, "wind": 2, "winter": 1 }, "2022": { "hail": 1, "wind": 3, "winter": 1 }, "2023": { "hail": 2, "wind": 2, "winter": 1 }, "2024": { "hail": 0, "wind": 2, "winter": 2 } }
+    },
+    {
+      "fips": "46099", "name": "Minnehaha", "state": "SD",
+      "hail": { "count": 22, "maxSizeIn": 2.5, "recent": [ { "date": "2024-05-21", "sizeIn": 1.75, "place": "placeholder" }, { "date": "2022-06-12", "sizeIn": 2.5, "place": "placeholder" } ] },
+      "wind": { "count": 31, "maxKt": 78, "recent": [ { "date": "2024-07-05", "kt": 65, "place": "placeholder" }, { "date": "2020-08-10", "kt": 78, "place": "placeholder" } ] },
+      "winter": { "count": 12, "recent": [ { "date": "2023-03-10", "place": "placeholder" } ] },
+      "byYear": { "2018": { "hail": 3, "wind": 4, "winter": 1 }, "2019": { "hail": 2, "wind": 5, "winter": 3 }, "2020": { "hail": 4, "wind": 5, "winter": 1 }, "2021": { "hail": 3, "wind": 4, "winter": 2 }, "2022": { "hail": 5, "wind": 5, "winter": 2 }, "2023": { "hail": 2, "wind": 4, "winter": 2 }, "2024": { "hail": 3, "wind": 4, "winter": 1 } }
+    }
+  ],
+  "credits": [ "Storm reports: NOAA National Centers for Environmental Information, Storm Events Database (public domain). This file holds placeholder numbers until the real data lands." ]
+}

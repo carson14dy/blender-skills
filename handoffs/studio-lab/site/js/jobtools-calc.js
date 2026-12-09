@@ -77,28 +77,32 @@ export function calcCard(ctx) {
         row('Intake', `${v.intakePieces}${rng(v.low.intakePieces, v.high.intakePieces)} × ${vent.units.intake.label}`, weakest(att.valueLabel, vent.units.intake.valueLabel), `${fmt(v.intakeFt, 1)} ft of intake at ${vent.units.intake.nfaPerFt} sq in per ft`));
       if (v.ridgeShort) ventOut.append(el('p', { class: 'jt-warn' }, `This roof has about ${fmt(ridgeAvail, 0)} ft of ridge and hip, less than the ${fmt(v.ridgeFt, 0)} ft needed for all the exhaust: add box vents or turbines for the rest.`));
       if (ridgeAvail == null) ventOut.append(el('p', { class: 'hint' }, 'Ridge length for this roof: unknown, so the ridge was not checked.'));
-      if (vent.citation) ventOut.append(el('p', { class: 'hint' }, link(vent.citation.id, vent.citation.url), ': ', vent.citation.text));
+      if (vent.citation) ventOut.append(el('p', { class: 'hint' }, link(vent.citation.id, vent.citation.url), ': ', vent.citation.text, vent.citation.note ? ` Note: ${vent.citation.note}` : ''));
     }
 
     // tear-off weight and dumpster
     const layers = c().layers ?? 1, type = c().shingle ?? 'architectural';
     layersIn.placeholder = '1';
-    const tw = tearOffWeight({ squares: H.squares, pct: H.areaPct, layers, type, weights: safety.tearOff.weightsLbPerSq });
+    const tw = tearOffWeight({ squares: H.squares, pct: H.areaPct, layers, type, weights: safety.tearOff.weightsLbPerSq, ranges: safety.tearOff.ranges, wetFactor: safety.tearOff.wetFactor });
     tearOut.replaceChildren();
     if (!tw) tearOut.append(el('p', { class: 'hint' }, 'Roof area unknown: tear-off weight needs the squares.'));
     else {
-      const lab = weakest(H.valueLabel, safety.tearOff.valueLabel, isNum(c().layers) ? 'Draft' : 'Measured');
+      const lab = weakest(H.valueLabel, safety.tearOff.labels?.[type] ?? safety.tearOff.valueLabel, isNum(c().layers) ? 'Draft' : 'Measured');
       const hiD = suggestDumpsters(tw.high, safety.dumpsters), midD = suggestDumpsters(tw.tons, safety.dumpsters), loD = suggestDumpsters(tw.low, safety.dumpsters);
-      const dlabel = (d) => (d ? `${d.count} × ${d.yd} yd (up to ${fmt(d.maxTons, 0)} tons each)` : 'unknown');
+      const incl = (d) => (isNum(d.minTons) && isNum(d.maxTonsHi) && d.minTons !== d.maxTonsHi ? `about ${fmt(d.minTons, 0)} to ${fmt(d.maxTonsHi, 0)} tons included` : `up to ${fmt(d.maxTons, 0)} tons`);
+      const dlabel = (d) => (d ? `${d.count} × ${d.yd} yd (${incl(d)} each)` : 'unknown');
       const dmain = tw.hasPm ? midD : hiD;
-      tearOut.append(
+      tearOut.append(...[
         row('Squares', `${fmtPm(H.squares, H.areaPct != null ? H.squares * H.areaPct / 100 : null, 1)} sq`, H.valueLabel),
-        row('Weight', `${fmt(tw.tons, 1)} tons${tw.hasPm ? ` (${fmtRange(tw.low, tw.high, 1)})` : ''}`, lab, `${tw.layers} layer${tw.layers > 1 ? 's' : ''} × ${fmt(tw.lbPerSq, 0)} lb per square (shingle and underlayment)`),
-        row('Dumpster', el('b', {}, dlabel(dmain)), weakest(lab, dmain?.valueLabel ?? 'Illustrative'), tw.hasPm && dlabel(hiD) !== dlabel(midD) ? `at the high end of the \u00b1 (${fmt(tw.high, 1)} tons): ${dlabel(hiD)}. Plan a second can or a return trip.` : 'sized for the weight above'));
+        row('Weight', `${fmt(tw.tons, 1)} tons${tw.hasPm ? ` (${fmtRange(tw.low, tw.high, 1)})` : ''}`, lab, `${tw.layers} layer${tw.layers > 1 ? 's' : ''} × ${fmt(tw.lbPerSq, 0)} lb per square (shingle and underlayment)${tw.weightRange ? `, sources range ${fmt(tw.lbPerSqRange[0], 0)} to ${fmt(tw.lbPerSqRange[1], 0)}` : ''}`),
+        tw.wetTons != null ? row('If rained on', `${fmt(tw.wetTons, 1)} tons${tw.wetHigh != null ? ` (up to ${fmt(tw.wetHigh, 1)})` : ''}`, lab, safety.tearOff.wetFactor?.note ?? null) : null,
+        row('Dumpster', el('b', {}, dlabel(dmain)), weakest(lab, dmain?.valueLabel ?? 'Illustrative'), tw.hasPm && dlabel(hiD) !== dlabel(midD) ? `at the high end of the \u00b1 (${fmt(tw.high, 1)} tons): ${dlabel(hiD)}. Plan a second can or a return trip.` : 'sized for the weight above')].filter(Boolean));
+      if (dmain?.note) tearOut.append(el('p', { class: 'hint' }, dmain.note));
+      if (safety.tearOff.note) tearOut.append(el('p', { class: 'hint' }, safety.tearOff.note));
       if (tw.layers > 1) tearOut.append(el('p', { class: 'hint' }, 'More than one layer: the deck under the oldest layer may need repair, and the extra weight can fill a dumpster sooner than the squares suggest.'));
     }
-    const credit = safety.fixture ? ' Weights, vent units and dumpster sizes come from a small stand-in file, not yet the researched data.' : '';
-    src.replaceChildren('Source: pitch factor is geometry. Weights per square and dumpster limits: ', chip(safety.tearOff.valueLabel), (safety.tearOff.sources?.[0]?.name ? ` ${safety.tearOff.sources[0].name.replace(/\.$/, '')}.` : ''), ` Typed inputs are Draft.${credit}`);
+    const credit = safety.fixture ? ' Weights, vent units and dumpster sizes come from a small stand-in file, not yet the researched data.' : ' The ridge and intake vent units are built in (18 and 9 sq in of net free area per foot): check the label of the vent you buy.';
+    src.replaceChildren(el('span', {}, 'Source: pitch factor is geometry. Weights per square and dumpster limits: ', chip(safety.tearOff.valueLabel), safety.tearOff.sources?.length ? [' ', ...safety.tearOff.sources.slice(0, 4).flatMap((x, i) => [i ? '; ' : '', link(x.name, x.url)]), '.'] : '', ' Typed inputs are Draft.', credit));
   }
   return { el: root, update, rebuild: () => { balChk.checked = !!c().balanced; shareSel.value = String(c().intakeShare ?? 0.5); shingleSel.value = c().shingle ?? 'architectural'; riseIn.value = c().rise ?? ''; atticIn.value = c().atticFt2 ?? ''; layersIn.value = c().layers ?? ''; update(); } };
 }

@@ -15,7 +15,7 @@ export function el(tag, attrs = {}, ...kids) {
 }
 
 /** The label chip: the word is always shown, colour only helps. */
-export const chip = (label) => el('span', { class: `jt-chip jt-${String(label).toLowerCase()}`, title: LABEL_HELP[label] || '' }, label);
+export const chip = (label, help) => el('span', { class: `jt-chip jt-${String(label).toLowerCase()}`, title: help || LABEL_HELP[label] || '' }, label);
 
 export function fmt(x, d = 0) {
   if (!isNum(x)) return 'unknown';
@@ -55,4 +55,9 @@ export function numInput({ id, label, value, min, max, step = 'any', width = 88,
   if (value != null) inp.value = value;
   inp.addEventListener('change', () => onChange(inp.value === '' ? null : Number(inp.value), inp));
   return inp;
+}
+
+/** A credit ({ name, url, use }) as a line: the name as a link, then what it was used for. */
+export function creditLine(c) {
+  return el('p', { class: 'hint' }, c.url ? link(c.name, c.url) : c.name, c.use ? ` (${c.use})` : '');
 }

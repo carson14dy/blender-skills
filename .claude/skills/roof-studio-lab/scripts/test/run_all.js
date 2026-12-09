@@ -1,5 +1,5 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
-// node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, jobtools, lab, wasm, phone, dark, webgpu, iframe (default: all)
 const fs = require('fs');
 const { open, errors } = require('./lib');
 // LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
@@ -520,12 +520,199 @@ async function measure() {
   if (res.failed) process.exitCode = 1;
 }
 
+// Job tools tab (js/jobtools*.js): every card for both houses, the owner's entries in the project file, presentation mode without a "$",
+// no request outside the site, missing data files tolerated, and screenshots at desktop and phone width in light and dark.
+async function jobtools() {
+  const res = { checks: {}, houses: {}, steps: {} };
+  const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
+  const HOUSES = { '1601-s-discovery-ave': { faces: 5, city: 'City of Sioux Falls', county: 'Minnehaha County', tier: 'Measured', steep: true }, 'missoula-office': { faces: 4, city: 'City of Missoula', county: 'Missoula County', tier: 'Inferred', steep: false } };
+  const CARDS = ['jtCrew', 'jtCalc', 'jtCode', 'jtStorm', 'jtDaylight'];
+  const CAMERA_ERR = /Failed to load resource/;
+  const openJ = async (scheme, width, height, mobile, house, hash = '') => {
+    const o = await open({ url: `${BASE}/?measured=${house}&tab=jobs${hash}`, width, height, scheme, mobile });
+    o.page.setDefaultTimeout(120000);
+    o.reqs = []; o.page.on('request', (r) => o.reqs.push(r.url()));
+    await o.page.waitForSelector('#jtCrew .jt-row, #jtCrew .jt-out p', { state: 'attached' });
+    await o.page.waitForFunction(() => document.querySelectorAll('#jtDays tbody tr').length === 14 && document.querySelector('#jtAreas h4'), null, { timeout: 60000 });
+    return o;
+  };
+  const paneText = (page) => page.evaluate(() => document.getElementById('jobPane').innerText);
+  const outside = (page, extra) => page.evaluate((extra) => {
+    const urls = [...performance.getEntriesByType('resource').map((e) => e.name), ...extra];
+    return [...new Set(urls)].filter((u) => { if (/^(blob|data):/.test(u)) return false; try { const h = new URL(u).hostname; return !/^(127\.0\.0\.1|localhost)$/.test(h) && !/jsdelivr|fonts\.g|unpkg|cdnjs/.test(h); } catch (_) { return false; } });
+  }, extra);
+
+  for (const [house, X] of Object.entries(HOUSES)) {
+    const { browser, page, logs, reqs } = await openJ('light', 1280, 900, false, house);
+    const R = (res.houses[house] = {});
+    const T = await paneText(page);
+    // 1. every card renders with content
+    R.cards = await page.evaluate((ids) => Object.fromEntries(ids.map((id) => { const e = document.getElementById(id); return [id, e ? e.innerText.length : -1]; })), CARDS);
+    ok(`${house}: all five cards render`, Object.values(R.cards).every((n) => n > 150), R.cards);
+    ok(`${house}: no NaN, undefined, Infinity or null in the text`, !/NaN|undefined|Infinity|\bnull\b/.test(T), T.match(/.{0,30}(NaN|undefined|Infinity|\bnull\b).{0,30}/)?.[0]);
+    ok(`${house}: no "$" in the job tools (no prices)`, !/\$/.test(T), T.match(/.{0,30}\$.{0,30}/)?.[0]);
+    // 2. crew and safety
+    R.crew = await page.evaluate(() => ({ faces: document.querySelectorAll('#jtCrew .jt-face').length, steep: document.querySelectorAll('#jtCrew .jt-face.is-steep').length, warn: document.querySelectorAll('#jtCrew .jt-warn').length,
+      cites: document.querySelectorAll('#jtCrew .jt-cite').length, out: document.querySelector('#jtCrew .jt-out').innerText, head: document.getElementById('jtHead').innerText, rows: document.querySelectorAll('#jtCrew .jt-rates tbody tr').length,
+      chips: [...document.querySelectorAll('#jtCrew .jt-out .jt-chip')].map((c) => c.textContent), rateChips: [...document.querySelectorAll('#jtCrew .jt-rates tbody .jt-chip')].map((c) => c.textContent) }));
+    ok(`${house}: ${X.faces} roof faces each with a class and a setup`, R.crew.faces === X.faces && R.crew.cites >= 3, R.crew);
+    ok(`${house}: fall class is ${X.steep ? 'steep on every face' : 'flagged where the ± crosses 4/12'}`, X.steep ? R.crew.steep === X.faces && R.crew.warn === 0 : R.crew.warn === X.faces, R.crew);
+    ok(`${house}: crew-days show a ± range and the house label`, /crew-days/.test(R.crew.out) && /\(\d+(\.\d+)? to \d+(\.\d+)?\)/.test(R.crew.out) && R.crew.chips.includes(X.tier), R.crew);
+    ok(`${house}: default rates are Illustrative`, R.crew.chips.filter((c) => c === 'Illustrative').length >= 3 && R.crew.rateChips.length === R.crew.rows && R.crew.rateChips.every((c) => c === 'Illustrative'), R.crew);
+    ok(`${house}: the house line names its label and its ±`, new RegExp(X.tier).test(R.crew.head) && /±|own range|range/.test(R.crew.head), R.crew.head);
+    // 3. calculators
+    R.calc = await page.evaluate(() => ({ pitch: document.getElementById('jtPitchOut').innerText, vent: document.getElementById('jtVentOut').innerText, tear: document.getElementById('jtTearOut').innerText }));
+    ok(`${house}: pitch factor, ventilation and tear-off results`, /Factor\n1\.\d{3}/.test(R.calc.pitch) && /Net free area/.test(R.calc.vent) && /Ridge vent/.test(R.calc.vent) && /tons/.test(R.calc.tear) && /yd/.test(R.calc.tear), R.calc);
+    ok(`${house}: calculators carry the roof's ±`, /±/.test(R.calc.pitch) && /±/.test(R.calc.tear) && /Squares\n[\d.,]+ ± /.test(R.calc.tear), R.calc);
+    // 4. code sheet and storm history
+    R.code = await page.evaluate(() => ({ areas: [...document.querySelectorAll('#jtAreas h4')].map((h) => h.textContent), chips: [...new Set([...document.querySelectorAll('#jtAreas .jt-chip')].map((c) => c.textContent))], enter: document.querySelectorAll('#jtAreas input[type=number]').length,
+      sources: document.querySelectorAll('#jtAreas .jt-fsrc').length }));
+    ok(`${house}: code sheet matched ${X.city}`, R.code.areas.some((a) => a.includes(X.city)) && R.code.areas.length === 1 && R.code.sources >= 3 && R.code.enter >= 2, R.code);
+    ok(`${house}: code facts carry status chips`, R.code.chips.includes('you enter') && (R.code.chips.includes('to confirm') || R.code.chips.includes('confirmed')), R.code.chips);
+    R.storm = await page.evaluate(() => ({ county: document.getElementById('jtStormCounty').selectedOptions[0].textContent, bars: document.querySelectorAll('#jtStorm svg.jt-strip g').length, text: document.getElementById('jtStormOut').innerText, label: document.getElementById('jtStorm').innerText }));
+    ok(`${house}: storm card shows the job's county and a 15-year strip with the zone caveat`, R.storm.county.includes(X.county) && R.storm.bars === 15 && /Hail reports/.test(R.storm.text) && /placed through a forecast zone/.test(R.storm.text), R.storm);
+    // 5. daylight: 14 consecutive days starting today in the house's zone
+    R.day = await page.evaluate(() => { const rows = [...document.querySelectorAll('#jtDays tbody tr')]; const tz = window.roofStudio.sunState().tz; const today = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
+      return { n: rows.length, first: rows[0].dataset.day, today, work: rows.map((r) => r.lastElementChild.querySelector('.mono').textContent), tz }; });
+    ok(`${house}: 14 days of daylight starting today at the house`, R.day.n === 14 && R.day.first === R.day.today && R.day.work.every((w) => /^\d+:\d\d$/.test(w)), R.day);
+    // 6. the owner's entries: rates turn Measured, snow and wind are kept per area, and they survive a save and reopen
+    const before = await page.evaluate(() => document.querySelector('#jtCrew .jt-out').innerText.match(/Total\n([\d.]+)/)?.[1]);
+    const band = await page.evaluate(() => window.roofStudio.solarFaces()[0].pitch).then((p) => (parseFloat(p) <= 6 ? 0 : parseFloat(p) <= 9 ? 1 : 2));
+    await page.evaluate(() => { document.querySelector('#jtCrew .jt-rates').open = true; });
+    await page.fill(`#jtRatetear${band}`, '40'); await page.fill(`#jtRateinstall${band}`, '30'); await page.fill('#jtCrewSize', '2'); await page.press('#jtCrewSize', 'Tab');
+    const areaId = await page.evaluate(() => document.querySelector('#jtAreas input[type=number]').id.replace(/^jtFact-/, '').replace(/-[a-z_]+$/, ''));
+    await page.fill(`#jtFact-${areaId}-design_wind_speed`, '115'); await page.fill(`#jtFact-${areaId}-ground_snow_load`, '42'); await page.press(`#jtFact-${areaId}-ground_snow_load`, 'Tab');
+    await page.fill('#jtAttic', '1800'); await page.selectOption('#jtShingle', 'threeTab'); await page.fill('#jtTearLayers', '2'); await page.press('#jtTearLayers', 'Tab');
+    await page.waitForTimeout(300);
+    R.entered = await page.evaluate(() => ({ out: document.querySelector('#jtCrew .jt-out').innerText, chips: [...document.querySelectorAll('#jtCrew .jt-rates tbody tr .jt-chip')].map((c) => c.textContent), project: window.roofStudio.project().jobtools,
+      vent: document.getElementById('jtVentOut').innerText, tear: document.getElementById('jtTearOut').innerText }));
+    const after = R.entered.out.match(/Total\n([\d.]+)/)?.[1];
+    ok(`${house}: typing your own rates changes the crew-days and relabels them Measured`, R.entered.chips.includes('Measured') && after && before && after !== before && /With 2 people/.test(R.entered.out), { before, after, chips: R.entered.chips });
+    ok(`${house}: rates, crew size, snow, wind and calculator inputs are in the project file`, R.entered.project?.crew?.rates?.[band]?.tear === 40 && R.entered.project.crew.size === 2 && R.entered.project.areas?.[areaId]?.design_wind_speed === 115 && R.entered.project.areas[areaId].ground_snow_load === 42
+      && R.entered.project.calc.atticFt2 === 1800 && R.entered.project.calc.shingle === 'threeTab' && R.entered.project.calc.layers === 2, R.entered.project);
+    ok(`${house}: typed calculator inputs are used and labelled Draft`, /1,800 sq ft/.test(R.entered.vent) && /2 layers/.test(R.entered.tear) && /Draft/.test(R.entered.vent), R.entered.vent.slice(0, 160));
+    const saved = JSON.parse(JSON.stringify(R.entered.project));
+    await page.evaluate(async (p) => { const proj = window.roofStudio.project(); proj.jobtools = { version: 1, crew: { size: 4, layers: 1, rates: {} }, calc: {}, areas: {} }; await window.roofStudio.loadProject(proj); }, null);
+    await page.waitForTimeout(500);
+    const cleared = await page.evaluate(() => window.roofStudio.project().jobtools);
+    ok(`${house}: opening a project with no entries clears them`, !Object.keys(cleared.crew.rates).length && !Object.keys(cleared.areas).length && cleared.crew.size === 4, cleared);
+    await page.evaluate(async (j) => { const proj = window.roofStudio.project(); proj.jobtools = j; await window.roofStudio.loadProject(proj); }, saved);
+    await page.waitForTimeout(800);
+    R.reopen = await page.evaluate((areaId) => ({ size: document.getElementById('jtCrewSize').value, wind: document.getElementById(`jtFact-${areaId}-design_wind_speed`)?.value, snow: document.getElementById(`jtFact-${areaId}-ground_snow_load`)?.value, attic: document.getElementById('jtAttic').value, project: window.roofStudio.project().jobtools }), areaId);
+    ok(`${house}: reopening the saved project brings the entries back`, R.reopen.size === '2' && R.reopen.wind === '115' && R.reopen.snow === '42' && R.reopen.attic === '1800' && JSON.stringify(R.reopen.project) === JSON.stringify(saved), R.reopen);
+    // 7. presentation mode
+    await page.evaluate(() => { document.getElementById('jtPresent').scrollIntoView(); });
+    const listHasPrice = await page.evaluate(() => /\$/.test(document.getElementById('quotePane').innerText));
+    const stageW0 = await page.evaluate(() => document.getElementById('stage').clientWidth);
+    await page.click('#jtPresent'); await page.waitForTimeout(600);
+    R.present = await page.evaluate(() => ({ on: document.body.classList.contains('presenting'), hash: location.hash, text: document.body.innerText, panel: getComputedStyle(document.getElementById('panel')).display, toolbar: getComputedStyle(document.querySelector('.toolbar')).display,
+      stageW: document.getElementById('stage').clientWidth, win: window.innerWidth, est: document.getElementById('presEst').innerText, cred: document.getElementById('presCred').innerText, canvasW: document.querySelector('#stage canvas').clientWidth }));
+    ok(`${house}: presentation mode is on, in the hash, and the 3D view is enlarged`, R.present.on && R.present.hash === '#present=1' && R.present.panel === 'none' && R.present.toolbar === 'none' && R.present.stageW === R.present.win && R.present.stageW > stageW0 && R.present.canvasW === R.present.win, { ...R.present, text: undefined });
+    ok(`${house}: presentation mode shows no "$"` + (listHasPrice ? ' (while the priced list does have one)' : ''), !/\$/.test(R.present.text) && (house !== '1601-s-discovery-ave' || listHasPrice), { dollar: R.present.text.match(/.{0,30}\$.{0,30}/)?.[0], listHasPrice });
+    ok(`${house}: presentation mode hides crew, safety, code and the tier labels`, !/Crew and safety|Fall protection|Code sheet|Storm history|Desk estimate|Field-confirmed|Illustrative|Draft|Inferred/.test(R.present.text), R.present.text.slice(0, 300));
+    ok(`${house}: presentation mode says Estimate only and carries the data credits`, /^Estimate only/.test(R.present.est) && (house === '1601-s-discovery-ave' ? /City of Sioux Falls, CC BY 4\.0/.test(R.present.cred) : /City of Missoula 2026/.test(R.present.cred) && /Montana State Library/.test(R.present.cred)), { est: R.present.est, cred: R.present.cred });
+    await page.screenshot({ path: `${SH}/jobtools-${house}-present-after.png` });
+    await page.click('#presBefore'); await page.waitForTimeout(500);
+    R.before = await page.evaluate(() => ({ t: window.roofStudio.state.t, hash: location.hash, pressed: document.getElementById('presBefore').getAttribute('aria-pressed') }));
+    ok(`${house}: the Before switch shows the existing roof and goes in the hash`, R.before.t === 0 && R.before.hash === '#present=1&view=before' && R.before.pressed === 'true', R.before);
+    await page.screenshot({ path: `${SH}/jobtools-${house}-present-before.png` });
+    await page.click('#presAfter'); await page.waitForTimeout(500);
+    R.after = await page.evaluate(() => ({ t: window.roofStudio.state.t, d: window.roofStudio.state.duration, hash: location.hash }));
+    ok(`${house}: the After switch shows the finished roof`, R.after.t > 0.99 * R.after.d && R.after.hash === '#present=1', R.after);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    R.exit = await page.evaluate(() => ({ on: document.body.classList.contains('presenting'), hash: location.hash, panel: getComputedStyle(document.getElementById('panel')).display, pane: !document.querySelector('.pane[data-pane="jobs"]').hidden }));
+    ok(`${house}: Esc leaves presentation mode and clears the hash`, !R.exit.on && R.exit.hash === '' && R.exit.panel !== 'none' && R.exit.pane, R.exit);
+    await page.click('#tbPresent'); await page.waitForTimeout(300); await page.click('#presExit'); await page.waitForTimeout(300);
+    ok(`${house}: the toolbar button enters and the Exit button leaves`, await page.evaluate(() => !document.body.classList.contains('presenting') && location.hash === ''), null);
+    // 8. nothing left the site
+    const ext = await outside(page, reqs);
+    ok(`${house}: no request outside the site and the pinned CDNs`, ext.length === 0, ext.slice(0, 5));
+    R.errors = errors(logs);
+    ok(`${house}: no console errors`, R.errors.length === 0, R.errors);
+    await browser.close();
+  }
+
+  // 9. the saved link reopens presentation mode
+  {
+    const { browser, page, logs } = await open({ url: `${BASE}/?measured=1601-s-discovery-ave&tab=materials#present=1&view=before`, width: 1280, height: 800 });
+    await page.waitForFunction(() => document.body.classList.contains('presenting'), null, { timeout: 60000 }); await page.waitForTimeout(800);
+    res.steps.reopen = await page.evaluate(() => ({ t: window.roofStudio.state.t, hash: location.hash, dollar: /\$/.test(document.body.innerText), before: document.getElementById('presBefore').getAttribute('aria-pressed') }));
+    ok('a #present=1&view=before link reopens presentation mode on the existing roof, with no "$"', res.steps.reopen.t === 0 && !res.steps.reopen.dollar && res.steps.reopen.before === 'true' && res.steps.reopen.hash === '#present=1&view=before', res.steps.reopen);
+    await page.evaluate(() => { location.hash = ''; }); await page.waitForTimeout(400);
+    ok('clearing the hash leaves presentation mode', await page.evaluate(() => !document.body.classList.contains('presenting')), null);
+    res.steps.reopenErrors = errors(logs); ok('reopen link: no console errors', !res.steps.reopenErrors.length, res.steps.reopenErrors);
+    await browser.close();
+  }
+
+  // 10. Missoula after the field-confirm form: the card follows the tier and uses its own ±
+  {
+    const { browser, page, logs } = await openJ('light', 1280, 900, false, 'missoula-office');
+    const head0 = await page.evaluate(() => document.getElementById('jtHead').innerText);
+    await page.click('.tab[data-tab="list"]'); await page.waitForSelector('#mfApply');
+    const sp = await page.evaluate(() => window.roofStudio.measure.state().doc.fieldConfirm);
+    for (const f of sp.faces) await page.fill(`#mfG${f.planeId}`, '4');
+    for (let i = 0; i < 2; i++) { const ft = sp.tapes[i].modelLengthFt; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); }
+    await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(1200);
+    await page.click('.tab[data-tab="jobs"]'); await page.waitForTimeout(600);
+    res.steps.field = await page.evaluate(() => ({ head: document.getElementById('jtHead').innerText, crew: document.querySelector('#jtCrew .jt-out').innerText, face: document.querySelector('#jtCrew .jt-face-h').innerText, chips: [...document.querySelectorAll('#jtCrew .jt-out .jt-chip')].map((c) => c.textContent) }));
+    ok('desk estimate head says Inferred and +-9% / +-1/12', /Inferred/.test(head0) && /9% area/.test(head0) && /1\/12 pitch/.test(head0), head0);
+    ok('after field-confirm the job tools say Field-confirmed and Measured, with the field ±', /Field-confirmed/.test(res.steps.field.head) && /Measured/.test(res.steps.field.head) && !/9% area/.test(res.steps.field.head) && /± 0\.25/.test(res.steps.field.face), res.steps.field);
+    res.steps.fieldErrors = errors(logs); ok('field-confirm: no console errors', !res.steps.fieldErrors.length, res.steps.fieldErrors);
+    await browser.close();
+  }
+
+  // 11. the data files are optional: with all three missing the cards say so and nothing breaks
+  {
+    const { browser, page, logs } = await open({ url: `${BASE}/?measured=missoula-office&tab=materials`, width: 1280, height: 900 });
+    await page.route('**/catalog/jobtools/*.json', (r) => r.fulfill({ status: 404, body: 'not found' }));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => window.roofStudio && document.getElementById('loading')?.hidden, null, { timeout: 120000 });
+    await page.click('.tab[data-tab="jobs"]'); await page.waitForTimeout(1500);
+    res.steps.missing = await page.evaluate(() => ({ crew: document.getElementById('jtCrew').innerText, code: document.getElementById('jtAreas').innerText, storm: document.getElementById('jtStormOut').innerText, text: document.getElementById('jobPane').innerText }));
+    ok('missing data files: crew-days still work with Illustrative defaults and say the file is missing', /crew-days/.test(res.steps.missing.crew) && /Illustrative/.test(res.steps.missing.crew) && /not found/.test(res.steps.missing.crew), res.steps.missing.crew.slice(-300));
+    ok('missing data files: code sheet and storm say unknown, not zero', /No code sheet file/.test(res.steps.missing.code) && /unknown, not zero/.test(res.steps.missing.storm) && !/NaN|undefined/.test(res.steps.missing.text), res.steps.missing);
+    const bad = errors(logs).filter((l) => !CAMERA_ERR.test(l));
+    ok('missing data files: no page errors', !bad.length, bad);
+    await browser.close();
+  }
+
+  // 12. screenshots and layout: desktop and phone, light and dark, both houses
+  for (const [scheme, w, h, mobile, name] of [['light', 1280, 900, false, 'desktop-light'], ['dark', 1280, 900, false, 'desktop-dark'], ['light', 390, 844, true, 'phone-light'], ['dark', 390, 844, true, 'phone-dark']]) {
+    for (const house of Object.keys(HOUSES)) {
+      const o = await openJ(scheme, w, h, mobile, house);
+      const key = `${name}-${house}`;
+      const lay = () => o.page.evaluate(() => { const cards = [...document.querySelectorAll('#jobPane .jt-card')].map((c) => c.getBoundingClientRect()); const pane = document.getElementById('jobPane');
+        return { hscroll: document.documentElement.scrollWidth > window.innerWidth, paneOverflow: pane.scrollWidth > pane.clientWidth + 1, minLeft: Math.min(...cards.map((r) => r.left)), maxRight: Math.max(...cards.map((r) => r.right)), win: window.innerWidth,
+          wide: [...pane.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).length }; });
+      await o.page.screenshot({ path: `${SH}/jobtools-${key}-top.png` });
+      let L = await lay();
+      for (const id of CARDS) {
+        await o.page.evaluate((id) => document.getElementById(id).scrollIntoView({ block: 'start' }), id); await o.page.waitForTimeout(150);
+        await o.page.screenshot({ path: `${SH}/jobtools-${key}-${id}.png` });
+        const l2 = await lay(); L = { ...L, hscroll: L.hscroll || l2.hscroll, paneOverflow: L.paneOverflow || l2.paneOverflow, wide: Math.max(L.wide, l2.wide) };
+      }
+      ok(`${key}: no horizontal scroll, 16 px gutters`, !L.hscroll && !L.paneOverflow && L.wide === 0 && L.minLeft >= 15.5 && L.maxRight <= L.win - 15.5 + (mobile ? 0.5 : 400), L);
+      await o.page.evaluate(() => document.getElementById('jtPresent').click()); await o.page.waitForTimeout(700);
+      await o.page.screenshot({ path: `${SH}/jobtools-${key}-present.png` });
+      const pl = await o.page.evaluate(() => { const b = document.getElementById('presBar').getBoundingClientRect(); return { left: b.left, right: b.right, win: window.innerWidth, hscroll: document.documentElement.scrollWidth > window.innerWidth, dollar: /\$/.test(document.body.innerText) }; });
+      ok(`${key}: presentation view fits, no horizontal scroll, no "$"`, !pl.hscroll && !pl.dollar && pl.left >= 0 && pl.right <= pl.win + 0.5, pl);
+      const e = errors(o.logs); ok(`${key}: no console errors`, !e.length, e);
+      res.steps[key] = { layout: L, errors: e };
+      await o.browser.close();
+    }
+  }
+  save('jobtools', res);
+  console.log('jobtools', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, errors: [...Object.values(res.houses).map((h) => h.errors)].flat() }));
+  if (res.failed) process.exitCode = 1;
+}
+
 (async () => {
   if (want('tabs')) await tabs();
   if (want('suppliers')) await suppliers();
   if (want('prices')) await prices();
   if (want('list')) await list();
   if (want('measure')) await measure();
+  if (want('jobtools')) await jobtools();
   if (want('lab')) await lab('', 'lab');
   if (want('wasm')) await lab('/wasm', 'lab-wasm');
   if (want('phone')) { await phone('light'); await phone('dark'); }

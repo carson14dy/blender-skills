@@ -8,8 +8,11 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.join(here, '..', '..', '..', '..', '..', 'handoffs', 'studio-lab', 'site');
 const M = await import(path.join(site, 'js', 'jobtools-math.js'));
-const rd = (f) => JSON.parse(fs.readFileSync(path.join(site, 'catalog', 'jobtools', f), 'utf8'));
-const safety = M.normalizeSafety(rd('safety.json'));
+const A = await import(path.join(site, 'js', 'jobtools-adapt.js'));
+const rd = (f) => JSON.parse(fs.readFileSync(path.join(site, 'catalog', 'jobtools', f), 'utf8'));        // the data lane's real files
+const fx = (f) => JSON.parse(fs.readFileSync(path.join(here, 'fixtures', 'jobtools', `standin-${f}`), 'utf8')); // the small stand-ins in the spec's shape
+const safety = M.normalizeSafety(fx('safety.json'));       // most tests below pin exact bands, so they use the stand-in
+const realSafety = M.normalizeSafety(rd('safety.json'));
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} vs ${b}`);
 
 const face = (pitch12, areaFt2, label = 'F') => ({ label, dir: 'S', pitch12, areaFt2 });
@@ -156,7 +159,7 @@ test('tear-off weight: squares x layers x (shingle + underlayment) / 2000, with 
 });
 test('dumpster: the smallest single one that holds the tons, else that many of the biggest', () => {
   const d = [{ yd: 30, maxTons: 5 }, { yd: 10, maxTons: 2 }, { yd: 20, maxTons: 4 }];
-  assert.deepEqual(M.suggestDumpsters(1.5, d), { count: 1, yd: 10, maxTons: 2, totalTons: 2, valueLabel: 'Illustrative' });
+  assert.deepEqual(M.suggestDumpsters(1.5, d), { count: 1, yd: 10, maxTons: 2, minTons: null, maxTonsHi: null, totalTons: 2, note: null, valueLabel: 'Illustrative' });
   assert.equal(M.suggestDumpsters(2, d).yd, 10); assert.equal(M.suggestDumpsters(2.01, d).yd, 20); assert.equal(M.suggestDumpsters(5, d).yd, 30);
   const big = M.suggestDumpsters(11, d); assert.equal(big.count, 3); assert.equal(big.yd, 30); assert.equal(big.totalTons, 15);
   assert.equal(M.suggestDumpsters(null, d), null); assert.equal(M.suggestDumpsters(3, []), null);
@@ -165,7 +168,8 @@ test('dumpster: the smallest single one that holds the tons, else that many of t
 // ---------------------------------------------------------------------------
 // step 3: code sheet and storm history
 
-const code = rd('code-sheet.json'), storm = rd('storm-history.json');
+const code = A.adaptCode(fx('code-sheet.json')), storm = A.adaptStorm(fx('storm-history.json'));
+const realCode = A.adaptCode(rd('code-sheet.json')), realStorm = A.adaptStorm(rd('storm-history.json'));
 const MSO = { city: 'Missoula', county: 'Missoula', countyFips: '30063', state: 'MT' };
 const SF = { city: 'Sioux Falls', county: 'Minnehaha', countyFips: '46099', state: 'SD' };
 
@@ -262,4 +266,108 @@ test('presentation hash: parse, build, keep other keys, off removes it', () => {
   assert.equal(M.presentHash('', { on: true }), '#present=1'); assert.equal(M.presentHash('', { on: true, before: true }), '#present=1&view=before');
   assert.equal(M.presentHash('#a=1', { on: true }), '#a=1&present=1'); assert.equal(M.presentHash('#a=1&present=1&view=before', { on: false }), '#a=1'); assert.equal(M.presentHash('#present=1', { on: false }), '');
   assert.deepEqual(M.parsePresentHash(M.presentHash('#x=2', { on: true, before: true })), { on: true, before: true }); // round trip
+});
+
+// ---------------------------------------------------------------------------
+// the data lane's real files, through the adapters
+
+test('adapters: the stand-in shape passes through unchanged and the real shape becomes the same internal shape', () => {
+  assert.equal(realSafety.missing, false); assert.equal(realSafety.fallProtection.steepOver, 4); assert.equal(realSafety.fallProtection.triggerFt, 6);
+  assert.equal(realSafety.fallProtection.citations.length, 4); assert.match(realSafety.fallProtection.citations[0].id, /^29 CFR 1926\.501\(b\)\(13\)$/); assert.match(realSafety.fallProtection.citations[1].text, /greater than 4 in 12/);
+  assert.deepEqual(realSafety.crew.bands.map((b) => [b.maxPitch, b.tearOffSqPerDay, b.installSqPerDay]), [[6, 30, 25], [9, 22, 18], [null, 15, 12]]);
+  assert.equal(realSafety.crew.extraLayerTearOffMultiplier, 1.5); assert.equal(realSafety.crew.referenceCrew, 4); assert.equal(realSafety.crew.valueLabel, 'Illustrative');
+  assert.deepEqual(realSafety.tearOff.weightsLbPerSq, { threeTab: 200, architectural: 300, shake: 350, underlayment: 10 }); assert.deepEqual(realSafety.tearOff.ranges.architectural, [230, 430]); assert.equal(realSafety.tearOff.wetFactor.value, 1.175);
+  assert.deepEqual(realSafety.dumpsters.map((d) => d.yd), [10, 20, 30, 40]); close(realSafety.dumpsters[1].maxTons, 2.5); assert.equal(realSafety.dumpsters[1].minTons, 2); assert.equal(realSafety.dumpsters[1].maxTonsHi, 3);
+  assert.equal(realSafety.ventilation.ratio, 150); assert.equal(realSafety.ventilation.balancedRatio, 300); assert.ok(realSafety.ventilation.units.ridge.nfaPerFt > 0); assert.equal(realSafety.sealing.minF, 40);
+  assert.ok(realSafety.credits.length >= 5 && realSafety.credits.every((c) => c.name && 'url' in c));
+  // the stand-in shape survives: same keys, credits become objects
+  assert.equal(safety.fallProtection.citations.length, 3); assert.equal(safety.crew.bands.length, 5); assert.ok(safety.credits.every((c) => typeof c.name === 'string'));
+  assert.equal(A.adaptSafety(null), null); assert.equal(A.adaptSafety([]), null); assert.equal(M.normalizeSafety('junk').missing, true);
+});
+test('adapters: statuses, placeholder values and credits in the code sheet', () => {
+  assert.deepEqual(['to-confirm', 'owner-entry', 'confirmed', 'to confirm', 'you enter', 'weird', undefined].map(A.normStatus), ['to confirm', 'you enter', 'confirmed', 'to confirm', 'you enter', 'to confirm', 'to confirm']);
+  const f = realCode.areas.find((a) => a.id === 'missoula-city').facts;
+  const ice = f.find((x) => x.key === 'ice_barrier'); assert.equal(ice.value, null); assert.equal(ice.status, 'to confirm'); // the file's literal "to-confirm" value is not a value
+  assert.equal(f.find((x) => x.key === 'ground_snow_load').status, 'you enter'); assert.equal(f.find((x) => x.key === 'min_roof_snow_load').value, 30);
+  assert.ok(realCode.credits.every((c) => c.name)); assert.equal(A.adaptCode({ areas: 'no' }), null); assert.equal(A.adaptCode(null), null);
+  assert.deepEqual(A.normCredit('Plain text'), { name: 'Plain text', url: null, use: null }); assert.equal(A.normCredit({}), null); assert.equal(A.normCredit(42), null);
+});
+test('real code sheet: every area has match keys and facts with a label, status, label chip and source; the owner-entry facts have no value', () => {
+  assert.ok(realCode.areas.length >= 5);
+  for (const a of realCode.areas) {
+    assert.ok(a.id && a.name && a.match && Object.keys(a.match).length, a.id);
+    for (const f of a.facts) {
+      assert.ok(f.key && f.label, `${a.id} ${f.key}`); assert.ok(M.FACT_STATUSES.includes(f.status), `${a.id} ${f.key} ${f.status}`); assert.ok(M.isLabel(f.valueLabel), `${a.id} ${f.key} ${f.valueLabel}`);
+      assert.ok(f.source?.name, `${a.id} ${f.key} has a source`); if (f.status === 'you enter') assert.equal(f.value, null, `${a.id} ${f.key}`);
+      if (f.status === 'confirmed') assert.ok(f.source.url && f.fetched_at, `${a.id} ${f.key}: a confirmed fact names the page and the day it was read`);
+    }
+  }
+});
+test('real code sheet: Missoula city is not also the county; outside the city only the county applies; Sioux Falls is its own', () => {
+  const ids = (loc) => M.matchAreas(realCode.areas, loc).map((a) => a.id);
+  assert.deepEqual(ids(MSO), ['missoula-city']);
+  assert.deepEqual(ids({ county: 'Missoula', countyFips: '30063', state: 'MT' }), ['missoula-county']); // no city: outside every city
+  assert.deepEqual(ids({ ...MSO, outsideCity: true }), ['missoula-city', 'missoula-county']);
+  assert.deepEqual(ids(SF), ['sioux-falls']); assert.deepEqual(ids({ city: 'Helena', county: 'Lewis and Clark', countyFips: '30049', state: 'MT' }), ['helena-lewis-clark']);
+  assert.deepEqual(ids({ city: 'Missoula', state: 'MT' }), []); // no county on file: the city area needs the county too
+});
+test('real storm history: field names are read, per-year counts add up to the county totals, unknown max is null', () => {
+  assert.equal(realStorm.counties.length, 10); assert.deepEqual(realStorm.years, [2011, 2025]);
+  for (const c of realStorm.counties) {
+    const s = M.stormSeries(c, realStorm.years);
+    assert.equal(s.length, 15, c.name);
+    for (const k of ['hail', 'wind', 'winter']) assert.equal(s.reduce((a, y) => a + y[k], 0), c[k].count, `${c.name} ${k}: per-year counts add up`);
+    for (const k of ['hail', 'wind', 'winter']) assert.ok(c[k].fromZones <= c[k].count, `${c.name} ${k}: fromZones within count`);
+    assert.ok(c.hail.maxSizeIn == null || (c.hail.maxSizeIn > 0 && c.hail.maxSizeIn < 6), `${c.name} hail ${c.hail.maxSizeIn}`); // 6 in would beat the US record of 8 in by a lot of sense
+    assert.ok(c.wind.maxKt == null || (c.wind.maxKt > 0 && c.wind.maxKt < 130), `${c.name} wind ${c.wind.maxKt}`);
+    for (const e of [...c.hail.recent, ...c.wind.recent, ...c.winter.recent]) assert.match(e.date, /^20(1[1-9]|2[0-5])-\d\d-\d\d$/);
+  }
+  const m = M.stormCounty(realStorm, MSO); assert.equal(m.name, 'Missoula'); assert.equal(m.hail.maxSizeIn, 2.5); assert.equal(M.stormCounty(realStorm, SF).name, 'Minnehaha');
+  assert.equal(A.adaptStorm({ counties: [{ fips: 1, hail: {}, wind: {}, winter: {} }] }).counties[0].hail.maxSizeIn, null); // unknown is null, not 0
+  assert.equal(A.adaptStorm({}), null);
+  assert.equal(realStorm.notes.length, 5);
+});
+test('storm events: wind type words, forecast-zone places and the d/date field names', () => {
+  const ev = M.stormEvents({ wind: { recent: [{ d: '2024-08-18', kt: 63, type: 'TSTM', place: 'Missoula Southwest' }, { date: '2024-10-04', kt: 72, type: 'HIGH', place: 'Missoula / Bitterroot Valleys (zone)' }] }, winter: { recent: [{ d: '2025-02-07', type: 'Winter Storm', place: 'X (zone)' }] } }, 5);
+  assert.deepEqual(ev.map((e) => e.date), ['2025-02-07', '2024-10-04', '2024-08-18']);
+  assert.equal(ev[1].text, '72 kt high wind (83 mph), Missoula / Bitterroot Valleys (forecast zone)'); assert.equal(ev[1].zone, true);
+  assert.equal(ev[2].text, '63 kt thunderstorm wind (72 mph), Missoula Southwest'); assert.equal(ev[2].zone, false); assert.equal(ev[0].text, 'winter storm, X (forecast zone)');
+});
+test('fall protection with the real setups: OSHA class from 4/12, setup bands from the file (exactly 4/12 is the middle band), the high end of the range is used', () => {
+  const H = (p, pm) => ({ ...mkHouse([face(p, 1000)]), pitchPm: pm });
+  const f = (p, pm = 0) => M.fallProtection(H(p, pm), realSafety)[0];
+  assert.deepEqual([f(3.5).cls, f(3.5).band], ['low-slope', 0]); assert.deepEqual([f(4).cls, f(4).band], ['low-slope', 1]); assert.deepEqual([f(7).cls, f(7).band], ['steep', 1]); assert.deepEqual([f(7.01).cls, f(7.01).band], ['steep', 2]);
+  assert.equal(f(3.5).bandLabel, 'Under 4/12'); assert.match(f(10).setup, /roof jacks and planks/);
+  const x = f(3.8, 1); assert.equal(x.straddles, true); assert.equal(x.bandCrossed, true); assert.equal(x.band, 1); // 3.8 +- 1 reaches 4.8: the middle band's setup
+  const y = f(6.9, 0.3); assert.equal(y.straddles, false); assert.equal(y.bandCrossed, true); assert.equal(y.band, 2); // reaches over 7/12
+  const z = f(5.95, 0.15); assert.equal(z.bandCrossed, false); assert.equal(z.band, 1);
+  assert.equal(M.fallBandIndex(realSafety.fallProtection.bands, null), -1);
+});
+test('riseMatches: lt, lte, gte, gt all must hold', () => {
+  assert.equal(A.riseMatches({ lt: 4 }, 3.99), true); assert.equal(A.riseMatches({ lt: 4 }, 4), false); assert.equal(A.riseMatches({ gte: 4, lte: 7 }, 4), true); assert.equal(A.riseMatches({ gte: 4, lte: 7 }, 7.01), false);
+  assert.equal(A.riseMatches({ gt: 7 }, 7), false); assert.equal(A.riseMatches({ gt: 7 }, 7.1), true); assert.equal(A.riseMatches(null, 5), false); assert.equal(A.riseMatches({ lt: 4 }, null), false);
+});
+test('crew-days with the real rates: bands at 6/12 and 9/12, a compounding extra-layer multiplier', () => {
+  const bands = M.effectiveCrewBands(realSafety.crew, {});
+  assert.deepEqual([M.bandIndex(bands, 6), M.bandIndex(bands, 6.01), M.bandIndex(bands, 9), M.bandIndex(bands, 9.5)], [0, 1, 1, 2]); // "round the rise up, then take the band" is the same as <= riseMax
+  assert.equal(M.bandTitle(realSafety.crew.bands, 0), '6/12 and under');
+  const H = { ...mkHouse([face(5, 3000)]), areaPct: 0, pitchPm: 0 };
+  const one = M.crewDays({ house: H, bands, extraLayers: 0, extraLayerTearOffMultiplier: 1.5 });
+  const two = M.crewDays({ house: H, bands, extraLayers: 2, extraLayerTearOffMultiplier: 1.5, extraLayerInstallMultiplier: 1 });
+  close(one.tearDays, 30 / 30); close(one.installDays, 30 / 25); close(two.tearDays, one.tearDays * 2.25); close(two.installDays, one.installDays); // 1.5 per extra layer, compounding
+});
+test('tear-off weight with the real weights: the range of weights per square widens the range; rain adds weight', () => {
+  const t = M.tearOffWeight({ squares: 30, pct: 10, layers: 1, type: 'architectural', weights: realSafety.tearOff.weightsLbPerSq, ranges: realSafety.tearOff.ranges, wetFactor: realSafety.tearOff.wetFactor });
+  close(t.tons, 30 * 310 / 2000); close(t.low, 27 * (230 + 10) / 2000); close(t.high, 33 * (430 + 20) / 2000); assert.equal(t.weightRange, true); assert.deepEqual(t.lbPerSqRange, [240, 450]);
+  close(t.wetTons, t.tons * 1.175); assert.ok(t.wetHigh > t.high * 1.15);
+  const plain = M.tearOffWeight({ squares: 30, layers: 1, type: 'threeTab', weights: { threeTab: 200, underlayment: 10 } }); assert.equal(plain.weightRange, false); assert.equal(plain.wetTons, null); assert.equal(plain.hasPm, false);
+});
+test('dumpsters with the real capacities: typical included tons, the midpoint decides, the range is carried', () => {
+  const d = realSafety.dumpsters;
+  const a = M.suggestDumpsters(2.4, d); assert.deepEqual([a.yd, a.count, a.minTons, a.maxTonsHi], [20, 1, 2, 3]);
+  assert.equal(M.suggestDumpsters(1.5, d).yd, 10); assert.equal(M.suggestDumpsters(2.6, d).yd, 30); assert.equal(M.suggestDumpsters(3.1, d).yd, 40);
+  const big = M.suggestDumpsters(9.5, d); assert.deepEqual([big.yd, big.count], [40, 3]); assert.match(M.suggestDumpsters(2.6, d).note, /refuse shingles/);
+});
+test('real files: the pitch factor table in the data matches the maths', () => {
+  for (const r of rd('safety.json').pitchFactor.table) close(M.pitchFactor(r.rise), r.factor, 5e-5);
 });

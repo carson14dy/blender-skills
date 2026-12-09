@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "fixture": true,
+  "note": "Small stand-in until the data worker's file lands. Every value is Illustrative or Draft: check the cited rule text and your own crews before relying on it.",
+  "fallProtection": {
+    "triggerFt": 6,
+    "steepOver": 4,
+    "citations": [
+      { "id": "29 CFR 1926.501(b)(10)", "text": "Roofing work on low-slope roofs (4 in 12 or less): each worker 6 ft or more above a lower level is protected by guardrails, safety nets, personal fall arrest, or a warning line system combined with one of those or with a safety monitoring system.", "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.501" },
+      { "id": "29 CFR 1926.501(b)(11)", "text": "Steep roofs (more than 4 in 12): each worker 6 ft or more above a lower level is protected by guardrails with toeboards, safety nets, or personal fall arrest.", "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.501" },
+      { "id": "29 CFR 1926.502", "text": "Criteria and work practices for guardrail, safety net, personal fall arrest and warning line systems.", "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502" }
+    ],
+    "bands": [
+      { "maxPitch": 4, "class": "low-slope", "setup": "Guardrail, safety net or personal fall arrest. A warning line plus a safety monitor is allowed on a roof up to 50 ft wide.", "valueLabel": "Draft" },
+      { "maxPitch": 7, "class": "steep", "setup": "Harness, rope grab and lanyard on a roof anchor for every worker. Guardrail with toeboard at open edges.", "valueLabel": "Draft" },
+      { "maxPitch": 10, "class": "steep", "setup": "Harness and roof anchors for every worker, plus slide guards or roof brackets with a plank for footing.", "valueLabel": "Draft" },
+      { "maxPitch": 12, "class": "steep", "setup": "Harness and roof anchors, roof jacks with planks, staged material. Consider scaffold at the eave.", "valueLabel": "Draft" },
+      { "maxPitch": null, "class": "steep", "setup": "Very steep: scaffold or lift at the eave, roof jacks and planks, harness on anchors at all times.", "valueLabel": "Draft" }
+    ]
+  },
+  "crew": {
+    "referenceCrew": 4,
+    "bands": [
+      { "maxPitch": 4, "tearOffSqPerDay": 24, "installSqPerDay": 18 },
+      { "maxPitch": 7, "tearOffSqPerDay": 20, "installSqPerDay": 15 },
+      { "maxPitch": 10, "tearOffSqPerDay": 14, "installSqPerDay": 10 },
+      { "maxPitch": 12, "tearOffSqPerDay": 10, "installSqPerDay": 7 },
+      { "maxPitch": null, "tearOffSqPerDay": 7, "installSqPerDay": 5 }
+    ],
+    "extraLayerFactor": 0.5,
+    "valueLabel": "Illustrative"
+  },
+  "tearOff": {
+    "weightsLbPerSq": { "threeTab": 240, "architectural": 320, "shake": 400, "underlayment": 20 },
+    "sources": [ { "name": "Round figures for planning, not from a weigh ticket. Replace with the numbers on your dump slips.", "url": null } ],
+    "valueLabel": "Illustrative"
+  },
+  "dumpsters": [
+    { "yd": 10, "maxTons": 2, "valueLabel": "Illustrative" },
+    { "yd": 15, "maxTons": 3, "valueLabel": "Illustrative" },
+    { "yd": 20, "maxTons": 4, "valueLabel": "Illustrative" },
+    { "yd": 30, "maxTons": 5, "valueLabel": "Illustrative" }
+  ],
+  "ventilation": {
+    "ratio": 150,
+    "balancedRatio": 300,
+    "citation": { "id": "IRC R806.2", "text": "Net free ventilating area is not less than 1/150 of the vented attic floor area; 1/300 where at least 40% and not more than 50% is high (3 ft or more above the eave vents) and the rest low, or a vapor retarder is on the warm side of the ceiling.", "url": "https://codes.iccsafe.org/content/IRC2021P1/chapter-8-roof-ceiling-construction" },
+    "units": {
+      "ridge": { "label": "Ridge vent, 4 ft piece", "nfaPerFt": 18, "lengthFt": 4, "valueLabel": "Draft" },
+      "intake": { "label": "Continuous soffit vent, 8 ft strip", "nfaPerFt": 9, "lengthFt": 8, "valueLabel": "Draft" }
+    }
+  },
+  "sealing": { "minF": 40, "source": "Typical asphalt-shingle instructions: a self-seal strip needs sun and warmth; below about 40 F hand-seal or wait. Use the maker's label for the product on the job.", "valueLabel": "Draft" },
+  "credits": [ "Rules: US Department of Labor, OSHA, 29 CFR 1926 (public domain).", "Ventilation: International Code Council, IRC R806 (reference only)." ]
+}

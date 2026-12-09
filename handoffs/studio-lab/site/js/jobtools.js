@@ -6,8 +6,9 @@
 // every roof-derived number shows its ±; unknown is never shown as zero; sources and data credits are on screen;
 // warnings never block and never need acknowledging.
 
-import { buildHouse, normalizeSafety, isNum } from './jobtools-math.js';
-import { el, chip } from './jobtools-ui.js';
+import { buildHouse, normalizeSafety } from './jobtools-math.js';
+import { adaptCode, adaptStorm, normCredits } from './jobtools-adapt.js';
+import { el, chip, creditLine } from './jobtools-ui.js';
 import { crewCard } from './jobtools-crew.js';
 import { calcCard } from './jobtools-calc.js';
 import { codeCard, stormCard } from './jobtools-code.js';
@@ -87,7 +88,7 @@ export function createJobTools(ctx) {
     root.append(el('div', { class: 'jt-credits', id: 'jtCredits' }));
     // data files, optional
     Promise.all([loadJson(DATA.safety), loadJson(DATA.code), loadJson(DATA.storm)]).then(([s, c, st]) => {
-      data.safety = normalizeSafety(s); data.code = c; data.storm = st;
+      data.safety = normalizeSafety(s); data.code = adaptCode(c); data.storm = adaptStorm(st);
       for (const k of cards) k.rebuild?.();
       refresh(true);
     });
@@ -121,8 +122,11 @@ export function createJobTools(ctx) {
   function updateCredits() {
     const box = $('jtCredits');
     if (!box) return;
-    const lines = [...(houseCache?.credits || []), ...(data.safety.credits || []), ...(data.code?.credits || []), ...(data.storm?.credits || [])];
-    box.replaceChildren(el('h4', {}, 'Data credits'), ...[...new Set(lines)].map((t) => el('p', { class: 'hint' }, t)),
+    const seen = new Set(), items = [];
+    const add = (c) => { const k = `${c.name}|${c.url}`; if (!seen.has(k)) { seen.add(k); items.push(c); } };
+    for (const t of houseCache?.credits || []) add({ name: t, url: null, use: null });
+    for (const list of [data.safety.credits, data.code?.credits, data.storm?.credits]) for (const c of normCredits(list)) add(c);
+    box.replaceChildren(el('h4', {}, 'Data credits'), ...items.map(creditLine),
       el('p', { class: 'hint' }, 'Estimate only. Every number here is a planning figure to confirm on site.'));
   }
 

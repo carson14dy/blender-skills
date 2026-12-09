@@ -1,5 +1,5 @@
 // Job tools, card 1: fall protection and crew-days (plan tool 8).
-import { fallProtection, effectiveCrewBands, crewDays, bandName, isNum, weakest } from './jobtools-math.js';
+import { fallProtection, effectiveCrewBands, crewDays, bandTitle, isNum } from './jobtools-math.js';
 import { el, chip, card, row, link, fmt, fmtPm, pitchText, numInput } from './jobtools-ui.js';
 
 export function crewCard(ctx) {
@@ -29,12 +29,12 @@ export function crewCard(ctx) {
     const eff = effectiveCrewBands(safety.crew, state.crew.rates);
     eff.forEach((b, i) => {
       const mk = (key, own) => {
-        const inp = numInput({ id: `jtRate${key}${i}`, label: `${key === 'tear' ? 'Tear-off' : 'Install'} squares per crew-day, ${bandName(safety.crew.bands, i)}`, value: own ? b[key] : '', min: 1, step: 0.5, width: 64,
+        const inp = numInput({ id: `jtRate${key}${i}`, label: `${key === 'tear' ? 'Tear-off' : 'Install'} squares per crew-day, ${bandTitle(safety.crew.bands, i)}`, value: own ? b[key] : '', min: 1, step: 0.5, width: 64,
           onChange: (v) => { const r = (state.crew.rates[i] ||= {}); if (v > 0) r[key] = v; else delete r[key]; if (!Object.keys(r).length) delete state.crew.rates[i]; ctx.save(); update(); } });
         inp.placeholder = String(key === 'tear' ? safety.crew.bands[i].tearOffSqPerDay ?? '' : safety.crew.bands[i].installSqPerDay ?? '');
         return inp;
       };
-      ratesBody.append(el('tr', { 'data-band': i }, el('td', {}, bandName(safety.crew.bands, i)), el('td', {}, mk('tear', b.tearOwn)), el('td', {}, mk('install', b.installOwn)), el('td', { class: 'jt-ratelabel' }, chip(b.valueLabel))));
+      ratesBody.append(el('tr', { 'data-band': i }, el('td', {}, bandTitle(safety.crew.bands, i)), el('td', {}, mk('tear', b.tearOwn)), el('td', {}, mk('install', b.installOwn)), el('td', { class: 'jt-ratelabel' }, chip(b.valueLabel))));
     });
   }
 
@@ -53,17 +53,21 @@ export function crewCard(ctx) {
           el('span', { class: `jt-cls ${steep || f.straddles ? 'steep' : 'low'}` }, !f.cls ? 'Class unknown' : f.straddles ? `Steep or low slope: treat as steep` : (steep ? `Steep (over ${fp.steepOver}/12)` : `Low slope (${fp.steepOver}/12 or less)`)),
           chip(f.valueLabel)),
         f.straddles ? el('p', { class: 'jt-warn' }, `The ± on this pitch crosses ${fp.steepOver}/12: plan for the steep setup until the pitch is gauged.`) : null,
-        el('p', { class: 'jt-setup' }, f.setup ?? 'No setup text for this pitch in the data file.'),
+        !f.straddles && f.bandCrossed ? el('p', { class: 'jt-warn' }, 'The ± on this pitch reaches the next setup band: the setup for the higher pitch is shown.') : null,
+        el('p', { class: 'jt-setup' }, f.bandLabel ? el('b', {}, `${f.bandLabel}: `) : null, f.setup ?? 'No setup text for this pitch in the data file.'),
+        f.note ? el('p', { class: 'hint' }, f.note) : null,
         f.areaFt2 != null ? el('p', { class: 'hint' }, `${fmtPm(f.areaFt2 / 100, H.areaPct != null ? f.areaFt2 / 100 * H.areaPct / 100 : null, 1)} sq`) : null));
     }
-    faces.append(el('p', { class: 'hint' }, `Protection is required at ${fp.triggerFt} ft or more above the level below. This job’s eave height: not entered.`));
+    faces.append(el('p', { class: 'hint' }, `Protection is required at ${fp.triggerFt} ft or more above the level below. This job’s eave height: not entered.${fp.note ? ' ' + fp.note : ''}`));
+    const seal = safety.sealing;
+    if (isNum(seal?.minF) && seal.source) faces.append(el('p', { class: 'hint' }, `Cold weather: at or below ${seal.minF} °F (air and surface) ${seal.source} asks for extra care and hand-sealing the perimeter shingles. `, seal.url ? el('a', { href: seal.url, target: '_blank', rel: 'noopener noreferrer' }, 'Bulletin') : '', ' ', chip(seal.valueLabel || 'Draft')));
     cites.replaceChildren(el('summary', {}, `Rules cited (${fp.citations.length})`),
-      ...fp.citations.map((c) => el('p', { class: 'jt-cite' }, el('b', {}, link(c.id, c.url)), ' ', c.text)));
+      ...fp.citations.map((c) => el('p', { class: 'jt-cite' }, el('b', {}, link(c.id, c.url)), ' ', c.text, c.valueLabel ? [' ', chip(c.valueLabel)] : null, c.fetched_at ? ` (read ${c.fetched_at})` : '')));
     if (!fp.citations.length) cites.hidden = true; else cites.hidden = false;
 
     // crew-days
     const eff = effectiveCrewBands(safety.crew, state.crew.rates);
-    const cd = crewDays({ house: H, bands: eff, extraLayers: Math.max(0, state.crew.layers - 1), extraLayerFactor: safety.crew.extraLayerFactor, crewSize: state.crew.size, referenceCrew: safety.crew.referenceCrew });
+    const cd = crewDays({ house: H, bands: eff, extraLayers: Math.max(0, state.crew.layers - 1), extraLayerFactor: safety.crew.extraLayerFactor, extraLayerTearOffMultiplier: safety.crew.extraLayerTearOffMultiplier, extraLayerInstallMultiplier: safety.crew.extraLayerInstallMultiplier, crewSize: state.crew.size, referenceCrew: safety.crew.referenceCrew });
     out.replaceChildren();
     if (!cd) out.append(el('p', { class: 'hint' }, 'Crew-days need a roof area and pitch: not known for this house yet.'));
     else {
@@ -71,7 +75,7 @@ export function crewCard(ctx) {
       const sq = H.squares;
       out.append(
         row('Roof', `${fmtPm(sq, H.areaPct != null ? sq * H.areaPct / 100 : null, 1)} sq`, H.valueLabel, H.rangeNote),
-        row('Tear-off', `${fmt(cd.tearDays, 1)} crew-days`, cd.valueLabel, state.crew.layers > 1 ? `${state.crew.layers} layers: each extra layer adds ${Math.round(safety.crew.extraLayerFactor * 100)}% to tear-off time` : null),
+        row('Tear-off', `${fmt(cd.tearDays, 1)} crew-days`, cd.valueLabel, state.crew.layers > 1 ? `${state.crew.layers} layers: ${isNum(safety.crew.extraLayerTearOffMultiplier) ? `each extra layer makes tear-off take ${safety.crew.extraLayerTearOffMultiplier} times longer` : `each extra layer adds ${Math.round(safety.crew.extraLayerFactor * 100)}% to tear-off time`}` : null),
         row('Install', `${fmt(cd.installDays, 1)} crew-days`, cd.valueLabel),
         row('Total', el('b', {}, `${pmDays(cd.crewDays, cd.low, cd.high)} crew-days`), cd.valueLabel, `one crew-day is ${cd.referenceCrew} people for one working day: ${fmt(cd.personDays, 0)} person-days`),
         row(`With ${cd.crewSize} people`, `${pmDays(cd.calendarDays, cd.calendarLow, cd.calendarHigh)} working days`, cd.valueLabel, cd.hasPm ? 'range from the roof’s ± on area and pitch, both at their worst and best' : null));
@@ -81,7 +85,7 @@ export function crewCard(ctx) {
       tr.querySelector('.jt-ratelabel').replaceChildren(chip(b.valueLabel));
     }
     const credit = safety.missing ? 'catalog/jobtools/safety.json was not found: built-in Illustrative defaults are shown.' : (safety.fixture ? 'Rates and setups come from a small stand-in file (catalog/jobtools/safety.json), not yet the researched data.' : null);
-    src.replaceChildren('Source: OSHA 29 CFR 1926.501 and 1926.502 for the rule; crew rates are ', chip(safety.crew.valueLabel), ' until you enter your own.', credit ? ` ${credit}` : '');
+    src.replaceChildren('Source: OSHA 29 CFR 1926 Subpart M (eCFR) for the rules; crew rates are ', chip(safety.crew.valueLabel), ' until you enter your own', safety.crew.note ? ` (${safety.crew.note})` : '', '.', credit ? ` ${credit}` : '');
   }
   return { el: root, update, rebuild: () => { buildRates(); update(); } };
 }
