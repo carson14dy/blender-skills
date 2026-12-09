@@ -1,5 +1,5 @@
 // Job tools, cards 3 and 4: the code sheet (plan tool 6) and storm history per county (plan tool 10).
-import { matchAreas, factStatus, factValue, stormCounty, stormSeries, stormEvents, isNum } from './jobtools-math.js';
+import { matchAreas, factStatus, factValue, stormCounty, stormSeries, stormEvents, windExtremes, isNum } from './jobtools-math.js';
 import { el, chip, card, row, link, fmt, numInput } from './jobtools-ui.js';
 
 let pickedArea = null; // the area chosen in the picker (null: this job's place)
@@ -7,6 +7,18 @@ let pickedArea = null; // the area chosen in the picker (null: this job's place)
 const STATUS_HELP = { confirmed: 'confirmed: read from an official source', 'to confirm': 'to confirm: check with the building office before relying on it', 'you enter': 'you enter: type the value in for this site' };
 const statusChip = (st) => el('span', { class: `jt-chip jt-${st.replace(/\s+/g, '-')}`, title: STATUS_HELP[st] }, st);
 const placeText = (H) => [H.city, H.county ? `${H.county} County${H.countyFips ? ' ' + H.countyFips : ''}` : null, H.state].filter(Boolean).join(', ');
+const mph = (kt) => Math.round(kt * 1.15078);
+const where = (e) => [e?.place ? String(e.place).replace(/\s*\(zone\)\s*$/i, '') : null, e?.d].filter(Boolean).join(', ');
+/** The strongest wind at a named place, and (when higher) the mountain-zone one, in words. */
+function windLines(w) {
+  const x = windExtremes(w), f = (e) => `${e.kt} kt (${mph(e.kt)} mph)`;
+  if (x.only) return [`strongest ${f(x.only)}`];
+  const out = [];
+  if (x.place) out.push(`largest wind at a named place ${f(x.place)}${where(x.place) ? ` (${where(x.place)})` : ''}`);
+  else out.push('largest wind at a named place: none with a speed in the file');
+  if (x.zone) out.push(`${f(x.zone)} was a ${/mountain|zone/i.test(x.zone.place ?? '') || x.zone.zone !== false ? 'mountain-zone' : 'higher'} event${where(x.zone) ? ` (${where(x.zone)})` : ''}`);
+  return out;
+}
 const zoneNote = (k) => (k?.fromZones > 0 ? `${fmt(k.fromZones)} of ${fmt(k.count)} placed through a forecast zone, so this runs high` : null);
 const fetched = (t) => (t ? `fetched ${t}` : 'fetch date not recorded');
 
@@ -116,7 +128,7 @@ export function stormCard(ctx) {
       out.append(
         row('Hail reports', `${fmt(county.hail?.count)} in ${yrs}`, lab, zoneNote(county.hail)),
         row('Largest hail', isNum(county.hail?.maxSizeIn) ? `${county.hail.maxSizeIn} in` : 'unknown', lab),
-        row('Wind reports', `${fmt(county.wind?.count)}`, lab, [isNum(kt) ? `strongest ${kt} kt (${Math.round(kt * 1.15078)} mph)` : null, zoneNote(county.wind)].filter(Boolean).join('. ') || null),
+        row('Wind reports', `${fmt(county.wind?.count)}`, lab, [...windLines(county.wind), zoneNote(county.wind)].filter(Boolean).join('. ') || null),
         row('Winter-storm reports', `${fmt(county.winter?.count)}`, lab, zoneNote(county.winter)));
       const series = stormSeries(county, storm.years);
       if (series.length) {

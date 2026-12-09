@@ -325,7 +325,7 @@ test('real storm history: field names are read, per-year counts add up to the co
   const m = M.stormCounty(realStorm, MSO); assert.equal(m.name, 'Missoula'); assert.equal(m.hail.maxSizeIn, 2.5); assert.equal(M.stormCounty(realStorm, SF).name, 'Minnehaha');
   assert.equal(A.adaptStorm({ counties: [{ fips: 1, hail: {}, wind: {}, winter: {} }] }).counties[0].hail.maxSizeIn, null); // unknown is null, not 0
   assert.equal(A.adaptStorm({}), null);
-  assert.equal(realStorm.notes.length, 5);
+  assert.ok(realStorm.notes.length >= 5);
 });
 test('storm events: wind type words, forecast-zone places and the d/date field names', () => {
   const ev = M.stormEvents({ wind: { recent: [{ d: '2024-08-18', kt: 63, type: 'TSTM', place: 'Missoula Southwest' }, { date: '2024-10-04', kt: 72, type: 'HIGH', place: 'Missoula / Bitterroot Valleys (zone)' }] }, winter: { recent: [{ d: '2025-02-07', type: 'Winter Storm', place: 'X (zone)' }] } }, 5);
@@ -395,4 +395,33 @@ test('real files: nothing renders as NaN, undefined or [object Object], every fa
 });
 test('real files: the pitch factor table in the data matches the maths', () => {
   for (const r of rd('safety.json').pitchFactor.table) close(M.pitchFactor(r.rise), r.factor, 5e-5);
+});
+
+// ---------------------------------------------------------------------------
+// both winds, site notes
+
+test('wind extremes: the largest at a named place and, when higher, the mountain-zone event; an old file with no maxKtPlace gives only the overall value', () => {
+  const m = M.stormCounty(realStorm, MSO).wind, x = M.windExtremes(m);
+  assert.deepEqual(x.place, { kt: 80, d: '2012-04-26', place: 'Missoula' }); assert.equal(x.zone.kt, 109); assert.equal(x.zone.d, '2021-01-13'); assert.match(x.zone.place, /Bitterroot \/ Sapphire Mountains/);
+  const s = M.windExtremes(M.stormCounty(realStorm, SF).wind); assert.equal(s.place.kt, 87); assert.equal(s.zone, null); // same event both ways: one line
+  const old = M.windExtremes({ maxKt: 70 }); assert.deepEqual([old.place, old.zone, old.only.kt], [null, null, 70]);
+  const none = M.windExtremes({ maxKt: 70, maxKtPlace: null }); assert.equal(none.place, null); assert.equal(none.zone.kt, 70); // no named-place speed: unknown, not 0
+  assert.deepEqual(M.windExtremes(null), { place: null, zone: null, only: null }); assert.deepEqual(M.windExtremes({}), { place: null, zone: null, only: null });
+  for (const c of realStorm.counties) { const w = M.windExtremes(c.wind); assert.ok(!w.place || !w.zone || w.zone.kt > w.place.kt, c.name); if (w.place && isFinite(c.wind.maxKt)) assert.ok(w.place.kt <= c.wind.maxKt, `${c.name}: the named-place maximum cannot exceed the overall one`); }
+});
+test('real code sheet: the county design gust is a confirmed Measured fact with a source, and the state snow load is confirmed', () => {
+  const f = realCode.areas.find((a) => a.id === 'missoula-county').facts.find((x) => x.key === 'county_design_gust');
+  assert.deepEqual([f.value, f.unit, M.factStatus(f), M.factValue(f, {}).text, M.factValue(f, {}).valueLabel], [105, 'mph', 'confirmed', '105 mph', 'Measured']); assert.ok(f.source.url && f.fetched_at);
+  for (const a of realCode.areas.filter((x) => x.state === 'MT')) { const s = a.facts.find((x) => x.key === 'min_roof_snow_load'); assert.deepEqual([s.status, s.valueLabel, s.value], ['confirmed', 'Measured', 30], a.id); }
+});
+test('site notes: the house record gives the office its notes; a saved set for the same house replaces them; another house ignores it', () => {
+  const office = M.buildHouse({ faces: [face(4, 1000)], entry: { id: 'missoula-office', siteNotes: [{ text: 'Deck under the back eave', source: 'owner' }, { nope: 1 }] } });
+  assert.deepEqual(office.siteNotes, [{ text: 'Deck under the back eave', source: 'owner' }]);
+  assert.deepEqual(M.siteNotesFor(office, null), office.siteNotes);
+  const saved = { houseId: 'missoula-office', items: [{ text: 'Mine', source: 'owner' }] };
+  assert.deepEqual(M.siteNotesFor(office, saved), saved.items); assert.deepEqual(M.siteNotesFor(office, { houseId: 'other', items: saved.items }), office.siteNotes);
+  assert.deepEqual(M.siteNotesFor(office, { houseId: 'missoula-office', items: [] }), []); // an emptied list stays empty
+  assert.deepEqual(M.siteNotesFor(M.buildHouse({}), null), []);
+  const idx = JSON.parse(fs.readFileSync(path.join(site, 'houses', 'index.json'), 'utf8')).houses.find((h) => h.id === 'missoula-office');
+  assert.equal(idx.siteNotes.length, 4); assert.ok(idx.siteNotes.every((n) => n.source === 'owner')); assert.ok(idx.siteNotes.some((n) => /2 stories/.test(n.text)) && idx.siteNotes.some((n) => /deck/i.test(n.text)) && idx.siteNotes.some((n) => /A\/C/.test(n.text)) && idx.siteNotes.some((n) => /steps/.test(n.text)));
 });

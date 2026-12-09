@@ -1,5 +1,5 @@
 // Job tools, card 1: fall protection and crew-days (plan tool 8).
-import { fallProtection, effectiveCrewBands, crewDays, bandTitle, isNum } from './jobtools-math.js';
+import { fallProtection, effectiveCrewBands, crewDays, bandTitle, siteNotesFor, isNum } from './jobtools-math.js';
 import { el, chip, card, row, link, fmt, fmtPm, pitchText, numInput, layersNoteText } from './jobtools-ui.js';
 
 export function crewCard(ctx) {
@@ -18,7 +18,29 @@ export function crewCard(ctx) {
     el('table', { class: 'jt-table' }, el('thead', {}, el('tr', {}, ...['Pitch band', 'Tear-off', 'Install', 'Label'].map((h) => el('th', {}, h)))), ratesBody),
     el('button', { class: 'btn', type: 'button', id: 'jtRatesReset', onclick: () => { state.crew.rates = {}; ctx.save(); buildRates(); update(); } }, 'Use the defaults again'));
   const src = el('p', { class: 'hint jt-src' });
+  // site notes: a free-text list, each with a source tag; saved in the project (state.notes = { houseId, items }), else the house record's
+  const notesBox = el('div', { class: 'jt-notes', id: 'jtNotes' });
+  let notesSig = null;
+  const items = () => siteNotesFor(ctx.house(), state.notes);
+  const commit = (list) => { state.notes = { houseId: ctx.house().id ?? null, items: list }; notesSig = JSON.stringify(state.notes); ctx.save(); };
+  function drawNotes(force) {
+    const H = ctx.house(), list = items(), sig = JSON.stringify({ h: H.id ?? null, list });
+    if (!force && sig === notesSig) return;
+    notesSig = sig;
+    notesBox.replaceChildren();
+    list.forEach((n, i) => {
+      const inp = el('textarea', { rows: 3, class: 'grow', 'aria-label': `Site note ${i + 1}`, onchange: (e) => { const cur = items().map((x) => ({ ...x })); const t = e.target.value.trim(); if (t) cur[i].text = t; else cur.splice(i, 1); commit(cur); drawNotes(true); } }, n.text);
+      notesBox.append(el('div', { class: 'jt-note-row' }, inp, el('span', { class: 'jt-tag', title: 'Where this note came from' }, n.source || 'owner'),
+        el('button', { type: 'button', class: 'btn', 'aria-label': `Remove site note ${i + 1}`, onclick: () => { const cur = items().map((x) => ({ ...x })); cur.splice(i, 1); commit(cur); drawNotes(true); } }, 'Remove')));
+    });
+    if (!list.length) notesBox.append(el('p', { class: 'hint' }, 'No site notes yet for this job.'));
+    const add = el('input', { type: 'text', class: 'grow', id: 'jtNoteNew', placeholder: 'Add a site note (ladder height, deck, A/C, steps, pets)', 'aria-label': 'New site note' });
+    const addNote = () => { const t = add.value.trim(); if (!t) return; commit([...items().map((x) => ({ ...x })), { text: t, source: 'owner' }]); drawNotes(true); };
+    add.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addNote(); } });
+    notesBox.append(el('div', { class: 'jt-note-row' }, add, el('button', { type: 'button', class: 'btn', id: 'jtNoteAdd', onclick: addNote }, 'Add')));
+  }
   root.append(
+    el('h4', {}, 'Site notes'), notesBox,
     el('h4', {}, 'Fall protection'), faces, cites,
     el('h4', {}, 'Crew-days'),
     el('div', { class: 'row' }, el('label', { for: 'jtCrewSize' }, 'Crew size'), sizeIn, el('label', { for: 'jtLayers', style: 'min-width:0;margin-left:8px' }, 'Layers off'), layersIn),
@@ -41,6 +63,7 @@ export function crewCard(ctx) {
 
   function update() {
     const H = ctx.house(), safety = ctx.safety();
+    drawNotes(false);
     const fp = safety.fallProtection;
     faces.replaceChildren();
     if (!H.faces.length) faces.append(el('p', { class: 'hint' }, 'No roof faces yet.'));

@@ -82,6 +82,7 @@ export function buildHouse({ faces = [], edgesM = null, areaM2 = null, entry = n
     plan: planAreaFt2(out), footprintFt2: num(measure?.doc?.building?.footprintAreaFt2), footprintPct: num(measure?.doc?.summary?.areaRange?.outlinePct, areaPct),
     lat: num(entry?.lat ?? sun?.lat), lon: num(entry?.lon ?? sun?.lon), tz: sun?.tz ?? null,
     city: entry?.city ?? null, state: entry?.state ?? null, county: entry?.county ?? null, countyFips: entry?.countyFips ?? null,
+    siteNotes: Array.isArray(entry?.siteNotes) ? entry.siteNotes.filter((n) => n && typeof n.text === 'string') : [],
     credits: [],
   };
 }
@@ -390,6 +391,26 @@ export function stormSeries(county, years) {
 
 const WIND_TYPE = { TSTM: 'thunderstorm', HIGH: 'high', STRONG: 'strong', MARINE: 'marine' };
 const isZonePlace = (p) => /\(zone\)\s*$/i.test(String(p ?? ''));
+/**
+ * The strongest wind two ways: at a named place (maxKtPlace) and overall (maxKt), which can be a mountain-zone gauge.
+ * -> { place: { kt, d, place } | null, zone: { kt, d, place } | null }. `zone` is set only when the overall maximum is higher than the one at a place.
+ * A file without maxKtPlace gives only the overall value, as `place` with unknown = false (cannot tell).
+ */
+export function windExtremes(wind) {
+  if (!isObj(wind)) return { place: null, zone: null, only: null };
+  const all = isNum(wind.maxKt) ? { kt: wind.maxKt, d: wind.maxKtEvent?.d ?? null, place: wind.maxKtEvent?.place ?? null } : null;
+  if (!('maxKtPlace' in wind)) return { place: null, zone: null, only: all };
+  const place = isNum(wind.maxKtPlace) ? { kt: wind.maxKtPlace, d: wind.maxKtPlaceEvent?.d ?? null, place: wind.maxKtPlaceEvent?.place ?? null } : null;
+  const zone = all && (!place || all.kt > place.kt) ? all : null;
+  return { place, zone, only: null };
+}
+
+/** The site notes in force: the project's own for this house, else the house record's. [{ text, source }] */
+export function siteNotesFor(house, saved) {
+  if (saved && Array.isArray(saved.items) && (saved.houseId ?? null) === (house?.id ?? null)) return saved.items.filter((n) => n && typeof n.text === 'string');
+  return house?.siteNotes ?? [];
+}
+
 /** Recent events of all three kinds, newest first: [{ type, date, text, zone }]. A place ending "(zone)" is a forecast zone, not a spot. */
 export function stormEvents(county, limit = 6) {
   const ev = [], at = (e) => (e.place ? `, ${String(e.place).replace(/\s*\(zone\)\s*$/i, '')}${isZonePlace(e.place) ? ' (forecast zone)' : ''}` : '');

@@ -99,3 +99,8 @@ body.presenting #app { grid-template-columns: 1fr; }
 .jt-ev-hail { color: var(--accent); }
 .jt-ev-wind { color: var(--caution); }
 .jt-warn:empty { display: none; }
+.jt-notes { display: grid; gap: 6px; }
+.jt-note-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.jt-note-row input { flex: 1 1 180px; min-width: 0; }
+.jt-tag { font: 600 10.5px/1 var(--font-ui); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; }
+.jt-note-row textarea { flex: 1 1 180px; min-width: 0; min-height: 3.6em; resize: vertical; }

@@ -21,7 +21,7 @@ const DATA = { safety: 'catalog/jobtools/safety.json', code: 'catalog/jobtools/c
 const loadJson = async (url) => { try { const r = await fetch(url, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (_) { return null; } };
 
 export function defaultState() {
-  return { crew: { size: 4, layers: 1, rates: {} }, calc: {}, areas: {}, present: {} };
+  return { crew: { size: 4, layers: 1, rates: {} }, calc: {}, areas: {}, notes: null, present: {} };
 }
 
 /**
@@ -133,7 +133,7 @@ export function createJobTools(ctx) {
   }
 
   // project file: what the owner entered (rates, layers, per-area code entries, calculator inputs)
-  function save() { return JSON.parse(JSON.stringify({ version: JOBTOOLS_VERSION, crew: state.crew, calc: state.calc, areas: state.areas })); }
+  function save() { return JSON.parse(JSON.stringify({ version: JOBTOOLS_VERSION, crew: state.crew, calc: state.calc, areas: state.areas, ...(state.notes ? { notes: state.notes } : {}) })); }
   function load(p) {
     const d = defaultState();
     if (p && typeof p === 'object') {
@@ -141,6 +141,7 @@ export function createJobTools(ctx) {
       d.calc = { ...(p.calc || {}) }; d.areas = { ...(p.areas || {}) };
     }
     state.crew = d.crew; state.calc = d.calc; state.areas = d.areas;
+    state.notes = p && Array.isArray(p.notes?.items) ? { houseId: p.notes.houseId ?? null, items: p.notes.items.filter((n) => n && typeof n.text === 'string').map((n) => ({ text: n.text, source: n.source || 'owner' })) } : null;
     for (const c of cards) c.rebuild?.();
     refresh(true);
   }

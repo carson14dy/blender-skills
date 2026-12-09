@@ -92,7 +92,25 @@
       "city": "Missoula",
       "county": "Missoula",
       "state": "MT",
-      "countyFips": "30063"
+      "countyFips": "30063",
+      "siteNotes": [
+        {
+          "text": "Back (north) eave is 2 stories over grade (walkout basement): use the 2-story height for ladders and fall protection on that side. The front is 1 story.",
+          "source": "owner"
+        },
+        {
+          "text": "A large deck is under the back eave: protect or cover it at tear-off.",
+          "source": "owner"
+        },
+        {
+          "text": "The A/C condenser is on the east side: cover it, and keep the dumpster and debris chute away from it.",
+          "source": "owner"
+        },
+        {
+          "text": "Concrete steps on the east side go to the basement: keep that path clear.",
+          "source": "owner"
+        }
+      ]
     }
   ]
 }
