@@ -9,8 +9,23 @@
 
 export const FT_M = 0.3048;
 export const SQFT_M2 = FT_M * FT_M;
-export const SCALE_MIN = 0.7;
-export const SCALE_MAX = 1.3;
+export const SCALE_MIN = 0.5;           // sanity limit only: outside it the tapes are ignored (a warning, never a block)
+export const SCALE_MAX = 2.0;
+export const GAUGE_SIGMA_IN12 = 0.25;   // accuracy budget: a pitch gauge reading, 1 sigma, inches per 12
+export const DSM_SIGMA_FLOOR_IN12 = 0.3;
+export const TAPE_SIGMA_M = 0.01;
+export const OUTLINE_SIGMA_M = 0.15;
+export const OUTLINE_AFTER_TAPES_M = 0.10;
+export const CONFLICT_SIGMAS = 3;
+export const LOW_SLOPE_IN12 = 4;
+export const STEEP_IN12 = 7;
+export const VALUE_LABELS = {
+  Draft: 'from the outline only (footprint or traced outline), nothing fitted',
+  Inferred: 'fitted from public data (the desk estimate)',
+  Measured: 'entered by the owner with a gauge or a tape on site, or recomputed from those entries; only Measured values may price',
+  Illustrative: 'the 3D look only, not a quantity',
+};
+export const CREDITS = 'Aerial: City of Missoula 2026. Lidar surface: Montana State Library 2019 (3-ft). Footprints: Montana State Library. Parcel and building record: Montana State Library cadastral. Not a survey.';
 const LEVEL_TYPES = ['eave', 'ridge', 'top', 'headwall'];
 export const TIER_DESK = 'desk-estimate';
 export const TIER_FIELD = 'field-confirmed';
@@ -35,6 +50,7 @@ const has = (g) => g !== undefined && g !== null && g !== '' && Number.isFinite(
  * @param tapes  [{ edgeId, lengthFt }, { edgeId, lengthFt }]
  */
 export function recompute(doc, gauges = {}, tapes = []) {
+  const conflicts = [];
   const planes = new Map(doc.planes.map((p) => [p.id, p]));
   const edges = new Map(doc.edges.map((e) => [e.id, e]));
   const warnings = [];
@@ -69,9 +85,18 @@ export function recompute(doc, gauges = {}, tapes = []) {
       s2 = Math.sqrt(Math.max(tB * tB - (s1 * bA) ** 2, 0)) / Math.abs(bP);
     }
     if (!(s1 >= SCALE_MIN && s1 <= SCALE_MAX && s2 >= SCALE_MIN && s2 <= SCALE_MAX)) {
-      warnings.push(`A taped length is more than 30% away from the model (scale ${s1.toFixed(2)} along, ${s2.toFixed(2)} across): check that the right edge was taped. The outline was not rescaled.`);
+      warnings.push(`A taped length is far from the model (scale ${s1.toFixed(2)} along, ${s2.toFixed(2)} across): check that the right edge was taped. The tapes were not used to rescale the outline.`);
       s1 = s2 = 1;
-    } else sc.applied = true;
+    } else {
+      sc.applied = true;
+      [[hyp(vA[0], vA[1]), s1], [hyp(vB[0], vB[1]), s2]].forEach(([L, sx], k) => {
+        const sig = OUTLINE_SIGMA_M / Math.max(L, 1e-9);
+        if (Math.abs(sx - 1) > CONFLICT_SIGMAS * sig) {
+          conflicts.push({ what: `tape ${k + 1}`, scale: sx, limit: CONFLICT_SIGMAS * sig,
+            text: `Tape ${k + 1} is ${(100 * (sx - 1)).toFixed(1)}% away from the model; the desk outline is good to about ${(100 * sig).toFixed(1)}% there (3 sigma ${(300 * sig).toFixed(1)}%). Applied as typed; check the taped edge.` });
+        }
+      });
+    }
     sc.s1 = s1; sc.s2 = s2;
     S = [[s1 * uA[0] * uA[0] + s2 * uP[0] * uP[0], s1 * uA[0] * uA[1] + s2 * uP[0] * uP[1]],
       [s1 * uA[0] * uA[1] + s2 * uP[0] * uP[1], s1 * uA[1] * uA[1] + s2 * uP[1] * uP[1]]];
@@ -137,7 +162,48 @@ export function recompute(doc, gauges = {}, tapes = []) {
   };
   const need = (doc.fieldConfirm?.faces || []).map((f) => f.planeId);
   const complete = need.every((pid) => gv(pid) !== null) && tapes.length >= 2 && has(tapes[0].lengthFt) && has(tapes[1].lengthFt) && sc.applied;
-  return { planes: newPlanes, edges: newEdges, totals, scale: sc, warnings, complete };
+  // fusion: the gauge and the DSM fit are two observations of one pitch. The owner's reading is the working value; the pair gives the
+  // cross-check, the post-fit sigma and the conflict test.
+  const fused = {};
+  newPlanes.forEach((np, i) => {
+    const p = doc.planes[i];
+    if (!np.gauged) return;
+    const se = p.pitchFit?.pitchSeDeg;
+    const sd = Math.max(DSM_SIGMA_FLOOR_IN12, se ? 12 * (1 + Math.tan(rad(p.pitchDeg)) ** 2) * rad(2 * se) : 0);
+    const g = Number(gauges[p.id]);
+    const w1 = 1 / GAUGE_SIGMA_IN12 ** 2, w2 = 1 / sd ** 2;
+    fused[p.id] = { gaugeIn12: g, dsmIn12: p.pitchIn12, dsmSigmaIn12: sd, gaugeSigmaIn12: GAUGE_SIGMA_IN12, fusedIn12: (g * w1 + p.pitchIn12 * w2) / (w1 + w2), fusedSigmaIn12: Math.sqrt(1 / (w1 + w2)) };
+    const lim = CONFLICT_SIGMAS * hyp(GAUGE_SIGMA_IN12, sd);
+    if (Math.abs(g - p.pitchIn12) > lim) {
+      conflicts.push({ what: `face ${p.id + 1}`, planeId: p.id, gauge: g, dsm: p.pitchIn12, limit: lim,
+        text: `Face ${p.id + 1}: gauge ${g.toFixed(2)} in 12 against ${p.pitchIn12.toFixed(2)} from the 2019 survey, ${Math.abs(g - p.pitchIn12).toFixed(2)} apart (3 sigma is ${lim.toFixed(2)}). Applied as read; check the gauge and the face.` });
+    }
+  });
+  const planTotal = newPlanes.reduce((a, p) => a + p.planAreaM2, 0);
+  const openM = newEdges.filter((e) => ['eave', 'rake', 'top'].includes(e.type)).reduce((a, e) => a + hyp(e.b[0] - e.a[0], e.b[1] - e.a[1]), 0);
+  const outlinePct = (100 * openM * (sc.applied ? OUTLINE_AFTER_TAPES_M : 0.3)) / planTotal;
+  let pitchSum = 0;
+  const perPlane = newPlanes.map((np, i) => {
+    const p = doc.planes[i];
+    let pm, src;
+    if (np.gauged) { pm = 2 * GAUGE_SIGMA_IN12; src = 'gauge'; } else {
+      const se = p.pitchFit?.pitchSeDeg || 0;
+      pm = 12 * (1 + Math.tan(rad(np.pitchDeg)) ** 2) * rad(Math.max(1, 2 * se)); src = 'desk';
+    }
+    const dth = pm / 12 / (1 + (np.pitchIn12 / 12) ** 2);
+    pitchSum += np.areaM2 * Math.tan(rad(np.pitchDeg)) * dth;
+    return { id: np.id, pitchPmIn12: pm, source: src };
+  });
+  const pitchPct = (100 * pitchSum) / Math.max(areaM2, 1e-9);
+  const areaPct = hyp(outlinePct, pitchPct);
+  const uncertainty = { areaPct, outlinePct, pitchPct, areaSquaresPm: (totals.squares * areaPct) / 100, perPlane, tapeSigmaM: TAPE_SIGMA_M };
+  const lows = newPlanes.filter((np) => np.pitchIn12 >= 2 && np.pitchIn12 < LOW_SLOPE_IN12).map((np) => np.id);
+  const rules = {
+    lowSlopeUnderlayment: lows.length > 0, lowSlopePlanes: lows,
+    steepChargeUnknown: newPlanes.filter((np, i) => Math.abs(np.pitchIn12 - STEEP_IN12) <= perPlane[i].pitchPmIn12).map((np) => np.id),
+    steepCharge: newPlanes.filter((np, i) => np.pitchIn12 - perPlane[i].pitchPmIn12 > STEEP_IN12).map((np) => np.id),
+  };
+  return { planes: newPlanes, edges: newEdges, totals, scale: sc, warnings, conflicts, fused, uncertainty, rules, complete };
 }
 
 /** feet + inches as typed by someone with a tape -> feet, or null when both are empty. */
@@ -304,13 +370,14 @@ export function planSvg(doc, result = null) {
 // --------------------------------------------------------------------------- the UI
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const compass = (az) => (az === null || az === undefined ? 'flat' : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.floor((az + 22.5) / 45) % 8]);
 const fmt1 = (x) => (Math.round(x * 10) / 10).toLocaleString('en-US');
 const fmtN = (x, d = 0) => x.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+const badge = (label) => `<span class="vl vl-${label.toLowerCase()}" title="${esc(VALUE_LABELS[label] || '')}">${label}</span>`;
 
 /**
  * ctx: { S, toast, selectTab, loadModel(url, opts) -> Promise, onChange() }
- * Owns S.measure = { id, label, doc, tier, field: { gauges, tapes }, result, glbToken }.
+ * Owns S.measure = { id, label, doc, tier, field: { gauges, tapes }, result, glbToken, entries, log, version }.
+ * Owner entries are kept apart from the fitted roof: a new pipeline run replaces roof.json, never the entries.
  */
 export function createMeasureUI(ctx) {
   const { S } = ctx;
@@ -319,21 +386,32 @@ export function createMeasureUI(ctx) {
 
   const active = () => !!(S.measure && S.glb && S.measure.glbToken === S.glb);
   const locked = () => active() && S.measure.tier !== TIER_FIELD;
+  const desk = () => active() && S.measure.tier !== TIER_FIELD;
 
   async function open(h, detailVerified) {
     let doc = null;
     try { doc = await (await fetch(h.measure, { cache: 'no-store' })).json(); } catch (_) { doc = null; }
     if (!doc || !doc.planes) { S.measure = null; render(); return false; }
     doc.aerial = doc.aerial ? { ...doc.aerial, dir: `${h.id}/` } : null;
-    S.measure = { id: h.id, label: h.label, doc, tier: TIER_DESK, field: { gauges: {}, tapes: [] }, result: null, glbToken: S.glb, verified: detailVerified || null, deskUrl: h.glb };
+    S.measure = { id: h.id, label: h.label, doc, tier: TIER_DESK, field: { gauges: {}, tapes: [] }, result: null, glbToken: S.glb, verified: detailVerified || null, deskUrl: h.glb, entries: [], log: [], version: 0 };
     render();
     return true;
   }
 
   function close() { S.measure = null; render(); }
 
-  function totalsToVerified(t) {
-    return { areaM2: t.areaM2, eaveM: t.eaveM, rakeM: t.rakeM, ridgeM: t.ridgeM, hipM: t.hipM, valleyM: t.valleyM, stepFlashingM: t.stepFlashingM, headwallM: t.headwallM };
+  const totalsToVerified = (t) => ({ areaM2: t.areaM2, eaveM: t.eaveM, rakeM: t.rakeM, ridgeM: t.ridgeM, hipM: t.hipM, valleyM: t.valleyM, stepFlashingM: t.stepFlashingM, headwallM: t.headwallM });
+
+  /** One validation-log entry: desk against measured, per value (area, each face pitch, each tape). Over 8 to 10 jobs these are the real error bars. */
+  function logEntry(m, res, gauges, tapes) {
+    const doc = m.doc, ds = doc.summary;
+    const faces = doc.planes.filter((p) => gauges[p.id] != null).map((p) => ({ planeId: p.id, deskIn12: p.pitchIn12, measuredIn12: Number(gauges[p.id]), diffIn12: Number(gauges[p.id]) - p.pitchIn12 }));
+    const tp = (doc.fieldConfirm?.tapes || []).map((t, i) => ({ edgeId: t.edgeId, type: t.type, deskFt: t.modelLengthFt, measuredFt: tapes[i]?.lengthFt ?? null, diffPct: tapes[i]?.lengthFt ? (100 * (tapes[i].lengthFt - t.modelLengthFt)) / t.modelLengthFt : null }));
+    return {
+      at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), version: m.version, house: m.id, profile: doc.profile, generator: doc.generator,
+      area: { deskSquares: ds.squares, deskPlusMinus: ds.areaRange.plusMinusFt2 / 100, measuredSquares: res.totals.squares, measuredPlusMinus: res.uncertainty.areaSquaresPm, diffPct: (100 * (res.totals.squares - ds.squares)) / ds.squares },
+      faces, tapes: tp, conflicts: res.conflicts.map((c) => c.what),
+    };
   }
 
   async function apply({ gauges, tapes }) {
@@ -343,9 +421,13 @@ export function createMeasureUI(ctx) {
     const glb = buildGlb(m.doc, res, { tier: TIER_FIELD, tierLabel: FIELD_LABEL });
     if (blobUrl) URL.revokeObjectURL(blobUrl);
     blobUrl = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+    m.version += 1;
     m.tier = TIER_FIELD; m.field = { gauges: { ...gauges }, tapes: tapes.map((t) => ({ ...t })) }; m.result = res;
+    const faceAz = Object.fromEntries(m.doc.planes.map((p) => [p.id, p.azimuthDeg]));
+    m.entries.push({ v: m.version, at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), gauges: { ...gauges }, faceAzimuthDeg: faceAz, tapes: tapes.map((t) => ({ ...t })), source: 'owner' });
+    m.log.push(logEntry(m, res, gauges, tapes));
     await ctx.loadModel(blobUrl, { verified: totalsToVerified(res.totals), label: m.label });
-    m.glbToken = S.glb;          // the reloaded model is this measurement's model
+    m.glbToken = S.glb;
     S.glb.verified = totalsToVerified(res.totals);
     render();
     ctx.onChange?.();
@@ -362,80 +444,199 @@ export function createMeasureUI(ctx) {
     ctx.onChange?.();
   }
 
+  /** Saved in the project file: the owner entries (versioned, with the facing of each face so they survive a re-run of the pipeline) and the validation log. */
   function save() {
     const m = S.measure;
     if (!active() || !m) return null;
-    return { id: m.id, tier: m.tier, gauges: m.field.gauges, tapes: m.field.tapes };
+    return { id: m.id, tier: m.tier, version: m.version, gauges: m.field.gauges, tapes: m.field.tapes, entries: m.entries, validationLog: m.log };
   }
 
   async function load(p) {
-    if (!p || !active() || S.measure.id !== p.id || p.tier !== TIER_FIELD) return false;
-    const r = await apply({ gauges: p.gauges || {}, tapes: p.tapes || [] });
+    if (!p || !active() || S.measure.id !== p.id) return false;
+    const m = S.measure;
+    m.entries = p.entries || []; m.log = p.validationLog || []; m.version = p.version || m.entries.length;
+    if (p.tier !== TIER_FIELD) return true;
+    // match saved readings to the faces of THIS roof.json by facing (a new pipeline run may number the planes differently)
+    const last = m.entries[m.entries.length - 1];
+    const gauges = {};
+    const unmatched = [];
+    for (const [id, g] of Object.entries(p.gauges || {})) {
+      const az = last?.faceAzimuthDeg?.[id];
+      let plane = m.doc.planes.find((q) => String(q.id) === String(id) && (az == null || q.azimuthDeg == null || Math.abs(((q.azimuthDeg - az) + 180) % 360 - 180) < 10));
+      if (!plane && az != null) plane = m.doc.planes.find((q) => q.azimuthDeg != null && Math.abs(((q.azimuthDeg - az) + 180) % 360 - 180) < 10);
+      if (plane) gauges[plane.id] = g; else unmatched.push(id);
+    }
+    const prevLog = m.log, prevEntries = m.entries;
+    const r = await apply({ gauges, tapes: p.tapes || [] });
+    m.log = prevLog; m.entries = prevEntries;          // re-applying must not add a new entry: owner entries are never rewritten
+    m.unmatched = unmatched;
     return r.ok;
   }
 
-  // ----- banner, chip and form
+  // ----- what each List line is worth: label, range, and what to do
+  function pctFor(qid) {
+    const m = S.measure;
+    if (m.tier === TIER_FIELD && m.result) {
+      const u = m.result.uncertainty;
+      if (qid === 'slopedArea') return u.areaPct;
+      const type = qid.replace('line-', '');
+      const n = Math.max(1, m.result.edges.filter((e) => e.type === type).length);
+      const tot = m.result.edges.filter((e) => e.type === type).reduce((a, e) => a + e.lengthM, 0);
+      return tot > 0 ? (100 * Math.sqrt(n) * 0.14) / tot : null;
+    }
+    const q = m.doc.quantities?.find((x) => x.id === qid);
+    return q && q.value ? (100 * q.plusMinus) / q.value : null;
+  }
+  const SLOT_Q = { covering: ['slopedArea'], underlayment: ['slopedArea'], iceWater: ['slopedArea'], ridgeCap: ['line-ridge', 'line-hip'], starter: ['line-eave', 'line-rake'], dripEdge: ['line-eave', 'line-rake'], valley: ['line-valley'], ridgeVent: ['line-ridge'] };
+
+  function lineLabel(slot) {
+    if (!active()) return null;
+    const m = S.measure, qs = SLOT_Q[slot];
+    if (!qs) return null;
+    const pcts = qs.map((q) => pctFor(q)).filter((v) => v != null);
+    const pct = pcts.length ? Math.max(...pcts) : null;
+    const label = m.tier === TIER_FIELD ? 'Measured' : 'Inferred';
+    return { label, pct, text: label === 'Measured' ? `Measured${pct != null ? ` ± ${pct.toFixed(1)}%` : ''}` : `Inferred${pct != null ? ` ± ${pct.toFixed(1)}%` : ''}, measure on site, not in any total` };
+  }
+
+  function currentRules() {
+    const m = S.measure;
+    if (m.tier === TIER_FIELD && m.result) return m.result.rules;
+    const ids = (m.doc.takeoffRules || []).map((r) => r.id);
+    return { lowSlopeUnderlayment: ids.includes('low-slope-underlayment'), lowSlopePlanes: (m.doc.takeoffRules || []).find((r) => r.id === 'low-slope-underlayment')?.planes || [],
+      steepChargeUnknown: (m.doc.takeoffRules || []).find((r) => r.id === 'steep-charge-unknown')?.planes || [], steepCharge: (m.doc.takeoffRules || []).find((r) => r.id === 'steep-charge')?.planes || [] };
+  }
+  const LOW_TEXT = (m) => (m.doc.takeoffRules || []).find((r) => r.id === 'low-slope-underlayment')?.text
+    || 'Pitch under 4 in 12: low-slope underlayment. Two layers of underlayment (IRC R905.1.1), or ice and water over the whole deck, as the shingle maker requires.';
+
+  function lineWarnings(slot) {
+    if (!active()) return [];
+    const m = S.measure, r = currentRules(), out = [];
+    if (slot === 'underlayment' && r.lowSlopeUnderlayment) out.push(m.tier === TIER_FIELD ? `${LOW_TEXT(m)} The list below counts two layers.` : `${LOW_TEXT(m)} Counted as one layer here until a gauge confirms the pitch.`);
+    if ((slot === 'covering' || slot === 'ridgeCap') && r.steepChargeUnknown.length) out.push(`Steep-charge tier: unknown. The pitch range of face ${r.steepChargeUnknown.map((i) => i + 1).join(', ')} includes 7 in 12; gauge it.`);
+    if (slot === 'covering' && m.tier === TIER_FIELD && m.result?.conflicts.length) out.push(`CONFLICT: ${m.result.conflicts.map((c) => c.text).join(' ')}`);
+    return out;
+  }
+  const lowSlope = () => active() && S.measure.tier === TIER_FIELD && !!currentRules().lowSlopeUnderlayment;
+
+  const creditText = () => (active() ? S.measure.doc.credits || CREDITS : null);
+  function drawCredit(c2d, w, h) {
+    const t = creditText();
+    if (!t) return;
+    const fs = Math.max(11, Math.round(h / 70));
+    c2d.save();
+    c2d.font = `500 ${fs}px system-ui, sans-serif`;
+    const pad = fs * 0.5, wrap = [];
+    let line = '';
+    for (const word of t.split(' ')) { if (c2d.measureText(`${line} ${word}`).width > w - 4 * pad) { wrap.push(line); line = word; } else line = line ? `${line} ${word}` : word; }
+    wrap.push(line);
+    const bh = wrap.length * fs * 1.3 + pad * 1.5;
+    c2d.fillStyle = 'rgba(15,19,24,0.72)'; c2d.fillRect(0, h - bh, w, bh);
+    c2d.fillStyle = '#fff';
+    wrap.forEach((l, i) => c2d.fillText(l, pad * 2, h - bh + pad + (i + 1) * fs * 1.2));
+    c2d.restore();
+  }
+
+  // ----- banner, chip, credit line and form
   function render() {
-    const bar = $('measureBar'), chip = $('chipTier');
+    const bar = $('measureBar'), chip = $('chipTier'), cr = $('measureCredit');
     const m = active() ? S.measure : null;
     if (bar) bar.hidden = !m;
     if (chip) chip.hidden = !m;
+    if (cr) { cr.hidden = !m; cr.textContent = m ? creditText() : ''; }
     const pane = $('measurePane');
     if (pane) { pane.hidden = !m; if (!m) pane.innerHTML = ''; }
     if (!m) return;
-    const desk = m.tier !== TIER_FIELD;
-    const label = desk ? m.doc.measurement.label : FIELD_LABEL;
+    const isDesk = m.tier !== TIER_FIELD;
+    const label = isDesk ? m.doc.measurement.label : FIELD_LABEL;
     if (bar) {
-      bar.className = `measure-bar ${desk ? 'tier-desk' : 'tier-field'}`;
-      bar.innerHTML = `<div class="mb-head"><span class="mb-tier" data-tier="${m.tier}">${desk ? 'Desk estimate' : 'Field-confirmed'}</span>`
-        + `<button type="button" class="btn mb-go" id="mbGo">${desk ? 'Field confirm' : 'Edit readings'}</button></div>`
+      bar.className = `measure-bar ${isDesk ? 'tier-desk' : 'tier-field'}`;
+      bar.innerHTML = `<div class="mb-head"><span class="mb-tier" data-tier="${m.tier}">${isDesk ? 'Desk estimate' : 'Field-confirmed'}</span>`
+        + `<button type="button" class="btn mb-go" id="mbGo">${isDesk ? 'Field confirm' : 'Edit readings'}</button></div>`
         + `<p class="mb-label">${esc(label)}</p>`
-        + (desk ? '<p class="mb-sub">The List tab shows quantities only. The priced order list unlocks when the field-confirm form is filled.</p>' : '');
+        + `<p class="mb-sub">${isDesk ? `${badge('Inferred')} The List tab shows quantities only. The priced order list unlocks when the field-confirm form is filled.` : `${badge('Measured')} Prices are unlocked.`} 3D view: ${badge('Illustrative')}</p>`;
       $('mbGo').onclick = () => { ctx.selectTab('list'); $('measurePane')?.scrollIntoView?.({ block: 'start' }); };
     }
     if (chip) {
-      chip.className = `chip ${desk ? 'tier-desk' : 'tier-field'}`;
-      chip.innerHTML = `<span class="k">Tier</span><span class="v">${desk ? 'Desk estimate' : 'Field-confirmed'}</span>`;
+      chip.className = `chip ${isDesk ? 'tier-desk' : 'tier-field'}`;
+      chip.innerHTML = `<span class="k">Tier</span><span class="v">${isDesk ? 'Desk estimate' : 'Field-confirmed'}</span>`;
     }
-    if (pane) renderForm(pane, m, desk);
+    if (pane) renderForm(pane, m, isDesk);
   }
 
-  function renderForm(pane, m, desk) {
+  const q = (m, id) => m.doc.quantities?.find((x) => x.id === id);
+  const pmText = (v, pm, d = 1) => `${fmtN(v, d)} ± ${fmtN(pm, d)}`;
+
+  function renderForm(pane, m, isDesk) {
     const doc = m.doc, fc = doc.fieldConfirm || { faces: [], tapes: [] };
     const g = m.field.gauges, tp = m.field.tapes;
-    const s = doc.summary;
-    const svg = planSvg(doc, m.result);
+    const res = m.result;
+    const svg = planSvg(doc, res);
+    const weak = {};
+    for (const f of doc.flags || []) if (f.planes && /weak|rms|unfitted|tree/.test(f.code)) for (const id of f.planes) (weak[id] = weak[id] || []).push(f.message);
     const faceRow = (f) => {
       const v = g[f.planeId] ?? '';
-      return `<div class="mf-row"><label for="mfG${f.planeId}"><b>F${f.planeId + 1}</b> ${esc(f.label)} <span class="hint">raster ${fmt1(f.rasterPitchIn12)}/12, ${fmtN(f.areaFt2)} sq ft</span></label>`
+      const pq = q(m, `pitch-${f.planeId}`);
+      const meas = res ? res.planes.find((p) => p.id === f.planeId) : null;
+      const unc = res ? res.uncertainty.perPlane.find((p) => p.id === f.planeId) : null;
+      const fz = res?.fused?.[f.planeId];
+      const conflict = res?.conflicts.find((c) => c.planeId === f.planeId);
+      return `<div class="mf-row" data-face="${f.planeId}"><label for="mfG${f.planeId}"><b>F${f.planeId + 1}</b> ${esc(f.label)} <span class="hint">${fmtN(f.areaFt2)} sq ft${doc.planes[f.planeId]?.givenTag ? ` · ${esc(doc.planes[f.planeId].givenTag.role)}` : ''}</span>`
+        + `<span class="hint">${badge('Inferred')} ${pq ? pmText(pq.value, pq.plusMinus, 2) : fmt1(f.rasterPitchIn12)}/12 from the 2019 raster${meas ? ` · ${badge('Measured')} ${pmText(meas.pitchIn12, unc.pitchPmIn12, 2)}/12${fz ? ` (fit with the survey ${fmtN(fz.fusedIn12, 2)} ± ${fmtN(2 * fz.fusedSigmaIn12, 2)})` : ''}` : ` · ${badge('Measured')} unknown`}</span>`
+        + `${(weak[f.planeId] || []).map((t) => `<span class="mf-inline">${esc(t)}</span>`).join('')}${conflict ? `<span class="mf-inline mf-conflict">CONFLICT: ${esc(conflict.text)}</span>` : ''}</label>`
         + `<span class="mf-in"><input id="mfG${f.planeId}" data-plane="${f.planeId}" type="number" min="0" max="24" step="0.25" inputmode="decimal" value="${v}" aria-label="Gauge reading for face ${f.planeId + 1}, inches of rise per 12"><span class="hint">/12</span></span></div>`;
     };
     const tapeRow = (t, i) => {
       const ft = tp[i]?.lengthFt;
       const whole = ft != null ? Math.floor(ft + 1e-9) : '';
       const inch = ft != null ? Math.round((ft - Math.floor(ft + 1e-9)) * 12 * 4) / 4 : '';
-      return `<div class="mf-row"><label for="mfT${i}ft"><b>T${i + 1}</b> the ${esc(t.type)} marked on the plan <span class="hint">model ${fmt1(t.modelLengthFt)} ft</span></label>`
+      const conflict = res?.conflicts.find((c) => c.what === `tape ${i + 1}`);
+      return `<div class="mf-row"><label for="mfT${i}ft"><b>T${i + 1}</b> the ${esc(t.type)} marked on the plan <span class="hint">${badge('Inferred')} ${fmt1(t.modelLengthFt)} ft in the model · ${badge('Measured')} ${ft != null ? `${fmtFtIn(ft)} ± ${fmtN(TAPE_SIGMA_M / FT_M * 12, 1)} in` : 'unknown'}</span>${conflict ? `<span class="mf-inline mf-conflict">CONFLICT: ${esc(conflict.text)}</span>` : ''}</label>`
         + `<span class="mf-in"><input id="mfT${i}ft" data-tape="${i}" data-part="ft" type="number" min="0" step="1" inputmode="numeric" value="${whole}" aria-label="Tape ${i + 1}, feet"><span class="hint">ft</span>`
         + `<input id="mfT${i}in" data-tape="${i}" data-part="in" type="number" min="0" max="11.75" step="0.25" inputmode="decimal" value="${inch}" aria-label="Tape ${i + 1}, inches"><span class="hint">in</span></span></div>`;
     };
-    const done = !desk && m.result;
-    let summary = '';
-    if (done) {
-      const r = m.result, t = r.totals;
-      summary = `<div class="mf-result" id="mfResult"><p><b>${fmtN(t.squares, 1)} squares</b> (${fmtN(t.areaFt2)} sq ft) after the field readings, against ${fmtN(s.squares, 1)} squares from the 2019 survey. `
-        + `Outline scaled ${r.scale.s1.toFixed(3)} along T1 and ${r.scale.s2.toFixed(3)} across.</p>`
-        + `<p class="hint">Eaves ${fmtN(t.eaveM / FT_M)} ft · rakes ${fmtN(t.rakeM / FT_M)} ft · ridges ${fmtN(t.ridgeM / FT_M)} ft · hips ${fmtN(t.hipM / FT_M)} ft · valleys ${fmtN(t.valleyM / FT_M)} ft</p></div>`;
+    // desk against measured, side by side
+    const area = q(m, 'slopedArea');
+    const row = (label, deskV, deskPm, measV, measPm, unit, d = 1) => `<tr><th scope="row">${esc(label)}</th><td>${badge('Inferred')} ${pmText(deskV, deskPm, d)} ${unit}</td><td>${measV != null ? `${badge('Measured')} ${pmText(measV, measPm, d)} ${unit}` : `${badge('Measured')} unknown`}</td></tr>`;
+    let rows = row('Roof area', area.value, area.plusMinus, res ? res.totals.squares : null, res ? res.uncertainty.areaSquaresPm : null, 'squares');
+    const lineRows = [['eave', 'eaveM', 'Eaves'], ['rake', 'rakeM', 'Rakes'], ['ridge', 'ridgeM', 'Ridges'], ['valley', 'valleyM', 'Valleys']];
+    for (const [t, key, lab] of lineRows) {
+      const lq = q(m, `line-${t}`);
+      if (!lq) continue;
+      const n = Math.max(1, res ? res.edges.filter((e) => e.type === t).length : 1);
+      rows += row(lab, lq.value, lq.plusMinus, res ? res.totals[key] / FT_M : null, res ? (Math.sqrt(n) * 0.14) / FT_M : null, 'ft');
     }
+    const rules = currentRules();
+    const ruleLines = [];
+    if (rules.lowSlopeUnderlayment) ruleLines.push(`<li class="mf-rule"><b>Low-slope underlayment</b> (face ${rules.lowSlopePlanes.map((i) => i + 1).join(', ')}): ${esc(LOW_TEXT(m))} ${isDesk ? 'Shown as a flag now; the List counts two layers once the roof is field-confirmed.' : 'The List below counts two layers.'}</li>`);
+    if (rules.steepChargeUnknown.length) ruleLines.push(`<li class="mf-rule"><b>Steep-charge tier: unknown.</b> The pitch range of face ${rules.steepChargeUnknown.map((i) => i + 1).join(', ')} includes 7 in 12. It stays unknown until a gauge reading settles it.</li>`);
+    if (rules.steepCharge.length) ruleLines.push(`<li class="mf-rule"><b>Steep charge applies</b> (face ${rules.steepCharge.map((i) => i + 1).join(', ')}, over 7 in 12).</li>`);
+    const pen = (doc.penetrations || []).filter((p) => p.count != null);
+    const penHtml = pen.length ? `<div class="mf-pen"><h4>Roof penetrations ${badge('Inferred')}</h4><ul>${pen.map((p) => `<li>${esc(p.item)}: ${p.count} <span class="hint">${esc(p.note)}</span></li>`).join('')}</ul><p class="hint">Not priced: counts are the owner's from a photo until someone counts them on the roof.</p></div>` : '';
+    // every warning, always visible in one collapsible summary that cannot be dismissed (collapsing is not acknowledging)
+    const warns = [];
+    for (const f of doc.flags || []) if (f.severity !== 'info' || /regularised|desk|artifacts/.test(f.code)) warns.push(`<li class="mf-w mf-w-${f.severity}"><b>${esc(f.code)}</b> (${esc(f.severity)}): ${esc(f.message)}</li>`);
+    for (const c of res?.conflicts || []) warns.push(`<li class="mf-w mf-w-conflict"><b>CONFLICT</b>: ${esc(c.text)}</li>`);
+    for (const w of res?.warnings || []) warns.push(`<li class="mf-w mf-w-review">${esc(w)}</li>`);
+    if (m.unmatched?.length) warns.push(`<li class="mf-w mf-w-review">Saved readings for face ${m.unmatched.join(', ')} match no face of this roof (the pipeline was re-run): they are kept in the project file and not applied.</li>`);
+    const done = !isDesk && res;
+    const own = (doc.photoCheck || []).length ? `<details class="mf-owner"><summary>Owner photo check (${doc.photoCheck.filter((r) => r.result === 'matches').length} of ${doc.photoCheck.length} match)</summary><table class="mf-tbl"><tbody>${doc.photoCheck.map((r) => `<tr><th scope="row">${esc(r.item)}</th><td>${esc(r.desk)}</td><td><b>${esc(r.result)}</b></td></tr>`).join('')}</tbody></table></details>` : '';
     pane.innerHTML = `<section class="mf sf" aria-labelledby="mfTitle">`
       + `<h3 id="mfTitle">Field confirm</h3>`
-      + `<p class="mf-label"><span class="mf-tier-pill ${desk ? 'tier-desk' : 'tier-field'}">${desk ? 'Desk estimate' : 'Field-confirmed'}</span> ${esc(desk ? doc.measurement.label : FIELD_LABEL)}</p>`
-      + `<p class="hint">${esc(fc.text || '')} The readings replace the raster pitches, rescale the outline, and recompute the area and the line lengths.</p>`
+      + `<p class="mf-label"><span class="mf-tier-pill ${isDesk ? 'tier-desk' : 'tier-field'}">${isDesk ? 'Desk estimate' : 'Field-confirmed'}</span> ${esc(isDesk ? doc.measurement.label : FIELD_LABEL)}</p>`
+      + `<p class="hint">${esc(fc.text || '')} The readings replace the raster pitches, rescale the outline, and recompute the area and the line lengths. Unknown is never shown as zero.</p>`
+      + `<p class="mf-legend">${Object.keys(VALUE_LABELS).map(badge).join(' ')}</p>`
       + (svg ? `<div class="mf-plan" id="mfPlan">${svg}</div>` : '')
+      + `<table class="mf-tbl mf-cmp" id="mfCmp"><caption class="sf-vh">Desk estimate and field readings side by side</caption><tbody>${rows}</tbody></table>`
       + `<fieldset class="mf-set"><legend>Pitch gauge, inches of rise per 12 in. of run</legend>${fc.faces.map(faceRow).join('')}</fieldset>`
       + `<fieldset class="mf-set"><legend>Tape lengths, ground to ground along the edge</legend>${fc.tapes.map(tapeRow).join('')}</fieldset>`
       + `<div class="mf-msg" id="mfMsg" role="status" aria-live="polite"></div>`
       + `<div class="row mf-btns"><button type="button" class="btn primary" id="mfApply">${done ? 'Apply again' : 'Apply field readings'}</button>`
-      + `${done ? '<button type="button" class="btn" id="mfClear">Back to the desk estimate</button>' : ''}</div>${summary}</section>`;
+      + `${done ? '<button type="button" class="btn" id="mfClear">Back to the desk estimate</button>' : ''}</div>`
+      + (ruleLines.length ? `<ul class="mf-rules" id="mfRules">${ruleLines.join('')}</ul>` : '') + penHtml + own
+      + `<details class="mf-warn" id="mfWarn" open><summary>Warnings (${warns.length}): they never block and need no answer</summary><ul>${warns.join('') || '<li>None.</li>'}</ul></details>`
+      + (m.log.length ? `<p class="hint" id="mfLog">Validation log: ${m.log.length} field confirmation${m.log.length > 1 ? 's' : ''} saved in the project file, desk against measured for the area, each face and each tape.</p>` : '')
+      + `<p class="hint mf-credit">${esc(creditText())}</p></section>`;
     $('mfApply').onclick = onApply;
     if ($('mfClear')) $('mfClear').onclick = async () => { await revert(); };
     pane.querySelectorAll('input').forEach((i) => i.addEventListener('input', () => { $('mfMsg').textContent = ''; }));
@@ -461,7 +662,7 @@ export function createMeasureUI(ctx) {
     const missingTapes = tapes.map((t, i) => (t.lengthFt === null || !(t.lengthFt > 0) ? `T${i + 1}` : null)).filter(Boolean);
     if (missingFaces.length || missingTapes.length) {
       msg.className = 'mf-msg bad';
-      msg.textContent = `Still needed: ${[...missingFaces.map((f) => `a gauge reading on ${f}`), ...missingTapes.map((t) => `the ${t} tape length`)].join(', ')}.`;
+      msg.textContent = `Still unknown: ${[...missingFaces.map((f) => `a gauge reading on ${f}`), ...missingTapes.map((t) => `the ${t} tape length`)].join(', ')}. The List stays quantity-only until every reading is in; nothing is filled in for you.`;
       return;
     }
     const bad = fc.faces.filter((f) => Number(gauges[f.planeId]) < 0.5 || Number(gauges[f.planeId]) > 24);
@@ -473,8 +674,9 @@ export function createMeasureUI(ctx) {
       msg.textContent = w.length ? w.join(' ') : 'These readings could not be applied.';
       return;
     }
-    ctx.toast(`Field-confirmed: ${fmtN(r.result.totals.squares, 1)} squares. The priced list is unlocked.`);
+    const t = r.result.totals;
+    ctx.toast(`Field-confirmed: ${fmtN(t.squares, 1)} ± ${fmtN(r.result.uncertainty.areaSquaresPm, 1)} squares${r.result.conflicts.length ? ` (${r.result.conflicts.length} conflict warning${r.result.conflicts.length > 1 ? 's' : ''})` : ''}. The priced list is unlocked.`);
   }
 
-  return { open, close, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure };
+  return { open, close, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, creditText, drawCredit, currentRules };
 }

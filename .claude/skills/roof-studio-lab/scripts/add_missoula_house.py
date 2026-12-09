@@ -79,6 +79,7 @@ def main(argv=None):
     idx = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else {"houses": []}
     ft = lambda m: m / FT_M   # noqa: E731
     pred = s["predominantPitchIn12"]
+    pitch_pm = max((q["plusMinus"] for q in doc.get("quantities", []) if q["id"].startswith("pitch-")), default=0.0)
     entry = {
         "id": hid, "label": a.label, "jobName": a.job_name or a.label,
         "subtitle": doc["measurement"]["label"],
@@ -86,10 +87,10 @@ def main(argv=None):
         "tier": doc["measurement"]["tier"],
         "lat": o["lat"], "lon": o["lon"], "facing": a.facing, "waste": a.waste,
         "summary": {"rows": [
-            ["Roof area", "%s sq ft · %.1f sq (desk estimate, ±%.0f%%)" % ("{:,.0f}".format(s["slopedAreaFt2"]), s["squares"], s["areaRange"]["plusMinusPct"])],
-            ["Pitch", "%.1f/12 predominant · raster, not gauged" % pred],
-            ["Ridge cap / valley", "%.0f ft / %.0f ft" % (ft(tot["ridge"]["lengthM"]) + ft(tot["hip"]["lengthM"]), ft(tot["valley"]["lengthM"]))],
-            ["Eaves / rakes", "%.0f ft / %.0f ft" % (ft(tot["eave"]["lengthM"]), ft(tot["rake"]["lengthM"]))],
+            ["Roof area", "%s sq ft \u00b7 %.1f \u00b1 %.1f sq (Inferred, desk estimate)" % ("{:,.0f}".format(s["slopedAreaFt2"]), s["squares"], s["areaRange"]["plusMinusFt2"] / 100.0)],
+            ["Pitch", "%.1f/12 \u00b1 %.1f predominant (Inferred, not gauged)" % (pred, pitch_pm)],
+            ["Ridge cap / valley", "%.0f ft / %.0f ft (Inferred)" % (ft(tot["ridge"]["lengthM"]) + ft(tot["hip"]["lengthM"]), ft(tot["valley"]["lengthM"]))],
+            ["Eaves / rakes", "%.0f ft / %.0f ft (Inferred)" % (ft(tot["eave"]["lengthM"]), ft(tot["rake"]["lengthM"]))],
             ["Tier", "Desk estimate: no priced list until field-confirmed"]]},
         "thumb": "houses/%s/aerial.jpg" % hid,
         "view": {"bearing": 200, "elevation": 30, "note": "from the south-east corner"},

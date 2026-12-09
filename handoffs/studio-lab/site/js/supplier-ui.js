@@ -950,7 +950,7 @@ export function createStoreUI(ctx) {
     const L = ctx.layers();
     const w = ctx.waste();
     job().waste = { pct: w.pct, source: w.source };
-    const q = list.measured || L.quantities();
+    const q = { ...(list.measured || L.quantities()), lowSlope: !!(ctx.lowSlope && ctx.lowSlope()) };   // a field-confirmed roof under 4 in 12 counts two layers of underlayment
     return buildQuote({ q, job: job(), catalog, today, priceOverride: job().snapshot?.items || null, roofName: S.product?.name, stores: [job().shownStore] });
   }
 
@@ -1035,7 +1035,7 @@ export function createStoreUI(ctx) {
   }
 
   function lineCard(l, quote, interactive) {
-    const card = el('section', { class: 'sf-card', 'aria-label': l.label }, el('h4', {}, l.label), basisLine(l));
+    const card = el('section', { class: 'sf-card', 'aria-label': l.label }, el('h4', {}, l.label), basisLine(l), vlLine(l.slot), ...(interactive ? (ctx.lineWarnings?.(l.slot) || []).map((w) => el('p', { class: 'sf-warnline' }, w)) : []));
     const by = l.allowance?.setBy;
     if (by && !/fixed rule/.test(by)) card.append(el('p', { class: 'sf-setby' }, /^you\b/.test(by) ? `Allowance set by ${by}.` : `Allowance ${by}.`));
     if (l.slot === 'nails' || l.slot === 'deckRepair') { card.append(typedLine(l, quote, interactive)); return card; }
@@ -1145,6 +1145,12 @@ export function createStoreUI(ctx) {
     return box;
   }
 
+  /** The value label and range under a quantity (Inferred, measure on site, or Measured), from the Missoula tier. */
+  function vlLine(slot) {
+    const v = ctx.lineLabel?.(slot);
+    return v ? el('p', { class: 'sf-vlline', 'data-label': v.label }, v.text) : null;
+  }
+
   function renderCrew(body, quote) {
     const crew = crewView(quote, job().shownStore);
     crew.lines.forEach((l, i) => {
@@ -1154,7 +1160,9 @@ export function createStoreUI(ctx) {
       body.append(el('section', { class: 'sf-card', 'aria-label': l.label }, el('h4', {}, l.label),
         product ? el('p', { class: 'sf-crew-p' }, product) : null,
         el('p', { class: 'sf-crew-q' }, l.qty != null ? `${l.qtyText} ${plural(l.noun || l.unit, l.qty)}` : DASH, l.why ? el('span', { class: 'sf-why' }, ` ${l.why}`) : null),
-        el('p', { class: 'sf-basis' }, l.measured, ' ', el('b', {}, ql.basis ? 'measured' : 'allowance'))));
+        el('p', { class: 'sf-basis' }, l.measured, ' ', el('b', {}, priceLocked() ? '' : (ql.basis ? 'measured' : 'allowance'))),
+        priceLocked() || ctx.lineLabel?.(l.slot) ? vlLine(l.slot) : null,
+        ...(ctx.lineWarnings?.(l.slot) || []).map((w) => el('p', { class: 'sf-warnline' }, w))));
     });
   }
 

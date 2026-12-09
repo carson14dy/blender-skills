@@ -39,8 +39,8 @@ Read `references/testing.md` before trusting a number from it: the headless GPU 
    spots are in `references/merge.md`.
 4. **Load a Missoula house (desk estimate, then field-confirm).** Measure it with the rooftec-roof-measure skill
    (`roof.py desk`), then `python3 $S/add_missoula_house.py --run <mt-... folder> --site "$SCRATCH/lab" --id <id> --label "<label>"`.
-   The studio shows the tier label, keeps the List tab quantity-only until the form is filled, and rebuilds the roof from the
-   readings. Only `missoula-office` may be committed. How it works, the form rules and the tests are in
+   The studio shows the tier label and the Draft / Inferred / Measured / Illustrative labels with a range on every number, keeps the List
+   tab quantity-only until the form is filled, and rebuilds the roof from the readings. Only `missoula-office` may be committed. How it works, the form rules and the tests are in
    `references/measure.md`.
 5. **Publish.** Follow `references/publish.md`: served file types only (binaries as base64 JSON via
    `pack_json.py`), no `<html>` skeleton in `index.html`, pinned CDN versions, and the WebAssembly

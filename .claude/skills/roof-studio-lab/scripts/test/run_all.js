@@ -417,9 +417,25 @@ async function measure() {
   ok('desk label visible', d.bar.includes(LABEL) && !d.barHidden, d.bar);
   ok('desk chip', /Desk estimate/.test(d.chip), d.chip);
   ok('desk is locked', d.locked && d.tier === 'desk-estimate', d.tier);
-  ok('desk list has quantities and no price', /measured/.test(d.list) && !/\$/.test(d.list) && /Prices are locked/.test(d.list), d.list.slice(0, 300));
+  ok('desk list has quantities and no price', /Inferred/.test(d.list) && !/\$/.test(d.list) && /Prices are locked/.test(d.list), d.list.slice(0, 300));
   ok('desk form has 4 faces and 2 tapes', d.faces === 4 && d.tapes === 4 && d.planes === 4, { f: d.faces, t: d.tapes, p: d.planes });
   ok('desk squares near 29', d.squares > 27.5 && d.squares < 30.5, d.squares);
+  res.desk.labels = await page.evaluate(() => ({ legend: [...document.querySelectorAll('#measurePane .mf-legend .vl')].map((e) => e.innerText), cmp: document.getElementById('mfCmp').innerText,
+    lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), warnLines: [...document.querySelectorAll('#sfListBody .sf-warnline')].map((e) => e.innerText),
+    warnOpen: document.getElementById('mfWarn').open, warnCount: document.querySelectorAll('#mfWarn li').length, credit: document.getElementById('measureCredit').innerText, hasDismiss: !!document.querySelector('#mfWarn button, #mfWarn [data-dismiss]'),
+    pen: document.querySelector('.mf-pen')?.innerText || '', rules: document.getElementById('mfRules')?.innerText || '', owner: document.querySelector('.mf-owner summary')?.innerText || '' }));
+  const L = res.desk.labels;
+  ok('four value labels shown', ['DRAFT', 'INFERRED', 'MEASURED', 'ILLUSTRATIVE'].every((x) => L.legend.map((t) => t.toUpperCase()).includes(x)), L.legend);
+  ok('plus-minus on the desk numbers and Measured unknown, never 0', /29\.1 ± 2\.6/.test(L.cmp) && /Measured\s+unknown/i.test(L.cmp) && !/Measured\s+0\b/.test(L.cmp), L.cmp.slice(0, 300));
+  ok('each List line says Inferred, a range, and measure on site', L.lineLabels.length >= 5 && L.lineLabels.every((t) => /Inferred ± [0-9.]+%, measure on site/.test(t)), L.lineLabels);
+  ok('low-slope underlayment warning inline on the underlayment line', L.warnLines.some((t) => /low-slope underlayment/i.test(t) && /R905\.1\.1/.test(t)), L.warnLines);
+  ok('warning summary is open, has several items and no dismiss control', L.warnOpen && L.warnCount >= 4 && !L.hasDismiss, [L.warnOpen, L.warnCount, L.hasDismiss]);
+  ok('data credits on the 3D view', /Aerial: City of Missoula 2026\. Lidar surface: Montana State Library 2019 \(3-ft\)\. Footprints: Montana State Library\./.test(L.credit), L.credit);
+  ok('penetrations counted as owner photo, confirm on site', /Chimney flashing kit: 2/.test(L.pen) && /Pipe boot: 3/.test(L.pen) && /Flue boot \/ storm collar: 1/.test(L.pen) && /confirm on site/.test(L.pen), L.pen);
+  ok('owner photo check table', /Owner photo check \(\d of \d match\)/.test(L.owner), L.owner);
+  ok('low-slope rule listed on the desk estimate', /Low-slope underlayment/.test(L.rules), L.rules);
+  const collapsed = await page.evaluate(() => { const d = document.getElementById('mfWarn'); d.open = false; const closed = !d.open; d.open = true; return closed && !!document.getElementById('mfWarn') && d.querySelectorAll('li').length > 0; });
+  ok('collapsing the warnings is not acknowledging them', collapsed, collapsed);
   res.desk.csvButtons = await page.evaluate(() => [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText));
   ok('no office CSV or full list while locked', !res.desk.csvButtons.some((t) => /Download CSV|Open full list/.test(t)), res.desk.csvButtons);
   res.desk.copyText = await page.evaluate(async () => { let t = ''; navigator.clipboard.writeText = async (x) => { t = x; }; [...document.querySelectorAll('#sfLBtns button')].find((b) => /Copy as text/.test(b.innerText)).click(); await new Promise((r) => setTimeout(r, 200)); return t; });
@@ -443,9 +459,14 @@ async function measure() {
   const spec = await page.evaluate(() => { const m = window.roofStudio.measure.state(); return { tapes: m.doc.fieldConfirm.tapes.map((t) => t.modelLengthFt), faces: m.doc.fieldConfirm.faces.map((f) => ({ id: f.planeId, raster: f.rasterPitchIn12 })) }; });
   const fillTapes = async (k) => { for (let i = 0; i < 2; i++) { const ft = spec.tapes[i] * k; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); } };
   for (const f of spec.faces) await page.fill(`#mfG${f.id}`, String(Math.round(f.raster * 4) / 4));
-  await fillTapes(1.5); await page.click('#mfApply'); await page.waitForTimeout(300);
+  await fillTapes(3.0); await page.click('#mfApply'); await page.waitForTimeout(300);
   res.steps.wrongTape = await page.evaluate(() => ({ msg: document.getElementById('mfMsg').innerText, locked: window.roofStudio.measure.locked() }));
-  ok('a tape 50% off is refused', /more than 30% away/.test(res.steps.wrongTape.msg) && res.steps.wrongTape.locked, res.steps.wrongTape);
+  ok('tapes 3x too long are ignored with a warning and stay locked', /far from the model/.test(res.steps.wrongTape.msg) && res.steps.wrongTape.locked, res.steps.wrongTape);
+  // warnings never block: tapes 30% over are applied as typed and raised as a conflict, then taken back
+  await fillTapes(1.3); await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
+  res.steps.conflict = await page.evaluate(() => ({ inline: [...document.querySelectorAll('.mf-conflict')].map((e) => e.innerText), summary: [...document.querySelectorAll('#mfWarn .mf-w-conflict')].map((e) => e.innerText), locked: window.roofStudio.measure.locked() }));
+  ok('a tape 30% off is applied (never blocks) and shown as a CONFLICT inline and in the summary', !res.steps.conflict.locked && res.steps.conflict.inline.length >= 2 && res.steps.conflict.summary.length >= 2, res.steps.conflict);
+  await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(600);
   // 3. a good set of readings: 4/12 on every face, the two tapes 3% longer than the model
   for (const f of spec.faces) await page.fill(`#mfG${f.id}`, '4');
   await fillTapes(1.03);
@@ -459,6 +480,11 @@ async function measure() {
   ok('studio eaves match the recompute', Math.abs(f.eaveM - expect.eaveM) / expect.eaveM < 0.001, [f.eaveM, expect.eaveM]);
   ok('area grew with 4/12 and 3% longer tapes', f.squares > before.squares * 1.05, [before.squares, f.squares]);
   ok('priced list is unlocked', /\$/.test(f.list) && !/Prices are locked/.test(f.list), f.list.slice(0, 300));
+  res.field.labels = await page.evaluate(() => ({ cmp: document.getElementById('mfCmp').innerText, lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), under: [...document.querySelectorAll('#sfListBody .sf-card')].find((c) => /Underlayment/i.test(c.querySelector('h4').innerText))?.innerText || '', log: document.getElementById('mfLog')?.innerText || '' }));
+  ok('Measured values carry a range beside the Inferred ones', /Measured\s+3\d\.\d ± \d\.\d squares/i.test(res.field.labels.cmp) && /Inferred\s+29\.1 ± 2\.6/i.test(res.field.labels.cmp), res.field.labels.cmp.slice(0, 200));
+  ok('List lines say Measured with a range once confirmed', res.field.labels.lineLabels.length >= 5 && res.field.labels.lineLabels.every((t) => /^Measured ± [0-9.]+%$/.test(t)), res.field.labels.lineLabels);
+  ok('4/12 on every face drops the low-slope doubling', !/two layers/.test(res.field.labels.under) && !/low-slope underlayment/i.test(res.field.labels.under), res.field.labels.under.slice(0, 300));
+  ok('validation log written', /Validation log: \d+ field confirmation/.test(res.field.labels.log), res.field.labels.log);
   res.field.totals = await page.evaluate(() => { const q = window.roofStudio.quote(); return Object.fromEntries(q.stores.map((s) => [s.id, q.totals[s.id].text])); });
   res.field.buttons = await page.evaluate(() => [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText));
   ok('office CSV is back', res.field.buttons.some((t) => /Download CSV/.test(t)), res.field.buttons);
@@ -474,6 +500,18 @@ async function measure() {
   // 5. the project file carries the readings
   res.field.project = await page.evaluate(() => { const p = window.roofStudio.project(); return p.measure || null; });
   ok('project file keeps tier, gauges and tapes', res.field.project?.tier === 'field-confirmed' && Object.keys(res.field.project.gauges).length === 4 && res.field.project.tapes.length === 2, res.field.project);
+  const vlog = res.field.project?.validationLog?.[0];
+  ok('validation log has desk against measured for the area, each face and each tape', vlog && vlog.area.deskSquares > 28 && vlog.area.measuredSquares > 30 && vlog.faces.length === 4 && vlog.tapes.length === 2 && vlog.tapes.every((t) => t.deskFt > 0 && t.measuredFt > 0), vlog);
+  ok('owner entries are versioned', res.field.project?.entries?.[0]?.v === 1 && res.field.project.entries[0].source === 'owner', res.field.project?.entries);
+  // 3b. a gauge of 3.5 keeps the low-slope rule and the list counts two layers; 7 in 12 leaves the steep tier unknown
+  for (const f of spec.faces) await page.fill(`#mfG${f.id}`, '3.5');
+  await page.click('#mfApply'); await page.waitForTimeout(1500);
+  res.field.lowSlope = await page.evaluate(() => ({ under: [...document.querySelectorAll('#sfListBody .sf-card')].find((c) => /Underlayment/i.test(c.querySelector('h4').innerText))?.innerText || '', rules: document.getElementById('mfRules')?.innerText || '' }));
+  ok('gauge 3.5 keeps low-slope: two layers counted and the rule shown', /two layers/.test(res.field.lowSlope.under) && /Low-slope underlayment/.test(res.field.lowSlope.rules), res.field.lowSlope);
+  for (const f of spec.faces) await page.fill(`#mfG${f.id}`, '7');
+  await page.click('#mfApply'); await page.waitForTimeout(1500);
+  res.field.steep = await page.evaluate(() => ({ rules: document.getElementById('mfRules')?.innerText || '', conflicts: document.querySelectorAll('.mf-conflict').length }));
+  ok('7 in 12 leaves the steep-charge tier unknown and raises conflicts, without blocking', /Steep-charge tier: unknown/.test(res.field.steep.rules) && res.field.steep.conflicts >= 4 && !(await page.evaluate(() => window.roofStudio.measure.locked())), res.field.steep);
   // 6. back to the desk estimate
   await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
   const b = await read();

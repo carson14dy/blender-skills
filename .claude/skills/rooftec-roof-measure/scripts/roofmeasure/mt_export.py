@@ -211,7 +211,7 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
     for rec in doc["planes"]:
         rec["valueLabel"] = "Inferred"
         if roles.get(rec["id"]):
-            rec["ownerTag"] = {"role": roles[rec["id"]], "source": "owner", "note": "tagged from the owner's facts; the DSM fit alone does not say which roof is the garage"}
+            rec["givenTag"] = {"role": roles[rec["id"]], "source": "owner", "note": "tagged from the owner's facts; the DSM fit alone does not say which roof is the garage"}
     for e in doc["edges"]:
         e["valueLabel"] = "Inferred"
     doc["summary"]["valueLabel"] = "Inferred"
@@ -222,9 +222,9 @@ def build_roof_json(model, ctx, fits, flags, site_check=None, record=None):
     doc["takeoffRules"] = rules
     doc["outline"] = ctx.get("outline")
     if owner:
-        doc["ownerFacts"] = dict(owner, source="owner", note="owner facts override lidar and photo readings; they are inputs, not measurements")
+        doc["givenFacts"] = dict(owner, source="owner", note="owner facts override lidar and photo readings; they are inputs, not measurements")
         doc["penetrations"] = penetrations(owner, record)
-        doc["ownerCheck"] = owner_check(model, fits, owner, record, ctx, flags)
+        doc["photoCheck"] = owner_check(model, fits, owner, record, ctx, flags)
     return doc
 
 
@@ -305,8 +305,8 @@ def takeoff_markdown(doc):
     b = doc.get("building") or {}
     L.append("| Year built (county record) | %s |" % (b.get("yearBuilt") or "not in the record"))
     L.append("| State lidar footprint | %s, %s sq ft, mean height %s ft%s |" % (doc.get("footprintId"), "{:,.0f}".format(b.get("footprintAreaFt2") or 0), b.get("footprintAvgHeightFt"),
-             "; includes the attached garage (owner); the county's %s sq ft is living area only" % "{:,.0f}".format(b["livingAreaSqft"]) if doc.get("ownerFacts", {}).get("garageAttached") and b.get("livingAreaSqft") else ""))
-    tagged = [p_ for p_ in doc["planes"] if p_.get("ownerTag")]
+             "; includes the attached garage (owner); the county's %s sq ft is living area only" % "{:,.0f}".format(b["livingAreaSqft"]) if doc.get("givenFacts", {}).get("garageAttached") and b.get("livingAreaSqft") else ""))
+    tagged = [p_ for p_ in doc["planes"] if p_.get("givenTag")]
     if tagged:
         ga = sum(p_["areaFt2"] for p_ in tagged)
         L.append("| Attached garage roof (owner), faces %s | %s sq ft = %.1f squares of the total; house roof %s sq ft |" % (
@@ -364,13 +364,13 @@ def takeoff_markdown(doc):
         for p_ in doc["penetrations"]:
             L.append("- %s%s: %s" % (p_["item"], "" if p_["count"] is None else ", %s" % p_["count"], p_["note"]))
         L.append("")
-    if doc.get("ownerCheck"):
+    if doc.get("photoCheck"):
         L.append("## Owner photo check")
         L.append("")
         L.append("| Item | Owner photo | Desk estimate | Result |")
         L.append("|---|---|---|---|")
-        for r in doc["ownerCheck"]:
-            L.append("| %s | %s | %s | **%s** |" % (r["item"], r["owner"], r["desk"], r["result"]))
+        for r in doc["photoCheck"]:
+            L.append("| %s | %s | %s | **%s** |" % (r["item"], r["photo"], r["desk"], r["result"]))
         L.append("")
     L.append("## Field confirm")
     L.append("")
@@ -540,7 +540,7 @@ def owner_check(model, fits, owner, record, ctx, flags):
     rows = []
 
     def add(item, seen, found, result):
-        rows.append({"item": item, "owner": seen, "desk": found, "result": result})
+        rows.append({"item": item, "photo": seen, "desk": found, "result": result})
     ridges = _ridge_info(model)
     front = owner.get("frontFacesDeg")
     main = ridges[0] if ridges else None

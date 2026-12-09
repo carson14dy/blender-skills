@@ -25,14 +25,23 @@ A house without `measure` (Sioux Falls, presets) has no tier: no banner, no chip
   "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve". `ctx.priceLocked()` is true, so the List
   tab renders the crew layout (quantities, no prices) with a "Prices are locked" note, hides Open full list and Download CSV, copies a text list
   without prices, and the supplier cards' Basket estimate says "Locked".
-- **Field confirm form** (top of the List tab, `#measurePane`): the plan diagram (aerial, faces F1..Fn, taped edges T1 and T2), a gauge input per
-  main face (`roof.json fieldConfirm.faces`), two tape inputs in ft and in (`fieldConfirm.tapes`). Apply refuses a missing reading (names each one),
-  a gauge outside 0.5 to 24, and a tape that puts the scale outside 0.7 to 1.3 (the wrong edge).
+- **Field confirm form** (top of the List tab, `#measurePane`): the four value-label pills, the plan diagram (aerial, faces F1..Fn, taped edges T1 and T2),
+  a desk-against-measured table (Inferred value with its range beside Measured, which reads "unknown" until entered), a gauge input per main face
+  and two tape inputs in ft and in. Apply names every missing reading and does nothing else (nothing is filled in), refuses a gauge outside
+  0.5 to 24, and otherwise **never blocks**: a gauge or tape that disagrees with the survey by more than 3 sigma is applied as typed and shown as
+  a CONFLICT inline and in the warning summary. Only a tape scale outside 0.5 to 2.0 is not used (with a warning).
+- **Rules and warnings** (below the form): the low-slope underlayment rule (any face from 2 to under 4 in 12: two layers, the List counts them once
+  the roof is field-confirmed), steep-charge unknown (a pitch range that includes 7 in 12), the owner's penetration counts (not priced), the owner
+  photo check table, and the warning summary (`#mfWarn`, open, no dismiss control: collapsing is not acknowledging). Inline notes sit on the faces
+  and on the List's Underlayment and Shingles lines.
+- **List lines** (`#sfListBody`): under each quantity `.sf-vlline` says "Inferred ± x%, measure on site, not in any total" on a desk estimate and
+  "Measured ± x%" once confirmed. Credits (`#measureCredit`, and drawn into snapshots) read "Aerial: City of Missoula 2026. Lidar surface: ...".
 - **Field-confirmed** (`'field-confirmed'`): `recompute` (the same maths as `roofmeasure/mt_field.py`) gives pitches, plan scale, areas and lines;
   `buildGlb` rebuilds the 3D roof and `loadHouseModel` loads it from a `blob:` URL; `S.glb.verified` carries the recomputed eave, rake, ridge, hip
   and valley lengths so the takeoff and the list use them. The banner turns green, the chip changes and the priced list and basket unlock.
-  "Back to the desk estimate" reloads the original model. The project file keeps `measure: { id, tier, gauges, tapes }`; opening a project for
-  the same house re-applies the readings.
+  "Back to the desk estimate" reloads the original model. The project file keeps `measure: { id, tier, version, gauges, tapes, entries, validationLog }`: `entries` are the versioned owner readings (with the
+  facing of each face, so a re-run of the pipeline cannot overwrite or mis-assign them), `validationLog` has one desk-against-measured entry per
+  confirmation (area with ranges, each face, each tape, conflicts). Opening a project for the same house re-applies the readings.
 - Area is plan area / cos(pitch) and a line is its plan length times sqrt(1 + s^2): exact for the numbers. The rebuilt mesh averages corner
   heights where two faces now disagree at a ridge (a few centimetres), so the studio's own 3D area reads up to about 0.3% under the formula.
 

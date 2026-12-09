@@ -22,6 +22,10 @@ for (const c of cases) {
     const r = M.recompute(doc, gauges, c.tapes);
     for (const [k, v] of Object.entries(c.expect)) assert.ok(rel(r.totals[k], v) < 2e-4 || Math.abs(r.totals[k] - v) < 1e-3, `${k}: js ${r.totals[k]} python ${v}`);
     assert.equal(r.complete, c.complete);
+    assert.deepEqual(r.conflicts.map((x) => x.what).sort(), c.conflicts);
+    assert.deepEqual(r.rules, c.rules);
+    assert.ok(Math.abs(r.uncertainty.areaPct - c.areaPct) < 0.01, `areaPct ${r.uncertainty.areaPct} vs ${c.areaPct}`);
+    assert.ok(Math.abs(r.uncertainty.areaSquaresPm - c.areaSquaresPm) < 0.01);
     assert.ok(Math.abs(r.scale.s1 - c.scale.s1) < 1e-4 && Math.abs(r.scale.s2 - c.scale.s2) < 1e-4);
     r.planes.forEach((p, i) => {
       assert.ok(Math.abs(p.pitchDeg - c.pitches[i]) < 1e-3);
@@ -39,14 +43,30 @@ test('identity readings reproduce the desk numbers', () => {
   assert.ok(r.complete);
 });
 
-test('a missing reading or a wrong edge leaves it incomplete and never rescales', () => {
-  const t = doc.fieldConfirm.tapes.map((x) => ({ edgeId: x.edgeId, lengthFt: x.modelLengthFt * 1.5 }));
+test('warnings never block: a tape 50% off is applied with a conflict; 3x is ignored with a warning', () => {
   const g = Object.fromEntries(doc.planes.map((p) => [p.id, 4]));
-  const r = M.recompute(doc, g, t);
-  assert.equal(r.complete, false);
-  assert.equal(r.scale.s1, 1);
-  assert.ok(r.warnings.length);
+  const mk = (k) => doc.fieldConfirm.tapes.map((x) => ({ edgeId: x.edgeId, lengthFt: x.modelLengthFt * k }));
+  const r = M.recompute(doc, g, mk(1.5));
+  assert.equal(r.complete, true);
+  assert.equal(r.conflicts.filter((c) => c.what.startsWith('tape')).length, 2);
+  const r3 = M.recompute(doc, g, mk(3));
+  assert.equal(r3.complete, false);
+  assert.equal(r3.scale.s1, 1);
+  assert.ok(r3.warnings.length);
   assert.equal(M.recompute(doc, { 0: 4 }, []).complete, false);
+});
+
+test('fusion: working pitch is the gauge, conflict past 3 sigma, low-slope rule follows the gauge', () => {
+  const t = doc.fieldConfirm.tapes.map((x) => ({ edgeId: x.edgeId, lengthFt: x.modelLengthFt }));
+  const four = M.recompute(doc, Object.fromEntries(doc.planes.map((p) => [p.id, 4])), t);
+  assert.equal(four.conflicts.filter((c) => c.what.startsWith('face')).length, 0);
+  assert.ok(four.fused[0].dsmIn12 < four.fused[0].fusedIn12 && four.fused[0].fusedIn12 < 4);
+  assert.ok(Math.abs(four.planes[0].pitchIn12 - 4) < 1e-9);
+  assert.equal(four.rules.lowSlopeUnderlayment, false);
+  const six = M.recompute(doc, Object.fromEntries(doc.planes.map((p) => [p.id, 6])), t);
+  assert.equal(six.conflicts.filter((c) => c.what.startsWith('face')).length, 4);
+  assert.equal(M.recompute(doc, Object.fromEntries(doc.planes.map((p) => [p.id, 3.5])), t).rules.lowSlopeUnderlayment, true);
+  assert.equal(M.recompute(doc, Object.fromEntries(doc.planes.map((p) => [p.id, 7])), t).rules.steepChargeUnknown.length, 4);
 });
 
 test('feetFromParts', () => {

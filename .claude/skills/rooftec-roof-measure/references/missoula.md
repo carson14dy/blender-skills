@@ -13,8 +13,10 @@ Checked live on 2026-12-09 for the Rooftec office, 2238 42nd St, Missoula (commi
 | 5 | Canopy height CHM | `.../LidarCanopyHeightModel/ImageServer` | same | DSM minus DTM on the same grid |
 | 6 | **State lidar building footprint** | `mslgis.mt.gov/arcgishosting/rest/services/GEOINFO/LidarInventory/MapServer/3/query` | EPSG 6514 (`outSR=6514`) | Polygon per building (13 corners on the office): `AVG_HEIGHT` and `MIN_LAG` in US ft, `area_sq_ft`. Derived from the 2019 flight, horizontal accuracy 0.49 m. Flat prism, no pitch. |
 | 7 | Flight facts | `.../LidarInventory/MapServer/0` and `/2` | | `MISSOULA_2019_ClrkFrkBttrtRvr`, collected April to June 2019 (tile acquisition 2019-05-23), QL1, 8 pulses per m2, vertical RMSE 0.029 m, vendor Quantum Spatial for MT DNRC. Point files are not on the state site (the project folder holds footprints, metadata and mosaics only). |
-| 8 | Parcel geocode | `gis.missoulacounty.us/arcgis/rest/services/StateCadastral/State_Cadastral_Parcels/MapServer/0/query` (fields `name,taxid` only) | EPSG 4326 in | 17-digit Montana geocode |
-| 9 | **County property record** | `gis.missoulacounty.us/dev/propertyinfoapi/api/propertyinfo/GetByGeocode/?geocode=...&getAll=false&getAddressAndPermit=false` | n/a | The API behind the county's public Property Information page: `Residentials[].YearBuilt`, `StoryHeight`, `RoofType` (code), `SFLA`, and `Permits[]` (type, status, issue date, description). The path says `dev`, which is what the county's own page calls; it may move. The answer also carries owner names, deeds and values: `mt_sources.keep_property_fields` drops them before anything is saved. |
+| 8 | Parcel id | `gisservice.mt.gov/ArcGIS/rest/services/msdi_cadastral_map_v1/MapServer/1/query` with `outFields=PARCELID,PropertyID,TaxYear,PropType` only | EPSG 4326 in | State MSDI parcels at the footprint centroid. `PARCELID` is 17 digits; the cadastral API wants it as 2-4-2-1-2-2-4 with dashes. The layer carries owner and mailing fields: they are never requested, and `mt_sources.check_out_fields` raises `ValueError` for a missing or `*` field list (tested). |
+| 9 | **Building record** | Montana Cadastral API `svc.mt.gov/msl/cadastralapi`: `api/v1/TaxYear`, `api/Dwelling` (and `api/v1/Buildings`, `api/MarketLand` are allowed, not used yet) | n/a | `details`: `yearBuilt`, `yearRemodel`, `storyHeight`, roof type and material, `fireplaceStacks`, `sfla`; `additions`: description, area, year. No owner, deed or address fields. `mt_sources._cadastral` refuses every other endpoint (`Properties/Summary`, `Owner` and `Search` return names) and `keep_property_fields` keeps only the fields named in `DWELLING_KEEP` and `ADDITION_KEEP`. A year of 0 or an empty value is **unknown, never a date**. This replaced the county `propertyinfoapi` call, which returned owner names with the data. |
+
+On the office the record says: built 1965, remodelled 2021, one story, gable roof of asphalt shingle, one fireplace stack, living area 1,288 sq ft, and additions of a 528 sq ft unfinished frame garage, two porches and a deck (years unknown). Remodel 2021 is after the 2019 flight, so the office carries `survey-predates-building` at severity `review`; a build year or an addition dated after 2019 is `site-check`. Permit history is not read (the cadastral API has none and the county permit layer returns contractor fields), so a reroof permit is not seen.
 
 Not used: `gis.ci.missoula.mt.us` (the city's own server; the proxy cannot resolve it, and the aerial is on `tiles.arcgis.com` anyway), `ftpgeoinfo.msl.mt.gov` (reachable; footprints zip and mosaics only), the Missoula County NearMap 2026 basemap (a viewer basemap with no public service), `nominatim` and the Census geocoder (reachable; less exact than #1).
 
@@ -38,7 +40,7 @@ The rasters and footprints are in grid coordinates (EPSG 6514); the aerial is no
 6. For the studio: `roof-studio-lab/scripts/add_missoula_house.py --run <run folder> --site <site copy> --id <hashed id> --label "<job label>"`. Only the office (`missoula-office`) may be committed.
 7. On site: pitch gauge on each face the form lists, tape the two edges drawn on the plan, fill in the form. Log the desk and field numbers side by side; after 8 to 10 jobs they replace this file's arithmetic with real error bars (plan section 4.2).
 
-Privacy: the run folder's name has only the state footprint id, but `raw/geocode-*.json` holds the address and `raw/property.json` the year built and permits. Keep run folders in a git-ignored place for customer houses. The county answer's owner, deed, party and value fields are dropped before anything is saved (`mt_sources.keep_property_fields`, tested).
+Privacy: the run folder's name has only the state footprint id, but `raw/geocode-*.json` holds the address and `raw/property.json` the filtered building record (year built, remodel, stories, roof, additions). Keep run folders in a git-ignored place for customer houses. The cadastral answers carry no owner fields, and the filter still keeps only named fields (`mt_sources.keep_property_fields`, tested with a fake payload that has owner-like extras). Run `python3 -m propmodel.privacy scan <folder>` from the property-model-pipeline skill over any folder before it is committed or packaged.
 
 ## Method (what `mt_desk.py` does)
 
@@ -65,11 +67,16 @@ Constants worth knowing are at the top of `mt_desk.py` (`ERODE_M`, `RANSAC_TOL_M
 
 | Code | Severity | Meaning |
 |---|---|---|
-| `survey-predates-building` | site-check | county record: year built after 2019, or a new / addition / remodel permit after 2019 |
-| `no-property-record` | info | the county answer could not be read; a post-2019 change cannot be ruled out |
+| `survey-predates-building` | site-check or review | cadastral record: year built or an addition after 2019 is `site-check`; a remodel year after 2019 is `review` (a reroof is a remodel) |
+| `no-property-record` | info | the cadastral answer could not be read; the year built is unknown (not zero) and a post-2019 change cannot be ruled out |
 | `desk-estimate` | info | the tier label |
 | `weak-pitch-fit` | review | a plane over 5% of the roof was fitted on too few cells |
-| `low-slope` | review | a plane under 2 in 12 |
+| `low-slope-underlayment` | review | a plane from 2 to under 4 in 12: two layers of underlayment (IRC R905.1.1) or ice and water over the whole deck; the studio counts two layers once the roof is field-confirmed and any face is still under 4 in 12 |
+| `below-minimum-pitch` | review | a plane under 2 in 12: shingles are not allowed (IRC R905.2.2) |
+| `steep-charge-unknown` / `steep-charge` | review | a face's pitch range includes 7 in 12 (unknown until gauged) / is over it |
+| `plane-fit-rms` | review | a plane fits its cells to more than 0.10 m rms |
+| `outline-regularised` / `outline-regularised-area-shift` | info / review | the outline was turned and squared; review when that moved the area over 3% |
+| `step-artifacts-ignored` | info | wall-flashing pieces under 1.5 m, from a 0.35 to 0.5 m height mismatch at a junction, were not counted |
 | `small-planes-merged` | info | roof parts under 8 cells were counted with their neighbours |
 | `step-boundary` | info | two roof levels meet inside the outline; the border is only known to about 3 ft |
 | `unfitted-cells` | review | over 25% of the cells sit more than 1 ft off every plane |
@@ -105,3 +112,30 @@ Missoula itself has no point cloud on the EPT bucket (only coarse nodes at depth
 ## Test fixture
 
 `tests/fixtures/mt/cache/` holds the cached public answers for the office (footprints, DSM and DTM tiles, 25 aerial tiles, the filtered county record and the geocode): 450 KB, no owner data. `tests/test_missoula_desk.py` copies it to a temp folder and runs the whole pipeline `offline`. To refresh it: run `roof.py desk` for the office with an empty `--out`, copy `_probe/` and `mt-83288/raw/` over it, and re-run the tests (the numbers in `references/office-example/` change if the services do).
+
+## Owner rules built in (value labels, ranges, provenance, unknown, warnings)
+
+Source: the owner's Rooftec product rules, passed on by the coordinator on 2026-12-09, and the accuracy budget and Montana notes of the property-model-pipeline skill (branch `origin/claude/upbeat-franklin-at23bw`; the later Blender-Suite copy was not cloned: this session's GitHub access is limited to this repository). Credit for the ideas reused: that skill's rules (model, do not trace; every source is an observation with a sigma; owner facts override lidar and photo readings; conflict past 3 sigma; named fields only; the Montana parcel and cadastral endpoints; the region profile schema).
+
+1. **Four value labels** on every quantity: **Draft** (outline only: the footprint area), **Inferred** (the desk estimate), **Measured** (owner-entered gauge or tape, or recomputed from them), **Illustrative** (the 3D view). `roof.json` `quantities[]` and `valueLabels`; the studio shows them in the banner, the form, the desk-against-measured table and under every List line. Only Measured prices: until the form is complete a List line shows its Inferred value, a range and "measure on site" and stays out of any total.
+2. **Unknown is never zero.** A missing value is `null` in the file and "unknown" on screen (year 0 from the county is unknown; an empty Measured cell reads "Measured unknown"); the form never fills a Measured field from the desk value.
+3. **A range on every number**: `plusMinus` (half-width, about 2 sigma) and `sigma` on each quantity; "29.1 ± 2.6 squares", "pitch 3.8/12 ± 0.2" (the pitch range is the larger of 1 degree and twice the fit's standard error). Lines: 0.42 m per piece, added in quadrature over pieces.
+4. **Warnings never block.** Every flag is inline on its face or line and in one collapsible summary (`#mfWarn`) with no dismiss control. A gauge that disagrees with the survey, or a tape far off the model, is applied as entered and raised as a CONFLICT; only a scale outside 0.5 to 2.0 is not used for the rescale (with a warning).
+5. **Provenance per quantity**: source, method, units, capture date, version (`rooftec-roof-measure x.y`), computed date, `override`. Owner entries are versioned (`entries[]` with `v`, date, readings and the facing of each face) and kept apart from the fitted roof: re-running the pipeline replaces `roof.json`, never the entries; on load they are matched to faces by facing.
+6. **Draft-against-measured log.** Each field confirmation appends `validationLog[]` to the project file: desk and measured for the area (with ranges), each face's pitch and each tape (with percent difference), plus the conflicts. After 8 to 10 jobs this gives the real error bars.
+7. **7 in 12.** If a face's pitch range includes 7 in 12 the steep-charge tier is "unknown" until gauged (`steep-charge-unknown`); over it, `steep-charge`.
+8. **Outline basis.** `outline.basis` says the lidar footprint is the roof drip edge, not the wall line, so overhang is already inside every area and length: nobody should add it again.
+9. **Credits** on the 3D view, in snapshots and in the report: "Aerial: City of Missoula 2026. Lidar surface: Montana State Library 2019 (3-ft). Footprints: Montana State Library. Parcel and building record: Montana State Library cadastral. Not a survey." The Sioux Falls house keeps its own credit line.
+10. **Public data requests name their fields**; owner and contact fields are never requested (see endpoints 8 and 9).
+
+### Field confirm as fusion (`mt_field.py`, `measure.js`)
+
+The gauge (1 sigma 0.25 in 12, the accuracy budget) and the 2019 plane fit (sigma the larger of 0.3 in 12 and twice its standard error) are two observations of one pitch. The **working value is the owner's reading** (owner facts override the fit); the pair gives a cross-check (`fused[].fusedIn12` and its sigma) and the conflict test: more than 3 sigma apart (`sqrt(0.25^2 + sigma_dsm^2)`) raises a CONFLICT. A tape (1 cm) sets the plan scale along its own edge; the desk outline there is good to about 0.15 m, so a scale more than 3 sigma from 1 is a conflict too. After the two tapes the outline's remaining uncertainty is 0.10 m on every untaped edge; the area range is that plus each face's gauge range (twice 0.25 in 12), in quadrature: about 3% on the office, against 9% for the desk estimate.
+
+### Owner facts and the photo check
+
+`--owner-facts facts.json` (the office's is `references/office-example/owner-facts.json`) carries what the owner knows: the street side, an attached garage whose gable faces the street, a garage roof slightly lower than the house, valleys where it ties in, chimney, flue and vent counts. They are inputs, not measurements: they tag the garage planes (`givenTag`, source "owner"), add the counted penetrations (labelled Inferred, "owner photo count, confirm on site": chimney flashing kits, flue boot or storm collar, pipe boots), and drive `photoCheck`, the table of "owner photo: matches / differs / cannot check" for ridge direction, garage gable, garage ridge height (office: house ridge 15.1 ft above ground, garage 14.4 ft, 0.7 ft lower), valleys, pitch range, stories, penetrations (the 3-ft raster cannot see them; the county shows one fireplace stack, the owner two chimneys), trees and the reroof year (county remodel 2021, owner 2022: differs). The footprint includes the attached garage; the county's living area does not (never the roof footprint).
+
+### Region profile
+
+`references/regions/missoula-mt.json` is the Missoula profile in the property-model-pipeline schema (endpoints and explicit field lists, `never` lists, lidar and ortho entries, the cadastral API's allowed and forbidden paths). Check it with `python3 -m propmodel.regions --check references/regions/missoula-mt.json` from that skill (it passes: 2 layers). `propmodel.privacy scan` flags the `never` lists themselves, because they name the forbidden fields; that is by design.

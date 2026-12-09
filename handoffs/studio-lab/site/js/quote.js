@@ -120,7 +120,7 @@ function lineRules(q, job) {
     { slot: 'covering', basis: area(q.areaSqft), pct: waste, what: 'waste', setBy: wasteBy, kind: 'covering' },
     { slot: 'ridgeCap', basis: lin(q.ridgeFt + q.hipFt), pct: LINEAR_ALLOWANCE * 100, what: 'laps and cuts', kind: 'linear', lf: true },
     { slot: 'starter', basis: lin(q.eaveFt + q.rakeFt), pct: LINEAR_ALLOWANCE * 100, what: 'laps and cuts', kind: 'linear', lf: true, skip: q.category === 'metal' },
-    { slot: 'underlayment', basis: area(q.areaSqft), pct: LAP_ALLOWANCE * 100, what: 'laps', kind: 'area' },
+    { slot: 'underlayment', basis: q.lowSlope ? [q.areaSqft * 2, 'sq ft', `${fmtNum(q.areaSqft * 2)} sq ft (two layers: low slope)`] : area(q.areaSqft), pct: LAP_ALLOWANCE * 100, what: 'laps', kind: 'area' },
     { slot: 'iceWater', basis: [q.iceSqft, 'sq ft', iceText], pct: LAP_ALLOWANCE * 100, what: 'laps', kind: 'area', skip: !(q.iceSqft > 0) },
     { slot: 'dripEdge', basis: lin(q.eaveFt + q.rakeFt), pct: LINEAR_ALLOWANCE * 100, what: 'laps and cuts', kind: 'linear' },
     { slot: 'ridgeVent', basis: lin(q.ventFt), pct: 0, kind: 'linear', skip: !(q.ventFt > 0) },

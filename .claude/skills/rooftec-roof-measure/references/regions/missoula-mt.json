@@ -1,0 +1,44 @@
+{
+  "name": "missoula-mt",
+  "title": "Missoula valley floor, MT (Missoula, Lolo, Frenchtown, Bonner)",
+  "checked": "2026-12-09",
+  "state": "MT",
+  "counties": ["Missoula"],
+  "never_global": ["OwnerName", "OwnerAddress1", "OwnerAddress2", "OwnerAddress3", "OwnerCity", "OwnerState", "OwnerZipCode", "DbaName", "CareOfTaxpayer", "AddressLine1", "AddressLine2", "CityStateZip"],
+  "layers": {
+    "parcels": {
+      "url": "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_cadastral_map_v1/MapServer/1",
+      "role": "parcel",
+      "match": ["point"],
+      "out_fields": ["PARCELID", "PropertyID", "TaxYear", "PropType"],
+      "never": ["OwnerName", "OwnerAddress1", "OwnerAddress2", "OwnerAddress3", "OwnerCity", "OwnerState", "OwnerZipCode", "DbaName", "CareOfTaxpayer", "AddressLine1", "AddressLine2", "CityStateZip"],
+      "map": {"parcel_key": "PARCELID", "county_key": "PropertyID", "assessed_year": "TaxYear", "parcel_type": "PropType"},
+      "label": "Montana MSDI parcels (State Library). PARCELID, written with dashes (2-4-2-1-2-2-4), is the geocode the cadastral API takes. Queried at the footprint centroid.",
+      "notes": "The layer carries owner and mailing fields: they are never requested."
+    },
+    "footprints": {
+      "url": "https://mslgis.mt.gov/arcgishosting/rest/services/GEOINFO/LidarInventory/MapServer/3",
+      "role": "footprint",
+      "match": ["point", "envelope"],
+      "out_fields": ["OBJECTID", "AVG_HEIGHT", "MIN_LAG", "area_sq_ft"],
+      "never": [],
+      "label": "State lidar building footprints (2019 flight), EPSG 6514 metres. The outline is the roof drip edge, not the wall line. Heights in US feet. Roughly 6 degrees out of square on the one house checked; a roof under trees can be a notch.",
+      "capture_method": "lidar"
+    }
+  },
+  "cadastral_api": {
+    "base": "https://svc.mt.gov/msl/cadastralapi",
+    "allowed": ["api/v1/TaxYear", "api/Dwelling", "api/v1/Buildings", "api/MarketLand"],
+    "never": ["api/v1/Properties/Summary", "api/v1/Properties/Owner", "api/v1/Properties/Search"],
+    "keeps": {"Dwelling": ["type", "styleDescription", "yearBuilt", "effectiveYear", "storyHeight", "roofTypeDescription", "roofMaterialDescription", "yearRemodel", "degreeRemodeled", "garageCapacity", "fireplaceStacks", "sfla"], "additions": ["firstDescription", "area", "year"]},
+    "notes": "A year of 0 or an empty value means unknown, never a date or zero. Living area (sfla) excludes garages and porches and is never the roof footprint."
+  },
+  "lidar": {
+    "dataset": "MISSOULA_2019_ClrkFrkBttrtRvr: state 3-ft surface, bare-earth and canopy rasters (mslgis.mt.gov GEOINFO/Lidar*ImageServer); QL1, 8 pulses per m2, collected April to June 2019. No public point cloud (plan section 4.1).",
+    "year": 2019
+  },
+  "ortho": {
+    "url": "https://tiles.arcgis.com/tiles/HfwHS0BxZBQ1E5DY/arcgis/rest/services/CityOfMissoulaAerial2026/MapServer",
+    "attribution": "Aerial: City of Missoula 2026 (about 0.10 m on the ground at level 20; leaf-off; not corrected for building height). Needs a per-house Web Mercator shift of about +1.0 m north and -1.5 m east against the state data."
+  }
+}

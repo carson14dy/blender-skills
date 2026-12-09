@@ -337,12 +337,12 @@ class Office(unittest.TestCase):
         self.assertLess(abs(o["regularised"]["slopedAreaFt2"] / o["raw"]["slopedAreaFt2"] - 1), 0.03)
 
     def test_owner_facts_tags_penetrations_and_photo_check(self):
-        tagged = [p for p in self.doc["planes"] if p.get("ownerTag")]
+        tagged = [p for p in self.doc["planes"] if p.get("givenTag")]
         self.assertEqual(len(tagged), 2)
-        self.assertEqual(tagged[0]["ownerTag"]["source"], "owner")
+        self.assertEqual(tagged[0]["givenTag"]["source"], "owner")
         counts = {p["kind"]: p["count"] for p in self.doc["penetrations"] if p["count"] is not None}
         self.assertEqual(counts, {"chimney": 2, "flue": 1, "pipe": 3})
-        rows = {r["item"].split(" (")[0]: r["result"] for r in self.doc["ownerCheck"]}
+        rows = {r["item"].split(" (")[0]: r["result"] for r in self.doc["photoCheck"]}
         self.assertEqual(rows["Main ridge parallel to the street"], "matches")
         self.assertEqual(rows["Garage gable faces the street"], "matches")
         self.assertEqual(rows["Garage ridge slightly lower than the house ridge"], "matches")

@@ -836,7 +836,7 @@ async function takeSnapshot(w, h) {
   try {
     blob = await snapshot({
     renderer, scene, camera, width: W, height: H,
-    overlay: $('rLabels').checked ? (ctx, w, h) => drawCallouts(ctx, layers.labelItems(), camera, w, h) : null,
+    overlay: ($('rLabels').checked || measureUI.creditText()) ? (ctx, w, h) => { if ($('rLabels').checked) drawCallouts(ctx, layers.labelItems(), camera, w, h); measureUI.drawCredit(ctx, w, h); } : null,
     pathTracer: ptMode.enabled ? ptMode : null, samples: Number($('rSamples').value) || 128,
     onProgress: (p) => showProgress(p),
     });
@@ -1386,6 +1386,7 @@ const stores = createStoreUI({
   builtinThumbs: (id) => S.catalog.filter((p) => inCatalogFilter(p, id)).slice(0, 4).map(thumbFor),
   glbName: () => S.glb?.fileName ?? null,
   priceLocked: () => measureUI.locked(),
+  lineLabel: (slot) => measureUI.lineLabel(slot), lineWarnings: (slot) => measureUI.lineWarnings(slot), lowSlope: () => measureUI.lowSlope(),
   projectState: () => ({
     site: { location: $('pLoc').value === 'custom' ? null : $('pLoc').selectedOptions[0]?.textContent ?? null, ...sunUI.site() },
     house: S.glb ? { source: 'glb', fileName: S.glb.fileName ?? null, units: Number($('pUnits').value) || 1 } : { source: 'preset', presetId: S.presetId, pitch: S.pitch },

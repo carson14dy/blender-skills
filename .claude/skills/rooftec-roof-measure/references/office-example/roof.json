@@ -334,7 +334,7 @@
     "note": "pitch fitted to 49 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.24 deg)"
    },
    "valueLabel": "Inferred",
-   "ownerTag": {
+   "givenTag": {
     "role": "attached garage (owner)",
     "source": "owner",
     "note": "tagged from the owner's facts; the DSM fit alone does not say which roof is the garage"
@@ -400,7 +400,7 @@
     "note": "pitch fitted to 21 cells of the 3-ft surface raster (rms 0.05 m, standard error 0.71 deg)"
    },
    "valueLabel": "Inferred",
-   "ownerTag": {
+   "givenTag": {
     "role": "attached garage (owner)",
     "source": "owner",
     "note": "tagged from the owner's facts; the DSM fit alone does not say which roof is the garage"
@@ -1321,7 +1321,7 @@
    "corners": 9
   }
  },
- "ownerFacts": {
+ "givenFacts": {
   "source": "owner",
   "about": "Rooftec Missoula office, facts from the owner and one street-level photo (Aug 2025). Inputs, not measurements: they tag roof parts, add counted penetrations and feed the owner photo check. Never fetch or commit street imagery.",
   "photoDate": "2025-08",
@@ -1380,58 +1380,58 @@
    "note": "not a quantity"
   }
  ],
- "ownerCheck": [
+ "photoCheck": [
   {
    "item": "Main ridge parallel to the street",
-   "owner": "long front plane, ridge parallel to the street",
+   "photo": "long front plane, ridge parallel to the street",
    "desk": "main ridge runs 103 degrees true, the street line is 90 degrees: 13 degrees apart",
    "result": "matches"
   },
   {
    "item": "Garage gable faces the street (owner)",
-   "owner": "front-facing gable on the right, ridge across the main ridge",
+   "photo": "front-facing gable on the right, ridge across the main ridge",
    "desk": "wing ridge runs 14 degrees true, 89 degrees across the main ridge and 14 degrees from the street-facing line",
    "result": "matches"
   },
   {
    "item": "Garage ridge slightly lower than the house ridge (owner)",
-   "owner": "slightly lower",
+   "photo": "slightly lower",
    "desk": "main ridge 15.1 ft above ground, wing ridge 14.4 ft, 0.7 ft lower",
    "result": "matches"
   },
   {
    "item": "Garage ties in with valleys, no wall (owner)",
-   "owner": "cross-gable valleys, no wall",
+   "photo": "cross-gable valleys, no wall",
    "desk": "1 valley piece(s), 0 wall-flashing piece(s)",
    "result": "matches"
   },
   {
    "item": "Pitch looks low, 3/12 to 4/12",
-   "owner": "about 3/12 to 4/12",
+   "photo": "about 3/12 to 4/12",
    "desk": "fitted 3.5 to 3.8 in 12 (see each face's range)",
    "result": "matches"
   },
   {
    "item": "Single-story ranch",
-   "owner": "one story",
+   "photo": "one story",
    "desk": "county record: 1.0",
    "result": "matches"
   },
   {
    "item": "Penetrations: 2 chimneys, 1 flue, 3 vents",
-   "owner": "2 brick chimneys, 1 metal flue, 2 or 3 plumbing vents",
+   "photo": "2 brick chimneys, 1 metal flue, 2 or 3 plumbing vents",
    "desk": "the 3-ft raster cannot see them; county fireplace stacks: 1",
    "result": "cannot check"
   },
   {
    "item": "Trees behind the right end and at the front left",
-   "owner": "large conifer behind, deciduous behind, branch at front left",
+   "photo": "large conifer behind, deciduous behind, branch at front left",
    "desk": "canopy over the roof raises: outline-filled-under-trees",
    "result": "matches"
   },
   {
    "item": "Reroofed 2022",
-   "owner": "reroof 2022, weathered gray-brown shingles",
+   "photo": "reroof 2022, weathered gray-brown shingles",
    "desk": "county record: remodelled 2021, roof material 10 - Asphalt Shingle",
    "result": "differs"
   }
