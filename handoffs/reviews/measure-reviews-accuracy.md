@@ -36,7 +36,7 @@ Gaps:
 1. **"Surface expression of all points" may be a TIN sampled at the pixel centre, not the maximum inside the cell.** The report does
    not say which. The two differ on a sloped roof: a cell maximum sits about `g * c/2 * (|cos t| + |sin t|)` above the centre
    value, up to 0.2 m on a 4/12 face (g = 0.32, c = 0.91 m). That offset is the same over a whole plane, so pitch and plan area
-   barely move, but eave and ridge heights and the ridge position shift. The study's `owner_checks` text says "a ridge reads about
+   barely move, but eave and ridge heights and the ridge position shift. The study's the office-facts check function text says "a ridge reads about
    0.1 to 0.2 m low", which is true of a centre sample and the opposite of what its own max-binned cells do. Whoever reads the
    garage-lower-than-house number should know which convention it came from. I could not settle this from public documents; a
    one-line test would be to bin the same points both ways and compare the plane fits (the sweep code already has the pieces).
@@ -72,7 +72,7 @@ Readings that need care:
   The study reports medians in its table, which hides this; `study.json` has it. **This contradicts the +- I print on desk lines
   (ridge +-2.4 ft, valley +-1.4, eave +-3.1, rake +-4.1 on the office), which are only end-point tolerance. I am changing that on my
   side (below).**
-- The office "owner checks" are labelled consistent, correctly, but two are thin. "Garage ties in with valleys" reads my own desk
+- The office fact checks are labelled consistent, correctly, but two are thin. "Garage ties in with valleys" reads my own desk
   output (27.3 ft valley, 0 wall) against the owner's statement, so the classification half is circular; the independent half
   is a largest cell-to-cell step of 0.23 m over only 6 pairs, which a short wall under 0.5 m would also pass. "Garage lower": their
   highest-15% band gives 0.33 m (1.1 ft); the plane fits give 0.22 m and my pipeline wing fit 0.19 m; the owner said about 0.7 ft
