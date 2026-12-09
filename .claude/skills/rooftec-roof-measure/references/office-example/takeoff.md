@@ -48,7 +48,7 @@ Tape 2: the eave from (9.654, -4.655) to (8.545, -12.987), modelled at 27.6 ft.
 ## How to read this
 
 - Every number is an **estimate** from the 2019 survey. Do not put it on a customer document or price a job from it.
-- The outline is the state footprint (about 1 ft), traced on nothing but lidar; the surface raster has 3-ft cells, so a face narrower than about 9 ft cannot be fitted and is merged into its neighbour.
+- The outline is the state footprint, drawn from the spring 2019 lidar. Its corners can be 3 to 5 ft off (on the office it is turned about 6 degrees from the roof's own axes) and a roof under trees can be missing from it; the overlay shows how it sits on the 2026 aerial. The surface raster has 3-ft cells, so a face narrower than about 9 ft cannot be fitted and is merged into its neighbour.
 - Pitch is fitted per plane; opposite faces of one gable are tied to the same pitch. "Nearest step" shows the whole-number pitch a roofer would likely call it; confirm with a gauge.
 - The model does not show chimneys, pipe boots, skylights or small dormers, or anything built after the 2019 flight.
 
