@@ -7,6 +7,7 @@
 #
 # CHAIN_ID  neutral id, rj-<6 hex> (the bundle's id).
 # Env (set by the launcher, see GPU_JOB.md):
+#   BUNDLE_SHA256 optional: sha256 of that zip, checked before it is unpacked
 #   BUNDLE_URL    the chain bundle zip (raw.githubusercontent.com URL of the bundle on the branch, or file:// / a path)
 #   PUT_JSON      optional file {"checks.zip": URL, "media.zip": URL, "vh_a.zip": URL, "vh_b.zip": URL, "vh_c.zip": URL,
 #                 "vh_d.zip": URL}: presigned PUT URLs (missing slot = not uploaded, never fails the job)
@@ -236,6 +237,9 @@ else
     /*) cp "$BUNDLE_URL" "$IN/bundle.zip" ;;
     *) curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 20 --max-time 900 -o "$IN/bundle.zip" "$BUNDLE_URL" > "$SLOG/bundle.log" 2>&1 ;;
   esac || fail bundle "bundle download failed ($(redact "$BUNDLE_URL"))"
+  if [ -n "${BUNDLE_SHA256:-}" ]; then
+    [ "$(sha256sum "$IN/bundle.zip" | cut -d' ' -f1)" = "$BUNDLE_SHA256" ] || fail bundle "bundle sha256 differs from BUNDLE_SHA256 (a stale cached copy? wait a few minutes and start again)"
+  fi
   python3 -I -m zipfile -e "$IN/bundle.zip" "$IN/_x/" >> "$SLOG/bundle.log" 2>&1 || fail bundle "bundle unzip failed"
   mv "$IN/_x/$ID" "$IN/bundle" 2>/dev/null || mv "$IN/_x"/* "$IN/bundle" || fail bundle "bundle has no $ID/ folder"
   rm -rf "$IN/_x"
