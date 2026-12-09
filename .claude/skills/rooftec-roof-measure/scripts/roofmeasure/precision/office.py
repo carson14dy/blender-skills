@@ -27,6 +27,7 @@ ORTHO_DIR = os.path.join(REPO, "handoffs", "precision-6in", "inputs")
 MERC_ORIGIN = 20037508.342787
 MERC_RES0 = 156543.033928
 FT = 3.280839895
+K_CAL_PROVISIONAL = 4.9      # kFor95 of the first 12-house answer-key gate (printed sigma covered 72% of the real errors); replaced when the 24-house gate lands
 THETA_DEG = -13.46            # roof axis (ridge direction) from the DSM plane fits, as angle from east, counter-clockwise
 LABEL_SOURCE = ("Aerial: City of Missoula 2023-04-15 (5 cm). Surface model: Montana State Library lidar 2019 (3-ft). "
                 "Footprint and parcel: Montana State Library. Not a survey.")
@@ -91,7 +92,7 @@ def run(cache_root=None, log=None):
     return r
 
 
-def office_lines(result=None, cache_root=None, target_m=0.1524, k_cal=1.0, log=None, max_chi2=3.0):
+def office_lines(result=None, cache_root=None, target_m=0.1524, k_cal=K_CAL_PROVISIONAL, log=None, max_chi2=3.0):
     """Records for the measure lane: one per roof line and per plan dimension.
     Each: dict(id, type, kind 'line'|'plan', valueM, valueFt, plusMinus95M, plusMinus95Ft, label, meets6in, source, provenance, flags).
     Label rule (owner): only Measured gets a price, and nothing here is Measured until a tape or gauge confirms it; the fitted lines

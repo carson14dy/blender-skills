@@ -1,0 +1,101 @@
+{
+ "note": "24 numpy houses, DSM spec of that run: 8 pts/m2, 0.10 m, mean-binned (run started before the 13/m2, 0.035 m, mean/max/TIN spec was added); start model = truth perturbed 0.30 m",
+ "summary": {
+  "houses": 24,
+  "failedHouses": 0,
+  "types": {
+   "eave": {
+    "n": 100,
+    "within6in": 0.57,
+    "biasM": 3.9232,
+    "rmsM": 26.8022,
+    "p95AbsM": 1.9487,
+    "medianSigmaM": 0.0936,
+    "cover95": 0.72,
+    "kFor95": 8058.98,
+    "missing": 0,
+    "n_truth": 100,
+    "within6inCountingMissing": 0.57
+   },
+   "hip": {
+    "n": 16,
+    "within6in": 0.25,
+    "biasM": -0.2795,
+    "rmsM": 0.6713,
+    "p95AbsM": 1.2581,
+    "medianSigmaM": 0.3364,
+    "cover95": 0.75,
+    "kFor95": 4.89,
+    "missing": 0,
+    "n_truth": 16,
+    "within6inCountingMissing": 0.25
+   },
+   "rake": {
+    "n": 112,
+    "within6in": 0.759,
+    "biasM": -0.0649,
+    "rmsM": 0.4001,
+    "p95AbsM": 0.4984,
+    "medianSigmaM": 0.062,
+    "cover95": 0.777,
+    "kFor95": 5.05,
+    "missing": 0,
+    "n_truth": 112,
+    "within6inCountingMissing": 0.759
+   },
+   "ridge": {
+    "n": 40,
+    "within6in": 0.65,
+    "biasM": 4.9441,
+    "rmsM": 29.9378,
+    "p95AbsM": 2.1811,
+    "medianSigmaM": 0.1401,
+    "cover95": 0.7,
+    "kFor95": 68623.65,
+    "missing": 0,
+    "n_truth": 40,
+    "within6inCountingMissing": 0.65
+   },
+   "valley": {
+    "n": 32,
+    "within6in": 0.5,
+    "biasM": -0.117,
+    "rmsM": 0.2663,
+    "p95AbsM": 0.5374,
+    "medianSigmaM": 0.2339,
+    "cover95": 0.812,
+    "kFor95": 1.23,
+    "missing": 0,
+    "n_truth": 32,
+    "within6inCountingMissing": 0.5
+   }
+  },
+  "missingLines": 0,
+  "all": {
+   "n": 300,
+   "within6in": 0.627,
+   "biasM": 1.9153,
+   "rmsM": 18.9486,
+   "p95AbsM": 1.5366,
+   "medianSigmaM": 0.0935,
+   "cover95": 0.75,
+   "kFor95": 225.03
+  },
+  "planDims": {
+   "n": 216,
+   "within6in": 0.458,
+   "biasM": 9.6524,
+   "rmsM": 84.6636,
+   "p95AbsM": 11.981,
+   "medianSigmaM": 0.0959,
+   "cover95": 0.625,
+   "kFor95": 94957.62
+  },
+  "claimMeets6in": {
+   "claimed": 137,
+   "actuallyWithin": 98,
+   "share": 0.715
+  },
+  "seconds": 409
+ }
+}
