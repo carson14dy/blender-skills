@@ -6,7 +6,7 @@
 // every roof-derived number shows its ±; unknown is never shown as zero; sources and data credits are on screen;
 // warnings never block and never need acknowledging.
 
-import { buildHouse, normalizeSafety } from './jobtools-math.js';
+import { buildHouse, normalizeSafety, matchAreas, isNum } from './jobtools-math.js';
 import { adaptCode, adaptStorm, normCredits } from './jobtools-adapt.js';
 import { el, chip, creditLine } from './jobtools-ui.js';
 import { crewCard } from './jobtools-crew.js';
@@ -60,7 +60,9 @@ export function createJobTools(ctx) {
   }
 
   const api = {
-    state, data, house, save: () => ctx.onSave?.(), safety: () => data.safety, toast: ctx.toast, S, $, ctx,
+    state, data, house, save: () => ctx.onSave?.(),
+    /** The code sheet's max_layers for this house's area (a number), or null. */
+    maxLayers: () => { for (const a of matchAreas(data.code?.areas, api.house())) { const f = a.facts?.find((x) => x.key === 'max_layers'); if (isNum(f?.value)) return f.value; } return null; }, safety: () => data.safety, toast: ctx.toast, S, $, ctx,
   };
 
   function buildHead() {

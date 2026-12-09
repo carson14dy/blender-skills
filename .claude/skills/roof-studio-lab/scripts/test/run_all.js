@@ -549,10 +549,10 @@ async function jobtools() {
     // 1. every card renders with content
     R.cards = await page.evaluate((ids) => Object.fromEntries(ids.map((id) => { const e = document.getElementById(id); return [id, e ? e.innerText.length : -1]; })), CARDS);
     ok(`${house}: all five cards render`, Object.values(R.cards).every((n) => n > 150), R.cards);
-    ok(`${house}: no NaN, undefined, Infinity or null in the text`, !/NaN|undefined|Infinity|\bnull\b/.test(T), T.match(/.{0,30}(NaN|undefined|Infinity|\bnull\b).{0,30}/)?.[0]);
+    ok(`${house}: no NaN, undefined, Infinity, null or [object Object] in the text`, !/NaN|undefined|Infinity|\bnull\b|\[object Object\]/.test(T), T.match(/.{0,30}(NaN|undefined|Infinity|\bnull\b|\[object Object\]).{0,30}/)?.[0]);
     ok(`${house}: no "$" in the job tools (no prices)`, !/\$/.test(T), T.match(/.{0,30}\$.{0,30}/)?.[0]);
     // 2. crew and safety
-    R.crew = await page.evaluate(() => ({ faces: document.querySelectorAll('#jtCrew .jt-face').length, steep: document.querySelectorAll('#jtCrew .jt-face.is-steep').length, warn: document.querySelectorAll('#jtCrew .jt-warn').length,
+    R.crew = await page.evaluate(() => ({ faces: document.querySelectorAll('#jtCrew .jt-face').length, steep: document.querySelectorAll('#jtCrew .jt-face.is-steep').length, warn: document.querySelectorAll('#jtCrew .jt-face .jt-warn').length,
       cites: document.querySelectorAll('#jtCrew .jt-cite').length, out: document.querySelector('#jtCrew .jt-out').innerText, head: document.getElementById('jtHead').innerText, rows: document.querySelectorAll('#jtCrew .jt-rates tbody tr').length,
       chips: [...document.querySelectorAll('#jtCrew .jt-out .jt-chip')].map((c) => c.textContent), rateChips: [...document.querySelectorAll('#jtCrew .jt-rates tbody .jt-chip')].map((c) => c.textContent) }));
     ok(`${house}: ${X.faces} roof faces each with a class and a setup`, R.crew.faces === X.faces && R.crew.cites >= 3, R.crew);
@@ -569,6 +569,22 @@ async function jobtools() {
       sources: document.querySelectorAll('#jtAreas .jt-fsrc').length }));
     ok(`${house}: code sheet matched ${X.city}`, R.code.areas.some((a) => a.includes(X.city)) && R.code.areas.length === 1 && R.code.sources >= 3 && R.code.enter >= 2, R.code);
     ok(`${house}: code facts carry status chips`, R.code.chips.includes('you enter') && (R.code.chips.includes('to confirm') || R.code.chips.includes('confirmed')), R.code.chips);
+    R.facts = await page.evaluate(async () => {
+      const sheet = await (await fetch('catalog/jobtools/code-sheet.json')).json(), kids = [...document.getElementById('jtAreas').children], out = { inputs: 0, expectInputs: 0, shownValues: 0, missing: [] };
+      for (let i = 0; i < kids.length; i++) {
+        if (kids[i].tagName !== 'H4') continue;
+        const area = sheet.areas.find((a) => a.name === kids[i].textContent), list = kids[i + 1];
+        if (!area) { out.missing.push(`area ${kids[i].textContent}`); continue; }
+        for (const f of area.facts) {
+          const node = list.querySelector(`.jt-fact[data-key="${f.key}"]`);
+          if (!node) { out.missing.push(`${area.id}/${f.key}`); continue; }
+          if (f.status === 'owner-entry') { out.expectInputs++; if (node.querySelector('input[type=number]')) out.inputs++; }
+          else if (f.value != null && !/^to-confirm$/i.test(String(f.value))) { out.shownValues++; const t = node.querySelector('.jt-fv')?.textContent || ''; if (!t || t === 'unknown' || !t.includes(String(f.value))) out.missing.push(`${area.id}/${f.key}: "${t}"`); }
+        }
+      }
+      return out;
+    });
+    ok(`${house}: every owner-entry fact has an input box, and every fact that has a value shows it (not "unknown")`, R.facts.expectInputs >= 2 && R.facts.inputs === R.facts.expectInputs && R.facts.shownValues >= 3 && !R.facts.missing.length, R.facts);
     R.storm = await page.evaluate(() => ({ county: document.getElementById('jtStormCounty').selectedOptions[0].textContent, bars: document.querySelectorAll('#jtStorm svg.jt-strip g').length, text: document.getElementById('jtStormOut').innerText, label: document.getElementById('jtStorm').innerText }));
     ok(`${house}: storm card shows the job's county and a 15-year strip with the zone caveat`, R.storm.county.includes(X.county) && R.storm.bars === 15 && /Hail reports/.test(R.storm.text) && /placed through a forecast zone/.test(R.storm.text), R.storm);
     // 5. daylight: 14 consecutive days starting today in the house's zone
@@ -600,6 +616,19 @@ async function jobtools() {
     await page.waitForTimeout(800);
     R.reopen = await page.evaluate((areaId) => ({ size: document.getElementById('jtCrewSize').value, wind: document.getElementById(`jtFact-${areaId}-design_wind_speed`)?.value, snow: document.getElementById(`jtFact-${areaId}-ground_snow_load`)?.value, attic: document.getElementById('jtAttic').value, project: window.roofStudio.project().jobtools }), areaId);
     ok(`${house}: reopening the saved project brings the entries back`, R.reopen.size === '2' && R.reopen.wind === '115' && R.reopen.snow === '42' && R.reopen.attic === '1800' && JSON.stringify(R.reopen.project) === JSON.stringify(saved), R.reopen);
+    // 6b. non-blocking notes: more layers than the code sheet lists; a balanced attic holds the top share to 40 to 50%
+    const maxLayers = await page.evaluate(async () => { const sheet = await (await fetch('catalog/jobtools/code-sheet.json')).json(); const names = [...document.querySelectorAll('#jtAreas h4')].map((h) => h.textContent);
+      for (const a of sheet.areas) if (names.includes(a.name)) { const f = a.facts.find((x) => x.key === 'max_layers'); if (f && typeof f.value === 'number') return f.value; } return null; });
+    await page.fill('#jtLayers', '4'); await page.press('#jtLayers', 'Tab'); await page.waitForTimeout(200);
+    R.layersNote = await page.evaluate(() => ({ crew: document.getElementById('jtCrewLayersNote').innerText, out: document.querySelector('#jtCrew .jt-out').innerText }));
+    ok(`${house}: ${maxLayers != null ? `4 layers draws a non-blocking note (code sheet max ${maxLayers})` : 'no max-layers fact, no note'}`, maxLayers != null ? new RegExp(`more than the ${maxLayers}`).test(R.layersNote.crew) && /crew-days/.test(R.layersNote.out) : R.layersNote.crew === '', R.layersNote);
+    await page.fill('#jtLayers', '1'); await page.press('#jtLayers', 'Tab');
+    await page.check('#jtBalanced'); await page.waitForTimeout(200);
+    R.balanced = await page.evaluate(() => ({ disabled: document.querySelector('#jtShare option[value="0.4"]').disabled, vent: document.getElementById('jtVentOut').innerText, nfa: document.getElementById('jtVentOut').innerText.match(/Net free area\n([\d,]+) sq in/)?.[1] }));
+    ok(`${house}: a balanced attic uses 1/300, disables the 60%-at-the-top split and mentions the vapor-retarder route`, /at 1\/300/.test(R.balanced.vent) && R.balanced.disabled && /vapor retarder/.test(R.balanced.vent), R.balanced);
+    await page.selectOption('#jtShare', '0.6'); await page.waitForTimeout(200);
+    ok(`${house}: balanced attic with 60% intake splits 60/40`, await page.evaluate(() => /Exhaust \(40%\)/.test(document.getElementById('jtVentOut').innerText) && /Intake \(60%\)/.test(document.getElementById('jtVentOut').innerText)), null);
+    await page.selectOption('#jtShare', '0.5'); await page.uncheck('#jtBalanced');
     // 7. presentation mode
     await page.evaluate(() => { document.getElementById('jtPresent').scrollIntoView(); });
     const listHasPrice = await page.evaluate(() => /\$/.test(document.getElementById('quotePane').innerText));

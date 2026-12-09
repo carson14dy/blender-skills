@@ -277,7 +277,7 @@ test('adapters: the stand-in shape passes through unchanged and the real shape b
   assert.deepEqual(realSafety.crew.bands.map((b) => [b.maxPitch, b.tearOffSqPerDay, b.installSqPerDay]), [[6, 30, 25], [9, 22, 18], [null, 15, 12]]);
   assert.equal(realSafety.crew.extraLayerTearOffMultiplier, 1.5); assert.equal(realSafety.crew.referenceCrew, 4); assert.equal(realSafety.crew.valueLabel, 'Illustrative');
   assert.deepEqual(realSafety.tearOff.weightsLbPerSq, { threeTab: 200, architectural: 300, shake: 350, underlayment: 10 }); assert.deepEqual(realSafety.tearOff.ranges.architectural, [230, 430]); assert.equal(realSafety.tearOff.wetFactor.value, 1.175);
-  assert.deepEqual(realSafety.dumpsters.map((d) => d.yd), [10, 20, 30, 40]); close(realSafety.dumpsters[1].maxTons, 2.5); assert.equal(realSafety.dumpsters[1].minTons, 2); assert.equal(realSafety.dumpsters[1].maxTonsHi, 3);
+  assert.deepEqual(realSafety.dumpsters.map((d) => d.yd), [10, 20, 30, 40]); close(realSafety.dumpsters[1].maxTons, 2); assert.equal(realSafety.dumpsters[1].minTons, 2); assert.equal(realSafety.dumpsters[1].maxTonsHi, 3);
   assert.equal(realSafety.ventilation.ratio, 150); assert.equal(realSafety.ventilation.balancedRatio, 300); assert.ok(realSafety.ventilation.units.ridge.nfaPerFt > 0); assert.equal(realSafety.sealing.minF, 40);
   assert.ok(realSafety.credits.length >= 5 && realSafety.credits.every((c) => c.name && 'url' in c));
   // the stand-in shape survives: same keys, credits become objects
@@ -362,11 +362,36 @@ test('tear-off weight with the real weights: the range of weights per square wid
   close(t.wetTons, t.tons * 1.175); assert.ok(t.wetHigh > t.high * 1.15);
   const plain = M.tearOffWeight({ squares: 30, layers: 1, type: 'threeTab', weights: { threeTab: 200, underlayment: 10 } }); assert.equal(plain.weightRange, false); assert.equal(plain.wetTons, null); assert.equal(plain.hasPm, false);
 });
-test('dumpsters with the real capacities: typical included tons, the midpoint decides, the range is carried', () => {
+test('dumpsters with the real capacities: plan on the lower included weight, the upper figure and the range are carried', () => {
   const d = realSafety.dumpsters;
-  const a = M.suggestDumpsters(2.4, d); assert.deepEqual([a.yd, a.count, a.minTons, a.maxTonsHi], [20, 1, 2, 3]);
-  assert.equal(M.suggestDumpsters(1.5, d).yd, 10); assert.equal(M.suggestDumpsters(2.6, d).yd, 30); assert.equal(M.suggestDumpsters(3.1, d).yd, 40);
-  const big = M.suggestDumpsters(9.5, d); assert.deepEqual([big.yd, big.count], [40, 3]); assert.match(M.suggestDumpsters(2.6, d).note, /refuse shingles/);
+  assert.deepEqual(d.map((x) => [x.yd, x.maxTons, x.minTons, x.maxTonsHi]), [[10, 1, 1, 2], [20, 2, 2, 3], [30, 2, 2, 4], [40, 4, 4, 5]]);
+  const a = M.suggestDumpsters(1.9, d); assert.deepEqual([a.yd, a.count, a.minTons, a.maxTonsHi], [20, 1, 2, 3]);
+  assert.equal(M.suggestDumpsters(0.9, d).yd, 10); assert.equal(M.suggestDumpsters(2.5, d).yd, 40); // the 30 yard can holds no more than the 20 on the lower figure
+  const hi = d.map((x) => ({ ...x, maxTons: x.maxTonsHi })); assert.equal(M.suggestDumpsters(2.5, hi).yd, 20); assert.equal(M.suggestDumpsters(3.5, hi).yd, 30); // if the hauler includes the upper figure
+  const big = M.suggestDumpsters(9.5, d); assert.deepEqual([big.yd, big.count], [40, 3]); assert.match(M.suggestDumpsters(3.5, d).note ?? '', /refuse shingles/);
+});
+test('ventilation: a balanced attic (1/300) keeps 40 to 50% at the top, so the 60% exhaust choice is held to 50/50; 1/150 may split any way', () => {
+  const U = { ridge: { nfaPerFt: 18, lengthFt: 4 }, intake: { nfaPerFt: 9, lengthFt: 8 } };
+  const a = M.ventilation({ atticFt2: 2000, balanced: true, balancedRatio: 300, intakeShare: 0.4, ridge: U.ridge, intake: U.intake });
+  assert.equal(a.share, 0.5); assert.equal(a.shareClamped, true); close(a.exhaustIn2, 960 * 0.5);
+  const b = M.ventilation({ atticFt2: 2000, balanced: true, balancedRatio: 300, intakeShare: 0.6, ridge: U.ridge, intake: U.intake }); assert.equal(b.share, 0.6); assert.equal(b.shareClamped, false); close(b.exhaustIn2, 960 * 0.4);
+  const c = M.ventilation({ atticFt2: 2000, balanced: true, intakeShare: 0.8, ridge: U.ridge, intake: U.intake }); assert.equal(c.share, 0.6); assert.equal(c.shareClamped, true);
+  const d = M.ventilation({ atticFt2: 2000, balanced: false, intakeShare: 0.4, ridge: U.ridge, intake: U.intake }); assert.equal(d.share, 0.4); assert.equal(d.shareClamped, false);
+});
+test('real files: nothing renders as NaN, undefined or [object Object], every fact with a value has displayable text, owner-entry facts are inputs', () => {
+  const bad = /NaN|undefined|\[object Object\]|Infinity/;
+  assert.ok(!bad.test(JSON.stringify(realSafety)), 'normalised safety'); assert.ok(!bad.test(JSON.stringify(realCode)), 'adapted code sheet'); assert.ok(!bad.test(JSON.stringify(realStorm)), 'adapted storm history');
+  for (const c of [...realSafety.credits, ...realCode.credits, ...realStorm.credits]) assert.ok(typeof c.name === 'string' && c.name.length, 'credit is a { name, url, use } object with a name');
+  let inputs = 0, shown = 0;
+  for (const a of realCode.areas) for (const f of a.facts) {
+    const fv = M.factValue(f, {});
+    if (M.factStatus(f) === 'you enter') { inputs++; assert.equal(fv.text, null, `${a.id} ${f.key}: unknown until typed`); assert.equal(M.factValue(f, { [f.key]: 42 }).text, `42${f.unit ? ' ' + f.unit : ''}`); continue; }
+    if (f.value != null) { shown++; assert.ok(typeof fv.text === 'string' && fv.text.length && !bad.test(fv.text), `${a.id} ${f.key}: ${fv.text}`); }
+    else assert.equal(fv.text, null, `${a.id} ${f.key} has no value: unknown, never 0`);
+  }
+  assert.ok(inputs >= 10 && shown >= 30, `${inputs} entry facts, ${shown} shown facts`);
+  for (const c of realStorm.counties) for (const e of M.stormEvents(c, 50)) assert.ok(e.date && e.text && !bad.test(e.text), `${c.name} ${JSON.stringify(e)}`);
+  const w = JSON.parse(fs.readFileSync(path.join(site, 'catalog', 'jobtools', 'weather-rules.json'), 'utf8')); assert.ok(w && typeof w === 'object'); // present in the data lane's set; the screens do not read it
 });
 test('real files: the pitch factor table in the data matches the maths', () => {
   for (const r of rd('safety.json').pitchFactor.table) close(M.pitchFactor(r.rise), r.factor, 5e-5);

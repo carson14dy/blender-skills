@@ -74,7 +74,7 @@ export function adaptSafety(raw) {
   const ds = raw.dumpsters;
   if (isObj(ds) && Array.isArray(ds.sizes)) {
     out.dumpsters = ds.sizes.filter((s) => isNum(s.yards) && Array.isArray(s.tonsTypical) && s.tonsTypical.every(isNum)).map((s) => ({
-      yd: s.yards, minTons: Math.min(...s.tonsTypical), maxTonsHi: Math.max(...s.tonsTypical), maxTons: (s.tonsTypical[0] + s.tonsTypical[1]) / 2,
+      yd: s.yards, minTons: Math.min(...s.tonsTypical), maxTonsHi: Math.max(...s.tonsTypical), maxTons: Math.min(...s.tonsTypical), // plan on the lower included weight
       valueLabel: s.valueLabel ?? 'Draft', note: s.note ?? null, sources: arr(s.limits).map((l) => l.source).filter(Boolean),
     })).sort((a, b) => a.yd - b.yd);
     out.dumpsterNote = ds.note ?? null; out.dumpsterSources = arr(ds.sources);

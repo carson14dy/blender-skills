@@ -269,7 +269,10 @@ export function atticArea(house, typed = null) {
 export function ventilation({ atticFt2, pct = null, ratio = 150, balanced = false, balancedRatio = 300, intakeShare = 0.5, ridge, intake, ridgeAvailFt = null }) {
   if (!isNum(atticFt2) || atticFt2 <= 0) return null;
   const r = balanced ? balancedRatio : ratio;
-  const share = Math.min(0.8, Math.max(0.2, isNum(intakeShare) ? intakeShare : 0.5));
+  let share = Math.min(0.8, Math.max(0.2, isNum(intakeShare) ? intakeShare : 0.5));
+  // 1/300 needs 40 to 50% of the area at the top (exhaust): the intake share is held to 50 to 60%
+  const shareWas = share;
+  if (balanced) share = Math.min(0.6, Math.max(0.5, share));
   const calc = (a) => {
     const nfaIn2 = a / r * 144, exhaust = nfaIn2 * (1 - share), inl = nfaIn2 * share;
     const ridgePiece = ridge.nfaPerFt * ridge.lengthFt, intakePiece = intake.nfaPerFt * intake.lengthFt;
@@ -277,7 +280,7 @@ export function ventilation({ atticFt2, pct = null, ratio = 150, balanced = fals
   };
   const k = isNum(pct) ? pct / 100 : 0;
   const mid = calc(atticFt2), lo = calc(atticFt2 * (1 - k)), hi = calc(atticFt2 * (1 + k));
-  return { ...mid, ratio: r, share, hasPm: k > 0, low: lo, high: hi,
+  return { ...mid, ratio: r, share, shareClamped: share !== shareWas, hasPm: k > 0, low: lo, high: hi,
     ridgeShort: isNum(ridgeAvailFt) ? mid.ridgeFt > ridgeAvailFt + 1e-9 : null, ridgeAvailFt };
 }
 

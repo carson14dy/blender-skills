@@ -1,6 +1,6 @@
 // Job tools, card 1: fall protection and crew-days (plan tool 8).
 import { fallProtection, effectiveCrewBands, crewDays, bandTitle, isNum } from './jobtools-math.js';
-import { el, chip, card, row, link, fmt, fmtPm, pitchText, numInput } from './jobtools-ui.js';
+import { el, chip, card, row, link, fmt, fmtPm, pitchText, numInput, layersNoteText } from './jobtools-ui.js';
 
 export function crewCard(ctx) {
   const { state, data } = ctx;               // state.crew = { size, layers, rates: { [band]: { tear, install } } } (saved in the project)
@@ -11,6 +11,7 @@ export function crewCard(ctx) {
   const sizeIn = numInput({ id: 'jtCrewSize', label: 'Crew size', value: state.crew.size, min: 1, max: 12, step: 1, width: 64, onChange: (v) => { state.crew.size = v >= 1 ? Math.round(v) : 4; ctx.save(); update(); } });
   const layersIn = numInput({ id: 'jtLayers', label: 'Layers to tear off', value: state.crew.layers, min: 1, max: 4, step: 1, width: 64, onChange: (v) => { state.crew.layers = v >= 1 ? Math.round(v) : 1; ctx.save(); update(); } });
   const out = el('div', { class: 'jt-out' });
+  const layersNote = el('p', { class: 'jt-warn', id: 'jtCrewLayersNote' });
   const ratesBody = el('tbody');
   const rates = el('details', { class: 'jt-rates' }, el('summary', {}, 'Your rates (squares per crew-day)'),
     el('p', { class: 'hint' }, 'The defaults are Illustrative. Type your own crews’ numbers: they are saved in the project file and relabelled Measured.'),
@@ -21,7 +22,7 @@ export function crewCard(ctx) {
     el('h4', {}, 'Fall protection'), faces, cites,
     el('h4', {}, 'Crew-days'),
     el('div', { class: 'row' }, el('label', { for: 'jtCrewSize' }, 'Crew size'), sizeIn, el('label', { for: 'jtLayers', style: 'min-width:0;margin-left:8px' }, 'Layers off'), layersIn),
-    out, rates, src);
+    layersNote, out, rates, src);
 
   function buildRates() {
     const safety = ctx.safety();
@@ -66,6 +67,7 @@ export function crewCard(ctx) {
     if (!fp.citations.length) cites.hidden = true; else cites.hidden = false;
 
     // crew-days
+    layersNote.textContent = layersNoteText(ctx, state.crew.layers);
     const eff = effectiveCrewBands(safety.crew, state.crew.rates);
     const cd = crewDays({ house: H, bands: eff, extraLayers: Math.max(0, state.crew.layers - 1), extraLayerFactor: safety.crew.extraLayerFactor, extraLayerTearOffMultiplier: safety.crew.extraLayerTearOffMultiplier, extraLayerInstallMultiplier: safety.crew.extraLayerInstallMultiplier, crewSize: state.crew.size, referenceCrew: safety.crew.referenceCrew });
     out.replaceChildren();

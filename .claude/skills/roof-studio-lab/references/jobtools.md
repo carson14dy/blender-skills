@@ -7,13 +7,14 @@ section 5, tools 6, 8, 9, 10, 11 and 14.
 
 | File | What it holds |
 |---|---|
+| `js/jobtools-adapt.js` | Reads the data lane's real file shapes (and the first stand-in shapes) into one internal shape: statuses, credits, setups with rise tests, crew bands, weights with ranges, dumpsters, storm field names. Pure, tested. |
 | `js/jobtools-math.js` | All arithmetic, no DOM and no three.js: the house object, labels, fall class, crew-days, pitch factor, ventilation, tear-off weight, dumpsters, code-area matching, storm series, daylight, the presentation hash. Tested by `scripts/test/jobtools.test.mjs`. |
 | `js/jobtools.js` | The tab: loads the data files, builds the house object from the studio's parts, draws the cards, saves and loads the owner's entries. |
 | `js/jobtools-crew.js`, `-calc.js`, `-code.js`, `-daylight.js` | One file per card (code.js holds the code sheet and the storm history). |
 | `js/jobtools-present.js` | Presentation mode. |
 | `js/jobtools-ui.js` | Small DOM helpers (`el`, chips, number formatting). |
 | `css/jobtools.css` | Styles, including `body.presenting`. |
-| `catalog/jobtools/safety.json`, `code-sheet.json`, `storm-history.json` | Data. Every file and every key is optional. A file with `"fixture": true` makes the card say it is a stand-in. |
+| `catalog/jobtools/safety.json`, `code-sheet.json`, `storm-history.json` | The data lane's real files (`weather-rules.json` is theirs for a later tool; the screens do not read it). Every file and every key is optional. A file with `"fixture": true` makes the card say it is a stand-in. The first stand-in shapes live in `scripts/test/fixtures/jobtools/` and stay under test. |
 
 Hooks in shared files, kept small: `index.html` (css link, the `jobs` tab button and pane), `js/app.js` (import, `createJobTools` + `init`, one
 line in `updateChips`, `jobtools` in `projectState` and `applyProjectState`), `js/project-file.js` (`jobtools` key in `buildProject`).

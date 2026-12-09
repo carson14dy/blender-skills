@@ -1,6 +1,6 @@
 // Job tools, card 2: calculators (plan tool 14): pitch factor, attic ventilation, tear-off weight and dumpster.
 import { pitchCalc, atticArea, ventilation, tearOffWeight, suggestDumpsters, weakest, isNum } from './jobtools-math.js';
-import { el, card, row, link, fmt, fmtPm, fmtRange, pitchText, numInput, chip } from './jobtools-ui.js';
+import { el, card, row, link, fmt, fmtPm, fmtRange, pitchText, numInput, chip, layersNoteText } from './jobtools-ui.js';
 
 const SHINGLES = [['threeTab', '3-tab shingles'], ['architectural', 'Architectural shingles'], ['shake', 'Wood shake']];
 
@@ -28,6 +28,7 @@ export function calcCard(ctx) {
   shingleSel.value = c().shingle ?? 'architectural';
   const layersIn = numInput({ id: 'jtTearLayers', label: 'Layers of roofing', value: c().layers ?? '', min: 1, max: 4, step: 1, width: 64, onChange: (v) => set('layers', v >= 1 ? Math.round(v) : null) });
   const tearOut = el('div', { class: 'jt-out', id: 'jtTearOut' });
+  const layersNote = el('p', { class: 'jt-warn', id: 'jtTearLayersNote' });
   const src = el('p', { class: 'hint jt-src', id: 'jtCalcSrc' });
 
   root.append(
@@ -37,10 +38,11 @@ export function calcCard(ctx) {
     el('div', { class: 'row' }, el('label', { for: 'jtAttic' }, 'Attic floor (sq ft)'), atticIn),
     el('div', { class: 'row' }, balChk, el('label', { for: 'jtBalanced', style: 'min-width:0;color:var(--fg)' }, 'Balanced attic (1/300)'), shareSel), ventOut,
     el('h4', {}, 'Tear-off weight and dumpster'),
-    el('div', { class: 'row' }, el('label', { for: 'jtShingle' }, 'Removing'), shingleSel, el('label', { for: 'jtTearLayers', style: 'min-width:0' }, 'Layers'), layersIn), tearOut, src);
+    el('div', { class: 'row' }, el('label', { for: 'jtShingle' }, 'Removing'), shingleSel, el('label', { for: 'jtTearLayers', style: 'min-width:0' }, 'Layers'), layersIn), layersNote, tearOut, src);
 
   function update() {
     const H = ctx.house(), safety = ctx.safety();
+    for (const o of shareSel.options) o.disabled = !!c().balanced && Number(o.value) < 0.5; // 1/300 needs 40 to 50% of the area at the top
     // pitch factor: the typed rise, else the house's main pitch with its ±
     const typedRise = isNum(c().rise);
     const rise = typedRise ? c().rise : H.mainPitch12;
@@ -75,6 +77,8 @@ export function calcCard(ctx) {
         row(`Intake (${Math.round(v.share * 100)}%)`, `${fmt(v.intakeIn2, 0)} sq in`, lab),
         row('Ridge vent', `${v.ridgePieces}${rng(v.low.ridgePieces, v.high.ridgePieces)} × ${vent.units.ridge.label}`, weakest(att.valueLabel, vent.units.ridge.valueLabel), `${fmt(v.ridgeFt, 1)} ft of ridge vent at ${vent.units.ridge.nfaPerFt} sq in per ft`),
         row('Intake', `${v.intakePieces}${rng(v.low.intakePieces, v.high.intakePieces)} × ${vent.units.intake.label}`, weakest(att.valueLabel, vent.units.intake.valueLabel), `${fmt(v.intakeFt, 1)} ft of intake at ${vent.units.intake.nfaPerFt} sq in per ft`));
+      if (v.shareClamped) ventOut.append(el('p', { class: 'jt-warn' }, 'A balanced attic (1/300) needs 40 to 50% of the area in upper vents: the split is held to 50/50 or 60% intake.'));
+      if (c().balanced) ventOut.append(el('p', { class: 'hint' }, '1/300 also applies where a Class I or II vapor retarder is on the warm side of the ceiling (climate zones 6 to 8): to confirm with the building office.'));
       if (v.ridgeShort) ventOut.append(el('p', { class: 'jt-warn' }, `This roof has about ${fmt(ridgeAvail, 0)} ft of ridge and hip, less than the ${fmt(v.ridgeFt, 0)} ft needed for all the exhaust: add box vents or turbines for the rest.`));
       if (ridgeAvail == null) ventOut.append(el('p', { class: 'hint' }, 'Ridge length for this roof: unknown, so the ridge was not checked.'));
       if (vent.citation) ventOut.append(el('p', { class: 'hint' }, link(vent.citation.id, vent.citation.url), ': ', vent.citation.text, vent.citation.note ? ` Note: ${vent.citation.note}` : ''));
@@ -82,6 +86,7 @@ export function calcCard(ctx) {
 
     // tear-off weight and dumpster
     const layers = c().layers ?? 1, type = c().shingle ?? 'architectural';
+    layersNote.textContent = layersNoteText(ctx, layers);
     layersIn.placeholder = '1';
     const tw = tearOffWeight({ squares: H.squares, pct: H.areaPct, layers, type, weights: safety.tearOff.weightsLbPerSq, ranges: safety.tearOff.ranges, wetFactor: safety.tearOff.wetFactor });
     tearOut.replaceChildren();
@@ -97,6 +102,8 @@ export function calcCard(ctx) {
         row('Weight', `${fmt(tw.tons, 1)} tons${tw.hasPm ? ` (${fmtRange(tw.low, tw.high, 1)})` : ''}`, lab, `${tw.layers} layer${tw.layers > 1 ? 's' : ''} × ${fmt(tw.lbPerSq, 0)} lb per square (shingle and underlayment)${tw.weightRange ? `, sources range ${fmt(tw.lbPerSqRange[0], 0)} to ${fmt(tw.lbPerSqRange[1], 0)}` : ''}`),
         tw.wetTons != null ? row('If rained on', `${fmt(tw.wetTons, 1)} tons${tw.wetHigh != null ? ` (up to ${fmt(tw.wetHigh, 1)})` : ''}`, lab, safety.tearOff.wetFactor?.note ?? null) : null,
         row('Dumpster', el('b', {}, dlabel(dmain)), weakest(lab, dmain?.valueLabel ?? 'Illustrative'), tw.hasPm && dlabel(hiD) !== dlabel(midD) ? `at the high end of the \u00b1 (${fmt(tw.high, 1)} tons): ${dlabel(hiD)}. Plan a second can or a return trip.` : 'sized for the weight above')].filter(Boolean));
+      const hiList = safety.dumpsters.map((d) => (isNum(d.maxTonsHi) ? { ...d, maxTons: d.maxTonsHi } : d)), dmainHi = suggestDumpsters(tw.tons, hiList);
+      if (dmain && dmainHi && (dmainHi.yd !== dmain.yd || dmainHi.count !== dmain.count)) tearOut.append(el('p', { class: 'hint' }, `Planned on the lower included weight. If your hauler includes the higher figure: ${dlabel(dmainHi)}.`));
       if (dmain?.note) tearOut.append(el('p', { class: 'hint' }, dmain.note));
       if (safety.tearOff.note) tearOut.append(el('p', { class: 'hint' }, safety.tearOff.note));
       if (tw.layers > 1) tearOut.append(el('p', { class: 'hint' }, 'More than one layer: the deck under the oldest layer may need repair, and the extra weight can fill a dumpster sooner than the squares suggest.'));

@@ -98,3 +98,4 @@ body.presenting #app { grid-template-columns: 1fr; }
 .jt-evtype { font: 600 10.5px/1 var(--font-ui); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-dim); }
 .jt-ev-hail { color: var(--accent); }
 .jt-ev-wind { color: var(--caution); }
+.jt-warn:empty { display: none; }

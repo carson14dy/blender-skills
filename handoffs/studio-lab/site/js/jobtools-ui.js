@@ -61,3 +61,10 @@ export function numInput({ id, label, value, min, max, step = 'any', width = 88,
 export function creditLine(c) {
   return el('p', { class: 'hint' }, c.url ? link(c.name, c.url) : c.name, c.use ? ` (${c.use})` : '');
 }
+
+/** A non-blocking note when more layers are entered than the code sheet's max_layers fact allows; '' when fine or unknown. */
+export function layersNoteText(ctx, layers) {
+  const max = ctx.maxLayers?.();
+  if (!isNum(max) || !(layers > max)) return '';
+  return `${layers} layers is more than the ${max} the code sheet lists (to confirm): the roof would have to come down to the deck.`;
+}

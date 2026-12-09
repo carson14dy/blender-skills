@@ -10,7 +10,7 @@ through one adapter (`js/jobtools-adapt.js`), with tests for each.
 
 | File | Differences from the formats first agreed | How the screens read it |
 |---|---|---|
-| `safety.json` | A different shape from the sketch: `fallProtection.rules[]` and `setups[]` with `rise` tests (`lt`, `lte`, `gte`, `gt`), `crewDays.bands[]` with `riseMax`, `tearOffWeights.items[]` with `range`, `dumpsters.sizes[]` with `tonsTypical` and several `limits`, `ventilation.ratio {standard, reduced}`, `shingleWeather`, `pitchFactor` table. No ridge-vent or intake-vent unit data. | Mapped to the internal shape. The vent units (18 sq in per ft ridge, 9 per ft soffit) stay built in and labelled. Weights now carry their ranges, so the tear-off range reflects the sources disagreeing. The dumpster size uses the middle of `tonsTypical`. The compounding extra-layer multiplier (1.5 per extra layer) is used as the file words it. |
+| `safety.json` | A different shape from the sketch: `fallProtection.rules[]` and `setups[]` with `rise` tests (`lt`, `lte`, `gte`, `gt`), `crewDays.bands[]` with `riseMax`, `tearOffWeights.items[]` with `range`, `dumpsters.sizes[]` with `tonsTypical` and several `limits`, `ventilation.ratio {standard, reduced}`, `shingleWeather`, `pitchFactor` table. No ridge-vent or intake-vent unit data. | Mapped to the internal shape. The vent units (18 sq in per ft ridge, 9 per ft soffit) stay built in and labelled. Weights now carry their ranges, so the tear-off range reflects the sources disagreeing. The dumpster is planned on the lower `tonsTypical` figure (as the data lane's review asked) and a second line gives the size if the hauler includes the upper figure. The compounding extra-layer multiplier (1.5 per extra layer) is used as the file words it. |
 | `code-sheet.json` | Statuses are `to-confirm` and `owner-entry` (hyphenated); a fact with nothing to say has the literal value `"to-confirm"`; `credits` are objects; `match.outsideCity`; a `labels` map giving each label a meaning. | Statuses become the three chips (confirmed, to confirm, you enter). The placeholder value is read as unknown. `outsideCity` areas apply only to a place with no city (or one marked outside). The file's own label meanings show on hover. |
 | `storm-history.json` | `hail.maxIn`, events `{d, sizeIn, place}` and `{d, kt, type, place}`, `fromZones`, `notes[]`, `zoneSource`, `years` 2011 to 2025, 10 counties, no per-county label (one file-level `valueLabel`). | Names normalised. `fromZones` shows under each count ("185 of 185 placed through a forecast zone, so this runs high"), `notes[]` sit in an "About these counts" fold-out, zone places read "(forecast zone)", and the strip draws 15 years. |
 | `weather-rules.json` | Not part of the screens lane's cards (plan tool 7). | Not read. |
@@ -57,6 +57,17 @@ Source files downloaded from the NCEI bulk folder named in the file (`StormEvent
 4. Hail 3.5 in at Renner SD and 2.5 in at Frenchtown MT are plausible and match the source. No snow-load value looks wrong: the only one is the state minimum of 30 psf, which the page confirms.
 5. `fetched_at` is the build day for facts that a helper read; two facts that I read myself (3 and 7 above) could be upgraded.
 
-## 5. Page results with the real files
+## 5. What the screens changed after the data lane's cross-review
 
-Recorded by the screens harness (`node run_all.js jobtools`); the result is in the screens lane's step 5 report.
+The cross-review (handoffs/reviews/data-reviews-ui.md on the data branch) listed the same key mismatches found here; all are handled by `js/jobtools-adapt.js`.
+Its three further points are also in: the weight range per square widens the tear-off range and the rain factor adds a wet weight; a balanced
+attic (1/300) holds the top share to 40 to 50% (the 40%-intake choice is disabled, a stored one is held to 50/50, and a note names the vapor-retarder route
+as to confirm); and a non-blocking note appears when more layers are entered than the code sheet's `max_layers` fact. Dumpsters are planned on
+the lower included weight. The Owens Corning 40 F cold-weather line is shown in the crew card. All four real JSON files (including `weather-rules.json`,
+which the screens do not read) are in `catalog/jobtools/`, byte for byte the data lane's.
+
+## 6. Page results with the real files
+
+`node run_all.js jobtools` (91+ checks: every card for both houses, no NaN / undefined / [object Object], every owner-entry fact has an input box, every fact
+with a value shows it, entries saved and reopened, presentation mode with no `$`, no request outside the site, layout and screenshots at desktop and phone
+width in light and dark) passes with `failed: []` and `errors: []` on the real files. The final numbers are in the screens lane's step 5 report.
