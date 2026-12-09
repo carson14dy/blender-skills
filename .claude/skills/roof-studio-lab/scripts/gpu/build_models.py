@@ -131,6 +131,20 @@ def freeze_scene(key, objs, res, ground_z):
     return roof, walls, props
 
 
+def scrub_props():
+    """The glTF importer keeps the asset block (generator, copyright / attribution text) as custom properties: drop every
+    custom property and text block, so a bundle carries geometry and colours only."""
+    n = 0
+    for name in ("scenes", "objects", "meshes", "materials", "collections", "cameras", "lights", "worlds", "node_groups", "images"):
+        for idb in getattr(bpy.data, name):
+            for k in list(idb.keys()):
+                del idb[k]
+                n += 1
+    for t in list(bpy.data.texts):
+        bpy.data.texts.remove(t)
+    return n
+
+
 def scrub_names():
     """No digit runs of 4+ (house numbers) and no 'address' words in any datablock name."""
     rx = re.compile(r"\d{4,}")
@@ -240,6 +254,7 @@ def build_variant(key, glb, site, suite, out_root, field_dir):
     g6["ground_z"] = ground_z
     roof, walls, props = freeze_scene(key, objs, res, ground_z)
     scrub_names()
+    scrub_props()
     bb_w, bb_r = C.world_bbox(walls) or C.world_bbox(roof), C.world_bbox(roof)
     facets = {"variant": key, "facets": [{k: f[k] for k in ("id", "area_m2", "pitch_in12", "pitch_deg", "azimuth", "normal", "centre")}
                                          for f in res["facets"]],
