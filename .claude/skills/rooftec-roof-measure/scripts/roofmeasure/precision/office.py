@@ -90,7 +90,7 @@ def run(cache_root=None, log=None):
     return r
 
 
-def office_lines(result=None, cache_root=None, target_m=0.1524, k_cal=1.0, log=None):
+def office_lines(result=None, cache_root=None, target_m=0.1524, k_cal=1.0, log=None, max_chi2=3.0):
     """Records for the measure lane: one per roof line and per plan dimension.
     Each: dict(id, type, kind 'line'|'plan', valueM, valueFt, plusMinus95M, plusMinus95Ft, label, meets6in, source, provenance, flags).
     Label rule (owner): only Measured gets a price, and nothing here is Measured until a tape or gauge confirms it; the fitted lines
@@ -99,6 +99,11 @@ def office_lines(result=None, cache_root=None, target_m=0.1524, k_cal=1.0, log=N
     r = result or run(cache_root, log=log)
     ws = r["wings"]
     out = []
+    if r["chi2"] > max_chi2:
+        # the fit does not agree with its own inputs: print no numbers (unknown is never zero, and a wrong number with a small +- is worse)
+        return [{"id": "office", "type": "all", "kind": "status", "valueM": None, "valueFt": None, "plusMinus95M": None, "plusMinus95Ft": None, "label": None,
+                 "meets6in": False, "source": LABEL_SOURCE, "provenance": {"chi2": float(r["chi2"]), "maxChi2": max_chi2},
+                 "flags": ["fit-rejected", "chi2-too-high"], "note": "joint fit residuals are %.0f times what the inputs allow; no line is reported" % r["chi2"]}]
     for k, ln in sorted(r["lines"].items()):
         v = r["lengths"][k]
         sg = r["sigma"].get(k, float("nan"))
