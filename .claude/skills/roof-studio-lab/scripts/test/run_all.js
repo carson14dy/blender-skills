@@ -419,20 +419,20 @@ async function measure() {
   ok('desk is locked', d.locked && d.tier === 'desk-estimate', d.tier);
   ok('desk list has quantities and no price', /Inferred/.test(d.list) && !/\$/.test(d.list) && /Prices are locked/.test(d.list), d.list.slice(0, 300));
   ok('desk form has 4 faces and 2 tapes', d.faces === 4 && d.tapes === 4 && d.planes === 4, { f: d.faces, t: d.tapes, p: d.planes });
-  ok('desk squares near 29', d.squares > 27.5 && d.squares < 30.5, d.squares);
+  ok('desk squares near 26.7 (the traced outline)', d.squares > 25.5 && d.squares < 28, d.squares);
   res.desk.labels = await page.evaluate(() => ({ legend: [...document.querySelectorAll('#measurePane .mf-legend .vl')].map((e) => e.innerText), cmp: document.getElementById('mfCmp').innerText,
     lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), warnLines: [...document.querySelectorAll('#sfListBody .sf-warnline')].map((e) => e.innerText),
     warnOpen: document.getElementById('mfWarn').open, warnCount: document.querySelectorAll('#mfWarn li').length, credit: document.getElementById('measureCredit').innerText, hasDismiss: !!document.querySelector('#mfWarn button, #mfWarn [data-dismiss]'),
     pen: document.querySelector('.mf-pen')?.innerText || '', rules: document.getElementById('mfRules')?.innerText || '', owner: document.querySelector('.mf-owner summary')?.innerText || '' }));
   const L = res.desk.labels;
   ok('four value labels shown', ['DRAFT', 'INFERRED', 'MEASURED', 'ILLUSTRATIVE'].every((x) => L.legend.map((t) => t.toUpperCase()).includes(x)), L.legend);
-  ok('plus-minus on the desk numbers and Measured unknown, never 0', /29\.1 ± 2\.6/.test(L.cmp) && /Measured\s+unknown/i.test(L.cmp) && !/Measured\s+0\b/.test(L.cmp), L.cmp.slice(0, 300));
+  ok('plus-minus on the desk numbers and Measured unknown, never 0', /26\.7 ± 2\.[5-7]/.test(L.cmp) && /Measured\s+unknown/i.test(L.cmp) && !/Measured\s+0\b/.test(L.cmp), L.cmp.slice(0, 300));
   ok('each List line says Inferred, a range, and measure on site', L.lineLabels.length >= 5 && L.lineLabels.every((t) => /Inferred ± [0-9.]+%, measure on site/.test(t)), L.lineLabels);
   ok('low-slope underlayment warning inline on the underlayment line', L.warnLines.some((t) => /low-slope underlayment/i.test(t) && /R905\.1\.1/.test(t)), L.warnLines);
   ok('warning summary is open, has several items and no dismiss control', L.warnOpen && L.warnCount >= 4 && !L.hasDismiss, [L.warnOpen, L.warnCount, L.hasDismiss]);
   ok('data credits on the 3D view', /Aerial: City of Missoula 2026\. Lidar surface: Montana State Library 2019 \(3-ft\)\. Footprints: Montana State Library\./.test(L.credit), L.credit);
   ok('penetrations counted as owner photo, confirm on site', /Chimney flashing kit: 2/.test(L.pen) && /Pipe boot: 3/.test(L.pen) && /Flue boot \/ storm collar: 1/.test(L.pen) && /confirm on site/.test(L.pen), L.pen);
-  ok('owner photo check table', /Owner photo check \(\d of \d match\)/.test(L.owner), L.owner);
+  ok('owner photo check table', /Owner photo check \(\d+ of \d+ match\)/.test(L.owner), L.owner);
   ok('low-slope rule listed on the desk estimate', /Low-slope underlayment/.test(L.rules), L.rules);
   const collapsed = await page.evaluate(() => { const d = document.getElementById('mfWarn'); d.open = false; const closed = !d.open; d.open = true; return closed && !!document.getElementById('mfWarn') && d.querySelectorAll('li').length > 0; });
   ok('collapsing the warnings is not acknowledging them', collapsed, collapsed);
@@ -481,7 +481,7 @@ async function measure() {
   ok('area grew with 4/12 and 3% longer tapes', f.squares > before.squares * 1.05, [before.squares, f.squares]);
   ok('priced list is unlocked', /\$/.test(f.list) && !/Prices are locked/.test(f.list), f.list.slice(0, 300));
   res.field.labels = await page.evaluate(() => ({ cmp: document.getElementById('mfCmp').innerText, lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), under: [...document.querySelectorAll('#sfListBody .sf-card')].find((c) => /Underlayment/i.test(c.querySelector('h4').innerText))?.innerText || '', log: document.getElementById('mfLog')?.innerText || '' }));
-  ok('Measured values carry a range beside the Inferred ones', /Measured\s+3\d\.\d ± \d\.\d squares/i.test(res.field.labels.cmp) && /Inferred\s+29\.1 ± 2\.6/i.test(res.field.labels.cmp), res.field.labels.cmp.slice(0, 200));
+  ok('Measured values carry a range beside the Inferred ones', /Measured\s+2\d\.\d ± \d\.\d squares/i.test(res.field.labels.cmp) && /Inferred\s+26\.7 ± 2\.[5-7]/i.test(res.field.labels.cmp), res.field.labels.cmp.slice(0, 200));
   ok('List lines say Measured with a range once confirmed', res.field.labels.lineLabels.length >= 5 && res.field.labels.lineLabels.every((t) => /^Measured ± [0-9.]+%$/.test(t)), res.field.labels.lineLabels);
   ok('4/12 on every face drops the low-slope doubling', !/two layers/.test(res.field.labels.under) && !/low-slope underlayment/i.test(res.field.labels.under), res.field.labels.under.slice(0, 300));
   ok('validation log written', /Validation log: \d+ field confirmation/.test(res.field.labels.log), res.field.labels.log);
@@ -501,7 +501,7 @@ async function measure() {
   res.field.project = await page.evaluate(() => { const p = window.roofStudio.project(); return p.measure || null; });
   ok('project file keeps tier, gauges and tapes', res.field.project?.tier === 'field-confirmed' && Object.keys(res.field.project.gauges).length === 4 && res.field.project.tapes.length === 2, res.field.project);
   const vlog = res.field.project?.validationLog?.[0];
-  ok('validation log has desk against measured for the area, each face and each tape', vlog && vlog.area.deskSquares > 28 && vlog.area.measuredSquares > 30 && vlog.faces.length === 4 && vlog.tapes.length === 2 && vlog.tapes.every((t) => t.deskFt > 0 && t.measuredFt > 0), vlog);
+  ok('validation log has desk against measured for the area, each face and each tape', vlog && vlog.area.deskSquares > 25.5 && vlog.area.measuredSquares > 26 && vlog.faces.length === 4 && vlog.tapes.length === 2 && vlog.tapes.every((t) => t.deskFt > 0 && t.measuredFt > 0), vlog);
   ok('owner entries are versioned', res.field.project?.entries?.[0]?.v === 1 && res.field.project.entries[0].source === 'owner', res.field.project?.entries);
   // 3b. a gauge of 3.5 keeps the low-slope rule and the list counts two layers; 7 in 12 leaves the steep tier unknown
   for (const f of spec.faces) await page.fill(`#mfG${f.id}`, '3.5');

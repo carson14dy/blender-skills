@@ -9,9 +9,63 @@
   "garageTiesInWithValleys": true,
   "mainRidgeParallelToStreet": true,
   "chimneys": 2,
-  "chimneySizesFt": ["2x2", "2x3"],
+  "chimneySizesFt": [
+    "2x2",
+    "2x3"
+  ],
   "flues": 1,
   "plumbingVents": 3,
   "reroofYear": 2022,
-  "notes": "Footprint 2,721 sq ft includes the attached garage; the county's 1,288 sq ft is living area only. Pitch looks about 3/12 to 4/12 by eye."
+  "notes": "Footprint 2,721 sq ft includes the attached garage; the county's 1,288 sq ft is living area only. Pitch looks about 3/12 to 4/12 by eye.",
+  "facts": [
+    {
+      "id": "F5",
+      "text": "The back (north) of the house is one flat wall, 2 stories: a walkout basement. Expect one straight north eave line.",
+      "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F6",
+      "text": "A large uncovered deck is on the back (county record: 320 sq ft). It is not roof: footprint or DSM cells on it come out of the roof area.",
+      "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F7",
+      "text": "Two sliders, nearly centred (upper floor and basement). Not used for the roof; they confirm the walkout and the north wall position.",
+      "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F8",
+      "text": "East side: the house wall runs straight with no jogs or bump-outs from the deck part to the garage.",
+      "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F9",
+      "text": "East side, at ground level: concrete steps go around and behind the garage to the basement level, and a door is at the back of the garage near the house and garage corner. Not roof.",
+      "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F10",
+      "text": "The A/C condenser is on the east side. Not roof. Job-site note: cover or protect it at tear-off and keep debris off it.",
+      "source": "owner, 2026-12-09"
+    },
+    {
+      "id": "F11",
+      "text": "No solar panels on the roof yet. The 2026-08 electrical permit is not panels on the roof.",
+      "source": "owner, 2026-12-09"
+    }
+  ],
+  "backWallFlat": true,
+  "backStories": 2,
+  "deckOnBack": true,
+  "eastWallStraight": true,
+  "solarPanelsOnRoof": false,
+  "jobSiteNotes": [
+    "A/C condenser on the east side: cover or protect it at tear-off, no debris there.",
+    "Concrete steps and a door at the back of the garage (east side, ground level): keep clear."
+  ],
+  "chimneyHeightAboveRoof": {
+    "valueM": 1.4,
+    "plusMinusM": 0.5,
+    "source": "shadow method on the City of Missoula aerials (alt-sources lane: 1.27 +- 0.35 m on the 2023 aerial, 1.4 +- 0.5 m from the coordinator's reading)"
+  }
 }

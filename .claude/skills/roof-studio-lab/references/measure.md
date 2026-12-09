@@ -27,7 +27,7 @@ A house without `measure` (Sioux Falls, presets) has no tier: no banner, no chip
   without prices, and the supplier cards' Basket estimate says "Locked".
 - **Field confirm form** (top of the List tab, `#measurePane`): the four value-label pills, the plan diagram (aerial, faces F1..Fn, taped edges T1 and T2),
   a desk-against-measured table (Inferred value with its range beside Measured, which reads "unknown" until entered), a gauge input per main face
-  and two tape inputs in ft and in. Apply names every missing reading and does nothing else (nothing is filled in), refuses a gauge outside
+  and two tape inputs in ft and in. The tapes are full wall runs, corner to corner on the outline, and are a check on the outline the desk estimate measured from the aerial traces and the 2019 lidar (`fieldConfirm.tapesAre: check`). Apply names every missing reading and does nothing else (nothing is filled in), refuses a gauge outside
   0.5 to 24, and otherwise **never blocks**: a gauge or tape that disagrees with the survey by more than 3 sigma is applied as typed and shown as
   a CONFLICT inline and in the warning summary. Only a tape scale outside 0.5 to 2.0 is not used (with a warning).
 - **Rules and warnings** (below the form): the low-slope underlayment rule (any face from 2 to under 4 in 12: two layers, the List counts them once
@@ -50,3 +50,7 @@ A house without `measure` (Sioux Falls, presets) has no tier: no banner, no chip
 `node --test scripts/test/measure.test.mjs` checks the JS maths against `rooftec-roof-measure/tests/fixtures/mt/field-cases.json` (written by
 `tests/test_missoula_field.py`; regenerate with `UPDATE_FIELD_CASES=1` after changing `mt_field.py`, then fix `measure.js` to match), the GLB
 area and the plan diagram. `run_all.js measure` drives the page (see `testing.md`). Change the maths in both languages in the same commit.
+
+## Changes of 2026-12-09
+- The office desk estimate is on the outline fused from the two aerial traces: 26.7 squares (the state footprint gave 29.1). List lines now show line ranges of at least a quarter of the total (ridge and hip as one number at 15%); the desk range is lopsided when the outline holds non-roof cells; underlayment is "unknown until gauged" when the pitch range includes 4 in 12 (both quantities listed). `measure.js` `buildGlb` makes every face planar (corners are exact plane intersections) and `measure.test.mjs` re-measures the built GLB. The roof.json carries `lidarDimensions` (house depth and width, eave heights per side, garage drop, ground drop, chimney) and the takeoff report prints it. See rooftec-roof-measure `references/missoula.md`, "Outline from the aerial traces".
+

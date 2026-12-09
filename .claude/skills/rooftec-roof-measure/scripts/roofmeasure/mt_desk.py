@@ -672,7 +672,7 @@ def _meet(l1, l2):
     return p1 + t * d1
 
 
-def regularize_outline(F, axis_deg, max_turn=12.0, snap_deg=15.0, notch_m=1.0, move_m=1.5):
+def regularize_outline(F, axis_deg, max_turn=12.0, snap_deg=8.0, notch_m=1.0, move_m=1.5):
     """Turn the outline onto the roof's own axes and square its edges. The state footprint is drawn from lidar and is
     jagged and often a few degrees off the roof (the office: 6 degrees). Steps:
     1. rotate about the centroid by the difference between the roof axis and the outline's dominant edge direction (1 to 12 degrees);
@@ -720,7 +720,7 @@ def regularize_outline(F, axis_deg, max_turn=12.0, snap_deg=15.0, notch_m=1.0, m
         R = Polygon(new)
         if not R.is_valid:
             R = R.buffer(0)
-        if R.geom_type != "Polygon" or R.is_empty or abs(R.area - F.area) / F.area > 0.15:
+        if R.geom_type != "Polygon" or R.is_empty or abs(R.area - F.area) / F.area > 0.08:
             return G if info["turnedDeg"] else F, info
     except Exception:
         return F, info

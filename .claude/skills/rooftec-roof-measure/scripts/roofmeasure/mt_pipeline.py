@@ -10,7 +10,7 @@ import os
 
 import numpy as np
 
-from . import mt_desk, mt_export, mt_proj, mt_sources as S, planes as PL
+from . import mt_desk, mt_dims, mt_export, mt_proj, mt_sources as S, planes as PL
 from .cityapi import LookupError_
 from .export import write_glb
 from .units import M2_PER_FT2
@@ -137,6 +137,9 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
             model2 = PL.build_model(res2["faces"] + res2["walls"], unit_m=1.0, origin=(0.0, 0.0, 0.0))
             F, P, res, model = F_reg, P2, res2, model2
     reg_metrics = _outline_metrics(model, F)
+    non_roof = _non_roof(model, F, Polygon(ring_local).buffer(0), X, Y, Z)
+    dims = mt_dims.compute(model, X, Y, Z, dtm, ground, F, outline_source, chimney=(owner or {}).get("chimneyHeightAboveRoof"))
+    east_jog = _east_jog(model, F)
     res["info"]["stepArtifacts"] = _drop_step_artifacts(model)
     fits = _fits_for(model, res)
     # property record (year built, remodel, stories, roof: Montana Cadastral API, no owner fields)
@@ -159,7 +162,9 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     blocked = [f for f in flags if f["severity"] == "site-check"]
     site_check = (blocked[0]["message"] if blocked else
                   "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.")
-    ctx = {"frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
+    if non_roof["pct"] >= 2.0:
+        flags.append({"code": "outline-includes-non-roof", "severity": "review", "message": "%d of the %d raster cells inside the outline (%.1f%%, about %.0f sq ft) are well below the eave (under it less 0.5 m): ground, a fence strip or a deck. A lidar footprint can only overshoot there, so the area range is extended on the low side by %.1f%%." % (non_roof["cells"], non_roof["total"], non_roof["pct"], non_roof["areaFt2"], non_roof["pct"])})
+    ctx = {"nonRoofPct": non_roof["pct"], "nonRoof": non_roof, "dims": dims, "eastJogM": east_jog, "frame": frame, "footprint": fp, "origin_grid": (frame.gx0, frame.gy0), "ground_m": ground, "address": address,
            "outlineSource": outline_source, "attribution": S.ATTRIBUTION,
            "aerial": dict(aer_info, file="aerial.jpg"),
            "owner": owner,
@@ -191,6 +196,54 @@ def run(http, out_root, address=None, latlon=None, trace=None, with_property=Tru
     return doc, paths
 
 
+def _non_roof(model, F, F_state, X, Y, Z):
+    """Cells inside the outline `F` far below the eave (less 0.5 m) or far above the ridge (more than 0.5 m): not roof. Also the same count
+    for the part of the state footprint that the outline in use leaves out, classified low / roof height / tree height: where a deck, fence
+    strip or tree edge went."""
+    pts = [c[2] for P in model.planes for c in P["polygon"]]
+    eave, top = (min(pts), max(pts)) if pts else (0.0, 0.0)
+    fin = np.isfinite(Z)
+    inF = shapely.contains_xy(F.buffer(-mt_desk.ERODE_M), X, Y) & fin      # whole cells only: a cell on the edge mixes roof and ground
+    bad = inF & (Z < eave - 0.5)               # ground, deck, fence. Tree crowns over the roof are not non-roof (the roof is under them): the tree-over-roof flag covers those
+    trees = int((inF & (Z > top + 0.5)).sum())
+    n_in, n_bad = int(inF.sum()), int(bad.sum())
+    out = {"cells": n_bad, "total": n_in, "pct": round(100.0 * n_bad / max(n_in, 1), 1), "areaFt2": round(n_bad * 0.9144 ** 2 / M2_PER_FT2, 0),
+           "eaveM": round(eave, 2), "ridgeM": round(top, 2), "treeCellsInside": trees}
+    only = shapely.contains_xy(F_state, X, Y) & fin & ~shapely.contains_xy(F, X, Y)
+    z = Z[only]
+    out.update({"footprintOnlyCells": int(only.sum()), "footprintOnlyLow": int((z < eave - 0.5).sum()), "footprintOnlyRoofHeight": int(((z >= eave - 0.5) & (z <= top + 0.5)).sum()),
+                "footprintOnlyTree": int((z > top + 0.5).sum())})
+    return out
+
+
+def _east_jog(model, F):
+    """The step in the east side of the outline, in metres along the main ridge: edges that run across the main ridge and face its east end.
+    Zero when the east side is one line."""
+    ridges = sorted((e for e in model.edges if e["type"] == "ridge"), key=lambda e: -e["lengthM"])
+    if not ridges:
+        return None
+    e0 = ridges[0]
+    u = np.array([e0["b"][0] - e0["a"][0], e0["b"][1] - e0["a"][1]])
+    u = u / np.hypot(*u)
+    if u[0] < 0:
+        u = -u                                           # points toward the east end
+    n_ = np.array([-u[1], u[0]])
+    pos = []
+    ring = np.array(F.exterior.coords)
+    for a, b in zip(ring[:-1], ring[1:]):
+        t = b - a
+        L = float(np.hypot(*t))
+        if L < 1.5 or abs((t / L) @ u) > 0.35:           # keep the pieces that run across the ridge
+            continue
+        outward = np.array([t[1], -t[0]]) / L
+        mid = (a + b) / 2
+        if F.contains(shapely.Point(mid[0] + 0.1 * outward[0], mid[1] + 0.1 * outward[1])):     # a point just outside is not inside the outline
+            outward = -outward
+        if outward @ u > 0.7:
+            pos.append(float(((a + b) / 2) @ u))
+    return round(max(pos) - min(pos), 2) if len(pos) >= 2 else 0.0
+
+
 def _drop_step_artifacts(model, max_len_m=1.5):
     """Wall-flashing pieces under 1.5 m are where two faces' corners differ by 0.35 to 0.5 m at a junction (a few centimetres of
     fit error turned into a step), not a roof meeting a wall. They are taken out of the lines and counted in a flag. A real
@@ -220,18 +273,38 @@ def _crop_overlay(img, geo, frame, F, path):
 
 
 def _fits_for(model, res):
-    """Per model plane: the fit statistics of the fitted plane it came from (nearest in pitch and facing)."""
-    out = []
-    for P_ in model.planes:
-        best, bd = None, 1e9
-        for st in res["stats"]:
+    """Per model plane: the fit statistics of the fitted plane it came from (nearest in pitch and facing), one fitted plane per model plane
+    where there are enough of them. A plane the outline split in two has more model planes than fits: those share one fit, and each gets its
+    share of the cells (marked `shared`), so the pitch rating and the plus-minus do not count the same cells twice."""
+    pairs = []
+    for i, P_ in enumerate(model.planes):
+        for j, st in enumerate(res["stats"]):
             if (P_["azimuthGridDeg"] is None) != (st["azimuthDeg"] is None):
                 continue
             da = 0.0 if P_["azimuthGridDeg"] is None else abs((P_["azimuthGridDeg"] - st["azimuthDeg"] + 180) % 360 - 180)
-            d = da / 10.0 + abs(P_["pitchDeg"] - st["pitchDeg"])
-            if d < bd:
-                best, bd = st, d
-        out.append(best or {"cells": 0, "rmsM": float("nan"), "pitchSeDeg": float("nan")})
+            pairs.append((da / 10.0 + abs(P_["pitchDeg"] - st["pitchDeg"]), i, j))
+    pairs.sort()
+    pick, used = {}, set()
+    for d, i, j in pairs:                           # one to one, best pairs first
+        if i not in pick and j not in used:
+            pick[i] = j
+            used.add(j)
+    for d, i, j in pairs:                           # the rest share their nearest fit
+        if i not in pick:
+            pick[i] = j
+    users = {}
+    for i, j in pick.items():
+        users[j] = users.get(j, 0) + 1
+    out = []
+    for i, P_ in enumerate(model.planes):
+        if i not in pick:
+            out.append({"cells": 0, "rmsM": float("nan"), "pitchSeDeg": float("nan")})
+            continue
+        st = res["stats"][pick[i]]
+        n = users[pick[i]]
+        if n > 1:
+            st = dict(st, cells=max(1, int(st["cells"] // n)), shared=n)
+        out.append(st)
     return out
 
 

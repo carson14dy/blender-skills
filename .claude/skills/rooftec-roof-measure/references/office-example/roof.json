@@ -28,7 +28,7 @@
   "epsg": 6514,
   "eastingM": 254403.986,
   "northingM": 296634.368,
-  "elevationM": 971.499,
+  "elevationM": 971.543,
   "lat": 46.8294329,
   "lon": -114.0348359,
   "gridConvergenceDeg": -3.317,
@@ -66,7 +66,7 @@
    }
   ],
   "note": "county living area excludes garages and porches; it is never the roof footprint. Unknown years are null, never 0.",
-  "groundElevationM": 971.5,
+  "groundElevationM": 971.54,
   "footprintAreaFt2": 2721.3,
   "footprintAvgHeightFt": 12.7,
   "permits": []
@@ -78,20 +78,23 @@
   "siteCheckRequired": false,
   "siteCheck": "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.",
   "planeCount": 4,
-  "planAreaM2": 257.89,
-  "planAreaFt2": 2775.9,
-  "slopedAreaM2": 270.42,
-  "slopedAreaFt2": 2910.8,
-  "squares": 29.11,
+  "planAreaM2": 236.3,
+  "planAreaFt2": 2543.5,
+  "slopedAreaM2": 247.92,
+  "slopedAreaFt2": 2668.5,
+  "squares": 26.69,
   "areaRange": {
-   "plusMinusPct": 8.9,
-   "plusMinusFt2": 259.0,
-   "lowFt2": 2651.0,
-   "highFt2": 3170.0,
-   "outlinePct": 8.9,
+   "plusMinusPct": 9.7,
+   "plusMinusFt2": 258.0,
+   "lowPct": 9.7,
+   "highPct": 9.7,
+   "lowFt2": 2410.0,
+   "highFt2": 2927.0,
+   "outlinePct": 9.7,
    "pitchPct": 0.6,
+   "nonRoofPct": 0.0,
    "outlineToleranceM": 0.3,
-   "openEdgePlanM": 76.5,
+   "openEdgePlanM": 76.1,
    "underOverhang": {
     "jointFt": 0.0,
     "assumedOverhangIn": 12.0,
@@ -102,12 +105,12 @@
    },
    "note": "likely range from the state footprint (known to about 1 ft) and each plane's pitch fit; not a guarantee, and it does not cover a roof changed since 2019, a roof part the raster misses, or the strip in underOverhang"
   },
-  "predominantPitchDeg": 17.66,
+  "predominantPitchDeg": 17.67,
   "predominantPitchIn12": 3.82,
   "edgeTotals": {
    "ridge": {
-    "lengthM": 28.035,
-    "lengthFt": 92.0,
+    "lengthM": 26.493,
+    "lengthFt": 86.9,
     "count": 3
    },
    "hip": {
@@ -116,19 +119,19 @@
     "count": 0
    },
    "valley": {
-    "lengthM": 8.327,
-    "lengthFt": 27.3,
+    "lengthM": 6.197,
+    "lengthFt": 20.3,
     "count": 1
    },
    "eave": {
-    "lengthM": 38.293,
-    "lengthFt": 125.6,
+    "lengthM": 44.369,
+    "lengthFt": 145.6,
     "count": 5
    },
    "rake": {
-    "lengthM": 39.719,
-    "lengthFt": 130.3,
-    "count": 9
+    "lengthM": 33.208,
+    "lengthFt": 108.9,
+    "count": 8
    },
    "step_flashing": {
     "lengthM": 0.0,
@@ -141,9 +144,9 @@
     "count": 0
    },
    "top": {
-    "lengthM": 0.0,
-    "lengthFt": 0.0,
-    "count": 0
+    "lengthM": 0.052,
+    "lengthFt": 0.2,
+    "count": 1
    }
   },
   "provenance": {
@@ -154,56 +157,52 @@
    "note": "waste factor not included; desk estimate"
   },
   "valueLabel": "Inferred",
-  "lowSlopeUnderlayment": true
+  "lowSlopeUnderlayment": true,
+  "lowSlopeUnderlaymentUnknown": true
  },
  "planes": [
   {
    "id": 0,
    "polygon": [
     [
-     3.872,
-     -0.083,
-     4.6
+     6.366,
+     -0.677,
+     4.559
     ],
     [
-     7.099,
-     -0.964,
-     4.633
+     7.238,
+     -0.995,
+     4.593
     ],
     [
-     8.809,
-     6.182,
-     2.293
+     8.543,
+     4.618,
+     2.757
     ],
     [
-     -0.777,
-     8.539,
-     2.277
+     -7.018,
+     8.236,
+     2.789
     ],
     [
-     -7.542,
-     7.059,
-     3.239
-    ],
-    [
-     -8.59,
-     2.89,
-     4.608
+     -8.278,
+     2.818,
+     4.561
     ]
    ],
    "holes": [],
-   "pitchDeg": 17.66,
+   "pitchDeg": 17.67,
    "pitchIn12": 3.82,
-   "azimuthDeg": 13.5,
-   "planAreaM2": 108.27,
-   "areaM2": 113.63,
-   "areaFt2": 1223.1,
+   "azimuthDeg": 13.4,
+   "planAreaM2": 89.66,
+   "areaM2": 94.1,
+   "areaFt2": 1012.9,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
-    "cells": 77,
+    "cells": 69,
     "rmsM": 0.04,
-    "pitchSeDeg": 0.15,
+    "pitchSeDeg": 0.18,
     "rating": "good",
     "nearestStepIn12": 4,
     "offsetFromStepIn12": -0.18,
@@ -214,7 +213,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "pitch fitted to 77 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.15 deg); tied to the opposite face (same pitch)"
+    "note": "pitch fitted to 69 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.18 deg); tied to the opposite face (same pitch)"
    },
    "valueLabel": "Inferred"
   },
@@ -222,53 +221,48 @@
    "id": 1,
    "polygon": [
     [
-     3.872,
-     -0.083,
-     4.6
-    ],
-    [
-     -8.59,
-     2.89,
-     4.608
-    ],
-    [
-     -9.701,
-     -1.531,
-     3.157
-    ],
-    [
-     -0.152,
-     -3.816,
-     3.149
-    ],
-    [
-     -0.579,
-     -5.601,
-     2.564
-    ],
-    [
      6.366,
-     -1.379,
-     4.382
+     -0.677,
+     4.559
     ],
     [
-     7.097,
-     -0.972,
+     -8.278,
+     2.818,
      4.561
+    ],
+    [
+     -9.414,
+     -2.068,
+     2.963
+    ],
+    [
+     0.943,
+     -4.476,
+     2.981
+    ],
+    [
+     6.223,
+     -1.509,
+     4.291
+    ],
+    [
+     7.186,
+     -0.995,
+     4.521
     ]
    ],
    "holes": [],
-   "pitchDeg": 17.66,
+   "pitchDeg": 17.67,
    "pitchIn12": 3.82,
-   "azimuthDeg": 193.3,
-   "planAreaM2": 65.16,
-   "areaM2": 68.38,
-   "areaFt2": 736.0,
+   "azimuthDeg": 193.4,
+   "planAreaM2": 66.31,
+   "areaM2": 69.6,
+   "areaFt2": 749.1,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
-    "cells": 60,
-    "rmsM": 0.038,
+    "cells": 64,
+    "rmsM": 0.039,
     "pitchSeDeg": 0.2,
     "rating": "good",
     "nearestStepIn12": 4,
@@ -280,7 +274,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "pitch fitted to 60 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.20 deg); tied to the opposite face (same pitch)"
+    "note": "pitch fitted to 64 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.20 deg); tied to the opposite face (same pitch)"
    },
    "valueLabel": "Inferred"
   },
@@ -288,42 +282,52 @@
    "id": 2,
    "polygon": [
     [
-     -0.579,
-     -5.601,
-     2.564
+     4.1,
+     -11.853,
+     4.374
     ],
     [
-     -2.012,
-     -11.589,
-     2.587
+     9.011,
+     -12.995,
+     2.7
     ],
     [
-     3.508,
-     -12.91,
-     4.394
+     10.813,
+     -5.247,
+     2.569
     ],
     [
-     6.366,
-     -1.379,
-     4.382
+     6.484,
+     -4.24,
+     4.044
+    ],
+    [
+     7.238,
+     -0.995,
+     3.989
+    ],
+    [
+     6.223,
+     -1.509,
+     4.291
     ]
    ],
    "holes": [],
-   "pitchDeg": 17.67,
-   "pitchIn12": 3.82,
-   "azimuthDeg": 284.1,
-   "planAreaM2": 51.48,
-   "areaM2": 54.02,
-   "areaFt2": 581.5,
+   "pitchDeg": 18.38,
+   "pitchIn12": 3.99,
+   "azimuthDeg": 100.2,
+   "planAreaM2": 43.44,
+   "areaM2": 45.77,
+   "areaFt2": 492.7,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
-    "cells": 49,
-    "rmsM": 0.043,
-    "pitchSeDeg": 0.24,
-    "rating": "good",
+    "cells": 17,
+    "rmsM": 0.033,
+    "pitchSeDeg": 0.7,
+    "rating": "fair",
     "nearestStepIn12": 4,
-    "offsetFromStepIn12": -0.18,
+    "offsetFromStepIn12": -0.01,
     "tied": false
    },
    "provenance": {
@@ -331,7 +335,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "pitch fitted to 49 cells of the 3-ft surface raster (rms 0.04 m, standard error 0.24 deg)"
+    "note": "pitch fitted to 17 cells of the 3-ft surface raster (rms 0.03 m, standard error 0.70 deg)"
    },
    "valueLabel": "Inferred",
    "givenTag": {
@@ -344,52 +348,47 @@
    "id": 3,
    "polygon": [
     [
-     3.508,
-     -12.91,
-     4.394
+     0.943,
+     -4.476,
+     2.981
     ],
     [
-     7.111,
-     -13.772,
-     3.303
+     1.337,
+     -4.568,
+     3.1
     ],
     [
-     9.049,
-     -5.672,
-     3.314
+     -0.128,
+     -10.87,
+     3.102
     ],
     [
-     6.139,
-     -4.976,
-     4.195
+     4.1,
+     -11.853,
+     4.374
     ],
     [
-     7.097,
-     -0.972,
-     4.201
-    ],
-    [
-     6.366,
-     -1.379,
-     4.382
+     6.223,
+     -1.509,
+     4.291
     ]
    ],
    "holes": [],
-   "pitchDeg": 16.42,
-   "pitchIn12": 3.54,
-   "azimuthDeg": 103.7,
-   "planAreaM2": 32.99,
-   "areaM2": 34.39,
-   "areaFt2": 370.2,
+   "pitchDeg": 16.33,
+   "pitchIn12": 3.52,
+   "azimuthDeg": 283.1,
+   "planAreaM2": 36.89,
+   "areaM2": 38.45,
+   "areaFt2": 413.8,
    "planarityM": 0.0,
    "faceCount": 1,
    "pitchFit": {
-    "cells": 21,
-    "rmsM": 0.048,
-    "pitchSeDeg": 0.71,
+    "cells": 34,
+    "rmsM": 0.054,
+    "pitchSeDeg": 0.5,
     "rating": "good",
     "nearestStepIn12": 4,
-    "offsetFromStepIn12": -0.46,
+    "offsetFromStepIn12": -0.48,
     "tied": false
    },
    "provenance": {
@@ -397,7 +396,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "pitch fitted to 21 cells of the 3-ft surface raster (rms 0.05 m, standard error 0.71 deg)"
+    "note": "pitch fitted to 34 cells of the 3-ft surface raster (rms 0.05 m, standard error 0.50 deg)"
    },
    "valueLabel": "Inferred",
    "givenTag": {
@@ -412,17 +411,17 @@
    "id": 0,
    "type": "ridge",
    "a": [
-    -8.59,
-    2.89,
-    4.608
+    -8.278,
+    2.818,
+    4.561
    ],
    "b": [
-    3.872,
-    -0.083,
-    4.6
+    6.366,
+    -0.677,
+    4.559
    ],
-   "lengthM": 12.812,
-   "lengthFt": 42.03,
+   "lengthM": 15.056,
+   "lengthFt": 49.4,
    "planes": [
     0,
     1
@@ -440,17 +439,17 @@
    "id": 1,
    "type": "ridge",
    "a": [
-    6.366,
-    -1.379,
-    4.382
+    6.223,
+    -1.509,
+    4.291
    ],
    "b": [
-    3.508,
-    -12.91,
-    4.394
+    4.1,
+    -11.853,
+    4.374
    ],
-   "lengthM": 11.879,
-   "lengthFt": 38.97,
+   "lengthM": 10.561,
+   "lengthFt": 34.65,
    "planes": [
     2,
     3
@@ -468,17 +467,17 @@
    "id": 2,
    "type": "ridge",
    "a": [
-    7.096,
-    -0.972,
-    4.561
+    6.366,
+    -0.677,
+    4.559
    ],
    "b": [
-    3.872,
-    -0.083,
-    4.6
+    7.19,
+    -0.977,
+    4.591
    ],
-   "lengthM": 3.344,
-   "lengthFt": 10.97,
+   "lengthM": 0.877,
+   "lengthFt": 2.88,
    "planes": [
     0,
     1
@@ -496,20 +495,20 @@
    "id": 3,
    "type": "valley",
    "a": [
-    6.366,
-    -1.379,
-    4.382
+    6.223,
+    -1.509,
+    4.291
    ],
    "b": [
-    -0.579,
-    -5.601,
-    2.564
+    0.943,
+    -4.476,
+    2.981
    ],
-   "lengthM": 8.327,
-   "lengthFt": 27.32,
+   "lengthM": 6.197,
+   "lengthFt": 20.33,
    "planes": [
     1,
-    2
+    3
    ],
    "provenance": {
     "source": "dsm-plane-intersection",
@@ -524,17 +523,17 @@
    "id": 4,
    "type": "eave",
    "a": [
-    -0.777,
-    8.539,
-    2.277
+    -7.018,
+    8.236,
+    2.789
    ],
    "b": [
-    8.809,
-    6.182,
-    2.293
+    8.543,
+    4.618,
+    2.757
    ],
-   "lengthM": 9.872,
-   "lengthFt": 32.39,
+   "lengthM": 15.977,
+   "lengthFt": 52.42,
    "planes": [
     0
    ],
@@ -543,7 +542,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
@@ -551,17 +550,17 @@
    "id": 5,
    "type": "eave",
    "a": [
-    -0.152,
-    -3.816,
-    3.149
+    0.943,
+    -4.476,
+    2.981
    ],
    "b": [
-    -9.701,
-    -1.531,
-    3.157
+    -9.414,
+    -2.068,
+    2.963
    ],
-   "lengthM": 9.819,
-   "lengthFt": 32.21,
+   "lengthM": 10.633,
+   "lengthFt": 34.89,
    "planes": [
     1
    ],
@@ -570,7 +569,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
@@ -578,26 +577,26 @@
    "id": 6,
    "type": "eave",
    "a": [
-    9.049,
-    -5.672,
-    3.314
+    10.813,
+    -5.247,
+    2.569
    ],
    "b": [
-    7.111,
-    -13.772,
-    3.303
+    9.011,
+    -12.995,
+    2.7
    ],
-   "lengthM": 8.328,
-   "lengthFt": 27.32,
+   "lengthM": 7.956,
+   "lengthFt": 26.1,
    "planes": [
-    3
+    2
    ],
    "provenance": {
     "source": "state-footprint-outline",
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
@@ -605,26 +604,26 @@
    "id": 7,
    "type": "eave",
    "a": [
-    -2.012,
-    -11.589,
-    2.587
+    -0.128,
+    -10.87,
+    3.102
    ],
    "b": [
-    -0.579,
-    -5.601,
-    2.564
+    1.337,
+    -4.568,
+    3.1
    ],
-   "lengthM": 6.157,
-   "lengthFt": 20.2,
+   "lengthM": 6.471,
+   "lengthFt": 21.23,
    "planes": [
-    2
+    3
    ],
    "provenance": {
     "source": "state-footprint-outline",
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
@@ -632,98 +631,17 @@
    "id": 8,
    "type": "eave",
    "a": [
-    7.097,
-    -0.972,
-    4.201
+    7.238,
+    -0.995,
+    3.989
    ],
    "b": [
-    6.139,
-    -4.976,
-    4.195
+    6.484,
+    -4.24,
+    4.044
    ],
-   "lengthM": 4.117,
-   "lengthFt": 13.51,
-   "planes": [
-    3
-   ],
-   "provenance": {
-    "source": "state-footprint-outline",
-    "tier": "M1",
-    "capturedOn": "2019-05",
-    "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
-   },
-   "valueLabel": "Inferred"
-  },
-  {
-   "id": 9,
-   "type": "rake",
-   "a": [
-    8.809,
-    6.182,
-    2.293
-   ],
-   "b": [
-    7.099,
-    -0.964,
-    4.633
-   ],
-   "lengthM": 7.712,
-   "lengthFt": 25.3,
-   "planes": [
-    0
-   ],
-   "provenance": {
-    "source": "state-footprint-outline",
-    "tier": "M1",
-    "capturedOn": "2019-05",
-    "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
-   },
-   "valueLabel": "Inferred"
-  },
-  {
-   "id": 10,
-   "type": "rake",
-   "a": [
-    -7.542,
-    7.059,
-    3.239
-   ],
-   "b": [
-    -0.777,
-    8.539,
-    2.277
-   ],
-   "lengthM": 6.991,
-   "lengthFt": 22.94,
-   "planes": [
-    0
-   ],
-   "provenance": {
-    "source": "state-footprint-outline",
-    "tier": "M1",
-    "capturedOn": "2019-05",
-    "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
-   },
-   "valueLabel": "Inferred"
-  },
-  {
-   "id": 11,
-   "type": "rake",
-   "a": [
-    3.508,
-    -12.91,
-    4.394
-   ],
-   "b": [
-    -2.012,
-    -11.589,
-    2.587
-   ],
-   "lengthM": 5.956,
-   "lengthFt": 19.54,
+   "lengthM": 3.332,
+   "lengthFt": 10.93,
    "planes": [
     2
    ],
@@ -732,52 +650,25 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
   {
-   "id": 12,
+   "id": 9,
    "type": "rake",
    "a": [
-    -9.701,
-    -1.531,
-    3.157
+    8.543,
+    4.618,
+    2.757
    ],
    "b": [
-    -8.59,
-    2.89,
-    4.608
+    7.238,
+    -0.995,
+    4.593
    ],
-   "lengthM": 4.784,
-   "lengthFt": 15.69,
-   "planes": [
-    1
-   ],
-   "provenance": {
-    "source": "state-footprint-outline",
-    "tier": "M1",
-    "capturedOn": "2019-05",
-    "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
-   },
-   "valueLabel": "Inferred"
-  },
-  {
-   "id": 13,
-   "type": "rake",
-   "a": [
-    -8.59,
-    2.89,
-    4.608
-   ],
-   "b": [
-    -7.542,
-    7.059,
-    3.239
-   ],
-   "lengthM": 4.511,
-   "lengthFt": 14.8,
+   "lengthM": 6.048,
+   "lengthFt": 19.84,
    "planes": [
     0
    ],
@@ -786,7 +677,115 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
+   },
+   "valueLabel": "Inferred"
+  },
+  {
+   "id": 10,
+   "type": "rake",
+   "a": [
+    -8.278,
+    2.818,
+    4.561
+   ],
+   "b": [
+    -7.018,
+    8.236,
+    2.789
+   ],
+   "lengthM": 5.838,
+   "lengthFt": 19.15,
+   "planes": [
+    0
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the traced aerial outline"
+   },
+   "valueLabel": "Inferred"
+  },
+  {
+   "id": 11,
+   "type": "rake",
+   "a": [
+    9.011,
+    -12.995,
+    2.7
+   ],
+   "b": [
+    4.1,
+    -11.853,
+    4.374
+   ],
+   "lengthM": 5.313,
+   "lengthFt": 17.43,
+   "planes": [
+    2
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the traced aerial outline"
+   },
+   "valueLabel": "Inferred"
+  },
+  {
+   "id": 12,
+   "type": "rake",
+   "a": [
+    -9.414,
+    -2.068,
+    2.963
+   ],
+   "b": [
+    -8.278,
+    2.818,
+    4.561
+   ],
+   "lengthM": 5.265,
+   "lengthFt": 17.27,
+   "planes": [
+    1
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the traced aerial outline"
+   },
+   "valueLabel": "Inferred"
+  },
+  {
+   "id": 13,
+   "type": "rake",
+   "a": [
+    6.484,
+    -4.24,
+    4.044
+   ],
+   "b": [
+    10.813,
+    -5.247,
+    2.569
+   ],
+   "lengthM": 4.683,
+   "lengthFt": 15.36,
+   "planes": [
+    2
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
@@ -794,17 +793,17 @@
    "id": 14,
    "type": "rake",
    "a": [
-    7.111,
-    -13.772,
-    3.303
+    4.1,
+    -11.853,
+    4.374
    ],
    "b": [
-    3.508,
-    -12.91,
-    4.394
+    -0.128,
+    -10.87,
+    3.102
    ],
-   "lengthM": 3.863,
-   "lengthFt": 12.67,
+   "lengthM": 4.523,
+   "lengthFt": 14.84,
    "planes": [
     3
    ],
@@ -813,7 +812,7 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
@@ -821,17 +820,44 @@
    "id": 15,
    "type": "rake",
    "a": [
-    6.139,
-    -4.976,
-    4.195
+    6.223,
+    -1.509,
+    4.291
    ],
    "b": [
-    9.049,
-    -5.672,
-    3.314
+    7.186,
+    -0.995,
+    4.521
    ],
-   "lengthM": 3.119,
-   "lengthFt": 10.23,
+   "lengthM": 1.115,
+   "lengthFt": 3.66,
+   "planes": [
+    1
+   ],
+   "provenance": {
+    "source": "state-footprint-outline",
+    "tier": "M1",
+    "capturedOn": "2019-05",
+    "confidence": "estimate",
+    "note": "outline from the traced aerial outline"
+   },
+   "valueLabel": "Inferred"
+  },
+  {
+   "id": 16,
+   "type": "rake",
+   "a": [
+    1.337,
+    -4.568,
+    3.1
+   ],
+   "b": [
+    0.943,
+    -4.476,
+    2.981
+   ],
+   "lengthM": 0.422,
+   "lengthFt": 1.39,
    "planes": [
     3
    ],
@@ -840,61 +866,34 @@
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   },
   {
-   "id": 16,
-   "type": "rake",
+   "id": 18,
+   "type": "top",
    "a": [
-    -0.579,
-    -5.601,
-    2.564
+    7.19,
+    -0.977,
+    4.591
    ],
    "b": [
-    -0.152,
-    -3.816,
-    3.149
+    7.238,
+    -0.995,
+    4.593
    ],
-   "lengthM": 1.926,
-   "lengthFt": 6.32,
+   "lengthM": 0.052,
+   "lengthFt": 0.17,
    "planes": [
-    1
+    0
    ],
    "provenance": {
     "source": "state-footprint-outline",
     "tier": "M1",
     "capturedOn": "2019-05",
     "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
-   },
-   "valueLabel": "Inferred"
-  },
-  {
-   "id": 17,
-   "type": "rake",
-   "a": [
-    6.366,
-    -1.379,
-    4.382
-   ],
-   "b": [
-    7.097,
-    -0.972,
-    4.561
-   ],
-   "lengthM": 0.857,
-   "lengthFt": 2.81,
-   "planes": [
-    1
-   ],
-   "provenance": {
-    "source": "state-footprint-outline",
-    "tier": "M1",
-    "capturedOn": "2019-05",
-    "confidence": "estimate",
-    "note": "outline from the state lidar footprint"
+    "note": "outline from the traced aerial outline"
    },
    "valueLabel": "Inferred"
   }
@@ -905,67 +904,70 @@
    {
     "planeId": 0,
     "label": "N face",
-    "azimuthDeg": 13.5,
-    "areaFt2": 1223.0,
+    "azimuthDeg": 13.4,
+    "areaFt2": 1013.0,
     "rasterPitchIn12": 3.82
    },
    {
     "planeId": 1,
     "label": "S face",
-    "azimuthDeg": 193.3,
-    "areaFt2": 736.0,
+    "azimuthDeg": 193.4,
+    "areaFt2": 749.0,
     "rasterPitchIn12": 3.82
    },
    {
     "planeId": 2,
-    "label": "W face",
-    "azimuthDeg": 284.1,
-    "areaFt2": 582.0,
-    "rasterPitchIn12": 3.82
+    "label": "E face",
+    "azimuthDeg": 100.2,
+    "areaFt2": 493.0,
+    "rasterPitchIn12": 3.99
    },
    {
     "planeId": 3,
-    "label": "E face",
-    "azimuthDeg": 103.7,
-    "areaFt2": 370.0,
-    "rasterPitchIn12": 3.54
+    "label": "W face",
+    "azimuthDeg": 283.1,
+    "areaFt2": 414.0,
+    "rasterPitchIn12": 3.52
    }
   ],
   "tapes": [
    {
     "edgeId": 4,
     "type": "eave",
-    "modelLengthM": 9.872,
-    "modelLengthFt": 32.39,
+    "kind": "full run, corner to corner on the outline",
+    "modelLengthM": 15.977,
+    "modelLengthFt": 52.42,
     "a": [
-     -0.777,
-     8.539,
-     2.277
+     -7.018,
+     8.236,
+     2.789
     ],
     "b": [
-     8.809,
-     6.182,
-     2.293
+     8.543,
+     4.618,
+     2.757
     ]
    },
    {
     "edgeId": 6,
     "type": "eave",
-    "modelLengthM": 8.328,
-    "modelLengthFt": 27.32,
+    "kind": "full run, corner to corner on the outline",
+    "modelLengthM": 7.956,
+    "modelLengthFt": 26.1,
     "a": [
-     9.049,
-     -5.672,
-     3.314
+     10.813,
+     -5.247,
+     2.569
     ],
     "b": [
-     7.111,
-     -13.772,
-     3.303
+     9.011,
+     -12.995,
+     2.7
     ]
    }
   ],
-  "text": "Pitch-gauge reading on every main face and two tape lengths unlock the order list."
+  "text": "Pitch-gauge reading on every main face and two tape lengths unlock the order list. The tapes run the full length of a wall from corner to corner; they check the outline the desk estimate already measured from the aerial and the 2019 lidar.",
+  "tapesAre": "check"
  },
  "assumptions": {
   "overhangM": {
@@ -980,7 +982,7 @@
   }
  },
  "checks": {
-  "rasterCells": 256,
+  "rasterCells": 231,
   "datumShiftMercM": [
    -1.47,
    1.047
@@ -997,46 +999,38 @@
    "snapped": 6,
    "steps": 0,
    "tied": 2,
-   "droppedPlaneCells": [
-    6
-   ],
-   "canopyFilled": [
-    {
-     "areaM2": 5.748232640129673,
-     "cells": 7,
-     "canopyShare": 1.0
-    }
-   ],
+   "droppedPlaneCells": [],
+   "canopyFilled": [],
    "stepArtifacts": {
     "pieces": 1,
-    "lengthFt": 2.8
+    "lengthFt": 3.9
    }
   },
   "outline": {
    "raw": {
-    "outlineAreaFt2": 2780.6,
-    "slopedAreaFt2": 2914.7,
+    "outlineAreaFt2": 2543.8,
+    "slopedAreaFt2": 2668.9,
     "rakePieces": 9,
-    "rakeFt": 131.8,
+    "rakeFt": 108.1,
     "eavePieces": 5,
-    "eaveFt": 122.2,
-    "corners": 58
+    "eaveFt": 143.9,
+    "corners": 8
    },
    "regularised": {
-    "outlineAreaFt2": 2776.1,
-    "slopedAreaFt2": 2910.8,
-    "rakePieces": 9,
-    "rakeFt": 130.3,
+    "outlineAreaFt2": 2543.8,
+    "slopedAreaFt2": 2668.5,
+    "rakePieces": 8,
+    "rakeFt": 108.9,
     "eavePieces": 5,
-    "eaveFt": 125.6,
-    "corners": 9
+    "eaveFt": 145.6,
+    "corners": 8
    },
-   "turnedDeg": 7.27
+   "turnedDeg": 0.0
   },
   "glb": {
-   "roofTriangles": 15,
-   "wallTriangles": 31,
-   "roofAreaM2": 270.42
+   "roofTriangles": 14,
+   "wallTriangles": 32,
+   "roofAreaM2": 247.92
   }
  },
  "flags": [
@@ -1051,35 +1045,37 @@
    "message": "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve. No order list until the field-confirm form is filled."
   },
   {
+   "code": "low-slope-underlayment-unknown",
+   "severity": "review",
+   "message": "The pitch range of face(s) 1, 2, 3 includes 4 in 12: whether low-slope underlayment is needed is unknown until a gauge reading. Under 4 in 12 it is two layers (IRC R905.1.1) or ice and water over the whole deck; at 4 in 12 or more it is one layer. Both quantities are shown; neither is counted until gauged.",
+   "planes": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
    "code": "low-slope-underlayment",
    "severity": "review",
    "message": "Pitch under 4 in 12: low-slope underlayment. Two layers of underlayment (IRC R905.1.1), or ice and water over the whole deck, as the shingle maker requires (IRC R905.2.2 sets 2 in 12 as the minimum for shingles). A gauge reading of 4 in 12 or more on every face removes this.",
    "planes": [
-    0,
-    1,
-    2,
     3
    ]
   },
   {
    "code": "step-artifacts-ignored",
    "severity": "info",
-   "message": "1 wall-flashing piece(s), 2.8 ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m."
+   "message": "1 wall-flashing piece(s), 3.9 ft in all, under 1.5 m long were not counted: they come from a 0.35 to 0.5 m height mismatch at a junction, not from a roof meeting a wall. A real wall joint is longer and higher than 0.5 m."
   },
   {
-   "code": "small-planes-merged",
+   "code": "outline-traced",
    "severity": "info",
-   "message": "1 small roof part(s) (under 8 raster cells, about 7 m2 each) were too small to fit and are counted with the neighbouring plane."
-  },
-  {
-   "code": "outline-filled-under-trees",
-   "severity": "review",
-   "message": "1 notch(es) in the state footprint (6 m2 in all) sit under tree canopy; the roof was assumed to continue under the trees. Look at the overlay and confirm with a tape on site."
+   "message": "The outline was traced on the 2026 aerial instead of using the state footprint. Roof edges lean away from the camera, up to about 3 ft."
   },
   {
    "code": "outline-regularised",
    "severity": "info",
-   "message": "The outline was turned 7.3 degrees onto the roof axes and its edges squared (24 snapped, 49 jogs under 1 m dropped): rake 9 pieces 130 ft, eave 5 pieces 126 ft, against 9 / 132 and 5 / 122 from the raw footprint."
+   "message": "The outline was turned 0.0 degrees onto the roof axes and its edges squared (8 snapped, 0 jogs under 1 m dropped): rake 8 pieces 109 ft, eave 5 pieces 146 ft, against 9 / 108 and 5 / 144 from the raw footprint."
   }
  ],
  "attribution": [
@@ -1111,9 +1107,9 @@
   {
    "id": "slopedArea",
    "label": "Roof area",
-   "value": 29.11,
+   "value": 26.69,
    "unit": "squares",
-   "plusMinus": 2.59,
+   "plusMinus": 2.58,
    "sigma": 1.29,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
@@ -1127,10 +1123,10 @@
   {
    "id": "outlinePlanArea",
    "label": "Outline plan area",
-   "value": 2775.93,
+   "value": 2543.54,
    "unit": "sq ft",
-   "plusMinus": 247.06,
-   "sigma": 123.53,
+   "plusMinus": 246.72,
+   "sigma": 123.36,
    "valueLabel": "Draft",
    "source": "state-footprint",
    "method": "outline only, no fit",
@@ -1142,10 +1138,10 @@
   {
    "id": "line-eave",
    "label": "Eaves",
-   "value": 125.63,
+   "value": 145.57,
    "unit": "ft",
-   "plusMinus": 12.56,
-   "sigma": 6.28,
+   "plusMinus": 36.39,
+   "sigma": 18.2,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points",
@@ -1158,10 +1154,10 @@
   {
    "id": "line-rake",
    "label": "Rakes",
-   "value": 130.31,
+   "value": 108.95,
    "unit": "ft",
-   "plusMinus": 26.06,
-   "sigma": 13.03,
+   "plusMinus": 27.24,
+   "sigma": 13.62,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points",
@@ -1169,15 +1165,15 @@
    "version": "rooftec-roof-measure 0.1.0",
    "computedOn": "2026-12-09",
    "override": null,
-   "pieces": 9
+   "pieces": 8
   },
   {
    "id": "line-ridge",
    "label": "Ridges",
-   "value": 91.98,
+   "value": 86.92,
    "unit": "ft",
-   "plusMinus": 36.79,
-   "sigma": 18.4,
+   "plusMinus": 34.77,
+   "sigma": 17.38,
    "valueLabel": "Draft",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points; ridge and hip can swap in a desk fit",
@@ -1190,10 +1186,10 @@
   {
    "id": "line-valley",
    "label": "Valleys",
-   "value": 27.32,
+   "value": 20.33,
    "unit": "ft",
-   "plusMinus": 16.39,
-   "sigma": 8.2,
+   "plusMinus": 12.2,
+   "sigma": 6.1,
    "valueLabel": "Draft",
    "source": "montana-lidar-dsm-3ft + state-footprint",
    "method": "plane intersections; the +- is from the accuracy study, not the end points",
@@ -1204,6 +1200,22 @@
    "pieces": 1
   },
   {
+   "id": "line-ridgehip",
+   "label": "Ridge and hip (cap run)",
+   "value": 86.92,
+   "unit": "ft",
+   "plusMinus": 13.04,
+   "sigma": 6.52,
+   "valueLabel": "Inferred",
+   "source": "montana-lidar-dsm-3ft + state-footprint",
+   "method": "ridge plus hip as one number; the desk fit can call a ridge a hip, the sum is steadier",
+   "capturedOn": "2019-05 (lidar), 2026 (aerial)",
+   "version": "rooftec-roof-measure 0.1.0",
+   "computedOn": "2026-12-09",
+   "override": null,
+   "pieces": 3
+  },
+  {
    "id": "pitch-0",
    "label": "Pitch, face 1",
    "value": 3.82,
@@ -1212,7 +1224,7 @@
    "sigma": 0.12,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
-   "method": "plane fit to 77 raster cells",
+   "method": "plane fit to 69 raster cells",
    "capturedOn": "2019-05 (lidar), 2026 (aerial)",
    "version": "rooftec-roof-measure 0.1.0",
    "computedOn": "2026-12-09",
@@ -1229,7 +1241,7 @@
    "sigma": 0.12,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
-   "method": "plane fit to 60 raster cells",
+   "method": "plane fit to 64 raster cells",
    "capturedOn": "2019-05 (lidar), 2026 (aerial)",
    "version": "rooftec-roof-measure 0.1.0",
    "computedOn": "2026-12-09",
@@ -1240,30 +1252,30 @@
   {
    "id": "pitch-2",
    "label": "Pitch, face 3",
-   "value": 3.82,
+   "value": 3.99,
    "unit": "in 12",
-   "plusMinus": 0.23,
-   "sigma": 0.12,
+   "plusMinus": 0.33,
+   "sigma": 0.16,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
-   "method": "plane fit to 49 raster cells",
+   "method": "plane fit to 17 raster cells",
    "capturedOn": "2019-05 (lidar), 2026 (aerial)",
    "version": "rooftec-roof-measure 0.1.0",
    "computedOn": "2026-12-09",
    "override": null,
    "planeId": 2,
-   "rating": "good"
+   "rating": "fair"
   },
   {
    "id": "pitch-3",
    "label": "Pitch, face 4",
-   "value": 3.54,
+   "value": 3.52,
    "unit": "in 12",
-   "plusMinus": 0.32,
-   "sigma": 0.16,
+   "plusMinus": 0.23,
+   "sigma": 0.11,
    "valueLabel": "Inferred",
    "source": "montana-lidar-dsm-3ft + state-footprint",
-   "method": "plane fit to 21 raster cells",
+   "method": "plane fit to 34 raster cells",
    "capturedOn": "2019-05 (lidar), 2026 (aerial)",
    "version": "rooftec-roof-measure 0.1.0",
    "computedOn": "2026-12-09",
@@ -1274,15 +1286,37 @@
  ],
  "takeoffRules": [
   {
-   "id": "low-slope-underlayment",
-   "applies": true,
+   "id": "low-slope-underlayment-unknown",
+   "applies": null,
    "planes": [
     0,
     1,
-    2,
+    2
+   ],
+   "areaShare": 0.845,
+   "text": "The pitch range of face(s) 1, 2, 3 includes 4 in 12: whether low-slope underlayment is needed is unknown until a gauge reading. Under 4 in 12 it is two layers (IRC R905.1.1) or ice and water over the whole deck; at 4 in 12 or more it is one layer. Both quantities are shown; neither is counted until gauged.",
+   "options": [
+    {
+     "layers": 1,
+     "underlaymentArea": 1.0,
+     "when": "gauge reads 4 in 12 or more"
+    },
+    {
+     "layers": 2,
+     "underlaymentArea": 2.0,
+     "when": "gauge reads under 4 in 12",
+     "alternative": "iceWater over the whole deck"
+    }
+   ],
+   "valueLabel": "Draft"
+  },
+  {
+   "id": "low-slope-underlayment",
+   "applies": true,
+   "planes": [
     3
    ],
-   "areaShare": 1.0,
+   "areaShare": 0.155,
    "text": "Pitch under 4 in 12: low-slope underlayment. Two layers of underlayment (IRC R905.1.1), or ice and water over the whole deck, as the shingle maker requires (IRC R905.2.2 sets 2 in 12 as the minimum for shingles). A gauge reading of 4 in 12 or more on every face removes this.",
    "quantityEffect": {
     "underlaymentArea": 2.0,
@@ -1293,33 +1327,208 @@
  ],
  "outline": {
   "basis": "the lidar footprint is the roof drip edge (eaves included), not the wall line: overhang is already in every area and length",
-  "source": "state-footprint",
+  "source": "trace",
   "regularisation": {
-   "turnedDeg": 7.27,
-   "edgesSnapped": 24,
-   "jogsDropped": 49,
+   "turnedDeg": 0.0,
+   "edgesSnapped": 8,
+   "jogsDropped": 0,
    "applied": true,
-   "roofAxisDeg": 13.46,
-   "footprintAxisDeg": 6.19
+   "roofAxisDeg": 13.09,
+   "footprintAxisDeg": 13.38
   },
   "raw": {
-   "outlineAreaFt2": 2780.6,
-   "slopedAreaFt2": 2914.7,
+   "outlineAreaFt2": 2543.8,
+   "slopedAreaFt2": 2668.9,
    "rakePieces": 9,
-   "rakeFt": 131.8,
+   "rakeFt": 108.1,
    "eavePieces": 5,
-   "eaveFt": 122.2,
-   "corners": 58
+   "eaveFt": 143.9,
+   "corners": 8
   },
   "regularised": {
-   "outlineAreaFt2": 2776.1,
-   "slopedAreaFt2": 2910.8,
-   "rakePieces": 9,
-   "rakeFt": 130.3,
+   "outlineAreaFt2": 2543.8,
+   "slopedAreaFt2": 2668.5,
+   "rakePieces": 8,
+   "rakeFt": 108.9,
    "eavePieces": 5,
-   "eaveFt": 125.6,
-   "corners": 9
+   "eaveFt": 145.6,
+   "corners": 8
   }
+ },
+ "lidarDimensions": {
+  "rows": [
+   {
+    "id": "house-length-fit",
+    "label": "house block, length along the ridge (103 deg true)",
+    "valueM": 16.01,
+    "valueFt": 52.5,
+    "plusMinusM": 0.71,
+    "plusMinusFt": 2.3,
+    "method": "drip edge to drip edge in the fitted roof (outline fused from the aerial traces)",
+    "source": "aerial trace + 2019 DSM",
+    "valueLabel": "Inferred"
+   },
+   {
+    "id": "house-length-dsm",
+    "label": "house block, length along the ridge (103 deg true): from the 2019 DSM alone",
+    "valueM": 16.66,
+    "valueFt": 54.7,
+    "plusMinusM": 0.91,
+    "plusMinusFt": 3.0,
+    "method": "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m",
+    "source": "Montana State Library 2019 DSM",
+    "valueLabel": "Draft"
+   },
+   {
+    "id": "house-depth-fit",
+    "label": "house block, depth across the ridge at the drip edge",
+    "valueM": 10.67,
+    "valueFt": 35.0,
+    "plusMinusM": 0.71,
+    "plusMinusFt": 2.3,
+    "method": "drip edge to drip edge in the fitted roof (outline fused from the aerial traces)",
+    "source": "aerial trace + 2019 DSM",
+    "valueLabel": "Inferred"
+   },
+   {
+    "id": "house-depth-dsm",
+    "label": "house block, depth across the ridge at the drip edge: from the 2019 DSM alone",
+    "valueM": 12.02,
+    "valueFt": 39.4,
+    "plusMinusM": 0.91,
+    "plusMinusFt": 3.0,
+    "method": "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m",
+    "source": "Montana State Library 2019 DSM",
+    "valueLabel": "Draft"
+   },
+   {
+    "id": "garage-length-fit",
+    "label": "garage wing, length along the ridge (12 deg true)",
+    "valueM": 11.4,
+    "valueFt": 37.4,
+    "plusMinusM": 0.71,
+    "plusMinusFt": 2.3,
+    "method": "drip edge to drip edge in the fitted roof (outline fused from the aerial traces); the garage's north end under the house roof is not visible, so its length stops at the junction",
+    "source": "aerial trace + 2019 DSM",
+    "valueLabel": "Inferred"
+   },
+   {
+    "id": "garage-length-dsm",
+    "label": "garage wing, length along the ridge (12 deg true): from the 2019 DSM alone",
+    "valueM": 13.3,
+    "valueFt": 43.6,
+    "plusMinusM": 0.91,
+    "plusMinusFt": 3.0,
+    "method": "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m",
+    "source": "Montana State Library 2019 DSM",
+    "valueLabel": "Draft"
+   },
+   {
+    "id": "garage-depth-fit",
+    "label": "garage wing, depth across the ridge at the drip edge",
+    "valueM": 9.82,
+    "valueFt": 32.2,
+    "plusMinusM": 0.71,
+    "plusMinusFt": 2.3,
+    "method": "drip edge to drip edge in the fitted roof (outline fused from the aerial traces); the garage's north end under the house roof is not visible, so its length stops at the junction",
+    "source": "aerial trace + 2019 DSM",
+    "valueLabel": "Inferred"
+   },
+   {
+    "id": "garage-depth-dsm",
+    "label": "garage wing, depth across the ridge at the drip edge: from the 2019 DSM alone",
+    "valueM": 10.53,
+    "valueFt": 34.5,
+    "plusMinusM": 0.91,
+    "plusMinusFt": 3.0,
+    "method": "extent of the 3-ft cells that sit on the block's roof planes, plus half a cell (the surface convention is not documented), +-0.9 m",
+    "source": "Montana State Library 2019 DSM",
+    "valueLabel": "Draft"
+   },
+   {
+    "id": "eave-height-north",
+    "label": "eave height above grade, north side",
+    "valueM": 4.99,
+    "valueFt": 16.4,
+    "plusMinusM": 0.3,
+    "plusMinusFt": 1.0,
+    "method": "eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM)",
+    "source": "Montana State Library 2019 DSM + DTM",
+    "valueLabel": "Inferred",
+    "storiesEquivalent": 1.8
+   },
+   {
+    "id": "eave-height-south",
+    "label": "eave height above grade, south side",
+    "valueM": 2.98,
+    "valueFt": 9.8,
+    "plusMinusM": 0.3,
+    "plusMinusFt": 1.0,
+    "method": "eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM)",
+    "source": "Montana State Library 2019 DSM + DTM",
+    "valueLabel": "Inferred",
+    "storiesEquivalent": 1.1
+   },
+   {
+    "id": "eave-height-east",
+    "label": "eave height above grade, east side",
+    "valueM": 2.52,
+    "valueFt": 8.3,
+    "plusMinusM": 0.3,
+    "plusMinusFt": 1.0,
+    "method": "eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM)",
+    "source": "Montana State Library 2019 DSM + DTM",
+    "valueLabel": "Inferred",
+    "storiesEquivalent": 0.9
+   },
+   {
+    "id": "eave-height-west",
+    "label": "eave height above grade, west side",
+    "valueM": 3.54,
+    "valueFt": 11.6,
+    "plusMinusM": 0.3,
+    "plusMinusFt": 1.0,
+    "method": "eave plane at the drip line (fitted) minus the bare-earth ground 1 to 3 m outside the wall (2019 DTM)",
+    "source": "Montana State Library 2019 DSM + DTM",
+    "valueLabel": "Inferred",
+    "storiesEquivalent": 1.3
+   },
+   {
+    "id": "ground-drop-front-to-back",
+    "label": "ground drop, south (front) to north (back), outside the walls",
+    "valueM": 2.22,
+    "valueFt": 7.3,
+    "plusMinusM": 0.15,
+    "plusMinusFt": 0.5,
+    "method": "median bare earth 1 to 3 m outside the eaves on each side (2019 DTM)",
+    "source": "Montana State Library 2019 DTM",
+    "valueLabel": "Inferred"
+   },
+   {
+    "id": "garage-ridge-drop",
+    "label": "garage ridge below the house ridge",
+    "valueM": 0.23,
+    "valueFt": 0.7,
+    "plusMinusM": 0.2,
+    "plusMinusFt": 0.7,
+    "method": "difference of the two fitted ridge heights",
+    "source": "Montana State Library 2019 DSM",
+    "valueLabel": "Inferred"
+   },
+   {
+    "id": "chimney-height-above-roof",
+    "label": "chimney height above the roof",
+    "valueM": 1.4,
+    "valueFt": 4.6,
+    "plusMinusM": 0.5,
+    "plusMinusFt": 1.6,
+    "method": "shadow length and sun angle on the aerial; the 3-ft raster cannot see a chimney",
+    "source": "shadow method on the City of Missoula aerials (alt-sources lane: 1.27 +- 0.35 m on the 2023 aerial, 1.4 +- 0.5 m from the coordinator's reading)",
+    "valueLabel": "Draft"
+   }
+  ],
+  "missing": [],
+  "note": "Read from the 2019 3-ft rasters and the fitted roof, not from tapes. A 3-ft cell puts each edge within about 0.46 m, so a length is good to about +-0.7 m (2 ft); eave heights to about +-0.3 m (1 ft). Tapes on site are a check on these, not an input."
  },
  "givenFacts": {
   "source": "owner",
@@ -1340,6 +1549,57 @@
   "plumbingVents": 3,
   "reroofYear": 2022,
   "notes": "Footprint 2,721 sq ft includes the attached garage; the county's 1,288 sq ft is living area only. Pitch looks about 3/12 to 4/12 by eye.",
+  "facts": [
+   {
+    "id": "F5",
+    "text": "The back (north) of the house is one flat wall, 2 stories: a walkout basement. Expect one straight north eave line.",
+    "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F6",
+    "text": "A large uncovered deck is on the back (county record: 320 sq ft). It is not roof: footprint or DSM cells on it come out of the roof area.",
+    "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F7",
+    "text": "Two sliders, nearly centred (upper floor and basement). Not used for the roof; they confirm the walkout and the north wall position.",
+    "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F8",
+    "text": "East side: the house wall runs straight with no jogs or bump-outs from the deck part to the garage.",
+    "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F9",
+    "text": "East side, at ground level: concrete steps go around and behind the garage to the basement level, and a door is at the back of the garage near the house and garage corner. Not roof.",
+    "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F10",
+    "text": "The A/C condenser is on the east side. Not roof. Job-site note: cover or protect it at tear-off and keep debris off it.",
+    "source": "owner, 2026-12-09"
+   },
+   {
+    "id": "F11",
+    "text": "No solar panels on the roof yet. The 2026-08 electrical permit is not panels on the roof.",
+    "source": "owner, 2026-12-09"
+   }
+  ],
+  "backWallFlat": true,
+  "backStories": 2,
+  "deckOnBack": true,
+  "eastWallStraight": true,
+  "solarPanelsOnRoof": false,
+  "jobSiteNotes": [
+   "A/C condenser on the east side: cover or protect it at tear-off, no debris there.",
+   "Concrete steps and a door at the back of the garage (east side, ground level): keep clear."
+  ],
+  "chimneyHeightAboveRoof": {
+   "valueM": 1.4,
+   "plusMinusM": 0.5,
+   "source": "shadow method on the City of Missoula aerials (alt-sources lane: 1.27 +- 0.35 m on the 2023 aerial, 1.4 +- 0.5 m from the coordinator's reading)"
+  },
   "note": "owner facts override lidar and photo readings; they are inputs, not measurements"
  },
  "penetrations": [
@@ -1390,13 +1650,13 @@
   {
    "item": "Garage gable faces the street (owner)",
    "photo": "front-facing gable on the right, ridge across the main ridge",
-   "desk": "wing ridge runs 14 degrees true, 89 degrees across the main ridge and 14 degrees from the street-facing line",
+   "desk": "wing ridge runs 12 degrees true, 88 degrees across the main ridge and 12 degrees from the street-facing line",
    "result": "matches"
   },
   {
    "item": "Garage ridge slightly lower than the house ridge (owner)",
    "photo": "slightly lower",
-   "desk": "main ridge 15.1 ft above ground, wing ridge 14.4 ft, 0.7 ft lower",
+   "desk": "main ridge 15.0 ft above ground, wing ridge 14.2 ft, 0.7 ft lower",
    "result": "matches"
   },
   {
@@ -1408,7 +1668,7 @@
   {
    "item": "Pitch looks low, 3/12 to 4/12",
    "photo": "about 3/12 to 4/12",
-   "desk": "fitted 3.5 to 3.8 in 12 (see each face's range)",
+   "desk": "fitted 3.5 to 4.0 in 12 (see each face's range)",
    "result": "matches"
   },
   {
@@ -1426,8 +1686,38 @@
   {
    "item": "Trees behind the right end and at the front left",
    "photo": "large conifer behind, deciduous behind, branch at front left",
-   "desk": "canopy over the roof raises: outline-filled-under-trees",
+   "desk": "canopy over the roof raises: no tree flag",
+   "result": "cannot check"
+  },
+  {
+   "item": "Back (north) is one flat wall, 2 stories, walkout (owner, F5)",
+   "photo": "one straight north eave, about 2 stories at the back and 1 at the front",
+   "desk": "1 north-facing roof face(s), 1 north eave line(s); eave above grade 16.4 ft north, 9.8 ft south",
    "result": "matches"
+  },
+  {
+   "item": "Uncovered deck on the back is not roof (owner, F6)",
+   "photo": "deck of about 320 sq ft (county record) north of the house",
+   "desk": "state footprint cells outside the outline in use: 41; of those low (under the eave less 0.5 m): 19, tree height: 5. Outline in use: trace",
+   "result": "matches"
+  },
+  {
+   "item": "East wall runs straight with no jogs, deck to garage (owner, F8)",
+   "photo": "one straight east wall",
+   "desk": "the roof outline steps 4.5 m (15 ft) where the garage meets the house block on the east side",
+   "result": "differs"
+  },
+  {
+   "item": "Steps and a door behind the garage, A/C condenser on the east side (owner, F9, F10)",
+   "photo": "not roof; protect the condenser at tear-off",
+   "desk": "job-site notes only; no roof number changes",
+   "result": "cannot check"
+  },
+  {
+   "item": "No solar panels on the roof yet (owner, F11)",
+   "photo": "none",
+   "desk": "the 3-ft raster cannot see panels; the 2026-08 electrical permit is not panels on the roof (owner)",
+   "result": "cannot check"
   },
   {
    "item": "Reroofed 2022",

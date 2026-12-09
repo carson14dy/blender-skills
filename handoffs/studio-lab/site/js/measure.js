@@ -521,20 +521,25 @@ export function createMeasureUI(ctx) {
   }
 
   // ----- what each List line is worth: label, range, and what to do
+  const LINE_PM_FRAC = { eave: 0.25, rake: 0.25, ridge: 0.4, hip: 0.4, valley: 0.6, ridgehip: 0.15 };
   function pctFor(qid) {
     const m = S.measure;
     if (m.tier === TIER_FIELD && m.result) {
       const u = m.result.uncertainty;
       if (qid === 'slopedArea') return u.areaPct;
       const type = qid.replace('line-', '');
-      const n = Math.max(1, m.result.edges.filter((e) => e.type === type).length);
-      const tot = m.result.edges.filter((e) => e.type === type).reduce((a, e) => a + e.lengthM, 0);
-      return tot > 0 ? (100 * Math.sqrt(n) * 0.14) / tot : null;
+      const types = type === 'ridgehip' ? ['ridge', 'hip'] : [type];
+      const es = m.result.edges.filter((e) => types.includes(e.type));
+      const n = Math.max(1, es.length);
+      const tot = es.reduce((a, e) => a + e.lengthM, 0);
+      // end points alone are not the error of a line: the accuracy study found a desk fit moves ridge and valley by tens of percent with the raster grid
+      // and trades ridge for hip, so the share of the total is a floor (same as mt_export.LINE_PM_FRAC)
+      return tot > 0 ? Math.max((100 * Math.sqrt(n) * 0.14) / tot, 100 * (LINE_PM_FRAC[type] ?? 0.25)) : null;
     }
     const q = m.doc.quantities?.find((x) => x.id === qid);
     return q && q.value ? (100 * q.plusMinus) / q.value : null;
   }
-  const SLOT_Q = { covering: ['slopedArea'], underlayment: ['slopedArea'], iceWater: ['slopedArea'], ridgeCap: ['line-ridge', 'line-hip'], starter: ['line-eave', 'line-rake'], dripEdge: ['line-eave', 'line-rake'], valley: ['line-valley'], ridgeVent: ['line-ridge'] };
+  const SLOT_Q = { covering: ['slopedArea'], underlayment: ['slopedArea'], iceWater: ['slopedArea'], ridgeCap: ['line-ridgehip'], starter: ['line-eave', 'line-rake'], dripEdge: ['line-eave', 'line-rake'], valley: ['line-valley'], ridgeVent: ['line-ridge'] };
 
   function lineLabel(slot) {
     if (!active()) return null;
@@ -550,7 +555,8 @@ export function createMeasureUI(ctx) {
     const m = S.measure;
     if (m.tier === TIER_FIELD && m.result) return m.result.rules;
     const ids = (m.doc.takeoffRules || []).map((r) => r.id);
-    return { lowSlopeUnderlayment: ids.includes('low-slope-underlayment'), lowSlopePlanes: (m.doc.takeoffRules || []).find((r) => r.id === 'low-slope-underlayment')?.planes || [],
+    return { lowSlopeUnknown: (m.doc.takeoffRules || []).find((r) => r.id === 'low-slope-underlayment-unknown')?.planes || [],
+      lowSlopeUnderlayment: ids.includes('low-slope-underlayment'), lowSlopePlanes: (m.doc.takeoffRules || []).find((r) => r.id === 'low-slope-underlayment')?.planes || [],
       steepChargeUnknown: (m.doc.takeoffRules || []).find((r) => r.id === 'steep-charge-unknown')?.planes || [], steepCharge: (m.doc.takeoffRules || []).find((r) => r.id === 'steep-charge')?.planes || [] };
   }
   const LOW_TEXT = (m) => (m.doc.takeoffRules || []).find((r) => r.id === 'low-slope-underlayment')?.text
@@ -559,6 +565,8 @@ export function createMeasureUI(ctx) {
   function lineWarnings(slot) {
     if (!active()) return [];
     const m = S.measure, r = currentRules(), out = [];
+    if (slot === 'underlayment' && r.lowSlopeUnknown?.length && m.tier !== TIER_FIELD) out.push((m.doc.takeoffRules || []).find((x) => x.id === 'low-slope-underlayment-unknown')?.text
+      || 'The pitch range includes 4 in 12: one layer of underlayment at 4 in 12 or more, two layers under it. Unknown until gauged.');
     if (slot === 'underlayment' && r.lowSlopeUnderlayment) out.push(m.tier === TIER_FIELD ? `${LOW_TEXT(m)} The list below counts two layers.` : `${LOW_TEXT(m)} Counted as one layer here until a gauge confirms the pitch.`);
     if ((slot === 'covering' || slot === 'ridgeCap') && r.steepChargeUnknown.length) out.push(`Steep-charge tier: unknown. The pitch range of face ${r.steepChargeUnknown.map((i) => i + 1).join(', ')} includes 7 in 12; gauge it.`);
     if (slot === 'covering' && m.tier === TIER_FIELD && m.result?.conflicts.length) out.push(`CONFLICT: ${m.result.conflicts.map((c) => c.text).join(' ')}`);

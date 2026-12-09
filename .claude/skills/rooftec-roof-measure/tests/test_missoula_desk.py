@@ -281,8 +281,12 @@ class Office(unittest.TestCase):
 
     def test_area_range_matches_the_label(self):
         ar = self.s["areaRange"]
-        self.assertGreaterEqual(ar["plusMinusPct"], 4.0)
-        self.assertLessEqual(ar["plusMinusPct"], 12.0)
+        self.assertGreaterEqual(ar["highPct"], 4.0)
+        self.assertLessEqual(ar["highPct"], 12.0)
+        # the state footprint takes in the fence strip, the deck and tree tops on the north: the low side is wider than the high side
+        self.assertGreater(ar["lowPct"], ar["highPct"])
+        self.assertGreater(ar["nonRoofPct"], 0)
+        self.assertIn("outline-includes-non-roof", {f["code"] for f in self.doc["flags"]})
 
     def test_outputs_exist_and_are_small(self):
         for k in ("roof", "glb", "report", "aerial", "overlay"):
@@ -363,8 +367,13 @@ class LinePlusMinus(unittest.TestCase):
         self.assertTrue(lines)
         for qid, q in lines.items():
             t = qid[5:]
-            self.assertGreaterEqual(q["plusMinus"] + 0.01, mt_export.LINE_PM_FRAC[t] * q["value"], qid)
+            frac = mt_export.LINE_PM_RIDGEHIP if t == "ridgehip" else mt_export.LINE_PM_FRAC[t]
+            self.assertGreaterEqual(q["plusMinus"] + 0.01, frac * q["value"], qid)
             self.assertEqual(q["valueLabel"], "Draft" if t in mt_export.LINE_DRAFT else "Inferred", qid)
+        self.assertIn("line-ridgehip", lines)       # ridge and hip trade places in a desk fit: their sum is printed as one number
+        for t in ("eave", "rake", "valley"):
+            if "line-" + t in lines:
+                self.assertGreaterEqual(lines["line-" + t]["plusMinus"], 0.25 * lines["line-" + t]["value"] - 0.01, t)
 
     def _copy(self):
         d = tempfile.mkdtemp()
@@ -372,6 +381,109 @@ class LinePlusMinus(unittest.TestCase):
         out = os.path.join(d, "o")
         shutil.copytree(FIX, out)
         return out
+
+
+class OfficeTrace(unittest.TestCase):
+    """The office on the outline fused from the two aerial traces (2023 5 cm, 2026), as shipped in references/office-example."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.out = os.path.join(cls.tmp, "out")
+        shutil.copytree(FIX, cls.out)
+        ex = os.path.join(os.path.dirname(HERE), "references", "office-example")
+        with open(os.path.join(ex, "owner-facts.json"), encoding="utf-8") as f:
+            cls.owner = json.load(f)
+        with open(os.path.join(ex, "trace-fused.json"), encoding="utf-8") as f:
+            cls.trace = json.load(f)
+        cls.doc, cls.paths = mt_pipeline.run(cityapi.Http(offline=True), cls.out, address="2238 42nd St, Missoula, MT", owner=cls.owner, trace=cls.trace)
+        cls.s = cls.doc["summary"]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_area_follows_the_traced_outline(self):
+        # the two traces give 2,533 and 2,511 sq ft of plan; the state footprint (2,776 squared) took in the deck and a fence strip
+        self.assertAlmostEqual(self.s["planAreaFt2"], 2544, delta=40)
+        self.assertGreater(self.s["squares"], 26.0)
+        self.assertLess(self.s["squares"], 27.4)
+        self.assertEqual(self.doc["outline"]["source"], "trace")
+        self.assertEqual(self.s["areaRange"]["nonRoofPct"], 0.0)       # nothing far below the eave inside a traced outline
+
+    def test_valleys_no_wall_and_one_north_face(self):
+        rows = {r["item"].split(" (owner")[0]: r for r in self.doc["photoCheck"]}
+        self.assertEqual(rows["Garage ties in with valleys, no wall"]["result"], "matches")
+        north = rows["Back (north) is one flat wall, 2 stories, walkout"]
+        self.assertEqual(north["result"], "matches", north["desk"])
+
+    def test_east_wall_jog_is_reported_not_forced(self):
+        east = [r for r in self.doc["photoCheck"] if r["item"].startswith("East wall runs straight")]
+        self.assertEqual(len(east), 1)
+        self.assertEqual(east[0]["result"], "differs")          # the garage's east eave is 4.5 m past the house block's east edge in both traces
+        self.assertIn("4.5 m", east[0]["desk"])
+
+    def test_deck_cells_are_not_roof(self):
+        deck = [r for r in self.doc["photoCheck"] if r["item"].startswith("Uncovered deck")]
+        self.assertEqual(deck[0]["result"], "matches")
+
+    def test_low_slope_is_unknown_until_gauged_when_the_range_includes_4(self):
+        ids = {r["id"] for r in self.doc["takeoffRules"]}
+        self.assertIn("low-slope-underlayment-unknown", ids)
+        r = next(r for r in self.doc["takeoffRules"] if r["id"] == "low-slope-underlayment-unknown")
+        self.assertEqual([o["layers"] for o in r["options"]], [1, 2])      # both options are shown
+        self.assertTrue(self.s["lowSlopeUnderlaymentUnknown"])
+
+    def test_lidar_dimensions_table(self):
+        dm = self.doc["lidarDimensions"]
+        rows = {r["id"]: r for r in dm["rows"]}
+        for k in ("house-length-fit", "house-depth-fit", "garage-length-fit", "eave-height-north", "eave-height-south", "ground-drop-front-to-back",
+                  "garage-ridge-drop", "chimney-height-above-roof"):
+            self.assertIn(k, rows)
+            self.assertGreater(rows[k]["plusMinusM"], 0)
+            self.assertIn(rows[k]["valueLabel"], ("Draft", "Inferred"))
+        # north (walkout) side about two stories, south about one
+        self.assertGreater(rows["eave-height-north"]["valueM"] - rows["eave-height-south"]["valueM"], 1.5)
+        self.assertAlmostEqual(rows["garage-ridge-drop"]["valueM"], 0.21, delta=0.2)           # the owner says about 0.7 ft
+        self.assertEqual(dm["missing"], [])
+        with open(self.paths["report"], encoding="utf-8") as f:
+            self.assertIn("not from tapes", f.read())
+
+    def test_tapes_are_an_optional_check_on_full_runs(self):
+        fc = self.doc["fieldConfirm"]
+        self.assertEqual(fc["tapesAre"], "check")
+        for t in fc["tapes"]:
+            self.assertIn("full run", t["kind"])
+
+
+class RegularizeAngledWalls(unittest.TestCase):
+    def _angles(self, R):
+        c = np.array(R.exterior.coords)
+        return [round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) % 90.0, 1) for a, b in zip(c[:-1], c[1:]) if np.hypot(*(b - a)) > 1.5]
+
+    def test_a_ten_degree_bay_keeps_its_angle_and_a_three_degree_skew_is_squared(self):
+        t10, t3 = math.tan(math.radians(10)), math.tan(math.radians(3))
+        # 14 x 8 m block, a bay on the south side whose two faces run 10 degrees off the axes (snap band 8 degrees), a west wall 3 degrees off plumb
+        F = Polygon([(0, 0), (4, 0), (6, -2 * t10), (8, 0), (14, 0), (14, 8), (0, 8), (-8 * t3, 4)])
+        R, info = mt_desk.regularize_outline(F, 0.0)
+        ang = self._angles(R)
+        self.assertEqual(sum(1 for a in ang if abs(a - 10.0) < 1.0 or abs(a - 80.0) < 1.0), 2, (ang, info))      # both bay faces stay at ten degrees
+        self.assertLess(abs(R.area - F.area) / F.area, 0.08)
+        # an outline that the squaring would change by more than 8% is refused, not applied
+        F2 = Polygon([(0, 0), (14, 0), (14, 8), (0, 8)])
+        R2, info2 = mt_desk.regularize_outline(F2, 0.0)
+        self.assertAlmostEqual(R2.area, F2.area, delta=0.5)
+
+
+class SharedFits(unittest.TestCase):
+    def test_two_planes_do_not_count_the_same_cells_twice(self):
+        class M:
+            planes = [{"azimuthGridDeg": 10.0, "pitchDeg": 17.0}, {"azimuthGridDeg": 12.0, "pitchDeg": 17.2}, {"azimuthGridDeg": 190.0, "pitchDeg": 17.0}]
+        res = {"stats": [{"azimuthDeg": 11.0, "pitchDeg": 17.1, "cells": 80, "rmsM": 0.04, "pitchSeDeg": 0.2},
+                         {"azimuthDeg": 191.0, "pitchDeg": 17.0, "cells": 60, "rmsM": 0.04, "pitchSeDeg": 0.2}]}
+        fits = mt_pipeline._fits_for(M, res)
+        self.assertEqual([f["cells"] for f in fits], [40, 40, 60])
+        self.assertEqual(fits[0].get("shared"), 2)
 
 
 if __name__ == "__main__":
