@@ -26,6 +26,10 @@
 | Eave | 146 | 5 |
 | Rake | 111 | 8 |
 
+Valley cross-check, roof-history lane, lidar planes: 25.2 ft, one valley from the garage west eave (1.33, -4.11) up to the main ridge line (8.29, -0.86). It runs the valley on to the main ridge; this estimate stops where the garage ridge meets the house's south slope, about 0.65 m short of the ridge line, because the garage ridge is 0.7 ft lower than the house ridge (given fact), so the two valleys add to less.
+
+Valley cross-check, lines lane (wings fit on the state footprint), fc0ac3c: 29.2 ft, 26.1 ft west plus 2.2 ft east, +-4.6 ft: it uses the state footprint outline and a different pitch tie.
+
 ## Planes
 
 | # | Pitch | Nearest step | Faces (compass) | Sloped sq ft | Fit (cells, std error, rating) |

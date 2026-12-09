@@ -350,6 +350,9 @@ def takeoff_markdown(doc):
     for t, v in s["edgeTotals"].items():
         if v["count"]:
             L.append("| %s | %.0f | %d |" % (EDGE_LABEL[t], v["lengthFt"], v["count"]))
+    for vc in (doc.get("givenFacts") or {}).get("valleyCrossChecks") or []:
+        L.append("")
+        L.append("Valley cross-check, %s: %.1f ft, %s" % (vc["source"], vc["lengthFt"], vc["text"]))
     L.append("")
     L.append("## Planes")
     L.append("")

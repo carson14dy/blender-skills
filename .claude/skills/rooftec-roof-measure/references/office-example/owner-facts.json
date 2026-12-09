@@ -217,5 +217,17 @@
     "fractionSd": 0.05,
     "sdAcrossM": 0.46,
     "source": "roof-history lane, City 2026 lit/unlit boundary"
-  }
+  },
+  "valleyCrossChecks": [
+    {
+      "source": "roof-history lane, lidar planes",
+      "lengthFt": 25.2,
+      "text": "one valley from the garage west eave (1.33, -4.11) up to the main ridge line (8.29, -0.86). It runs the valley on to the main ridge; this estimate stops where the garage ridge meets the house's south slope, about 0.65 m short of the ridge line, because the garage ridge is 0.7 ft lower than the house ridge (given fact), so the two valleys add to less."
+    },
+    {
+      "source": "lines lane (wings fit on the state footprint), fc0ac3c",
+      "lengthFt": 29.2,
+      "text": "26.1 ft west plus 2.2 ft east, +-4.6 ft: it uses the state footprint outline and a different pitch tie."
+    }
+  ]
 }
