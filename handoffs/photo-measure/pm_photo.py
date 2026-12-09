@@ -98,8 +98,17 @@ def cmd_solve(a):
     out = {"picks": a.picks, "runs": []}
     for assume in ([[]] if not a.assume else [x.split("+") if x != "none" else [] for x in a.assume]):
         for scale in a.prior_scale:
-            P = B.Problem(doc, spec, photos=tuple(a.photos.split(",")), prior_scale=scale, assume=assume,
-                          camera_prior={"pitch_deg": (0.0, a.camera_pitch_sigma)} if a.camera_pitch_sigma is not None else None)
+            cprior = {}
+            if a.camera_pitch_sigma is not None:
+                cprior["pitch_deg"] = (0.0, a.camera_pitch_sigma)
+            if a.camera_roll_sigma is not None:
+                cprior["roll_deg"] = (0.0, a.camera_roll_sigma)
+            opts = {}
+            if a.coordinator:       # the coordinator's brief: level cameras, one focal prior, shared street level, door-top line
+                cprior.update(pitch_deg=(0.0, 1.0), roll_deg=(0.0, 1.0), camera_height_m=(2.5, 0.5))
+                opts = dict(shared_focal=(60.0, 90.0), shared_street=True, doors=True)
+            opts.update({k: v for k, v in (("shared_focal", tuple(a.shared_focal) if a.shared_focal else None), ("shared_street", a.shared_street or None), ("doors", a.doors or None)) if v})
+            P = B.Problem(doc, spec, photos=tuple(a.photos.split(",")), prior_scale=scale, assume=assume, camera_prior=cprior or None, **opts)
             r = P.run(n=a.n, seed=a.seed)
             r["prior_scale"] = scale
             out["runs"].append(r)
@@ -246,6 +255,11 @@ def main():
     s = sp.add_parser("solve"); s.add_argument("picks"); s.add_argument("--photos", default="B,C"); s.add_argument("--n", type=int, default=40); s.add_argument("--seed", type=int, default=0)
     s.add_argument("--prior-scale", type=float, nargs="+", default=[3.0], help="multiply the desk sigmas of the model parameters (1 = trust the desk, 3 = let the photos move it)")
     s.add_argument("--camera-pitch-sigma", type=float, help="sigma (deg) of the camera pitch prior, default 5; 1 = 'verticals are vertical', 20 = free")
+    s.add_argument("--camera-roll-sigma", type=float, help="sigma (deg) of the camera roll prior, default 1.5")
+    s.add_argument("--shared-focal", type=float, nargs=2, metavar=("HFOV_LO", "HFOV_HI"), help="one focal length for all photos, uniform in this horizontal field of view (deg)")
+    s.add_argument("--shared-street", action="store_true", help="camera z = one shared street level + height above the street (2.5 +- 0.5 m)")
+    s.add_argument("--doors", action="store_true", help="use the level_lines of the picks file (door tops: one level 3-D line on the gable wall face)")
+    s.add_argument("--coordinator", action="store_true", help="level cameras (pitch, roll 0 +- 1 deg), shared focal 60-90 deg, shared street level, door-top line")
     s.add_argument("--assume", nargs="*", help="extra assumptions per run: none, level-eaves, symmetric-gable, level-eaves+symmetric-gable"); s.add_argument("--out"); s.set_defaults(fn=cmd_solve)
     s = sp.add_parser("measure-all"); s.add_argument("--n", type=int, default=2000); s.add_argument("--seed", type=int, default=0); s.set_defaults(fn=cmd_measure_all)
     s = sp.add_parser("measure"); s.add_argument("picks"); s.add_argument("--n", type=int, default=2000); s.add_argument("--seed", type=int, default=0); s.add_argument("--out"); s.set_defaults(fn=cmd_measure)

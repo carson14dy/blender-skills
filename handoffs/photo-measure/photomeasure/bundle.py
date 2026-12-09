@@ -62,7 +62,8 @@ class Model:
         self.prior = {"zg": (pts["ridge1.b"][2], 0.30), "fa": (float((self.apex_plan0 - self.L) @ self.ux / self.W), 0.06),
                       "zl": (pts["rake11.b"][2], 0.30), "zr": (pts["rake14.a"][2], 0.30),
                       "zm": ((pts["ridge0.a"][2] + pts["ridge0.b"][2]) / 2, 0.30), "ze": ((self.e5a[2] + self.e5b[2]) / 2, 0.30)}
-        self.fixed_prior = {"drop": (0.22, 0.08), "ro": (0.30, 0.15)}
+        self.fixed_prior = {"drop": (0.22, 0.08), "ro": (0.30, 0.15), "rk": (0.30, 0.15)}
+        self.nin = np.array([-self.ux[1], self.ux[0]])      # horizontal unit vector from the gable face into the building
 
     def point(self, name, p, flag_drop=False):
         drop = p["drop"] if flag_drop else 0.0
@@ -90,7 +91,13 @@ class Model:
         raise KeyError(edge)
 
     def wall_corner(self, side, p, z=1.5):
-        xy = self.L + p["ro"] * self.ux if side == "left" else self.Rr - p["ro"] * self.ux
+        """Outer corner of the gable wall: the eave overhang `ro` in from the outline's end, the rake overhang `rk` back from its face."""
+        xy = (self.L + p["ro"] * self.ux if side == "left" else self.Rr - p["ro"] * self.ux) + p["rk"] * self.nin
+        return np.array([xy[0], xy[1], z])
+
+    def door_point(self, x, z, p):
+        """A point on the gable wall face, `x` m along the wall from the left outline corner, at height z."""
+        xy = self.L + x * self.ux + p["rk"] * self.nin
         return np.array([xy[0], xy[1], z])
 
     def pitches(self, p, W=None):
@@ -101,7 +108,7 @@ class Model:
 
 
 class Problem:
-    def __init__(self, doc, spec, photos=("B", "C"), prior_scale=3.0, camera_prior=None, assume=()):
+    def __init__(self, doc, spec, photos=("B", "C"), prior_scale=3.0, camera_prior=None, assume=(), shared_focal=None, shared_street=False, doors=False):
         self.model = Model(doc)
         self.spec = spec
         self.photos = list(photos)
@@ -110,6 +117,8 @@ class Problem:
         cp.update(camera_prior or {})
         self.cam_prior = {"z": tuple(cp.get("camera_height_m", (2.5, 0.8))), "theta": tuple(cp.get("pitch_deg", (0.0, 5.0))),
                           "rho": tuple(cp.get("roll_deg", (0.0, 1.5)))}
+        self.shared_focal = shared_focal            # (hfov_lo, hfov_hi): one focal length for all photos, uniform in the field of view
+        self.shared_street = shared_street          # camera z = street level (one shared unknown) + height above the street
         lo, hi = cp.get("hfov_deg_range", (45, 100))
         self.lnf_prior = (0.5 * (math.log(1 / math.tan(lo * DEG / 2)) + math.log(1 / math.tan(hi * DEG / 2))) + math.log(603.0), 0.3)
         self.names, self.mu, self.sig, self.init = [], [], [], []
@@ -118,15 +127,32 @@ class Problem:
             self._add(k, m, s * prior_scale)
         for k, (m, s) in self.model.fixed_prior.items():
             self._add(k, m, s)
+        if shared_street:
+            self._add("zs", 0.0, 1.5)
         self.cam_idx = {}
         for ph in self.photos:
             base = len(self.names)
             self.cam_idx[ph] = base
-            for nm, m, s in (("x", 0.0, 25.0), ("y", -28.0, 12.0), ("z", self.cam_prior["z"][0], self.cam_prior["z"][1]), ("psi", 0.0, None),
+            for nm, m, s in (("x", 0.0, 25.0), ("y", -28.0, 12.0), ("z", self.cam_prior["z"][0], None if shared_street else self.cam_prior["z"][1]), ("psi", 0.0, None),
                              ("theta", self.cam_prior["theta"][0] * DEG, self.cam_prior["theta"][1] * DEG),
-                             ("rho", self.cam_prior["rho"][0] * DEG, self.cam_prior["rho"][1] * DEG), ("lnf", self.lnf_prior[0], self.lnf_prior[1])):
+                             ("rho", self.cam_prior["rho"][0] * DEG, self.cam_prior["rho"][1] * DEG), ("lnf", self.lnf_prior[0], None if shared_focal else self.lnf_prior[1])):
                 self._add("%s.%s" % (ph, nm), m, s)
         self.obs = [o for o in spec["observations"] if o["photo"] in self.photos]
+        self.zd_idx = None
+        if doors:
+            k = 0
+            for ll in spec.get("level_lines", []):
+                if ll["photo"] not in self.photos:
+                    continue
+                if self.zd_idx is None:
+                    self._add("zd", 2.4, 1.0)
+                    self.zd_idx = self.idx["zd"]
+                for seg in ll["segments"]:
+                    for end in seg:
+                        self._add("xd%d" % k, 1.5 + 1.5 * k, None)
+                        self.obs.append({"photo": ll["photo"], "name": "%s end %d" % (ll["name"], k), "px": end, "door_end": k, "px_sigma": ll.get("px_sigma", 3.0)})
+                        k += 1
+            self.n_doors = k
         self.lines = [o for o in spec.get("line_observations", []) if o["photo"] in self.photos]
         self.s_idx = {}
         for i, o in enumerate(self.obs):
@@ -147,13 +173,15 @@ class Problem:
 
     # ----------------------------------------------------------------------------------------
     def params(self, v):
-        return {n: v[self.idx[n]] for n in ("zg", "fa", "zl", "zr", "zm", "ze", "drop", "ro")}
+        return {n: v[self.idx[n]] for n in ("zg", "fa", "zl", "zr", "zm", "ze", "drop", "ro", "rk")}
 
     def cam(self, v, ph):
         b = self.cam_idx[ph]
         return v[b:b + 7]
 
     def _obs_xyz(self, i, o, p, v):
+        if "door_end" in o:
+            return self.model.door_point(v[self.idx["xd%d" % o["door_end"]]], v[self.zd_idx], p)
         if "on_edge" in o:
             s = v[self.s_idx[i]]
             return self.model.on_edge(o["on_edge"], s, p, o.get("fascia_drop", False))
@@ -196,6 +224,19 @@ class Problem:
         for k in ("garage_left", "garage_right", "main"):
             # a roof that is a roof: shingles want 2/12 or more, nothing here is steeper than 9/12 (soft walls, 0.3/12 wide)
             r.append(max(0.0, 2.0 - pt[k]) / 0.3 + max(0.0, pt[k] - 9.0) / 0.3)
+        if self.shared_focal:
+            lo, hi = (math.log(603 / math.tan(h * DEG / 2)) for h in self.shared_focal[::-1])
+            fs = [v[self.cam_idx[ph] + 6] for ph in self.photos]
+            for x in fs:
+                r.append(max(0.0, lo - x) / 0.02 + max(0.0, x - hi) / 0.02)
+            r += [(x - fs[0]) / 0.01 for x in fs[1:]]
+        if self.shared_street:
+            zs = v[self.idx["zs"]]
+            for ph in self.photos:
+                r.append((v[self.cam_idx[ph] + 2] - zs - self.cam_prior["z"][0]) / self.cam_prior["z"][1])
+        if "equal-doors" in self.assume and self.zd_idx is not None and getattr(self, "n_doors", 0) >= 4:
+            x = [v[self.idx["xd%d" % k]] for k in range(4)]
+            r.append(((x[1] - x[0]) - (x[3] - x[2])) / 0.15)
         if "level-eaves" in self.assume:
             r.append((v[self.idx["zl"]] - v[self.idx["zr"]]) / 0.1)
         if "symmetric-gable" in self.assume:

@@ -90,3 +90,37 @@ class TestBundle(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCoordinatorMode(unittest.TestCase):
+    def test_level_cameras_shared_focal_street_and_door_line(self):
+        """Truth: level cameras, one focal length, a street 0.8 m above the building ground, door tops on the gable face."""
+        truth = {"zg": 4.9, "fa": 0.45, "zl": 2.9, "zr": 2.9, "zm": 4.6, "ze": 3.15}
+        f = math.log(900)
+        cams = {"B": np.array([6.0, -34.0, 0.8 + 2.5, math.radians(-8), 0.0, 0.0, f]), "C": np.array([-12.0, -30.0, 0.8 + 2.5, math.radians(15), 0.0, 0.0, f])}
+        spec, p = truth_spec(SPEC, truth, cams, noise=1.0)
+        P0 = B.Problem(D.load(), spec, photos=("B", "C"))
+        rng = np.random.default_rng(3)
+        xs, zd = [1.0, 3.2, 4.4, 8.0], 2.35
+        for ll in spec["level_lines"]:
+            k = 0
+            for seg in ll["segments"]:
+                for e in range(2):
+                    u, v, _ = B.project(cams["B"], P0.model.door_point(xs[k], zd, {**p}), 1206, 2622)
+                    seg[e] = [u + rng.normal(0, 1), v + rng.normal(0, 1)]
+                    k += 1
+        P = B.Problem(D.load(), spec, photos=("B", "C"), prior_scale=3.0, camera_prior={"pitch_deg": (0, 1.0), "roll_deg": (0, 1.0), "camera_height_m": (2.5, 0.5)},
+                      shared_focal=(60.0, 90.0), shared_street=True, doors=True)
+        near = np.array(P.init, float)
+        for ph, c in cams.items():
+            near[P.cam_idx[ph]:P.cam_idx[ph] + 7] = c
+        near[P.idx["zs"]] = 0.8
+        P.starts = lambda: [np.array(P.init, float), near]
+        out = P.run(n=12, seed=4)
+        self.assertEqual(P.n_doors, 4)
+        d, t = out["derived"], P.model.pitches(p)
+        self.assertLess(abs(d["apex_fraction"]["value"] - 0.45), max(3 * d["apex_fraction"]["sigma"], 0.06))
+        self.assertLess(abs(d["garage"]["value"] - t["garage"]), max(3 * d["garage"]["sigma"], 0.7))
+        self.assertAlmostEqual(out["cameras"]["B"]["f_px"], out["cameras"]["C"]["f_px"], delta=0.05 * out["cameras"]["B"]["f_px"])   # one shared focal length
+        self.assertLess(out["cameras"]["B"]["hfov_deg"], 91)
+        self.assertLess(abs(out["cameras"]["B"]["pitch_deg"]), 3.5)
