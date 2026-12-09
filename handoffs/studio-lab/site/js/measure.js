@@ -133,6 +133,9 @@ export function recompute(doc, gauges = {}, tapes = []) {
       azimuthDeg: d1.get(pid) === null ? null : (deg(Math.atan2(d1.get(pid)[0], d1.get(pid)[1])) + 360) % 360,
       planAreaM2: planArea, areaM2: planArea / Math.cos(rad(pitch.get(pid))),
       polygon: poly.map(([x, y], i) => [x, y, z[i]]), gauged: gv(pid) !== null,
+      // the face's own plane, z = a x + b y + c: eave anchor fixed, tilted to the working pitch. buildGlb makes every corner lie on it.
+      eq: d1.get(pid) === null ? [0, 0, zOld[k0]]
+        : [-t * d1.get(pid)[0], -t * d1.get(pid)[1], zOld[k0] + t * (poly[k0][0] * d1.get(pid)[0] + poly[k0][1] * d1.get(pid)[1])],
     });
     p.polygon.forEach((c, i) => { const k = keyOf(c); if (!zkey.has(k)) zkey.set(k, []); zkey.get(k).push(z[i]); });
   }
@@ -258,7 +261,51 @@ export function buildGlb(doc, result, extras = {}) {
       edgeUse.set(k, (edgeUse.get(k) || 0) + 1);
     }
   });
-  result.planes.forEach((np, pi) => {
+  // Planar faces. Each face keeps its own plane (eave line fixed, tilted to the working pitch). A corner shared by faces is the exact
+  // intersection of their planes: two faces slide the corner along the plan projection of their crossing line, three or more are solved
+  // together, and only where they do not meet in one point (or the move is over 0.75 m) is it a least-squares point, which is counted in
+  // the glb extras as approxCorners. Without this the shared corners were averaged and the faces came out up to 13 mm off plane.
+  const cornerPlanes = new Map();
+  doc.planes.forEach((p, pi) => p.polygon.forEach((c) => { const k = keyOf(c); if (!cornerPlanes.has(k)) cornerPlanes.set(k, new Set()); cornerPlanes.get(k).add(pi); }));
+  const zAt = (eq, x, y) => eq[0] * x + eq[1] * y + eq[2];
+  let approxCorners = 0;
+  const fixed = new Map();
+  const solveCorner = (k, x, y) => {
+    if (fixed.has(k)) return fixed.get(k);
+    const ids = [...cornerPlanes.get(k)];
+    const eqs = ids.map((i) => result.planes[i].eq);
+    let out;
+    if (ids.length === 1) out = [x, y, zAt(eqs[0], x, y)];
+    else {
+      let sol = null;
+      if (ids.length >= 3) {
+        // normal equations of  a x + b y - z = -c  over all faces
+        const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], r = [0, 0, 0];
+        for (const e of eqs) { const row = [e[0], e[1], -1]; for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) M[i][j] += row[i] * row[j]; r[i] += row[i] * -e[2]; } }
+        const det = M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+        if (Math.abs(det) > 1e-9) {
+          const cof = (i, j) => { const m = [0, 1, 2].filter((q) => q !== i), n = [0, 1, 2].filter((q) => q !== j); return ((i + j) % 2 ? -1 : 1) * (M[m[0]][n[0]] * M[m[1]][n[1]] - M[m[0]][n[1]] * M[m[1]][n[0]]); };
+          sol = [0, 1, 2].map((i) => (cof(0, i) * r[0] + cof(1, i) * r[1] + cof(2, i) * r[2]) / det);
+        }
+      }
+      if (!sol) {
+        const dx = eqs[0][0] - eqs[1][0], dy = eqs[0][1] - eqs[1][1], rhs = eqs[1][2] - eqs[0][2], n2 = dx * dx + dy * dy;
+        if (n2 > 1e-12) { const t = ((dx * x + dy * y) - rhs) / n2; const nx = x - dx * t, ny = y - dy * t; sol = [nx, ny, zAt(eqs[0], nx, ny)]; }
+      }
+      const resid = sol ? Math.max(...eqs.map((e) => Math.abs(zAt(e, sol[0], sol[1]) - sol[2]))) : Infinity;
+      if (!sol || Math.hypot(sol[0] - x, sol[1] - y) > 0.75) {
+        approxCorners++;
+        out = [x, y, eqs.reduce((a, e) => a + zAt(e, x, y), 0) / eqs.length];
+      } else {
+        if (resid > 1e-6) approxCorners++;
+        out = sol;
+      }
+    }
+    fixed.set(k, out);
+    return out;
+  };
+  const planar = result.planes.map((np, pi) => ({ ...np, polygon: doc.planes[pi].polygon.map((c, i) => solveCorner(keyOf(c), np.polygon[i][0], np.polygon[i][1])) }));
+  planar.forEach((np, pi) => {
     const op = doc.planes[pi];
     for (const [a, b, c] of triangulate(np.polygon.map((q) => [q[0], q[1]]))) {
       let t = [np.polygon[a], np.polygon[b], np.polygon[c]];
@@ -314,7 +361,7 @@ export function buildGlb(doc, result, extras = {}) {
   }
   const gltf = {
     asset: { version: '2.0', generator: 'rooftec studio measure.js', copyright: (doc.attribution || [])[0] || '' },
-    scene: 0, scenes: [{ name: 'House', nodes: nodes.map((_, i) => i), extras: { ...extras } }],
+    scene: 0, scenes: [{ name: 'House', nodes: nodes.map((_, i) => i), extras: { ...extras, approxCorners } }],
     nodes, meshes, accessors, bufferViews: views, buffers: [{ byteLength: offset }],
     materials: [
       { name: 'Roof', pbrMetallicRoughness: { baseColorFactor: [0.25, 0.25, 0.27, 1], metallicFactor: 0, roughnessFactor: 0.9 } },

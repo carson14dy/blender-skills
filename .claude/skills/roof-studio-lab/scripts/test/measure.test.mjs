@@ -105,6 +105,41 @@ test('the GLB has a Roof and a Walls mesh and the roof area equals the recompute
   assert.ok(rel(area, r.totals.areaM2) < 0.012, `glb ${area} vs ${r.totals.areaM2}`);
 });
 
+function roofTris(json, bin) {
+  const posAcc = json.accessors[json.meshes[0].primitives[0].attributes.POSITION];
+  const off = json.bufferViews[posAcc.bufferView].byteOffset / 4, tris = [];
+  for (let i = 0; i < posAcc.count; i += 3) tris.push([0, 1, 2].map((k) => [0, 1, 2].map((q) => bin[off + (i + k) * 3 + q])));
+  return tris;
+}
+
+test('planar faces: re-measuring the built GLB gives the typed pitch on every face, no split faces, and the formula area', () => {
+  for (const typed of [4, 5.5]) {
+    const g = Object.fromEntries(doc.planes.map((p) => [p.id, typed]));
+    const t = doc.fieldConfirm.tapes.map((x) => ({ edgeId: x.edgeId, lengthFt: x.modelLengthFt }));
+    const r = M.recompute(doc, g, t);
+    const { json, bin } = glbParts(M.buildGlb(doc, r, { tier: 'field-confirmed' }));
+    const groups = [];
+    let area = 0, plan = 0;
+    for (const [a, b, c] of roofTris(json, bin)) {
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const l = Math.hypot(...n); area += l / 2; plan += Math.abs(n[1]) / 2;     // y is up in the glb
+      n = n.map((x) => x / l);
+      if (n[1] < 0) n = n.map((x) => -x);
+      const grp = groups.find((q) => Math.hypot(q.n[0] - n[0], q.n[1] - n[1], q.n[2] - n[2]) < 1e-3);
+      if (grp) grp.count++; else groups.push({ n, count: 1 });
+    }
+    assert.equal(groups.length, doc.planes.length, `typed ${typed}: ${groups.length} distinct face normals for ${doc.planes.length} faces (a split or bent face shows as more)`);
+    for (const q of groups) {
+      const pitch = 12 * Math.tan(Math.acos(q.n[1]));
+      assert.ok(Math.abs(pitch - typed) < 0.01, `typed ${typed}: a face measures ${pitch.toFixed(3)}/12`);
+    }
+    assert.ok(Math.abs(area - plan / Math.cos(Math.atan(typed / 12))) / area < 0.001, 'area equals plan / cos(pitch) within 0.1%');
+    assert.ok(rel(area, r.totals.areaM2) < 0.001, `glb ${area} vs recompute ${r.totals.areaM2}`);
+    assert.equal(json.scenes[0].extras.approxCorners, 0, 'every corner is an exact plane intersection on the office');
+  }
+});
+
 test('plan diagram numbers the main faces and marks both tapes', () => {
   const d = { ...doc, aerial: { ...doc.aerial, file: 'aerial.jpg', dir: 'x/' } };
   const svg = M.planSvg(d);
