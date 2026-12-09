@@ -5,7 +5,7 @@ Everything here is ready and rehearsed (full-chain `DRY_RUN=1`, and a real CPU s
 Rules that do not bend are in Blender-Suite `CLAUDE.md` ("Rented GPUs and paid services"): 98 credits/h approved,
 `max_credits_per_hour: 98`, `auto_pause_minutes: 10`, poll every <= 50 s, stop the box first on DONE / FAIL / stall / over time.
 
-Chain id (neutral): `rj-d05df0`. Bundle: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-d05df0.zip` (sha256 `acd66379fa98e1900b49e8960ea5b02ae1dae60cb851f415b7eb169cc68bbfad`).
+Chain id (neutral): `rj-d05df0`. Bundle: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/rj-d05df0.zip` (sha256 `6910433c35ea3b812d7c88a40fa02da4733c60d6e3ec6ddd0d91fb175e9c94f7`).
 Runner: `https://raw.githubusercontent.com/carson14dy/blender-skills/claude/gpu-render/handoffs/gpu-render/bundles/render_chain.sh` (sha256 `e49ef58db3ed31f899540cc5b666061f0b92e7cd4d0c221587000a386ddd5c81`), a wrapper around Blender-Suite `scripts/gpu/gpu_job.sh`.
 
 ## What runs

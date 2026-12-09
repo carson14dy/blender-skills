@@ -290,7 +290,10 @@ def main(argv=None):
             dg = bpy.context.evaluated_depsgraph_get()
             draw_edges(cam, sc, edges, w, h, spec["colours"], False, dg).save(os.path.join(a.outdir, f"edges_{c['name']}.png"))
             draw_edges(cam, sc, edges, w, h, spec["colours"], True, dg).save(os.path.join(a.outdir, f"edges_visible_{c['name']}.png"))
-        json.dump({k: c[k] for k in c if k not in ("passes",)} | {"size": [w, h]}, open(os.path.join(a.outdir, f"cam_{c['name']}.json"), "w"), indent=1)
+        info = {k: c[k] for k in c if k not in ("passes",)} | {"size": [w, h]}
+        if "px_per_m" in info:
+            info["px_per_m"] = info["px_per_m"] * (w / c["width"])      # smoke runs with --scale: the pixel size changes
+        json.dump(info, open(os.path.join(a.outdir, f"cam_{c['name']}.json"), "w"), indent=1)
         rec["total_s"] = round(time.time() - t0, 2)
         log["cameras"][c["name"]] = rec
         print(f"check_passes: {c['name']} {w}x{h} {rec['total_s']}s ({rec['id_colours']['n_unique']} colours)", flush=True)
