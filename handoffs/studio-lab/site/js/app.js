@@ -23,6 +23,7 @@ import { createPvUI } from './pv-ui.js';
 import { pitchLabel, slugify, rgbToHex, clamp } from './util.js';
 import { LabelOverlay, drawCallouts, labelReserve, SCREEN_INSETS } from './labels.js';
 import { createStoreUI } from './supplier-ui.js';
+import { expandCatalog } from './supplier-products.js';
 import { createTap } from './tap.js';
 
 // The meshopt decoder compiles WebAssembly as soon as it is imported. A page whose security policy has no
@@ -54,9 +55,9 @@ const S = {
 };
 
 let supplierPromise = null;
-/** The Sioux Falls store catalog (lab project sioux-falls-studio), loaded once on first use. Null when missing. */
+/** The Missoula store catalog (public Home Depot prices, one record per store after expandCatalog), loaded once on first use. Null when missing. */
 function supplierCatalog() {
-  supplierPromise ??= fetch('catalog/suppliers/sioux-falls.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  supplierPromise ??= fetch('catalog/suppliers/missoula-products.json').then((r) => (r.ok ? r.json() : null)).then((raw) => expandCatalog(raw)).catch(() => null);
   return supplierPromise;
 }
 
@@ -1195,9 +1196,10 @@ function bindUI() {
   };
   supplierCatalog().then((c) => {
     if (!c) { $('pPrices').textContent = 'Store prices: the supplier catalog did not load.'; return; }
-    const priced = c.products.filter((p) => p.price?.shelf).length;
-    const stores = Object.values(c.stores).map((s) => `${s.name} (${s.captured})`).join(' and ');
-    $('pPrices').textContent = `Store prices: ${c.products.length} roof products, ${priced} with a price, from ${stores}. These are snapshots: check them before quoting.`;
+    const mis = c.products.filter((p) => p.store === c.storeOrder[0]);
+    const priced = mis.filter((p) => p.price?.shelf).length;
+    const stores = Object.values(c.stores).map((s) => `${s.name} (${s.captured})`).join(', ');
+    $('pPrices').textContent = `Store prices: ${mis.length} roof products at Home Depot Missoula, ${priced} with a public online price; Helena and Kalispell too. Retail shelf prices from ${stores}: check them before quoting.`;
   });
   $('pFacing').onchange = (e) => { S.sun.facing = Number(e.target.value); sunUI.render(); updateSun(); };
   $('btnGlb').onclick = exportGlb;

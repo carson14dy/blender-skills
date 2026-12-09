@@ -12,8 +12,8 @@ export const LINEAR_ALLOWANCE = 0.05;
 export const LAP_ALLOWANCE = 0.10;
 export const ceilQty = (x) => Math.ceil(x - 1e-9);
 
-export const STORE_IDS = ['menards-3064', 'homedepot-4301'];
-export const STORE_SHORT = { 'menards-3064': 'Menards', 'homedepot-4301': 'Home Depot' };
+export const STORE_IDS = ['homedepot-3102', 'homedepot-3106', 'homedepot-3105'];
+export const STORE_SHORT = { 'homedepot-3102': 'Home Depot Missoula', 'homedepot-3106': 'Home Depot Helena', 'homedepot-3105': 'Home Depot Kalispell' };
 /** Product slots: the layer ids that take a store product, plus `valley`. */
 export const SLOTS = ['covering', 'ridgeCap', 'starter', 'underlayment', 'iceWater', 'dripEdge', 'ridgeVent', 'valley'];
 /** Lines with no store product: the job holds a typed whole-line amount for each. */
@@ -23,7 +23,14 @@ export const LINE_LABELS = {
   iceWater: 'Ice & water', dripEdge: 'Drip edge', ridgeVent: 'Ridge vent', valley: 'Valley',
   nails: 'Fasteners', deckRepair: 'Deck repair',
 };
-export const HEADER = 'Internal estimate from store snapshots. Not a quote.';
+/** The list header for one store: "Retail shelf price, Home Depot Missoula #3102, as of Dec 8, 2026. Contractor pricing usually lower. Estimate only." */
+export function retailHeader(catalog, storeId) {
+  const st = catalog?.stores?.[storeId] || {};
+  const name = `${STORE_SHORT[storeId] || st.name || storeId}${st.number ? ` #${st.number}` : ''}`;
+  const date = fmtDate(st.captured) || 'an unknown date';
+  return `Retail shelf price, ${name}, as of ${date}. Contractor pricing usually lower. Estimate only.`;
+}
+export const HEADER = 'Retail shelf price. Contractor pricing usually lower. Estimate only.';
 export const NOT_INCLUDED = 'Not included: tax, delivery, labor, flashing, pipe boots, vents other than the ridge vent.';
 export const STATUS_TEXT = { priced: 'priced', startingAt: 'starting at', noPrice: 'no price', noQuantity: 'quantity unknown', notChosen: 'not chosen' };
 
@@ -36,8 +43,8 @@ export const VENT_MIN_M = VENT_INSET_M * 2 + 0.3;
 
 const MISSING = new Set(['noPrice', 'noQuantity', 'notChosen']);
 const UNKNOWN = {
-  noPrice: { why: 'no price: ask the store', setBy: 'the store (Browse Only item), or type a price' },
-  noPriceTyped: { why: 'no price: not in the store data', setBy: 'you: type the amount for this line' },
+  noPrice: { why: 'No online price, ask the store', setBy: 'the store (Browse Only item), or type a price' },
+  noPriceTyped: { why: 'No online price, ask the store', setBy: 'you: type the amount for this line' },
   noQuantity: { why: 'quantity unknown: the store does not state the coverage', setBy: 'you: type the coverage from the wrapper or spec sheet' },
   notChosen: { why: 'not chosen', setBy: 'you: pick a product' },
 };
@@ -176,7 +183,7 @@ function resolveProduct(id, byId, priceOverride) {
   const lp = live?.price || {};
   const product = {
     ...(live || {}), id, name: saved.name ?? live?.name ?? id,
-    price: { ...lp, shelf: saved.shelf ?? null, per: saved.per ?? lp.per, startingAt: !!saved.startingAt, rebate: saved.rebate ?? null, rebateThrough: saved.rebateThrough ?? lp.rebateThrough },
+    price: { ...lp, shelf: saved.shelf ?? null, per: saved.per ?? lp.per, startingAt: !!saved.startingAt, rebate: saved.rebate ?? null, rebateThrough: saved.rebateThrough ?? lp.rebateThrough, bulk: saved.bulk ?? null, fa: saved.fa ?? lp.fa },
     coverage: saved.coverage ?? null, pieceFt: saved.pieceFt ?? null, packCount: saved.packCount ?? null,
   };
   let current = null;
@@ -189,7 +196,7 @@ function emptyCell(status, extra = {}) {
   const { typedLine, ...rest } = extra;
   return finishTexts({
     status, productId: null, name: null, color: null, suggested: false, qty: null, unit: null, unitPrice: null, priceSource: null,
-    lineTotal: null, rebate: null, stock: null, why: u.why ?? null, setBy: u.setBy ?? null, notes: [],
+    lineTotal: null, rebate: null, stock: null, why: u.why ?? null, setBy: u.setBy ?? null, notes: [], substitute: null, bulkApplied: false, fetched: null,
     needs: { price: status === 'noPrice', coverage: status === 'noQuantity' }, current: null,
     ...rest,
   });
@@ -209,7 +216,9 @@ function storeCell(rule, needValue, choice, ctx) {
   const { product: p, gone, current } = r;
   const sq = storeQty(rule, needValue, p, choice);
   const typedPrice = choice.typedPrice != null && Number.isFinite(Number(choice.typedPrice)) ? Number(choice.typedPrice) : null;
-  const unitPrice = typedPrice ?? p.price?.shelf ?? null;
+  // bulk tier (Home Depot: from 39 bundles): the unit price drops once the quantity qualifies
+  const bulk = p.price?.bulk && sq && !sq.squares && sq.qty >= p.price.bulk.q ? p.price.bulk : null;
+  const unitPrice = typedPrice ?? (bulk ? bulk.p : p.price?.shelf) ?? null;
   const priceSource = typedPrice != null ? 'typed' : unitPrice != null ? 'store' : null;
   const status = unitPrice == null ? 'noPrice' : !sq ? 'noQuantity' : priceSource === 'store' && p.price?.startingAt ? 'startingAt' : 'priced';
   const u = UNKNOWN[status] || {};
@@ -221,6 +230,9 @@ function storeCell(rule, needValue, choice, ctx) {
   const saleEnd = parseMDY(p.price?.saleThrough);
   if (saleEnd < ctx.today) notes.push(`sale ended ${p.price.saleThrough}: check the price`);
   if (gone) notes.push('no longer in the store capture');
+  if (bulk && typedPrice == null) notes.push(`bulk price from ${bulk.q} (shelf ${fmtMoney(p.price.shelf)})`);
+  else if (p.price?.bulk && sq && typedPrice == null && p.price.shelf != null) notes.push(`bulk price ${fmtMoney(p.price.bulk.p)} from ${p.price.bulk.q}`);
+  if (choice.sub) notes.push(`substitute: ${choice.sub.why}`);
   if (current) notes.push(current.unitPrice == null ? 'now: no price in the store capture'
     : `now ${fmtMoney(current.unitPrice)} (${current.delta >= 0 ? '+' : '−'}${fmtMoney(Math.abs(current.delta))})`);
   let stock = null;
@@ -235,6 +247,7 @@ function storeCell(rule, needValue, choice, ctx) {
   return finishTexts({
     status, productId: p.id, name: p.name ?? null, color: choice.color ?? p.color ?? null, suggested: choice.source === 'suggested',
     qty, unit: sq ? sq.unit : null, noun: sq?.noun ?? null, unitPrice, priceSource, lineTotal, rebate, stock,
+    substitute: choice.sub ? { for: choice.sub.for, why: choice.sub.why } : null, bulkApplied: !!(bulk && typedPrice == null), fetched: p.price?.fa ?? null,
     why: u.why ?? null, setBy: u.setBy ?? null, notes,
     needs: { price: unitPrice == null, coverage: !sq }, current,
     ...(sq?.pieces != null ? { pieces: sq.pieces } : {}),
@@ -325,11 +338,10 @@ function rebateBlock(lines, store, ctx) {
   return { amount, pct, through, ended, text };
 }
 
-/** "Prices captured Nov 15, 2026 (Menards) and Nov 15–16, 2026 (Home Depot). Re-capture before quoting." */
+/** "Fetched Dec 8, 2026 (re-checked Dec 9, 2026). Re-capture before quoting." For the stores shown. */
 export function ageBanner(catalog, stores, today) {
-  const names = storeNames(catalog, stores);
-  const caps = stores.map((s) => ({ s, cap: catalog?.stores?.[s]?.captured })).filter((x) => x.cap);
-  const text = `Prices captured ${caps.map((x) => `${fmtDate(x.cap)} (${names[x.s]})`).join(' and ')}. Re-capture before quoting.`;
+  const caps = stores.map((s) => ({ s, cap: catalog?.stores?.[s]?.captured, again: catalog?.stores?.[s]?.rechecked })).filter((x) => x.cap);
+  const text = `Fetched ${[...new Set(caps.map((x) => fmtDate(x.cap)))].join(' and ')}${caps[0]?.again ? ` (re-checked ${fmtDate(caps[0].again)})` : ''}. Re-capture before quoting.`;
   const oldest = Math.min(...caps.map((x) => parseISODate(x.cap)).filter((t) => !Number.isNaN(t)));
   const t = typeof today === 'number' ? today : parseISODate(today);
   const daysOld = Number.isFinite(oldest) && Number.isFinite(t) ? Math.round((t - oldest) / DAY) : null;
@@ -349,8 +361,8 @@ function storeNames(catalog, stores) {
  * catalog: the supplier catalog ({ stores, products }). today: 'YYYY-MM-DD'.
  * priceOverride: product id -> saved snapshot item (section 8); those prices replace the catalog's.
  */
-export function buildQuote({ q, job = {}, catalog, today, priceOverride = null, roofName = null }) {
-  const stores = catalog?.stores ? Object.keys(catalog.stores) : STORE_IDS.slice();
+export function buildQuote({ q, job = {}, catalog, today, priceOverride = null, roofName = null, stores: only = null }) {
+  const stores = only?.length ? only.slice() : catalog?.stores ? Object.keys(catalog.stores) : STORE_IDS.slice();
   const names = storeNames(catalog, stores);
   const t = parseISODate(today);
   const ctx = { byId: productIndex(catalog), priceOverride, today: t, names };
@@ -393,7 +405,7 @@ export function buildQuote({ q, job = {}, catalog, today, priceOverride = null, 
   if (job.roofSource === 'builtin') notes.unshift(`The roof shows ${roofName || 'a built-in product'}, which is not a store product. Prices below are for the store products chosen.`);
   return {
     lines, totals, notes,
-    status: { header: HEADER, age: ageBanner(catalog, stores, t), prices: priceOverride ? 'saved' : 'catalog' },
+    status: { header: stores.length === 1 ? retailHeader(catalog, stores[0]) : HEADER, age: ageBanner(catalog, stores, t), prices: priceOverride ? 'saved' : 'catalog' },
     stores: stores.map((id) => ({ id, name: names[id] })),
     shownStore: job.shownStore && stores.includes(job.shownStore) ? job.shownStore : stores[0],
     today,

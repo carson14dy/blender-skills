@@ -46,9 +46,10 @@ export const REFERENCE_KINDS = new Set(['flashingTape', 'closure', 'undercourse'
 export const DEFAULT_TYPE_FOR_SLOT = { covering: 'architectural', ridgeCap: 'hipRidge', starter: 'starter', underlayment: 'synthetic', iceWater: 'iceWater', dripEdge: 'dripEdge', ridgeVent: 'ridgeVent', valley: 'valley' };
 /** Neutral monograms: not the stores' logos, colours or lettering. */
 export const SUPPLIERS = [
-  { id: 'menards-3064', name: 'Menards', sub: 'Sioux Falls West', mono: 'M', tone: '#2f6f6a' },
-  { id: 'homedepot-4301', name: 'The Home Depot', sub: 'Store #4301', mono: 'HD', tone: '#3b4656' },
-  { id: 'all', name: 'All suppliers', sub: 'Compare both stores', glyph: 'all' },
+  { id: 'homedepot-3102', name: 'Home Depot Missoula', sub: 'Store #3102', mono: 'HD', tone: '#3b4656' },
+  { id: 'homedepot-3106', name: 'Home Depot Helena', sub: 'Store #3106', mono: 'HD', tone: '#3b4656' },
+  { id: 'homedepot-3105', name: 'Home Depot Kalispell', sub: 'Store #3105', mono: 'HD', tone: '#3b4656' },
+  { id: 'all', name: 'All stores', sub: 'Compare the three stores', glyph: 'all' },
   { id: 'studio', name: 'Studio samples', sub: 'Built-in looks and your photos', glyph: 'roof' },
 ];
 /** Built-in catalog (studio samples): types map onto app.js catalog filters. */
@@ -87,7 +88,7 @@ export const findProject = (id) => PROJECTS.find((p) => p.id === id) || null;
 export const isReference = (p) => REFERENCE_KINDS.has(p.kind);
 /** The slot a product fills when chosen (null: reference only). */
 export const slotOf = (p) => (isReference(p) ? null : typeOf(p).type.slot || p.layer || null);
-export const isStore = (supplier) => supplier === 'menards-3064' || supplier === 'homedepot-4301' || supplier === 'all';
+export const isStore = (supplier) => /^homedepot-/.test(supplier || '') || supplier === 'all';
 
 /** Store products for a supplier ('all' = both), optionally one project and one type. */
 export function productsFor(products, { supplier = 'all', project = null, type = null } = {}) {
@@ -200,7 +201,7 @@ export function applyFilters(products, f, q = '', { inStock = () => true, skip =
   const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
   return products.filter((p) => {
     if (skip !== 'priced' && f.priced && p.price?.shelf == null) return false;
-    if (skip !== 'inStock' && f.inStock && p.store === 'homedepot-4301' && !inStock(p)) return false;
+    if (skip !== 'inStock' && f.inStock && /^homedepot-/.test(p.store || '') && !inStock(p)) return false;
     if (skip !== 'store' && f.store !== 'both' && p.store !== f.store) return false;
     if (skip !== 'types' && f.types.length && !f.types.includes(typeOf(p).type.id)) return false;
     if (skip !== 'kinds' && f.kinds.length && !f.kinds.includes(p.kind)) return false;
@@ -232,7 +233,7 @@ export function facets(scope, f, q, { inStock, supplier, typeFixed }) {
     const c = count(skip, (p) => keyed(p).map(([v]) => v));
     out.push({ id, label, options: [...values].map(([value, l]) => ({ value, label: l, count: c.get(value) || 0 })) });
   };
-  if (supplier === 'all') facet('store', 'Supplier', 'store', (p) => [[p.store, p.store === 'menards-3064' ? 'Menards' : 'Home Depot']]);
+  if (supplier === 'all') facet('store', 'Supplier', 'store', (p) => [[p.store, ({ 'homedepot-3102': 'Home Depot Missoula', 'homedepot-3106': 'Home Depot Helena', 'homedepot-3105': 'Home Depot Kalispell' })[p.store] || p.store]]);
   if (!typeFixed) facet('types', 'Type', 'types', (p) => [[typeOf(p).type.id, typeOf(p).type.label]]);
   facet('kinds', 'Style', 'kinds', (p) => (KIND_LABELS[p.kind] ? [[p.kind, KIND_LABELS[p.kind]]] : []));
   const brands = new Map();
@@ -265,7 +266,7 @@ export const SORTS = [
 export function sortProducts(list, sortId, ctx) {
   const name = (p) => ctx.name(p).toLowerCase();
   const byName = (a, b) => name(a).localeCompare(name(b));
-  const rec = (p) => [ctx.chosen.has(p.id) ? 0 : 1, ctx.suggested.has(p.id) ? 0 : 1, p.price?.shelf == null ? 1 : 0, p.store === 'homedepot-4301' && ctx.inStock(p) ? 0 : 1, p.priority ?? 999];
+  const rec = (p) => [ctx.chosen.has(p.id) ? 0 : 1, ctx.suggested.has(p.id) ? 0 : 1, p.price?.shelf == null ? 1 : 0, /^homedepot-/.test(p.store || '') && ctx.inStock(p) ? 0 : 1, p.priority ?? 999];
   const cmpArr = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
   const keyed = (key, dir = 1) => {
     const has = [], none = [];
@@ -296,7 +297,7 @@ export function assertPartition(products) {
     const t = KIND_TO_TYPE.get(p.kind);
     if (!t) { unassigned.push(p.id); continue; }
     const k = `${t.project.id}/${t.type.id}`;
-    counts[k] = counts[k] || { 'menards-3064': 0, 'homedepot-4301': 0 };
+    counts[k] = counts[k] || { 'homedepot-3102': 0, 'homedepot-3106': 0, 'homedepot-3105': 0 };
     counts[k][p.store] = (counts[k][p.store] || 0) + 1;
   }
   return { ok: !unassigned.length, unassigned, counts };

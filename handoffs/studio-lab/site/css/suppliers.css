@@ -1,4 +1,4 @@
-/* Store features (Sioux Falls studio): store picker, priced list, full-list dialog, project buttons.
+/* Store features (priced list, Home Depot Missoula): store picker, priced list, full-list dialog, project buttons.
    Everything sits under .sf and uses the page's color variables, so light and dark both work.
    New components use the system font stack; the tab bar and pane headings keep the page fonts. */
 
@@ -351,3 +351,10 @@ dialog.mat-sheet::backdrop { background: rgba(8, 12, 18, .32); }
 @media (pointer: coarse) { .mat-opt { min-height: 40px; } .mat-pill { height: 36px; } }
 .mat-back:focus-visible, .mat-card:focus-visible, .mat-type:focus-visible, .mat-pill:focus-visible, .mat-chip:focus-visible, .mat-opt:focus-visible, .mat-radio:focus-visible,
 .mat-crumb:focus-visible, .mat-findall:focus-visible, .mat-mi:focus-visible, .mat-x:focus-visible, details.mat-tune > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Home Depot Missoula list: substitute and bulk tags, nail references */
+.sf-tag.t-substitute { border-style: dashed; border-color: var(--caution); color: var(--caution); }
+.sf-tag.t-bulk-price { border-color: var(--ok); color: var(--ok); }
+.sf-nailref { display: grid; gap: 4px; margin-top: 6px; }
+.sf-nailrow { font-size: 12.5px; margin: 0; overflow-wrap: anywhere; }
+.sf-nailrow a { color: var(--accent); font-weight: 600; }

@@ -2,6 +2,8 @@
 // cards use. Data: catalog/suppliers/missoula-prices.json (built from handoffs/suppliers-mt/prices/prices.json).
 // Every figure is a retail shelf price read from a public website on the date shown. Nothing here is a quote.
 
+import { buildQuote } from './quote.js';
+
 export const money = (x, d = 2) => (x == null || Number.isNaN(x) ? '' : `$${Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /** '2026-12-08' -> 'Dec 8, 2026' (no time-zone shift). */
@@ -41,46 +43,62 @@ export function bulkText(r) {
 }
 
 /**
- * Basket estimate for the roof: shingles, underlayment and ice and water, from one store's lines.
- * opts: { squares, waste (percent), iceSqft, shingle: 'cheapest' | 'popular' }.
- * Shingles: bundles = ceil(squares x (1 + waste) x bundles per square from the stated coverage); the bulk price
- * applies from the product's bulk quantity. Underlayment and ice and water: rolls = ceil(area x (1 + waste) / roll coverage).
- * Returns { lines: [{ key, label, product, qty, unit, unitPrice, bulk, cost, note }], total, perSquare, notes } or null.
+ * A compact price row (from missoula-prices.json) or a catalog product as a quote.js product at one store, so the
+ * estimate and the List tab run the same quantity rules (they cannot drift apart).
  */
-export function basketEstimate(storeLines, opts) {
+function asProduct(row, slot, store) {
+  if (row.price || row.coverage) return row; // already a catalog product (the List's own choice)
+  const kind = { covering: 'architectural', underlayment: 'synthetic', iceWater: 'iceWater' }[slot];
+  const price = { shelf: row.p, per: slot === 'covering' ? 'bundle' : (row.per && row.per !== 'each' ? row.per : 'roll') };
+  if (row.bulk) price.bulk = { q: row.bulk.q, p: row.bulk.p };
+  return { id: `est-${slot}`, store, layer: slot, kind, category: slot === 'covering' ? 'shingle' : undefined, name: row.n, url: row.u, price, coverage: row.cov ? { sqft: row.cov } : null };
+}
+
+/**
+ * Basket estimate for the roof: shingles, underlayment and ice and water at one store. It builds a real quote with the List
+ * tab's own rules (waste on the shingles, 10% laps on underlayment and ice and water, whole bundles and rolls, the bulk
+ * price from the product's bulk quantity), so for the same inputs and products it equals the List tab's lines.
+ * opts: { squares, waste (percent), iceSqft, mode: 'list' | 'cheapest' | 'popular', choices: { covering, underlayment, iceWater } (catalog
+ * products, for mode 'list'), today }.
+ * Returns { lines: [{ key, label, product, qty, unit, unitPrice, bulk, cost, status, note, why }], total, perSquare, missing, notes } or null.
+ */
+export function basketEstimate(storeLines, opts, storeId = 'homedepot-3102') {
   const squares = Number(opts.squares);
-  if (!storeLines || !(squares > 0)) return null;
-  const w = 1 + Math.max(0, Number(opts.waste) || 0) / 100;
-  const pick = (key, want) => {
-    const rows = storeLines[key]?.rows || [];
-    return (want && rows.find((r) => r.role === want)) || null;
+  if (!(squares > 0)) return null;
+  const mode = opts.mode || 'cheapest';
+  const rows = (key) => storeLines?.[key]?.rows || [];
+  const named = (key) => rows(key).find((r) => r.role === 'branded') || rows(key).find((r) => !r.ub) || rows(key)[0] || null;
+  const pick = {
+    covering: mode === 'popular' ? rows('architecturalShingle').find((r) => r.role === 'popular') || rows('architecturalShingle')[0] : rows('architecturalShingle')[0],
+    underlayment: named('syntheticUnderlayment'), iceWater: named('iceWater'),
   };
-  const named = (key) => pick(key, 'branded') || rowsNamed(storeLines[key]?.rows || []);
-  const out = [];
-  const arch = pick('architecturalShingle', opts.shingle === 'popular' ? 'popular' : 'cheapest') || pick('architecturalShingle', 'cheapest');
-  if (arch?.cov) {
-    const bundles = Math.ceil(squares * w * (100 / arch.cov) - 1e-9);
-    const useBulk = arch.bulk && bundles >= arch.bulk.q;
-    const unitPrice = useBulk ? arch.bulk.p : arch.p;
-    out.push({ key: 'architecturalShingle', label: 'Architectural shingles', product: arch.n, qty: bundles, unit: 'bundles', unitPrice, bulk: !!useBulk, cost: round2(bundles * unitPrice), url: arch.u,
-      note: `${squares.toFixed(1)} sq + ${opts.waste || 0}% waste at ${(100 / arch.cov).toFixed(2)} bundles per square (${arch.cov} sq ft per bundle)${useBulk ? `, bulk price from ${arch.bulk.q} bundles` : ''}` });
+  const products = [], selections = {};
+  for (const slot of ['covering', 'underlayment', 'iceWater']) {
+    const src = mode === 'list' ? opts.choices?.[slot] : pick[slot];
+    if (!src) continue;
+    const p = asProduct(src, slot, storeId);
+    const pr = mode === 'list' ? { ...p, store: storeId } : p;
+    products.push(pr); selections[slot] = { [storeId]: { productId: pr.id, color: null } };
   }
-  const rollLine = (key, label, area, row) => {
-    if (!row?.cov || !(area > 0)) return;
-    const rolls = Math.ceil((area * w) / row.cov - 1e-9);
-    out.push({ key, label, product: row.n, qty: rolls, unit: 'rolls', unitPrice: row.p, bulk: false, cost: round2(rolls * row.p), url: row.u,
-      note: `${Math.round(area)} sq ft + ${opts.waste || 0}% over ${row.cov} sq ft per roll${row.ub ? ' (no-name brand)' : ''}` });
-  };
-  rollLine('syntheticUnderlayment', 'Synthetic underlayment', squares * 100, named('syntheticUnderlayment'));
-  rollLine('iceWater', 'Ice and water shield', Number(opts.iceSqft) || 0, named('iceWater'));
-  if (!out.length) return null;
-  const total = round2(out.reduce((s, l) => s + l.cost, 0));
-  return { lines: out, total, perSquare: round2(total / squares),
-    notes: ['Estimate only.', 'Shingles, underlayment and ice and water only. Not included: hip and ridge cap, starter, drip edge, flashing, vents, nails, sealant, tax, delivery, labor.', 'Underlayment and ice and water use the cheapest named brand.'] };
+  if (!products.length) return null;
+  const ice = Number(opts.iceSqft) || 0;
+  const q = { areaSqft: squares * 100, squares, eaveFt: 0, rakeFt: 0, ridgeFt: 0, hipFt: 0, valleyFt: 0, iceSqft: ice, iceRows: 0, ventFt: 0, nailCount: 0, deckRepairSheets: 0, category: 'shingle' };
+  const quote = buildQuote({ q, job: { waste: { pct: Math.max(0, Number(opts.waste) || 0), source: 'typed' }, selections }, catalog: { stores: { [storeId]: {} }, products }, today: opts.today || '2026-12-09', stores: [storeId] });
+  const lines = [], missing = [];
+  for (const l of quote.lines) {
+    if (!['covering', 'underlayment', 'iceWater'].includes(l.slot)) continue;
+    const c = l.cells[storeId];
+    const label = { covering: 'Architectural shingles', underlayment: 'Synthetic underlayment', iceWater: 'Ice and water shield' }[l.slot];
+    if (c.lineTotal == null) missing.push(label);
+    lines.push({ key: l.slot, label, product: c.name, qty: c.qty, unit: c.noun || c.unit, unitPrice: c.unitPrice, bulk: c.bulkApplied, cost: c.lineTotal, status: c.status,
+      why: c.lineTotal == null ? (c.status === 'noPrice' ? 'No online price, ask the store' : c.why || 'not priced') : null,
+      note: `${l.basis.text}${l.allowance ? ` + ${l.allowance.text}` : ''} = ${Math.round(l.need.value * 100) / 100} ${l.need.unit}${c.bulkApplied ? '; bulk price' : ''}` });
+  }
+  const total = round2(lines.reduce((sum, l) => sum + (l.cost || 0), 0));
+  return { lines, total, perSquare: round2(total / squares), missing, quote,
+    notes: ['Estimate only.', 'Shingles, underlayment and ice and water only. Not included: hip and ridge cap, starter, drip edge, flashing, vents, nails, sealant, tax, delivery, labor.', 'Same quantity rules as the List tab: waste on the shingles, 10% laps on the rest.'] };
 }
 const round2 = (x) => Math.round(x * 100) / 100;
-/** The cheapest row that is not a no-name brand, or the cheapest row. */
-function rowsNamed(rows) { return rows.find((r) => !r.ub) || rows[0] || null; }
 
 /** Everything the card needs for one supplier: { kind: 'public' | 'badge', ... }, never empty. */
 export function supplierPriceInfo(prices, slug) {
@@ -152,44 +170,59 @@ export function pricePanel(el, prices, info, { estimate } = {}) {
   return d;
 }
 
-/** The basket estimate block for one store. `state` is shared by all cards: { squares, waste, iceSqft, shingle }. */
-export function estimateNode(el, prices, info, state, studioQ) {
+/**
+ * The basket estimate block for one store. `state` is shared by all cards: { squares, waste, iceSqft, mode }.
+ * `studio`: { quantities(), choices(storeId), waste(), setWaste(pct) } from the studio (all optional). With the studio's roof the
+ * squares, ice and water area and waste start from the List tab, the products can be "the List's choices", and the numbers agree
+ * with the List tab's lines for the same inputs.
+ */
+export function estimateNode(el, prices, info, state, studio = {}) {
   const box = el('details', { class: 'px-est', 'data-store': info.store });
   box.append(el('summary', {}, 'Basket estimate for this roof ', el('span', { class: 'dir-dim' }, '(estimate only)')));
   const out = el('div', { class: 'px-eout', 'aria-live': 'polite' });
-  const num = (id, label, get, set, step) => el('label', { class: 'px-in' }, el('span', { class: 'sf-k' }, label),
-    el('input', { type: 'number', min: '0', step, inputmode: 'decimal', value: get() ?? '', 'data-k': id, oninput: (e) => { set(e.target.value === '' ? null : Number(e.target.value)); draw(); } }));
-  function draw() {
-    const q = studioQ?.() || null;
-    const sq = state.squares ?? (q?.squares ? Math.round(q.squares * 10) / 10 : null);
-    const ice = state.iceSqft ?? (q?.iceSqft > 0 ? Math.round(q.iceSqft) : q?.eaveFt > 0 ? Math.round(q.eaveFt * 3) : 0);
-    const est = basketEstimate(info.lines, { squares: sq, waste: state.waste, iceSqft: ice, shingle: state.shingle });
+  const inputs = () => {
+    let q = null, choices = null, listWaste = null;
+    try { q = studio.quantities?.() || null; } catch (_) { q = null; }
+    try { choices = studio.choices?.(info.store) || null; } catch (_) { choices = null; }
+    try { listWaste = studio.waste?.()?.pct ?? null; } catch (_) { listWaste = null; }
+    const squares = state.squares ?? (q?.squares ? Math.round(q.squares * 100) / 100 : null);
+    const ice = state.iceSqft ?? (q?.iceSqft > 0 ? Math.round(q.iceSqft) : 0);
+    const waste = state.waste ?? (listWaste != null ? listWaste : 10);
+    const mode = state.mode || (choices?.covering ? 'list' : 'cheapest');
+    return { q, choices, squares, ice, waste, mode };
+  };
+  const num = (key, label, step) => el('label', { class: 'px-in' }, el('span', { class: 'sf-k' }, label),
+    el('input', { type: 'number', min: '0', step, inputmode: 'decimal', 'data-k': key, oninput: (e) => {
+      const v = e.target.value === '' ? null : Number(e.target.value);
+      if (key === 'squares') state.squares = v; else if (key === 'ice') state.iceSqft = v; else { state.waste = v ?? 0; try { studio.setWaste?.(v ?? 0); } catch (_) { /* the List keeps its own */ } }
+      draw(false);
+    } }));
+  const sel = el('select', { 'data-k': 'mode', onchange: (e) => { state.mode = e.target.value; draw(false); } });
+  const note = el('p', { class: 'px-note dir-dim' });
+  const fields = { squares: num('squares', 'Roof squares', '0.01'), waste: num('waste', 'Waste % (shingles)', '1'), ice: num('ice', 'Ice and water sq ft', '10') };
+  const draw = (sync = true) => {
+    const i = inputs();
+    if (sync) for (const [k, v] of [['squares', i.squares], ['waste', i.waste], ['ice', i.ice]]) { const inp = fields[k].querySelector('input'); if (document.activeElement !== inp) inp.value = v ?? ''; }
+    sel.innerHTML = '';
+    for (const [v, t] of [...(i.choices?.covering ? [['list', "The List tab's choices"]] : []), ['cheapest', 'Cheapest listed'], ['popular', 'Most reviewed shingle']]) sel.append(el('option', { value: v, selected: i.mode === v }, t));
+    note.textContent = i.q?.squares ? `Starts from the studio roof (${i.q.squares.toFixed(2)} squares) and the List tab's waste. Change any number.` : 'No roof measured yet: type the roof squares.';
+    const est = basketEstimate(info.lines, { squares: i.squares, waste: i.waste, iceSqft: i.ice, mode: i.mode, choices: i.choices }, info.store);
     out.innerHTML = '';
     if (!est) { out.append(el('p', { class: 'hint' }, 'Enter the roof squares to see an estimate.')); return; }
     const t = el('table', { class: 'px-table px-etable' });
     t.append(el('thead', {}, el('tr', {}, ...['Line', 'Qty', 'Each', 'Cost'].map((h) => el('th', { scope: 'col' }, h)))));
     const tb = el('tbody');
     for (const l of est.lines) {
-      tb.append(el('tr', { 'data-line': l.key }, el('th', { scope: 'row', 'data-l': 'Line' }, l.label, el('small', { class: 'dir-dim' }, l.product.slice(0, 70))),
-        el('td', { 'data-l': 'Qty' }, `${l.qty} ${l.unit}`), el('td', { 'data-l': 'Each' }, money(l.unitPrice) + (l.bulk ? ' bulk' : '')), el('td', { 'data-l': 'Cost' }, el('b', {}, money(l.cost)))));
+      tb.append(el('tr', { 'data-line': l.key }, el('th', { scope: 'row', 'data-l': 'Line' }, l.label, el('small', { class: 'dir-dim' }, (l.product || '').slice(0, 70))),
+        el('td', { 'data-l': 'Qty' }, l.qty != null ? `${l.qty} ${l.unit || ''}`.trim() : ''), el('td', { 'data-l': 'Each' }, l.unitPrice != null ? money(l.unitPrice) + (l.bulk ? ' bulk' : '') : ''),
+        el('td', { 'data-l': 'Cost' }, l.cost != null ? el('b', {}, money(l.cost)) : el('span', { class: 'px-noprice' }, l.why))));
     }
-    tb.append(el('tr', { class: 'px-total' }, el('th', { scope: 'row', colspan: '3' }, `Total (${money(est.perSquare)} per square)`), el('td', {}, el('b', { class: 'px-etotal' }, money(est.total)))));
+    tb.append(el('tr', { class: 'px-total' }, el('th', { scope: 'row', colspan: '3' }, est.missing.length ? 'Total so far (without the unpriced line)' : `Total (${money(est.perSquare)} per square)`), el('td', {}, el('b', { class: 'px-etotal' }, money(est.total)))));
     t.append(tb);
     put(out, t, ...est.lines.map((l) => el('p', { class: 'px-note dir-dim' }, `${l.label}: ${l.note}.`)), el('p', { class: 'px-note' }, el('b', {}, est.notes[0]), ' ', est.notes.slice(1).join(' ')));
-    state._shown = { squares: sq, ice };
-  }
-  const q0 = studioQ?.();
-  put(box,
-    el('p', { class: 'px-note dir-dim' }, q0?.squares ? `Starts from the roof squares in the studio (${q0.squares.toFixed(1)}). Change any number.` : 'No roof measured yet: type the roof squares.'),
-    el('div', { class: 'px-inputs' },
-      num('squares', 'Roof squares', () => state.squares ?? (q0?.squares ? Math.round(q0.squares * 10) / 10 : null), (v) => { state.squares = v; }, '0.1'),
-      num('waste', 'Waste %', () => state.waste, (v) => { state.waste = v ?? 0; }, '1'),
-      num('ice', 'Ice and water sq ft', () => state.iceSqft ?? (q0?.iceSqft > 0 ? Math.round(q0.iceSqft) : q0?.eaveFt > 0 ? Math.round(q0.eaveFt * 3) : 0), (v) => { state.iceSqft = v; }, '10'),
-      el('label', { class: 'px-in' }, el('span', { class: 'sf-k' }, 'Shingle'),
-        el('select', { 'data-k': 'shingle', onchange: (e) => { state.shingle = e.target.value; draw(); } },
-          el('option', { value: 'cheapest', selected: state.shingle !== 'popular' }, 'Cheapest'), el('option', { value: 'popular', selected: state.shingle === 'popular' }, 'Most reviewed')))),
-    out);
-  box.addEventListener('toggle', () => { if (box.open) draw(); });
-  box.redraw = draw;
+  };
+  put(box, note, el('div', { class: 'px-inputs' }, fields.squares, fields.waste, fields.ice, el('label', { class: 'px-in' }, el('span', { class: 'sf-k' }, 'Products'), sel)), out);
+  box.addEventListener('toggle', () => { if (box.open) draw(true); });
+  box.redraw = () => draw(true);
   return box;
 }

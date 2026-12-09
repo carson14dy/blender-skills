@@ -1,4 +1,4 @@
-// Store features of the studio (lab project sioux-falls-studio): the store picker on the Materials tab,
+// Store features of the studio (Missoula Home Depot prices): the store picker on the Materials tab,
 // the priced list on the List tab, the full-list dialog, the crew view, the project buttons and the
 // Blender command on the Project tab. DOM glue only: the rules live in quote.js, project-file.js and
 // supplier-products.js. Supplier plan, sections 3, 8, 9 and 10.
@@ -9,7 +9,7 @@ import { buildQuote, quoteCSV, crewView, csvFileName, fmtMoney, fmtDate, LINE_LA
 import { PROJECTS, SUPPLIERS, STUDIO_TYPES, DEFAULT_TYPE_FOR_SLOT, SORTS, typeOf, findType, findProject, slotOf, productsFor, countsFor, unitPrice, colourFamily, defaultFilters, activeCount, applyFilters, facets, sortProducts } from './materials-taxonomy.js';
 import { buildProject, parseProject, jobFromProject, compareSnapshot, snapshotNotice, projectFileName, sameProject } from './project-file.js';
 import { createDirectory } from './supplier-directory.js';
-import { findProduct, suggestedSelections, storeName, defaultColor, colorEntry, shortName, specFor, toStudioProduct, layerOptionFor, SUGGESTED } from './supplier-products.js';
+import { findProduct, suggestedSelections, storeProductId, storeName, defaultColor, colorEntry, shortName, specFor, toStudioProduct, layerOptionFor } from './supplier-products.js';
 
 /** Slots drawn as their own layer, for the exploded-view label (the covering's label is its product name). */
 const SLOT_LAYER = { ridgeCap: 'ridgeCap', starter: 'starter', underlayment: 'underlayment', iceWater: 'iceWater', dripEdge: 'dripEdge', ridgeVent: 'ridgeVent' };
@@ -19,7 +19,8 @@ const VIEW_SLOTS = new Set(['covering', 'ridgeCap', 'dripEdge', 'underlayment', 
 const SAMPLED = new Set(['covering', 'ridgeCap', 'dripEdge', 'valley', 'ridgeVent']);
 const AREA_SLOTS = new Set(['covering', 'underlayment', 'iceWater']);
 const PAGE = 60;
-const MN = 'menards-3064', HD = 'homedepot-4301';
+const isHD = (id) => /^homedepot-/.test(id || '');
+const STORE_LABEL = { 'homedepot-3102': 'Missoula', 'homedepot-3106': 'Helena', 'homedepot-3105': 'Kalispell' };
 const DASH = '–';
 
 // ---------------------------------------------------------------------------
@@ -37,7 +38,7 @@ function el(tag, props = {}, ...kids) {
   return e;
 }
 const tag = (text, kind = text) => el('span', { class: `sf-tag t-${kind.replace(/\s+/g, '-')}` }, text);
-const storeTag = (id) => el('span', { class: `sf-store s-${id === MN ? 'mn' : 'hd'}` }, storeName(id));
+const storeTag = (id) => el('span', { class: 'sf-store s-hd' }, storeName(id));
 const num = (x, d = 0) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 function localToday() {
@@ -107,7 +108,7 @@ export function createStoreUI(ctx) {
 
   function newJob() {
     return {
-      name: 'Untitled roof', shownStore: MN, roofSource: 'store', waste: { pct: 17, source: 'suggested' }, valleyMetal: false,
+      name: 'Untitled roof', shownStore: STORE_IDS[0], roofSource: 'store', waste: { pct: 17, source: 'suggested' }, valleyMetal: false,
       selections: suggestedSelections(catalog), typed: { nails: null, deckRepair: null }, snapshot: null, dirty: false,
     };
   }
@@ -162,6 +163,12 @@ export function createStoreUI(ctx) {
     const next = { productId: sp.id, color: color ?? null, source: 'chosen' };
     if (prev?.productId === sp.id) for (const k of ['typedPrice', 'typedCoverage']) if (prev[k] != null) next[k] = prev[k];
     sel[sp.store] = next;
+    // the other Home Depot stores sell the same item number: the choice follows, so switching store keeps your products
+    for (const sid of STORE_IDS) {
+      if (sid === sp.store || !sp.baseId) continue;
+      const twin = findProduct(catalog, storeProductId(sp.baseId, sid));
+      if (twin) sel[sid] = { productId: twin.id, color: color ?? null, source: 'chosen' };
+    }
     let done = Promise.resolve();
     if (sp.store === job().shownStore) done = applySlots([slot]);
     else if (VIEW_SLOTS.has(slot)) toastAction(`Chosen for ${storeName(sp.store)}. The roof shows ${storeName(job().shownStore)}.`, `Show ${storeName(sp.store)}`, () => showStore(sp.store));
@@ -202,14 +209,27 @@ export function createStoreUI(ctx) {
   const nav = { level: 1, supplier: null, project: null, type: null, search: null, q: '', find: '', sort: 'recommended', limit: PAGE,
     filters: defaultFilters(), memo: new Map(), scroll: [0, 0, 0, 0, 0], opened: [], expanded: null };
   try { const s = JSON.parse(localStorage.getItem('rls.mat') || '{}'); if (SORTS.some(([id]) => id === s.sort)) nav.sort = s.sort; } catch (_) { /* storage blocked */ }
-  // region switch: Missoula (default, suppliers only) or Sioux Falls (the priced Menards and Home Depot catalog)
-  const REGIONS = [['missoula', 'Missoula, MT'], ['sioux-falls', 'Sioux Falls, SD']];
-  let region = ['missoula', 'sioux-falls'].includes(ctx.params.get('region')) ? ctx.params.get('region') : 'missoula';
-  if (!ctx.params.get('region')) { try { const r = localStorage.getItem('rls.region'); if (r === 'sioux-falls' || r === 'missoula') region = r; } catch (_) { /* storage blocked */ } }
+  // region switch: the supplier directory (default) or the products and prices of the three Home Depot stores
+  const REGIONS = [['missoula', 'Supplier directory'], ['products', 'Products and prices']];
+  const regionId = (r) => (r === 'sioux-falls' ? 'products' : r); // an old link or saved choice
+  let region = ['missoula', 'products'].includes(regionId(ctx.params.get('region'))) ? regionId(ctx.params.get('region')) : 'missoula';
+  if (!ctx.params.get('region')) { try { const r = regionId(localStorage.getItem('rls.region')); if (r === 'products' || r === 'missoula') region = r; } catch (_) { /* storage blocked */ } }
   const directory = createDirectory({ el, toast: (m) => ctx.toast(m), saveFile: ctx.saveFile, jobLocation: () => ctx.jobLocation?.() || null,
-    roofQuantities: () => { try { return ctx.layers()?.quantities?.() || null; } catch (_) { return null; } } });
+    // the basket estimate on a supplier card starts from the studio's roof, the List tab's waste and its chosen products
+    studioEstimate: {
+      quantities: () => { try { return list.measured || ctx.layers()?.quantities?.() || null; } catch (_) { return null; } },
+      choices: (storeId) => {
+        if (!catalog || !job()) return null;
+        const out = {};
+        for (const slot of ['covering', 'underlayment', 'iceWater']) { const c = job().selections[slot]?.[storeId]; const sp = c && findProduct(catalog, c.productId); if (sp) out[slot] = sp; }
+        return out;
+      },
+      waste: () => ctx.waste(),
+      setWaste: (pct) => ctx.setWaste(Math.max(0, Math.min(40, Number(pct) || 0))),
+    } });
   directory.load();
   function setRegion(r) {
+    r = regionId(r);
     if (r === region) return;
     region = r;
     try { localStorage.setItem('rls.region', r); } catch (_) { /* storage blocked */ }
@@ -324,7 +344,7 @@ export function createStoreUI(ctx) {
   }
 
   function titleText() {
-    if (nav.level === 1) return region === 'missoula' ? 'Suppliers near Missoula' : 'Select a supplier';
+    if (nav.level === 1) return region === 'missoula' ? 'Suppliers near Missoula' : 'Choose a Home Depot store';
     if (nav.level === 2) return supplierName(nav.supplier);
     if (nav.supplier === 'studio') return nav.level === 3 ? 'Studio samples' : STUDIO_TYPES.find((t) => t.id === nav.type)?.label || 'Studio samples';
     if (nav.level === 3) return findProject(nav.project)?.label || '';
@@ -393,7 +413,7 @@ export function createStoreUI(ctx) {
     if (region === 'missoula') {
       const studioCard = SUPPLIERS.find((x) => x.id === 'studio');
       put(body, regionSwitch(), directory.node,
-        el('p', { class: 'hint' }, 'Missoula shelf prices (Home Depot, Murdoch\'s) are on their cards above. The studio samples below draw on the roof without prices.'),
+        el('p', { class: 'hint' }, 'Shelf prices are on the Home Depot and Murdoch\'s cards above. The studio samples below draw on the roof without prices.'),
         el('ul', { id: 'matGrid', class: 'mat-grid', role: 'list' }, studioCard ? el('li', {}, el('button', { type: 'button', class: 'mat-card sup', 'data-key': 'studio',
           onclick: () => forward('studio', { level: 3, supplier: 'studio', project: null, type: null }) },
         el('span', { class: 'mat-mono g-' + studioCard.glyph }, svg(ICONS[studioCard.glyph])), el('span', { class: 'mat-ct' }, el('b', {}, studioCard.name), el('small', {}, supplierSub(studioCard))))) : null),
@@ -751,7 +771,7 @@ export function createStoreUI(ctx) {
     sheetReturn = $('matFilters');
     const draft = JSON.parse(JSON.stringify(nav.filters));
     const sc = scope();
-    const hasHD = sc.some((p) => p.store === HD);
+    const hasHD = sc.some((p) => isHD(p.store));
     const priced = sc.some((p) => p.price?.shelf != null);
     const render = () => {
       const focusKey = document.activeElement?.dataset?.fk;
@@ -794,7 +814,7 @@ export function createStoreUI(ctx) {
 
   function sortOptions() {
     const t = curType();
-    const hasHD = scope().some((p) => p.store === HD);
+    const hasHD = scope().some((p) => isHD(p.store));
     return SORTS.filter(([id]) => !(crewLocked && /price|unit/i.test(id)) && !(id === 'stock' && (!hasHD || crewLocked)))
       .map(([id, label]) => [id, id === 'unitAsc' && t?.linear ? 'Price per foot: low to high' : label]);
   }
@@ -827,7 +847,7 @@ export function createStoreUI(ctx) {
 
   /** The List tab's "On the roof" store switch (the Materials tab uses the header chip). */
   function roofSwitch() {
-    const w = segmented([[MN, 'Menards'], [HD, 'Home Depot']], () => job()?.shownStore, (v) => showStore(v), 'Store whose products are on the roof');
+    const w = segmented(STORE_IDS.map((id) => [id, STORE_LABEL[id]]), () => job()?.shownStore, (v) => showStore(v), 'Home Depot store: its prices and products are on the roof and in the list');
     w.classList.add('sf-roofsw');
     roofSwitches.push(w);
     return w;
@@ -853,7 +873,7 @@ export function createStoreUI(ctx) {
   }
 
   function stockText(sp) {
-    if (sp.store !== HD || !sp.stock) return null;
+    if (!isHD(sp.store) || !sp.stock) return null;
     if (sp.stock.qty > 0) return `${num(sp.stock.qty)} in store`;
     if (sp.stock.inStock === false) return 'none in store';
     return null;
@@ -898,7 +918,7 @@ export function createStoreUI(ctx) {
     const w = ctx.waste();
     job().waste = { pct: w.pct, source: w.source };
     const q = list.measured || L.quantities();
-    return buildQuote({ q, job: job(), catalog, today, priceOverride: job().snapshot?.items || null, roofName: S.product?.name });
+    return buildQuote({ q, job: job(), catalog, today, priceOverride: job().snapshot?.items || null, roofName: S.product?.name, stores: [job().shownStore] });
   }
 
   function buildList() {
@@ -987,15 +1007,34 @@ export function createStoreUI(ctx) {
     return card;
   }
 
-  /** Nails and deck repair: no store product; one typed amount for the whole line, both stores. */
+  /** Nails and deck repair: no store product; one typed amount for the whole line. */
   function typedLine(l, quote, interactive) {
     const c = l.cells[quote.stores[0].id];
     const qty = c.qty != null ? `${c.qtyText} ${plural(c.noun || c.unit, c.qty)}` : DASH;
     const box = el('div', { class: `sf-cell st-${c.status}` },
-      el('div', { class: 'sf-ch' }, el('span', { class: 'sf-store s-both' }, 'Both stores'), c.priceSource === 'typed' ? tag('typed') : null),
+      el('div', { class: 'sf-ch' }, storeTag(quote.stores[0].id), c.priceSource === 'typed' ? tag('typed') : null),
       el('div', { class: 'sf-nums' }, el('span', { class: 'sf-q' }, qty), el('span', { class: 'sf-t' }, c.totalText)));
     if (c.why) box.append(el('p', { class: 'sf-why' }, `${c.why}. Set by ${c.setBy}.`));
-    if (interactive) box.append(typedInput('Amount for this line', job().typed?.[l.slot], (v) => { job().typed[l.slot] = v; job().dirty = true; refresh(); }, 'whole line, both stores'));
+    if (interactive) box.append(typedInput('Amount for this line', job().typed?.[l.slot], (v) => { job().typed[l.slot] = v; job().dirty = true; refresh(); }, 'whole line'));
+    if (interactive && l.slot === 'nails') box.append(nailRefs(l, quote.stores[0].id));
+    return box;
+  }
+
+  /** Coil roofing nail prices as a hint for the typed Fasteners amount: Home Depot's shelf price and Murdoch's online price. Not in the total until used. */
+  function nailRefs(l, storeId) {
+    const n = l.need?.value;
+    const box = el('div', { class: 'sf-nailref' });
+    if (!(n > 0) || !catalog?.nails) return box;
+    const rows = [[storeId, 'shelf price'], ['murdochs-online', 'online price']].filter(([sid]) => catalog.nails[sid]);
+    if (!rows.length) return box;
+    box.append(el('p', { class: 'hint' }, 'Coil roofing nails (1-1/4 in.), for reference. Not in the total until you use one.'));
+    for (const [sid, kind] of rows) {
+      const r = catalog.nails[sid];
+      const amt = Math.round((n / 1000) * r.per1000 * 100) / 100;
+      box.append(el('p', { class: 'sf-nailrow', 'data-store': sid }, el('b', {}, sid === 'murdochs-online' ? 'Murdoch\'s' : storeName(sid)), ` ${kind}: `,
+        el('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, cleanName(r.name)), ` ${fmtMoney(r.per1000)} per 1,000 nails, about ${fmtMoney(amt)} for ${num(n)} nails. Fetched ${fmtDate(r.fa)}. `,
+        el('button', { type: 'button', class: 'sf-linkbtn', onclick: () => { job().typed.nails = amt; job().dirty = true; refresh(); } }, 'Use this amount')));
+    }
     return box;
   }
 
@@ -1011,13 +1050,14 @@ export function createStoreUI(ctx) {
     const label = productLabel(c);
     cell.append(el('div', { class: 'sf-ch' }, storeTag(s.id),
       interactive ? el('button', { type: 'button', class: 'sf-prod', title: 'Change it in the store picker', onclick: () => jumpToPicker(l.slot, s.id) }, label) : el('span', { class: 'sf-prod' }, label),
-      c.suggested ? tag('suggested') : null, c.priceSource === 'typed' ? tag('typed') : null, c.status === 'startingAt' ? tag('from') : null, lower ? tag('lower') : null));
+      c.suggested ? tag('suggested') : null, c.substitute ? tag('substitute') : null, c.priceSource === 'typed' ? tag('typed') : null, c.status === 'startingAt' ? tag('from') : null, c.bulkApplied ? tag('bulk price') : null, lower ? tag('lower') : null));
     const qty = c.qty != null ? `${c.qtyText} ${plural(c.noun || c.unit, c.qty)}` : DASH;
     cell.append(el('div', { class: 'sf-nums' }, el('span', { class: 'sf-q' }, qty),
       c.unitPrice != null ? el('span', { class: 'sf-u' }, `at ${c.unitPriceText}`) : null,
       el('span', { class: 'sf-t' }, c.totalText)));
-    if (c.why) cell.append(el('p', { class: 'sf-why' }, `${c.why}. Set by ${c.setBy}.`));
+    if (c.why) cell.append(el('p', { class: 'sf-why' }, c.status === 'noPrice' ? `${c.why}. It is left out of the total.` : `${c.why}. Set by ${c.setBy}.`));
     const notes = [...c.notes];
+    if (c.fetched && c.unitPrice != null && c.priceSource === 'store') notes.push(`fetched ${fmtDate(c.fetched)}`);
     if (c.pieces != null) notes.unshift(`${num(c.pieces)} pieces`);
     if (c.stock) cell.append(el('p', { class: `sf-cnote${c.stock.short ? ' short' : ''}` }, c.stock.text));
     if (notes.length) cell.append(el('p', { class: 'sf-cnote' }, notes.join(' · ')));
@@ -1062,8 +1102,10 @@ export function createStoreUI(ctx) {
       box.append(el('div', { class: `sf-total st-${t.status}` }, storeTag(s.id), statusLine(t)));
       if (t.rebate) box.append(el('p', { class: 'sf-rebate' }, t.rebate.text));
     }
-    const lo = quote.totals.lowest;
-    box.append(el('div', { class: `sf-total st-${lo.status}` }, el('span', { class: 'sf-store s-both' }, 'Lowest per line'), statusLine(lo)));
+    if (quote.stores.length > 1) {
+      const lo = quote.totals.lowest;
+      box.append(el('div', { class: `sf-total st-${lo.status}` }, el('span', { class: 'sf-store s-both' }, 'Lowest per line'), statusLine(lo)));
+    }
     return box;
   }
 
@@ -1100,7 +1142,7 @@ export function createStoreUI(ctx) {
     ctx.saveFile(csvFileName(job().name, today, view), new Blob([text], { type: 'text/csv' }));
   }
 
-  /** The list as plain text: office (both stores and totals) or crew (one store, no prices). */
+  /** The list as plain text: office (prices and totals) or crew (no prices). */
   function listText(quote, crew = list.crew) {
     const out = [`${job().name}: ${crew ? `crew list, ${storeName(job().shownStore)}` : 'materials list'}`];
     if (crew) {
@@ -1121,7 +1163,8 @@ export function createStoreUI(ctx) {
       out.push(`  ${s.name}: ${quote.totals[s.id].text}`);
       if (quote.totals[s.id].rebate) out.push(`    ${quote.totals[s.id].rebate.text}`);
     }
-    out.push(`  Lowest per line: ${quote.totals.lowest.text}`, '', ...quote.notes);
+    if (quote.stores.length > 1) out.push(`  Lowest per line: ${quote.totals.lowest.text}`);
+    out.push('', ...quote.notes);
     return out.join('\n');
   }
 
@@ -1167,7 +1210,7 @@ export function createStoreUI(ctx) {
   function fullTable(quote) {
     const stores = quote.stores;
     const th = (text, props = {}) => el('th', props, text);
-    const colgroup = [el('colgroup', {}, el('col', { class: 'c-line' }), el('col', { class: 'c-meas' })), ...stores.map((s) => el('colgroup', { class: `g-${s.id === MN ? 'mn' : 'hd'}` }, el('col', { class: 'c-prod' }), el('col'), el('col'), el('col')))];
+    const colgroup = [el('colgroup', {}, el('col', { class: 'c-line' }), el('col', { class: 'c-meas' })), ...stores.map((s) => el('colgroup', { class: 'g-hd' }, el('col', { class: 'c-prod' }), el('col'), el('col'), el('col')))];
     const head = el('thead', {},
       el('tr', {}, th('Line', { rowspan: 2, scope: 'col' }), th('Measured and allowance', { rowspan: 2, scope: 'col' }), stores.map((s) => th(s.name, { colspan: 4, scope: 'colgroup', class: 'g' }))),
       el('tr', {}, stores.map(() => [th('Product', { scope: 'col' }), th('Qty', { scope: 'col', class: 'n' }), th('Unit price', { scope: 'col', class: 'n' }), th('Total', { scope: 'col', class: 'n' })])));
@@ -1180,9 +1223,9 @@ export function createStoreUI(ctx) {
         const isTyped = l.slot === 'nails' || l.slot === 'deckRepair';
         return [
           el('td', { class: 'g0' }, isTyped ? (c.priceSource === 'typed' ? 'typed amount' : '') : productLabel(c),
-            c.suggested ? [' ', tag('suggested')] : null, c.priceSource === 'typed' ? [' ', tag('typed')] : null,
+            c.suggested ? [' ', tag('suggested')] : null, c.substitute ? [' ', tag('substitute')] : null, c.priceSource === 'typed' ? [' ', tag('typed')] : null,
             c.why ? el('div', { class: 'sf-why' }, c.why) : null,
-            [...(c.stock ? [c.stock.text] : []), ...c.notes].length ? el('div', { class: 'sf-cnote' }, [...(c.stock ? [c.stock.text] : []), ...c.notes].join(' · ')) : null),
+            [...(c.stock ? [c.stock.text] : []), ...c.notes, ...(c.fetched && c.priceSource === 'store' ? [`fetched ${fmtDate(c.fetched)}`] : [])].length ? el('div', { class: 'sf-cnote' }, [...(c.stock ? [c.stock.text] : []), ...c.notes, ...(c.fetched && c.priceSource === 'store' ? [`fetched ${fmtDate(c.fetched)}`] : [])].join(' · ')) : null),
           el('td', { class: 'n' }, c.qty != null ? `${c.qtyText} ${plural(c.noun || c.unit, c.qty)}` : DASH),
           el('td', { class: 'n' }, c.unitPriceText),
           el('td', { class: `n tot${lower ? ' lower' : ''}` }, c.totalText, lower ? el('div', {}, tag('lower')) : null),
@@ -1190,8 +1233,8 @@ export function createStoreUI(ctx) {
       }))));
     const foot = el('tfoot', {},
       el('tr', {}, th('Totals', { scope: 'row', colspan: 2 }), stores.map((s) => el('td', { colspan: 4 }, statusLine(quote.totals[s.id]), quote.totals[s.id].rebate ? el('p', { class: 'sf-rebate' }, quote.totals[s.id].rebate.text) : null))),
-      el('tr', {}, th('Lowest per line', { scope: 'row', colspan: 2 }), el('td', { colspan: 4 * stores.length }, statusLine(quote.totals.lowest))));
-    return el('div', { class: 'sf-ftable' }, el('table', {}, el('caption', { class: 'sf-vh' }, 'Materials list, both stores side by side'), colgroup, head, body, foot));
+      stores.length > 1 ? el('tr', {}, th('Lowest per line', { scope: 'row', colspan: 2 }), el('td', { colspan: 4 * stores.length }, statusLine(quote.totals.lowest))) : null);
+    return el('div', { class: 'sf-ftable' }, el('table', {}, el('caption', { class: 'sf-vh' }, 'Materials list'), colgroup, head, body, foot));
   }
 
   // -------------------------------------------------------------------------
@@ -1268,19 +1311,20 @@ export function createStoreUI(ctx) {
     box.querySelector('button').focus();
   }
 
-  /** New job: the suggested basket on the ranch house at 6/12, Sioux Falls, today. */
+  /** New job: the suggested basket on the ranch house at 6/12, today. */
   async function startNew() {
     studio.clear();
-    const cover = SUGGESTED.covering[MN];
+    const sel = suggestedSelections(catalog);
+    const cover = sel.covering[STORE_IDS[0]];
     await ctx.applyProjectState({
       name: 'Untitled roof',
       job: { location: 'Sioux Falls, SD', lat: 43.54, lon: -96.73, tz: 'America/Chicago' },
       house: { source: 'preset', presetId: 'ranch-hip', pitch: 6 },
       sun: { date: today, hour: 15, clock: 'local', facing: 180 },
       layers: { options: {}, custom: [], hidden: [] },
-      roof: { source: 'store', store: MN, productId: cover.productId, color: cover.color, view: null },
-      waste: { pct: null, source: 'suggested' }, shownStore: MN, valleyMetal: false,
-      selections: suggestedSelections(catalog), typed: { nails: null, deckRepair: null }, measured: {}, priceSnapshot: null,
+      roof: { source: 'store', store: STORE_IDS[0], productId: cover.productId, color: cover.color, view: null },
+      waste: { pct: null, source: 'suggested' }, shownStore: STORE_IDS[0], valleyMetal: false,
+      selections: sel, typed: { nails: null, deckRepair: null }, measured: {}, priceSnapshot: null,
     }, { fresh: true });
     ctx.toast('New job: the suggested store products on the ranch house.');
   }

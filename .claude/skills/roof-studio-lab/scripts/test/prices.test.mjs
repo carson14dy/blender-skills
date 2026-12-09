@@ -73,24 +73,106 @@ test('basket winners match the verified figures', () => {
   assert.ok(prices.stores['homedepot-3105'].asof && prices.stores['homedepot-3106'].asof);
 });
 
-test('basket estimate math', () => {
+test('basket estimate math (List tab rules: waste on shingles, 10% laps on the rest, whole bundles and rolls, bulk from 39)', () => {
   const L = prices.lines['homedepot-3102'];
-  const e = M.basketEstimate(L, { squares: 25, waste: 10, iceSqft: 300 });
-  const sh = e.lines.find((l) => l.key === 'architecturalShingle');
-  assert.equal(sh.qty, Math.ceil(25 * 1.1 * (100 / 32.8) - 1e-9));   // 84
-  assert.equal(sh.qty, 84); assert.equal(sh.bulk, true); assert.equal(sh.unitPrice, 41.37); assert.equal(sh.cost, 3475.08);
-  const u = e.lines.find((l) => l.key === 'syntheticUnderlayment'); assert.equal(u.qty, 3);
-  const ice = e.lines.find((l) => l.key === 'iceWater'); assert.equal(ice.qty, 2); assert.equal(ice.cost, 216); // named brand, 300 sf + 10% over 200 sf rolls
+  const e = M.basketEstimate(L, { squares: 25, waste: 10, iceSqft: 300, mode: 'cheapest' }, 'homedepot-3102');
+  const by = (k) => e.lines.find((l) => l.key === k);
+  assert.equal(by('covering').qty, 84); assert.equal(by('covering').bulk, true); assert.equal(by('covering').unitPrice, 41.37); assert.equal(by('covering').cost, 3475.08);
+  assert.equal(by('underlayment').qty, 3);                       // 2500 sq ft + 10% laps over 1000 sq ft rolls
+  assert.equal(by('iceWater').qty, 2); assert.equal(by('iceWater').cost, 216); // 300 sq ft + 10% over 200 sq ft rolls, a named brand
   near(e.total, e.lines.reduce((s, l) => s + l.cost, 0), 0.001);
   near(e.perSquare, e.total / 25, 0.011);
   assert.ok(e.notes[0].startsWith('Estimate only'));
-  // below the bulk quantity: shelf price
-  const small = M.basketEstimate(L, { squares: 5, waste: 10, iceSqft: 0 });
-  const s1 = small.lines.find((l) => l.key === 'architecturalShingle');
-  assert.equal(s1.qty, 17); assert.equal(s1.bulk, false); assert.equal(s1.unitPrice, 45.97);
+  const small = M.basketEstimate(L, { squares: 5, waste: 10, iceSqft: 0, mode: 'cheapest' }, 'homedepot-3102');
+  const s1 = small.lines.find((l) => l.key === 'covering');
+  assert.equal(s1.qty, 17); assert.equal(s1.bulk, false); assert.equal(s1.unitPrice, 45.97); // below 39 bundles: shelf price
   assert.equal(small.lines.find((l) => l.key === 'iceWater'), undefined);
   assert.equal(M.basketEstimate(L, { squares: 0, waste: 10 }), null);
-  assert.equal(M.basketEstimate({}, { squares: 10, waste: 10 }), null);
+});
+
+// ---- the List tab's catalog ------------------------------------------------------------------------------------------
+const P = await import(pathToFileURL(path.join(SITE, 'js/supplier-products.js')).href);
+const Q = await import(pathToFileURL(path.join(SITE, 'js/quote.js')).href);
+const F = await import(pathToFileURL(path.join(SITE, 'js/project-file.js')).href);
+const rawText = fs.readFileSync(path.join(SITE, 'catalog/suppliers/missoula-products.json'), 'utf8');
+const catalog = P.expandCatalog(JSON.parse(rawText));
+const STORES = ['homedepot-3102', 'homedepot-3106', 'homedepot-3105'];
+const Q25 = { areaSqft: 2500, squares: 25, eaveFt: 100, rakeFt: 60, ridgeFt: 40, hipFt: 30, valleyFt: 20, iceSqft: 300, iceRows: 2, ventFt: 36, nailCount: 6000, deckRepairSheets: 0, category: 'shingle' };
+
+test('List catalog: Missoula stores only, no Sioux Falls or Menards price or id anywhere', () => {
+  assert.ok(!/menards|4301|sioux/i.test(rawText), 'the catalog file names Sioux Falls or Menards');
+  assert.deepEqual(Object.keys(catalog.stores), STORES);
+  for (const p of catalog.products) { assert.ok(STORES.includes(p.store)); assert.ok(p.id.includes('@')); assert.ok(p.price.fa >= '2026-12-08'); assert.ok(!('menards' in p)); }
+  assert.ok(!fs.existsSync(path.join(SITE, 'catalog/suppliers/sioux-falls.json')), 'the Sioux Falls catalog is still in the site');
+  // a Sioux Falls shingle price ($46.97 for Timberline HDZ Charcoal) must not appear on any HDZ record
+  const hdz = catalog.products.filter((p) => /Timberline HDZ/.test(p.name));
+  assert.ok(hdz.length && hdz.every((p) => p.price.shelf == null), 'HDZ must have no price (Browse Only at Montana stores)');
+});
+
+test('suggested basket per store: exact, substitute (marked, with the reason) or none', () => {
+  const sel = P.suggestedSelections(catalog);
+  for (const store of STORES) {
+    let exact = 0, sub = 0, none = 0;
+    for (const slot of P.SLOTS) {
+      const c = sel[slot][store];
+      if (!c) { none++; continue; }
+      const sp = P.findProduct(catalog, c.productId);
+      assert.equal(sp.store, store); assert.ok(sp.price.shelf != null, `${slot} at ${store} has no price`);
+      if (c.sub) { sub++; assert.ok(c.sub.for && /closest priced/.test(c.sub.why)); } else exact++;
+    }
+    assert.deepEqual([exact, sub, none], [3, 5, 0], store);
+  }
+});
+
+test('List quote at each store: Missoula prices, bulk tier, fetched dates, header, no Sioux price', () => {
+  const sel = P.suggestedSelections(catalog);
+  for (const store of STORES) {
+    const quote = Q.buildQuote({ q: Q25, job: { waste: { pct: 10, source: 'typed' }, selections: sel, valleyMetal: true }, catalog, today: '2026-12-09', stores: [store] });
+    assert.deepEqual(quote.stores.map((s) => s.id), [store]);
+    assert.match(quote.status.header, /^Retail shelf price, Home Depot (Missoula|Helena|Kalispell) #31\d\d, as of Dec 8, 2026\. Contractor pricing usually lower\. Estimate only\.$/);
+    const cov = quote.lines.find((l) => l.slot === 'covering').cells[store];
+    assert.equal(cov.status, 'priced'); assert.equal(cov.bulkApplied, true); assert.equal(cov.unitPrice, 49.47); assert.equal(cov.fetched, '2026-12-08'); assert.ok(cov.substitute);
+    for (const l of quote.lines) if (!['nails', 'deckRepair'].includes(l.slot)) { const c = l.cells[store]; assert.ok(c.lineTotal > 0 && c.fetched, `${l.slot} at ${store}`); assert.ok(c.unitPrice <= (P.findProduct(catalog, c.productId).price.shelf)); }
+    const exact = quote.lines.find((l) => l.slot === 'underlayment').cells[store];
+    assert.equal(exact.unitPrice, 70.8); assert.equal(exact.substitute, null);
+    near(quote.totals[store].amount, quote.lines.reduce((s, l) => s + (l.cells[store].lineTotal || 0), 0), 0.001);
+  }
+});
+
+test('a Browse Only product has no online price: the line says so and stays out of the total', () => {
+  const sel = JSON.parse(JSON.stringify(P.suggestedSelections(catalog)));
+  const hdz = catalog.products.find((p) => p.store === 'homedepot-3102' && /Timberline HDZ Charcoal/.test(p.name));
+  sel.covering['homedepot-3102'] = { productId: hdz.id, color: null, source: 'chosen' };
+  const quote = Q.buildQuote({ q: Q25, job: { waste: { pct: 10, source: 'typed' }, selections: sel }, catalog, today: '2026-12-09', stores: ['homedepot-3102'] });
+  const c = quote.lines.find((l) => l.slot === 'covering').cells['homedepot-3102'];
+  assert.equal(c.status, 'noPrice'); assert.equal(c.lineTotal, null); assert.equal(c.why, 'No online price, ask the store');
+  const t = quote.totals['homedepot-3102'];
+  assert.equal(t.status, 'incomplete'); assert.ok(t.missing.includes('Shingles / panels'));
+  near(t.amount, quote.lines.reduce((s, l) => s + (l.cells['homedepot-3102'].lineTotal || 0), 0), 0.001);
+});
+
+test('the basket estimate and the List tab agree for the same inputs (shingles, underlayment, ice and water)', () => {
+  const sel = P.suggestedSelections(catalog);
+  for (const store of STORES) for (const waste of [0, 10, 17]) for (const squares of [8, 25, 40]) {
+    const q = { ...Q25, areaSqft: squares * 100, squares, iceSqft: squares * 12 };
+    const quote = Q.buildQuote({ q, job: { waste: { pct: waste, source: 'typed' }, selections: sel }, catalog, today: '2026-12-09', stores: [store] });
+    const choices = Object.fromEntries(['covering', 'underlayment', 'iceWater'].map((s) => [s, P.findProduct(catalog, sel[s][store].productId)]));
+    const est = M.basketEstimate(prices.lines[store], { squares, waste, iceSqft: q.iceSqft, mode: 'list', choices }, store);
+    let listTotal = 0;
+    for (const slot of ['covering', 'underlayment', 'iceWater']) {
+      const c = quote.lines.find((l) => l.slot === slot).cells[store];
+      const e = est.lines.find((l) => l.key === slot);
+      assert.equal(e.qty, c.qty, `${store} ${slot} qty at ${squares} sq, ${waste}%`); assert.equal(e.unitPrice, c.unitPrice); assert.equal(e.cost, c.lineTotal);
+      listTotal += c.lineTotal;
+    }
+    near(est.total, listTotal, 0.001);
+  }
+});
+
+test('a project saved with Sioux Falls stores is refused with a plain reason', () => {
+  const old = { format: 'rooftec-studio-project', version: 1, name: 'x', shownStore: 'homedepot-4301', house: { source: 'preset', pitch: 6 }, waste: { pct: 10 }, selections: { covering: { 'menards-3064': { productId: 'mn-1' } } }, typed: {} };
+  const r = F.parseProject(old, { stores: STORES });
+  assert.equal(r.ok, false); assert.match(r.errors[0], /Sioux Falls/);
 });
 
 test('the price bundle is small and has no external links except product pages', () => {

@@ -60,7 +60,7 @@ export function createDirectory(ctx) {
   let data = null;
   let unver = [];
   let prices = null; // catalog/suppliers/missoula-prices.json (null when it did not load)
-  const estState = { squares: null, waste: 10, iceSqft: null, shingle: 'cheapest' }; // shared by every basket estimate
+  const estState = { squares: null, waste: null, iceSqft: null, mode: null }; // shared by every basket estimate; null = start from the studio's roof and the List tab
   let failed = false;
   const st = { mode: 'radius', radius: 30, centre: 'office', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: true, mapStyle: 'sat', mapTall: false };
   try { Object.assign(st, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (_) { /* storage blocked */ }
@@ -256,7 +256,7 @@ export function createDirectory(ctx) {
     const lowNote = s.note ? el('p', { class: s.own ? 'dir-own' : 'dir-low' }, s.note) : null;
     const pinfo = prices ? supplierPriceInfo(prices, s.id) : null;
     const priceBlock = !pinfo ? null : pinfo.kind === 'public'
-      ? pricePanel(el, prices, pinfo, { estimate: (i) => estimateNode(el, prices, i, estState, () => { try { return ctx.roofQuantities?.() || null; } catch (_) { return null; } }) })
+      ? pricePanel(el, prices, pinfo, { estimate: (i) => estimateNode(el, prices, i, estState, ctx.studioEstimate || {}) })
       : badgeNode(el, pinfo);
     const place = s.inCity ? `${s.place} city limits` : s.cdp ? `${s.cdp} (unincorporated)` : `${s.city} area, outside city limits`;
     const root = el('li', { class: `dir-card ${s.cls}`, 'data-slug': s.id },

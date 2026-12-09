@@ -1,0 +1,32 @@
+{
+ "homedepot-3102": {
+  "covering": "substitute",
+  "ridgeCap": "substitute",
+  "starter": "substitute",
+  "underlayment": "exact",
+  "iceWater": "exact",
+  "dripEdge": "substitute",
+  "ridgeVent": "exact",
+  "valley": "substitute"
+ },
+ "homedepot-3106": {
+  "covering": "substitute",
+  "ridgeCap": "substitute",
+  "starter": "substitute",
+  "underlayment": "exact",
+  "iceWater": "exact",
+  "dripEdge": "substitute",
+  "ridgeVent": "exact",
+  "valley": "substitute"
+ },
+ "homedepot-3105": {
+  "covering": "substitute",
+  "ridgeCap": "substitute",
+  "starter": "substitute",
+  "underlayment": "exact",
+  "iceWater": "exact",
+  "dripEdge": "substitute",
+  "ridgeVent": "exact",
+  "valley": "substitute"
+ }
+}

@@ -1,5 +1,5 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
-// node run_all.js [part]   parts: tabs, suppliers, prices, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// node run_all.js [part]   parts: tabs, suppliers, prices, list, lab, wasm, phone, dark, webgpu, iframe (default: all)
 const fs = require('fs');
 const { open, errors } = require('./lib');
 // LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
@@ -131,7 +131,7 @@ async function webgpu() {
 }
 
 
-// Supplier directory (Missoula default, Sioux Falls second): region switch, city dropdown, radius, centre, filters, map.
+// Supplier directory (default) and the Home Depot products and prices: region switch, city dropdown, radius, centre, filters, map.
 async function suppliers() {
   const res = { steps: {} };
   const shot = (page, n) => page.screenshot({ path: `${SH}/sup-${n}.png` });
@@ -184,10 +184,10 @@ async function suppliers() {
   res.card = await page.evaluate(() => { const c = document.querySelector('#supDir .dir-card'); return { del: c.querySelector('.dir-del')?.innerText, tel: c.querySelector('a[href^="tel:"]')?.getAttribute('href'), logo: !!c.querySelector('.dir-logo img'), imgOk: c.querySelector('.dir-logo img')?.complete && c.querySelector('.dir-logo img').naturalWidth > 0 }; });
   res.brokenLogos = await page.evaluate(() => [...document.querySelectorAll('#supDir .dir-logo img')].filter((i) => i.complete && i.naturalWidth === 0).length);
   // switch to Sioux Falls and back
-  await page.click('#region-sioux-falls'); await page.waitForTimeout(300);
-  res.siouxFalls = await page.evaluate(() => ({ region: window.roofStudio.region(), text: document.querySelector('#storePicker').innerText.slice(0, 200), dir: !!document.querySelector('#supDir .dir-card') }));
-  await shot(page, 'desktop-sioux-falls');
-  res.siouxProducts = await page.evaluate(async () => { window.roofStudio.materialsNav({ level: 2, supplier: 'menards-3064' }); await new Promise((r) => setTimeout(r, 200)); return document.querySelector('#matBody').innerText.slice(0, 120); });
+  await page.click('#region-products'); await page.waitForTimeout(300);
+  res.productsRegion = await page.evaluate(() => ({ region: window.roofStudio.region(), text: document.querySelector('#storePicker').innerText.slice(0, 200), dir: !!document.querySelector('#supDir .dir-card') }));
+  await shot(page, 'desktop-products');
+  res.hdProducts = await page.evaluate(async () => { window.roofStudio.materialsNav({ level: 2, supplier: 'homedepot-3102' }); await new Promise((r) => setTimeout(r, 200)); return document.querySelector('#matBody').innerText.slice(0, 120); });
   await page.evaluate(() => window.roofStudio.materialsNav({ level: 1 }));
   await page.click('#region-missoula'); await page.waitForSelector('#supDir .dir-card');
   res.backToMissoula = await page.evaluate(() => window.roofStudio.region());
@@ -247,7 +247,7 @@ async function prices() {
   await page.evaluate((sel) => { const e = document.querySelector(sel + ' details.px-est'); e.open = true; e.scrollIntoView({ block: 'center' }); }, hd);
   await page.waitForTimeout(400);
   res.estDefault = await page.evaluate((sel) => ({ squares: document.querySelector(sel + ' input[data-k="squares"]').value, waste: document.querySelector(sel + ' input[data-k="waste"]').value, text: document.querySelector(sel + ' .px-eout').innerText.slice(0, 400) }), hd);
-  await page.fill(hd + ' input[data-k="squares"]', '25'); await page.fill(hd + ' input[data-k="ice"]', '300'); await page.waitForTimeout(200);
+  await page.fill(hd + ' input[data-k="squares"]', '25'); await page.fill(hd + ' input[data-k="ice"]', '300'); await page.fill(hd + ' input[data-k="waste"]', '10'); await page.selectOption(hd + ' select[data-k="mode"]', 'cheapest'); await page.waitForTimeout(200);
   res.est = await page.evaluate((sel) => ({ total: document.querySelector(sel + ' .px-etotal').innerText, rows: [...document.querySelectorAll(sel + ' .px-etable tbody tr[data-line]')].map((r) => r.innerText.replace(/\s+/g, ' ')), text: document.querySelector(sel + ' .px-est').innerText, waste: document.querySelector(sel + ' input[data-k="waste"]').value }), hd);
   await shot(page, 'desktop-hd-estimate');
   await page.fill(hd + ' input[data-k="waste"]', '0'); await page.waitForTimeout(150);
@@ -292,10 +292,94 @@ async function prices() {
   }
 }
 
+// The priced List tab (Home Depot Missoula, Helena, Kalispell): store picker, header, substitutes, bulk tier, no-price lines, nails hints,
+// agreement with the supplier card basket estimate, no Sioux Falls price, screenshots (desktop and phone, light and dark).
+async function list() {
+  const res = { steps: {} };
+  const money = (t) => Number(String(t).replace(/[^0-9.]/g, ''));
+  const open1 = async (scheme, width, height, mobile) => {
+    const o = await open({ url: `${BASE}/?measured=${HOUSE}&tab=list`, width, height, scheme, mobile });
+    o.page.setDefaultTimeout(120000);
+    o.reqs = []; o.page.on('request', (r) => o.reqs.push(r.url()));
+    await o.page.waitForSelector('#sfListBody .sf-card');
+    return o;
+  };
+  const { browser, page, logs, reqs } = await open1('light', 1280, 900, false);
+  const read = () => page.evaluate(() => {
+    const q = window.roofStudio.quote();
+    return { header: document.querySelector('#sfLHead .sf-hd')?.innerText, age: document.querySelector('#sfLHead .hint')?.innerText, text: document.querySelector('#quotePane').innerText,
+      stores: q.stores.map((s) => s.id), shown: q.shownStore, totals: Object.fromEntries(q.stores.map((s) => [s.id, q.totals[s.id].text])),
+      lines: q.lines.map((l) => { const c = l.cells[q.shownStore]; return { slot: l.slot, status: c.status, product: c.name, qty: c.qty, unit: c.unit, unitPrice: c.unitPrice, total: c.lineTotal, substitute: !!c.substitute, bulk: c.bulkApplied, fetched: c.fetched, why: c.why }; }) };
+  });
+  res.picker = await page.evaluate(() => [...document.querySelectorAll('#sfLCtl .sf-roofsw button')].map((b) => b.innerText));
+  res.missoula = await read();
+  await page.screenshot({ path: `${SH}/list-desktop-light.png` });
+  await page.evaluate(() => document.querySelector('#sfListBody .sf-card').scrollIntoView());
+  // 1. every store: header names the store, every product line priced from that store, counts of exact / substitute / no price
+  res.byStore = {};
+  for (const [id, label] of [['homedepot-3102', 'Missoula'], ['homedepot-3106', 'Helena'], ['homedepot-3105', 'Kalispell']]) {
+    await page.click(`#sfLCtl .sf-roofsw button:has-text("${label}")`); await page.waitForTimeout(400);
+    const r = await read();
+    const prod = r.lines.filter((l) => !['nails', 'deckRepair'].includes(l.slot));
+    res.byStore[id] = { header: r.header, shown: r.shown, stores: r.stores, exact: prod.filter((l) => l.status === 'priced' && !l.substitute).length, substitute: prod.filter((l) => l.substitute).length,
+      noPrice: prod.filter((l) => l.status !== 'priced').length, lines: prod.map((l) => `${l.slot}:${l.status}${l.substitute ? ':sub' : ''}${l.bulk ? ':bulk' : ''}`), fetched: prod.every((l) => /^2026-12-0[89]$/.test(l.fetched || '')), total: r.totals[id], menards: /Menards|#4301/.test(r.text) };
+  }
+  await page.click('#sfLCtl .sf-roofsw button:has-text("Missoula")'); await page.waitForTimeout(300);
+  // 2. a Browse Only shingle: the line says no online price and stays out of the total
+  const hdzId = await page.evaluate(() => window.roofStudio.suppliers().then((c) => c.products.find((p) => p.store === 'homedepot-3102' && /Timberline HDZ Charcoal/.test(p.name))?.id));
+  await page.evaluate(async (id) => { await window.roofStudio.pickStore('covering', id); }, hdzId); await page.waitForTimeout(500);
+  res.hdz = await read();
+  res.hdzCard = await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Shingles / panels"]').innerText);
+  await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Shingles / panels"]').scrollIntoView({ block: 'start' })); await page.screenshot({ path: `${SH}/list-desktop-noprice.png` });
+  res.twinFollows = await page.evaluate(async () => { const q = window.roofStudio.project(); return Object.fromEntries(['homedepot-3102', 'homedepot-3106', 'homedepot-3105'].map((s) => [s, q.selections.covering[s]?.productId])); });
+  // 3. nails: the two reference prices, Murdoch's labelled online price; using one fills the typed amount
+  await page.evaluate(() => document.querySelector('#sfListBody .sf-card[aria-label="Fasteners"]').scrollIntoView({ block: 'center' }));
+  res.nails = await page.evaluate(() => [...document.querySelectorAll('#sfListBody .sf-nailrow')].map((n) => n.innerText));
+  await page.click('#sfListBody .sf-nailrow[data-store="murdochs-online"] button'); await page.waitForTimeout(300);
+  res.nailsUsed = await page.evaluate(() => { const q = window.roofStudio.quote(); const l = q.lines.find((x) => x.slot === 'nails'); const c = l.cells[q.shownStore]; return { status: c.status, total: c.lineTotal, text: c.totalText }; });
+  await page.screenshot({ path: `${SH}/list-desktop-nails.png` });
+  // 4. no Sioux Falls: no request for its catalog, nothing from the store sites, the list text names none of it
+  res.requests = await page.evaluate(() => { const n = performance.getEntriesByType('resource').map((r) => r.name); return { siouxCatalog: n.filter((u) => /sioux-falls/.test(u)).length, missoulaCatalog: n.filter((u) => /missoula-products\.json/.test(u)).length, storeSites: n.filter((u) => { try { return /homedepot\.com|murdochs\.com/.test(new URL(u).hostname); } catch (_) { return false; } }).length }; });
+  res.noSioux = await page.evaluate(() => ({ list: !/Menards|#4301|menards/.test(document.querySelector('#quotePane').innerText), materials: !/Menards|menards-3064/.test(document.querySelector('.pane[data-pane="materials"]').innerText) }));
+  res.errors = errors(logs);
+  await browser.close();
+  // 5. agreement: a fresh page, the supplier card estimate (the List's choices, the studio roof and the List's waste) vs the List lines
+  const a = await open1('light', 1280, 900, false);
+  await a.page.click('#sfLCtl .sf-roofsw button:has-text("Missoula")');
+  const listLines = await a.page.evaluate(() => { const q = window.roofStudio.quote(); const c = (s) => q.lines.find((l) => l.slot === s)?.cells[q.shownStore]; return { covering: c('covering').lineTotal, underlayment: c('underlayment').lineTotal, iceWater: c('iceWater').lineTotal }; });
+  await a.page.click('.tab[data-tab="materials"]'); await a.page.waitForSelector('#supDir .dir-card');
+  await a.page.click('#supDir .sf-seg button:has-text("100 mi")'); await a.page.waitForTimeout(300);
+  const sel = '#supDir .dir-card[data-slug="home-depot-missoula"]';
+  await a.page.evaluate((s) => { const c = document.querySelector(s); c.querySelector('details.dir-price').open = true; const e = c.querySelector('details.px-est'); e.open = true; e.scrollIntoView({ block: 'center' }); }, sel);
+  await a.page.waitForTimeout(500);
+  res.agreement = await a.page.evaluate((s) => ({ mode: document.querySelector(s + ' select[data-k="mode"]').value, squares: document.querySelector(s + ' input[data-k="squares"]').value, waste: document.querySelector(s + ' input[data-k="waste"]').value, ice: document.querySelector(s + ' input[data-k="ice"]').value,
+    lines: Object.fromEntries([...document.querySelectorAll(s + ' .px-etable tbody tr[data-line]')].map((r) => [r.dataset.line, r.querySelector('td[data-l="Cost"]').innerText])), total: document.querySelector(s + ' .px-etotal').innerText }), sel);
+  res.agreement.list = listLines;
+  res.agreement.listSum = Math.round((listLines.covering + listLines.underlayment + listLines.iceWater) * 100) / 100;
+  res.agreement.estimateSum = money(res.agreement.total);
+  await a.page.screenshot({ path: `${SH}/list-agreement-card.png` });
+  res.agreement.errors = errors(a.logs);
+  await a.browser.close();
+  // 6. screenshots of the List tab: desktop dark, phone light and dark
+  for (const [scheme, w, h, mobile, name] of [['dark', 1280, 900, false, 'list-desktop-dark'], ['light', 390, 844, true, 'list-phone-light'], ['dark', 390, 844, true, 'list-phone-dark']]) {
+    const o = await open1(scheme, w, h, mobile);
+    await o.page.waitForTimeout(400);
+    const hs = await o.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await o.page.screenshot({ path: `${SH}/${name}.png` });
+    await o.page.evaluate(() => document.querySelector('#sfListBody .sf-card').scrollIntoView({ block: 'start' })); await o.page.waitForTimeout(300);
+    await o.page.screenshot({ path: `${SH}/${name}-lines.png` });
+    res.steps[name] = { hscroll: hs, errors: errors(o.logs) };
+    await o.browser.close();
+  }
+  save('list', res);
+  console.log('list', JSON.stringify({ picker: res.picker, byStore: Object.fromEntries(Object.entries(res.byStore).map(([k, v]) => [k, [v.exact, v.substitute, v.noPrice]])), requests: res.requests, noSioux: res.noSioux, agreement: [res.agreement.listSum, res.agreement.estimateSum], errors: res.errors, steps: res.steps }));
+}
+
 (async () => {
   if (want('tabs')) await tabs();
   if (want('suppliers')) await suppliers();
   if (want('prices')) await prices();
+  if (want('list')) await list();
   if (want('lab')) await lab('', 'lab');
   if (want('wasm')) await lab('/wasm', 'lab-wasm');
   if (want('phone')) { await phone('light'); await phone('dark'); }

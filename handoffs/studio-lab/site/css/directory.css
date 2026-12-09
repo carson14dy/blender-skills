@@ -170,3 +170,4 @@
 .px-etable .px-total { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 4px; }
 .px-in input { width: 100px; }
 .px-in select { width: 132px; }
+.px-noprice { color: var(--caution); font-size: 12px; }

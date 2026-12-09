@@ -16,7 +16,7 @@ types the host does not serve and prints `UNSERVED <path>` on stderr.
 
 `run_all.js` uses the preinstalled Playwright Chromium (`require('playwright')`; do not install
 another). Parts: `tabs` (every studio tab, the toolbar, build playback, product change, snapshot,
-switching houses), `suppliers` (the Missoula directory, map and Sioux Falls switch), `prices` (the shelf-price panels, badges, $/sq math, basket estimate and no external requests; its data and math unit tests run with `node --test scripts/test/prices.test.mjs`), `lab` and `wasm` (all four Lab tests under each policy), `phone` (390 px, light and
+switching houses), `suppliers` (the Missoula directory, map and Sioux Falls switch), `list` (the priced List tab on the Home Depot Missoula, Helena and Kalispell prices: store switch, header, substitutes, bulk price, no-price lines, nail hints, List vs card-estimate agreement, no Sioux Falls, screenshots), `prices` (the shelf-price panels, badges, $/sq math, basket estimate and no external requests; its data and math unit tests run with `node --test scripts/test/prices.test.mjs`), `lab` and `wasm` (all four Lab tests under each policy), `phone` (390 px, light and
 dark, the drawer, tiles and splats on), `dark`, and `webgpu` (the real WebGPU path). Environment
 variables: `LAB_URL` (default `http://127.0.0.1:8765`), `LAB_TEST_OUT`, `LAB_HOUSE` (default
 `1601-s-discovery-ave`). Results land in `LAB_TEST_OUT/results/*.json`, screenshots in `shots/`.

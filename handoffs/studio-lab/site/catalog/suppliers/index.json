@@ -8,10 +8,16 @@
    "kind": "suppliers"
   },
   {
-   "id": "sioux-falls",
-   "name": "Sioux Falls, SD",
-   "file": "sioux-falls.json",
+   "id": "products",
+   "name": "Products and prices (Home Depot Missoula, Helena, Kalispell)",
+   "file": "missoula-products.json",
    "kind": "priced catalog"
+  },
+  {
+   "id": "prices",
+   "name": "Supplier shelf prices",
+   "file": "missoula-prices.json",
+   "kind": "price panels"
   }
  ]
 }

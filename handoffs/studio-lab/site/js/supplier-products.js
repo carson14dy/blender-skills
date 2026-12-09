@@ -1,15 +1,22 @@
 // Store product -> studio product (render recipe), and the layer option a store
 // product sets on the other layers. Pure: no DOM, no three.js, importable by node --test.
 //
-// Reads the Sioux Falls store catalog (catalog/suppliers/sioux-falls.json). Version 2
-// adds `hex`, `palette`, `colorSource`, `colorCheck` and `pbr` on color entries and
-// `hex`, `palette`, `colorSource` on the product (its listed color). Version 1 has
-// none of them: every product then draws in neutral gray, marked "color not sampled".
+// Reads the Missoula store catalog (catalog/suppliers/missoula-products.json, built from the public Home Depot
+// prices of handoffs/suppliers-mt). The file has one record per Home Depot item with a `prices` map for the three
+// Montana stores; `expandCatalog` turns it into one record per store (`hd-<item>@<store number>`), so the rest of
+// the studio keeps working with `product.store`, `product.price` and `product.stock`. No Sioux Falls price exists here.
+// Colors come with `hex`, `palette`, `colorSource`, `colorCheck` and `pbr` on color entries and
+// `hex`, `palette`, `colorSource` on the product (its listed color). A product without them draws in neutral gray,
+// marked "color not sampled".
 
 import { hashString, hexToRgb, rgbToHex, slugify } from './util.js';
 
-export const STORE_IDS = ['menards-3064', 'homedepot-4301'];
-const STORE_SHORT = { 'menards-3064': 'Menards', 'homedepot-4301': 'Home Depot' };
+export const STORE_IDS = ['homedepot-3102', 'homedepot-3106', 'homedepot-3105'];
+const STORE_SHORT = { 'homedepot-3102': 'Home Depot Missoula', 'homedepot-3106': 'Home Depot Helena', 'homedepot-3105': 'Home Depot Kalispell' };
+/** '#3102' for 'homedepot-3102'. */
+export const storeNumber = (storeId) => String(storeId || '').split('-')[1] || '';
+/** The expanded id of a base product at a store: 'hd-123' at 'homedepot-3102' -> 'hd-123@3102'. */
+export const storeProductId = (baseId, storeId) => `${baseId}@${storeNumber(storeId)}`;
 
 /** Slots of a job: the layer ids that take a store product, plus `valley`. */
 export const SLOTS = ['covering', 'ridgeCap', 'starter', 'underlayment', 'iceWater', 'dripEdge', 'ridgeVent', 'valley'];
@@ -18,21 +25,33 @@ export const SLOTS = ['covering', 'ridgeCap', 'starter', 'underlayment', 'iceWat
 export const NEUTRAL = '#808080';
 
 /**
- * Suggested products for a new job (the test basket). `color: null` means the product's
- * listed color. Shown with a "suggested" tag until the user picks or confirms.
+ * The raw Missoula file -> the catalog the studio uses: { stores, storeOrder, label, suggested, products }, one product
+ * record per store. Each record is the shared product plus `store`, `baseId`, `price` ({ shelf, per, was, bulk: { q, p }, fa }),
+ * `stock` ({ inStock, qty } when the store showed it) and `availability`. A store that does not list the item has no record.
  */
-export const SUGGESTED = deepFreeze({
-  covering: { 'menards-3064': { productId: 'mn-1444450489132', color: 'Sierra Gray' }, 'homedepot-4301': { productId: 'hd-309755006', color: 'Charcoal' } },
-  ridgeCap: { 'menards-3064': { productId: 'mn-1642874276146419', color: null }, 'homedepot-4301': { productId: 'hd-206593176', color: null } },
-  starter: { 'menards-3064': { productId: 'mn-1444450475975', color: null }, 'homedepot-4301': { productId: 'hd-202052408', color: null } },
-  underlayment: { 'menards-3064': { productId: 'mn-1444450500228', color: null }, 'homedepot-4301': { productId: 'hd-340399395', color: null } },
-  iceWater: { 'menards-3064': { productId: 'mn-1444450479015', color: null }, 'homedepot-4301': { productId: 'hd-100083275', color: null } },
-  dripEdge: { 'menards-3064': { productId: 'mn-1444424196953', color: null }, 'homedepot-4301': { productId: 'hd-100087282', color: null } },
-  ridgeVent: { 'menards-3064': { productId: 'mn-1444450488871', color: null }, 'homedepot-4301': { productId: 'hd-316349297', color: null } },
-  valley: { 'menards-3064': { productId: 'mn-1444448528388', color: null }, 'homedepot-4301': { productId: 'hd-100096067', color: null } },
-});
+export function expandCatalog(raw) {
+  if (!raw || !Array.isArray(raw.products)) return null;
+  const products = [];
+  for (const b of raw.products) {
+    const { prices, ...shared } = b;
+    for (const store of raw.storeOrder || STORE_IDS) {
+      const pr = prices?.[store];
+      if (!pr) continue;
+      const { shelf, per, was, bulk, fa, av, st, ver } = pr;
+      const price = { per: per || 'each' };
+      if (shelf != null) price.shelf = shelf;
+      if (was != null) price.was = was;
+      if (bulk) price.bulk = { q: bulk.q, p: bulk.p };
+      if (fa) price.fa = fa;
+      const rec = { ...shared, id: storeProductId(b.id, store), baseId: b.id, store, price, availability: av ?? null };
+      if (st) rec.stock = { inStock: st.inStock ?? null, qty: st.qty ?? null };
+      if (ver) rec.verified = ver;
+      products.push(rec);
+    }
+  }
+  return { version: raw.version, region: raw.region, generated: raw.generated, storeOrder: raw.storeOrder || STORE_IDS, label: raw.label, stores: raw.stores, suggested: raw.suggested, nails: raw.nails || {}, products };
+}
 
-function deepFreeze(o) { for (const v of Object.values(o)) if (v && typeof v === 'object') deepFreeze(v); return Object.freeze(o); }
 
 /** The product with this id, or null. */
 export function findProduct(catalog, productId) {
@@ -41,7 +60,9 @@ export function findProduct(catalog, productId) {
 
 /**
  * The suggested choice for every slot and store: { slot: { storeId: Choice | null } },
- * Choice = { productId, color, source: 'suggested' }. A product missing from the catalog gives null.
+ * Choice = { productId, color, source: 'suggested', sub? }. `sub` ({ for, why }) marks a substitute: the product the
+ * old suggestion named is not carried at this store (or has no online price) and this is the closest priced equivalent.
+ * A product missing from the catalog gives null.
  */
 export function suggestedSelections(catalog) {
   const byId = new Map((catalog?.products || []).map((p) => [p.id, p]));
@@ -49,15 +70,15 @@ export function suggestedSelections(catalog) {
   for (const slot of SLOTS) {
     out[slot] = {};
     for (const store of STORE_IDS) {
-      const s = SUGGESTED[slot][store];
-      const sp = byId.get(s.productId);
-      out[slot][store] = sp ? { productId: sp.id, color: s.color ?? defaultColor(sp), source: 'suggested' } : null;
+      const s = catalog?.suggested?.[store]?.[slot];
+      const sp = s?.id ? byId.get(storeProductId(s.id, store)) : null;
+      out[slot][store] = sp ? { productId: sp.id, color: defaultColor(sp), source: 'suggested', ...(s.sub ? { sub: s.sub } : {}) } : null;
     }
   }
   return out;
 }
 
-/** "Menards" / "Home Depot" (the catalog's store name for any other store). */
+/** "Home Depot Missoula" (the catalog's store name for any other store). */
 export function storeName(storeId, catalog = null) {
   return STORE_SHORT[storeId] || catalog?.stores?.[storeId]?.name || storeId || '';
 }

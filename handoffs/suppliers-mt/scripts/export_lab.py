@@ -42,7 +42,8 @@ doc = {'region': 'missoula', 'generated': d['generated'], 'defaultCentre': 'offi
 json.dump(doc, open(os.path.join(out, 'missoula.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 json.dump({'default': 'missoula', 'regions': [
     {'id': 'missoula', 'name': 'Missoula, MT', 'file': 'missoula.json', 'kind': 'suppliers'},
-    {'id': 'sioux-falls', 'name': 'Sioux Falls, SD', 'file': 'sioux-falls.json', 'kind': 'priced catalog'}]},
+    {'id': 'products', 'name': 'Products and prices (Home Depot Missoula, Helena, Kalispell)', 'file': 'missoula-products.json', 'kind': 'priced catalog'},
+    {'id': 'prices', 'name': 'Supplier shelf prices', 'file': 'missoula-prices.json', 'kind': 'price panels'}]},
     open(os.path.join(out, 'index.json'), 'w'), indent=1)
 # the stores with no roofing item confirmed (collapsed "Not verified" list in the app)
 u = json.load(open(os.path.join(ROOT, 'unverified.json')))

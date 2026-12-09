@@ -9,8 +9,8 @@ export const PROJECT_VERSION = 1;
 /** Keys never written to a project file at any depth: images stay out of project files. */
 const HEAVY_KEYS = new Set(['image', 'swatch', 'dataUrl']);
 /** Fields of a store product kept in the price snapshot (rebateThrough so the rebate block still reads right). */
-const ITEM_KEYS = ['name', 'shelf', 'per', 'startingAt', 'rebate', 'rebateThrough', 'coverage', 'pieceFt', 'packCount'];
-const COMPARE_KEYS = ['shelf', 'per', 'startingAt', 'rebate', 'coverage', 'pieceFt', 'packCount'];
+const ITEM_KEYS = ['name', 'shelf', 'per', 'startingAt', 'rebate', 'rebateThrough', 'coverage', 'pieceFt', 'packCount', 'bulk', 'fa'];
+const COMPARE_KEYS = ['shelf', 'per', 'startingAt', 'rebate', 'coverage', 'pieceFt', 'packCount', 'bulk'];
 
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isObj = (x) => x != null && typeof x === 'object' && !Array.isArray(x);
@@ -39,7 +39,8 @@ const roundDeep = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k
 export function snapshotItem(p) {
   const pr = p.price || {};
   const src = { name: p.name ?? null, shelf: pr.shelf ?? null, per: pr.per ?? null, startingAt: !!pr.startingAt, rebate: pr.rebate ?? null,
-    rebateThrough: pr.rebateThrough ?? null, coverage: p.coverage ? { ...p.coverage } : null, pieceFt: p.pieceFt ?? null, packCount: p.packCount ?? null };
+    rebateThrough: pr.rebateThrough ?? null, coverage: p.coverage ? { ...p.coverage } : null, pieceFt: p.pieceFt ?? null, packCount: p.packCount ?? null,
+    bulk: pr.bulk ? { ...pr.bulk } : null, fa: pr.fa ?? null };
   return Object.fromEntries(ITEM_KEYS.map((k) => [k, src[k]]));
 }
 
@@ -144,6 +145,9 @@ export function parseProject(text, { stores = STORE_IDS, slots = SLOTS } = {}) {
   if (p.version > PROJECT_VERSION) return fail(`This project was saved by a newer studio (file version ${p.version}); this studio opens version ${PROJECT_VERSION}. Update the studio to open it.`);
   const errors = [];
   const storeOk = (s) => stores.includes(s);
+  const LEGACY = ['menards-3064', 'homedepot-4301'];
+  const legacy = [p.shownStore, p.roof?.store, ...Object.values(isObj(p.selections) ? p.selections : {}).flatMap((b) => Object.keys(isObj(b) ? b : {}))].some((s) => LEGACY.includes(s));
+  if (legacy) return fail('This project was priced from Sioux Falls store snapshots (Menards, Home Depot #4301), which this studio no longer uses. Start a new roof and choose Home Depot Missoula products to get Missoula prices.');
   if (p.shownStore != null && !storeOk(p.shownStore)) errors.push(`Unknown store "${p.shownStore}" in shownStore.`);
   if (p.roof?.source === 'store' && p.roof.store != null && !storeOk(p.roof.store)) errors.push(`Unknown store "${p.roof.store}" in roof.`);
   if (p.selections != null && !isObj(p.selections)) errors.push('selections must be an object.');
