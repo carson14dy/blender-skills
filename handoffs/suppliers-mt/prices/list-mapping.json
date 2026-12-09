@@ -5,7 +5,7 @@
   "starter": "brandMatch",
   "underlayment": "exact",
   "iceWater": "exact",
-  "dripEdge": "substitute",
+  "dripEdge": "substitute (galvanized steel)",
   "ridgeVent": "exact",
   "valley": "substitute"
  },
@@ -15,7 +15,7 @@
   "starter": "brandMatch",
   "underlayment": "exact",
   "iceWater": "exact",
-  "dripEdge": "substitute",
+  "dripEdge": "substitute (galvanized steel)",
   "ridgeVent": "exact",
   "valley": "substitute"
  },
@@ -25,7 +25,7 @@
   "starter": "brandMatch",
   "underlayment": "exact",
   "iceWater": "exact",
-  "dripEdge": "substitute",
+  "dripEdge": "substitute (galvanized steel)",
   "ridgeVent": "exact",
   "valley": "substitute"
  }

@@ -226,3 +226,15 @@ test('hip and ridge cap and starter follow the shingle brand (brandMatch)', () =
     assert.equal(P.brandMatch(catalog, { ...oc, brand: '' }, 'starter'), null);
   }
 });
+
+test('drip edge default is metal: aluminum when priced, else galvanized steel marked substitute; never vinyl', () => {
+  const sel = P.suggestedSelections(catalog);
+  for (const store of STORES) {
+    const c = sel.dripEdge[store];
+    const sp = P.findProduct(catalog, c.productId);
+    assert.ok(!/vinyl/i.test(sp.name), `vinyl drip edge at ${store}`);
+    assert.match(sp.name, /alumin|galvaniz|steel/i);
+    assert.ok(sp.price.shelf / sp.pieceFt <= 3, 'plausible $ per foot');
+    if (!/alumin/i.test(sp.name)) assert.match(c.sub?.why || '', /aluminum/i, `fallback at ${store} says why`);
+  }
+});

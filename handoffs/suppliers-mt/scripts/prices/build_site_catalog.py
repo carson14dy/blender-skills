@@ -166,6 +166,32 @@ for store in STORES:
         suggested[store]['covering'] = {'id': best['id'], 'exact': False, 'rule': 'cheapest'}
         report[store]['covering'] = 'cheapest'
 
+# Owner rule (2026-12-09): drip edge is aluminum. When no aluminum drip edge has an online price at a store (all are
+# Browse Only in Dec 2026), the closest priced metal: galvanized steel drip edge, marked substitute with the reason. Never
+# vinyl. Ranking: aluminum first, then in stock, then a white or unpainted finish, then lowest $ per foot.
+DRIP = re.compile(r'drip edge|eave drip', re.I)
+for store in STORES:
+    cands, alu_listed = [], False
+    for p in plist:
+        if p['layer'] != 'dripEdge' or p['kind'] != 'dripEdge' or not DRIP.search(p['name']) or re.search(r'vinyl|vent pipe', p['name'], re.I): continue
+        alu = bool(re.search(r'alumin', p['name'], re.I))
+        alu_listed |= alu
+        pr = p['prices'].get(store) or {}
+        if pr.get('shelf') is None or not p.get('pieceFt') or not (alu or re.search(r'galvaniz|steel', p['name'], re.I)): continue
+        if pr['shelf'] / p['pieceFt'] > 3: continue  # plausibility: standard drip edge is about $0.50-2.50 per foot (drops imported specialty trim)
+        neutral = bool(re.search(r'\bwhite\b', p['name'], re.I)) or not re.search(r'\bin \w+|black|brown|gray|grey', p['name'], re.I)
+        cands.append((not alu, not (pr.get('st') or {}).get('inStock'), not neutral, round(pr['shelf'] / p['pieceFt'], 4), p['name'], p))
+    if not cands: continue
+    best = min(cands, key=lambda r: r[:5])
+    if not best[0]:
+        suggested[store]['dripEdge'] = {'id': best[-1]['id'], 'exact': False, 'rule': 'aluminum'}
+        report[store]['dripEdge'] = 'aluminum'
+    else:
+        why = 'Aluminum drip edge has no online price at this Home Depot (Browse Only)' if alu_listed else 'This Home Depot lists no aluminum drip edge'
+        suggested[store]['dripEdge'] = {'id': best[-1]['id'], 'exact': False, 'rule': 'aluminumFallback',
+                                        'sub': {'for': 'Aluminum drip edge', 'why': why + ': galvanized steel drip edge, the closest priced metal.'}}
+        report[store]['dripEdge'] = 'substitute (galvanized steel)'
+
 # Owner rule (2026-12-09): hip and ridge cap and starter match the default shingle's brand (manufacturer system warranty).
 # Ridge cap: same colour as the shingle first, then in stock, then lowest $ per foot. Starter: in stock, then lowest $ per foot.
 # A store with no priced same-brand product keeps the closest-match default above.
