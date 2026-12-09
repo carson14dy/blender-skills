@@ -135,6 +135,7 @@ def aggregate(events, zone_map, y0=Y0, y1=Y1, counties=COUNTIES):
                 old = out[fips]['seen'][key]
                 if mag is not None and (old['mag'] is None or mag > old['mag']):
                     old['mag'] = mag
+                    old['place'] = clean_place(r, via_zone)   # the place that holds the strongest figure
                 continue
             rec = {'d': f'{ym[:4]}-{ym[4:6]}-{day:02d}', 't': r.get('BEGIN_TIME', '').zfill(4), 'mag': mag,
                    'type': r['EVENT_TYPE'], 'place': clean_place(r, via_zone), 'zone': via_zone, 'y': int(ym[:4])}
@@ -160,6 +161,12 @@ def summarize(agg, y0=Y0, y1=Y1, counties=COUNTIES):
                 block['recent'] = [{'d': e['d'], 'sizeIn': e['mag'], 'place': e['place']} for e in ev[:RECENT]]
             elif kind == 'wind':
                 block['maxKt'] = max(mags) if mags else None
+                top = max((e for e in ev if e['mag'] is not None), key=lambda e: e['mag'], default=None)
+                block['maxKtEvent'] = {'d': top['d'], 'place': top['place'], 'zone': top['zone']} if top else None
+                named = max((e for e in ev if e['mag'] is not None and not e['zone']), key=lambda e: e['mag'], default=None)
+                # the strongest gust reported at a named place (not a forecast-zone event, which can be a mountain gauge)
+                block['maxKtPlace'] = named['mag'] if named else None
+                block['maxKtPlaceEvent'] = {'d': named['d'], 'place': named['place']} if named else None
                 block['recent'] = [{'d': e['d'], 'kt': e['mag'], 'type': WIND_TAG[e['type']], 'place': e['place']} for e in ev[:RECENT]]
             else:
                 block['recent'] = [{'d': e['d'], 'type': e['type'], 'place': e['place']} for e in ev[:RECENT]]
@@ -175,6 +182,8 @@ NOTES = [
     'correlation file; one zone event counts once per storm, day and type in every county the zone touches, so those counts run high. '
     '"fromZones" says how many of a count came that way.',
     'Zone-based high-wind gusts can come from a mountain-top gauge, so a county maxKt may overstate wind at the houses.',
+    'maxKt is the strongest gust of any event; maxKtEvent says which (zone true = a forecast-zone event). maxKtPlace is the strongest at a named place, '
+    'with maxKtPlaceEvent; use it for valley wind.',
     'maxIn and maxKt are null when no event had a recorded size or speed (unknown is not zero).',
     'Hail size is in inches; gusts are in knots (1 kt = 1.15 mph). Place names are the database\'s nearest place or the zone name.',
 ]

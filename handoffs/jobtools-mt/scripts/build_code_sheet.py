@@ -19,6 +19,7 @@ TODAY = os.environ.get('JT_TODAY', '2026-12-09')
 ASCE = src('ASCE 7 Hazard Tool (free, read on screen)', 'https://ascehazardtool.org/')
 ICC_IRC9 = src('ICC IRC 2021, chapter 9 roof assemblies', 'https://codes.iccsafe.org/content/IRC2021P2/chapter-9-roof-assemblies')
 DLI_CODES = src('Montana DLI Building Codes Program', 'https://bsd.dli.mt.gov/building-codes-permits/')
+DLI_SNOW = src('Montana DLI: Snow Load Information', 'https://bsd.dli.mt.gov/Building-Codes-Permits/snow-load-information')
 DLI_STATE_PERMIT = src('Montana DLI: is a state building permit needed',
                        'https://bsd.dli.mt.gov/building-codes-permits/permit-applications/building-permits/state-building-permit')
 ARM154 = src('ARM 24.301.154 (state adopts the IRC)',
@@ -79,8 +80,9 @@ def mt_common(office_fact, reroof_fact, ice_fact, irc_note_extra=''):
              'The 2024 codes are taking effect on the following September 26, 2026', 'confirmed', 'Measured', DLI_CODES, TODAY,
              'Banner on the state page, read directly; it does not name the IRC edition.'),
         ice_fact,
-        fact('min_roof_snow_load', 'Minimum roof snow load', 30, 'to-confirm', 'Draft', DLI_CODES, TODAY,
-             'Montana state minimum design roof snow load; use the ASCE 7 value when higher.', unit='psf'),
+        fact('min_roof_snow_load', 'Minimum roof snow load', 30, 'confirmed', 'Measured', DLI_SNOW, TODAY,
+             'State page read directly: "the minimum design roof snow load after allowed reductions shall be 30 psf"; the building official determines '
+             'the load, and outside certified jurisdictions the ASCE 7 Hazard Tool is used. Use the ASCE 7 value when it is higher.', unit='psf'),
         *asce_facts(),
         reroof_fact,
         office_fact,
@@ -127,7 +129,13 @@ def build_areas():
                  TODAY,
                  'The page offers "Schedule remote roof inspection", so roof work is inspected, but it does not state the permit rule in words.'),
             fact('ice_barrier', 'Ice barrier required?', 'to-confirm', 'to-confirm', 'Draft', ICC_IRC9, TODAY,
-                 'The county page has a "Snow and Wind" section; read it for the county design loads and ice-barrier rule.')),
+                 'The county page has a "Snow and Wind" section; no ice-barrier rule is stated there.'))
+        + [fact('county_design_gust', 'County stated design wind gust (3-second)', 105, 'confirmed', 'Measured',
+                src('Missoula County: Building Permits & Inspections', 'https://www.missoulacounty.gov/departments/public-works/building-permits-inspections/'),
+                TODAY,
+                'Page read directly: "Structures built within Missoula County must be able to withstand wind gusts of up to 105 mph for a three-second duration." '
+                'A check on the ASCE 7 value the owner pastes (design_wind_speed); the page also says snow load differs across the county, '
+                'found by latitude and longitude on the county GIS map.', unit='mph')],
     })
 
     # --- Helena / Lewis and Clark County
@@ -146,7 +154,8 @@ def build_areas():
                  TODAY,
                  'The page has a "Roofing Repair or Replacement" section with a Re-Roofing Application; it does not say "required" in words.'),
             fact('ice_barrier', 'Ice barrier required?', 'yes', 'to-confirm', 'Draft', helena_src, TODAY,
-                 'City page lists "Ice and Water Barrier Under-layment Required: Yes" (read by a fetch helper; our own fetch got 403). '
+                 'City page lists "Ice and Water Barrier Under-layment Required: Yes" (read by a fetch helper and by the screens lane; our own scripted fetch gets 403, '
+                 'and we do not work around that, so it is not marked confirmed). '
                  'The same page lists snow load 30 psf minimum and wind 106 mph (3-second); use ASCE 7 for the site.'),
             irc_note_extra='The Helena page lists the 2024 IRC; it is inconsistent about its dates, so the city edition is not settled.'),
     })

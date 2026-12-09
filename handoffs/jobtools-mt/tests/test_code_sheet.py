@@ -42,6 +42,31 @@ class CodeSheet(unittest.TestCase):
                 if f['status'] == 'confirmed':
                     self.assertEqual(f['valueLabel'], 'Measured')
 
+    def test_state_snow_load_confirmed_for_all_mt_areas(self):
+        for a in self.doc['areas']:
+            f = {x['key']: x for x in a['facts']}['min_roof_snow_load']
+            if a['state'] == 'MT':
+                self.assertEqual((f['value'], f['unit'], f['status'], f['valueLabel']), (30, 'psf', 'confirmed', 'Measured'))
+                self.assertIn('snow-load-information', f['source']['url'])
+            else:
+                self.assertIsNone(f['value'])
+
+    def test_missoula_county_gust_fact(self):
+        county = next(a for a in self.doc['areas'] if a['id'] == 'missoula-county')
+        f = {x['key']: x for x in county['facts']}['county_design_gust']
+        self.assertEqual((f['value'], f['unit'], f['status']), (105, 'mph', 'confirmed'))
+        self.assertIn('missoulacounty.gov', f['source']['url'])
+        # the owner's own ASCE 7 entry stays owner-entry beside it
+        self.assertEqual({x['key']: x for x in county['facts']}['design_wind_speed']['status'], 'owner-entry')
+        for a in self.doc['areas']:
+            if a['id'] != 'missoula-county':
+                self.assertNotIn('county_design_gust', {x['key'] for x in a['facts']})
+
+    def test_helena_ice_barrier_not_upgraded_without_own_read(self):
+        h = next(a for a in self.doc['areas'] if a['id'] == 'helena-lewis-clark')
+        f = {x['key']: x for x in h['facts']}['ice_barrier']
+        self.assertEqual((f['value'], f['status']), ('yes', 'to-confirm'))
+
     def test_no_street_addresses_or_emails(self):
         txt = json.dumps(self.doc)
         self.assertNotIn('@', txt)

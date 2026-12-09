@@ -53,6 +53,29 @@ class Storm(unittest.TestCase):
         for bad in ('Jane', 'Public', 'narrative', '5.00K', 'DAMAGE'):
             self.assertNotIn(bad, txt)
 
+    def test_max_kt_place_excludes_zone_events(self):
+        w = self.by['30063']['wind']
+        self.assertEqual(w['maxKt'], 70.0)                       # the zone high-wind event
+        self.assertTrue(w['maxKtEvent']['zone'])
+        self.assertEqual(w['maxKtPlace'], 52.0)                  # the Missoula thunderstorm report
+        self.assertEqual(w['maxKtPlaceEvent'], {'d': '2020-08-09', 'place': 'Missoula'})
+        mineral = self.by['30061']['wind']                       # only a zone event: no named place, so null (not 0)
+        self.assertEqual(mineral['maxKt'], 70.0)
+        self.assertIsNone(mineral['maxKtPlace'])
+        self.assertIsNone(mineral['maxKtPlaceEvent'])
+        self.assertIsNone(self.by['30081']['wind']['maxKtPlace'])
+
+    def test_zone_duplicates_keep_the_place_of_the_strongest_gust(self):
+        rows = [
+            {'EVENT_TYPE': 'High Wind', 'STATE_FIPS': '30', 'BEGIN_YEARMONTH': '202101', 'BEGIN_DAY': '13', 'BEGIN_TIME': '0100', 'CZ_TYPE': 'Z', 'CZ_FIPS': '1',
+             'CZ_NAME': 'LOW ZONE', 'EPISODE_ID': '9', 'EVENT_ID': '1', 'MAGNITUDE': '50.00'},
+            {'EVENT_TYPE': 'High Wind', 'STATE_FIPS': '30', 'BEGIN_YEARMONTH': '202101', 'BEGIN_DAY': '13', 'BEGIN_TIME': '0100', 'CZ_TYPE': 'Z', 'CZ_FIPS': '2',
+             'CZ_NAME': 'MOUNTAIN ZONE', 'EPISODE_ID': '9', 'EVENT_ID': '2', 'MAGNITUDE': '109.00'}]
+        zm = b.load_zone_map(os.path.join(FIX, 'zone-county.dbx'))
+        res = b.summarize(b.aggregate(rows, zm))
+        w = next(c for c in res if c['fips'] == '30063')['wind']
+        self.assertEqual((w['count'], w['maxKt'], w['maxKtEvent']['place']), (1, 109.0, 'Mountain Zone (zone)'))
+
     def test_size_budget(self):
         self.assertLess(self.size, 80 * 1024)
 
