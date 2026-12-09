@@ -1,2 +1,4 @@
 graphify-out/
 handoffs/alt-sources/cache/
+__pycache__/
+*.pyc
