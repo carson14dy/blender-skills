@@ -6,15 +6,15 @@ separate Blender collection **HouseBody** and exports it as `out/body.glb`. It n
 ```
 pip install bpy==5.3.0 shapely numpy pillow          # Python 3.13
 python3 prep_inputs.py --lane PATH/.claude/skills/rooftec-roof-measure     # once per roof refit -> inputs/roof_in.json, inputs/site.json
-python3 make_standin.py                                                    # stand-in roof/outline until the refit lands (see below)
-python3 build_body.py --out out --preview --check                          # build, 4 elevation previews, 9 checks written to body.json
+python3 build_body.py --out out --preview --check                          # build (roof_in.json + outline_fused.json), 4 elevation previews, 9 checks into body.json
 python3 -m unittest test_body                                              # offline tests
 ```
 
-**When the refit and the consensus outline land** (one command, nothing else changes):
-`python3 prep_inputs.py --lane ... --roof NEW/roof.json && python3 build_body.py --roof-in inputs/roof_in.json --outline OUTLINE.json --out out --check`
-(`OUTLINE.json` is `{"polygon": [[x, y], ...]}` in the roof.json local frame; without `--outline` the union of the roof planes is used.
-Chimney bodies are built only if the roof lane gives positions: `--chimneys items.json` with `{id, x, y, w, d, yaw_deg, top_above_roof_m}`.)
+**When a new roof.json or the roof-history consensus outline lands** (one command, nothing else changes):
+`python3 prep_inputs.py --lane ... --roof NEW/roof.json && python3 build_body.py --outline OUTLINE.json --out out --check`
+(`OUTLINE.json` is `{"polygon": [[x, y], ...]}` in the roof.json local frame, either winding; default is `inputs/outline_fused.json`, the measure lane's fused
+8-corner trace. Chimneys: placed Illustratively on the north slope near the ridge until the roof lane gives positions; then
+`--chimneys items.json` with `{id, x, y, w, d, yaw_deg, top_z | top_above_roof_m, shaft, cap}`.)
 
 ## Outputs (`out/`)
 | file | what |
@@ -47,19 +47,14 @@ Chimney bodies are built only if the roof lane gives positions: `--chimneys item
 * **Materials** look right at the owner's Cycles settings (128 samples, denoise, noise threshold 0.1, GPU): no transmission, volumes or emission
   (glass is dark and reflective), small bump only, so they converge quickly.
 
-## Stand-in until the refit (Draft)
-The desk roof has the deck inside the outline and a garage 9 m wide whose east edge sticks out 3 m past the house (owner: the east wall runs
-straight). `make_standin.py` re-cuts the desk planes by documented rules (north slope cut at the symmetric eave; garage east edge = the house's
-east line; garage moved 2.5 m along the main axis so its ridge is centred, now 6.4 m wide) and writes `roof_in_standin.json` +
-`outline_standin.json`. **Check C3 fails on the east side by 0.03 m over the +-** because that move goes against the lidar roof cells (owner fact
-overrides lidar); it should pass on the refit.
+## Layout facts used (owner-confirmed through the coordinator)
+The garage sticks out about 4.4 m east past the house block (outline jog, corner sigma 0.24 m); the house's east wall is one straight wall from the deck to
+the garage; the garage back door is on the garage's north face 1.25 m from the house/garage corner; the concrete steps run north along the house's east wall
+in that nook down to basement level; two chimneys stand on the north slope near the ridge (red brick, light cap, centre-east; wider box with a metal top,
+centre-west). Deck stairs: no evidence, none modelled.
 
 ## Checks (`check_body.py`, results in body.json `checks`)
-C1 walls meet the soffit within 2 cm (worst 14 mm, 3,206 samples every 2 cm, roof triangles as the independent reference) - C2 nothing pokes through
-the roof (3,064 vertices, max -8 mm) - C3 wall height per side vs lidar eave minus ground within +-0.31 m (N, S, W pass; E 0.34, see above; the raw
-bare earth would fail N by 0.47) - C4 deck 319 ft2 vs 320 +-15%, 22 of 23 lidar deck cells inside the plan - C5 wall plan vs county (report only):
-house part 1,294 ft2 vs county first floor 1,288 (+0.5%), garage part 635 vs 528 (+20%) - C6 no address / place / coordinate / path text in
-body.glb, body.json, body.blend - C7 labels, sources and +- on every element - C8 plausible scale - C9 openings fit their walls.
+C1 walls meet the soffit within 2 cm (worst 14 mm, 3,619 samples every 2 cm, roof triangles as the independent reference) - C2 nothing pokes through the roof (3,247 vertices, max -9.5 mm) - C3 wall height per side vs lidar eave minus ground within +-0.31 m (all four sides pass: N 5.14 vs 5.20, E 4.91 vs 4.97, S 3.32 vs 3.34, W 3.47 vs 3.50; the raw bare earth would fail N by 0.44) - C4 deck 319 ft2 vs 320 +-15%, 23 of 23 lidar deck cells inside the plan - C5 wall plan vs county (report only): house part 1,541 ft2 vs county first floor 1,288 (+20%), garage part 763 vs 528 (+44%) - C6 no address / place / coordinate / path text in body.glb, body.json, body.blend - C7 labels, sources and +- on every element - C8 plausible scale - C9 openings fit their walls.
 
 ## Putting it in the neutral bundle (GPU lane)
 `append_body.py --model model.blend --body out/body.blend --out model.blend2 --shift-xy DX DY --terrain TERRAIN_OBJECT` appends the collection,

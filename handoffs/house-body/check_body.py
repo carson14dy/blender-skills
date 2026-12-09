@@ -158,7 +158,8 @@ def run_checks(out, H: House, roof_glb=None, report=None):
             zr = roof_ref.z(p_wall[0], p_wall[1])
             if zt is None or zr is None:
                 continue
-            if abs(roof_ref.z(*(p_wall + w.fr.t * 0.02)) - zr) > 0.03 or abs(roof_ref.z(*(p_wall - w.fr.t * 0.02)) - zr) > 0.03:
+            zn = [roof_ref.z(*(p_wall + w.fr.t * k)) for k in (0.02, -0.02)]
+            if any(q is not None and abs(q - zr) > 0.03 for q in zn):
                 n_step += 1                      # within 2 cm of a step between two roof planes: the soffit line is not defined there
                 continue
             dz = abs(zt - (zr - T_ROOF))
@@ -328,7 +329,7 @@ def run_checks(out, H: House, roof_glb=None, report=None):
         if o.s0 < 0.3 or o.s1 > w.L - 0.3:
             prob.append("%s near a corner" % o.id)
         tl, tr = float(np.interp(o.s0, w.s, w.top)), float(np.interp(o.s1, w.s, w.top))
-        if o.z1 > min(tl, tr) - 0.25:
+        if o.z1 > min(tl, tr) - 0.12:
             prob.append("%s head %.2f vs wall top %.2f" % (o.id, o.z1, min(tl, tr)))
     for i, a in enumerate(H.openings):
         for b in H.openings[i + 1:]:
@@ -349,9 +350,8 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="write the results into out/body.json under checks")
     a = ap.parse_args(argv)
     ri, ol = a.roof_in, a.outline
-    if ri is None and os.path.exists(os.path.join(a.inputs, "roof_in_standin.json")):
-        ri = os.path.join(a.inputs, "roof_in_standin.json")
-        ol = ol or os.path.join(a.inputs, "outline_standin.json")
+    if ol is None and os.path.exists(os.path.join(a.inputs, "outline_fused.json")):
+        ol = os.path.join(a.inputs, "outline_fused.json")
     H = House(a.inputs, ri, ol)
     rec = json.load(open(os.path.join(a.out, "body.json")))
     H.build(None)

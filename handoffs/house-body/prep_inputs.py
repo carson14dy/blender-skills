@@ -7,6 +7,7 @@ no measure-lane code, no addresses).
         [--roof PATH/roof.json] [--cache PATH/tests/fixtures/mt/cache/mt-83288/raw] --out inputs/
 
 Writes
+    inputs/outline_fused.json  the fused outline ring (if trace-fused.json sits beside roof.json), no coordinates
     inputs/roof_in.json   planes (polygon xyz, pitch, azimuth, tag), edges, owner facts, county record, glb recentre.
                           Local frame of roof.json: x true east, y true north, z up, z = 0 at the lidar ground under the house.
     inputs/site.json      the 2019 3-ft DTM and DSM cells in that frame (metres, z relative to the same zero): for each
@@ -38,9 +39,9 @@ def main():
 
     def tif(prefix):
         fs = [f for f in os.listdir(cache) if f.startswith(prefix + "-") and f.endswith(".tif")]
-        if len(fs) != 1:
-            raise SystemExit("expected one %s-*.tif in %s" % (prefix, cache))
-        name = fs[0]
+        if not fs:
+            raise SystemExit("no %s-*.tif in %s" % (prefix, cache))
+        name = max(fs, key=lambda f: int(f.rsplit("_", 1)[1].split("x")[0]) * int(f.rsplit("x", 1)[1].split(".")[0]))     # the largest block
         gx, gy, nxy = name[len(prefix) + 1:-4].split("_")[0], name[len(prefix) + 1:-4].split("_")[1], name[len(prefix) + 1:-4].split("_")[2]
         nx, ny = (int(v) for v in nxy.split("x"))
         arr = np.array(Image.open(os.path.join(cache, name)), dtype=np.float32)
@@ -93,6 +94,12 @@ def main():
                                  "garage_ft2": 528, "deck_ft2": 320, "porches_ft2": [25, 48], "fireplace_openings": 2,
                                  "year_built": rj["building"].get("yearBuilt"), "stories": rj["building"].get("stories")}}
     os.makedirs(a.out, exist_ok=True)
+    tf = os.path.join(os.path.dirname(roof_p), "trace-fused.json")
+    if os.path.exists(tf):
+        t = json.load(open(tf))
+        json.dump({"schema": "house-body-outline/1", "label": "Draft", "polygon": t["outline"], "corner_sigma_m": t.get("cornerSigmaM"),
+                   "vertex_names": t.get("vertexNames"), "source": "fused aerial traces (inverse-variance mean of two traces), roof drip edge, plan view, local ground metres"},
+                  open(os.path.join(a.out, "outline_fused.json"), "w"), indent=1)
     json.dump(roof_in, open(os.path.join(a.out, "roof_in.json"), "w"), indent=1)
     json.dump(site, open(os.path.join(a.out, "site.json"), "w"), separators=(",", ":"))
     print("wrote", a.out, "cells", nx, "x", ny, "planes", len(planes))

@@ -1,0 +1,59 @@
+{
+ "schema": "house-body-outline/1",
+ "label": "Draft",
+ "polygon": [
+  [
+   -7.102,
+   8.318
+  ],
+  [
+   8.582,
+   4.532
+  ],
+  [
+   6.492,
+   -4.076
+  ],
+  [
+   10.837,
+   -5.4
+  ],
+  [
+   8.982,
+   -13.006
+  ],
+  [
+   0.059,
+   -10.862
+  ],
+  [
+   1.135,
+   -4.632
+  ],
+  [
+   -9.32,
+   -1.974
+  ]
+ ],
+ "corner_sigma_m": [
+  0.192,
+  0.239,
+  0.239,
+  0.239,
+  0.239,
+  0.231,
+  0.192,
+  0.192
+ ],
+ "vertex_names": [
+  "NW",
+  "NE",
+  "E3",
+  "GNE",
+  "GSE",
+  "GSW",
+  "J7",
+  "SW"
+ ],
+ "source": "fused aerial traces (inverse-variance mean of two traces), roof drip edge, plan view, local ground metres"
+}

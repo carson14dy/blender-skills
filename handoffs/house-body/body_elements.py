@@ -302,7 +302,9 @@ def build_roofline(B):
                 zs = float(np.mean(zr)) - T_ROOF
                 fbox(f, ss[0], ss[-1], 0.0, ov - 0.03, zs - 0.012, zs, fs)
                 zg0, zg1 = float(np.mean(zr)) - 0.14, float(np.mean(zr)) - 0.02
-                fbox(f, ss[0], ss[-1], ov, ov + 0.12, zg0, zg1, gm)
+                g0 = ss[0] + (0.0 if B.corner_convex[w.idx][0] or abs(s0) > 1e-6 else 0.4)       # stop short of a concave corner: the gutter
+                g1 = ss[-1] - (0.0 if B.corner_convex[w.idx][1] or abs(s1 - w.L) > 1e-6 else 0.4)   # would run into the other roof there
+                fbox(f, g0, g1, ov, ov + 0.12, zg0, zg1, gm)
                 B.gutter_runs.append((w.id, ss[0], ss[-1], zg0, zs))
             else:
                 # rake soffit: from the wall top out to the drip edge, parallel to the roof

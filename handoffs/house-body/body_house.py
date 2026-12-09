@@ -36,8 +36,9 @@ class House:
         # ---- outline: given (consensus / stand-in) or the union of the roof planes
         if outline_path:
             o = json.load(open(outline_path))
-            raw = [tuple(p) for p in o["polygon"]]
-            self.outline_info = {"source": o.get("source", outline_path), "label": o.get("label", "Draft")}
+            from shapely.geometry.polygon import orient as _orient
+            raw = [tuple(p) for p in _orient(Polygon(o.get("polygon") or o["outline"]), 1.0).exterior.coords][:-1]      # CCW
+            self.outline_info = {"source": o.get("source", outline_path), "label": o.get("label", "Draft"), "corner_sigma_m": o.get("corner_sigma_m") or o.get("cornerSigmaM")}
         else:
             raw = outline_from_planes(self.roof)
             self.outline_info = {"source": "union of the roof planes in plan view (no consensus outline given)", "label": "Draft"}
@@ -139,7 +140,7 @@ class House:
                 x += wd + gap
         # --- garage gable: the wide barn-style door, centred
         if gfront is not None:
-            wd = min(14 * FT, gfront.L - 1.2)
+            wd = min(16 * FT, gfront.L - 1.5)
             zg = float(np.interp(gfront.L / 2, gfront.s, gfront.ground)) + 0.04
             ops.append(Opening("door_garage", gfront.id, "garage", gfront.L / 2, wd, zg, zg + 7 * FT, "garage",
                                "wide white barn-style door with an X brace on the street-facing gable"))
@@ -170,25 +171,19 @@ class House:
             g2 = float(np.interp(west.L * 0.3, west.s, west.ground))
             ops.append(Opening("win_W_bsmt", west.id, "window", west.L * 0.3, 3 * FT, g2 + 0.95, g2 + 0.95 + 2.5 * FT, "basement",
                                "basement window on the west end, typical"))
-        # --- east wall: the garage back door near the house/garage corner
-        self.east_door_s = None
-        if east is not None:
-            mw = max(W(lambda w: w.facing == "S" and not w.garage), key=lambda w: w.L, default=None)
-            sj = None
-            if mw is not None:
-                # where the main block's south wall line (extended east) meets the east wall line
-                p = _line_isect(mw.a, mw.fr.t, east.a, east.fr.t)
-                if p is not None:
-                    sj = float((p - east.a) @ east.fr.t)
-            if sj is None:
-                sj = east.L * 0.55
-            sd = sj - 1.7
-            if 0.9 < sd < east.L - 0.9:
-                zl = max(float(np.interp(sd, east.s, east.ground)) + 0.3, self._garage_slab())
-                ops.append(Opening("door_E_garage", east.id, "door", sd, 3 * FT, zl, zl + 2.03, "garage",
-                                   "owner: a door at the back of the garage near the house/garage corner (east side)"))
-                self.east_door_s = sd
-                self.east_junction_s = sj
+        # --- the garage's north face (the jog: the garage sticks out east past the house wall, owner-confirmed): back door near the
+        #     house/garage corner, opening onto a landing in the nook; the concrete steps run north along the house's east wall
+        self.nook = None
+        for w in self.walls:
+            if w.garage and w.facing == "N" and w.L > 1.8:
+                nxt = self.walls[(w.idx + 1) % len(self.walls)]          # CCW: the garage north face runs west into the corner, then the house east wall
+                if nxt.facing == "E" and not nxt.garage or nxt.facing == "E":
+                    sd = w.L - 1.25                                      # door centre 1.25 m from the corner
+                    zl = self._garage_slab()
+                    ops.append(Opening("door_garage_back", w.id, "door", sd, 3 * FT, zl, zl + 2.03, "garage",
+                                       "owner: a door at the back of the garage near the house/garage corner"))
+                    self.nook = {"door_wall": w.id, "house_wall": nxt.id, "door_s": sd}
+                    break
         self.openings = self._validate(ops)
 
     def _garage_slab(self):
@@ -206,7 +201,7 @@ class House:
             if o.s0 < 0.35 or o.s1 > w.L - 0.35:
                 reason = "too close to a corner"
             top_l = float(np.interp(o.s0, w.s, w.top)); top_r = float(np.interp(o.s1, w.s, w.top))
-            if o.z1 > min(top_l, top_r) - 0.28:
+            if o.z1 > min(top_l, top_r) - 0.15:
                 reason = "head %.2f too close to the wall top %.2f" % (o.z1, min(top_l, top_r))
             g_l = float(np.interp(o.s0, w.s, w.ground)); g_r = float(np.interp(o.s1, w.s, w.ground))
             if o.kind == "window" and o.z0 < float(np.max(np.interp([o.s0, o.s1], w.stem_s, w.stem_z))) + 0.2:
@@ -249,8 +244,7 @@ class House:
         els.extend(rl)
         import body_site as BS
         els.extend(BS.build_site_elements(self))
-        if roof_items:
-            els.extend(BS.build_chimneys(self, roof_items))
+        els.extend(BS.build_chimneys(self, roof_items if roof_items else BS.default_chimneys(self)))
         self.elements = [e for e in els if not e.empty()]
         return self.elements
 

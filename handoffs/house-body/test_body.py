@@ -28,7 +28,7 @@ class StandIn(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         inp = os.path.join(HERE, "inputs")
-        cls.H = House(inp, os.path.join(inp, "roof_in_standin.json"), os.path.join(inp, "outline_standin.json"))
+        cls.H = House(inp, None, os.path.join(inp, "outline_fused.json"))
         cls.H.build()
 
     def test_walls_close_and_face_out(self):
@@ -49,8 +49,11 @@ class StandIn(unittest.TestCase):
         self.assertIn("slider_N_upper", ids)                              # one slider on the upper floor onto the deck
         self.assertIn("slider_N_basement", ids)                           # and one at basement level
         self.assertIn("door_garage", ids)
-        self.assertIn("door_E_garage", ids)
-        self.assertEqual(sum(1 for w in H.walls if w.facing == "E"), 1)  # east wall: one straight piece
+        self.assertIn("door_garage_back", ids)                            # garage back door in the nook
+        self.assertEqual(sum(1 for w in H.walls if w.facing == "E" and not w.garage), 1)   # the house's east wall is one straight piece
+        gn = [w for w in H.walls if w.garage and w.facing == "N"]
+        self.assertEqual(len(gn), 1)
+        self.assertAlmostEqual(gn[0].L, 4.4, delta=0.6)                   # the garage sticks out about 4.5 m east (+-0.3)
         self.assertAlmostEqual(H.deck["info"]["area_m2"] / 0.3048 ** 2, 320.0, delta=1.0)
 
     def test_labels_and_plus_minus(self):
@@ -87,14 +90,10 @@ class FullBuild(unittest.TestCase):
             sys.argv = ["build_body.py", "--out", td]
             build_body.main()
             inp = os.path.join(HERE, "inputs")
-            H = House(inp, os.path.join(inp, "roof_in_standin.json"), os.path.join(inp, "outline_standin.json"))
+            H = House(inp, None, os.path.join(inp, "outline_fused.json"))
             H.build()
             R = check_body.run_checks(td, H)
-            failed = {r["id"] for r in R.rows if r["status"] == "FAIL"}
-            self.assertLessEqual(failed, {"C3"}, R.rows)                 # C3 may differ on the stand-in's east side only
-            for r in R.rows:
-                if r["id"] == "C3" and r["status"] == "FAIL":
-                    self.assertEqual([s["side"] for s in r["sides"] if abs(s["body_eave_minus_ground_m"] - s["lidar_eave_minus_ground_m"]) > 0.31], ["E"])
+            self.assertEqual([r["id"] for r in R.rows if r["status"] == "FAIL"], [], R.rows)
 
 
 if __name__ == "__main__":

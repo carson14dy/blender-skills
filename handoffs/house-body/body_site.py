@@ -174,76 +174,69 @@ def build_stoops(H):
 
 # ---------------------------------------------------------------------------------------------------- east steps
 def build_east_steps(H):
-    """Concrete steps along the east wall: a landing at the garage back door, then treads that follow the lidar ground north to
-    the basement level (owner: concrete steps run around and behind the garage down to the basement level)."""
-    sd = getattr(H, "east_door_s", None)
-    if sd is None:
+    """Concrete landing at the garage back door (on the garage's north face, in the nook east of the house wall), then treads that follow
+    the lidar ground north along the house's east wall down to basement level (owner: steps run behind the garage down to the basement)."""
+    nk = getattr(H, "nook", None)
+    if not nk:
         return []
-    w = next(x for x in H.walls if any(o.id == "door_E_garage" and o.wall == x.id for o in H.openings))
-    o = next(o for o in H.openings if o.id == "door_E_garage")
-    f = w.fr
+    wd = H.wall(nk["door_wall"])
+    wh = H.wall(nk["house_wall"])
+    o = next(o for o in H.openings if o.id == "door_garage_back")
+    f = wh.fr                                  # house east wall frame: s north, d east
+    # the corner: start of the house east wall
     e = Element("east_steps", "steps", "Illustrative",
-                "owner: concrete steps run around and behind the garage down to the basement level; the exact run, width and tread are not known - "
-                "treads here follow the 2019 lidar ground (17 cm risers) from the back-door landing north along the east wall",
-                dims={})
+                "owner: concrete steps run behind the garage down to the basement level, in the nook north of the garage's east projection and east of "
+                "the house wall; run, width and tread are not known - treads follow the 2019 lidar ground (17 cm risers) from the back-door landing north "
+                "along the house wall", dims={})
     mc = e.part("concrete")
     z_land = o.z0 - 0.03
-    land0, land1 = sd - 0.75, sd + 0.75
+    # landing: d (east of the house wall) from 0.03 to the door centre + 0.9, s from just north of the garage face
+    d_door = float(wd.L - o.s_c)                      # door centre measured from the corner along the garage face (m east of the house wall plane)
+    d1 = d_door + 0.9
+    s_g = float((wd.a + wd.fr.n * 0.0 - wh.a) @ f.t)      # garage face position along the house wall (s of the corner is ~0)
+    s_lo, s_hi = 0.03, 1.45
+    gmin = min(H.terrain.z(*(wh.a + f.t * s + f.n * d)) for s in (s_lo, s_hi) for d in (0.03, d1))
+    fbox(f, s_lo, s_hi, 0.03, d1, min(gmin, z_land - 0.3) - 0.2, z_land, mc)
     wid = 1.10
-    d0, d1 = 0.03, 0.03 + wid
-    gcen = lambda s: H.terrain.z(*(w.a + f.t * s + f.n * (d0 + d1) / 2))
-    gmin = min(gcen(land0), gcen(land1))
-    fbox(f, land0, land1, d0, d0 + 1.3, min(gmin, z_land - 0.3) - 0.2, z_land, mc)           # landing slab, 1.5 x 1.3 m
-    # treads: walk north; drop a step whenever the ground falls 0.19 below the current tread
+    gcen = lambda s: H.terrain.z(*(wh.a + f.t * s + f.n * (0.03 + wid / 2)))
     R = 0.17
-    s = land1
-    z_cur = z_land
-    steps = []
-    s_end = w.L - 1.2
-    first = True
-    s_start = s
+    s, z_cur, steps = s_hi, z_land, []
+    s_end = wh.L - 1.0
     while s < s_end:
         g = gcen(s + 0.14)
-        if z_cur - g > 0.30 or first and z_cur - g > 0.3:
+        if z_cur - g > 0.30:
             z_cur -= R
+            if steps:
+                steps[-1][1] = s
             steps.append([s, None, z_cur])
-            first = False
-            if len(steps) > 1:
-                steps[-2][1] = s
             s += 0.28 if z_cur - gcen(s + 0.28) > 0.30 else 0.05
         else:
             s += 0.05
-        if steps and z_cur - g <= 0.1 and steps[-1][1] is None and s > s_start + 1.5 and z_cur <= gcen(s) + 0.12:
-            pass
-        # stop when the tread is at the ground level of the basement (no more fall to follow near the end of the wall)
     if steps and steps[-1][1] is None:
-        steps[-1][1] = min(s, s_end)
-    # a tread may only extend to where the ground has fallen again; build each as a solid block down to the ground
-    n = 0
-    prev_end = land1
+        steps[-1][1] = min(max(s, steps[-1][0] + 0.28), s_end)
+    n, prev = 0, s_hi
     for (a, b, zt) in steps:
-        a = prev_end
-        b = max(b if b is not None else a + 0.28, a + 0.28)
-        gg = min(gcen(a), gcen(b))
-        fbox(f, a, b, d0, d1, gg - 0.2, zt, mc)
-        prev_end = b
+        b = max(b, prev + 0.28)
+        gg = min(gcen(prev), gcen(b))
+        fbox(f, prev, b, 0.03, 0.03 + wid, gg - 0.2, zt, mc)
+        prev = b
         n += 1
-    e.dims = {"flight_width": dim(wid, 0.2), "landing": dim(1.5, 0.3), "treads": dim(n, 2, "count"), "riser": dim(R, 0.02)}
+    e.dims = {"flight_width": dim(wid, 0.2), "landing": dim(1.4, 0.3), "treads": dim(n, 2, "count"), "riser": dim(R, 0.02)}
     e.notes = "%d treads from the landing at z=%.2f to z=%.2f" % (n, z_land, steps[-1][2] if steps else z_land)
-    H.east_steps_info = {"treads": n, "z_top": z_land, "z_bottom": steps[-1][2] if steps else z_land, "s_end": prev_end}
+    H.east_steps_info = {"treads": n, "z_top": z_land, "z_bottom": steps[-1][2] if steps else z_land, "s_end": prev}
     return [e]
 
 
 # ------------------------------------------------------------------------------------------------------------ A/C
 def build_ac(H):
-    w = next((x for x in H.walls if x.facing == "E"), None)
-    if w is None:
+    ws = [w for w in H.walls if w.facing == "E" and w.garage]
+    if not ws:
+        ws = [w for w in H.walls if w.facing == "E"]
+    if not ws:
         return []
-    sd = getattr(H, "east_door_s", None)
-    s_ac = (sd - 3.8) if sd is not None else w.L * 0.35
-    if s_ac < 0.8:
-        s_ac = w.L * 0.35
+    w = max(ws, key=lambda x: x.L)
     f = w.fr
+    s_ac = w.L * 0.5
     d_c = 1.45
     x, y, _ = f.pt(s_ac, d_c, 0)
     g = H.terrain.z(x, y)
@@ -254,7 +247,7 @@ def build_ac(H):
     unit = e.part("metal_ac")
     fbox(f, s_ac - 0.46, s_ac + 0.46, d_c - 0.46, d_c + 0.46, g - 0.05, g + 0.075, pad)
     fbox(f, s_ac - 0.38, s_ac + 0.38, d_c - 0.38, d_c + 0.38, g + 0.075, g + 0.075 + 0.84, unit)
-    fbox(f, s_ac - 0.33, s_ac + 0.33, d_c - 0.33, d_c + 0.33, g + 0.075 + 0.84, g + 0.075 + 0.87, e.part("interior"))   # fan grille, dark
+    fbox(f, s_ac - 0.33, s_ac + 0.33, d_c - 0.33, d_c + 0.33, g + 0.075 + 0.84, g + 0.075 + 0.87, e.part("interior"))
     H.ac_info = {"s": s_ac, "d": d_c, "wall": w.id}
     return [e]
 
@@ -296,8 +289,44 @@ def build_foundation_line(H):
 
 
 # ---------------------------------------------------------------------------------------------------- chimneys
+def default_chimneys(H):
+    """Two chimneys on the north slope near the ridge, from the owner-supplied back view (qualitative): a red-brick one with a light cap at about
+    centre-east, a wider box one with a metal top at about centre-west. Positions are Illustrative until the roof-history lane gives them."""
+    best = None
+    for p, eq in zip(H.roof.planes, H.roof.eq):
+        g = np.array([eq[0], eq[1]])
+        if g[1] < -0.05:                                   # z falls toward +y: a north-facing slope
+            a = Polygon_area(p["polygon"])
+            if best is None or a > best[0]:
+                best = (a, p, eq)
+    if best is None:
+        return []
+    _, p, eq = best
+    P = np.array(p["polygon"], float)
+    top = P[np.argsort(-P[:, 2])[:2]]
+    ra, rb = (top[0][:2], top[1][:2]) if top[0][0] < top[1][0] else (top[1][0:2], top[0][0:2])
+    ridge_z = float(top[:, 2].mean())
+    t = (rb - ra) / np.linalg.norm(rb - ra)
+    down = -np.array([eq[0], eq[1]]); down /= np.linalg.norm(down)
+    yaw = math.degrees(math.atan2(t[1], t[0]))
+    src = "owner-supplied 3D view of the back, qualitative: chimneys on the north slope near the ridge; exact positions and sizes pending the roof-history lane (owner count: 2 chimneys, about 2x2 and 2x3 ft)"
+    items = []
+    for fid, frac, w_, d_, shaft, cap, nm in (("chimney_brick", 0.66, 0.61, 0.61, "brick", "masonry", "red brick, light cap, centre-east"),
+                                             ("chimney_box", 0.34, 0.91, 0.61, "masonry", "metal_ac", "wider box, metal top, centre-west")):
+        c = ra + t * np.linalg.norm(rb - ra) * frac + down * 0.9
+        items.append({"id": fid, "x": float(c[0]), "y": float(c[1]), "w": w_, "d": d_, "yaw_deg": yaw, "top_z": ridge_z + 0.75, "shaft": shaft,
+                      "cap": cap, "label": "Illustrative", "source": src + "; " + nm})
+    return items
+
+
+def Polygon_area(poly3):
+    from shapely.geometry import Polygon as SP
+    return SP([(q[0], q[1]) for q in poly3]).area
+
+
 def build_chimneys(H, items):
-    """Chimney bodies only where the roof lane gives positions: items = [{id, x, y, w, d, yaw_deg, top_above_roof_m, label, source}]."""
+    """Chimney bodies: shaft from 0.3 m below the roof surface at its lowest corner up to top_z, plus a cap. Positions from the roof lane when
+    given (items = [{id, x, y, w, d, yaw_deg, top_z | top_above_roof_m, shaft, cap, label, source}]), else default_chimneys."""
     els = []
     for it in items:
         x, y = it["x"], it["y"]
@@ -306,14 +335,14 @@ def build_chimneys(H, items):
         c, s = math.cos(yaw), math.sin(yaw)
         corners = [(x + dx * c - dy * s, y + dx * s + dy * c) for dx, dy in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
         zr = [H.roof.z(*p) for p in corners]
-        top = max(zr) + it.get("top_above_roof_m", 0.9)
+        top = it["top_z"] if "top_z" in it else max(zr) + it.get("top_above_roof_m", 0.9)
         e = Element(it.get("id", "chimney"), "chimney", it.get("label", "Illustrative"), it.get("source", "position from the roof lane"),
-                    dims={"width": dim(w, 0.1), "depth": dim(d, 0.1), "top_z": dim(top, 0.2)})
-        # shaft from below the roof surface up; the lowest corner sits on the roof, the shaft goes 0.3 m into the roof build-up
-        zbox(x, y, w, d, min(zr) - 0.3, top, yaw, e.part("masonry"))
-        zbox(x, y, w + 0.1, d + 0.1, top, top + 0.06, yaw, e.part("masonry"))
+                    dims={"width": dim(w, 0.15), "depth": dim(d, 0.15), "top_z": dim(top, 0.25), "x": dim(x, 1.0), "y": dim(y, 1.0)})
+        zbox(x, y, w, d, min(zr) - 0.3, top, yaw, e.part(it.get("shaft", "masonry")))
+        zbox(x, y, w + 0.1, d + 0.1, top, top + 0.07, yaw, e.part(it.get("cap", "masonry")))
         els.append(e)
     return els
+
 
 
 # ---------------------------------------------------------------------------------------------------- ground patch
