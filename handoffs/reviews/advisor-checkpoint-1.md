@@ -185,3 +185,44 @@ Plan perimeter of the 2023 trace is 241.9 ft, so eave + rake cannot be far above
 4. Keep ridge, valley and untaped lines out of `Measured` after field confirm, or tape them.
 5. Add order lines for the 3 boots, 2 chimney flashings and 1 flue; put the chimneys in the model on the north slope.
 6. Retire the 29.1-square files and the v2 trace so no one orders from them.
+
+## Addendum: north slope rise and run, and gutter bias (asked by the coordinator; precision lane c0d95fb)
+
+**North slope, from the DSM (`advisor-checkpoint-1/north.py`).** Median height of the clear cells in 3-ft rows across the main block:
+
+| Distance north of the ridge, m | 0 (ridge) | 0.7 | 1.6 | 2.5 | 3.4 | 4.4 | 5.3 (last full roof row) | 6.2 | 7.1 |
+|---|---|---|---|---|---|---|---|---|---|
+| Height, m | 4.62 (fit) | 4.37 | 4.10 | 3.80 | 3.48 | 3.18 | 2.92, mixed with 0.44 | 1.42 | 1.61 |
+
+- Slope of the medians: 1.19 m over 3.66 m = 3.9 in 12. The 2D fit gives 3.93.
+- Ridge sits 0.9 m north of the frame origin line, at 4.62 to 4.65 m.
+- North eave on the 2023 trace: run 5.37 m, eave height about 2.86 m, **rise about 1.76 m**. On the 2026 v1 trace the run is 5.83 m.
+- The precision lane's image reading (run 5.1 m, rise 1.6 m) is 3.76 in 12. Same slope, eave 0.3 m nearer the ridge. The raster cannot settle
+  0.3 m: the roof ends somewhere between 4.9 and 5.7 m from the ridge (one mixed cell row).
+- **The 2.3 m rise is the old committed model only.** Its north plane runs to the deck line at 2.28 m (ridge 4.61 m), a run of about 7.3 m.
+  The deck and its rail read 0.4 to 1.6 m in the raster, so that plane is about 2 m too wide. The pitch was fitted on interior cells and is not
+  affected; the area is (the 231 ft² in finding 1). The refit and the blend have the north eave at 2.78 to 2.83 m, rise 1.73 to 1.78 m.
+
+**Precision lane eave lengths against the two traces (ft):**
+
+| Edge | Precision | 2023 trace | 2026 v1 trace |
+|---|---|---|---|
+| Main north | 51.9 | 52.8 | 54.0 |
+| Main south to garage corner | 36.2 | 34.5 | 36.5 |
+| Garage east | 26.0 | 26.2 | 20.6 |
+| Garage west | 22.6 | 20.7 | 20.6 |
+| Garage south | 30.6 | 30.2 | 28.4 |
+
+Its stated 95% range is ±0.47 to 0.68 ft, but it differs from the 2023 trace of the same image by 0.2 to 1.9 ft (garage west 1.9, main south 1.7).
+Three of five edges are outside its own range. Either the range is too tight or the two lanes pick different corners at the garage junction.
+
+**Gutter bias.** No lane measures or corrects it.
+
+- `git grep -i "gutter\|drip\|lip"` over the precision lane's `precision/` code: no match. alt-sources calls its trace "roof edge (drip line)"
+  without saying how the gutter was told apart from the shingle edge. The skill's own `accuracy.md` line 139 lists "whether the outline follows
+  the shingles or the gutter" as not known.
+- The blend draws gutters on four eaves (main north and south, garage east and west), 0.12 to 0.14 m proud of the fascia.
+- If the bright edge in the aerial is the gutter lip, each eave line sits about 4 to 5 in outside the drip edge. Effect: every rake and every
+  eave-to-eave width reads up to 9 in long, and plan area gains about 139 ft × 0.37 ft = 51 ft², roughly 0.5 square (2%).
+- That is inside the ±2 squares for ordering but is larger than the 6-inch target on its own. One tape from drip edge to drip edge across a
+  gable end settles it.
