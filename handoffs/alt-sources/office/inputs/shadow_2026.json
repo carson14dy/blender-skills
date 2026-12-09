@@ -1,0 +1,12 @@
+{
+  "about": "The 2026 City aerial has no capture date. Same chimney as shadow_2023.json: its shadow direction gives the sun azimuth, its length with the 2023 height (calibrated, below) the sun elevation, and the pair a window of dates. Pixels as in trace_2023.json.",
+  "mPerPx": 0.05107,
+  "tipSigmaPx": 5,
+  "chimney": {"basePx": [396, 296], "tipPx": [362, 252], "plane": {"pitchDeg": 17.66, "azimuthDeg": 13.5}},
+  "heightFrom": "shadow_2023.json chimney, sigma inflated to 0.35 m",
+  "heightM": 1.27,
+  "heightSigmaM": 0.35,
+  "yearOfCapture": 2026,
+  "dateRange": ["2026-01-01", "2026-05-31"],
+  "dateRangeNote": "the item was created 2026-08-11 and the trees are bare, so the flight was before leaf-out; the measure lane calls it winter or early spring"
+}

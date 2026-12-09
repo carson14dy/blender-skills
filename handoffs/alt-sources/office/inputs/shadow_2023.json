@@ -1,0 +1,11 @@
+{
+  "about": "Shadow measurements on the City of Missoula 2023 aerial (taken 2023-04-15 per the item snippet; time of day not stated). Pixels as in trace_2023.json (760-px analysis crop, 5.107 cm/px ground). base = foot of the object on the roof, tip = end of its shadow on the roof, both read on 10-20 px grid zooms.",
+  "date": "2023-04-15",
+  "tzOffsetHours": -6,
+  "mPerPx": 0.05107,
+  "tipSigmaPx": 5,
+  "features": [
+    {"name": "chimney (2x3 ft, north-facing main plane)", "basePx": [396, 283], "tipPx": [410, 257], "plane": {"pitchDeg": 17.66, "azimuthDeg": 13.5}},
+    {"name": "pipe boot and vent, garage east plane", "basePx": [467, 531], "tipPx": [481, 513], "plane": {"pitchDeg": 16.4, "azimuthDeg": 103.7}}
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "geocode": "04-2093-06-1-15-14-0000",
+ "taxYear": 2026,
+ "dwelling": {
+  "details": [
+   {
+    "storyHeight": "1.0",
+    "roofTypeDescription": "3 - Gable",
+    "roofMaterialDescription": "10 - Asphalt Shingle",
+    "yearBuilt": 1965,
+    "effectiveYear": 1990,
+    "yearRemodel": 2021,
+    "degreeRemodeled": null,
+    "sfla": 1288,
+    "heatedArea": 2488,
+    "firstCostArea": 1288,
+    "secondCostArea": 0,
+    "halfStoryCostArea": 0,
+    "atticCostArea": 0,
+    "basementCostArea": 1288,
+    "basementFinishedArea": 1200,
+    "unfinishedArea": 0,
+    "garageCapacity": 0,
+    "fireplaceStacks": 1,
+    "fireplaceOpenings": 2,
+    "fireplaceStories": "1.0",
+    "foundationDescription": "2 - Concrete"
+   }
+  ],
+  "additions": [
+   {
+    "firstDescription": "11 - Porch, Frame, Open",
+    "lowerDescription": null,
+    "secondDescription": null,
+    "area": 25,
+    "year": null
+   },
+   {
+    "firstDescription": "11 - Porch, Frame, Open",
+    "lowerDescription": null,
+    "secondDescription": null,
+    "area": 48,
+    "year": null
+   },
+   {
+    "firstDescription": "69 - Garage, Frame, Unfinished",
+    "lowerDescription": null,
+    "secondDescription": null,
+    "area": 528,
+    "year": null
+   },
+   {
+    "firstDescription": "33 - Deck, Wood",
+    "lowerDescription": null,
+    "secondDescription": null,
+    "area": 320,
+    "year": null
+   }
+  ],
+  "otherFeatures": []
+ },
+ "buildings": [
+  {
+   "improvementDescription": "RPA2 - Paving, Concrete",
+   "yearBlt": 1965,
+   "qty": 1,
+   "width": 0,
+   "length": 0,
+   "area": 840,
+   "height": 0
+  }
+ ]
+}

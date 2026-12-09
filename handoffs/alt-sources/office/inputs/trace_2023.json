@@ -1,0 +1,58 @@
+{
+ "about": "Roof outline of the Rooftec office read off the City of Missoula 2023 aerial (5 cm/px, z21) with 20-px grid zooms. Pixels are in the 760-px analysis crop centred on the office. Clockwise from the NW corner of the main block.",
+ "year": 2023,
+ "date": "2023-04-15",
+ "mPerPx": 0.05107,
+ "pixelShift": [
+  371,
+  379
+ ],
+ "registrationNote": "the 2023 mosaic sits about (+1, -5) px from the 2026 one (NCC peak 0.32), 0.05 m east and 0.26 m north: not applied, inside the corner sigma",
+ "cornerSigmaPx": 4,
+ "edgeSystematicM": 0.1,
+ "names": [
+  "NW",
+  "NE",
+  "E3",
+  "GNE",
+  "GSE",
+  "GSW",
+  "J7",
+  "SW"
+ ],
+ "pointsPx": [
+  [
+   220,
+   207
+  ],
+  [
+   527,
+   278
+  ],
+  [
+   487,
+   443
+  ],
+  [
+   574,
+   470
+  ],
+  [
+   537,
+   622
+  ],
+  [
+   362,
+   580
+  ],
+  [
+   380,
+   458
+  ],
+  [
+   181,
+   405
+  ]
+ ],
+ "pixelShiftNote": "crop origin in mosaic pixels: adds to every pick to give mosaic pixels (x right, y down) of the z21 mosaic fetch_aerials.py makes (col0 384272, row0 739075 for the 60 m window)"
+}

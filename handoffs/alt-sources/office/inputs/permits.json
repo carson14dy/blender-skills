@@ -1,0 +1,77 @@
+[
+ {
+  "B1_PER_GROUP": "Building",
+  "B1_PER_TYPE": "Electrical",
+  "B1_PER_SUB_TYPE": "NA",
+  "B1_PER_CATEGORY": "NA",
+  "ApplicationDate": "2026-08-13",
+  "RecordStatus": "Issued",
+  "RecordStatusDate": "2026-08-17",
+  "words": [
+   "roof",
+   "solar"
+  ],
+  "areas": []
+ },
+ {
+  "B1_PER_GROUP": "Engineering",
+  "B1_PER_TYPE": "Fence",
+  "B1_PER_SUB_TYPE": "NA",
+  "B1_PER_CATEGORY": "NA",
+  "ApplicationDate": "2025-07-16",
+  "RecordStatus": "Issued",
+  "RecordStatusDate": "2025-07-26",
+  "words": [],
+  "areas": []
+ },
+ {
+  "B1_PER_GROUP": "Building",
+  "B1_PER_TYPE": "Electrical",
+  "B1_PER_SUB_TYPE": "NA",
+  "B1_PER_CATEGORY": "NA",
+  "ApplicationDate": "2022-05-03",
+  "RecordStatus": "Final",
+  "RecordStatusDate": "2022-06-13",
+  "words": [],
+  "areas": []
+ },
+ {
+  "B1_PER_GROUP": "Building",
+  "B1_PER_TYPE": "Residential Construction",
+  "B1_PER_SUB_TYPE": "NA",
+  "B1_PER_CATEGORY": "NA",
+  "ApplicationDate": "2021-12-17",
+  "RecordStatus": "Inspections Complete",
+  "RecordStatusDate": "2022-03-10",
+  "words": [
+   "re-roof",
+   "roof",
+   "shingle"
+  ],
+  "areas": []
+ },
+ {
+  "B1_PER_GROUP": "Engineering",
+  "B1_PER_TYPE": "Utility Excavation",
+  "B1_PER_SUB_TYPE": "Sanitary Sewer Service",
+  "B1_PER_CATEGORY": "NA",
+  "ApplicationDate": "2021-11-18",
+  "RecordStatus": "Closed",
+  "RecordStatusDate": "2024-03-14",
+  "words": [],
+  "areas": []
+ },
+ {
+  "B1_PER_GROUP": "Building",
+  "B1_PER_TYPE": "Residential Construction",
+  "B1_PER_SUB_TYPE": "NA",
+  "B1_PER_CATEGORY": "NA",
+  "ApplicationDate": "2015-07-31",
+  "RecordStatus": "Expired",
+  "RecordStatusDate": "2018-10-10",
+  "words": [
+   "deck"
+  ],
+  "areas": []
+ }
+]
