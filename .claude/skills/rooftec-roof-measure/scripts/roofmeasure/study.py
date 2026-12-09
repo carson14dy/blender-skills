@@ -411,11 +411,11 @@ def run_sioux_falls(run_dir, truth, phases=4, seeds=(0, 1, 2)):
                     "summary": _brief(s) | {"range": [s["areaRange"]["lowFt2"], s["areaRange"]["highFt2"]],
                                               "extraEdges": {k: s["edgeTotals"][k]["lengthFt"] for k in s["edgeTotals"] if k not in EDGE_TYPES}},
                     "stage1": score(s, truth, "stage1")}
-    variants = {"b": ("Draft", "desk method, 3-ft DSM from the lidar (highest point per cell), city footprint",
+    variants = {"b": ("Inferred", "desk method, 3-ft DSM from the lidar (highest point per cell), city footprint",
                       dict(stat="max")),
-                "b-mean": ("Draft", "as b, cell value = mean of its points", dict(stat="mean")),
-                "b-raw": ("Draft", "as b, outline not squared", dict(stat="max", regularize=False)),
-                "c": ("Draft", "as b on a random half of the points (about 2.5 per m2), 3 draws",
+                "b-mean": ("Inferred", "as b, cell value = mean of its points", dict(stat="mean")),
+                "b-raw": ("Inferred", "as b, outline not squared", dict(stat="max", regularize=False)),
+                "c": ("Inferred", "as b on a random half of the points (about 2.5 per m2), 3 draws",
                       dict(stat="max", thin=0.5, seeds=seeds))}
     for key, (label, what, kw) in variants.items():
         runs, failed = sweep(*args, phases=phases, **kw)
@@ -863,7 +863,7 @@ def _pct(a, b):
 
 
 def study_markdown(res):
-    """The tables of the study as text. Every number is a Draft, Inferred or Measured value; nothing is called verified."""
+    """The tables of the study as text. Labels follow the measure lane's definitions: Draft = outline only, Inferred = fitted from public data, Measured = a model, gauge or tape; nothing is called verified."""
     tr = res["sioux"]["truth"]
     L = ["# Studio jobs study (2 roofs)", "",
          "Truth for Sioux Falls: %s (%s)." % (tr["id"], tr["valueLabel"]), "",
@@ -900,7 +900,7 @@ def study_markdown(res):
           "| Desk run | Label | Area sq ft | Squares | Printed range | Pitch /12 | Ridge | Valley | Eave | Rake |", "|---|---|---|---|---|---|---|---|---|---|"]
     for k, name in (("footprint-raw", "state footprint, outline as drawn"), ("footprint", "state footprint, outline squared (shipped)"), ("trace", "outline traced on the 2026 aerial")):
         r = d[k]
-        L.append("| %s | Draft | %s | %s | %s to %s (+-%s%%) | %s | %s | %s | %s | %s |" % (name, r["slopedAreaFt2"], r["squares"], r["range"][0], r["range"][1],
+        L.append("| %s | Inferred | %s | %s | %s to %s (+-%s%%) | %s | %s | %s | %s | %s |" % (name, r["slopedAreaFt2"], r["squares"], r["range"][0], r["range"][1],
                                                                                          r["plusMinusPct"], r["predominantPitchIn12"], r["edges"]["ridge"], r["edges"]["valley"], r["edges"]["eave"], r["edges"]["rake"]))
     oc = o["outline"]
     L += ["", "Outline: footprint plan area %s sq ft, traced %s sq ft (%s). In the footprint only: %s sq ft, of whose raster cells %d are low (under 2.2 m), %d roof height, %d tree height. In the trace only: %s sq ft."

@@ -159,7 +159,7 @@
    }
   },
   "b": {
-   "label": "Draft",
+   "label": "Inferred",
    "what": "desk method, 3-ft DSM from the lidar (highest point per cell), city footprint",
    "runs": 16,
    "failed": 0,
@@ -714,7 +714,7 @@
    ]
   },
   "b-mean": {
-   "label": "Draft",
+   "label": "Inferred",
    "what": "as b, cell value = mean of its points",
    "runs": 16,
    "failed": 0,
@@ -1269,7 +1269,7 @@
    ]
   },
   "b-raw": {
-   "label": "Draft",
+   "label": "Inferred",
    "what": "as b, outline not squared",
    "runs": 16,
    "failed": 0,
@@ -1824,7 +1824,7 @@
    ]
   },
   "c": {
-   "label": "Draft",
+   "label": "Inferred",
    "what": "as b on a random half of the points (about 2.5 per m2), 3 draws",
    "runs": 48,
    "failed": 0,
@@ -3025,7 +3025,7 @@
  "officeTruth": {
   "id": "missoula-office-2238-42nd-st",
   "address": "2238 42nd St, Missoula",
-  "valueLabel": "Draft",
+  "valueLabel": null,
   "kind": "awaiting field confirm",
   "source": "awaiting field confirm: no tape or pitch gauge reading exists yet. Fill in `faces` and `tapes` from references/office-field-sheet.md, then run `roof.py study --office-field references/study/office-field-input.json`.",
   "slopedAreaFt2": null,

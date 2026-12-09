@@ -1,6 +1,6 @@
 # Office field sheet: 4 gauges, 2 tapes, 1 count
 
-Roof of the Rooftec office, 2238 42nd St, Missoula. Take these on site, write them in the studio's field-confirm form (List tab) **and** in `references/study/office-field-input.json`. Time: about 45 minutes with a second person. Everything stays a Draft until these numbers are in.
+Roof of the Rooftec office, 2238 42nd St, Missoula. Take these on site, write them in the studio's field-confirm form (List tab) **and** in `references/study/office-field-input.json`. Time: about 45 minutes with a second person. Everything stays an Inferred desk estimate until these numbers are in.
 
 **Safety first.** Work from the ground or from a footed ladder at the eave, three points of contact. Do not walk the roof. Skip the day if there is frost, ice, snow or wind. Two people for the tape.
 
@@ -47,4 +47,4 @@ python3 scripts/roof.py study --office-field references/study/office-field-input
 
 It reruns the whole study. The field-confirmed roof (your gauges and tapes, through `mt_field.recompute`) becomes the office's truth row, and both desk estimates (the state footprint and the aerial trace) are scored against it: area, pitch and each line, with the desk label's limits. A blank value is not scored and never counts as 0.
 
-What the numbers will be called: your gauge and tape readings are **Measured**; the rescaled area and lengths are **Inferred** from them; the desk estimate stays a **Draft**. Even then the office is one roof, so the most the study may say is "compared on 2 roofs".
+What the numbers will be called: your gauge and tape readings are **Measured**; the rescaled area and lengths are **Inferred** from them; the desk estimate stays **Inferred**. Even then the office is one roof, so the most the study may say is "compared on 2 roofs".

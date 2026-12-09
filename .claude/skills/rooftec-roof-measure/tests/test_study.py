@@ -262,7 +262,7 @@ class OfficeStudy(unittest.TestCase):
         for k in ("a", "b", "c"):
             self.assertIn(self.res["sioux"][k]["label"], study.LABELS)
         self.assertEqual(self.res["sioux"]["truth"]["valueLabel"], "Measured")
-        self.assertEqual(self.res["officeTruth"]["valueLabel"], "Draft")
+        self.assertIsNone(self.res["officeTruth"]["valueLabel"])        # no truth yet: unlabelled, not a number
 
     def test_office_truth_row_is_unknown_not_zero(self):
         t = self.res["officeTruth"]
