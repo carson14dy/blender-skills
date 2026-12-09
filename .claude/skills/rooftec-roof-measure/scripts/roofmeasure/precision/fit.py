@@ -160,7 +160,7 @@ def facet_samples(wings, theta, spacing=0.3, shrink=0.25, ring=None):
     return out
 
 
-def register_facets(wings, theta, ortho, Lhalf=0.45, Lstep=0.15, Rhalf=2.0, Rstep=0.4, top=4):
+def register_facets(wings, theta, ortho, Lhalf=0.45, Lstep=0.1, Rhalf=1.5, Rstep=0.25, top=4):
     """Candidate lean L and offset R from the picture. A facet is one plane under one light, so its pixels should look alike, and the
     predicted roof edge should sit on a brightness step. For every candidate lean and offset the two are scored together (within-facet
     scatter, smaller is better, and inside-versus-outside contrast along the predicted eaves and rakes, larger is better; each as a
@@ -187,7 +187,7 @@ def register_facets(wings, theta, ortho, Lhalf=0.45, Lstep=0.15, Rhalf=2.0, Rste
         for ly in np.arange(-Lhalf, Lhalf + 1e-9, Lstep):
             L = np.array([lx, ly])
             for R in Rs:
-                grid.append((L, R, sse(L, R, 4), edge_contrast(es, ortho, L, R, img=img08, stride=2)))
+                grid.append((L, R, sse(L, R, 4), edge_contrast(es, ortho, L, R, img=img08, stride=3, near=0.1, far=0.9)))
     s = np.array([g[2] for g in grid])
     c = np.array([g[3] for g in grid])
     z = (s - s.mean()) / (s.std() + 1e-9) - (c - c.mean()) / (c.std() + 1e-9)

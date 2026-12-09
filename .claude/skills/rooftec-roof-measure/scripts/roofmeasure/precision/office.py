@@ -51,18 +51,22 @@ def load_inputs(cache_root=None):
     ortho = F.Ortho(img, float(mpp), float(x0), float(y0))
     step1 = json.load(open(os.path.join(REPO, "handoffs", "precision-6in", "step1_office_edges.json")))
     theta = math.radians(THETA_DEG)
-    wings0, fixed = initial_wings(ortho, step1, theta)
-    return {"dsm": dsm, "ortho": ortho, "frame": frame, "theta": theta, "wings0": wings0, "fixed": fixed, "step1": step1, "ground": d["ground"]}
+    # lean from the east gable kink (step 1), converted from image axes (y down) to local axes (y up)
+    L1 = step1["lean"]["vectorImagePerM"]
+    L0 = np.array([L1[0], -L1[1]])
+    wings0, fixed = initial_wings(ortho, step1, theta, L0)
+    return {"dsm": dsm, "ortho": ortho, "frame": frame, "theta": theta, "wings0": wings0, "fixed": fixed, "step1": step1, "ground": d["ground"], "L0": L0}
 
 
-def initial_wings(ortho, step1, theta):
+def initial_wings(ortho, step1, theta, L0=(0.0, 0.0), he=2.9):
     """Starting rectangles from the step-1 corners (image plane): main block and garage wing in roof axes."""
     C = step1["corners"]
 
     def uv(name):
         c = C[name]
         x, y = ortho.metric(np.array([c["xPx"], c["yPx"]]))
-        return F.to_roof(theta, x, y)
+        # these corners are eave corners seen at eave height: take the lean out (the aerial puts them he * L away from the ground)
+        return F.to_roof(theta, x - he * L0[0], y - he * L0[1])
 
     nw, ne, e3, gne, gse, gsw, j7, sw = (uv(k) for k in ("W2^N", "N^E1", "E2^GN", "GN^GE", "GE^GS1", "GS2^GW", "GW^S", "S^W1"))
     u0 = 0.5 * (nw[0] + sw[0])
@@ -80,7 +84,8 @@ def initial_wings(ortho, step1, theta):
 
 def run(cache_root=None, log=None):
     inp = load_inputs(cache_root)
-    r = P.measure(inp["wings0"], inp["theta"], inp["fixed"], inp["dsm"], inp["ortho"], log=log)
+    r = P.measure(inp["wings0"], inp["theta"], inp["fixed"], inp["dsm"], inp["ortho"], log=log,
+                  register_cands=[(inp["L0"], np.zeros(2)), (inp["L0"], np.array([0.3, 0.0])), (inp["L0"], np.array([-0.3, 0.0]))])
     r["inputs"] = inp
     return r
 

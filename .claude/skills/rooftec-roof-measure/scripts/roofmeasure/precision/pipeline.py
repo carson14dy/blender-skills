@@ -44,7 +44,7 @@ def _run_passes(model0, wings0, theta0, L, R, dsm, ortho, sigma_sys_m, sigma_dsm
 
 
 def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_dsm=F.DSM_SIGMA, register_args=None, log=None, passes=4,
-            lean_prior=None):
+            register_cands=None):
     """wings0: initial Wing list (the hand-built / footprint model); fixed: set of (wing, param) held at their start value;
     ortho: fit.Ortho. Returns dict(fit, lines, sigma, plan, planSigma, chi2, L, R, diag)."""
     log = log or (lambda *a: None)
@@ -52,7 +52,8 @@ def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_
     cw = np.array(F.to_world(theta0, centre[0], centre[1]))
     model = F.Model(wings0, theta0, fixed=fixed, centre=cw)
     theta, L0, R0, kappa, ws = model.unpack(model.p0)
-    cands = F.register_facets(ws, theta, ortho, **(register_args or {}))
+    cands = register_cands if register_cands is not None else F.register_facets(ws, theta, ortho, **(register_args or {}))
+    cands = [(np.asarray(c[0], float), np.asarray(c[1], float), float(c[2]) if len(c) > 2 else 0.0) for c in cands]
     log("register candidates:", [(c[0].round(3).tolist(), c[1].round(2).tolist(), round(c[2], 2)) for c in cands])
     diag = {"candidates": [{"L": c[0].tolist(), "R": c[1].tolist(), "z": c[2]} for c in cands]}
     best = None
