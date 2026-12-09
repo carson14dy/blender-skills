@@ -241,7 +241,7 @@ not a count): chimney 1 = the north cap of the east brick structure (1.74, 3.49)
 each, ± 0.15 m reading and ± 0.55 m common lean; the two caps are the same size (0.41 x 0.51 m lit tops), so which is the 2 x 2 ft and which
 the 2 x 3 ft is **not** determinable from the air. Alternative (0.40): one stack with two flue caps, which is what the county record says
 (1 stack, 2 openings). Flue = the tall pipe A on the main south slope (−3.68, −0.65), about 1.1 m above the roof by its shadow, confidence
-0.60. Pipe boots: B (−1.87, −1.53) 0.70, C on the garage east plane (5.33, −8.88) 0.80, D a dark 2-px spot (−2.6, −0.9) 0.35. The 2020-only white
+0.60. Pipe boots: B (−1.87, −1.53) 0.70, C on the garage east plane (5.33, −8.88) 0.80, D a dark 2-px spot (−2.98, −1.05) 0.35. The 2020-only white
 box (−2.30, 4.41) is a roof-mounted unit removed in the re-roof (0.70), absent on every image after it including NAIP 2025-09-20 (0.3 m) and
 Wayback 2024-09, 2025-05 and 2025-10, so it is not one of the owner's present chimneys. **The one on-site check:** look at the top of the east
 brick structure: one crown with two flue liners (one stack) or two crowns with a joint (two chimneys), and measure each cap's two sides.
