@@ -1,0 +1,29 @@
+{
+ "about": "Crop of the City of Missoula 2023 aerial (5 cm class) around the Rooftec office roof. Public tile service, no key; refetch with fetch_ortho.py. Test/study input.",
+ "service": "https://tiles.arcgis.com/tiles/HfwHS0BxZBQ1E5DY/arcgis/rest/services/2023_City_of_Missoula_Aerial_Photo/MapServer",
+ "tileLevel": 21,
+ "captureDate": "2023-04-15",
+ "captureDateBasis": "item snippet: taken April 15, 2023 (alt-sources lane)",
+ "mosaicTileCol0": 384272,
+ "mosaicTileRow0": 739075,
+ "cropOriginMosaicPx": [
+  520,
+  520
+ ],
+ "cropSizePx": [
+  580,
+  540
+ ],
+ "mercMPerPx": 0.07464553543474244,
+ "groundMPerPx": 0.05107,
+ "officeLonLat": [
+  -114.0348359,
+  46.8294329
+ ],
+ "officeMosaicPx": [
+  750.8,
+  759.4
+ ],
+ "pixelConvention": "continuous pixel coordinates, pixel (col,row) centre at (col+0.5,row+0.5); x right, y down; north up",
+ "attribution": "Aerial: City of Missoula 2023 (public tile service). Not a survey."
+}

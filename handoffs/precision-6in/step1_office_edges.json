@@ -1,0 +1,306 @@
+{
+ "image": "inputs/ortho2023_office_crop.jpg",
+ "mPerPx": 0.05107,
+ "sigmaSysPx": 1.0,
+ "note": "image-plane, not lean-corrected; sigma is modelled, not checked against a tape",
+ "edges": {
+  "N": {
+   "what": "main north eave",
+   "points": 276,
+   "of": 276,
+   "rmsPx": 0.221,
+   "corrFactor": 1.7,
+   "scatterSigmaPx": 0.018,
+   "sysSigmaPx": 1.0,
+   "hinge": null
+  },
+  "E": {
+   "what": "main east rake (2 pieces)",
+   "points": 150,
+   "of": 150,
+   "rmsPx": 2.427,
+   "corrFactor": 20.0,
+   "scatterSigmaPx": 0.918,
+   "sysSigmaPx": 1.0,
+   "hinge": {
+    "sk": 174.5484,
+    "a": -3.2707,
+    "b1": -0.0636,
+    "b2": 0.1668,
+    "kink": 0.2303,
+    "kinkSigma": 0.004,
+    "sSigma": 1.0,
+    "rmsPx": 0.2836,
+    "rms1Px": 2.4273,
+    "gain": 80.6509,
+    "n": 129.0,
+    "tau": 2.7223
+   }
+  },
+  "GN": {
+   "what": "garage north end edge",
+   "points": 69,
+   "of": 69,
+   "rmsPx": 0.204,
+   "corrFactor": 2.0,
+   "scatterSigmaPx": 0.036,
+   "sysSigmaPx": 1.0,
+   "hinge": null
+  },
+  "GE": {
+   "what": "garage east eave",
+   "points": 125,
+   "of": 125,
+   "rmsPx": 0.233,
+   "corrFactor": 1.7,
+   "scatterSigmaPx": 0.028,
+   "sysSigmaPx": 1.0,
+   "hinge": null
+  },
+  "GS": {
+   "what": "garage south gable (2 pieces)",
+   "points": 81,
+   "of": 131,
+   "rmsPx": 0.706,
+   "corrFactor": 3.9,
+   "scatterSigmaPx": 0.158,
+   "sysSigmaPx": 1.0,
+   "hinge": {
+    "sk": -410.647,
+    "a": -0.3082,
+    "b1": -0.0169,
+    "b2": 0.0097,
+    "kink": 0.0266,
+    "kinkSigma": 0.0218,
+    "sSigma": 10.0,
+    "rmsPx": 0.6913,
+    "rms1Px": 0.7055,
+    "gain": 1.0693,
+    "n": 78.0,
+    "tau": 3.5634
+   }
+  },
+  "GW": {
+   "what": "garage west eave",
+   "points": 103,
+   "of": 103,
+   "rmsPx": 0.235,
+   "corrFactor": 4.4,
+   "scatterSigmaPx": 0.051,
+   "sysSigmaPx": 1.0,
+   "hinge": null
+  },
+  "S": {
+   "what": "main south eave",
+   "points": 186,
+   "of": 186,
+   "rmsPx": 0.299,
+   "corrFactor": 15.5,
+   "scatterSigmaPx": 0.09,
+   "sysSigmaPx": 1.0,
+   "hinge": null
+  },
+  "W": {
+   "what": "main west rake (2 pieces)",
+   "points": 182,
+   "of": 182,
+   "rmsPx": 3.091,
+   "corrFactor": 12.1,
+   "scatterSigmaPx": 0.822,
+   "sysSigmaPx": 1.0,
+   "hinge": {
+    "sk": -146.1223,
+    "a": -3.3529,
+    "b1": -0.067,
+    "b2": 0.0861,
+    "kink": 0.1531,
+    "kinkSigma": 0.0334,
+    "sSigma": 4.5,
+    "rmsPx": 2.4052,
+    "rms1Px": 3.0911,
+    "gain": 1.7494,
+    "n": 164.0,
+    "tau": 5.4232
+   }
+  }
+ },
+ "corners": {
+  "W2^N": {
+   "xPx": 76.12,
+   "yPx": 67.54,
+   "sigmaXm": 0.089,
+   "sigmaYm": 0.053
+  },
+  "N^E1": {
+   "xPx": 377.85,
+   "yPx": 138.68,
+   "sigmaXm": 0.051,
+   "sigmaYm": 0.053
+  },
+  "E1^E2": {
+   "xPx": 367.18,
+   "yPx": 239.63,
+   "sigmaXm": 0.051,
+   "sigmaYm": 0.051
+  },
+  "E2^GN": {
+   "xPx": 345.66,
+   "yPx": 301.66,
+   "sigmaXm": 0.052,
+   "sigmaYm": 0.052
+  },
+  "GN^GE": {
+   "xPx": 425.35,
+   "yPx": 329.12,
+   "sigmaXm": 0.05,
+   "sigmaYm": 0.053
+  },
+  "GE^GS1": {
+   "xPx": 388.61,
+   "yPx": 479.75,
+   "sigmaXm": 0.053,
+   "sigmaYm": 0.06
+  },
+  "GS1^GS2": {
+   "xPx": 334.77,
+   "yPx": 471.33,
+   "sigmaXm": 0.506,
+   "sigmaYm": 0.103
+  },
+  "GS2^GW": {
+   "xPx": 208.56,
+   "yPx": 448.11,
+   "sigmaXm": 0.054,
+   "sigmaYm": 0.071
+  },
+  "GW^S": {
+   "xPx": 239.15,
+   "yPx": 316.52,
+   "sigmaXm": 0.052,
+   "sigmaYm": 0.052
+  },
+  "S^W1": {
+   "xPx": 29.22,
+   "yPx": 266.23,
+   "sigmaXm": 0.086,
+   "sigmaYm": 0.056
+  },
+  "W1^W2": {
+   "xPx": 46.19,
+   "yPx": 160.44,
+   "sigmaXm": 0.084,
+   "sigmaYm": 0.223
+  }
+ },
+ "lengths": {
+  "main north eave (NW to NE)": {
+   "meters": 15.832,
+   "feet": 51.94,
+   "sigmaM": 0.105,
+   "sigmaFt": 0.34,
+   "ci95HalfFt": 0.68,
+   "within6in95": false,
+   "note": "image plane; eave ends at equal height"
+  },
+  "garage north end edge": {
+   "meters": 4.305,
+   "feet": 14.12,
+   "sigmaM": 0.072,
+   "sigmaFt": 0.24,
+   "ci95HalfFt": 0.47,
+   "within6in95": true,
+   "note": "image plane; eave ends at equal height"
+  },
+  "garage east eave": {
+   "meters": 7.918,
+   "feet": 25.98,
+   "sigmaM": 0.08,
+   "sigmaFt": 0.26,
+   "ci95HalfFt": 0.51,
+   "within6in95": false,
+   "note": "image plane; eave ends at equal height"
+  },
+  "garage south end, eave corner to eave corner": {
+   "meters": 9.336,
+   "feet": 30.63,
+   "sigmaM": 0.074,
+   "sigmaFt": 0.24,
+   "ci95HalfFt": 0.48,
+   "within6in95": true,
+   "note": "image plane; eave ends at equal height"
+  },
+  "garage west eave": {
+   "meters": 6.9,
+   "feet": 22.64,
+   "sigmaM": 0.088,
+   "sigmaFt": 0.29,
+   "ci95HalfFt": 0.57,
+   "within6in95": false,
+   "note": "image plane; eave ends at equal height"
+  },
+  "main south eave (garage corner to SW)": {
+   "meters": 11.024,
+   "feet": 36.17,
+   "sigmaM": 0.103,
+   "sigmaFt": 0.34,
+   "ci95HalfFt": 0.66,
+   "within6in95": false,
+   "note": "image plane; eave ends at equal height"
+  }
+ },
+ "lean": {
+  "rows": [
+   {
+    "edge": "E",
+    "n": [
+     -0.9857867331744403,
+     -0.16800153778244054
+    ],
+    "LdotN": -0.3617423221183885,
+    "sigma": 0.006331791428882383,
+    "gain": 80.6508841145846,
+    "kinkDeg": 12.97110147628983,
+    "hingeFromStartM": 4.749509999999999
+   },
+   {
+    "edge": "GS",
+    "n": [
+     0.17126824394864368,
+     -0.98522443565654
+    ],
+    "LdotN": -0.04334477654255261,
+    "sigma": 0.035546823258718684,
+    "gain": 1.069331349553531,
+    "kinkDeg": 1.522654021382015,
+    "hingeFromStartM": 1.9406599999999998
+   },
+   {
+    "edge": "W",
+    "n": [
+     0.9745768371108072,
+     0.22405353951030355
+    ],
+    "LdotN": -0.24045283349218147,
+    "sigma": 0.05244200630590168,
+    "gain": 1.7494216644002494,
+    "kinkDeg": 8.70477122944372,
+    "hingeFromStartM": 4.80058
+   }
+  ],
+  "vectorImagePerM": [
+   0.3491,
+   0.1047
+  ],
+  "sigma": [
+   0.0086,
+   0.0351
+  ],
+  "tiltDeg": 20.0,
+  "meaning": "a point h metres above the ground that the ortho put on the ground appears h * this vector away (x right/east, y down/south), so higher points shift east when x > 0",
+  "usedEdges": [
+   "E",
+   "GS"
+  ],
+  "needsSecondGable": false
+ }
+}
