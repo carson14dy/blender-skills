@@ -73,16 +73,24 @@ def main(argv):
         cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
         sc.collection.objects.link(cam)
         cam.data.lens = 35
-        cam.location = t + perp * 1.3 + Vector((0, 0, 0.9))
-        if e["kind"] == "valley":
-            # v4: look UP the valley from beyond its low (eave) end, above the roof, so both planes are seen from their downslope
-            # side and their courses meet the valley as a chevron (the v3 camera sat beside the valley and looked along one
-            # plane's eave at a grazing angle: correct courses that read as long diagonal bands)
-            lo, hi = (a, b) if a.z <= b.z else (b, a)
-            dh = Vector(((hi - lo).x, (hi - lo).y, 0)).normalized()
-            t = lo + (hi - lo) * 0.35
-            cam.location = lo - dh * 1.8 + Vector((0, 0, 1.6))
-        cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
+        if name == "valley":
+            # lane E (v4, accepted by the coordinator): look at the valley from above along the mean of its two planes' normals (both planes seen at
+            # <= ~30 deg off face-on), image up = up the valley. The v3 crop looked along one plane's eave at a grazing angle (courses read as bands).
+            from mathutils import Matrix
+            nrm = Vector((0, 0, 0))
+            normals = {f["id"]: Vector(f["normal"]) for f in fac["facets"]}
+            for fid_ in e["facets"]:
+                nrm += normals[fid_]
+            nrm = nrm.normalized() if nrm.length > 1e-6 else Vector((0, 0, 1))
+            up_dir = (d - nrm * d.dot(nrm)).normalized()
+            if up_dir.z < 0:
+                up_dir = -up_dir
+            right = up_dir.cross(nrm).normalized()
+            cam.matrix_world = Matrix(((right.x, up_dir.x, nrm.x, 0), (right.y, up_dir.y, nrm.y, 0), (right.z, up_dir.z, nrm.z, 0), (0, 0, 0, 1)))
+            cam.location = t + nrm * 1.7
+        else:
+            cam.location = t + perp * 1.3 + Vector((0, 0, 0.9))
+            cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.camera = cam
         sc.render.filepath = os.path.join(out, f"crop_{name}.png")
         vram.reset()

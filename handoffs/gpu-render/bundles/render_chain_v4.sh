@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One chained job on one rented GPU box (v3.1: office bundle may carry a kit/ overlay). A wrapper around Blender-Suite's scripts/gpu/gpu_job.sh, render_demo.py and
+# One chained job on one rented GPU box (v4: TT_FORCE, ONLY_MODELS; the office bundle may carry a kit/ overlay). A wrapper around Blender-Suite's scripts/gpu/gpu_job.sh, render_demo.py and
 # virtual-homes make_house.py (none of them edited; wrappers apply the owner's rtx6000/1 profile, render_rtx6000.py, unedited):
 #   gpu_smoke  FIRST: Blender 5.3.0 CLI downloaded (sha256 checked) + test_rtx6000/run_tests.py --gpu; any FAIL = FAIL.marker, so no chain is
 #              paid for that is not on OptiX
@@ -23,7 +23,7 @@
 #   PUT_JSON                                {"checks.zip","media.zip","vh_a.zip".."vh_d.zip","j4.zip","office_checks.zip","office_media.zip"}: presigned PUT URLs
 #   PUT_HEADERS ('|'-separated extra headers)   RL_ROOT (/workspace/rl)   CODE (RL_ROOT/code: Blender-Suite)   DEVICE (gpu|cpu)   DRY_RUN=1
 #   SEEDS (J3 seeds, default 1..24, capped by 3 per vh_ slot)   J3_MAX_S (2700)   J4_BUDGET_S (600)   TOTAL_CAP_S (4500)   J3_PAR (2)
-#   J3_SAMPLES (64: the virtual homes' own; dataset tier)   J3_JPEG (1)   SKIP_SMOKE=1 (rehearsal)   RTX6000_HEAVY=1 (2048 samples)   TT_REMAIN_CAP (test: seconds)   J12_BUDGET_S (1500)   SKIP_J1 / SKIP_J2 / SKIP_J3 / SKIP_J4 = 1   UPLOAD_ONLY=1
+#   J3_SAMPLES (64: the virtual homes' own; dataset tier)   J3_JPEG (1)   SKIP_SMOKE=1 (rehearsal)   RTX6000_HEAVY=1 (2048 samples)   TT_REMAIN_CAP (test: seconds)   TT_FORCE=1 (turntable without the budget check, still under TOTAL_CAP_S)   ONLY_MODELS="m1"   J12_BUDGET_S (1500)   SKIP_J1 / SKIP_J2 / SKIP_J3 / SKIP_J4 = 1   UPLOAD_ONLY=1
 #   OWNER_DISPLACEMENT (1)   OWNER_DICING_PX (1.0)   SKIP_CROPS=1   RENDER_ARGS (CPU rehearsal only)   J2_ARGS   J3_ARGS   RTX6000_ALLOW_CPU=1 (rehearsal only, never on the box)
 #
 # Polling like gpu_job.sh: logs/<CHAIN_ID>.status gets one line per stage event and a progress line at least every 30 s while the
@@ -341,6 +341,9 @@ process_models() {   # process_models BUNDLE_DIR LABEL
   local BD="$1" LBL="$2" MODELS M MID BEAUTY CHECK MD rc J12_START
   MODELS="$(cfg "$BD" models_order)"
   [ "$DRY" = 1 ] && [ -z "$MODELS" ] && MODELS="m1"
+  if [ -n "${ONLY_MODELS:-}" ] && [ "$LBL" = main ]; then       # e.g. ONLY_MODELS="m1": a re-render of the beauty model only (the check variants are not redone)
+    NEWM=""; for M in $MODELS; do case " $ONLY_MODELS " in *" $M "*) NEWM="$NEWM $M";; esac; done; MODELS="$NEWM"
+  fi
   J12_START=$(date +%s)
   for M in $MODELS; do
     MID="$(cfg "$BD" models.$M.id)"; BEAUTY="$(cfg "$BD" models.$M.beauty)"; CHECK="$(cfg "$BD" models.$M.check)"
@@ -379,7 +382,14 @@ PY
           TT_EST_S="$(awk -v s="$STILL_S" -v n="$TT_FRAMES_N" 'BEGIN{printf "%d", n * s * 1.1}')"
           REMAIN=$(( J12_BUDGET_S - ($(date +%s) - J12_START) )); [ -n "${TT_REMAIN_CAP:-}" ] && [ "$TT_REMAIN_CAP" -lt "$REMAIN" ] && REMAIN="$TT_REMAIN_CAP"
           status "j1_$M" "stills done: ${STILL_S} s per still; turntable estimate ${TT_FRAMES_N} x ${STILL_S} x 1.1 = $(( TT_EST_S / 60 )) min against ${REMAIN} s left of the J1+J2 budget"
-          if [ "$TT_EST_S" -le "$REMAIN" ]; then
+          TT_GO=0
+          if [ "$TT_EST_S" -le "$REMAIN" ]; then TT_GO=1
+          elif [ "${TT_FORCE:-0}" = 1 ]; then                # explicit opt-in: no J1+J2 budget check, but never past TOTAL_CAP_S (office + results time stay reserved)
+            TT_ROOM=$(( TOTAL_CAP_S - ($(date +%s) - T0) - 300 - $([ -n "${OFFICE_BUNDLE_URL:-}" ] && echo 900 || echo 0) ))
+            if [ "$TT_EST_S" -le "$TT_ROOM" ]; then TT_GO=1; status "j1_$M" "TT_FORCE=1: turntable ${TT_EST_S}s forced (J1+J2 budget ignored; ${TT_ROOM}s left under TOTAL_CAP_S)"
+            else status "j1_$M" "TT_FORCE=1 but the turntable (${TT_EST_S}s) does not fit TOTAL_CAP_S (${TT_ROOM}s left after the reserves): skipped"; fi
+          fi
+          if [ "$TT_GO" = 1 ]; then
             RENDER_DEMO="$KIT/render_demo_owner.py" BUNDLE_URL="file://$IN/$MID.zip" SKIP_SPLAT=1 RL_ROOT="$RL_ROOT" DEVICE="$DEVICE" PUT_JSON="" \
               PUT_STILLS="" PUT_MP4="" PUT_RESULTS="" TT_SIZE="${TT_SIZE:-}" RENDER_ARGS="${RENDER_ARGS:-}" \
               bash "$GPU_JOB" "$MID" > "$SLOG/j1_$M.log" 2>&1

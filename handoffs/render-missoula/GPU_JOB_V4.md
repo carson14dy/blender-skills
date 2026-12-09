@@ -1,4 +1,4 @@
-# GPU job v4: office model rj-185c18, one self-contained run on a FRESH box
+# GPU job v4.1: office model rj-ab9b88, one self-contained run on a FRESH box
 
 The rules that do not bend are in Blender-Suite `CLAUDE.md` ("Rented GPUs and paid services"):
 - 98 credits/h approved: `max_credits_per_hour: 98`, `auto_pause_minutes: 10`.
@@ -15,10 +15,10 @@ No photo and no address goes to the box.
 
 | What | File | sha256 |
 |---|---|---|
-| runner | `handoffs/gpu-render/bundles/render_chain_v4.sh` | `84e711d3030d97a70e36de3d3b48546ce51be2c6fc92e53ca65a772cabfe2c8a` |
-| bundle | `handoffs/gpu-render/bundles/rj-185c18.zip` | `53c6663727f3841a443ae341071f661c405f7acb580f8ff5c3d100650afd72ce` |
+| runner | `handoffs/gpu-render/bundles/render_chain_office_v4.sh` | `@RUNNER_SHA@` |
+| bundle | `handoffs/gpu-render/bundles/rj-ab9b88.zip` | `12f0817d47515f301d1406ed3a63088e887ece9c53b5b594c94f35b5186179bb` |
 
-Raw URL base (commit `2139eb669c34c98666cbf1a0c7f480be66ea9472`): `https://raw.githubusercontent.com/carson14dy/blender-skills/2139eb669c34c98666cbf1a0c7f480be66ea9472/handoffs/gpu-render/bundles/`
+Raw URL base (commit `@COMMIT@`): `https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/`
 
 ## What runs, in order, and box minutes
 
@@ -52,20 +52,20 @@ cat > put.json <<'EOF'
 EOF
 if [ ! -d code/.git ]; then git clone -q https://github.com/carson14dy/Blender-Suite code; fi &&
 git -C code fetch -q origin ac02c0b0daa8698e44712b9004dada4b8224325b && git -C code checkout -q ac02c0b0daa8698e44712b9004dada4b8224325b && git -C code log --oneline -1 &&
-curl -fsSL -o render_chain_v4.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/2139eb669c34c98666cbf1a0c7f480be66ea9472/handoffs/gpu-render/bundles/render_chain_v4.sh' && echo '84e711d3030d97a70e36de3d3b48546ce51be2c6fc92e53ca65a772cabfe2c8a  render_chain_v4.sh' | sha256sum -c - &&
+curl -fsSL -o render_chain_office_v4.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/render_chain_office_v4.sh' && echo '@RUNNER_SHA@  render_chain_office_v4.sh' | sha256sum -c - &&
 TT_FORCE=1 PUT_JSON=/workspace/rl/put.json \
-BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/2139eb669c34c98666cbf1a0c7f480be66ea9472/handoffs/gpu-render/bundles/rj-185c18.zip' BUNDLE_SHA256=53c6663727f3841a443ae341071f661c405f7acb580f8ff5c3d100650afd72ce \
-  nohup bash render_chain_v4.sh rj-185c18 > logs/rj-185c18.log 2>&1 < /dev/null &
-sleep 8; tail -5 /workspace/rl/logs/rj-185c18.status
+BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/rj-ab9b88.zip' BUNDLE_SHA256=12f0817d47515f301d1406ed3a63088e887ece9c53b5b594c94f35b5186179bb \
+  nohup bash render_chain_office_v4.sh rj-ab9b88 > logs/rj-ab9b88.log 2>&1 < /dev/null &
+sleep 8; tail -5 /workspace/rl/logs/rj-ab9b88.status
 ```
 - Never set `RTX6000_ALLOW_CPU`, `SMOKE_CPU`, `SKIP_SMOKE`, `SKIP_ENV`, `RENDER_ARGS` or `TT_FRAMES_LIMIT` on the box; they are rehearsal switches.
 - Optional: `RTX6000_HEAVY=1` (2048 spp; it roughly doubles the turntable and would likely be cut by the cap).
 
 ## 3. Poll every <= 50 s (each exec blocks at most ~42 s)
 ```bash
-cd /workspace/rl; f=logs/rj-185c18.status; s=$(stat -c %s $f 2>/dev/null || echo 0);
+cd /workspace/rl; f=logs/rj-ab9b88.status; s=$(stat -c %s $f 2>/dev/null || echo 0);
 timeout 40 bash -c "while [ \"\$(stat -c %s $f 2>/dev/null || echo 0)\" = $s ]; do sleep 2; done";
-date -u +now=%FT%TZ; tail -3 $f; ls out/rj-185c18/*.marker 2>/dev/null; head -8 out/rj-185c18/FAIL.marker 2>/dev/null
+date -u +now=%FT%TZ; tail -3 $f; ls out/rj-ab9b88/*.marker 2>/dev/null; head -8 out/rj-ab9b88/FAIL.marker 2>/dev/null
 ```
 **Stop at once on any of these:**
 - `DONE.marker`;

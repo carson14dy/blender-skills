@@ -224,12 +224,23 @@ def _base_colour(objs):
     return (0.13, 0.125, 0.12)
 
 
-def plane_frame(normal):
-    """(s, a): s = the in-plane DOWNSLOPE unit vector (world -Z projected onto the plane), a = s x n, horizontal = along the eave.
-    Courses run along a (u), v increases up the slope. Taken from the plane normal itself, never from a label or an azimuth, so the
-    courses of EVERY plane are parallel to that plane's own (level) eave. A flat plane (no slope) gets s = -Y."""
+def plane_frame(normal, eave_dir=None):
+    """(s, a): a = the course direction (u), s = the in-plane DOWNSLOPE unit vector perpendicular to it, v = -s increases up the slope.
+    With eave_dir (the plane's own measured eave edge): a runs along that eave, so the courses are parallel to the eave/drip edge even
+    where the measured eave is not quite level (the office garage plane's eave drops 0.9 deg along 8.4 m, i.e. 2.9 deg inside the
+    plane: level courses would taper 0.4 m against the gutter). Without one: a = the level contour of the plane (world -Z projected
+    onto the plane gives s). A flat plane (no slope) gets s = -Y."""
     from mathutils import Vector
     n = Vector(normal).normalized()
+    if eave_dir is not None:
+        a = Vector(eave_dir) - n * Vector(eave_dir).dot(n)
+        if a.length > 1e-6:
+            a = a.normalized()
+            s = n.cross(a).normalized()
+            if s.z > 0:
+                s = -s
+            a = s.cross(n).normalized()
+            return s, a
     s = Vector((0, 0, -1)) - n * (-n.z)
     s = s.normalized() if s.length > 1e-6 else Vector((0, -1, 0))
     a = s.cross(n).normalized()
@@ -293,6 +304,38 @@ def _fix_t_junctions(bm, faces, tol=0.004):
     return n
 
 
+# lane E (v4): UV-space frame check per plane, merged unchanged (owner_check.py fails on uv_check_ok == False)
+def uv_frame_check(bm, uvl, facets_frames, tol=1e-6):
+    """UV-space check of the shingle mapping, per roof plane: u must run along the plane's eave (the courses are lines of constant v), v up the slope,
+    and one UV unit must be one metre in both directions (no stretch, no shear). For every face of the plane: the 3D derivatives dP/du and dP/dv of
+    the face's UV map are measured; |dP/du| = |dP/dv| = 1 and dP/du . dP/dv = 0 (tol), and dP/du is parallel to the plane's own eave edge direction
+    (the facet's eave edges when it has them, else the horizontal contour). Returns {facet: {"faces","max_scale_err","max_shear","max_eave_angle_deg"}}."""
+    import numpy as np
+    out = {}
+    for fid, faces, eave_dirs in facets_frames:
+        worst = {"faces": 0, "max_scale_err": 0.0, "max_shear": 0.0, "max_eave_angle_deg": 0.0}
+        for fc in faces:
+            if not fc.is_valid or len(fc.verts) < 3:
+                continue
+            loops = list(fc.loops)
+            P = [np.array(lp.vert.co[:]) for lp in loops[:3]]
+            Q = [np.array(lp[uvl].uv[:]) for lp in loops[:3]]
+            B = np.array([Q[1] - Q[0], Q[2] - Q[0]]).T
+            if abs(np.linalg.det(B)) < 1e-12:
+                continue
+            J = np.array([P[1] - P[0], P[2] - P[0]]).T @ np.linalg.inv(B)
+            ju, jv = J[:, 0], J[:, 1]
+            worst["faces"] += 1
+            worst["max_scale_err"] = max(worst["max_scale_err"], abs(np.linalg.norm(ju) - 1.0), abs(np.linalg.norm(jv) - 1.0))
+            worst["max_shear"] = max(worst["max_shear"], abs(float(ju @ jv)))
+            for d in eave_dirs:
+                cosang = abs(float(ju @ d)) / (np.linalg.norm(ju) * np.linalg.norm(d))
+                worst["max_eave_angle_deg"] = max(worst["max_eave_angle_deg"], math.degrees(math.acos(min(1.0, cosang))))
+        worst["ok"] = worst["max_scale_err"] <= tol * 1e3 and worst["max_shear"] <= tol * 1e3 and worst["max_eave_angle_deg"] <= 0.1
+        out[str(fid)] = worst
+    return out
+
+
 def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, flat_white=False):
     """Replace the roof in the RENDER by a displaced shingle copy. Returns an info dict (for the manifest).
 
@@ -322,12 +365,18 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
     groups = coplanar_groups(res["facets"])
     plane_faces = []                       # [(group facet ids, frame, [faces of the rebuilt plane])]
     tj_total = 0
+    n_quads = 0
     for g in groups:
         faces = [fc for i in g for fc in facet_faces[i] if fc.is_valid]
         nrm = Vector((0, 0, 0))
         for i in g:
             nrm += Vector(res["facets"][i]["normal"]) * res["facets"][i]["area_m2"]
-        s, a = plane_frame(nrm)
+        eaves = [e for e in (res.get("edges") or []) if e["kind"] == "eave" and any(i in g for i in e["facets"]) and e["length_m"] >= 0.3]
+        eave_dir = None
+        if eaves:                                   # the plane's longest measured eave: the courses run parallel to it
+            e_ = max(eaves, key=lambda e: e["length_m"])
+            eave_dir = Vector(e_["b"]) - Vector(e_["a"])
+        s, a = plane_frame(nrm, eave_dir)
         tj_total += _fix_t_junctions(bm, faces)
         faces = [fc for fc in faces if fc.is_valid]
         # one polygon per connected region of the plane (dissolve keeps the outline, drops every internal edge)
@@ -349,6 +398,10 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
         tri = bmesh.ops.triangulate(bm, faces=inner, quad_method="BEAUTY", ngon_method="BEAUTY")
         inner = [fc for fc in tri["faces"] if fc.is_valid]
         bmesh.ops.beautify_fill(bm, faces=inner, edges=list({e for fc in inner for e in fc.edges if all(g in inner for g in e.link_faces)}))
+        if os.environ.get("OWNER_QUADS", "1") == "1":       # lane E: coplanar triangle pairs -> convex quads (Cycles' native patch)
+            inner = [fc for fc in bm.faces if fc.is_valid and fc not in set(ring1) | set(ring2) and all(v[dm] == 1.0 for v in fc.verts)]
+            bmesh.ops.join_triangles(bm, faces=inner, angle_face_threshold=0.01, angle_shape_threshold=math.pi)
+            n_quads += sum(1 for fc in bm.faces if fc.is_valid and len(fc.verts) == 4 and all(v[dm] == 1.0 for v in fc.verts))
         plane_faces.append((g, (s, a), ring1 + ring2, nrm.normalized()))
         for i in g:
             f = res["facets"][i]
@@ -386,6 +439,17 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
             for row in info_f:
                 if row["facet"] == fid:
                     row.setdefault("course_vs_eave_deg", []).append(round(ang, 3))
+    import numpy as np
+    frames = []
+    for k in range(len(planes)):
+        fids = plane_faces[k][0]
+        dirs = [np.array(Vector(e["b"]) - Vector(e["a"])) / (Vector(e["b"]) - Vector(e["a"])).length for e in (res.get("edges") or [])
+                if e["kind"] == "eave" and e["length_m"] >= 0.3 and any(f_ in fids for f_ in e["facets"])]
+        frames.append(("+".join(str(x) for x in sorted(fids)), [fc for fc, kk in owner_plane.items() if kk == k], dirs or [np.array(planes[k][3])]))
+    uv_check = uv_frame_check(bm, uvl, frames)
+    uv_ok = all(v["ok"] for v in uv_check.values())
+    print("owner_look: shingle UV frame per plane (courses parallel to the eave, 1 UV = 1 m, no shear):", "PASS" if uv_ok else "FAIL",
+          json.dumps({k: {"eave_deg": round(v["max_eave_angle_deg"], 4), "scale": round(v["max_scale_err"], 7), "shear": round(v["max_shear"], 7)} for k, v in uv_check.items()}), flush=True)
     bm.normal_update()
     me = bpy.data.meshes.new("roof-displaced")
     bm.to_mesh(me)
@@ -409,7 +473,8 @@ def apply_roof_displacement(bpy, sc, scripts_dir, dicing_px=1.0, base_rgb=None, 
             "shingle": {"strip_in": [39.375, 13.25], "exposure_in": 5.625, "tab_in": 39.375 / 3, "starter_course": True, "stagger": "random per course"},
             "not_modelled": "ridge/hip cap shingles, drip edge geometry, closed-cut valley detail, pipe boots (no positions given)",
             "facets": info_f, "original_roof_meshes_hidden_from_render": [o.name for o in objs],
-            "rebuild": {"plane_groups": [sorted(g) for g in groups], "t_junctions_fixed": tj_total, "guard": "on the dissolved plane outline only",
+            "uv_check": uv_check, "uv_check_ok": uv_ok,
+            "rebuild": {"plane_groups": [sorted(g) for g in groups], "t_junctions_fixed": tj_total, "interior_quads": n_quads, "guard": "on the dissolved plane outline only",
                         "courses": "u along each plane's level eave (frame from the plane normal), v up the slope"}}
 
 

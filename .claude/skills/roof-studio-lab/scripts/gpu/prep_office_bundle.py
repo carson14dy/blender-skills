@@ -69,6 +69,8 @@ def main():
     ap.add_argument("--body-dir", default="", help="house-body lane out/ dir (body.blend + body.json): appended with its append_body.py and the pipeline Walls/Details hidden")
     ap.add_argument("--overlay", action="store_true", help="ship the kit/ overlay (check_passes, rg_common, displacement_check) even without a body")
     ap.add_argument("--body-script", default="", help="the lane's append_body.py (unmodified)")
+    ap.add_argument("--body-commit", default="", help="the house-body lane commit whose scripts built body.* (recorded in the manifest)")
+    ap.add_argument("--require-body-fit", action="store_true", help="refuse the bundle unless body_fit_check.py passes (0 pokes above the shingles, walls under the overhang)")
     ap.add_argument("--full-kit", action="store_true", help="v4: ship every kit script and the Blender-Suite pins (self-contained bundle)")
     ap.add_argument("--label", default="rendered from the measured model; openings and trim illustrative", help="caption burnt into the office stills and crops")
     ap.add_argument("--ground", choices=("conform", "cut"), default="conform", help="conform (v4): the body's bare earth is merged into the terrain mesh; cut (v3): terrain hole + the body's patch cells")
@@ -249,8 +251,23 @@ def main():
             if r.returncode != 0:
                 print("prep_office_bundle: body_apply failed:", r.stderr[-800:], file=sys.stderr)
                 return 5
-            bj = json.load(open(os.path.join(os.path.abspath(a.body_dir), "body.json")))
+            fit_p = os.path.join(tmp, "body_fit.json")             # v4: the body must sit under the roof: 0 cm above the shingles, under the overhang
+            r = subprocess.run([sys.executable, os.path.join(HERE, "body_fit_check.py"), mb, fit_p], capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-400:])
+            fit = json.load(open(fit_p)) if os.path.exists(fit_p) else {"ok": False, "error": r.stderr[-300:]}
+            if a.require_body_fit and not fit.get("ok"):
+                print("prep_office_bundle: body fit FAILED (pokes / overhang / wall tops):", json.dumps(fit)[:800], file=sys.stderr)
+                return 6
+            bdir = os.path.abspath(a.body_dir)
+            bj = json.load(open(os.path.join(bdir, "body.json")))
             body_info = {"elements": len(bj.get("elements", [])), "checks": [(c["id"], c["status"]) for c in bj.get("checks", [])],
+                         "fit": fit, "provenance": {
+                             "scripts": "house-body lane, unmodified: " + (a.body_commit or "?") + " (prep_inputs.py --roof <input roof.json> && build_body.py --check)",
+                             "input_roof_json_sha256": hashlib.sha256(open(a.roof_json, "rb").read()).hexdigest(),
+                             "body_glb_sha256": hashlib.sha256(open(os.path.join(bdir, "body.glb"), "rb").read()).hexdigest() if os.path.exists(os.path.join(bdir, "body.glb")) else None,
+                             "body_blend_sha256": hashlib.sha256(open(os.path.join(bdir, "body.blend"), "rb").read()).hexdigest()},
+                         "walls_and_trim_source": "HouseBody only (single source): the bundle's Walls and Details collections are hidden from render "
+                                                  "(body_apply.py); the beauty renders also hide the pipeline ridge caps and rebuild them from the measured ridges",
                          "labels": sorted({e.get("label", "") for e in bj.get("elements", [])}), "shift_xy_applied": [-sx, -sy]}
             if conform:
                 body_info["ground"] = ground_rep
@@ -263,7 +280,9 @@ def main():
         g6["measure_mesh_m2"] = mm["roof_area_m2"]
         json.dump(g6, open(os.path.join(md, "g6.json"), "w"), indent=1)
         chain = {"schema": "render_chain/1", "chain_id": chain_id, "models_order": ["o1"],
-                 "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None, "label": a.label}},
+                 "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None, "label": a.label,
+                                   "body_provenance": (body_info or {}).get("provenance"), "walls_and_trim_source": (body_info or {}).get("walls_and_trim_source"),
+                                   "body_fit_ok": ((body_info or {}).get("fit") or {}).get("ok")}},
                  "source": {"commit": a.source_commit, "bundle": mid, "bundle_sha256": hashlib.sha256(open(a.bundle, "rb").read()).hexdigest()},
                  "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}
         if a.full_kit:

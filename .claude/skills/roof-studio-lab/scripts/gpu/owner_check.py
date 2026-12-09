@@ -35,6 +35,9 @@ def main(argv):
     if disp is not None and not any(m.get("tier_only_dataset") for m in mans):
         if not str(disp.get("displacement", "")).startswith("true") or disp.get("max_height_mm", 99) > 6 or disp.get("midlevel", 1) != 0:
             bad.append(f"displacement: {disp.get('displacement')}")
+    if disp is not None and disp.get("uv_check_ok") is False:
+        bad.append("displacement: shingle UV frame check failed (courses not parallel to a plane's eave, or the pattern is stretched/sheared): " +
+                   json.dumps({k: v for k, v in (disp.get("uv_check") or {}).items() if not v.get("ok")}))
     peaks = [i["gpu_memory_peak_mb"] for i in imgs if i.get("gpu_memory_peak_mb")]
     secs = [i["seconds"] for i in imgs if i.get("seconds") is not None]
     res = {"profile": RR.PROFILE_ID, "ok": not bad, "images": len(imgs), "violations": bad[:40], "gpu_memory_peak_mb_max": max(peaks) if peaks else None,

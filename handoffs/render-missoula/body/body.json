@@ -1,0 +1,3177 @@
+{
+ "schema": "house-body/1",
+ "about": "House body for the office: walls, foundation, openings, deck, steps, A/C, soffit and gutters, under and around a separately measured roof. Local frame x east, y north, z up, z = 0 at the lidar ground under the house.",
+ "labels": {
+  "Draft": "from an outline or a rule only, nothing fitted",
+  "Inferred": "from public data (2019 lidar, county record, roof fit) by a stated rule",
+  "Measured": "none here: nothing in this body is measured on site, so nothing in it may price",
+  "Illustrative": "the 3D look only (typical size and position), not a quantity"
+ },
+ "units": {
+  "length": "m",
+  "area": "m2",
+  "angle": "deg"
+ },
+ "every_number_has_pm": true,
+ "inputs": {
+  "roof": {
+   "tier": "desk-estimate",
+   "about": "Roof planes and edges from the measure lane (desk estimate), local frame x east, y north, z up, z = 0 at the lidar ground. Replace with the refit roof.json by rerunning prep_inputs.py.",
+   "standin": null,
+   "roof_z_sigma_m": 0.12
+  },
+  "outline": {
+   "source": "roof-history consensus of the City aerial epochs (2020, 2023, 2026), traced roof edge, plan view, local ground metres",
+   "label": "Draft",
+   "corner_sigma_m": [
+    0.107,
+    0.106,
+    0.127,
+    0.128,
+    0.126,
+    0.126,
+    0.104,
+    0.101
+   ],
+   "moved_by_cleanup_m": 0.245,
+   "points_raw": 8,
+   "points": 8,
+   "roof_axis_deg_math": 77.33
+  },
+  "lidar": "State lidar 2019 (3-ft rasters), flight 2019-04 to 2019-06, leaf-off/leaf-on mixed",
+  "county_record": {
+   "note": "county record, may be stale",
+   "first_floor_ft2": 1288,
+   "basement_ft2": 1288,
+   "basement_finished_ft2": 1200,
+   "garage_ft2": 528,
+   "deck_ft2": 320,
+   "porches_ft2": [
+    25,
+    48
+   ],
+   "fireplace_openings": 2,
+   "year_built": 1965,
+   "stories": "1.0"
+  },
+  "owner_facts": {
+   "frontFacesDeg": 180,
+   "garageAttached": true,
+   "garageGableFacesStreet": true,
+   "garageRoofLowerThanHouse": true,
+   "garageTiesInWithValleys": true,
+   "mainRidgeParallelToStreet": true,
+   "chimneys": 2,
+   "chimneySizesFt": [
+    "2x2",
+    "2x3"
+   ],
+   "flues": 1,
+   "plumbingVents": 3,
+   "reroofYear": 2022
+  }
+ },
+ "frame": {
+  "glb_recentre_xy": [
+   0.485,
+   -2.5985
+  ],
+  "glb_note": "roof.glb is centred on the plane-vertex bounding box, Y up, z = -north; body.glb uses the same shift",
+  "blend_frame": "local (no shift): x east, y north, z up"
+ },
+ "constants": {
+  "roof_assembly_below_roof_surface_m": {
+   "value": 0.2,
+   "pm": 0.05,
+   "label": "Illustrative"
+  },
+  "overhang_m": {
+   "value": 0.3048,
+   "pm": 0.1,
+   "label": "Illustrative",
+   "source": "12 in default of the measure lane, not measured"
+  },
+  "wall_thickness_m": {
+   "value": 0.2,
+   "pm": 0.05,
+   "label": "Illustrative"
+  },
+  "stem_above_grade_m": {
+   "value": 0.4,
+   "pm": 0.15,
+   "label": "Illustrative"
+  },
+  "height_pm_m": {
+   "value": 0.312,
+   "label": "Inferred",
+   "source": "2 x sqrt(roof sigma 0.12^2 + bare-earth sigma 0.10^2)"
+  }
+ },
+ "first_floor": {
+  "z_m": 0.457,
+  "pm": 0.1,
+  "label": "Inferred",
+  "source": "median lidar deck-floor cell (6 cells) + 0.05 m threshold"
+ },
+ "ground": {
+  "source": "2019 3-ft bare-earth cells re-estimated under and beside the footprint and the deck (the state model interpolates across buildings); cells re-estimated: 416; halo 0.9 m",
+  "sigma_m": 0.1,
+  "label": "Inferred"
+ },
+ "deck": {
+  "label": "Inferred",
+  "cells_floor": 6,
+  "cells_rail": 17,
+  "county_area_ft2": 320,
+  "floor_top_z_m": 0.407,
+  "floor_top_spread_m": 0.014,
+  "rail_d_median_m": 1.994,
+  "rail_d_p80_m": 2.374,
+  "lidar_s_min_m": 0.733,
+  "lidar_s_max_m": 9.694,
+  "anchor": "start",
+  "far_end_cells": 3,
+  "far_end_canopy_cells": 3,
+  "depth_m": 3.048,
+  "length_m": 9.754,
+  "s0_m": 0.733,
+  "s1_m": 10.487,
+  "area_m2": 29.729,
+  "top_z_m": 0.407,
+  "rail_height_m": 1.0,
+  "pm": {
+   "depth_m": 0.5,
+   "length_m": 1.5,
+   "s_m": 0.5,
+   "area_m2": 4.46,
+   "top_z_m": 0.05,
+   "rail_height_m": 0.1
+  },
+  "pm_note": "area +-15%: the county 320 ft2 may be stale; length is derived from it; depth +-0.5 m from the lidar rail line (one 0.9 m cell)"
+ },
+ "ground_patch_polygon_xy": [
+  [
+   -10.838,
+   -4.098
+  ],
+  [
+   -11.103,
+   0.47
+  ],
+  [
+   -10.189,
+   0.523
+  ],
+  [
+   -10.348,
+   3.264
+  ],
+  [
+   -9.435,
+   3.317
+  ],
+  [
+   -9.646,
+   6.971
+  ],
+  [
+   -8.733,
+   7.024
+  ],
+  [
+   -8.892,
+   9.765
+  ],
+  [
+   -7.064,
+   9.871
+  ],
+  [
+   -7.011,
+   8.957
+  ],
+  [
+   -3.357,
+   9.169
+  ],
+  [
+   -3.41,
+   10.083
+  ],
+  [
+   -2.497,
+   10.136
+  ],
+  [
+   -2.55,
+   11.049
+  ],
+  [
+   0.191,
+   11.208
+  ],
+  [
+   0.244,
+   10.294
+  ],
+  [
+   2.985,
+   10.453
+  ],
+  [
+   3.038,
+   9.54
+  ],
+  [
+   6.692,
+   9.752
+  ],
+  [
+   6.745,
+   8.838
+  ],
+  [
+   9.486,
+   8.997
+  ],
+  [
+   9.856,
+   2.602
+  ],
+  [
+   8.943,
+   2.549
+  ],
+  [
+   9.154,
+   -1.105
+  ],
+  [
+   8.241,
+   -1.158
+  ],
+  [
+   8.347,
+   -2.985
+  ],
+  [
+   9.26,
+   -2.932
+  ],
+  [
+   9.313,
+   -3.846
+  ],
+  [
+   12.054,
+   -3.687
+  ],
+  [
+   12.213,
+   -6.428
+  ],
+  [
+   11.299,
+   -6.481
+  ],
+  [
+   11.511,
+   -10.135
+  ],
+  [
+   10.598,
+   -10.188
+  ],
+  [
+   10.756,
+   -12.929
+  ],
+  [
+   9.843,
+   -12.982
+  ],
+  [
+   9.949,
+   -14.809
+  ],
+  [
+   7.208,
+   -14.968
+  ],
+  [
+   7.155,
+   -14.054
+  ],
+  [
+   4.414,
+   -14.213
+  ],
+  [
+   4.361,
+   -13.299
+  ],
+  [
+   0.707,
+   -13.511
+  ],
+  [
+   0.654,
+   -12.598
+  ],
+  [
+   -2.086,
+   -12.757
+  ],
+  [
+   -2.192,
+   -10.929
+  ],
+  [
+   -1.279,
+   -10.876
+  ],
+  [
+   -1.597,
+   -5.395
+  ],
+  [
+   -4.337,
+   -5.554
+  ],
+  [
+   -4.39,
+   -4.64
+  ],
+  [
+   -8.044,
+   -4.852
+  ],
+  [
+   -8.097,
+   -3.939
+  ],
+  [
+   -10.838,
+   -4.098
+  ]
+ ],
+ "ground_patch_note": "cut your terrain faces inside this polygon (local frame, plus your shift) and use the ground_patch object; its edge sits on unchanged lidar cells",
+ "walls": [
+  {
+   "id": "wall_W",
+   "facing": "W",
+   "azimuth_out_deg": 282.7,
+   "length_m": 10.148,
+   "kind": "rake",
+   "garage": false,
+   "runs": [
+    [
+     0.0,
+     10.15,
+     "sloped"
+    ]
+   ],
+   "top_mean_m": 3.537,
+   "ground_mean_m": -0.928,
+   "ground_raw_dtm_mean_m": -0.876,
+   "height_mean_m": 4.465,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    -7.099,
+    7.713
+   ],
+   "wall_b": [
+    -9.324,
+    -2.188
+   ]
+  },
+  {
+   "id": "wall_S",
+   "facing": "S",
+   "azimuth_out_deg": 192.7,
+   "length_m": 11.066,
+   "kind": "eave",
+   "garage": false,
+   "runs": [
+    [
+     0.0,
+     11.07,
+     "level"
+    ]
+   ],
+   "top_mean_m": 2.744,
+   "ground_mean_m": 0.021,
+   "ground_raw_dtm_mean_m": 0.017,
+   "height_mean_m": 2.723,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    -9.324,
+    -2.188
+   ],
+   "wall_b": [
+    1.472,
+    -4.615
+   ]
+  },
+  {
+   "id": "wall_W_garage",
+   "facing": "W",
+   "azimuth_out_deg": 282.7,
+   "length_m": 6.564,
+   "kind": "eave",
+   "garage": true,
+   "runs": [
+    [
+     0.0,
+     6.56,
+     "level"
+    ]
+   ],
+   "top_mean_m": 2.729,
+   "ground_mean_m": 0.109,
+   "ground_raw_dtm_mean_m": 0.025,
+   "height_mean_m": 2.619,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    1.472,
+    -4.615
+   ],
+   "wall_b": [
+    0.032,
+    -11.02
+   ]
+  },
+  {
+   "id": "wall_S_garage",
+   "facing": "S",
+   "azimuth_out_deg": 192.7,
+   "length_m": 8.785,
+   "kind": "rake",
+   "garage": true,
+   "runs": [
+    [
+     0.0,
+     8.78,
+     "sloped"
+    ]
+   ],
+   "top_mean_m": 3.388,
+   "ground_mean_m": 0.041,
+   "ground_raw_dtm_mean_m": 0.029,
+   "height_mean_m": 3.347,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    0.032,
+    -11.02
+   ],
+   "wall_b": [
+    8.603,
+    -12.947
+   ]
+  },
+  {
+   "id": "wall_E_garage",
+   "facing": "E",
+   "azimuth_out_deg": 102.7,
+   "length_m": 7.721,
+   "kind": "eave",
+   "garage": true,
+   "runs": [
+    [
+     0.0,
+     7.72,
+     "level"
+    ]
+   ],
+   "top_mean_m": 2.6,
+   "ground_mean_m": -0.038,
+   "ground_raw_dtm_mean_m": -0.119,
+   "height_mean_m": 2.638,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    8.603,
+    -12.947
+   ],
+   "wall_b": [
+    10.296,
+    -5.414
+   ]
+  },
+  {
+   "id": "wall_N_garage",
+   "facing": "N",
+   "azimuth_out_deg": 12.7,
+   "length_m": 4.392,
+   "kind": "rake",
+   "garage": true,
+   "runs": [
+    [
+     0.0,
+     4.39,
+     "sloped"
+    ]
+   ],
+   "top_mean_m": 3.264,
+   "ground_mean_m": -0.713,
+   "ground_raw_dtm_mean_m": -0.504,
+   "height_mean_m": 3.976,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    10.296,
+    -5.414
+   ],
+   "wall_b": [
+    6.011,
+    -4.451
+   ]
+  },
+  {
+   "id": "wall_E",
+   "facing": "E",
+   "azimuth_out_deg": 102.7,
+   "length_m": 8.992,
+   "kind": "rake",
+   "garage": false,
+   "runs": [
+    [
+     0.0,
+     2.4,
+     "level"
+    ],
+    [
+     2.4,
+     8.99,
+     "sloped"
+    ]
+   ],
+   "top_mean_m": 3.731,
+   "ground_mean_m": -1.26,
+   "ground_raw_dtm_mean_m": -1.063,
+   "height_mean_m": 4.991,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    6.011,
+    -4.451
+   ],
+   "wall_b": [
+    7.983,
+    4.322
+   ]
+  },
+  {
+   "id": "wall_N",
+   "facing": "N",
+   "azimuth_out_deg": 12.7,
+   "length_m": 15.458,
+   "kind": "eave",
+   "garage": false,
+   "runs": [
+    [
+     0.0,
+     15.46,
+     "level"
+    ]
+   ],
+   "top_mean_m": 2.733,
+   "ground_mean_m": -2.203,
+   "ground_raw_dtm_mean_m": -1.833,
+   "height_mean_m": 4.936,
+   "height_pm_m": 0.31,
+   "pm": {
+    "length_m": 0.3,
+    "top_m": 0.2,
+    "ground_m": 0.2,
+    "height_m": 0.31,
+    "azimuth_deg": 3.0
+   },
+   "wall_a": [
+    7.983,
+    4.322
+   ],
+   "wall_b": [
+    -7.099,
+    7.713
+   ]
+  }
+ ],
+ "openings": [
+  {
+   "id": "win_S_1",
+   "wall": "wall_S",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 1.11,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_S_2",
+   "wall": "wall_S",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 3.001,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "door_S_1",
+   "wall": "wall_S",
+   "kind": "door",
+   "level": "upper",
+   "s_m": 4.74,
+   "width_m": 0.914,
+   "z0_m": 0.457,
+   "z1_m": 2.487,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_S_3",
+   "wall": "wall_S",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 6.478,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_S_4",
+   "wall": "wall_S",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 8.37,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "door_S_2",
+   "wall": "wall_S",
+   "kind": "door",
+   "level": "upper",
+   "s_m": 10.108,
+   "width_m": 0.914,
+   "z0_m": 0.457,
+   "z1_m": 2.487,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "door_garage",
+   "wall": "wall_S_garage",
+   "kind": "garage",
+   "level": "garage",
+   "s_m": 4.392,
+   "width_m": 4.877,
+   "z0_m": 0.073,
+   "z1_m": 2.206,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "slider_N_upper",
+   "wall": "wall_N",
+   "kind": "slider_door",
+   "level": "upper",
+   "s_m": 5.61,
+   "width_m": 1.829,
+   "z0_m": 0.457,
+   "z1_m": 2.487,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "slider_N_basement",
+   "wall": "wall_N",
+   "kind": "slider_door",
+   "level": "basement",
+   "s_m": 5.61,
+   "width_m": 1.829,
+   "z0_m": -2.244,
+   "z1_m": -0.214,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_N_up_1",
+   "wall": "wall_N",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 2.01,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_N_bsmt_1",
+   "wall": "wall_N",
+   "kind": "window",
+   "level": "basement",
+   "s_m": 2.01,
+   "width_m": 1.219,
+   "z0_m": -1.14,
+   "z1_m": -0.226,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_N_up_2",
+   "wall": "wall_N",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 9.21,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_N_bsmt_2",
+   "wall": "wall_N",
+   "kind": "window",
+   "level": "basement",
+   "s_m": 9.21,
+   "width_m": 1.219,
+   "z0_m": -1.277,
+   "z1_m": -0.363,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_N_up_4",
+   "wall": "wall_N",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 12.21,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_W_1",
+   "wall": "wall_W",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 3.044,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "win_W_2",
+   "wall": "wall_W",
+   "kind": "window",
+   "level": "upper",
+   "s_m": 7.104,
+   "width_m": 1.219,
+   "z0_m": 1.508,
+   "z1_m": 2.422,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  },
+  {
+   "id": "door_garage_back",
+   "wall": "wall_N_garage",
+   "kind": "door",
+   "level": "garage",
+   "s_m": 3.142,
+   "width_m": 0.914,
+   "z0_m": 0.073,
+   "z1_m": 2.103,
+   "label": "Illustrative",
+   "pm": {
+    "s_m": 0.5,
+    "width_m": 0.15,
+    "z_m": 0.15
+   }
+  }
+ ],
+ "dropped_openings": [
+  {
+   "id": "win_W_bsmt",
+   "reason": "head into the floor system"
+  }
+ ],
+ "elements": [
+  {
+   "id": "wall_W",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 10.148,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 4.465,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 5.188,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 3.537,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": -0.928,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 282.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind rake; stem 0.40 m of concrete above the bare earth, siding above; 2 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 116,
+   "bbox_min": [
+    -9.324,
+    -2.232,
+    -2.208
+   ],
+   "bbox_max": [
+    -6.903,
+    7.713,
+    4.337
+   ],
+   "objects": [
+    "wall_W.siding",
+    "wall_W.concrete",
+    "wall_W.interior",
+    "wall_W.trim"
+   ]
+  },
+  {
+   "id": "wall_S",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 11.066,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 2.723,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 2.862,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 2.744,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": 0.021,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 192.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind eave; stem 0.40 m of concrete above the bare earth, siding above; 6 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 140,
+   "bbox_min": [
+    -9.324,
+    -4.615,
+    -0.34
+   ],
+   "bbox_max": [
+    1.515,
+    -1.993,
+    2.767
+   ],
+   "objects": [
+    "wall_S.siding",
+    "wall_S.concrete",
+    "wall_S.interior",
+    "wall_S.trim"
+   ]
+  },
+  {
+   "id": "wall_W_garage",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 6.564,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 2.619,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 2.668,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 2.729,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": 0.109,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 282.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind eave, garage; stem 0.40 m of concrete above the bare earth, siding above; 0 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 18,
+   "bbox_min": [
+    0.032,
+    -11.064,
+    -0.149
+   ],
+   "bbox_max": [
+    1.667,
+    -4.615,
+    2.767
+   ],
+   "objects": [
+    "wall_W_garage.siding",
+    "wall_W_garage.concrete",
+    "wall_W_garage.interior"
+   ]
+  },
+  {
+   "id": "wall_S_garage",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 8.785,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 3.347,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 4.075,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 3.388,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": 0.041,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 192.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind rake, garage; stem 0.40 m of concrete above the bare earth, siding above; 1 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 42,
+   "bbox_min": [
+    0.032,
+    -12.947,
+    -0.168
+   ],
+   "bbox_max": [
+    8.647,
+    -10.825,
+    4.108
+   ],
+   "objects": [
+    "wall_S_garage.siding",
+    "wall_S_garage.concrete",
+    "wall_S_garage.interior",
+    "wall_S_garage.trim"
+   ]
+  },
+  {
+   "id": "wall_E_garage",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 7.721,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 2.638,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 3.007,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 2.6,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": -0.038,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 102.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind eave, garage; stem 0.40 m of concrete above the bare earth, siding above; 0 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 29,
+   "bbox_min": [
+    8.408,
+    -12.947,
+    -0.657
+   ],
+   "bbox_max": [
+    10.296,
+    -5.37,
+    2.649
+   ],
+   "objects": [
+    "wall_E_garage.siding",
+    "wall_E_garage.concrete",
+    "wall_E_garage.interior"
+   ]
+  },
+  {
+   "id": "wall_N_garage",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 4.392,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 3.976,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 4.801,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 3.264,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": -0.713,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 12.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind rake, garage; stem 0.40 m of concrete above the bare earth, siding above; 1 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 42,
+   "bbox_min": [
+    5.967,
+    -5.609,
+    -1.025
+   ],
+   "bbox_max": [
+    10.296,
+    -4.451,
+    3.977
+   ],
+   "objects": [
+    "wall_N_garage.siding",
+    "wall_N_garage.concrete",
+    "wall_N_garage.interior",
+    "wall_N_garage.trim"
+   ]
+  },
+  {
+   "id": "wall_E",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 8.992,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 4.991,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 5.399,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 3.731,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": -1.26,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 102.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind rake; stem 0.40 m of concrete above the bare earth, siding above; 0 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 66,
+   "bbox_min": [
+    5.816,
+    -4.451,
+    -2.222
+   ],
+   "bbox_max": [
+    7.983,
+    4.366,
+    4.346
+   ],
+   "objects": [
+    "wall_E.siding",
+    "wall_E.concrete",
+    "wall_E.interior"
+   ]
+  },
+  {
+   "id": "wall_N",
+   "kind": "wall",
+   "label": "Inferred",
+   "source": "wall height = roof underside (roof planes minus 0.20 m of rafter and sheathing) down to the 2019 3-ft lidar bare earth; plan from the outline inset 0.30 m (assumed overhang); thickness 0.20 m typical",
+   "dims": {
+    "length": {
+     "value": 15.458,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "height_mean": {
+     "value": 4.936,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "height_max": {
+     "value": 5.095,
+     "pm": 0.312,
+     "unit": "m"
+    },
+    "top_mean_z": {
+     "value": 2.733,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "ground_mean_z": {
+     "value": -2.203,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "thickness": {
+     "value": 0.2,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "facing_deg": {
+     "value": 12.67,
+     "pm": 3.0,
+     "unit": "deg"
+    }
+   },
+   "notes": "kind eave; stem 0.40 m of concrete above the bare earth, siding above; 7 openings",
+   "materials": [
+    "concrete",
+    "interior",
+    "siding",
+    "trim"
+   ],
+   "triangles": 200,
+   "bbox_min": [
+    -7.142,
+    4.127,
+    -2.574
+   ],
+   "bbox_max": [
+    7.983,
+    7.713,
+    2.763
+   ],
+   "objects": [
+    "wall_N.siding",
+    "wall_N.concrete",
+    "wall_N.interior",
+    "wall_N.trim"
+   ]
+  },
+  {
+   "id": "corner_boards",
+   "kind": "trim",
+   "label": "Illustrative",
+   "source": "Plain white corner boards at every outline corner (street-image description: white trim and corner boards); size is typical.",
+   "dims": {
+    "width": {
+     "value": 0.09,
+     "pm": 0.02,
+     "unit": "m"
+    },
+    "proud": {
+     "value": 0.025,
+     "pm": 0.01,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "trim"
+   ],
+   "triangles": 128,
+   "bbox_min": [
+    -9.354,
+    -12.977,
+    -1.52
+   ],
+   "bbox_max": [
+    10.326,
+    7.743,
+    3.967
+   ],
+   "objects": [
+    "corner_boards"
+   ]
+  },
+  {
+   "id": "win_S_1",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: about 4-5 horizontal sliders on the front, 3x4 to 3x5 ft; positions Illustrative); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 1.11,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_S",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -8.956,
+    -2.643,
+    1.448
+   ],
+   "bbox_max": [
+    -7.54,
+    -2.122,
+    2.512
+   ],
+   "objects": [
+    "win_S_1.trim",
+    "win_S_1.glass",
+    "win_S_1.interior"
+   ]
+  },
+  {
+   "id": "win_S_2",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: about 4-5 horizontal sliders on the front, 3x4 to 3x5 ft; positions Illustrative); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 3.001,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_S",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -7.111,
+    -3.058,
+    1.448
+   ],
+   "bbox_max": [
+    -5.695,
+    -2.537,
+    2.512
+   ],
+   "objects": [
+    "win_S_2.trim",
+    "win_S_2.glass",
+    "win_S_2.interior"
+   ]
+  },
+  {
+   "id": "door_S_1",
+   "kind": "door",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: light-coloured front door with a small window, left of centre; positions Illustrative); not measured.",
+   "dims": {
+    "width": {
+     "value": 0.914,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 2.03,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 0.457,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 4.74,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_S",
+   "materials": [
+    "door",
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 96,
+   "bbox_min": [
+    -5.239,
+    -3.43,
+    0.417
+   ],
+   "bbox_max": [
+    -4.166,
+    -3.032,
+    2.577
+   ],
+   "objects": [
+    "door_S_1.trim",
+    "door_S_1.glass",
+    "door_S_1.door"
+   ]
+  },
+  {
+   "id": "win_S_3",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: about 4-5 horizontal sliders on the front, 3x4 to 3x5 ft; positions Illustrative); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 6.478,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_S",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -3.718,
+    -3.821,
+    1.448
+   ],
+   "bbox_max": [
+    -2.302,
+    -3.3,
+    2.512
+   ],
+   "objects": [
+    "win_S_3.trim",
+    "win_S_3.glass",
+    "win_S_3.interior"
+   ]
+  },
+  {
+   "id": "win_S_4",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: about 4-5 horizontal sliders on the front, 3x4 to 3x5 ft; positions Illustrative); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 8.37,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_S",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -1.873,
+    -4.236,
+    1.448
+   ],
+   "bbox_max": [
+    -0.457,
+    -3.715,
+    2.512
+   ],
+   "objects": [
+    "win_S_4.trim",
+    "win_S_4.glass",
+    "win_S_4.interior"
+   ]
+  },
+  {
+   "id": "door_S_2",
+   "kind": "door",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: second light door further east near the garage; positions Illustrative); not measured.",
+   "dims": {
+    "width": {
+     "value": 0.914,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 2.03,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 0.457,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 10.108,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_S",
+   "materials": [
+    "door",
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 96,
+   "bbox_min": [
+    -0.001,
+    -4.608,
+    0.417
+   ],
+   "bbox_max": [
+    1.072,
+    -4.21,
+    2.577
+   ],
+   "objects": [
+    "door_S_2.trim",
+    "door_S_2.glass",
+    "door_S_2.door"
+   ]
+  },
+  {
+   "id": "door_garage",
+   "kind": "garage",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: wide white barn-style door with an X brace on the street-facing gable); not measured.",
+   "dims": {
+    "width": {
+     "value": 4.877,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 2.134,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 0.073,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 4.392,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: garage; wall: wall_S_garage",
+   "materials": [
+    "door_garage",
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 408,
+   "bbox_min": [
+    1.816,
+    -12.569,
+    0.073
+   ],
+   "bbox_max": [
+    6.813,
+    -11.334,
+    2.326
+   ],
+   "objects": [
+    "door_garage.trim",
+    "door_garage.door_garage"
+   ]
+  },
+  {
+   "id": "slider_N_upper",
+   "kind": "slider_door",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: owner: one sliding door on the upper floor onto the deck, nearly centred); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.829,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 2.03,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 0.457,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 5.61,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_N",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    1.53,
+    5.177,
+    0.407
+   ],
+   "bbox_max": [
+    3.494,
+    5.855,
+    2.577
+   ],
+   "objects": [
+    "slider_N_upper.trim",
+    "slider_N_upper.glass",
+    "slider_N_upper.interior"
+   ]
+  },
+  {
+   "id": "slider_N_basement",
+   "kind": "slider_door",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: owner: one sliding door at basement level, nearly centred); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.829,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 2.03,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": -2.244,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 5.61,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: basement; wall: wall_N",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    1.53,
+    5.177,
+    -2.294
+   ],
+   "bbox_max": [
+    3.494,
+    5.855,
+    -0.124
+   ],
+   "objects": [
+    "slider_N_basement.trim",
+    "slider_N_basement.glass",
+    "slider_N_basement.interior"
+   ]
+  },
+  {
+   "id": "win_N_up_1",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: window on the back wall, typical); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 2.01,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_N",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    5.32,
+    4.454,
+    1.448
+   ],
+   "bbox_max": [
+    6.736,
+    4.975,
+    2.512
+   ],
+   "objects": [
+    "win_N_up_1.trim",
+    "win_N_up_1.glass",
+    "win_N_up_1.interior"
+   ]
+  },
+  {
+   "id": "win_N_bsmt_1",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: basement window on the walkout wall, typical); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": -1.14,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 2.01,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: basement; wall: wall_N",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    5.32,
+    4.454,
+    -1.2
+   ],
+   "bbox_max": [
+    6.736,
+    4.975,
+    -0.136
+   ],
+   "objects": [
+    "win_N_bsmt_1.trim",
+    "win_N_bsmt_1.glass",
+    "win_N_bsmt_1.interior"
+   ]
+  },
+  {
+   "id": "win_N_up_2",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: window on the back wall, typical); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 9.21,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_N",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -1.705,
+    6.033,
+    1.448
+   ],
+   "bbox_max": [
+    -0.288,
+    6.554,
+    2.512
+   ],
+   "objects": [
+    "win_N_up_2.trim",
+    "win_N_up_2.glass",
+    "win_N_up_2.interior"
+   ]
+  },
+  {
+   "id": "win_N_bsmt_2",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: basement window on the walkout wall, typical); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": -1.277,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 9.21,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: basement; wall: wall_N",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -1.705,
+    6.033,
+    -1.337
+   ],
+   "bbox_max": [
+    -0.288,
+    6.554,
+    -0.273
+   ],
+   "objects": [
+    "win_N_bsmt_2.trim",
+    "win_N_bsmt_2.glass",
+    "win_N_bsmt_2.interior"
+   ]
+  },
+  {
+   "id": "win_N_up_4",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: window on the back wall, typical); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 12.21,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_N",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -4.632,
+    6.691,
+    1.448
+   ],
+   "bbox_max": [
+    -3.215,
+    7.212,
+    2.512
+   ],
+   "objects": [
+    "win_N_up_4.trim",
+    "win_N_up_4.glass",
+    "win_N_up_4.interior"
+   ]
+  },
+  {
+   "id": "win_W_1",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: west end window, typical); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 3.044,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_W",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -7.978,
+    4.04,
+    1.448
+   ],
+   "bbox_max": [
+    -7.457,
+    5.457,
+    2.512
+   ],
+   "objects": [
+    "win_W_1.trim",
+    "win_W_1.glass",
+    "win_W_1.interior"
+   ]
+  },
+  {
+   "id": "win_W_2",
+   "kind": "window",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: west end window, typical); not measured.",
+   "dims": {
+    "width": {
+     "value": 1.219,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.914,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 1.508,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 7.104,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: upper; wall: wall_W",
+   "materials": [
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    -8.868,
+    0.08,
+    1.448
+   ],
+   "bbox_max": [
+    -8.347,
+    1.496,
+    2.512
+   ],
+   "objects": [
+    "win_W_2.trim",
+    "win_W_2.glass",
+    "win_W_2.interior"
+   ]
+  },
+  {
+   "id": "door_garage_back",
+   "kind": "door",
+   "label": "Illustrative",
+   "source": "Position and size typical for a 1960s-70s ranch (street-image description: owner: a door at the back of the garage near the house/garage corner); not measured.",
+   "dims": {
+    "width": {
+     "value": 0.914,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "height": {
+     "value": 2.03,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "sill_z": {
+     "value": 0.073,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "along_wall_s": {
+     "value": 3.142,
+     "pm": 0.5,
+     "unit": "m"
+    }
+   },
+   "notes": "level: garage; wall: wall_N_garage",
+   "materials": [
+    "door",
+    "glass",
+    "interior",
+    "trim"
+   ],
+   "triangles": 96,
+   "bbox_min": [
+    6.697,
+    -4.921,
+    0.033
+   ],
+   "bbox_max": [
+    7.769,
+    -4.523,
+    2.193
+   ],
+   "objects": [
+    "door_garage_back.trim",
+    "door_garage_back.glass",
+    "door_garage_back.door"
+   ]
+  },
+  {
+   "id": "fascia_soffit",
+   "kind": "roofline",
+   "label": "Illustrative",
+   "source": "Fascia, barge boards and soffit at the lidar-fitted roof edge: 12 in overhang (lane default), 7.25 in board; not measured.",
+   "dims": {
+    "overhang": {
+     "value": 0.305,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "board_height": {
+     "value": 0.2,
+     "pm": 0.03,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "soffit",
+    "trim"
+   ],
+   "triangles": 284,
+   "bbox_min": [
+    -9.689,
+    -13.311,
+    2.448
+   ],
+   "bbox_max": [
+    10.661,
+    8.077,
+    4.516
+   ],
+   "objects": [
+    "fascia_soffit.trim",
+    "fascia_soffit.soffit"
+   ]
+  },
+  {
+   "id": "gutters",
+   "kind": "roofline",
+   "label": "Illustrative",
+   "source": "White 5 in K-style gutters on every level eave run (street image: gutters on the front eave; the other eaves are assumed alike).",
+   "dims": {
+    "width": {
+     "value": 0.125,
+     "pm": 0.01,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "gutter"
+   ],
+   "triangles": 60,
+   "bbox_min": [
+    -9.715,
+    -13.337,
+    2.561
+   ],
+   "bbox_max": [
+    10.778,
+    8.194,
+    4.047
+   ],
+   "objects": [
+    "gutters"
+   ]
+  },
+  {
+   "id": "downspouts",
+   "kind": "roofline",
+   "label": "Illustrative",
+   "source": "White 2x3 in downspouts: one at the west front corner (street image); the rest at corners are typical placements, not seen.",
+   "dims": {
+    "section": {
+     "value": 0.064,
+     "pm": 0.01,
+     "unit": "m"
+    }
+   },
+   "notes": "7 downspouts",
+   "materials": [
+    "gutter"
+   ],
+   "triangles": 336,
+   "bbox_min": [
+    -9.315,
+    -12.938,
+    -1.891
+   ],
+   "bbox_max": [
+    10.678,
+    8.094,
+    2.717
+   ],
+   "objects": [
+    "downspouts"
+   ]
+  },
+  {
+   "id": "deck_boards",
+   "kind": "deck",
+   "label": "Inferred",
+   "source": "plan: the 6 lidar deck-floor and 17 rail cells beside the back wall (floor 0.41 m above the lidar zero, rail 1.4-1.6 m), depth 10 ft (rail line 2.9 m from the wall, +-0.9 m cell), length = county deck record 320 ft2 / depth; far end under tree canopy; boards 5/4x6 along the wall, typical",
+   "dims": {
+    "area": {
+     "value": 29.729,
+     "pm": 4.459,
+     "unit": "m2"
+    },
+    "length": {
+     "value": 9.754,
+     "pm": 1.0,
+     "unit": "m"
+    },
+    "depth": {
+     "value": 3.048,
+     "pm": 0.5,
+     "unit": "m"
+    },
+    "top_z": {
+     "value": 0.407,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "board_thickness": {
+     "value": 0.034,
+     "pm": 0.005,
+     "unit": "m"
+    }
+   },
+   "notes": "county record 320 ft2 may be stale; lidar east end anchors the plan; no stairs modelled (not seen: unknown)",
+   "materials": [
+    "wood_deck"
+   ],
+   "triangles": 252,
+   "bbox_min": [
+    -2.248,
+    4.486,
+    0.373
+   ],
+   "bbox_max": [
+    7.936,
+    9.593,
+    0.407
+   ],
+   "objects": [
+    "deck_boards"
+   ]
+  },
+  {
+   "id": "deck_frame",
+   "kind": "deck",
+   "label": "Inferred",
+   "source": "joists, ledger, rim, beam and posts sized as a typical 10 ft deep deck; not seen from above (lidar sees the floor and rail only)",
+   "dims": {
+    "joist_depth": {
+     "value": 0.184,
+     "pm": 0.02,
+     "unit": "m"
+    },
+    "joist_spacing": {
+     "value": 0.406,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "post": {
+     "value": 0.14,
+     "pm": 0.02,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "wood_deck"
+   ],
+   "triangles": 396,
+   "bbox_min": [
+    -2.248,
+    4.483,
+    -2.394
+   ],
+   "bbox_max": [
+    7.936,
+    9.596,
+    0.373
+   ],
+   "objects": [
+    "deck_frame"
+   ]
+  },
+  {
+   "id": "deck_footings",
+   "kind": "deck",
+   "label": "Inferred",
+   "source": "concrete pads under the posts, typical 18 in square",
+   "dims": {
+    "pad": {
+     "value": 0.457,
+     "pm": 0.05,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "concrete"
+   ],
+   "triangles": 60,
+   "bbox_min": [
+    -1.612,
+    6.82,
+    -2.544
+   ],
+   "bbox_max": [
+    7.771,
+    9.355,
+    -2.174
+   ],
+   "objects": [
+    "deck_footings"
+   ]
+  },
+  {
+   "id": "deck_rail",
+   "kind": "deck",
+   "label": "Inferred",
+   "source": "rail height about 1 m (owner), lidar rail cells 1.4-1.6 m above the zero = 0.95-1.15 m above the deck floor; posts, cap, rails and 4 in-gap balusters are typical",
+   "dims": {
+    "height": {
+     "value": 1.0,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "baluster_gap": {
+     "value": 0.1,
+     "pm": 0.01,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "wood_rail"
+   ],
+   "triangles": 1524,
+   "bbox_min": [
+    -2.27,
+    4.493,
+    0.257
+   ],
+   "bbox_max": [
+    7.951,
+    9.611,
+    1.407
+   ],
+   "objects": [
+    "deck_rail"
+   ]
+  },
+  {
+   "id": "porch_door_1",
+   "kind": "porch",
+   "label": "Illustrative",
+   "source": "county record: two open frame porches, 25 and 48 ft2; which door has which is not known (street image shows steps up to the doors). Platform at the door sill, 5/4 boards, white skirt.",
+   "dims": {
+    "area": {
+     "value": 4.386,
+     "pm": 0.3,
+     "unit": "m2"
+    },
+    "top_z": {
+     "value": 0.427,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "county_area_ft2": {
+     "value": 48.0,
+     "pm": 14.4,
+     "unit": "ft2"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "concrete",
+    "porch_wood",
+    "trim"
+   ],
+   "triangles": 216,
+   "bbox_min": [
+    -6.291,
+    -5.952,
+    -0.154
+   ],
+   "bbox_max": [
+    -3.517,
+    -2.99,
+    0.427
+   ],
+   "objects": [
+    "porch_door_1.porch_wood",
+    "porch_door_1.trim",
+    "porch_door_1.concrete"
+   ]
+  },
+  {
+   "id": "porch_door_2",
+   "kind": "porch",
+   "label": "Illustrative",
+   "source": "county record: two open frame porches, 25 and 48 ft2; which door has which is not known (street image shows steps up to the doors). Platform at the door sill, 5/4 boards, white skirt.",
+   "dims": {
+    "area": {
+     "value": 1.896,
+     "pm": 0.3,
+     "unit": "m2"
+    },
+    "top_z": {
+     "value": 0.427,
+     "pm": 0.1,
+     "unit": "m"
+    },
+    "county_area_ft2": {
+     "value": 25.0,
+     "pm": 7.5,
+     "unit": "ft2"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "concrete",
+    "porch_wood",
+    "trim"
+   ],
+   "triangles": 180,
+   "bbox_min": [
+    -0.54,
+    -6.55,
+    -0.002
+   ],
+   "bbox_max": [
+    1.026,
+    -4.268,
+    0.427
+   ],
+   "objects": [
+    "porch_door_2.porch_wood",
+    "porch_door_2.trim",
+    "porch_door_2.concrete"
+   ]
+  },
+  {
+   "id": "east_steps",
+   "kind": "steps",
+   "label": "Illustrative",
+   "source": "owner: concrete steps run behind the garage down to the basement level, in the nook north of the garage's east projection and east of the house wall; run, width and tread are not known - treads follow the 2019 lidar ground (17 cm risers) from the back-door landing north along the house wall",
+   "dims": {
+    "flight_width": {
+     "value": 1.1,
+     "pm": 0.2,
+     "unit": "m"
+    },
+    "landing": {
+     "value": 1.4,
+     "pm": 0.3,
+     "unit": "m"
+    },
+    "treads": {
+     "value": 10.0,
+     "pm": 2.0,
+     "unit": "count"
+    },
+    "riser": {
+     "value": 0.17,
+     "pm": 0.02,
+     "unit": "m"
+    }
+   },
+   "notes": "10 treads from the landing at z=0.04 to z=-1.66",
+   "materials": [
+    "concrete"
+   ],
+   "triangles": 132,
+   "bbox_min": [
+    6.047,
+    -4.893,
+    -2.01
+   ],
+   "bbox_max": [
+    8.906,
+    3.514,
+    0.043
+   ],
+   "objects": [
+    "east_steps"
+   ]
+  },
+  {
+   "id": "ac_condenser",
+   "kind": "equipment",
+   "label": "Illustrative",
+   "source": "owner: the A/C condenser is on the east side; position along the wall is not known. Typical 30 x 30 x 34 in unit on a 3 in pad.",
+   "dims": {
+    "width": {
+     "value": 0.76,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "height": {
+     "value": 0.86,
+     "pm": 0.05,
+     "unit": "m"
+    },
+    "pad": {
+     "value": 0.9,
+     "pm": 0.05,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "concrete",
+    "interior",
+    "metal_ac"
+   ],
+   "triangles": 36,
+   "bbox_min": [
+    10.315,
+    -10.048,
+    -0.042
+   ],
+   "bbox_max": [
+    11.414,
+    -8.949,
+    0.953
+   ],
+   "objects": [
+    "ac_condenser.concrete",
+    "ac_condenser.metal_ac",
+    "ac_condenser.interior"
+   ]
+  },
+  {
+   "id": "foundation_grade_line",
+   "kind": "foundation",
+   "label": "Inferred",
+   "source": "stem line = 2019 lidar bare earth + 0.40 m; concrete shows below, siding above (street image: siding down to a low concrete line)",
+   "dims": {
+    "stem_height": {
+     "value": 0.4,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "ledge": {
+     "value": 0.03,
+     "pm": 0.01,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "concrete"
+   ],
+   "triangles": 912,
+   "bbox_min": [
+    -9.354,
+    -12.976,
+    -1.98
+   ],
+   "bbox_max": [
+    10.326,
+    7.742,
+    0.357
+   ],
+   "objects": [
+    "foundation_grade_line"
+   ]
+  },
+  {
+   "id": "ground_patch",
+   "kind": "ground",
+   "label": "Inferred",
+   "source": "2019 3-ft bare-earth cells; the cells under and within 0.9 m of the footprint and deck are re-estimated from the cells outside (inverse distance, 8 nearest) because the state model interpolates across buildings (raw DTM at the north wall is 0.5 m too high)",
+   "dims": {
+    "cells": {
+     "value": 536.0,
+     "pm": 0.0,
+     "unit": "count"
+    },
+    "re_estimated_cells": {
+     "value": 416.0,
+     "pm": 0.0,
+     "unit": "count"
+    },
+    "sigma": {
+     "value": 0.2,
+     "pm": 0.0,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "earth"
+   ],
+   "triangles": 954,
+   "bbox_min": [
+    -11.103,
+    -14.968,
+    -2.457
+   ],
+   "bbox_max": [
+    12.213,
+    11.208,
+    0.184
+   ],
+   "objects": [
+    "ground_patch"
+   ]
+  },
+  {
+   "id": "chimney_stack",
+   "kind": "chimney",
+   "label": "Inferred",
+   "source": "roof-history lane positions of the chimney cap tops (reading 0.15 m, common shift about 0.57 m), via roof.json penetrations; footprint, brick colour and cap style from the roof-history reading and the owner's back-view picture (qualitative)",
+   "dims": {
+    "width": {
+     "value": 0.8,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "depth": {
+     "value": 1.4,
+     "pm": 0.15,
+     "unit": "m"
+    },
+    "top_z": {
+     "value": 6.58,
+     "pm": 0.6,
+     "unit": "m"
+    },
+    "x": {
+     "value": 1.66,
+     "pm": 0.6,
+     "unit": "m"
+    },
+    "y": {
+     "value": 3.21,
+     "pm": 0.6,
+     "unit": "m"
+    }
+   },
+   "notes": "",
+   "materials": [
+    "brick",
+    "masonry"
+   ],
+   "triangles": 36,
+   "bbox_min": [
+    1.083,
+    2.427,
+    3.181
+   ],
+   "bbox_max": [
+    2.237,
+    3.993,
+    6.66
+   ],
+   "objects": [
+    "chimney_stack.brick",
+    "chimney_stack.masonry"
+   ]
+  }
+ ],
+ "materials": {
+  "siding": {
+   "base_color": [
+    0.105,
+    0.135,
+    0.185
+   ],
+   "roughness": 0.78,
+   "note": "horizontal lap siding, dark slate blue-grey (street image)"
+  },
+  "trim": {
+   "base_color": [
+    0.86,
+    0.86,
+    0.83
+   ],
+   "roughness": 0.55,
+   "note": "white painted trim, window frames, corner boards, fascia (street image)"
+  },
+  "concrete": {
+   "base_color": [
+    0.43,
+    0.43,
+    0.41
+   ],
+   "roughness": 0.92,
+   "note": "poured concrete"
+  },
+  "glass": {
+   "base_color": [
+    0.015,
+    0.022,
+    0.03
+   ],
+   "roughness": 0.03,
+   "note": "dark reflective glass (no transmission: no light leaks, no caustics)"
+  },
+  "interior": {
+   "base_color": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "roughness": 1.0,
+   "note": "dark matte backing behind glass and inside the shell"
+  },
+  "door": {
+   "base_color": [
+    0.8,
+    0.77,
+    0.66
+   ],
+   "roughness": 0.6,
+   "note": "light-coloured entry doors (street image)"
+  },
+  "door_garage": {
+   "base_color": [
+    0.88,
+    0.88,
+    0.86
+   ],
+   "roughness": 0.55,
+   "note": "white barn-style garage door (street image)"
+  },
+  "gutter": {
+   "base_color": [
+    0.86,
+    0.86,
+    0.84
+   ],
+   "roughness": 0.38,
+   "note": "white gutters and downspouts (street image)"
+  },
+  "soffit": {
+   "base_color": [
+    0.84,
+    0.84,
+    0.81
+   ],
+   "roughness": 0.6,
+   "note": "white soffit"
+  },
+  "wood_deck": {
+   "base_color": [
+    0.34,
+    0.26,
+    0.18
+   ],
+   "roughness": 0.85,
+   "note": "weathered pressure-treated deck wood (typical, not seen)"
+  },
+  "wood_rail": {
+   "base_color": [
+    0.4,
+    0.31,
+    0.22
+   ],
+   "roughness": 0.85,
+   "note": "deck rail wood (typical, not seen)"
+  },
+  "porch_wood": {
+   "base_color": [
+    0.38,
+    0.3,
+    0.22
+   ],
+   "roughness": 0.85,
+   "note": "porch boards (typical, not seen)"
+  },
+  "metal_ac": {
+   "base_color": [
+    0.74,
+    0.75,
+    0.74
+   ],
+   "roughness": 0.5,
+   "note": "A/C condenser casing"
+  },
+  "masonry": {
+   "base_color": [
+    0.62,
+    0.5,
+    0.38
+   ],
+   "roughness": 0.9,
+   "note": "light tan masonry chimney (street image)"
+  },
+  "brick": {
+   "base_color": [
+    0.42,
+    0.15,
+    0.1
+   ],
+   "roughness": 0.9,
+   "note": "red brick chimney (owner-supplied back view)"
+  },
+  "earth": {
+   "base_color": [
+    0.2,
+    0.18,
+    0.12
+   ],
+   "roughness": 1.0,
+   "note": "bare earth patch under the house (the GPU lane's terrain look applies outside it)"
+  }
+ },
+ "render_settings_note": "Cycles, 128 samples, denoise, noise threshold 0.1, GPU only are the owner's settings, applied by the GPU lane; the materials use no transmission, no volume and no emission, so they converge at these settings.",
+ "excluded": [
+  "vehicles",
+  "trailers",
+  "toys",
+  "yard items",
+  "the basketball hoop",
+  "roof items (roof lane)",
+  "pipe boots and the flue (roof lane)"
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "status": "PASS",
+   "title": "walls meet the roof soffit within 2 cm",
+   "detail": "worst |wall top - (roof - 0.20)| = 13.8 mm over 3653 samples every 2 cm; per wall (mm) {'wall_W': 13.8, 'wall_S': 0.0, 'wall_W_garage': 2.6, 'wall_S_garage': 3.5, 'wall_E_garage': 0.0, 'wall_N_garage': 0.0, 'wall_E': 4.3, 'wall_N': 0.0}; 0 samples skipped at roof steps; roof from roof planes (triangulated)",
+   "worst_mm": 13.816793080014378,
+   "samples": 3653
+  },
+  {
+   "id": "C2",
+   "status": "PASS",
+   "title": "nothing pokes through the roof",
+   "detail": "3255 vertices under the roof plan tested against roof planes (triangulated); highest excess -9.6 mm; 0 above +5 mm",
+   "vertices": 3255,
+   "max_excess_mm": -9.591202166361334
+  },
+  {
+   "id": "C3",
+   "status": "PASS",
+   "title": "wall height per side vs lidar eave minus ground (within +-0.31 m)",
+   "detail": "N body 5.16 vs lidar 5.21 (raw DTM 4.78); E body 4.91 vs lidar 4.99 (raw DTM 4.77); S body 3.21 vs lidar 3.25 (raw DTM 3.26); W body 3.16 vs lidar 3.33 (raw DTM 3.39); sides where the raw bare earth differs by more than the +-: ['N'] (state bare-earth model interpolates across the footprint and deck; see body.json ground)",
+   "sides": [
+    {
+     "side": "N",
+     "samples": 44,
+     "body_eave_minus_ground_m": 5.162,
+     "lidar_eave_minus_ground_m": 5.212,
+     "lidar_eave_minus_raw_dtm_m": 4.783,
+     "pm_m": 0.31
+    },
+    {
+     "side": "E",
+     "samples": 31,
+     "body_eave_minus_ground_m": 4.912,
+     "lidar_eave_minus_ground_m": 4.992,
+     "lidar_eave_minus_raw_dtm_m": 4.772,
+     "pm_m": 0.31
+    },
+    {
+     "side": "S",
+     "samples": 77,
+     "body_eave_minus_ground_m": 3.209,
+     "lidar_eave_minus_ground_m": 3.252,
+     "lidar_eave_minus_raw_dtm_m": 3.257,
+     "pm_m": 0.31
+    },
+    {
+     "side": "W",
+     "samples": 35,
+     "body_eave_minus_ground_m": 3.159,
+     "lidar_eave_minus_ground_m": 3.329,
+     "lidar_eave_minus_raw_dtm_m": 3.389,
+     "pm_m": 0.31
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "status": "PASS",
+   "title": "deck area vs county 320 ft2 (+-15%), lidar deck cells inside the plan",
+   "detail": "mesh plan area 319 ft2 (record 320 ft2, +-48); 23 of 23 lidar deck cells lie inside the plan (one cell of slack); anchor start, depth 3.05 m, length 9.75 m; length is derived from the county area, so the area test is a consistency check, the cell test is the lidar test",
+   "area_ft2": 319.36766401569963,
+   "cells_inside": 23,
+   "cells": 23
+  },
+  {
+   "id": "C5",
+   "status": "INFO",
+   "title": "wall plan area vs county first floor (report only, not forced)",
+   "detail": "wall plan 2364 ft2 = house part 1588 ft2 + garage part 776 ft2; county first floor 1288 ft2 (delta +23%), county garage 528 ft2 (delta +47%), county porches 73 ft2; the county 1,288 / 528 ft2 is a heated or assessed area, not the drip-edge footprint, so the difference is not a conflict; the plan here comes from the roof outline inset by the overhang",
+   "wall_plan_ft2": 2363.996886739148,
+   "house_ft2": 1587.8442264014514,
+   "garage_ft2": 776.1526603376967
+  },
+  {
+   "id": "C6",
+   "status": "PASS",
+   "title": "no address, place, coordinate or path text in the outputs",
+   "detail": "scanned body.glb, body.json, body.blend as raw bytes for 19 patterns: no hits",
+   "hits": []
+  },
+  {
+   "id": "C7",
+   "status": "PASS",
+   "title": "every element has a label, a source and a +- on every dimension",
+   "detail": "40 elements {'Draft': 0, 'Inferred': 15, 'Illustrative': 25}; no problems; no Measured label, so nothing here prices"
+  },
+  {
+   "id": "C8",
+   "status": "PASS",
+   "title": "plausible scale",
+   "detail": "body 23.3 x 26.2 m in plan, 9.2 m from lowest footing to the highest wall top; wall heights, first floor, doors, windows, garage door, rail all in typical ranges"
+  },
+  {
+   "id": "C9",
+   "status": "PASS",
+   "title": "openings inside their walls, heads below the wall top, no overlaps",
+   "detail": "17 openings; dropped by the planner: ['win_W_bsmt']; no problems"
+  }
+ ]
+}

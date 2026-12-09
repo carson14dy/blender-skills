@@ -81,11 +81,53 @@ def _ground_object_hulls(bpy, terrain):
     return out
 
 
+# lane E (v4): fix_site_edges, merged unchanged
+def fix_site_edges(bpy):
+    """Ground cover (the lawn tile) is a draped mesh whose OPEN edge hovers a few cm above the flat grade plane: from an eye-height camera the gap
+    shows the occluded underside of the tile as a thin black crack (hero_street of the first GPU run). Every boundary vertex of such a mesh is
+    lowered to just under the grade plane, so the tile meets the plane in a clean intersection line like the rest of the lawn does. Site fill, not
+    measured geometry; changes only vertices of the tile's outer boundary (<= a few cm). Returns what was done (for the manifest)."""
+    from mathutils import Vector
+    grade = bpy.data.objects.get("Ground (grade)")
+    if grade is None or os.environ.get("OWNER_SITE_EDGE_FIX", "1") != "1":
+        return {"applied": False, "reason": "no grade plane" if grade is None else "disabled"}
+    gz = max((grade.matrix_world @ Vector(c)).z for c in grade.bound_box)
+    roof = [o for o in bpy.data.objects if o.type == "MESH" and (o.name == "Roof" or o.name.startswith("Roof F"))]
+    big = 20.0
+    done = []
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o in roof or o.name.startswith(("Ground", "Terrain", "RenderDemo")) or not o.data.polygons:
+            continue
+        ext = [max((o.matrix_world @ Vector(c))[i] for c in o.bound_box) - min((o.matrix_world @ Vector(c))[i] for c in o.bound_box) for i in (0, 1)]
+        if min(ext) < big:
+            continue
+        me = o.data
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        lo_x, hi_x = min(p.x for p in bb), max(p.x for p in bb)
+        lo_y, hi_y = min(p.y for p in bb), max(p.y for p in bb)
+        eps = 0.05
+        inv = o.matrix_world.inverted()
+        moved, maxd, edge_n = 0, 0.0, 0
+        for v_ in me.vertices:                        # the tile's own outer rim (its bounding-box edge); the mesh is made of loose triangles, so "open edges" are everywhere
+            w = o.matrix_world @ v_.co
+            if w.x <= lo_x + eps or w.x >= hi_x - eps or w.y <= lo_y + eps or w.y >= hi_y - eps:
+                edge_n += 1
+                if w.z > gz - 0.01:
+                    maxd = max(maxd, w.z - (gz - 0.01))
+                    w.z = gz - 0.01
+                    v_.co = inv @ w
+                    moved += 1
+        me.update()
+        done.append({"object": o.name, "rim_vertices": edge_n, "lowered": moved, "max_drop_cm": round(maxd * 100, 2)})
+    return {"applied": True, "grade_z": gz, "objects": done}
+
+
 _open_scene = RDM.open_scene
 
 
 def open_scene(bpy, blend):
     sc, terrain = _open_scene(bpy, blend)
+    MANIFEST["site_edge_fix"] = fix_site_edges(bpy)
     if terrain:
         box = RDM.world_bbox([o for o in terrain if o.data.vertices])
         MANIFEST["_tile_box"] = [list(box[0]), list(box[1])] if box else None
@@ -167,6 +209,22 @@ def scene_bboxes(bpy):
     """render_demo takes the walls bbox from the Walls collection's NON-hidden meshes. With the house body the pipeline Walls are hidden
     (the body replaces them), so the walls bbox is the body's own wall_* objects (same frame, same height reference)."""
     wb, rb, cb = _scene_bboxes(bpy)
+    # the clear bbox (what ground cameras must stay outside of) is every non-hidden mesh: that includes the 68 m lawn tile, which pushed the street
+    # hero out to 52 m and left the house at a third of the frame. Ground cover (a mesh wider than 3x the house footprint) is not an obstacle.
+    if os.environ.get("OWNER_HERO_LEGACY") != "1" and (wb is not None or rb is not None):
+        base = RDM.RD.union_bbox(wb, rb)
+        foot = max(base[1][0] - base[0][0], base[1][1] - base[0][1])
+        objs = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_render and not o.name.startswith(("Terrain", "Ground", "RenderDemo"))
+                and "Site" not in [c.name for c in o.users_collection]]
+        keep = []
+        for o in objs:
+            bb = RDM.world_bbox([o])
+            if bb and max(bb[1][0] - bb[0][0], bb[1][1] - bb[0][1]) <= 3.0 * foot:
+                keep.append(o)
+        cb2 = RDM.world_bbox(keep)
+        if cb2:
+            MANIFEST["clear_bbox"] = {"objects_kept": len(keep), "objects_dropped_as_ground_cover": len(objs) - len(keep)}
+            cb = cb2
     col = bpy.data.collections.get("HouseBody")
     if col is not None and wb is None:
         ws = [o for o in col.all_objects if o.type == "MESH" and not o.hide_render and o.name.startswith("wall_")]
@@ -329,6 +387,14 @@ def plan_cameras(house_bbox, front_az, ground_fn=None, *args, **kw):
             MANIFEST["hero_framing"] = reframe_hero(bpy, plan, ground_fn, MANIFEST.get("_tile_box"))
         except ImportError:
             pass
+    if os.environ.get("OWNER_CAMERAS_FROM"):                 # local A/B crops only (never on the box): reuse the still cameras of an earlier run
+        prev = {c["name"]: c for c in json.load(open(os.environ["OWNER_CAMERAS_FROM"]))["cameras"]}
+        for i, c in enumerate(plan["stills"]):
+            if c["name"] in prev:
+                n = dict(c)
+                n["pose"], n["intrinsics"] = prev[c["name"]]["pose"], prev[c["name"]]["intrinsics"]
+                plan["stills"][i] = n
+        MANIFEST["cameras_from"] = os.path.basename(os.environ["OWNER_CAMERAS_FROM"])
     if os.environ.get("OWNER_REFRAME_TT", "1") == "1" and ground_fn is not None:
         try:
             import bpy

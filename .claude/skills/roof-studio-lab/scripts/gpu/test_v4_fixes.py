@@ -7,7 +7,8 @@ F1 seam: a roof plane made of a sliver-triangle fan with a T-junction (the rj-e7
    edge guard (dmask < 1) exists only within 2 cm of the plane's OUTER outline, never along an internal edge; the T-junction is welded.
 F1b two coplanar facets that touch only at a T-junction are one plane group (one course frame, no guard band between them).
 F2 courses: on every plane (gable pair, a hip-like 45-degree plane, a low 2/12 plane) the course direction u is parallel to the plane's
-   eave (0 deg) and v increases up the slope.
+   eave (0 deg) and v increases up the slope; lane E's UV frame check (eave angle, 1 UV = 1 m, no shear) passes.
+F2b a plane whose measured eave is NOT level (0.9 deg, the office garage): the courses follow the eave, the UV frame check passes.
 F3 skirt: a 60 m tile with a 3 m tilt gets a welded skirt: no boundary edge left inside 1 km, every skirt face faces up, the tile's
    vertices unchanged.
 """
@@ -119,8 +120,10 @@ def test_courses():
         f = Vector((math.sin(r), math.cos(r), 0))                  # the fall direction
         corners = [c - e * 4, c + e * 4, c + e * 4 - f * 5, c - e * 4 - f * 5]
         pts = [Vector((q.x, q.y, plane_z(q.x - c.x, q.y - c.y, p12, az, 5.0))) for q in corners]
-        obj(col, "Roof " + k, pts, [(0, 1, 2, 3)])
+        obj(col, "Roof " + k, pts, [(0, 3, 2, 1)])               # counter-clockwise from above: the normal points up
     info = OL.apply_roof_displacement(bpy, bpy.context.scene, HERE)
+    check("F2 all 4 test planes are roof planes (the test is not vacuous)", len(info["uv_check"]) == 4 and len(info["facets"]) == 4,
+          f"{len(info['facets'])} facets, {len(info['uv_check'])} checked")
     o, me, dm = displaced()
     uv = me.uv_layers["UVMap"].data
     worst_u, worst_v = 0.0, 0.0
@@ -139,6 +142,29 @@ def test_courses():
                 worst_v = min(worst_v, dv) if dv < 0 else worst_v
     check("F2 courses parallel to every plane's eave (v constant along level edges)", worst_u < 1e-4, f"worst dv on a level edge {worst_u:.2e} m")
     check("F2 v increases up the slope on every plane", worst_v >= 0.0)
+    uvc = info["uv_check"]
+    check("F2 lane-E UV frame check (eave angle <= 0.1 deg, 1 UV = 1 m, no shear) on every plane", info["uv_check_ok"],
+          str({k: round(v["max_eave_angle_deg"], 4) for k, v in uvc.items()}))
+
+
+def test_tilted_eave():
+    """the office garage plane: its measured eave is not level (drops 0.9 deg): the courses must follow the eave, not the level contour"""
+    col = reset()
+    tilt = math.radians(0.9)
+    e = Vector((math.cos(tilt), 0, -math.sin(tilt)))            # the eave line, falling 0.9 deg toward +x
+    up = Vector((0, 1, 0)) * math.cos(math.radians(18)) + Vector((0, 0, 1)) * math.sin(math.radians(18))
+    up = (up - e * up.dot(e)).normalized()                       # up the slope, inside the plane, perpendicular to the eave
+    o = Vector((0, 0, 3))
+    pts = [o, o + e * 8.4, o + e * 8.4 + up * 5, o + up * 5]
+    obj(col, "Roof G", pts, [(0, 1, 2, 3)])
+    info = OL.apply_roof_displacement(bpy, bpy.context.scene, HERE)
+    o_, me, dm = displaced()
+    uv = me.uv_layers["UVMap"].data
+    # v along the eave: every loop on the eave line (distance to it < 1 mm) must have the same v
+    vs = [uv[li].uv[1] for p in me.polygons for li in p.loop_indices
+          if ((Vector(me.vertices[me.loops[li].vertex_index].co) - o) - e * (Vector(me.vertices[me.loops[li].vertex_index].co) - o).dot(e)).length < 1e-3]
+    check("F2b courses parallel to a NON-level eave (0.9 deg)", len(vs) >= 2 and max(vs) - min(vs) < 1e-4, f"{len(vs)} eave loops, v spread {max(vs) - min(vs) if vs else -1:.2e} m")
+    check("F2b lane-E UV frame check passes on the tilted-eave plane", info["uv_check_ok"], str({k: round(v["max_eave_angle_deg"], 4) for k, v in info["uv_check"].items()}))
 
 
 def test_skirt():
@@ -173,6 +199,7 @@ if __name__ == "__main__":
     test_seam()
     test_coplanar_split()
     test_courses()
+    test_tilted_eave()
     test_skirt()
     print(f"{'ALL PASS' if not FAILS else 'FAILED: ' + ', '.join(FAILS)}")
     sys.exit(1 if FAILS else 0)

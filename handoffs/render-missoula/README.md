@@ -1,4 +1,4 @@
-# Office (Missoula) v4 GPU package: render lane
+# Office (Missoula) v4.1 GPU package: render lane
 
 **Status:** READY for the coordinator's review. Nothing has been rented; nothing has run on a GPU yet.
 
@@ -6,71 +6,64 @@
 
 | Item | Where | sha256 |
 |---|---|---|
-| Bundle (neutral id) | `handoffs/gpu-render/bundles/rj-185c18.zip` | `53c6663727f3841a443ae341071f661c405f7acb580f8ff5c3d100650afd72ce` |
-| Runner | `handoffs/gpu-render/bundles/render_chain_v4.sh` | `84e711d3030d97a70e36de3d3b48546ce51be2c6fc92e53ca65a772cabfe2c8a` |
+| Bundle (neutral id) **rj-ab9b88** | `handoffs/gpu-render/bundles/rj-ab9b88.zip` | `12f0817d47515f301d1406ed3a63088e887ece9c53b5b594c94f35b5186179bb` |
+| Runner | `handoffs/gpu-render/bundles/render_chain_office_v4.sh` | `979fe0b41b8e630006702aac19afa466fa837a4e3434a7ee91bd28e24c65f480` |
 | Job, start command, poll, estimate | `GPU_JOB_V4.md` | |
 | Before/after crops (CPU, low samples) | `crops/` | |
+| Rebuilt house body + provenance | `body/` (`BODY.md`) | `body.glb` `a044aaba...0059` |
 
-**Bundle rj-185c18 contents:**
-- The measure lane's rj-8c232c (cc78a3d; roof.json after checkpoint 2), with the planes unchanged.
-- The house body, rebuilt on that roof.json by the body lane's own scripts, unmodified (house-body @1ed1daa: `prep_inputs.py --roof` + `build_body.py --check`, 9/9 checks PASS). body.glb sha256 `a044aaba…0059`. It is appended with the lane's `append_body.py`, also unmodified.
-- The full kit (`kit/`) and the Blender-Suite pins (render_demo.py, rigs_demo.py at ac02c0b).
+v4.1 supersedes v4 (rj-185c18), which went out before lane E's parallel fixes were reconciled.
+
+**Bundle rj-ab9b88 contents:**
+- The measure lane's FINAL rj-8c232c (cc78a3d, sha256 31e4c8c1...), with the roof planes unchanged.
+- The house body `a044aaba`: the body lane's scripts at 1ed1daa, unmodified, rebuilt on that roof.json. It is the **single source for walls and trim**; the bundle's Walls and Details are hidden. Provenance (scripts commit, input roof.json sha, body.glb sha) is in `chain.json` and `g6.json`.
+- The full kit and the Blender-Suite pins (render_demo.py, rigs_demo.py at ac02c0b).
 - The label `rendered from the measured model; openings and trim illustrative`, burnt into the stills and crops.
-- No address, place or owner name: the scan passes, and the url uses the commit sha path under `gpu-render/`.
+- Neutral: the scan passes, and the URLs use the commit sha.
 
-## Gates, run here
+## Gates on the FINAL scene (rj-ab9b88, CPU)
 
 | Gate | Result |
 |---|---|
-| **G6** (exact Newell area vs roof.json) | **PASS**:<br>- total 254.234 vs 254.23 m² (+0.00 %)<br>- faces 91.27 / 77.72 / 44.41 / 40.84 m², each within 0.01 %<br>- pitch 3.797 / 3.797 / 3.900 / 3.900 vs 3.8 / 3.8 / 3.9 / 3.9 in 12<br>- measure_mesh.py cross-check 254.234 |
-| **Body under the overhang** | Every wall is 0.24-0.31 m inside the roof edge (nothing flush).<br>Wall tops are 0.20 m under the roof.<br>Nothing pokes above the shingles except the chimney.<br>With the 1ed1daa body, fascia stood up to 7.9 cm above the garage gable peak, because the garage roof moved in checkpoint 2. |
-| **J2 flat-ID** (9 views, CPU) | Every view has exactly the class colours (no blended pixel), and all 4 facets are present.<br>Facet plan area in the 0.102 m/px top view is 92-100 % of the model; ridge caps and the chimney occlude the rest. |
-| **Displacement silhouette** (8 elevations, 80 px/m) | **PASS**: max 1 px, **0 columns over 1 px** in every view. |
-| **Regression test** `test_v4_fixes.py` | 10/10 PASS. It FAILS on the v3 code (F1). |
+| **G6** (exact Newell area vs roof.json) | **PASS**:<br>- total 254.234 vs 254.23 m² (+0.00 %)<br>- faces 91.27 / 77.72 / 44.41 / 40.84 m², each within 0.01 %<br>- pitch 3.797 / 3.797 / 3.900 / 3.900 in 12<br>- measure_mesh.py 254.234 |
+| **Body fit** | **PASS**:<br>- 0 trim/barge/gutter/downspout vertices above the shingle top<br>- walls 0.24-0.31 m inside the drip edge<br>- wall tops 0.20 m under the roof |
+| **J2 flat-ID** (9 views) | Every view has exactly the class colours (6-7, no blended pixel); all 4 facets present; 0 unlabelled roof faces. |
+| **Displacement silhouette** (8 elevations, 80 px/m) | **PASS**: max 1 px, **0 columns over 1 px**. |
+| **Shingle UV frame**, per plane (lane E's check; `owner_check.py` fails on it) | **PASS**. Course vs eave: F1 0.010°, F2 0.000°, F3 0.068°, F4 0.000° (limit 0.1°); scale error ≤ 1e-7; shear ≤ 1e-7.<br>Course vs each eave edge: F1 [0.0], F2 [0.0], F3 [0.022, 0.069] (two eave pieces), F4 [0.0]. |
+| **Hero framing** | The house spans **80 %** of the frame width. Camera 27.8 m out (v3: 37.9 m), eye 1.7 m, inside the LiDAR tile. |
+| `test_v4_fixes.py` | **15/15 PASS**. It fails on the v3 code at F1. |
 
-## The four faults (from rj-e72a46) and the fixes
+## Reconciliation with lane E (9efbba7): one code path
 
-1. **aerial_34 dashed seam.** This was a real crack along a long internal diagonal of a sliver-triangle fan on the main facet, reproduced on the v3 model. Fix (`owner_look.apply_roof_displacement`), per roof plane:
-   1. Coplanar facets are joined into one plane.
-   2. T-junctions are split and welded.
-   3. The faces are dissolved to one outline.
-   4. The 1 cm guard rings are inset on that outline only.
-   5. The interior is beauty-triangulated.
+| Fault | Taken | Why |
+|---|---|---|
+| 1. seam | **Both, combined.** Mine: per plane, coplanar join + T-junction weld + dissolve + guard rings on the outline only + beauty triangulation. Then lane E's `join_triangles` makes convex quads. | E found the dicing mismatch across a long internal diagonal; mine removes guard bands and cracks along internal and split edges, which E's quads alone leave where a plane is split or has a T-junction. A/B: `crops/1_*`. |
+| 2. valley | **Lane E's camera** (from above along the planes' mean normal; the coordinator accepted it) **and its UV frame check**. Courses now follow each plane's **measured eave**. | The office garage eave drops 0.9° (2.9° in-plane). Level courses failed E's check there (2.94°) and would taper 0.4 m against the gutter. |
+| 3. crack / ground | **Mine.** `ground_conform.py` merges the body's bare earth into the terrain mesh (one welded surface, 1.2 m feather). Render-only: skirt to the horizon, lawn ripple smoothing. Lane E's `fix_site_edges` is kept (a no-op on the office: no grade plane). | E's cut + lowered patch + skirt left the visible step the coordinator rejected. Same-camera A/B: `crops/3_lawn_step_same_camera_laneE_vs_v41.png`. |
+| 4. hero | **Mine** (80 % of the width, the turntable refit the same way) plus lane E's clear-bbox rule. | The coordinator asked for 80 %. |
 
-   Result: no guard band and no crack inside a plane.
-2. **crop_valley "diagonal bands".** The courses were already parallel to each plane's eave (0.00° on every plane, now logged per plane as `course_vs_eave_deg`). The v3 valley camera sat beside the valley and looked along one plane's eave at a grazing angle. The valley crop now looks up the valley from beyond its eave end, so both planes show their courses meeting the valley. The UV frame now comes from the plane normal itself.
-3. **Black crack at the terrain/apron seam**, and on the office a black band under the hero. The 60 m LiDAR tile ends 0-3 m above render_demo's flat apron. Fixes:
-   - **Skirt (render only):** a welded skirt continues the tile to the horizon in its own material. The edge height eases to the median, with a widening moving average so the edge ripple is not extruded.
-   - **Ground conform (in the bundle):** the body's re-estimated bare earth is merged into the terrain mesh by `ground_conform.py`. This replaces the v3 cut-hole-plus-loose-patch-cells ground, whose sawtooth edge showed black cracks.
-   - **Lawn smoothing (render only):** the 2019 LiDAR 0.9 m ripple ("plough furrows") is z-smoothed on the lawn. Heights under and within 0.6 m of everything standing on the ground are exact, with a 1.5 m falloff.
-4. **Hero framing.** The hero is now fitted to the real house points (roof plus body vertices), not to the bbox corners. Same bearing, 58° hfov and 1.7 m eye height. The house fills 80 % of the width, with the camera 27.8 m out (was 37.9 m) and inside the LiDAR tile. The turntable is refitted the same way: 78 %, radius 56.8 m, centred.
+**Also:**
+- The ridge caps are rebuilt from the measured ridges; rj-8c232c's caps sit about 0.2 m off the new garage ridge and overrun the gable.
+- Lane E's v4 runner (`render_chain_v4.sh`) stays untouched. The office runner is `render_chain_office_v4.sh`, a fresh-box, Missoula-only chain, rehearsed end to end.
 
-**Also fixed:**
-- The pipeline's ridge caps in rj-8c232c were stale: about 0.2 m west of the new garage ridge, and overrunning the south gable by about 0.25 m. For the beauty renders they are hidden and rebuilt from the measured ridge edges (12 in caps).
-- The office label is burnt into the stills and crops.
+## Crops (`crops/`, CPU at 16-32 spp, not 1024-spp quality)
 
-**Not modelled** (as in v3): hip/valley flashing detail, drip edge, pipe boots.
+**Before images:**
+- **v3:** the v3 kit (origin/claude/gpu-render c5098cf) on the v3-style scene (1ed1daa body, cut ground).
+- **lane E:** E's office bundle rj-5a5768 rendered with the final kit and the same camera, so only the ground differs.
+
+| File | Shows |
+|---|---|
+| `1_seam_aerial34_m1_4k_window_before_after.png` | The dashed crack on the model where it was seen (rj-e72a46 m1), gone with v4.1. The office planes never had it; the test covers both. |
+| `2_valley_office_before_after.png`, `2_valley_office_after.png` | v3 grazing camera (bands) vs v4.1 (face-on, chevron at the valley, courses along each eave) |
+| `2_eave_office_after.png` | Eave close-up |
+| `3_ground_aerial34_office_4k_window_before_after.png` | v3's jagged black cracks around the house vs one welded ground |
+| `3_lawn_step_same_camera_laneE_vs_v41.png` | **The coordinator's spot** (porch steps, walkway, garage-apron corner), same 4K hero camera: lane E's raised lip vs a continuous lawn |
+| `4_hero_street_office_before_after.png`, `4_hero_street_office_after.png` | Black band and a small house vs skirt to the horizon and the house at 80 % width; label shown |
+| `aerial_34_office_before_after.png`, `top_down_office_after.png` | Whole stills |
 
 ## Verified vs assumed
 
 | Verified here (CPU) | Assumed until the box runs |
 |---|---|
-| - G6, J2 flat-ID and the displacement check<br>- body fit<br>- regression tests<br>- the full runner rehearsal end to end on CPU: real Blender 5.3.0 download and sha256, the profile tests T1-T8, uv/bpy env, stills, crops, J2, the 240-frame turntable at low resolution, both encodes, both PUTs to a local server<br>- a turntable frame rendered in sequence is pixel-identical to the same frame rendered alone, so adaptive dicing follows the camera | - the 4K/1024 time per still for this scene: estimate 5.72-8 s from rj-e72a46's measured 5.72 s<br>- the OptiX path: the same profile code passed 12/12 on the box in rj-e72a46<br>- x264 time at 4K on the box CPU<br>- upload speed |
-
-## Crops (`crops/`, CPU rehearsal renders at 16-32 spp, not the 1024-spp beauty quality)
-
-**Shingle relief:** the shingle relief is real displacement; at 16-32 spp on CPU it reads flatter than it will at 1024 spp with OIDN.
-
-**Before images:**
-- The before images are the v3 kit (origin/claude/gpu-render) on the v3-style scene: the 1ed1daa body and the cut-hole ground.
-- The before valley crop is a scratch copy of v3 detail_crops.py with only the sample count lowered.
-
-| File | Shows |
-|---|---|
-| `1_aerial34_seam_m1_4k_window_before_after.png` | Fault 1, on the model where it was seen (rj-e72a46 m1, same 4K aerial_34 window). The dashed crack is gone. The office roof has single-polygon planes and never showed it; the regression test covers both. |
-| `2_valley_office_before_after.png`, `2_valley_office_after.png` | Fault 2. Before: the v3 camera looks along one plane's eave, so the courses read as diagonal bands. After: looking up the valley, both planes' courses run along their own eaves. |
-| `2_eave_office_after.png` | Eave close-up: starter course, gutter, fascia |
-| `3_ground_aerial34_office_4k_window_before_after.png` | Fault 3. Before: the jagged black cracks between the terrain hole and the loose patch cells. After: one welded ground surface. |
-| `3-4_hero_street_office_before_after.png`, `3-4_hero_street_office_after.png` | Faults 3 and 4. Before: the black band (the tile cliff) and a small house. After: the skirt, and the house at 80 % of the width. The label is shown. |
-| `aerial_34_office_before_after.png`, `top_down_office_after.png` | The whole stills. After: no grey apron, no furrows, the new ridge caps. |
-| `nit_body_barge_past_junction_4k.png` | **Open, small:** the body's east-gable barge board runs about 0.5 m past the house/garage junction onto the garage roof (body-lane trim, Illustrative). Left as built; the body lane can trim it. |
+| - Every gate above on the final scene<br>- regression tests<br>- body fit<br>- the full runner rehearsal end to end on a fresh environment: real Blender 5.3.0 download and sha256, profile tests 12/12, uv/bpy env, stills, crops, J2, displacement check, all 240 turntable frames, both encodes (240 frames each), both PUTs, UPLOAD_ONLY<br>- a turntable frame rendered in sequence equals the same frame rendered alone (adaptive dicing follows the camera) | - The 4K/1024 time per still for this scene: estimate 5.7-8 s, from rj-e72a46's measured 5.72 s.<br>- The OptiX path: the same profile code passed 12/12 on the box in rj-e72a46.<br>- x264 time at 4K on the box CPU.<br>- Upload speed. |
