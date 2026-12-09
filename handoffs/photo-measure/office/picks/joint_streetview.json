@@ -1,0 +1,39 @@
+{
+  "schema": "photomeasure.joint/1",
+  "_about": "Numbers only, supplied by the coordinator from the owner's three Street View screenshots (portrait, 1206 x 2622 px, Aug 2025). The images are not in this repo and never go to the GPU. Pixel coordinates are original pixels (u right, v down), +-3 px. 'model' names are edge ends of the desk roof.json (pm_photo.py points).",
+  "px_sigma": 3.0,
+  "photos": {
+    "A": {"photo_id": "owner-streetview-A-front-of-office", "width": 1206, "height": 2622, "date": "2025-08", "view": "front elevation from in front of the office"},
+    "B": {"photo_id": "owner-streetview-B-garage-gable", "width": 1206, "height": 2622, "date": "2025-08", "view": "from across the street, looking at the street-facing garage gable"},
+    "C": {"photo_id": "owner-streetview-C-eave-side", "width": 1206, "height": 2622, "date": "2025-08", "view": "from across the street, oblique, long front eave side with the west gable end at the left"}
+  },
+  "viewer": {"principal_point": "image centre", "camera_height_m": [2.5, 0.8], "pitch_deg": [0.0, 5.0], "roll_deg": [0.0, 1.5], "hfov_deg_range": [45, 100],
+             "_note": "coordinator's assumptions: principal point at the centre, wall verticals render vertical (pitch and roll near 0), camera about 2.5 m above the road. Priors are [mean, sigma]."},
+  "observations": [
+    {"photo": "B", "name": "garage apex, roof edge", "px": [681, 871], "model": "ridge1.b"},
+    {"photo": "B", "name": "garage apex, fascia lower edge", "px": [681, 887], "model": "ridge1.b", "fascia_drop": true},
+    {"photo": "B", "name": "garage left rake lower end (fascia corner, bell-cast)", "px": [421, 1006], "model": "rake11.b", "fascia_drop": true, "px_sigma": 8},
+    {"photo": "B", "name": "garage right rake lower end (fascia corner, bell-cast)", "px": [1045, 1009], "model": "rake14.a", "fascia_drop": true, "px_sigma": 8},
+    {"photo": "B", "name": "garage wall corner left (u only)", "u": 487.5, "px_sigma": 4, "gable_wall": "left"},
+    {"photo": "B", "name": "garage wall corner right (u only)", "u": 977.5, "px_sigma": 4, "gable_wall": "right"},
+    {"photo": "C", "name": "west gable apex (ridge end)", "px": [93, 845], "model": "ridge0.a"},
+    {"photo": "C", "name": "west rake lower end, front-left eave corner", "px": [191, 942], "model": "rake12.a"},
+    {"photo": "C", "name": "front-left eave corner, fascia lower edge", "px": [195, 947], "model": "rake12.a", "fascia_drop": true},
+    {"photo": "C", "name": "front eave fascia lower edge, point 2", "px": [748, 948], "on_edge": "eave5", "fascia_drop": true},
+    {"photo": "C", "name": "front eave fascia lower edge, point 3", "px": [1000, 946], "on_edge": "eave5", "fascia_drop": true},
+    {"photo": "C", "name": "ridge point where the garage roof appears", "px": [793, 875], "on_edge": "ridge0"},
+    {"photo": "A", "name": "garage gable apex (partly behind a tree)", "px": [1092, 1176], "model": "ridge1.b", "px_sigma": 12}
+  ],
+  "line_observations": [
+    {"photo": "B", "name": "left rake fascia lower edge, image slope", "slope_px_per_px": -0.4786, "sigma": 0.02, "through": "garage apex, fascia lower edge", "toward": "rake11.b", "fascia_drop": true, "n": 32, "rms_px": 2.5, "u_range": [500, 670]},
+    {"photo": "B", "name": "right rake fascia lower edge, image slope", "slope_px_per_px": 0.3545, "sigma": 0.02, "through": "garage apex, fascia lower edge", "toward": "rake14.a", "fascia_drop": true, "n": 69, "rms_px": 2.3, "u_range": [695, 975]}
+  ],
+  "recorded_not_mapped": {
+    "B": {"door_frame_left": {"top_left": [532, 1008], "top_right": [678, 1008]}, "door_frame_right": {"top_left": [729, 1010], "top_right": [908, 1010]},
+          "second_chimney_white_brick_top_centre": [787, 819], "note": "the right door images 1.23 x wider than the left; whether the doors are equal in life is not known, so no yaw is read from them"},
+    "C": {"brick_chimney_top": [498, 837], "tall_flue_top": [412, 816], "small_vents_or_pipes_front_slope": [[433, 889], [470, 889], [523, 886], [684, 875], [790, 883]]},
+    "A": {"brick_chimney": [953, "1140-1180"]}
+  },
+  "counts_seen": {"chimneys": 2, "flues": 1, "small_pipe_boots_or_vents_front_slope": 5, "owner_count": {"chimneys": 2, "flues": 1, "pipe_boots": 3},
+                  "_note": "5 small objects on the front slope against the owner's 3 pipe boots: some may be box vents or ridge-line vents; confirm on site"}
+}

@@ -187,3 +187,22 @@ class TestVanishingRectification(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestApexUnknownYaw(unittest.TestCase):
+    def test_bound_contains_truth_for_any_yaw(self):
+        from photomeasure import gable as GB
+        K0 = 1206 / 2
+        for yaw, true_frac in ((0, 0.40), (25, 0.40), (-35, 0.60), (50, 0.55)):
+            f = 800.0
+            K, R, t = S.look_at((4.7 + 20 * np.sin(np.radians(yaw)), 1.6, 20 * np.cos(np.radians(yaw))), (4.7, 2.0, 0), f, 1206, 2622)
+            uv = S.shoot(K, R, t, [[0, 2.5, 0], [9.4 * true_frac, 2.5, 0], [9.4, 2.5, 0]])
+            b = GB.bound(uv[0, 0], uv[1, 0], uv[2, 0], 603, sigma_px=0.5, seed=3)
+            self.assertLess(b["lo"], true_frac + 0.01)
+            self.assertGreater(b["hi"], true_frac - 0.01)
+
+    def test_desk_fraction_needs_a_large_yaw(self):
+        from photomeasure import gable as GB
+        # the garage gable columns picked from the photo (left corner 421, apex 681, right corner 1045)
+        self.assertLess(GB.bound(421, 681, 1045, 603, yaw_deg=40)["hi"], 0.60)    # within +-40 deg of yaw the desk's 0.61 is out of the 95 % range
+        self.assertGreater(GB.bound(421, 681, 1045, 603, yaw_deg=60)["hi"], 0.61)  # it needs about 50 deg or more: the claim depends on the yaw

@@ -8,6 +8,7 @@
   python3 pm_photo.py points                         named model points (ridge0.a, eave5.b ...) for photo<->model pairs
   python3 pm_photo.py measure PICKS.json             rectified measurements with Monte-Carlo sigma -> office/results/
   python3 pm_photo.py ingest FOLDER --origin ... --licence ... --source ...   register a folder of photos in the manifest
+  python3 pm_photo.py solve JOINT.json               joint camera + model solve of several photos, Monte-Carlo sigma
   python3 pm_photo.py measure-all                    every filled office/picks/*.json (walk-around of many photos)
   python3 pm_photo.py match PAIRS.json --image IMG   camera resection + model-edge overlay (kept in photos/)
   python3 pm_photo.py report                         office/photo-obs.csv + office/PHOTO_REPORT.md from all results
@@ -87,6 +88,33 @@ def cmd_ingest(a):
     n = MF.ingest(a.folder, mf, a.origin, a.licence, a.source, a.prefix)
     json.dump(mf, open(path, "w"), indent=2)
     print("added %d photos to the manifest (images stay in %s; people_visible is null until you look: set true and blur, or false)" % (n, a.folder))
+
+
+def cmd_solve(a):
+    """Joint camera + model solve of several street photos against the desk model (photomeasure/bundle.py)."""
+    from photomeasure import bundle as B
+    spec = json.load(open(a.picks))
+    doc = D.load(a.roof)
+    out = {"picks": a.picks, "runs": []}
+    for assume in ([[]] if not a.assume else [x.split("+") if x != "none" else [] for x in a.assume]):
+        for scale in a.prior_scale:
+            P = B.Problem(doc, spec, photos=tuple(a.photos.split(",")), prior_scale=scale, assume=assume,
+                          camera_prior={"pitch_deg": (0.0, a.camera_pitch_sigma)} if a.camera_pitch_sigma is not None else None)
+            r = P.run(n=a.n, seed=a.seed)
+            r["prior_scale"] = scale
+            out["runs"].append(r)
+            print("assume %-28s prior x%.0f  chi2 %.1f for %d residuals, %d draws" % ("+".join(assume) or "nothing", scale, r["chi2"], r["n_resid"], r["n_draws"]))
+            for k in ("garage", "garage_left", "garage_right", "main", "apex_fraction", "garage_ridge_ft", "main_ridge_ft", "front_eave_ft"):
+                d = r["derived"][k]
+                print("   %-16s %7.2f +- %-5.2f (prior %7.2f +- %.2f, info %s)" % (k, d["value"], d["sigma"], d["prior_value"], d["prior_sigma"], "%.2f" % d["info"] if d["info"] is not None else "-"))
+            for ph, c in r["fit"].items():
+                print("   photo %s: rms %.1f px over %d points; camera pitch %.1f deg, f %.0f px (hfov %.0f deg)" % (ph, c["rms_px"], c["n"], r["cameras"][ph]["pitch_deg"], r["cameras"][ph]["f_px"], r["cameras"][ph]["hfov_deg"]))
+            if r["prior_tension"]:
+                print("   priors pulled past 2 sigma:", r["prior_tension"])
+    os.makedirs(os.path.join(OFFICE, "results"), exist_ok=True)
+    path = a.out or os.path.join(OFFICE, "results", "joint-%s.json" % os.path.splitext(os.path.basename(a.picks))[0])
+    json.dump(out, open(path, "w"), indent=1)
+    print("wrote", path)
 
 
 def cmd_measure_all(a):
@@ -215,6 +243,10 @@ def main():
     s = sp.add_parser("points"); s.set_defaults(fn=cmd_points)
     s = sp.add_parser("ingest"); s.add_argument("folder"); s.add_argument("--origin", required=True); s.add_argument("--licence", required=True)
     s.add_argument("--source", required=True); s.add_argument("--prefix", default="walk"); s.set_defaults(fn=cmd_ingest)
+    s = sp.add_parser("solve"); s.add_argument("picks"); s.add_argument("--photos", default="B,C"); s.add_argument("--n", type=int, default=40); s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--prior-scale", type=float, nargs="+", default=[3.0], help="multiply the desk sigmas of the model parameters (1 = trust the desk, 3 = let the photos move it)")
+    s.add_argument("--camera-pitch-sigma", type=float, help="sigma (deg) of the camera pitch prior, default 5; 1 = 'verticals are vertical', 20 = free")
+    s.add_argument("--assume", nargs="*", help="extra assumptions per run: none, level-eaves, symmetric-gable, level-eaves+symmetric-gable"); s.add_argument("--out"); s.set_defaults(fn=cmd_solve)
     s = sp.add_parser("measure-all"); s.add_argument("--n", type=int, default=2000); s.add_argument("--seed", type=int, default=0); s.set_defaults(fn=cmd_measure_all)
     s = sp.add_parser("measure"); s.add_argument("picks"); s.add_argument("--n", type=int, default=2000); s.add_argument("--seed", type=int, default=0); s.add_argument("--out"); s.set_defaults(fn=cmd_measure)
     s = sp.add_parser("match"); s.add_argument("pairs"); s.add_argument("--image"); s.add_argument("--gltf"); s.add_argument("--overlay")
