@@ -23,6 +23,8 @@ Desk rows are the median of 16 grid placements (draws for (c)); the spread is in
 | state footprint, outline squared (shipped) | Inferred | 2910.8 | 29.11 | 2651.0 to 3170.0 (+-8.9%) | 3.82 | 92.0 | 27.3 | 125.6 | 130.3 |
 | set-back trace v3 (current default) | Inferred | 2698.4 | 26.98 | 2425.0 to 2972.0 (+-10.1%) | 3.81 | 86.4 | 18.7 | 142.5 | 123.1 |
 | 2023 leaf-off trace (alt-sources lane) | Inferred | 2658.7 | 26.59 | 2401.0 to 2916.0 (+-9.7%) | 3.82 | 86.9 | 20.5 | 144.7 | 109.4 |
+| measure lane's fused outline (not independent of the two traces it fuses) | Inferred | 2668.5 | 26.69 | 2410.0 to 2927.0 (+-9.7%) | 3.82 | 86.9 | 20.3 | 145.6 | 108.9 |
+| roof-history lane's 2023 retrace (no lean correction) | Inferred | 2762.2 | 27.62 | 2504.0 to 3020.0 (+-9.3%) | 3.83 | 92.0 | 25.3 | 146.5 | 107.2 |
 | trace v1 (garage east eave from a weak 2026 fit) | Inferred | 2634.1 | 26.34 | 2367.0 to 2901.0 (+-10.1%) | 3.81 | 86.4 | 18.6 | 142.7 | 116.7 |
 | REJECTED: trace v2, straight east wall | Inferred | 3023.9 | 30.24 | 2756.0 to 3292.0 (+-8.9%) | 3.83 | 96.3 | 20.7 | 162.7 | 98.0 |
 

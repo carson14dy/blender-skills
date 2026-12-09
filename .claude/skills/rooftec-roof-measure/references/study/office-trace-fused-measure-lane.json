@@ -1,0 +1,121 @@
+{
+ "coords": "local",
+ "outline": [
+  [
+   -7.088,
+   8.328
+  ],
+  [
+   8.566,
+   4.537
+  ],
+  [
+   6.479,
+   -4.081
+  ],
+  [
+   10.816,
+   -5.406
+  ],
+  [
+   8.965,
+   -13.022
+  ],
+  [
+   0.059,
+   -10.876
+  ],
+  [
+   1.133,
+   -4.637
+  ],
+  [
+   -9.302,
+   -1.977
+  ]
+ ],
+ "cornerSigmaM": [
+  0.192,
+  0.239,
+  0.239,
+  0.239,
+  0.239,
+  0.231,
+  0.192,
+  0.192
+ ],
+ "sources": [
+  "City of Missoula 2023-04-15 5 cm aerial trace (alt-sources)",
+  "City of Missoula 2026 aerial trace (accuracy-study)"
+ ],
+ "vertexNames": [
+  "NW",
+  "NE",
+  "E3",
+  "GNE",
+  "GSE",
+  "GSW",
+  "J7",
+  "SW"
+ ],
+ "frame": "local metres: x true east, y true north, origin at lon -114.0348359 lat 46.8294329 (EPSG:6514 grid E 254403.987 N 296634.364); grid north is 3.317 deg west of true north here",
+ "ring6514": [
+  [
+   254397.392,
+   296643.088
+  ],
+  [
+   254412.801,
+   296638.397
+  ],
+  [
+   254410.219,
+   296629.915
+  ],
+  [
+   254414.472,
+   296628.341
+  ],
+  [
+   254412.183,
+   296620.845
+  ],
+  [
+   254403.416,
+   296623.502
+  ],
+  [
+   254404.849,
+   296629.669
+  ],
+  [
+   254394.586,
+   296632.928
+  ]
+ ],
+ "epsg": 6514,
+ "verticalNote": "plan outline only (no heights); metres, EPSG:6514 NAD83(2011) Montana State Plane, international foot units elsewhere",
+ "sourceTraces": [
+  {
+   "name": "City of Missoula 2023-04-15 aerial, 5 cm, leaf-off",
+   "by": "alt-sources lane (handoffs/alt-sources/office/inputs/trace_2023.json)",
+   "cornerSigmaM": 0.25
+  },
+  {
+   "name": "City of Missoula 2026 aerial, 10 cm",
+   "by": "accuracy lane (references/study/office-trace.json, claude/accuracy-study)",
+   "cornerSigmaM": [
+    0.3,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.6,
+    0.3,
+    0.3
+   ]
+  }
+ ],
+ "fusion": "inverse-variance mean per corner; both traces use the same eight corners in the same order",
+ "source": "Fused outline of the measure lane, copied from references/office-example/trace-fused.json on origin/claude/missoula-measure (commit 31d8492): inverse-variance mean of the 2023 leaf-off trace and this lane's 2026 trace. Not made by this lane; NOT independent of the traces it fuses."
+}

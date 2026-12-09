@@ -87,10 +87,23 @@ No tape or gauge reading exists, so nothing is scored. Two tests were made: the 
 | State footprint, outline as drawn | 2,915 | 29.1 | 2,657 to 3,172 (±8.8%) | 3.83 | 90.0 | 26.8 | 122.2 | 131.8 |
 | State footprint, outline squared (as shipped) | 2,911 | 29.1 | 2,651 to 3,170 (±8.9%) | 3.82 | 92.0 | 27.3 | 125.6 | 130.3 |
 | **Set-back trace v3** | 2,698 | 27.0 | 2,425 to 2,972 (±10.1%) | 3.8 | 86.4 | 18.7 | 142.5 | 123.1 |
+| Measure lane's fused outline (2023 + my 2026 trace; not independent of them) | 2,669 | 26.7 | 2,410 to 2,927 (±9.7%) | 3.8 | 86.9 | 20.3 | 145.6 | 108.9 |
+| Roof-history lane's 2023 retrace (no lean correction) | 2,762 | 27.6 | 2,504 to 3,020 (±9.3%) | 3.8 | 92.0 | 25.3 | 146.5 | 107.2 |
 | 2023 leaf-off trace (alt-sources lane) | 2,659 | 26.6 | 2,401 to 2,916 (±9.7%) | 3.83 | 86.9 | 20.5 | 144.7 | 109.4 |
 | Trace v1 | 2,634 | 26.3 | 2,367 to 2,901 (±10.1%) | 3.81 | 86.4 | 18.6 | 142.7 | 116.7 |
 | (rejected) trace v2, straight east wall | 3,024 | 30.2 | 2,756 to 3,292 (±8.9%) | 3.83 | 96.3 | 20.7 | 162.7 | 98.0 |
 
+- **Scoring the outlines against each other** (plan area sq ft; overlap IoU; all in the local frame):
+
+| | Plan | vs fused | vs v1 | vs v3 | vs 2023 (alt-sources) | vs 2023 retrace (roof-history) |
+|---|---|---|---|---|---|---|
+| Fused (measure lane) | 2,544 | 1.00 | 0.91 | 0.92 | 0.97 | 0.96 |
+| Trace v1 (mine) | 2,511 | 0.91 | 1.00 | 0.98 | 0.88 | 0.90 |
+| Trace v3 (mine, current) | 2,573 | 0.92 | 0.98 | 1.00 | 0.91 | 0.92 |
+| 2023 leaf-off trace (alt-sources) | 2,533 | 0.97 | 0.88 | 0.91 | 1.00 | 0.96 |
+| 2023 retrace (roof-history, no lean correction) | 2,628 | 0.96 | 0.90 | 0.92 | 0.96 | 1.00 |
+
+  The two 2023 traces were made independently from the same image and differ by 3.7% in plan area (2,533 and 2,628; the second has ±38 sq ft before an uncorrected lean). The fused outline sits between them and my two traces (it fuses the 2023 trace with my 2026 one, so it is not a separate check). Desk squares on these five set-back outlines: 26.3, 26.6, 26.7, 27.0 and 27.6, a spread of 1.3 squares (±2.4% about the middle of 26.9); the shipped figure is 29.1. The fused outline's 26.7 to 26.8 squares is in the middle of the spread, so it is a sound centre for the office, and the spread between independent tracers (about ±2.5%) is the honest size of the outline's own error here.
 - **The office, on every outline that has the set-back, is 26.3 to 27.0 squares** (2,634 to 2,698 sq ft sloped; 2,511 to 2,573 plan), 7 to 10% below the shipped 29.1. The shipped printed range ends at 2,651 sq ft, so the set-back outlines sit at its low edge (v3 and the 2023 trace inside by 8 to 47 sq ft, v1 outside by 17). The ±8.9% is therefore not contradicted but it is used up: the shipped figure is the high end of what the aerials say. The footprint's errors: it includes the deck (the 0.4 to 1.6 m strip in the raster is the deck floor and its rail, 17 cells), places the garage 1 to 2 m off, and (against the aerials) nothing is missing.
 - **Lines still swing** with the outline: ridge 86 to 92, valley 19 to 27, eave 126 to 145, rake 109 to 130 ft across the set-back outlines and the footprint. Do not quote desk line lengths to a customer.
 - **Pitch** is 3.8 in 12 on every outline (faces 3.5 to 4.0). A pitch gauge decides.

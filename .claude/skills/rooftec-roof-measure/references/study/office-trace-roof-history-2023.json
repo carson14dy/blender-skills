@@ -1,0 +1,73 @@
+{
+ "coords": "local",
+ "outline": [
+  [
+   -7.057,
+   8.299
+  ],
+  [
+   8.552,
+   4.627
+  ],
+  [
+   6.871,
+   -3.902
+  ],
+  [
+   10.933,
+   -5.303
+  ],
+  [
+   9.028,
+   -13.146
+  ],
+  [
+   -0.074,
+   -11.123
+  ],
+  [
+   1.398,
+   -4.804
+  ],
+  [
+   -9.579,
+   -2.242
+  ]
+ ],
+ "ring6514": [
+  [
+   254397.421,
+   296643.061
+  ],
+  [
+   254412.792,
+   296638.492
+  ],
+  [
+   254410.62,
+   296630.074
+  ],
+  [
+   254414.594,
+   296628.441
+  ],
+  [
+   254412.238,
+   296620.722
+  ],
+  [
+   254403.269,
+   296623.268
+  ],
+  [
+   254405.104,
+   296629.49
+  ],
+  [
+   254394.294,
+   296632.683
+  ]
+ ],
+ "source": "Independent 2023 retrace by the roof-history lane (claude/roof-history a059d43, handoffs/roof-history/office/traces/city-2023-04-15.geojson): whole-edge sub-pixel line fits on the 2023-04-15 5 cm leaf-off aerial, no lean correction (plan 2,628 sq ft, \u00b138 before lean). Converted from EPSG:6514 to this lane's local frame by LocalFrame.from_grid. Not made by this lane.",
+ "planAreaFt2": 2628.0
+}

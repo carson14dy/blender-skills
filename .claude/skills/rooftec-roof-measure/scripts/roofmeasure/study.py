@@ -989,7 +989,9 @@ def run_study(sioux_run=None, office_field=None, out_dir="out/study", phases=4, 
     own = _load(_p("references", "office-example", "owner-facts.json"))
     others = {"v1": _load(_p("references", "study", "office-trace-v1-two-east-edges.json")),
               "v2-rejected": _load(_p("references", "study", "office-trace-v2-REJECTED-straight-east.json")),
-              "alt-2023": _load(_p("references", "study", "office-trace-alt-2023.json"))}
+              "alt-2023": _load(_p("references", "study", "office-trace-alt-2023.json")),
+              "fused": _load(_p("references", "study", "office-trace-fused-measure-lane.json")),
+              "roof-history-2023": _load(_p("references", "study", "office-trace-roof-history-2023.json"))}
     res["office"] = run_office(_p("tests", "fixtures", "mt", "cache"), os.path.join(out_dir, "work"), trace, own,
                                extra_cache=[_p("tests", "fixtures", "study", "mt-trace-extra")], log=log, other_traces=others)
     res["officeTruth"] = _load(_p("references", "study", "truth-missoula-office.json"))
@@ -1046,6 +1048,8 @@ def study_markdown(res):
           "| Desk run | Label | Area sq ft | Squares | Printed range | Pitch /12 | Ridge | Valley | Eave | Rake |", "|---|---|---|---|---|---|---|---|---|---|"]
     for k, name in (("footprint-raw", "state footprint, outline as drawn"), ("footprint", "state footprint, outline squared (shipped)"),
                     ("trace", "set-back trace v3 (current default)"), ("trace-alt-2023", "2023 leaf-off trace (alt-sources lane)"),
+                    ("trace-fused", "measure lane's fused outline (not independent of the two traces it fuses)"),
+                    ("trace-roof-history-2023", "roof-history lane's 2023 retrace (no lean correction)"),
                     ("trace-v1", "trace v1 (garage east eave from a weak 2026 fit)"), ("trace-v2-rejected", "REJECTED: trace v2, straight east wall")):
         if k not in d:
             continue

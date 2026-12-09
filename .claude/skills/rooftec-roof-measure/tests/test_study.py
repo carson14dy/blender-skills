@@ -310,6 +310,10 @@ class OfficeStudy(unittest.TestCase):
         self.assertGreater(v["trace-v1"]["iou"], v["trace-v2-rejected"]["iou"])
         self.assertAlmostEqual(v["trace"]["planAreaFt2"] / v["trace-alt-2023"]["planAreaFt2"], 1.0, delta=0.04)
         self.assertAlmostEqual(o["desk"]["trace-alt-2023"]["squares"], 26.6, delta=1.0)
+        for k in ("trace-fused", "trace-roof-history-2023"):
+            self.assertIn(k, o["desk"])
+            self.assertGreater(v[k]["iou"], 0.85)                                          # both set-back outlines overlap the 2023 trace
+            self.assertTrue(25.5 < o["desk"][k]["squares"] < 28.5)
         ms = [x for x in o["openOutlines"] if x["name"].startswith("Microsoft")][0]
         self.assertGreater(ms["iouAfterShift"], 0.9)                                      # the open-data outline has the same jog
 
