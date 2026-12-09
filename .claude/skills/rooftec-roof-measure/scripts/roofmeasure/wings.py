@@ -1883,6 +1883,51 @@ _FT_US = 1200.0 / 3937.0
 _NON_SURFACE = (2, 3, 4, 5, 7, 9, 18)     # ground, vegetation, noise, water
 
 
+def to_roof_axes(spec, theta_deg=None):
+    """The fitted wings in roof axes, for a joint fitter that wants rectangles in one frame.
+
+    ``spec`` is ``WingsResult.to_spec()`` (or a spec.json). Returns ``{"theta": ..., "origin": [0, 0], "wings": [...]}``.
+    ``theta`` is the roof axis angle in degrees, counter-clockwise from east (the longest wing's ridge direction unless given).
+    A wing's ``axis`` is ``"u"`` when its ridge runs along that axis and ``"v"`` when it runs across it (a cross gable);
+    a wing more than 10 degrees off either is returned with ``axis`` ``"off"`` and its own ``theta``. ``u0, u1, v0, v1`` are the
+    roof outline of the wing (walls grown by the eave and rake overhangs) in roof-axes metres (x east, y north rotated by -theta,
+    z up above the ground), before clipping to the building outline. ``he`` / ``he_b`` are the eave heights of the +v / -v side
+    (the +v side is left of the ridge azimuth) and ``tan`` / ``tan_b`` the rise per run of each side (the fit ties them within
+    0.04); ``hip`` is true for a hip wing. ``clipped_outline`` is the wing's roof outline after clipping, in the same axes.
+    """
+    ws = spec["wings"]
+    if not ws:
+        return {"theta": 0.0, "origin": [0.0, 0.0], "wings": []}
+    main = max(ws, key=lambda w: w["length"] * w["width"])
+    th = math.radians(90.0 - main["azimuth"]) if theta_deg is None else math.radians(theta_deg)
+    c, s_ = math.cos(th), math.sin(th)
+    def to_uv(x, y):
+        return (x * c + y * s_, -x * s_ + y * c)
+    out = []
+    for w in ws:
+        a = math.radians(90.0 - w["azimuth"])
+        d = (math.degrees(a - th) + 90.0) % 180.0 - 90.0            # ridge direction relative to the roof axis, -90..90
+        axis = "u" if abs(d) < 10 else ("v" if abs(abs(d) - 90) < 10 else "off")
+        ea, ra = w.get("eave_overhang", DEFAULT_OVERHANG[0]), w.get("rake_overhang", DEFAULT_OVERHANG[1])
+        L, W = w["length"] / 2 + ra, w["width"] / 2 + ea
+        u, v = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+        corners = [to_uv(w["cx"] + su * L * u[0] + sv * W * v[0], w["cy"] + su * L * u[1] + sv * W * v[1])
+                   for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        us = [p[0] for p in corners]; vs = [p[1] for p in corners]
+        rec = {"id": w["id"], "type": w["type"], "axis": axis, "u0": min(us), "u1": max(us), "v0": min(vs), "v1": max(vs),
+               "he": w["eave_height"], "he_b": w.get("eave_height_b", w["eave_height"]),
+               "tan": w["pitch"], "tan_b": w.get("pitch_b", w["pitch"]), "hip": w["type"] in ("hip", "hip_gable"),
+               "base_z": w.get("base_z", 0.0)}
+        if axis == "off":
+            rec["theta"] = math.degrees(a)
+        if w.get("outline"):
+            rec["clipped_outline"] = [list(to_uv(px, py)) for px, py in w["outline"]]
+        out.append(rec)
+    return {"theta": math.degrees(th), "origin": [0.0, 0.0], "wings": out}
+
+
+
+
 def city_inputs(model, footprint, lidar_pts, min_height=1.5):
     """Inputs of :func:`fit_roof` for a Sioux Falls house: (points (n, 3), outline Polygon, planes, info).
 

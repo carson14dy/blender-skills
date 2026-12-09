@@ -262,5 +262,24 @@ class RoofJsonSwitch(unittest.TestCase):
         self.assertEqual(doc["flags"][-1]["code"], "wings-not-used")
 
 
+
+@unittest.skipUnless(HAVE, "needs shapely")
+class RoofAxesExport(unittest.TestCase):
+    def test_cross_gable_in_roof_axes(self):
+        spec = {"wings": [
+            {"id": "W1", "type": "gable", "cx": 0.0, "cy": 0.0, "azimuth": 90.0, "length": 12.0, "width": 8.0,
+             "eave_height": 3.0, "pitch": 0.5, "pitch_b": 0.5, "eave_overhang": 0.5, "rake_overhang": 0.25},
+            {"id": "W2", "type": "hip", "cx": 0.0, "cy": -8.0, "azimuth": 0.0, "length": 8.0, "width": 6.0,
+             "eave_height": 2.5, "pitch": 0.4, "pitch_b": 0.4, "eave_overhang": 0.5, "rake_overhang": 0.25}]}
+        r = W.to_roof_axes(spec)
+        self.assertAlmostEqual(r["theta"], 0.0, places=6)           # ridge due east: roof axis = east
+        a, b = r["wings"]
+        self.assertEqual((a["axis"], b["axis"]), ("u", "v"))
+        self.assertAlmostEqual(a["u1"] - a["u0"], 12.5, places=6)    # length + both rake overhangs
+        self.assertAlmostEqual(a["v1"] - a["v0"], 9.0, places=6)     # width + both eave overhangs
+        self.assertAlmostEqual(b["v1"] - b["v0"], 8.5, places=6)
+        self.assertTrue(b["hip"] and not a["hip"])
+
+
 if __name__ == "__main__":
     unittest.main()
