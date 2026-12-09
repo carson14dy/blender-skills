@@ -1,0 +1,49 @@
+{
+  "_template": "Fill every null with pixel (u, v) read off the screenshot (u right, v down, in the screenshot's own pixels), set image.width / height, then: python3 pm_photo.py measure office/picks/streetview_front_elevation.json   (copy this file without .TEMPLATE). Delete the measurements you cannot pick.",
+  "photo_id": "owner-streetview-2025-08",
+  "date": "2025-08",
+  "px_sigma": 3.0,
+  "_px_sigma": "A screenshot read by eye: 3 px is the honest default (1.5 px only for a zoomed 4x crop with sub-pixel picking). The Monte-Carlo carries it.",
+  "image": {"width": null, "height": null, "hfov_deg": 90, "f_sigma_px": null,
+            "_hfov": "Street View's own field of view is not in a screenshot. 90 deg is its default; give the zoom you used if you changed it. f_sigma_px defaults to 10 % of f. Only the focal routes (vanishing, calibrated, overhang) use it."},
+  "planes": {
+    "front_wall": {
+      "_what": "The long eave-side wall of the house. Rectified from its own level and plumb lines (soffit line, siding courses, base line, corner trim); the entry door only sets the SCALE. A 4-point door homography alone is too small a base for a 30 ft wall: its sigma is several times larger (mode 'reference', see README).",
+      "mode": "vanishing",
+      "horizontals": [[[null, null], [null, null]], [[null, null], [null, null]]],
+      "_horizontals": "two lines that are level in life: the soffit/eave line, the line where the siding meets the foundation or grade, a window head, a siding course. Far apart on each line.",
+      "verticals": [[[null, null], [null, null]], [[null, null], [null, null]]],
+      "_verticals": "two plumb lines: the left corner trim, the door jamb, a downspout, the right-hand wall end.",
+      "scale": {"object": "entry_door", "px": [[null, null], [null, null], [null, null], [null, null]],
+                "_order": "bottom-left, bottom-right, top-right, top-left of the door leaf (the slab, not the trim). Assumed 36 +- 1.5 in by 80 +- 0.75 in."}
+    },
+    "garage_gable": {
+      "_what": "The garage gable wall (the street-facing end). No door is needed: two horizontal and two vertical lines ON THE WALL plus the focal length fix the plane's angles, which is all a pitch needs. Use a garage door as a reference instead if it is visible (mode 'reference', object garage_door_double, 4 corner picks).",
+      "mode": "vanishing",
+      "horizontals": [[[null, null], [null, null]], [[null, null], [null, null]]],
+      "_horizontals": "two lines along the gable wall that are level in life: the soffit/eave line where the siding meets the underside of the overhang, a lap-siding course, the top or bottom of the garage door. Pick two points far apart on each line (200 px or more).",
+      "verticals": [[[null, null], [null, null]], [[null, null], [null, null]]],
+      "_verticals": "two lines on the gable wall that are plumb in life: the wall corner trim (the visible corner), a garage-door jamb, a downspout. Far apart on each line."
+    }
+  },
+  "measure": [
+    {"name": "garage gable pitch (rake)", "plane": "garage_gable", "kind": "pitch", "target": "G.pitch",
+     "low": [null, null], "high": [null, null],
+     "_pick": "two points on the visible rake (the slanted barge board edge), as far apart as you can. They need not be the eave end and the apex; only the line's direction counts. If the gable's far corner is hidden by the van, any two points on the visible part will do."},
+    {"name": "front eave height above grade (to the drip edge)", "plane": "front_wall", "kind": "height", "target": "M.eave_height",
+     "a": [null, null], "b": [null, null], "offset_ft": [0.5, 0.2],
+     "_pick": "a = the foot of the wall (siding meets grade or foundation), b = directly above it where the siding meets the soffit. The +0.5 ft (+-0.2) turns the wall top into the drip edge height the desk estimate uses (one fascia board)."},
+    {"name": "front wall length (visible part)", "plane": "front_wall", "kind": "horizontal", "target": "M.length",
+     "a": [null, null], "b": [null, null],
+     "_pick": "left wall corner to the right end where the wall meets the garage (or is hidden), at the same height on the wall, picking the siding corner trim, not the eave."},
+    {"name": "front eave length (fascia end to fascia end)", "plane": "front_wall", "kind": "horizontal", "target": "M.front_eave_length",
+     "a": [null, null], "b": [null, null], "offplane_m": 0.45, "offplane_sigma_m": 0.2,
+     "_pick": "the two ends of the lower fascia edge of the long front eave. The fascia stands about 0.45 m proud of the wall; the tool scales it back by (Z-d)/Z with Z about 15 m (give camera_distance_m if you know the stand-off)."},
+    {"name": "garage gable apex position (fraction of the span)", "plane": "garage_gable", "kind": "apex_fraction",
+     "a": [null, null], "b": [null, null], "c": [null, null], "target": "G.apex_fraction",
+     "_pick": "ONLY if both gable corners and the apex are visible: left corner, right corner, apex. Delete this entry if the van or the angle hides one."},
+    {"name": "front siding laps (scale check)", "plane": "front_wall", "kind": "scale_check",
+     "a": [null, null], "b": [null, null], "expect": {"nominal_ft": null, "sigma_ft": null},
+     "_pick": "a, b = two points on one vertical line of the siding N courses apart; expect.nominal_ft = N x exposure / 12 with the exposure measured on site (or 5 in +-1 in if unknown). A scale check never enters the observations; it tells you whether the door size is plausible."}
+  ]
+}

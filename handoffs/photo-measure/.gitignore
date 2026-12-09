@@ -1,0 +1,13 @@
+# Photos are copyrighted and may show people, faces and plates: never commit them or anything drawn on them.
+photos/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.tif
+*.tiff
+*.heic
+*.bmp
+__pycache__/
+.pytest_cache/
