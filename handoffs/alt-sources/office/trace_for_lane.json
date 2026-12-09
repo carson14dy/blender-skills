@@ -1,0 +1,38 @@
+{
+ "coords": "local",
+ "outline": [
+  [
+   -7.104,
+   8.086
+  ],
+  [
+   8.575,
+   4.46
+  ],
+  [
+   6.532,
+   -3.966
+  ],
+  [
+   10.975,
+   -5.345
+  ],
+  [
+   9.086,
+   -13.108
+  ],
+  [
+   0.148,
+   -10.963
+  ],
+  [
+   1.068,
+   -4.732
+  ],
+  [
+   -9.095,
+   -2.026
+  ]
+ ],
+ "note": "outline of the roof edge (drip line) read off the City of Missoula 2023-04-15 aerial at 5 cm/px by the alt-sources lane; corners good to about 0.2 m; the 2023 mosaic sits about 0.26 m from the 2026 one (not applied); leaves out the roofless deck"
+}

@@ -72,6 +72,7 @@ def main(argv=None):
     ap.add_argument("--trace", required=True)
     ap.add_argument("--roof", required=True)
     ap.add_argument("--reg", help="registration json of the 2026 mosaic (x0, y0, mPerPx); the trace is placed with it")
+    ap.add_argument("--emit-lane-trace", help="write the traced outline in the measure lane's --trace format (coords local); needs --reg")
     a = ap.parse_args(argv)
     tr = json.load(open(a.trace))
     met, poly = trace_metrics(tr)
@@ -79,7 +80,14 @@ def main(argv=None):
     if a.reg:
         reg = json.load(open(a.reg))
         # mosaic px (0,0) is local (x0, y0); our polygon already has y flipped to up
-        out["vsLane"] = compare(to_local(poly, reg), lane_outline(json.load(open(a.roof))))
+        loc = to_local(poly, reg)
+        out["vsLane"] = compare(loc, lane_outline(json.load(open(a.roof))))
+        if a.emit_lane_trace:
+            pts = [[round(x, 3), round(y, 3)] for x, y in list(loc.exterior.coords)[:-1]]
+            note = ("outline of the roof edge (drip line) read off the City of Missoula %s aerial at 5 cm/px by the alt-sources lane; "
+                    "corners good to about 0.2 m; the 2023 mosaic sits about 0.26 m from the 2026 one (not applied); leaves out the roofless deck"
+                    % tr.get("date"))
+            json.dump({"coords": "local", "outline": pts, "note": note}, open(a.emit_lane_trace, "w"), indent=1)
     print(json.dumps(out, indent=1))
     return 0
 

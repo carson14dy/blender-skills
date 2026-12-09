@@ -196,6 +196,27 @@ class Outlines(unittest.TestCase):
         self.assertAlmostEqual(r2["bestShiftM"][0], 1.0, delta=0.11)
 
 
+class LaneTrace(unittest.TestCase):
+    def test_trace_for_lane_format(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "trace.json")
+            OT.main(["--trace", os.path.join(INPUTS, "trace_2023.json"), "--roof", ROOF, "--reg", os.path.join(INPUTS, "reg_2026.json"),
+                     "--emit-lane-trace", out])
+            t = json.load(open(out))
+        self.assertEqual(t["coords"], "local")
+        self.assertEqual(len(t["outline"]), 8)
+        self.assertTrue(all(len(p) == 2 for p in t["outline"]))
+        # the committed copy matches what the script makes today
+        committed = json.load(open(os.path.join(ROOT, "office", "trace_for_lane.json")))
+        self.assertEqual(committed["outline"], t["outline"])
+
+    def test_trace_is_smaller_than_the_desk_outline_by_the_deck_strip(self):
+        res = OT.compare(OT.to_local(OT.trace_metrics(json.load(open(os.path.join(INPUTS, "trace_2023.json"))))[1], json.load(open(os.path.join(INPUTS, "reg_2026.json")))),
+                         OT.lane_outline(json.load(open(ROOF))))
+        north = [p for p in res["laneOnlyPieces"] if p["centroidLocalM"][1] > 5]
+        self.assertTrue(north and 150 < north[0]["areaFt2"] < 320)     # the roofless deck, county: 320 ft2
+
+
 class Observations(unittest.TestCase):
     def test_build_and_check(self):
         with tempfile.TemporaryDirectory() as d:
