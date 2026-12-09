@@ -1,5 +1,6 @@
 """Minimal reader for the studio's embedded .gltf.json house models (one base64 buffer)."""
 import base64
+import gzip
 import json
 
 import numpy as np
@@ -18,7 +19,10 @@ def _quat_mat(q):
 def load_meshes(path):
     """Return a list of (node name, material name, positions Nx3 world, triangle indices Mx3)."""
     d = json.load(open(path))
-    buf = base64.b64decode(d["buffers"][0]["uri"].split(",", 1)[1])
+    head, b64 = d["buffers"][0]["uri"].split(",", 1)
+    buf = base64.b64decode(b64)
+    if head == "data:application/gzip;base64":  # shrink_site.py
+        buf = gzip.decompress(buf)
 
     def acc(i):
         a = d["accessors"][i]

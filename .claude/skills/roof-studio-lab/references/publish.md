@@ -49,3 +49,11 @@ The model-viewer module build imports bare `three`, so it shares the page's thre
 The page cannot start downloads directly. The studio asks for the `downloads` capability through
 `window.claude.use('downloads')` for snapshots and plan JSON. GLB export is disabled inside the
 artifact because `.glb` is not a type the viewer can save; the AR viewer works without it.
+
+## Size
+
+`scripts/shrink_site.py SITE` gzips the house `.gltf.json` buffer (`data:application/gzip;base64,`) and the packed `*.glb.json`
+tiles (`"gzip": true`); `js/app.js` embeddedGltfToGlb and `js/lab.js` fetchPacked unzip them with `DecompressionStream`.
+The bytes after unzipping are identical, so measured numbers do not change. SPZ is already gzip. `--webp-quality N` also
+re-encodes the satellite map tiles (opt in: saves about 13 %, softens them). Sioux Falls house 5.4 -> 1.5 MB, ground tile
+1.2 -> 0.6 MB. `test/size.test.mjs` is the guard (15 MB).

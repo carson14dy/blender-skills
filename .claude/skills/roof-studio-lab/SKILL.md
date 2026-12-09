@@ -48,6 +48,11 @@ Read `references/testing.md` before trusting a number from it: the headless GPU 
 
 ## Rules
 
+- **Size budget.** The published site must stay under 15 MB (hard limit 16 MB per artifact; 10.7 MB after shrinking).
+  After adding a house, tiles or a splat, run `python3 $S/shrink_site.py <site>` (gzips house and tile buffers, lossless,
+  rerun-safe; `--check` is a dry run), then `node --test $S/test/size.test.mjs`, which fails past 15 MB and lists the
+  10 largest files. Prefer gzip (native `DecompressionStream`) over wasm decoders (Draco, meshopt, KTX2): the artifact CSP blocks them.
+
 - Keep real customer addresses out of git. The studio's test job, 1601 S Discovery Ave, may be named.
   For any other house, keep the output site and `LAB_CACHE` (default `~/.cache/roof-studio-lab`) in a
   scratch or git-ignored folder, and do not write the address into skill or handoff files.

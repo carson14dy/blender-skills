@@ -49,7 +49,10 @@ async function fetchPacked(url, init) {
   if (!r.ok) throw new Error(`${url.split('/').pop()}: HTTP ${r.status}`);
   const j = await r.json();
   if (j.packed !== 'base64') throw new Error(`${url.split('/').pop()}: not a packed file`);
-  const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(j.base64) : Uint8Array.from(atob(j.base64), (c) => c.charCodeAt(0));
+  let bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(j.base64) : Uint8Array.from(atob(j.base64), (c) => c.charCodeAt(0));
+  if (j.gzip) { // shrink_site.py: gzipped payload, unzipped with the native DecompressionStream (no wasm)
+    bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  }
   if (bytes.byteLength !== j.bytes) throw new Error(`${j.name}: size mismatch`);
   return bytes.buffer;
 }

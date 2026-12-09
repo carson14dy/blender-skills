@@ -997,9 +997,13 @@ async function embeddedGltfToGlb(url) {
   const json = await r.json();
   const bufs = json.buffers || [];
   if (bufs.length !== 1) throw new Error('Embedded model must have exactly one buffer.');
-  const m = /^data:[^,]*;base64,(.*)$/s.exec(bufs[0].uri || '');
+  const m = /^data:([^,;]*);base64,(.*)$/s.exec(bufs[0].uri || '');
   if (!m) throw new Error('Embedded model buffer is not a base64 data URL.');
-  const bin = Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0));
+  let bin = Uint8Array.fromBase64 ? Uint8Array.fromBase64(m[2]) : Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+  if (m[1] === 'application/gzip') { // shrink_site.py gzips the buffer (about 4x smaller); DecompressionStream is native, no wasm
+    if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot unzip the house model (DecompressionStream).');
+    bin = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  }
   delete bufs[0].uri;
   bufs[0].byteLength = bin.length;
   const enc = new TextEncoder().encode(JSON.stringify(json));
