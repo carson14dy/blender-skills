@@ -201,6 +201,11 @@ export function estimateNode(el, prices, info, state, studio = {}) {
   const note = el('p', { class: 'px-note dir-dim' });
   const fields = { squares: num('squares', 'Roof squares', '0.01'), waste: num('waste', 'Waste % (shingles)', '1'), ice: num('ice', 'Ice and water sq ft', '10') };
   const draw = (sync = true) => {
+    if (studio.locked?.()) {     // a desk estimate has no priced list or basket until it is field-confirmed
+      out.innerHTML = '';
+      out.append(el('p', { class: 'hint px-locked' }, 'Locked: this roof is a desk estimate from a 2019 survey. Fill in the field-confirm form on the List tab (a pitch-gauge reading on every main face and two tape lengths) to unlock the basket estimate.'));
+      return;
+    }
     const i = inputs();
     if (sync) for (const [k, v] of [['squares', i.squares], ['waste', i.waste], ['ice', i.ice]]) { const inp = fields[k].querySelector('input'); if (document.activeElement !== inp) inp.value = v ?? ''; }
     sel.innerHTML = '';

@@ -95,6 +95,8 @@ export function createStoreUI(ctx) {
   let catalog = null;
   const studio = new Map(); // productId::color -> studio product (keeps its fit-to-roof view)
   const names = new Map(); // productId -> shortName
+  const priceLocked = () => !!(ctx.priceLocked && ctx.priceLocked());   // desk estimate: quantities only until it is field-confirmed
+  const crewNow = () => list.crew || priceLocked();
   const list = { crew: crewLocked, measured: null, savedHouse: null, notices: [], change: null, loaded: null };
   const roofSwitches = [];
   let baseline = null;
@@ -256,6 +258,7 @@ export function createStoreUI(ctx) {
       },
       waste: () => ctx.waste(),
       setWaste: (pct) => ctx.setWaste(Math.max(0, Math.min(40, Number(pct) || 0))),
+      locked: () => priceLocked(),
     } });
   directory.load();
   function setRegion(r) {
@@ -986,19 +989,22 @@ export function createStoreUI(ctx) {
     $('sfWasteSrc').textContent = job().waste.source === 'typed' ? 'typed by you' : 'suggested from the hips and valleys';
     $('sfWasteReset').hidden = job().waste.source !== 'typed';
     $('sfValley').checked = !!job().valleyMetal;
-    document.querySelectorAll('#sfLCtl .sf-office').forEach((r) => { r.hidden = list.crew; });
-    $('sfCrew')?.setAttribute('aria-pressed', String(list.crew));
+    document.querySelectorAll('#sfLCtl .sf-office').forEach((r) => { r.hidden = crewNow(); });
+    const crewBtn = $('sfCrew');
+    if (crewBtn) crewBtn.closest('.row').hidden = priceLocked();
+    $('sfCrew')?.setAttribute('aria-pressed', String(crewNow()));
     const body = $('sfListBody');
     body.innerHTML = '';
-    if (list.crew) renderCrew(body, quote); else renderOffice(body, quote);
+    if (crewNow()) renderCrew(body, quote); else renderOffice(body, quote);
     renderButtons();
   }
 
   function renderHead(quote) {
     const h = $('sfLHead');
     h.innerHTML = '';
-    h.append(el('h3', {}, list.crew ? 'Crew list' : 'Materials list'), el('p', { class: 'sf-job' }, job().name));
-    if (list.crew) {
+    h.append(el('h3', {}, crewNow() ? (priceLocked() ? 'Quantities (desk estimate)' : 'Crew list') : 'Materials list'), el('p', { class: 'sf-job' }, job().name));
+    if (priceLocked()) h.append(el('p', { class: 'sf-note sf-locked', id: 'sfLocked' }, 'Prices are locked. This roof is a desk estimate from a 2019 survey, so the list shows quantities only. Fill in the field-confirm form above (a pitch-gauge reading on every main face and two tape lengths) to unlock the priced order list.'));
+    if (crewNow()) {
       h.append(el('p', { class: 'hint' }, `${storeName(job().shownStore)} products. Quantities come from the 3D model: check them on the roof before ordering.`));
       if (list.measured) h.append(el('p', { class: 'sf-note' }, 'Measurements as saved: the house model is not loaded.'));
       return;
@@ -1156,7 +1162,7 @@ export function createStoreUI(ctx) {
     const b = $('sfLBtns');
     b.innerHTML = '';
     const btn = (text, fn, primary) => el('button', { type: 'button', class: `btn${primary ? ' primary' : ''}`, onclick: fn }, text);
-    if (!list.crew) b.append(btn('Open full list', openFull, true), btn('Download CSV', () => downloadCSV('office')));
+    if (!crewNow()) b.append(btn('Open full list', openFull, true), btn('Download CSV', () => downloadCSV('office')));
     b.append(btn('Download crew CSV', () => downloadCSV('crew')), btn('Copy as text', copyText));
   }
 
@@ -1173,7 +1179,7 @@ export function createStoreUI(ctx) {
   }
 
   /** The list as plain text: office (prices and totals) or crew (no prices). */
-  function listText(quote, crew = list.crew) {
+  function listText(quote, crew = crewNow()) {
     const out = [`${job().name}: ${crew ? `crew list, ${storeName(job().shownStore)}` : 'materials list'}`];
     if (crew) {
       const cv = crewView(quote, job().shownStore);

@@ -1,0 +1,18 @@
+{
+ "houseId": "missoula-office",
+ "lat": 46.8294329,
+ "lon": -114.0348359,
+ "elevationM": 971.499,
+ "elevationDatum": "NAVD88",
+ "timeZone": "America/Denver",
+ "utcOffsetJanH": -7.0,
+ "utcOffsetJulH": -6.0,
+ "observesDst": true,
+ "modelHeadingDeg": 0.0,
+ "horizon": null,
+ "sources": {
+  "location": "Montana State Library address locator",
+  "model": "true-north frame, no heading correction"
+ },
+ "matchedAddress": "2238 42nd St, Missoula, MT"
+}

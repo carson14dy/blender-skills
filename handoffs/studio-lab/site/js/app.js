@@ -23,6 +23,7 @@ import { createPvUI } from './pv-ui.js';
 import { pitchLabel, slugify, rgbToHex, clamp } from './util.js';
 import { LabelOverlay, drawCallouts, labelReserve, SCREEN_INSETS } from './labels.js';
 import { createStoreUI } from './supplier-ui.js';
+import { createMeasureUI } from './measure.js';
 import { expandCatalog } from './supplier-products.js';
 import { createTap } from './tap.js';
 
@@ -981,6 +982,7 @@ async function openMeasuredHouse(id, { instant = false } = {}) {
   $('pHouse').value = `m:${h.id}`;
   document.querySelectorAll('.measured-card').forEach((c) => c.classList.toggle('active', c.dataset.id === h.id));
   await loadHouseModel(h.glb, { verified: detail.verified || h.verified || null, label: h.label });
+  if (h.measure) await measureUI.open(h, detail.verified || h.verified || null); else measureUI.close();
   if (h.view && Number.isFinite(h.view.bearing)) { S.houseView = h.view; frameHouseView(h.view, instant); } else S.houseView = null;
   const nameBox = document.getElementById('sfJobName');
   if (nameBox && (!nameBox.value || nameBox.value === 'Untitled roof')) { nameBox.value = h.jobName || h.label; nameBox.dispatchEvent(new Event('input')); }
@@ -1090,6 +1092,7 @@ function updateChips() {
   $('chipName').textContent = p ? p.name : 'Default shingles';
   $('chipSwatch').style.backgroundImage = p ? `url("${thumbFor(p)}")` : '';
   $('chipSquares').textContent = `${layers.measure.squares.toFixed(1)} sq`;
+  measureUI.render();
   const steepest = Math.max(...layers.planes.map((pl) => pl.slope));
   $('chipPitch').textContent = S.glb ? pitchLabel(Math.tan(steepest) * 12) : pitchLabel(S.pitch);
 }
@@ -1180,7 +1183,7 @@ function bindUI() {
   for (const [id, p] of Object.entries(HOUSE_PRESETS)) $('pHouse').add(new Option(p.label, id, false, id === S.presetId));
   $('pHouse').onchange = (e) => {
     if (e.target.value.startsWith('m:')) { openMeasuredHouse(e.target.value.slice(2)); return; }
-    S.presetId = e.target.value; S.glb = null; buildHouse(); frameView(false);
+    S.presetId = e.target.value; S.glb = null; measureUI.close(); buildHouse(); frameView(false);
   };
   let pitchTimer = null;
   $('pPitch').value = S.pitch; $('pPitchV').textContent = pitchLabel(S.pitch);
@@ -1382,13 +1385,21 @@ const stores = createStoreUI({
   builtinCount: (id) => S.catalog.filter((p) => inCatalogFilter(p, id)).length,
   builtinThumbs: (id) => S.catalog.filter((p) => inCatalogFilter(p, id)).slice(0, 4).map(thumbFor),
   glbName: () => S.glb?.fileName ?? null,
+  priceLocked: () => measureUI.locked(),
   projectState: () => ({
     site: { location: $('pLoc').value === 'custom' ? null : $('pLoc').selectedOptions[0]?.textContent ?? null, ...sunUI.site() },
     house: S.glb ? { source: 'glb', fileName: S.glb.fileName ?? null, units: Number($('pUnits').value) || 1 } : { source: 'preset', presetId: S.presetId, pitch: S.pitch },
     sun: sunUI.save(),
     layers: { options: { ...layers.options }, custom: layers.custom.map(({ texSet, ...c }) => c), hidden: [...layers.layers.values()].filter((r) => !r.userVisible).map((r) => r.id) },
+    measure: measureUI.save(),
   }),
   applyProjectState: (p, o) => applyProjectState(p, o),
+});
+
+// Missoula measurement tiers: the tier label, the field-confirm form and the price lock (measure.js owns S.measure).
+const measureUI = createMeasureUI({
+  S, toast, selectTab, onChange: () => { renderTakeoff(); updateChips(); },
+  loadModel: (url, opts) => loadHouseModel(url, opts),
 });
 
 // Tap a roof plane: its area, pitch, facing and covering (read-only).
@@ -1410,6 +1421,7 @@ async function applyProjectState(p, { fresh = false } = {}) {
   } else { scene.remove(layers.root); disposeTree(layers.root); makeLayers(house.planes, house.segs); } // keeps the current house
   layers._customSeq = layers.custom.reduce((n, c) => Math.max(n, Number(String(c.id).replace(/\D/g, '')) || 0), 0);
   await stores.applyJob(p, { fresh });
+  if (p.measure) await measureUI.load(p.measure);
   for (const id of p.layers?.hidden || []) layers.setVisible(id, false);
   renderStack(); updateSun();
   if (p.house?.source !== 'glb') frameView(false);
@@ -1427,6 +1439,7 @@ window.roofStudio = {
   snapshot: (w, h) => takeSnapshot(w, h),
   loadPlan: (plan) => { S.customPlan = plan; S.planMode = 'file'; refreshPlan(); },
   loadHouse: (url) => loadHouseModel(url),
+  measure: { state: () => measureUI.state(), apply: (r) => measureUI.apply(r), revert: () => measureUI.revert(), recompute: (g, t) => measureUI.recompute(S.measure.doc, g, t), locked: () => measureUI.locked() },
   pathTrace: (on = true) => togglePT(on),
   settle: () => {
     invalidate(3000);

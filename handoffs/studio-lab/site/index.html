@@ -225,6 +225,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
 <link rel="stylesheet" href="css/directory.css">
 <link rel="stylesheet" href="css/lab.css">
 <link rel="stylesheet" href="css/sun.css">
+<link rel="stylesheet" href="css/measure.css">
 <script type="importmap">
 {
   "imports": {
@@ -247,6 +248,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
     <div class="topbar">
       <div class="brand"><span class="mark" aria-hidden="true"></span>Roof Studio Lab</div>
       <div class="chip" id="chipProduct" title="Selected roof covering"><span class="sw" id="chipSwatch"></span><span id="chipName">Loading…</span></div>
+      <div class="chip" id="chipTier" hidden></div>
       <div class="chip hide-sm" id="chipMeasure"><span class="k">Roof</span><span class="v" id="chipSquares">—</span><span class="k">Pitch</span><span class="v" id="chipPitch">—</span></div>
     </div>
     <section class="caption" id="caption" hidden aria-live="polite">
@@ -279,6 +281,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
       <span class="grip" aria-hidden="true"></span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
+    <div id="measureBar" class="measure-bar" hidden aria-live="polite"></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="materials">Materials</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="layers">Layers</button>
@@ -351,7 +354,7 @@ dialog::backdrop { background: rgba(8, 12, 18, 0.55); }
         </div>
       </div>
 
-      <div class="pane" data-pane="list" hidden><div id="quotePane" class="sf"></div></div>
+      <div class="pane" data-pane="list" hidden><div id="measurePane" class="mf-wrap" hidden></div><div id="quotePane" class="sf"></div></div>
 
       <!-- BUILD -->
       <div class="pane" data-pane="build" hidden>

@@ -1,5 +1,5 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
-// node run_all.js [part]   parts: tabs, suppliers, prices, list, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, lab, wasm, phone, dark, webgpu, iframe (default: all)
 const fs = require('fs');
 const { open, errors } = require('./lib');
 // LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
@@ -390,11 +390,142 @@ async function list() {
   console.log('list', JSON.stringify({ brandFollow: res.brandFollow.ok, picker: res.picker, byStore: Object.fromEntries(Object.entries(res.byStore).map(([k, v]) => [k, [v.exact, v.substitute, v.noPrice]])), requests: res.requests, noSioux: res.noSioux, agreement: [res.agreement.listSum, res.agreement.estimateSum], errors: res.errors, steps: res.steps }));
 }
 
+// Missoula measurement tiers: the desk estimate (tier label, quantities without prices, locked basket), the field-confirm form
+// (refusals, then a good set of readings that recomputes the roof, rebuilds the 3D model and unlocks the priced list), the
+// project file, and the Sioux Falls test house still working. Screenshots: desktop and phone, light and dark, desk and field.
+async function measure() {
+  const MH = 'missoula-office';
+  const res = { steps: {}, checks: {} };
+  const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
+  const open1 = async (scheme, width, height, mobile, house = MH, tab = 'list') => {
+    const o = await open({ url: `${BASE}/?measured=${house}&tab=${tab}`, width, height, scheme, mobile });
+    o.page.setDefaultTimeout(120000);
+    o.reqs = []; o.page.on('request', (r) => o.reqs.push(r.url()));
+    await o.page.waitForSelector('#quotePane .sf-card');
+    return o;
+  };
+  const LABEL = 'Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve';
+  const { browser, page, logs, reqs } = await open1('light', 1280, 900, false);
+  const read = () => page.evaluate(() => ({
+    bar: document.getElementById('measureBar').innerText, barHidden: document.getElementById('measureBar').hidden, chip: document.getElementById('chipTier').innerText,
+    pane: document.getElementById('measurePane').innerText, list: document.getElementById('quotePane').innerText, locked: window.roofStudio.measure.locked(),
+    tier: window.roofStudio.measure.state()?.tier, squares: window.roofStudio.state.measure.squares, eaveM: window.roofStudio.state.measure.eaveM,
+    planes: document.querySelectorAll('#mfPlan polygon').length, faces: document.querySelectorAll('#measurePane input[data-plane]').length, tapes: document.querySelectorAll('#measurePane input[data-tape]').length }));
+  // 1. desk estimate
+  const d = await read();
+  res.desk = { bar: d.bar, chip: d.chip, tier: d.tier, squares: d.squares, planes: d.planes, faces: d.faces, tapes: d.tapes, listHead: d.list.slice(0, 200) };
+  ok('desk label visible', d.bar.includes(LABEL) && !d.barHidden, d.bar);
+  ok('desk chip', /Desk estimate/.test(d.chip), d.chip);
+  ok('desk is locked', d.locked && d.tier === 'desk-estimate', d.tier);
+  ok('desk list has quantities and no price', /measured/.test(d.list) && !/\$/.test(d.list) && /Prices are locked/.test(d.list), d.list.slice(0, 300));
+  ok('desk form has 4 faces and 2 tapes', d.faces === 4 && d.tapes === 4 && d.planes === 4, { f: d.faces, t: d.tapes, p: d.planes });
+  ok('desk squares near 29', d.squares > 27.5 && d.squares < 30.5, d.squares);
+  res.desk.csvButtons = await page.evaluate(() => [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText));
+  ok('no office CSV or full list while locked', !res.desk.csvButtons.some((t) => /Download CSV|Open full list/.test(t)), res.desk.csvButtons);
+  res.desk.copyText = await page.evaluate(async () => { let t = ''; navigator.clipboard.writeText = async (x) => { t = x; }; [...document.querySelectorAll('#sfLBtns button')].find((b) => /Copy as text/.test(b.innerText)).click(); await new Promise((r) => setTimeout(r, 200)); return t; });
+  ok('copied list has no price', res.desk.copyText.length > 50 && !/\$/.test(res.desk.copyText), res.desk.copyText.slice(0, 200));
+  await page.screenshot({ path: `${SH}/measure-desktop-light-desk.png` });
+  await page.evaluate(() => document.getElementById('measurePane').scrollIntoView({ block: 'start' })); await page.waitForTimeout(200);
+  await page.screenshot({ path: `${SH}/measure-desktop-light-desk-form.png` });
+  // the Materials tab basket estimate is locked too
+  await page.click('.tab[data-tab="materials"]'); await page.waitForSelector('#supDir .dir-card');
+  await page.click('#supDir .sf-seg button:has-text("100 mi")'); await page.waitForTimeout(300);
+  const sel = '#supDir .dir-card[data-slug="home-depot-missoula"]';
+  await page.evaluate((s) => { const c = document.querySelector(s); c.querySelector('details.dir-price').open = true; const e = c.querySelector('details.px-est'); e.open = true; e.scrollIntoView({ block: 'center' }); }, sel);
+  await page.waitForTimeout(400);
+  res.desk.basket = await page.evaluate((s) => ({ locked: document.querySelector(s + ' .px-locked')?.innerText || null, total: document.querySelector(s + ' .px-etotal')?.innerText || null }), sel);
+  ok('basket estimate locked on a desk estimate', /Locked/.test(res.desk.basket.locked || '') && !res.desk.basket.total, res.desk.basket);
+  await page.click('.tab[data-tab="list"]');
+  // 2. refusals: missing readings, then a wrong tape
+  await page.click('#mfApply'); await page.waitForTimeout(200);
+  res.steps.missing = await page.evaluate(() => document.getElementById('mfMsg').innerText);
+  ok('missing readings are named', /gauge reading on F1/.test(res.steps.missing) && /T1 tape/.test(res.steps.missing), res.steps.missing);
+  const spec = await page.evaluate(() => { const m = window.roofStudio.measure.state(); return { tapes: m.doc.fieldConfirm.tapes.map((t) => t.modelLengthFt), faces: m.doc.fieldConfirm.faces.map((f) => ({ id: f.planeId, raster: f.rasterPitchIn12 })) }; });
+  const fillTapes = async (k) => { for (let i = 0; i < 2; i++) { const ft = spec.tapes[i] * k; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); } };
+  for (const f of spec.faces) await page.fill(`#mfG${f.id}`, String(Math.round(f.raster * 4) / 4));
+  await fillTapes(1.5); await page.click('#mfApply'); await page.waitForTimeout(300);
+  res.steps.wrongTape = await page.evaluate(() => ({ msg: document.getElementById('mfMsg').innerText, locked: window.roofStudio.measure.locked() }));
+  ok('a tape 50% off is refused', /more than 30% away/.test(res.steps.wrongTape.msg) && res.steps.wrongTape.locked, res.steps.wrongTape);
+  // 3. a good set of readings: 4/12 on every face, the two tapes 3% longer than the model
+  for (const f of spec.faces) await page.fill(`#mfG${f.id}`, '4');
+  await fillTapes(1.03);
+  const before = await read();
+  await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(1200);
+  const f = await read();
+  const expect = await page.evaluate(() => { const m = window.roofStudio.measure.state(); return m.result.totals; });
+  res.field = { bar: f.bar, chip: f.chip, tier: f.tier, squares: f.squares, expectSquares: expect.squares, eaveM: f.eaveM, expectEaveM: expect.eaveM, before: before.squares, result: await page.evaluate(() => document.getElementById('mfResult')?.innerText) };
+  ok('field tier shown', /Field-confirmed/.test(f.bar) && /Field-confirmed/.test(f.chip) && f.tier === 'field-confirmed' && !f.locked, { bar: f.bar, tier: f.tier });
+  ok('studio roof area matches the recompute', Math.abs(f.squares - expect.squares) / expect.squares < 0.01, [f.squares, expect.squares]);
+  ok('studio eaves match the recompute', Math.abs(f.eaveM - expect.eaveM) / expect.eaveM < 0.001, [f.eaveM, expect.eaveM]);
+  ok('area grew with 4/12 and 3% longer tapes', f.squares > before.squares * 1.05, [before.squares, f.squares]);
+  ok('priced list is unlocked', /\$/.test(f.list) && !/Prices are locked/.test(f.list), f.list.slice(0, 300));
+  res.field.totals = await page.evaluate(() => { const q = window.roofStudio.quote(); return Object.fromEntries(q.stores.map((s) => [s.id, q.totals[s.id].text])); });
+  res.field.buttons = await page.evaluate(() => [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText));
+  ok('office CSV is back', res.field.buttons.some((t) => /Download CSV/.test(t)), res.field.buttons);
+  await page.screenshot({ path: `${SH}/measure-desktop-light-field.png` });
+  await page.evaluate(() => document.getElementById('measurePane').scrollIntoView({ block: 'start' })); await page.waitForTimeout(200);
+  await page.screenshot({ path: `${SH}/measure-desktop-light-field-form.png` });
+  // 4. the basket estimate unlocks on the Materials tab
+  await page.click('.tab[data-tab="materials"]'); await page.waitForTimeout(300);
+  await page.evaluate((s) => { const e = document.querySelector(s + ' details.px-est'); e.open = false; e.open = true; e.scrollIntoView({ block: 'center' }); }, sel); await page.waitForTimeout(500);
+  res.field.basket = await page.evaluate((s) => document.querySelector(s + ' .px-etotal')?.innerText || null, sel);
+  ok('basket estimate unlocked after field confirm', !!res.field.basket, res.field.basket);
+  await page.click('.tab[data-tab="list"]');
+  // 5. the project file carries the readings
+  res.field.project = await page.evaluate(() => { const p = window.roofStudio.project(); return p.measure || null; });
+  ok('project file keeps tier, gauges and tapes', res.field.project?.tier === 'field-confirmed' && Object.keys(res.field.project.gauges).length === 4 && res.field.project.tapes.length === 2, res.field.project);
+  // 6. back to the desk estimate
+  await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
+  const b = await read();
+  ok('back to the desk estimate', b.locked && Math.abs(b.squares - before.squares) < 0.05 && !/\$/.test(b.list), [b.squares, before.squares]);
+  // 7. leaving for a preset house hides the tier; the Sioux Falls test house keeps its priced list
+  await page.click('.tab[data-tab="project"]'); await page.selectOption('#pHouse', 'ranch-hip'); await page.waitForTimeout(1200);
+  res.steps.preset = await page.evaluate(() => ({ barHidden: document.getElementById('measureBar').hidden, locked: window.roofStudio.measure.locked() }));
+  ok('a preset house has no tier', res.steps.preset.barHidden && !res.steps.preset.locked, res.steps.preset);
+  res.errors = errors(logs);
+  const ext = reqs.filter((u) => { if (/^(blob|data):/.test(u)) return false; try { const h = new URL(u).hostname; return !/^(127\.0\.0\.1|localhost)$/.test(h) && !/jsdelivr|fonts\.g|unpkg|cdnjs/.test(h); } catch (_) { return false; } });
+  ok('no request outside the site and the pinned CDNs', ext.length === 0, ext.slice(0, 5));
+  await browser.close();
+  // 8. the Sioux Falls test house still works
+  const sf = await open1('light', 1280, 900, false, '1601-s-discovery-ave');
+  res.siouxFalls = await sf.page.evaluate(() => ({ barHidden: document.getElementById('measureBar').hidden, chipHidden: document.getElementById('chipTier').hidden, paneHidden: document.getElementById('measurePane').hidden,
+    locked: window.roofStudio.measure.locked(), list: document.getElementById('quotePane').innerText.slice(0, 400), hasPrice: /\$/.test(document.getElementById('quotePane').innerText), squares: window.roofStudio.state.measure.squares }));
+  ok('Sioux Falls house: no tier, priced list', res.siouxFalls.barHidden && res.siouxFalls.chipHidden && res.siouxFalls.paneHidden && !res.siouxFalls.locked && res.siouxFalls.hasPrice && Math.abs(res.siouxFalls.squares - 23.9) < 0.6, res.siouxFalls);
+  res.siouxFalls.errors = errors(sf.logs);
+  await sf.page.screenshot({ path: `${SH}/measure-siouxfalls.png` });
+  await sf.browser.close();
+  // 9. screenshots: desktop dark and phone light and dark, desk and field
+  for (const [scheme, w, h, mobile, name] of [['dark', 1280, 900, false, 'desktop-dark'], ['light', 390, 844, true, 'phone-light'], ['dark', 390, 844, true, 'phone-dark']]) {
+    const o = await open1(scheme, w, h, mobile);
+    await o.page.waitForTimeout(500);
+    const hs = () => o.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    const deskHs = await hs();
+    await o.page.screenshot({ path: `${SH}/measure-${name}-desk.png` });
+    await o.page.evaluate(() => document.getElementById('measurePane').scrollIntoView({ block: 'start' })); await o.page.waitForTimeout(300);
+    await o.page.screenshot({ path: `${SH}/measure-${name}-desk-form.png` });
+    const sp = await o.page.evaluate(() => window.roofStudio.measure.state().doc.fieldConfirm);
+    for (const fc of sp.faces) await o.page.fill(`#mfG${fc.planeId}`, '4');
+    for (let i = 0; i < 2; i++) { await o.page.fill(`#mfT${i}ft`, String(Math.floor(sp.tapes[i].modelLengthFt))); await o.page.fill(`#mfT${i}in`, String(Math.round((sp.tapes[i].modelLengthFt - Math.floor(sp.tapes[i].modelLengthFt)) * 12 * 4) / 4)); }
+    await o.page.click('#mfApply'); await o.page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await o.page.waitForTimeout(1200);
+    const fieldHs = await hs();
+    await o.page.screenshot({ path: `${SH}/measure-${name}-field.png` });
+    await o.page.evaluate(() => document.querySelector('#sfListBody .sf-card').scrollIntoView({ block: 'start' })); await o.page.waitForTimeout(300);
+    await o.page.screenshot({ path: `${SH}/measure-${name}-field-list.png` });
+    res.steps[name] = { deskHscroll: deskHs, fieldHscroll: fieldHs, errors: errors(o.logs) };
+    ok(`${name}: no horizontal scroll`, !deskHs && !fieldHs, res.steps[name]);
+    await o.browser.close();
+  }
+  save('measure', res);
+  console.log('measure', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, desk: res.desk.squares ?? res.desk.bar.slice(0, 30), field: [res.field.squares, res.field.expectSquares], errors: res.errors, siouxFalls: [res.siouxFalls.locked, res.siouxFalls.squares], steps: res.steps }));
+  if (res.failed) process.exitCode = 1;
+}
+
 (async () => {
   if (want('tabs')) await tabs();
   if (want('suppliers')) await suppliers();
   if (want('prices')) await prices();
   if (want('list')) await list();
+  if (want('measure')) await measure();
   if (want('lab')) await lab('', 'lab');
   if (want('wasm')) await lab('/wasm', 'lab-wasm');
   if (want('phone')) { await phone('light'); await phone('dark'); }

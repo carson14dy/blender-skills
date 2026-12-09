@@ -41,6 +41,50 @@
         "elevation": 23,
         "note": "front-right corner from the street, as the project thumbnail"
       }
+    },
+    {
+      "id": "missoula-office",
+      "label": "Rooftec office, 2238 42nd St, Missoula",
+      "jobName": "Rooftec Missoula office, 2238 42nd St, Missoula, MT",
+      "subtitle": "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve",
+      "glb": "houses/missoula-office.gltf.json",
+      "detail": "houses/missoula-office/detail.json",
+      "measure": "houses/missoula-office/roof.json",
+      "tier": "desk-estimate",
+      "lat": 46.8294329,
+      "lon": -114.0348359,
+      "facing": 180.0,
+      "waste": 12.0,
+      "summary": {
+        "rows": [
+          [
+            "Roof area",
+            "2,915 sq ft \u00b7 29.1 sq (desk estimate, \u00b19%)"
+          ],
+          [
+            "Pitch",
+            "3.8/12 predominant \u00b7 raster, not gauged"
+          ],
+          [
+            "Ridge cap / valley",
+            "90 ft / 27 ft"
+          ],
+          [
+            "Eaves / rakes",
+            "122 ft / 132 ft"
+          ],
+          [
+            "Tier",
+            "Desk estimate: no priced list until field-confirmed"
+          ]
+        ]
+      },
+      "thumb": "houses/missoula-office/aerial.jpg",
+      "view": {
+        "bearing": 200,
+        "elevation": 30,
+        "note": "from the south-east corner"
+      }
     }
   ]
 }
