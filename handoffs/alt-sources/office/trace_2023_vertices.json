@@ -1,0 +1,208 @@
+{
+ "about": "Roof outline of the Rooftec office read off the City of Missoula 2023 aerial (5 cm/px, z21) with 20-px grid zooms. Pixels are in the 760-px analysis crop centred on the office. Clockwise from the NW corner of the main block.",
+ "imagery": {
+  "service": "City of Missoula 2023 aerial, tiles.arcgis.com/tiles/HfwHS0BxZBQ1E5DY/arcgis/rest/services/2023_City_of_Missoula_Aerial_Photo/MapServer",
+  "item": "2e19d9e80c8d402c8fd95c2fab99dbfa",
+  "captured": "2023-04-15",
+  "level": 21,
+  "col0": 384272,
+  "row0": 739075,
+  "groundMPerPx": 0.05107,
+  "mercatorMPerPx": 0.07464553543474244,
+  "spatialReference": "EPSG:3857 (WKID 102100)",
+  "credit": "Aerial: City of Missoula GIS Services, 2023 City of Missoula Aerial Photo (not a survey product)"
+ },
+ "sigma": {
+  "vertexM": 0.204,
+  "note": "each corner is read to +-4 px of 5.1 cm (+-0.20 m); edge placement systematic +-0.10 m"
+ },
+ "areaFt2": 2533.0,
+ "areaSigmaPct": 3.9,
+ "perimeterFt": 241.9,
+ "vertices": [
+  {
+   "name": "NW",
+   "cropPx": [
+    220,
+    207
+   ],
+   "mosaicPx": [
+    591,
+    586
+   ],
+   "epsg3857": [
+    -12694311.794,
+    5914290.431
+   ],
+   "epsg4326": [
+    -114.03494306,
+    46.82951247
+   ],
+   "localM": [
+    -7.104,
+    8.086
+   ]
+  },
+  {
+   "name": "NE",
+   "cropPx": [
+    527,
+    278
+   ],
+   "mosaicPx": [
+    898,
+    657
+   ],
+   "epsg3857": [
+    -12694288.878,
+    5914285.131
+   ],
+   "epsg4326": [
+    -114.0347372,
+    46.82947989
+   ],
+   "localM": [
+    8.575,
+    4.46
+   ]
+  },
+  {
+   "name": "E3",
+   "cropPx": [
+    487,
+    443
+   ],
+   "mosaicPx": [
+    858,
+    822
+   ],
+   "epsg3857": [
+    -12694291.864,
+    5914272.814
+   ],
+   "epsg4326": [
+    -114.03476402,
+    46.8294042
+   ],
+   "localM": [
+    6.532,
+    -3.966
+   ]
+  },
+  {
+   "name": "GNE",
+   "cropPx": [
+    574,
+    470
+   ],
+   "mosaicPx": [
+    945,
+    849
+   ],
+   "epsg3857": [
+    -12694285.369,
+    5914270.799
+   ],
+   "epsg4326": [
+    -114.03470568,
+    46.82939181
+   ],
+   "localM": [
+    10.975,
+    -5.345
+   ]
+  },
+  {
+   "name": "GSE",
+   "cropPx": [
+    537,
+    622
+   ],
+   "mosaicPx": [
+    908,
+    1001
+   ],
+   "epsg3857": [
+    -12694288.131,
+    5914259.453
+   ],
+   "epsg4326": [
+    -114.03473049,
+    46.82932207
+   ],
+   "localM": [
+    9.086,
+    -13.108
+   ]
+  },
+  {
+   "name": "GSW",
+   "cropPx": [
+    362,
+    580
+   ],
+   "mosaicPx": [
+    733,
+    959
+   ],
+   "epsg3857": [
+    -12694301.194,
+    5914262.588
+   ],
+   "epsg4326": [
+    -114.03484784,
+    46.82934134
+   ],
+   "localM": [
+    0.148,
+    -10.963
+   ]
+  },
+  {
+   "name": "J7",
+   "cropPx": [
+    380,
+    458
+   ],
+   "mosaicPx": [
+    751,
+    837
+   ],
+   "epsg3857": [
+    -12694299.851,
+    5914271.695
+   ],
+   "epsg4326": [
+    -114.03483577,
+    46.82939731
+   ],
+   "localM": [
+    1.068,
+    -4.732
+   ]
+  },
+  {
+   "name": "SW",
+   "cropPx": [
+    181,
+    405
+   ],
+   "mosaicPx": [
+    552,
+    784
+   ],
+   "epsg3857": [
+    -12694314.705,
+    5914275.651
+   ],
+   "epsg4326": [
+    -114.03496921,
+    46.82942163
+   ],
+   "localM": [
+    -9.095,
+    -2.026
+   ]
+  }
+ ]
+}

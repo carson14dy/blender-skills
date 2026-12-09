@@ -19,6 +19,8 @@ import build_obs  # noqa: E402
 import cadastral_dims as CD  # noqa: E402
 import ept_probe  # noqa: E402
 import fetch_aerials  # noqa: E402
+import emit_trace_vertices as ETV  # noqa: E402
+import footprint_features as FF  # noqa: E402
 import footprints as FP  # noqa: E402
 import geo  # noqa: E402
 import obs_check  # noqa: E402
@@ -215,6 +217,31 @@ class LaneTrace(unittest.TestCase):
                          OT.lane_outline(json.load(open(ROOF))))
         north = [p for p in res["laneOnlyPieces"] if p["centroidLocalM"][1] > 5]
         self.assertTrue(north and 150 < north[0]["areaFt2"] < 320)     # the roofless deck, county: 320 ft2
+
+
+class FootprintFeatures(unittest.TestCase):
+    def test_line_dev(self):
+        self.assertAlmostEqual(FF.line_dev([(0, 0), (1, 0.0), (2, 0.0), (5, 0.0)]), 0.0, places=6)
+        self.assertGreater(FF.line_dev([(0, 0), (1, 1), (2, 0), (3, 1)]), 0.3)
+
+    def test_state_footprint_includes_most_of_the_deck_and_microsoft_does_not(self):
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            FF.main(["--inputs", INPUTS, "--roof", ROOF])
+        res = {r["name"]: r for r in json.loads(buf.getvalue())}
+        self.assertGreater(res["state 2019 footprint, raw"]["overlapDeckZoneFt2"], 150)
+        self.assertLess(res["Microsoft ML footprint"]["afterBestShift"]["overlapDeckZoneFt2"], 40)
+        self.assertGreater(res["Microsoft ML footprint"]["iouWithTraceAfterShift"], 0.9)
+
+    def test_trace_vertices_are_at_the_office(self):
+        res = ETV.build(json.load(open(os.path.join(INPUTS, "trace_2023.json"))), json.load(open(os.path.join(INPUTS, "reg_2026.json"))))
+        self.assertEqual(len(res["vertices"]), 8)
+        for v in res["vertices"]:
+            self.assertLess(abs(v["epsg4326"][0] - geo.OFFICE_LON), 0.0003)
+            self.assertLess(abs(v["epsg4326"][1] - geo.OFFICE_LAT), 0.0003)
+        self.assertEqual(res["imagery"]["captured"], "2023-04-15")
 
 
 class Observations(unittest.TestCase):

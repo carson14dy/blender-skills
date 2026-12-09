@@ -75,10 +75,46 @@ Ridge and valley lengths are not read: they cannot be seen in shingles at this s
 * Re-roof: a City Residential Construction permit applied 2021-12-17 with inspections complete 2022-03-10, text with re-roof and shingle words, supports
   the owner's 2022 re-roof (the county remodel year is 2021). A re-roof leaves the shape alone, so the 2019 DSM planes stay valid; the 2020 aerial's
   roof is the old one, the 2023 and 2026 aerials show the new one.
-* **Rooftop solar after the survey:** an Electrical permit (roof and solar words) applied 2026-08-13, status Issued. The 2026 aerial (March) cannot show
-  panels. Re-check the roof on site before ordering: panels change the usable shingle area and the work order.
+* An Electrical permit with roof and solar words was applied 2026-08-13 (status Issued). The owner says **there are no solar panels on the office roof yet**, so
+  this is not panels on the roof today (a planned or later install, or a permit that is not a roof array). It does not affect the 2023 or 2026 aerials; ask before
+  the work order whether panels are coming.
 * The 2019 lidar flight predates the 2021 remodel. No permit text gives an addition; the 2023 aerial shows the same outline as the 2026 one, and the
   deck and garage are in the 2019 footprint. No sign of a shape change since 2019 was found.
+
+## Finer than 3 ft? (follow-up on source 1)
+
+No. The 2019 DSM mosaic in the state folder (`DSM.tif` inside `DSM.zip`, 8.2 GB) has a `.tfw` of **0.9144 m (3 ft)**, the same cell as the ImageServer; the catalog's
+`LowPS` for the office's source raster (`46114g1_DSM`) is also 0.9144. `Intensity.tif` is **1.0 m**, coarser than the DSM (ImageServer `LidarIntensity`, `LowPS` 1). The only
+0.43 m raster in the service list is the Relative Elevation Model, and at the office its source raster (`ClarkFork_00798973_REM_2019`) is 0.9144 m too (river-relative heights, not
+buildings). Neither zip entry can be read as a window anyway: they are single deflate streams (DSM compressed 7.4 GB, Intensity 2.0 GB), so reaching the office's rows
+means downloading from the start. A 1 m intensity cell cannot place an eave to ±6 in; not used. Nothing finer than 3 ft, and no 2019 points, exist publicly for Missoula.
+
+## Footprint sources: deck, steps, straight edges (`office/footprint_features.json`)
+
+Reference: the 2023 leaf-off trace (roof edge only, no deck, no steps). "Deck zone" = the 231 ft² strip between the trace's north eave and the desk outline's north edge.
+The open datasets sit about 1 m off the lane's frame (datum), so numbers are also given after the best translation (IoU-maximising).
+
+| Source | Plan area | Deck included? (overlap with the 231 ft² zone) | Steps / east extra | North edge | East edge | IoU with trace after shift |
+|---|---|---|---|---|---|---|
+| 2023 aerial trace | 2,533 ± 99 ft² | no (by construction) | no | straight, 2 corners | main block straight, 4.65 m jog to the garage | 1.0 |
+| Desk outline (2019 state footprint, regularised) | 2,776 ± 124 | **yes, all 231** | 23 ft² | 4 corners, 2.5 m off a line | 1.8 m off a line (garage displaced) | – |
+| State 2019 footprint, raw (13 corners) | 2,718 | **yes, 184 of 231** | 8 ft² | 6 corners, 1.5 m off a line | 3 corners, 1.6 m | – |
+| OSM way (Overture) | 2,796 ± 280 | no (21 ft² after shift) | 61 ft² east after shift | straight | jog of 4.3 m kept | 0.89 |
+| Microsoft ML | 2,555 ± 255 | **no** (13 ft² after shift) | 11 ft² | straight | straight, jog of 4.2 m kept | **0.95** |
+| FEMA / ORNL USA Structures | 2,591 ± 259 | **partly: 130 of 231 after shift** | 63 ft² | straight | **straight and flush from the deck to the garage** (no jog) | 0.80 |
+
+So the state footprint's 2,718 vs the traced 2,533 is the deck: 184 ft² of the 2019 footprint lie on it. The Microsoft polygon agrees with the leaf-off trace to IoU 0.95
+(areas 2,555 and 2,533, 0.9 % apart; it needs a (1.4 m E, 0.7 m N) shift into the lane's frame). The steps are too small and low to see in any outline: no source
+puts a visible extra piece on the east side beyond 63 ft². Only FEMA/ORNL has the straight flush east edge the owner describes.
+
+## East eave of the main block: flush with the garage's east eave or set back?
+
+**Set back, by 4.65 ± 0.3 m (15.3 ± 1 ft)** on the 2023 leaf-off aerial: the main block's east rake (NE to E3 in the trace) runs 4.65 m west of the line of the garage's east
+eave, joined by a 4.65 m edge perpendicular to both (corners E3 and GNE). East of the main block the picture shows dark shadow on low ground and a brown stepped area (the
+concrete steps), with no roof texture, and the garage roof begins south of it. The Microsoft and OSM polygons (independent of the trace) both have the same jog (4.2 m and
+4.3 m). The owner's "straight east wall" is probably the foundation or the retaining wall of the steps at basement level, which can be flush while the roof edge is not; FEMA/ORNL's
+flush polygon is the same wall line. A tree hides this corner on the 2026 image only; the leaf-off 2023 image shows it. Confirm with one tape from the main block's east wall to the
+garage's east wall.
 
 ## What to do with this
 

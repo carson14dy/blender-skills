@@ -1,0 +1,58 @@
+{
+ "about": "2019 Montana lidar building footprint of the Rooftec office (state MSDI layer GEOINFO/LidarInventory/MapServer/3, object 83288; EPSG 6514 rotated into the measure lane's local frame: x true east, y true north, metres, origin = the lon/lat in roof.json origin). Raw, 13 corners, unregularised, drip-edge outline.",
+ "avgHeightFt": 12.73,
+ "local": [
+  [
+   -4.77,
+   7.053
+  ],
+  [
+   -2.206,
+   6.712
+  ],
+  [
+   -1.993,
+   8.314
+  ],
+  [
+   7.941,
+   6.992
+  ],
+  [
+   6.449,
+   -4.224
+  ],
+  [
+   9.653,
+   -4.651
+  ],
+  [
+   8.544,
+   -12.983
+  ],
+  [
+   -0.749,
+   -11.746
+  ],
+  [
+   0.274,
+   -4.055
+  ],
+  [
+   -9.66,
+   -2.733
+  ],
+  [
+   -8.508,
+   5.92
+  ],
+  [
+   -4.983,
+   5.451
+  ],
+  [
+   -4.77,
+   7.053
+  ]
+ ]
+}
