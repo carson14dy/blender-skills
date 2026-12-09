@@ -1,0 +1,76 @@
+{
+ "referenceEpoch": "city-2023-04-15",
+ "traces": [
+  "traces/city-2020.geojson",
+  "traces/city-2023-04-15.geojson",
+  "traces/city-2026.geojson",
+  "traces/wayback-2011-07-10.geojson",
+  "traces/wayback-2018-08-13.geojson"
+ ],
+ "priorSigmaA": 0.15,
+ "leanMaxRmsPx": 1.0,
+ "edgeDefinitionSysM": 0.1,
+ "mcSamples": 3000,
+ "vertices": [
+  {
+   "name": "NW",
+   "lines": [
+    "W_up",
+    "N_eave"
+   ]
+  },
+  {
+   "name": "NE",
+   "lines": [
+    "N_eave",
+    "E_up"
+   ]
+  },
+  {
+   "name": "E3",
+   "lines": [
+    "E_lo",
+    "G_north"
+   ]
+  },
+  {
+   "name": "GNE",
+   "lines": [
+    "G_north",
+    "G_east"
+   ]
+  },
+  {
+   "name": "GSE",
+   "lines": [
+    "G_east",
+    "G_south"
+   ]
+  },
+  {
+   "name": "GSW",
+   "lines": [
+    "G_south",
+    "G_west"
+   ]
+  },
+  {
+   "name": "J7",
+   "lines": [
+    "G_west",
+    "S_main"
+   ]
+  },
+  {
+   "name": "SW",
+   "lines": [
+    "S_main",
+    "W_lo"
+   ]
+  }
+ ],
+ "extraLines": [
+  "Ridge"
+ ],
+ "note": "Draft consensus of three City epochs (2020, 2023, 2026); east side from 2023 only. Wayback 2011 and 2018 are check epochs (residuals only)."
+}

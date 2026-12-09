@@ -1,0 +1,189 @@
+{
+ "epoch": "wayback-2018-08-13",
+ "frame": {
+  "kind": "wayback",
+  "level": 19,
+  "col0": 96067,
+  "row0": 184768
+ },
+ "crop_origin": [
+  0,
+  0
+ ],
+ "about": "rough edges = the 2023 fitted lines projected into this image and shifted by the roof-level cross-correlation (-22, 13) px (ncc 0.36); refined by fit_epoch.py",
+ "ncc": 0.360863596200943,
+ "shiftPx": [
+  -22,
+  13
+ ],
+ "edges": [
+  {
+   "name": "N_eave",
+   "p0": [
+    390.5,
+    352.3
+   ],
+   "p1": [
+    449.9,
+    366.2
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "G_north",
+   "p0": [
+    453.6,
+    411.2
+   ],
+   "p1": [
+    466.2,
+    415.6
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "G_east",
+   "p0": [
+    468.4,
+    422.4
+   ],
+   "p1": [
+    461.9,
+    449.5
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "G_south",
+   "p0": [
+    422.2,
+    446.7
+   ],
+   "p1": [
+    454.4,
+    453.8
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "G_west",
+   "p0": [
+    422.1,
+    418.6
+   ],
+   "p1": [
+    417.2,
+    439.8
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "S_main",
+   "p0": [
+    377.1,
+    403.6
+   ],
+   "p1": [
+    416.0,
+    412.7
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "E_up",
+   "p0": [
+    457.6,
+    373.2
+   ],
+   "p1": [
+    455.9,
+    388.0
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "E_lo",
+   "p0": [
+    454.8,
+    395.9
+   ],
+   "p1": [
+    451.1,
+    406.4
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "W_up",
+   "p0": [
+    380.7,
+    354.8
+   ],
+   "p1": [
+    377.2,
+    370.6
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "W_lo",
+   "p0": [
+    375.0,
+    379.6
+   ],
+   "p1": [
+    370.7,
+    396.4
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0
+  },
+  {
+   "name": "Ridge",
+   "p0": [
+    403.1,
+    381.2
+   ],
+   "p1": [
+    446.9,
+    391.5
+   ],
+   "half_width": 6.0,
+   "step": 1.0,
+   "trim": 0.05,
+   "min_contrast": 6.0,
+   "line": 0,
+   "diagnostic": true
+  }
+ ],
+ "vertices": []
+}

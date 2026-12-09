@@ -48,7 +48,7 @@ def run(spec, image, quiet=False):
             r = ef.intersect(a, b)
             if r:
                 verts[v["name"]] = {"px": r[0], "cov_px2": r[1], "edges": v["edges"]}
-    return {"epoch": spec.get("epoch"), "crop_origin": [ox, oy], "edges": {k: {kk: vv for kk, vv in f.items() if kk not in ("s", "t")} for k, f in fits.items()},
+    return {"epoch": spec.get("epoch"), "frame": spec.get("frame"), "crop_origin": [ox, oy], "edges": {k: {kk: vv for kk, vv in f.items() if kk not in ("s", "t")} for k, f in fits.items()},
             "profiles": {k: {"s": f.get("s"), "t": f.get("t")} for k, f in fits.items() if f.get("ok")}, "vertices": verts}
 
 

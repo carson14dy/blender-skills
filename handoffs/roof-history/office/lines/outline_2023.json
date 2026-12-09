@@ -2,22 +2,79 @@
  "epoch": "city-2023-04-15",
  "fit": "lines/fit_2023.json",
  "heights": "inputs/heights.json",
- "date": "2023-04-15", "dateCertainty": "item snippet 'taken April 15, 2023' (City of Missoula item); time of day not stated",
- "resolutionCm": 5.1, "leaf": "leaf-off (bare deciduous trees, evergreens in leaf)",
+ "date": "2023-04-15",
+ "dateCertainty": "item snippet 'taken April 15, 2023' (City of Missoula item); time of day not stated",
+ "resolutionCm": 5.1,
+ "leaf": "leaf-off (bare deciduous trees, evergreens in leaf)",
  "source": "City of Missoula 2023 aerial, tiles.arcgis.com/.../2023_City_of_Missoula_Aerial_Photo, level 21",
  "credit": "Aerial: City of Missoula 2023. Heights: Montana State Library lidar 2019 (3-ft). Not a survey.",
- "heightOverrideM": {"E_up": 5.4, "E_lo": 5.4, "W_up": 5.3, "W_lo": 4.8, "Ridge": 6.1},
+ "heightOverrideM": {},
  "extraLines": [],
- "leanAHat": [0.0, 0.0], "leanSigmaA": [0.10, 0.10],
+ "leanAHat": [
+  0.0,
+  0.0
+ ],
+ "leanSigmaA": [
+  0.1,
+  0.1
+ ],
  "note": "Draft: whole-edge sub-pixel line fits on the 2023 5 cm leaf-off aerial. No lean correction applied (lean not yet resolved); lean enters only as sigma.",
  "vertices": [
-  {"name": "NW", "lines": ["W_up", "N_eave"]},
-  {"name": "NE", "lines": ["N_eave", "E_up"]},
-  {"name": "E3", "lines": ["E_lo", "G_north"]},
-  {"name": "GNE", "lines": ["G_north", "G_east"]},
-  {"name": "GSE", "lines": ["G_east", "G_south"]},
-  {"name": "GSW", "lines": ["G_south", "G_west"]},
-  {"name": "J7", "lines": ["G_west", "S_main"]},
-  {"name": "SW", "lines": ["S_main", "W_lo"]}
+  {
+   "name": "NW",
+   "lines": [
+    "W_up",
+    "N_eave"
+   ]
+  },
+  {
+   "name": "NE",
+   "lines": [
+    "N_eave",
+    "E_up"
+   ]
+  },
+  {
+   "name": "E3",
+   "lines": [
+    "E_lo",
+    "G_north"
+   ]
+  },
+  {
+   "name": "GNE",
+   "lines": [
+    "G_north",
+    "G_east"
+   ]
+  },
+  {
+   "name": "GSE",
+   "lines": [
+    "G_east",
+    "G_south"
+   ]
+  },
+  {
+   "name": "GSW",
+   "lines": [
+    "G_south",
+    "G_west"
+   ]
+  },
+  {
+   "name": "J7",
+   "lines": [
+    "G_west",
+    "S_main"
+   ]
+  },
+  {
+   "name": "SW",
+   "lines": [
+    "S_main",
+    "W_lo"
+   ]
+  }
  ]
 }

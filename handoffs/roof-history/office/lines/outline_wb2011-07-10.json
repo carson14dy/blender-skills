@@ -1,0 +1,75 @@
+{
+ "epoch": "wayback-2011-07-10",
+ "fit": "lines/fit_wb2011-07-10.json",
+ "heights": "inputs/heights.json",
+ "date": "2011-07-10",
+ "dateCertainty": "capture date from the Wayback release metadata at the office point; exact time of day not given",
+ "resolutionCm": 30.0,
+ "leaf": "leaf-on (July)",
+ "source": "Esri World Imagery Wayback, release 10, level 19 (0.204 m ground per pixel)",
+ "credit": "Imagery: Esri World Imagery Wayback (Esri World Imagery Wayback metadata layer (SRC_DATE2); Microsoft/Bing source). Not committed.",
+ "imageFrame": "Wayback level-19 mosaic (tiles 96067..96069 x 184768..184770), ground 20.4 cm/px",
+ "polygon": false,
+ "usedInConsensus": false,
+ "extraLines": [],
+ "vertices": [
+  {
+   "name": "NW",
+   "lines": [
+    "W_up",
+    "N_eave"
+   ]
+  },
+  {
+   "name": "NE",
+   "lines": [
+    "N_eave",
+    "E_up"
+   ]
+  },
+  {
+   "name": "E3",
+   "lines": [
+    "E_lo",
+    "G_north"
+   ]
+  },
+  {
+   "name": "GNE",
+   "lines": [
+    "G_north",
+    "G_east"
+   ]
+  },
+  {
+   "name": "GSE",
+   "lines": [
+    "G_east",
+    "G_south"
+   ]
+  },
+  {
+   "name": "GSW",
+   "lines": [
+    "G_south",
+    "G_west"
+   ]
+  },
+  {
+   "name": "J7",
+   "lines": [
+    "G_west",
+    "S_main"
+   ]
+  },
+  {
+   "name": "SW",
+   "lines": [
+    "S_main",
+    "W_lo"
+   ]
+  }
+ ],
+ "heightOverrideM": {},
+ "note": "Check epoch: satellite imagery with large off-nadir lean; lines only, used to test the L-shape for change (residuals against the consensus), not in the consensus."
+}

@@ -16,6 +16,9 @@
   "source": "City of Missoula 2023 aerial, tiles.arcgis.com/.../2023_City_of_Missoula_Aerial_Photo, level 21",
   "credit": "Aerial: City of Missoula 2023. Heights: Montana State Library lidar 2019 (3-ft). Not a survey.",
   "imageFrame": "City tile mosaic z21, ground 5.107 cm/px",
+  "groundMPerPx": 0.05107042585426431,
+  "usedInConsensus": true,
+  "polygon": true,
   "georef": "local frame = state address point, aerial placed with the measure lane's Web Mercator datum shift; common georef sigma 0.5 m",
   "mcSamples": 3000,
   "uncertaintyModel": "fit se x2, edge definition 0.10 m per line, lean sigma_a [0.1, 0.1] with DSM heights +-0.4 m"
@@ -71,11 +74,11 @@
     "epoch": "city-2023-04-15",
     "valueLabel": "Draft",
     "planAreaFt2": 2628.0,
-    "planAreaFt2Sd": 38.0,
+    "planAreaFt2Sd": 37.0,
     "planAreaM2": 244.18,
-    "planAreaM2Sd": 3.53,
+    "planAreaM2Sd": 3.42,
     "perimeterFt": 246.1,
-    "perimeterFtSd": 1.8,
+    "perimeterFtSd": 1.7,
     "leanAHat": [
      0.0,
      0.0
@@ -85,6 +88,11 @@
      0.1
     ],
     "leanApplied": false,
+    "complete": false,
+    "unreliableLines": [
+     "G_south",
+     "W_up"
+    ],
     "note": "Draft: whole-edge sub-pixel line fits on the 2023 5 cm leaf-off aerial. No lean correction applied (lean not yet resolved); lean enters only as sigma."
    }
   },
@@ -108,19 +116,20 @@
      "W_up",
      "N_eave"
     ],
-    "sdEast_m": 0.539,
-    "sdNorth_m": 0.477,
+    "reliable": false,
+    "sdEast_m": 0.519,
+    "sdNorth_m": 0.476,
     "covLocal_m2": [
      [
-      0.29008,
-      -0.02109
+      0.26893,
+      -0.01601
      ],
      [
-      -0.02109,
-      0.22735
+      -0.01601,
+      0.22616
      ]
     ],
-    "sdMajor_m": 0.545,
+    "sdMajor_m": 0.524,
     "sdMinor_m": 0.47,
     "valueLabel": "Draft"
    }
@@ -145,19 +154,20 @@
      "N_eave",
      "E_up"
     ],
-    "sdEast_m": 0.543,
-    "sdNorth_m": 0.476,
+    "reliable": true,
+    "sdEast_m": 0.535,
+    "sdNorth_m": 0.475,
     "covLocal_m2": [
      [
-      0.29489,
-      -0.0192
+      0.28652,
+      -0.01759
      ],
      [
-      -0.0192,
-      0.2261
+      -0.01759,
+      0.22584
      ]
     ],
-    "sdMajor_m": 0.548,
+    "sdMajor_m": 0.54,
     "sdMinor_m": 0.47,
     "valueLabel": "Draft"
    }
@@ -182,19 +192,20 @@
      "E_lo",
      "G_north"
     ],
-    "sdEast_m": 0.54,
+    "reliable": true,
+    "sdEast_m": 0.539,
     "sdNorth_m": 0.489,
     "covLocal_m2": [
      [
-      0.29171,
-      -0.02508
+      0.29019,
+      -0.02454
      ],
      [
-      -0.02508,
-      0.23944
+      -0.02454,
+      0.23928
      ]
     ],
-    "sdMajor_m": 0.549,
+    "sdMajor_m": 0.548,
     "sdMinor_m": 0.479,
     "valueLabel": "Draft"
    }
@@ -219,16 +230,17 @@
      "G_north",
      "G_east"
     ],
+    "reliable": true,
     "sdEast_m": 0.388,
     "sdNorth_m": 0.474,
     "covLocal_m2": [
      [
-      0.15028,
+      0.1503,
       0.02031
      ],
      [
       0.02031,
-      0.2246
+      0.22463
      ]
     ],
     "sdMajor_m": 0.479,
@@ -256,19 +268,20 @@
      "G_east",
      "G_south"
     ],
-    "sdEast_m": 0.381,
-    "sdNorth_m": 0.407,
+    "reliable": false,
+    "sdEast_m": 0.383,
+    "sdNorth_m": 0.44,
     "covLocal_m2": [
      [
-      0.14493,
-      0.00267
+      0.14635,
+      0.00888
      ],
      [
-      0.00267,
-      0.16583
+      0.00888,
+      0.19328
      ]
     ],
-    "sdMajor_m": 0.408,
+    "sdMajor_m": 0.441,
     "sdMinor_m": 0.38,
     "valueLabel": "Draft"
    }
@@ -293,19 +306,20 @@
      "G_south",
      "G_west"
     ],
-    "sdEast_m": 0.384,
-    "sdNorth_m": 0.406,
+    "reliable": false,
+    "sdEast_m": 0.386,
+    "sdNorth_m": 0.439,
     "covLocal_m2": [
      [
-      0.14768,
-      0.0023
+      0.14909,
+      0.0084
      ],
      [
-      0.0023,
-      0.16508
+      0.0084,
+      0.19248
      ]
     ],
-    "sdMajor_m": 0.407,
+    "sdMajor_m": 0.441,
     "sdMinor_m": 0.384,
     "valueLabel": "Draft"
    }
@@ -330,16 +344,17 @@
      "G_west",
      "S_main"
     ],
+    "reliable": true,
     "sdEast_m": 0.383,
     "sdNorth_m": 0.37,
     "covLocal_m2": [
      [
-      0.14685,
+      0.14689,
       -0.00196
      ],
      [
       -0.00196,
-      0.13711
+      0.13713
      ]
     ],
     "sdMajor_m": 0.384,
@@ -367,19 +382,20 @@
      "S_main",
      "W_lo"
     ],
-    "sdEast_m": 0.489,
+    "reliable": true,
+    "sdEast_m": 0.486,
     "sdNorth_m": 0.378,
     "covLocal_m2": [
      [
-      0.23878,
-      -0.02493
+      0.2358,
+      -0.0242
      ],
      [
-      -0.02493,
-      0.1431
+      -0.0242,
+      0.14295
      ]
     ],
-    "sdMajor_m": 0.495,
+    "sdMajor_m": 0.492,
     "sdMinor_m": 0.37,
     "valueLabel": "Draft"
    }
@@ -404,9 +420,9 @@
     "from": "NW",
     "to": "NE",
     "lengthFt": 52.6,
-    "lengthFtSd": 0.6,
+    "lengthFtSd": 0.7,
     "lengthM": 16.035,
-    "lengthMSd": 0.19,
+    "lengthMSd": 0.198,
     "valueLabel": "Draft"
    }
   },
@@ -458,7 +474,7 @@
     "lengthFt": 14.1,
     "lengthFtSd": 0.8,
     "lengthM": 4.297,
-    "lengthMSd": 0.233,
+    "lengthMSd": 0.232,
     "valueLabel": "Draft"
    }
   },
@@ -484,7 +500,7 @@
     "lengthFt": 26.5,
     "lengthFtSd": 0.6,
     "lengthM": 8.071,
-    "lengthMSd": 0.19,
+    "lengthMSd": 0.184,
     "valueLabel": "Draft"
    }
   },
@@ -536,7 +552,7 @@
     "lengthFt": 21.3,
     "lengthFtSd": 0.6,
     "lengthM": 6.487,
-    "lengthMSd": 0.169,
+    "lengthMSd": 0.184,
     "valueLabel": "Draft"
    }
   },
@@ -562,7 +578,7 @@
     "lengthFt": 37.0,
     "lengthFtSd": 0.6,
     "lengthM": 11.272,
-    "lengthMSd": 0.19,
+    "lengthMSd": 0.188,
     "valueLabel": "Draft"
    }
   },
@@ -619,6 +635,7 @@
     "profiles": 180,
     "coverage": 0.98,
     "heightAboveGroundM": 4.64,
+    "heightSlopePerM": 0.017,
     "localEnds_m": [
      [
       -6.783,
@@ -657,7 +674,8 @@
     "inliers": 68,
     "profiles": 84,
     "coverage": 0.81,
-    "heightAboveGroundM": 5.45,
+    "heightAboveGroundM": 5.73,
+    "heightSlopePerM": 0.042,
     "localEnds_m": [
      [
       8.452,
@@ -697,6 +715,7 @@
     "profiles": 40,
     "coverage": 0.9,
     "heightAboveGroundM": 4.71,
+    "heightSlopePerM": -0.222,
     "localEnds_m": [
      [
       7.302,
@@ -736,6 +755,7 @@
     "profiles": 82,
     "coverage": 0.88,
     "heightAboveGroundM": 3.74,
+    "heightSlopePerM": -0.124,
     "localEnds_m": [
      [
       10.825,
@@ -774,7 +794,8 @@
     "inliers": 77,
     "profiles": 97,
     "coverage": 0.79,
-    "heightAboveGroundM": 3.87,
+    "heightAboveGroundM": 4.2,
+    "heightSlopePerM": -0.041,
     "localEnds_m": [
      [
       0.396,
@@ -814,6 +835,7 @@
     "profiles": 64,
     "coverage": 0.91,
     "heightAboveGroundM": 3.68,
+    "heightSlopePerM": -0.102,
     "localEnds_m": [
      [
       1.319,
@@ -853,6 +875,7 @@
     "profiles": 118,
     "coverage": 0.69,
     "heightAboveGroundM": 3.57,
+    "heightSlopePerM": 0.016,
     "localEnds_m": [
      [
       -8.998,
@@ -891,7 +914,8 @@
     "inliers": 88,
     "profiles": 110,
     "coverage": 0.8,
-    "heightAboveGroundM": 4.95,
+    "heightAboveGroundM": 5.64,
+    "heightSlopePerM": -0.078,
     "localEnds_m": [
      [
       -7.154,
@@ -930,7 +954,8 @@
     "inliers": 46,
     "profiles": 46,
     "coverage": 1.0,
-    "heightAboveGroundM": 5.4,
+    "heightAboveGroundM": 5.32,
+    "heightSlopePerM": 0.211,
     "localEnds_m": [
      [
       8.479,
@@ -969,7 +994,8 @@
     "inliers": 29,
     "profiles": 35,
     "coverage": 0.83,
-    "heightAboveGroundM": 5.4,
+    "heightAboveGroundM": 5.38,
+    "heightSlopePerM": -0.206,
     "localEnds_m": [
      [
       7.955,
@@ -1008,7 +1034,8 @@
     "inliers": 42,
     "profiles": 48,
     "coverage": 0.88,
-    "heightAboveGroundM": 5.3,
+    "heightAboveGroundM": 5.06,
+    "heightSlopePerM": 0.211,
     "localEnds_m": [
      [
       -7.176,
@@ -1047,7 +1074,8 @@
     "inliers": 45,
     "profiles": 52,
     "coverage": 0.87,
-    "heightAboveGroundM": 4.8,
+    "heightAboveGroundM": 4.77,
+    "heightSlopePerM": -0.444,
     "localEnds_m": [
      [
       -8.328,
@@ -1086,7 +1114,8 @@
     "inliers": 115,
     "profiles": 133,
     "coverage": 0.86,
-    "heightAboveGroundM": 6.1,
+    "heightAboveGroundM": 5.77,
+    "heightSlopePerM": 0.017,
     "localEnds_m": [
      [
       -3.814,

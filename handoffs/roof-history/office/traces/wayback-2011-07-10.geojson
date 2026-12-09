@@ -1,0 +1,468 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::6514"
+  }
+ },
+ "name": "wayback-2011-07-10",
+ "metadata": {
+  "epoch": "wayback-2011-07-10",
+  "date": "2011-07-10",
+  "dateCertainty": "capture date from the Wayback release metadata at the office point; exact time of day not given",
+  "resolutionCm": 30.0,
+  "leaf": "leaf-on (July)",
+  "source": "Esri World Imagery Wayback, release 10, level 19 (0.204 m ground per pixel)",
+  "credit": "Imagery: Esri World Imagery Wayback (Esri World Imagery Wayback metadata layer (SRC_DATE2); Microsoft/Bing source). Not committed.",
+  "imageFrame": "Wayback level-19 mosaic (tiles 96067..96069 x 184768..184770), ground 20.4 cm/px",
+  "groundMPerPx": 0.20428170341705723,
+  "usedInConsensus": false,
+  "polygon": false,
+  "georef": "local frame = state address point, aerial placed with the measure lane's Web Mercator datum shift; common georef sigma 0.5 m",
+  "mcSamples": 3000,
+  "uncertaintyModel": "fit se x2, edge definition 0.10 m per line, lean sigma_a [0.1, 0.1] with DSM heights +-0.4 m"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254398.15587303657,
+      296642.39257850806
+     ],
+     [
+      254410.0883323736,
+      296638.79795679654
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "N_eave",
+    "valueLabel": "Draft",
+    "lengthSpanM": 12.462,
+    "offsetSePx": 0.039992868078026565,
+    "angleSeDeg": 0.18459815259522844,
+    "rmsPx": 0.153161024059303,
+    "inliers": 44,
+    "profiles": 55,
+    "coverage": 0.8,
+    "heightAboveGroundM": 4.64,
+    "heightSlopePerM": 0.017,
+    "localEnds_m": [
+     [
+      -6.286,
+      7.678
+     ],
+     [
+      5.835,
+      4.78
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254410.415230507,
+      296629.7757596622
+     ],
+     [
+      254412.68428174575,
+      296628.2642919146
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_north",
+    "valueLabel": "Draft",
+    "lengthSpanM": 2.726,
+    "offsetSePx": 0.08923095266090963,
+    "angleSeDeg": 1.967824102718941,
+    "rmsPx": 0.16291268533351944,
+    "inliers": 10,
+    "profiles": 13,
+    "coverage": 0.77,
+    "heightAboveGroundM": 4.71,
+    "heightSlopePerM": -0.222,
+    "localEnds_m": [
+     [
+      6.683,
+      -4.208
+     ],
+     [
+      9.036,
+      -5.586
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254411.82197511644,
+      296627.09777517593
+     ],
+     [
+      254413.44653737659,
+      296621.64143876143
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_east",
+    "valueLabel": "Draft",
+    "lengthSpanM": 5.693,
+    "offsetSePx": 0.8957102769200984,
+    "angleSeDeg": 8.465673558725232,
+    "rmsPx": 1.7914205538401968,
+    "inliers": 12,
+    "profiles": 26,
+    "coverage": 0.46,
+    "heightAboveGroundM": 3.74,
+    "heightSlopePerM": -0.124,
+    "localEnds_m": [
+     [
+      8.243,
+      -6.8
+     ],
+     [
+      10.18,
+      -12.153
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254403.54731818827,
+      296622.9064336897
+     ],
+     [
+      254409.94905928872,
+      296620.8112591775
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_south",
+    "valueLabel": "Draft",
+    "lengthSpanM": 6.736,
+    "offsetSePx": 0.14308445088044683,
+    "angleSeDeg": 0.9792818349014533,
+    "rmsPx": 0.44486763665499834,
+    "inliers": 29,
+    "profiles": 30,
+    "coverage": 0.97,
+    "heightAboveGroundM": 4.2,
+    "heightSlopePerM": -0.041,
+    "localEnds_m": [
+     [
+      0.224,
+      -11.463
+     ],
+     [
+      6.737,
+      -13.185
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254404.46272989982,
+      296628.3009569972
+     ],
+     [
+      254403.2040765816,
+      296624.03793687414
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "G_west",
+    "valueLabel": "Draft",
+    "lengthSpanM": 4.445,
+    "offsetSePx": 0.0394639538507956,
+    "angleSeDeg": 0.412249605831203,
+    "rmsPx": 0.10189549069308627,
+    "inliers": 20,
+    "profiles": 20,
+    "coverage": 1.0,
+    "heightAboveGroundM": 3.68,
+    "heightSlopePerM": -0.102,
+    "localEnds_m": [
+     [
+      0.826,
+      -6.025
+     ],
+     [
+      -0.184,
+      -10.354
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254394.86532574386,
+      296632.25350093114
+     ],
+     [
+      254402.68681002318,
+      296629.9237118436
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "S_main",
+    "valueLabel": "Draft",
+    "lengthSpanM": 8.161,
+    "offsetSePx": 0.04213763006293581,
+    "angleSeDeg": 0.23895455696527368,
+    "rmsPx": 0.14392740688304076,
+    "inliers": 35,
+    "profiles": 36,
+    "coverage": 0.97,
+    "heightAboveGroundM": 3.57,
+    "heightSlopePerM": 0.016,
+    "localEnds_m": [
+     [
+      -8.984,
+      -2.634
+     ],
+     [
+      -1.041,
+      -4.508
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254411.33218363536,
+      296637.3669991645
+     ],
+     [
+      254411.1209362325,
+      296634.3310909726
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "E_up",
+    "valueLabel": "Draft",
+    "lengthSpanM": 3.043,
+    "offsetSePx": 0.345537563891586,
+    "angleSeDeg": 5.2755187410577395,
+    "rmsPx": 0.7192937982914711,
+    "inliers": 13,
+    "profiles": 14,
+    "coverage": 0.93,
+    "heightAboveGroundM": 5.32,
+    "heightSlopePerM": 0.211,
+    "localEnds_m": [
+     [
+      7.16,
+      3.423
+     ],
+     [
+      7.124,
+      0.38
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254410.36245753075,
+      296632.85155657167
+     ],
+     [
+      254410.07924163653,
+      296630.5950258992
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "E_lo",
+    "valueLabel": "Draft",
+    "lengthSpanM": 2.274,
+    "offsetSePx": 0.15261977459821835,
+    "angleSeDeg": 3.0291729029553096,
+    "rmsPx": 0.29224461875999286,
+    "inliers": 11,
+    "profiles": 11,
+    "coverage": 1.0,
+    "heightAboveGroundM": 5.38,
+    "heightSlopePerM": -0.206,
+    "localEnds_m": [
+     [
+      6.453,
+      -1.141
+     ],
+     [
+      6.301,
+      -3.41
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254395.8400413243,
+      296642.06470197806
+     ],
+     [
+      254395.2453864114,
+      296638.8127301327
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "W_up",
+    "valueLabel": "Draft",
+    "lengthSpanM": 3.306,
+    "offsetSePx": 0.6513288844361725,
+    "angleSeDeg": 9.233908313464362,
+    "rmsPx": 1.1891584078678905,
+    "inliers": 10,
+    "profiles": 15,
+    "coverage": 0.67,
+    "heightAboveGroundM": 5.06,
+    "heightSlopePerM": 0.211,
+    "localEnds_m": [
+     [
+      -8.578,
+      7.217
+     ],
+     [
+      -8.984,
+      3.936
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254394.2690717552,
+      296637.07770695
+     ],
+     [
+      254394.01093727152,
+      296633.5445589862
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "W_lo",
+    "valueLabel": "Draft",
+    "lengthSpanM": 3.543,
+    "offsetSePx": 0.09167058122126095,
+    "angleSeDeg": 1.2996164645329233,
+    "rmsPx": 0.20498165114765518,
+    "inliers": 15,
+    "profiles": 16,
+    "coverage": 0.94,
+    "heightAboveGroundM": 4.77,
+    "heightSlopePerM": -0.444,
+    "localEnds_m": [
+     [
+      -9.858,
+      2.147
+     ],
+     [
+      -9.912,
+      -1.395
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254400.36450995711,
+      296636.28471647657
+     ],
+     [
+      254409.16709669723,
+      296633.638935464
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "fittedLine",
+    "name": "Ridge",
+    "valueLabel": "Draft",
+    "lengthSpanM": 9.192,
+    "offsetSePx": 0.0707987685236786,
+    "angleSeDeg": 0.35130066162644574,
+    "rmsPx": 0.24182383178423492,
+    "inliers": 35,
+    "profiles": 41,
+    "coverage": 0.85,
+    "heightAboveGroundM": 5.77,
+    "heightSlopePerM": 0.017,
+    "localEnds_m": [
+     [
+      -3.727,
+      1.708
+     ],
+     [
+      5.214,
+      -0.424
+     ]
+    ]
+   }
+  }
+ ]
+}

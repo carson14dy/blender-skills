@@ -1,0 +1,233 @@
+{
+ "epoch": "city-2026",
+ "crop_origin": [
+  371,
+  379
+ ],
+ "about": "Initial rough edges = the 2023 rough edges shifted by the roof-level cross-correlation shift of this epoch (main block (1, -5) px, garage (1, -5) px), then refined by fit_epoch.py; each edge checked on an overlay.",
+ "edges": [
+  {
+   "name": "N_eave",
+   "p0": [
+    227,
+    203
+   ],
+   "p1": [
+    524,
+    273
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "E_main",
+   "p0": [
+    526,
+    287
+   ],
+   "p1": [
+    500,
+    427
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "G_north",
+   "p0": [
+    504,
+    439
+   ],
+   "p1": [
+    567,
+    461
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "G_east",
+   "p0": [
+    571,
+    473
+   ],
+   "p1": [
+    540,
+    609
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "G_south",
+   "p0": [
+    369,
+    578
+   ],
+   "p1": [
+    529,
+    617
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "G_west",
+   "p0": [
+    384,
+    461
+   ],
+   "p1": [
+    361,
+    567
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "S_main",
+   "p0": [
+    185,
+    405
+   ],
+   "p1": [
+    379,
+    452
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "W_main",
+   "p0": [
+    220,
+    210
+   ],
+   "p1": [
+    183,
+    393
+   ],
+   "half_width": 9
+  },
+  {
+   "name": "E_up",
+   "p0": [
+    527,
+    283
+   ],
+   "p1": [
+    518,
+    357
+   ],
+   "half_width": 9,
+   "trim": 0.04,
+   "diagnostic": true
+  },
+  {
+   "name": "E_lo",
+   "p0": [
+    514,
+    375
+   ],
+   "p1": [
+    500,
+    429
+   ],
+   "half_width": 9,
+   "trim": 0.04,
+   "diagnostic": true
+  },
+  {
+   "name": "W_up",
+   "p0": [
+    221,
+    209
+   ],
+   "p1": [
+    200,
+    287
+   ],
+   "half_width": 9,
+   "diagnostic": true
+  },
+  {
+   "name": "W_lo",
+   "p0": [
+    197,
+    307
+   ],
+   "p1": [
+    183,
+    393
+   ],
+   "half_width": 9,
+   "diagnostic": true
+  },
+  {
+   "name": "Ridge",
+   "p0": [
+    286,
+    317
+   ],
+   "p1": [
+    506,
+    365
+   ],
+   "half_width": 9,
+   "line": -1,
+   "min_contrast": 8,
+   "diagnostic": true
+  }
+ ],
+ "vertices": [
+  {
+   "name": "NW",
+   "edges": [
+    "W_main",
+    "N_eave"
+   ]
+  },
+  {
+   "name": "NE",
+   "edges": [
+    "N_eave",
+    "E_main"
+   ]
+  },
+  {
+   "name": "E3",
+   "edges": [
+    "E_main",
+    "G_north"
+   ]
+  },
+  {
+   "name": "GNE",
+   "edges": [
+    "G_north",
+    "G_east"
+   ]
+  },
+  {
+   "name": "GSE",
+   "edges": [
+    "G_east",
+    "G_south"
+   ]
+  },
+  {
+   "name": "GSW",
+   "edges": [
+    "G_south",
+    "G_west"
+   ]
+  },
+  {
+   "name": "J7",
+   "edges": [
+    "G_west",
+    "S_main"
+   ]
+  },
+  {
+   "name": "SW",
+   "edges": [
+    "S_main",
+    "W_main"
+   ]
+  }
+ ]
+}

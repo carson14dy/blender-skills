@@ -1,0 +1,1074 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::6514"
+  }
+ },
+ "name": "consensus",
+ "metadata": {
+  "about": "Consensus of the epoch traces after relative registration and lean (lean.py), per-line inverse-variance combination",
+  "gauge": {
+   "aRef": [
+    0.07186232619757124,
+    0.02758777837293781
+   ],
+   "sigmaA": 0.08660254037844387,
+   "epochs": 3,
+   "priorSigmaA": 0.15
+  },
+  "georef": "local frame = state address point; common georef sigma 0.5 m not applied"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       254397.2701755191,
+       296642.88783027587
+      ],
+      [
+       254412.4490071526,
+       296638.38033562014
+      ],
+      [
+       254410.26981066272,
+       296629.96402694454
+      ],
+      [
+       254414.30044306815,
+       296628.35532561084
+      ],
+      [
+       254411.97206377555,
+       296620.5229626592
+      ],
+      [
+       254402.9800030534,
+       296623.2332882244
+      ],
+      [
+       254404.8392756947,
+       296629.4051293419
+      ],
+      [
+       254394.08837162086,
+       296632.5905463528
+      ],
+      [
+       254397.2701755191,
+       296642.88783027587
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "roofOutline",
+    "valueLabel": "Inferred",
+    "planAreaFt2": 2605.0,
+    "planAreaFt2Sd": 35.0,
+    "planAreaM2": 241.97,
+    "planAreaM2Sd": 3.22,
+    "perimeterFt": 245.6,
+    "perimeterFtSd": 1.7,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "georefCommonSigmaM": 0.5,
+    "note": "Draft consensus of three City epochs (2020, 2023, 2026); east side from 2023 only. Wayback 2011 and 2018 are check epochs (residuals only)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254397.2701755191,
+     296642.88783027587
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "NW",
+    "localXY_m": [
+     -7.198,
+     8.121
+    ],
+    "sdEast_m": 0.441,
+    "sdNorth_m": 0.415,
+    "covLocal_m2": [
+     [
+      0.19492,
+      -0.00998
+     ],
+     [
+      -0.00998,
+      0.17227
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.11,
+    "sdNorthWithoutCommonLean_m": 0.103,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [
+     "city-2020",
+     "city-2026"
+    ],
+    "maxEpochDeviation_m": 0.078,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254412.4490071526,
+     296638.38033562014
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "NE",
+    "localXY_m": [
+     8.216,
+     4.5
+    ],
+    "sdEast_m": 0.467,
+    "sdNorth_m": 0.415,
+    "covLocal_m2": [
+     [
+      0.21793,
+      -0.01381
+     ],
+     [
+      -0.01381,
+      0.17255
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.104,
+    "sdNorthWithoutCommonLean_m": 0.107,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [
+     "city-2023-04-15"
+    ],
+    "maxEpochDeviation_m": 0.007,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254410.26981066272,
+     296629.96402694454
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "E3",
+    "localXY_m": [
+     6.527,
+     -4.029
+    ],
+    "sdEast_m": 0.472,
+    "sdNorth_m": 0.439,
+    "covLocal_m2": [
+     [
+      0.2225,
+      -0.01421
+     ],
+     [
+      -0.01421,
+      0.19262
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.111,
+    "sdNorthWithoutCommonLean_m": 0.142,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [
+     "city-2023-04-15"
+    ],
+    "maxEpochDeviation_m": 0.025,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254414.30044306815,
+     296628.35532561084
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "GNE",
+    "localXY_m": [
+     10.644,
+     -5.401
+    ],
+    "sdEast_m": 0.342,
+    "sdNorth_m": 0.427,
+    "covLocal_m2": [
+     [
+      0.11695,
+      0.01702
+     ],
+     [
+      0.01702,
+      0.18217
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.109,
+    "sdNorthWithoutCommonLean_m": 0.144,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [
+     "city-2023-04-15"
+    ],
+    "maxEpochDeviation_m": 0.021,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254411.97206377555,
+     296620.5229626592
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "GSE",
+    "localXY_m": [
+     8.773,
+     -13.355
+    ],
+    "sdEast_m": 0.337,
+    "sdNorth_m": 0.389,
+    "covLocal_m2": [
+     [
+      0.11361,
+      0.00707
+     ],
+     [
+      0.00707,
+      0.151
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.111,
+    "sdNorthWithoutCommonLean_m": 0.139,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [],
+    "maxEpochDeviation_m": null,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254402.9800030534,
+     296623.2332882244
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "GSW",
+    "localXY_m": [
+     -0.361,
+     -11.17
+    ],
+    "sdEast_m": 0.341,
+    "sdNorth_m": 0.39,
+    "covLocal_m2": [
+     [
+      0.11639,
+      0.00749
+     ],
+     [
+      0.00749,
+      0.1518
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.109,
+    "sdNorthWithoutCommonLean_m": 0.141,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [],
+    "maxEpochDeviation_m": null,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254404.8392756947,
+     296629.4051293419
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "J7",
+    "localXY_m": [
+     1.138,
+     -4.901
+    ],
+    "sdEast_m": 0.338,
+    "sdNorth_m": 0.325,
+    "covLocal_m2": [
+     [
+      0.11452,
+      -0.00132
+     ],
+     [
+      -0.00132,
+      0.10586
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.107,
+    "sdNorthWithoutCommonLean_m": 0.101,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "maxEpochDeviation_m": 0.085,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     254394.08837162086,
+     296632.5905463528
+    ]
+   },
+   "properties": {
+    "kind": "vertex",
+    "name": "SW",
+    "localXY_m": [
+     -9.779,
+     -2.343
+    ],
+    "sdEast_m": 0.425,
+    "sdNorth_m": 0.332,
+    "covLocal_m2": [
+     [
+      0.1806,
+      -0.01723
+     ],
+     [
+      -0.01723,
+      0.10991
+     ]
+    ],
+    "sdEastWithoutCommonLean_m": 0.101,
+    "sdNorthWithoutCommonLean_m": 0.1,
+    "sdNote": "sdEast/sdNorth include the common lean (gauge) sigma and the height error; the WithoutCommonLean values are the shape-relative part",
+    "epochsUsed": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "maxEpochDeviation_m": 0.053,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254397.2701755191,
+      296642.88783027587
+     ],
+     [
+      254412.4490071526,
+      296638.38033562014
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "NW",
+    "to": "NE",
+    "lengthFt": 51.9,
+    "lengthFtSd": 0.5,
+    "lengthM": 15.834,
+    "lengthMSd": 0.161,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254412.4490071526,
+      296638.38033562014
+     ],
+     [
+      254410.26981066272,
+      296629.96402694454
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "NE",
+    "to": "E3",
+    "lengthFt": 28.5,
+    "lengthFtSd": 0.6,
+    "lengthM": 8.694,
+    "lengthMSd": 0.188,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254410.26981066272,
+      296629.96402694454
+     ],
+     [
+      254414.30044306815,
+      296628.35532561084
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "E3",
+    "to": "GNE",
+    "lengthFt": 14.2,
+    "lengthFtSd": 0.7,
+    "lengthM": 4.34,
+    "lengthMSd": 0.219,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254414.30044306815,
+      296628.35532561084
+     ],
+     [
+      254411.97206377555,
+      296620.5229626592
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "GNE",
+    "to": "GSE",
+    "lengthFt": 26.8,
+    "lengthFtSd": 0.7,
+    "lengthM": 8.171,
+    "lengthMSd": 0.211,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254411.97206377555,
+      296620.5229626592
+     ],
+     [
+      254402.9800030534,
+      296623.2332882244
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "GSE",
+    "to": "GSW",
+    "lengthFt": 30.8,
+    "lengthFtSd": 0.5,
+    "lengthM": 9.392,
+    "lengthMSd": 0.161,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254402.9800030534,
+      296623.2332882244
+     ],
+     [
+      254404.8392756947,
+      296629.4051293419
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "GSW",
+    "to": "J7",
+    "lengthFt": 21.1,
+    "lengthFtSd": 0.6,
+    "lengthM": 6.446,
+    "lengthMSd": 0.188,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254404.8392756947,
+      296629.4051293419
+     ],
+     [
+      254394.08837162086,
+      296632.5905463528
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "J7",
+    "to": "SW",
+    "lengthFt": 36.8,
+    "lengthFtSd": 0.6,
+    "lengthM": 11.213,
+    "lengthMSd": 0.181,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254394.08837162086,
+      296632.5905463528
+     ],
+     [
+      254397.2701755191,
+      296642.88783027587
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "outlineEdge",
+    "from": "SW",
+    "to": "NW",
+    "lengthFt": 35.4,
+    "lengthFtSd": 0.6,
+    "lengthM": 10.778,
+    "lengthMSd": 0.178,
+    "valueLabel": "Inferred"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254413.1390168107,
+      296637.38510446093
+     ],
+     [
+      254408.81163814364,
+      296626.1925268368
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "E_lo",
+    "sigmaOffsetM": 0.023,
+    "heightAboveGroundM": 5.38,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": 0.066,
+     "city-2026": 0.07
+    },
+    "sdBetweenEpochsM": 0.039,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     7.126,
+     -2.166
+    ],
+    "localDir": [
+     -0.30604,
+     -0.95202
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254413.09376540146,
+      296641.8292705394
+     ],
+     [
+      254410.88863709688,
+      296630.0336184099
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "E_up",
+    "sigmaOffsetM": 0.027,
+    "heightAboveGroundM": 5.32,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.028,
+     "city-2026": -0.019
+    },
+    "sdBetweenEpochsM": 0.014,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     7.901,
+     2.028
+    ],
+    "localDir": [
+     -0.12657,
+     -0.99196
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254414.88686288966,
+      296630.3279650767
+     ],
+     [
+      254411.46743697455,
+      296618.8254642004
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "G_east",
+    "sigmaOffsetM": 0.04,
+    "heightAboveGroundM": 3.74,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.05,
+     "city-2026": 0.085
+    },
+    "sdBetweenEpochsM": 0.068,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     9.742,
+     -9.239
+    ],
+    "localDir": [
+     -0.22901,
+     -0.97342
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254407.1312685964,
+      296631.2166782162
+     ],
+     [
+      254418.2763720876,
+      296626.76845742913
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "G_north",
+    "sigmaOffsetM": 0.102,
+    "heightAboveGroundM": 4.71,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.247,
+     "city-2026": 0.096
+    },
+    "sdBetweenEpochsM": 0.177,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     9.013,
+     -4.858
+    ],
+    "localDir": [
+     0.94865,
+     -0.31632
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254402.0689154606,
+      296623.5079020278
+     ],
+     [
+      254413.55835244828,
+      296620.044834355
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "G_south",
+    "sigmaOffsetM": 0.045,
+    "heightAboveGroundM": 4.2,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": 0.046,
+     "city-2026": 0.009
+    },
+    "sdBetweenEpochsM": 0.024,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     4.549,
+     -12.345
+    ],
+    "localDir": [
+     0.97255,
+     -0.2327
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254405.68676905346,
+      296632.2183769755
+     ],
+     [
+      254402.2254107435,
+      296620.7284249021
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "G_west",
+    "sigmaOffsetM": 0.036,
+    "heightAboveGroundM": 3.68,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.043,
+     "city-2026": -0.123
+    },
+    "sdBetweenEpochsM": 0.062,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     0.426,
+     -7.879
+    ],
+    "localDir": [
+     -0.23256,
+     -0.97258
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254398.95408423984,
+      296642.38777798315
+     ],
+     [
+      254410.45758214188,
+      296638.97170772374
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "N_eave",
+    "sigmaOffsetM": 0.02,
+    "heightAboveGroundM": 4.64,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": 0.066,
+     "city-2026": 0.045
+    },
+    "sdBetweenEpochsM": 0.034,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     0.353,
+     6.347
+    ],
+    "localDir": [
+     0.97349,
+     -0.22873
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254399.73487205713,
+      296636.7132955992
+     ],
+     [
+      254411.241661796,
+      296633.3083301212
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "Ridge",
+    "sigmaOffsetM": 0.021,
+    "heightAboveGroundM": 5.77,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.026,
+     "city-2026": -0.015
+    },
+    "sdBetweenEpochsM": 0.013,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     1.462,
+     0.733
+    ],
+    "localDir": [
+     0.97371,
+     -0.22779
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254393.4401015537,
+      296632.782624199
+     ],
+     [
+      254404.94568941428,
+      296629.37359970773
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "S_main",
+    "sigmaOffsetM": 0.017,
+    "heightAboveGroundM": 3.57,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.035,
+     "city-2026": -0.021
+    },
+    "sdBetweenEpochsM": 0.018,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     -4.596,
+     -3.557
+    ],
+    "localDir": [
+     0.97363,
+     -0.22813
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254396.4057420673,
+      296641.1177598492
+     ],
+     [
+      254393.2587411941,
+      296629.5377604751
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "W_lo",
+    "sigmaOffsetM": 0.022,
+    "heightAboveGroundM": 4.77,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.055,
+     "city-2026": 0.007
+    },
+    "sdBetweenEpochsM": 0.034,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     -9.195,
+     0.433
+    ],
+    "localDir": [
+     -0.20597,
+     -0.97856
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      254398.38403909816,
+      296646.10485134536
+     ],
+     [
+      254394.45783299627,
+      296634.7653228876
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "consensusLine",
+    "name": "W_up",
+    "sigmaOffsetM": 0.033,
+    "heightAboveGroundM": 5.06,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.091,
+     "city-2026": 0.007
+    },
+    "sdBetweenEpochsM": 0.054,
+    "conflictEpochs": [],
+    "valueLabel": "Inferred",
+    "localMid_m": [
+     -7.904,
+     5.624
+    ],
+    "localDir": [
+     -0.27196,
+     -0.96231
+    ]
+   }
+  }
+ ]
+}

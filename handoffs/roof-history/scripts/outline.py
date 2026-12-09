@@ -1,7 +1,8 @@
 """Fitted lines (mosaic pixels) -> local-metre lines, outline vertices, edge lengths, plan area, and Monte Carlo uncertainty.
 
 Pure numpy. Uncertainty sources, all per epoch:
-  fit      : edgefit standard error of each line's offset (x FIT_INFLATE: profiles along an edge are correlated) and angle
+  fit      : edgefit standard error of each line's offset (x FIT_INFLATE: profiles along an edge are correlated), plus half the
+             along-edge scatter (rms) for edges whose profiles disagree (shadow, vegetation), and the angle error
   edgedef  : SYS_OFF_M per line (gutter / fascia / drip edge: which transition is "the edge"), independent per line
   lean     : one common vector a (m of image shift per m of height), N(0, sigma_a^2) after the correction a_hat is applied.
              A line at height h above ground moves h * da along its own normal. Heights come from the DSM (Inferred, +-0.4 m).
@@ -19,8 +20,19 @@ H_SIGMA_M = 0.4
 GEOREF_COMMON_M = 0.5
 
 
-def lines_from_fit(fit, names, heights, ground_px=geo.GROUND_PX_M):
+def frame_converter(frame):
+    """(to_local(px, py), ground metres per pixel) for an image frame dict: None / city-z21 (default) or a Wayback mosaic."""
+    if not frame or frame.get("kind", "city-z21") == "city-z21":
+        return geo.mosaic_to_local, geo.GROUND_PX_M
+    import wayback
+    lv, c0, r0 = frame["level"], frame["col0"], frame["row0"]
+    return (lambda px, py: wayback.mosaic_to_local(px, py, lv, c0, r0)), wayback.mpp_merc(lv) / geo.MERC_K
+
+
+def lines_from_fit(fit, names, heights, ground_px=None, slopes=None):
     """fit: dict from fit_epoch.run; heights: {edge: h metres}. Returns {name: line dict in local metres}."""
+    to_local, gp = frame_converter(fit.get("frame"))
+    ground_px = gp if ground_px is None else ground_px
     out = {}
     for nm in names:
         f = fit["edges"].get(nm)
@@ -28,11 +40,13 @@ def lines_from_fit(fit, names, heights, ground_px=geo.GROUND_PX_M):
             continue
         m = np.array(f["mid"], float)
         u = np.array(f["dir"], float)
-        p = np.array(geo.mosaic_to_local(m[0], m[1]), float)
-        q = np.array(geo.mosaic_to_local(m[0] + u[0] * 10, m[1] + u[1] * 10), float)
+        p = np.array(to_local(m[0], m[1]), float)
+        q = np.array(to_local(m[0] + u[0] * 10, m[1] + u[1] * 10), float)
         d = (q - p) / np.hypot(*(q - p))
-        out[nm] = {"p": p, "u": d, "n": np.array([-d[1], d[0]]), "se_off_m": f["se_offset_px"] * ground_px,
-                   "se_ang": math.radians(f["se_angle_deg"]), "h": float(heights.get(nm, 4.0)),
+        se_m = f["se_offset_px"] * ground_px
+        out[nm] = {"p": p, "u": d, "n": np.array([-d[1], d[0]]), "se_off_m": se_m,
+                   "sig_fit_m": math.hypot(FIT_INFLATE * se_m, 0.5 * f["rms_px"] * ground_px),
+                   "se_ang": math.radians(f["se_angle_deg"]), "h": float(heights.get(nm, 4.0)), "s_h": float((slopes or {}).get(nm, 0.0)),
                    "rms_px": f["rms_px"], "coverage": f["n_inlier"] / max(1, f["n_profiles"]), "len_px": f["len_px"],
                    "span_px": f["span_px"], "sdir_px": f["dir"]}
     return out
@@ -86,7 +100,7 @@ def propagate(lines, pairs, a_hat=(0.0, 0.0), sigma_a=(0.12, 0.12), n=2000, seed
         trial = {}
         for k in names:
             l = base[k]
-            off = rng.normal(0, math.hypot(l["se_off_m"] * FIT_INFLATE, sys_off_m))
+            off = rng.normal(0, math.hypot(l.get("sig_fit_m", l["se_off_m"] * FIT_INFLATE), sys_off_m))
             ang = rng.normal(0, l["se_ang"] * FIT_INFLATE)
             hh = l["h"] + rng.normal(0, h_sigma)
             # residual lean after correction: da on true h, plus the error of correcting with a_hat at the wrong height

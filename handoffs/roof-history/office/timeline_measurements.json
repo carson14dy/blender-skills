@@ -1,0 +1,308 @@
+{
+ "city-2020": {
+  "roofRGB": [
+   190,
+   191,
+   195
+  ],
+  "roofLuminance": 191.2,
+  "roofHSV": [
+   228,
+   0.03,
+   0.76
+  ],
+  "roofPixels": 11983,
+  "treeZoneExG": 0.002,
+  "treeZoneGreenFraction": 0.07,
+  "metersPerPixel": 0.051
+ },
+ "city-2023-04-15": {
+  "roofRGB": [
+   136,
+   126,
+   122
+  ],
+  "roofLuminance": 128.5,
+  "roofHSV": [
+   17,
+   0.1,
+   0.53
+  ],
+  "roofPixels": 11983,
+  "treeZoneExG": -0.065,
+  "treeZoneGreenFraction": 0.03,
+  "metersPerPixel": 0.051
+ },
+ "city-2026": {
+  "roofRGB": [
+   162,
+   152,
+   139
+  ],
+  "roofLuminance": 153.5,
+  "roofHSV": [
+   34,
+   0.14,
+   0.64
+  ],
+  "roofPixels": 11983,
+  "treeZoneExG": -0.022,
+  "treeZoneGreenFraction": 0.0,
+  "metersPerPixel": 0.051
+ },
+ "wayback-2011-07-10": {
+  "roofRGB": [
+   187,
+   195,
+   195
+  ],
+  "roofLuminance": 192.6,
+  "roofHSV": [
+   180,
+   0.04,
+   0.76
+  ],
+  "roofPixels": 3882,
+  "treeZoneExG": 0.224,
+  "treeZoneGreenFraction": 0.82,
+  "metersPerPixel": 0.204
+ },
+ "wayback-2018-08-13": {
+  "roofRGB": [
+   161,
+   164,
+   151
+  ],
+  "roofLuminance": 161.6,
+  "roofHSV": [
+   74,
+   0.08,
+   0.64
+  ],
+  "roofPixels": 3882,
+  "treeZoneExG": 0.152,
+  "treeZoneGreenFraction": 0.84,
+  "metersPerPixel": 0.204
+ },
+ "wayback-2021-06-18": {
+  "roofRGB": [
+   182,
+   183,
+   177
+  ],
+  "roofLuminance": 182.0,
+  "roofHSV": [
+   70,
+   0.03,
+   0.72
+  ],
+  "roofPixels": 3882,
+  "treeZoneExG": 0.381,
+  "treeZoneGreenFraction": 0.93,
+  "metersPerPixel": 0.204
+ },
+ "wayback-2023-06-22": {
+  "roofRGB": [
+   152,
+   144,
+   134
+  ],
+  "roofLuminance": 145.3,
+  "roofHSV": [
+   33,
+   0.12,
+   0.6
+  ],
+  "roofPixels": 3882,
+  "treeZoneExG": 0.202,
+  "treeZoneGreenFraction": 0.71,
+  "metersPerPixel": 0.204
+ },
+ "wayback-2024-09-19": {
+  "roofRGB": [
+   150,
+   149,
+   137
+  ],
+  "roofLuminance": 147.9,
+  "roofHSV": [
+   55,
+   0.09,
+   0.59
+  ],
+  "roofPixels": 3882,
+  "treeZoneExG": 0.172,
+  "treeZoneGreenFraction": 0.56,
+  "metersPerPixel": 0.204
+ },
+ "wayback-2025-05-27": {
+  "roofRGB": [
+   133,
+   130,
+   124
+  ],
+  "roofLuminance": 130.2,
+  "roofHSV": [
+   40,
+   0.07,
+   0.52
+  ],
+  "roofPixels": 3882,
+  "treeZoneExG": 0.193,
+  "treeZoneGreenFraction": 0.76,
+  "metersPerPixel": 0.204
+ },
+ "wayback-2025-10-06": {
+  "roofRGB": [
+   126,
+   128,
+   117
+  ],
+  "roofLuminance": 126.1,
+  "roofHSV": [
+   71,
+   0.09,
+   0.5
+  ],
+  "roofPixels": 3882,
+  "treeZoneExG": 0.191,
+  "treeZoneGreenFraction": 0.74,
+  "metersPerPixel": 0.204
+ },
+ "naip-2011-09-10": {
+  "roofRGB": [
+   213,
+   222,
+   218
+  ],
+  "roofLuminance": 218.9,
+  "roofHSV": [
+   153,
+   0.04,
+   0.87
+  ],
+  "roofPixels": 161,
+  "treeZoneExG": 0.19,
+  "treeZoneGreenFraction": 0.92,
+  "metersPerPixel": 1.0
+ },
+ "naip-2013-07-09": {
+  "roofRGB": [
+   218,
+   224,
+   226
+  ],
+  "roofLuminance": 222.7,
+  "roofHSV": [
+   191,
+   0.04,
+   0.89
+  ],
+  "roofPixels": 161,
+  "treeZoneExG": 0.115,
+  "treeZoneGreenFraction": 0.64,
+  "metersPerPixel": 1.0
+ },
+ "naip-2016-08-16": {
+  "roofRGB": [
+   201,
+   202,
+   197
+  ],
+  "roofLuminance": 201.4,
+  "roofHSV": [
+   76,
+   0.03,
+   0.79
+  ],
+  "roofPixels": 161,
+  "treeZoneExG": 0.064,
+  "treeZoneGreenFraction": 0.51,
+  "metersPerPixel": 1.0
+ },
+ "naip-2017-10-15": {
+  "roofRGB": [
+   194,
+   195,
+   199
+  ],
+  "roofLuminance": 195.2,
+  "roofHSV": [
+   228,
+   0.03,
+   0.78
+  ],
+  "roofPixels": 450,
+  "treeZoneExG": -0.037,
+  "treeZoneGreenFraction": 0.07,
+  "metersPerPixel": 0.6
+ },
+ "naip-2019-09-15": {
+  "roofRGB": [
+   220,
+   214,
+   208
+  ],
+  "roofLuminance": 215.1,
+  "roofHSV": [
+   30,
+   0.05,
+   0.86
+  ],
+  "roofPixels": 450,
+  "treeZoneExG": 0.112,
+  "treeZoneGreenFraction": 0.55,
+  "metersPerPixel": 0.6
+ },
+ "naip-2021-08-29": {
+  "roofRGB": [
+   181,
+   186,
+   191
+  ],
+  "roofLuminance": 185.1,
+  "roofHSV": [
+   210,
+   0.05,
+   0.75
+  ],
+  "roofPixels": 450,
+  "treeZoneExG": 0.031,
+  "treeZoneGreenFraction": 0.24,
+  "metersPerPixel": 0.6
+ },
+ "naip-2023-10-19": {
+  "roofRGB": [
+   152,
+   160,
+   146
+  ],
+  "roofLuminance": 155.7,
+  "roofHSV": [
+   93,
+   0.08,
+   0.63
+  ],
+  "roofPixels": 450,
+  "treeZoneExG": 0.026,
+  "treeZoneGreenFraction": 0.09,
+  "metersPerPixel": 0.6
+ },
+ "naip-2025-09-20": {
+  "roofRGB": [
+   191,
+   192,
+   173
+  ],
+  "roofLuminance": 189.5,
+  "roofHSV": [
+   63,
+   0.1,
+   0.75
+  ],
+  "roofPixels": 1805,
+  "treeZoneExG": 0.069,
+  "treeZoneGreenFraction": 0.41,
+  "metersPerPixel": 0.3
+ }
+}

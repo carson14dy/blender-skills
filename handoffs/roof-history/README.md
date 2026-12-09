@@ -12,6 +12,9 @@ consensus outline. Branch `claude/roof-history`. Public data only; imagery is ne
 | `scripts/outline.py`, `build_trace.py` | lines -> vertices, lengths, area, Monte Carlo uncertainty (fit, edge definition, lean) -> GeoJSON |
 | `office/traces/*.geojson` | one trace per epoch, **EPSG:6514** (NAD83(2011) / Montana, metres) |
 | `office/lines/` | rough-edge specs, fitted lines, outline configs |
+| `scripts/lean.py`, `reconcile.py`, `answers.py`, `compare.py`, `dsm_edges.py`, `export_edge_fits.py` | relative registration + lean per epoch, consensus, the four disputed points, comparison with other outlines and the lidar, per-edge export |
+| `scripts/wayback.py`, `auto_spec.py`, `timeline_measure.py`, `sunpos.py` | Wayback tiles, rough-edge specs for another image, roof colour / leaf / contact sheet, sun position and shadow-to-sun |
+| `office/timeline.md`, `reconcile.md`, `consensus.geojson`, `edge_fits.json` | the deliverables |
 | `tests/` | offline tests (`python3 -m pytest -q tests`) |
 
 Fetching imagery for a rerun: `handoffs/alt-sources/scripts/fetch_aerials.py` (other branch) or `scripts/fetch_tiles.py` here; tiles go to the git-ignored `cache/`.

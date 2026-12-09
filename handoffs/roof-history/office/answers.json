@@ -1,0 +1,181 @@
+{
+ "a_east_eave": {
+  "E_up": {
+   "garageEastEaveBeyondWallM": 4.37,
+   "sdM": 0.21,
+   "ft": 14.3,
+   "sdFt": 0.7
+  },
+  "E_lo": {
+   "garageEastEaveBeyondWallM": 4.16,
+   "sdM": 0.21,
+   "ft": 13.6,
+   "sdFt": 0.7
+  },
+  "eastWallHalvesAngleDiffDeg": -10.55,
+  "eastWallHalvesOffsetM": -0.24
+ },
+ "b_north_eave": {
+  "profilesUsed": 176,
+  "spanM": 13.71,
+  "rmsPx": 0.19,
+  "maxAbsPx": 0.71,
+  "quarterMeanResidualPx": [
+   0.0,
+   -0.05,
+   0.09,
+   -0.05
+  ],
+  "angleNEaveDeg": -13.22,
+  "angleRidgeDeg": -13.17,
+  "angleSMainDeg": -13.19
+ },
+ "c_garage": {
+  "garageWestEaveEastOfMainWestRake_m": {
+   "m": 11.12,
+   "sd": 0.19,
+   "ft": 36.5,
+   "sdFt": 0.6
+  },
+  "garageSouthEdgeSouthOfMainSouthEave_m": {
+   "m": 6.47,
+   "sd": 0.17,
+   "ft": 21.2,
+   "sdFt": 0.6
+  },
+  "garageWidth_m": {
+   "m": 9.37,
+   "sd": 0.16,
+   "ft": 30.7,
+   "sdFt": 0.5
+  },
+  "dsmEdgeMinusConsensusM": {
+   "N_eave": [
+    0.09,
+    0.05,
+    0.13,
+    11
+   ],
+   "S_main": [
+    0.57,
+    0.49,
+    0.64,
+    1
+   ],
+   "G_west": [
+    1.01,
+    0.88,
+    1.14,
+    0
+   ],
+   "G_east": [
+    -1.8,
+    -1.84,
+    -1.76,
+    10
+   ],
+   "G_south": [
+    0.83,
+    0.7,
+    0.96,
+    1
+   ],
+   "W_up": [
+    -0.44,
+    -0.59,
+    -0.3,
+    3
+   ],
+   "W_lo": [
+    1.19,
+    0.75,
+    1.62,
+    5
+   ],
+   "E_up": [
+    1.05,
+    0.97,
+    1.12,
+    3
+   ],
+   "E_lo": [
+    0.06,
+    -0.1,
+    0.22,
+    1
+   ]
+  }
+ },
+ "d_ridges_valleys": {
+  "mainRidgeFromGableApexes": {
+   "west": [
+    -8.68,
+    2.88
+   ],
+   "east": [
+    7.52,
+    -0.93
+   ],
+   "lengthM": 16.64,
+   "lengthFt": 54.6
+  },
+  "mainRidgeLineFit": {
+   "mid": [
+    1.46,
+    0.73
+   ],
+   "angleDeg": -13.17,
+   "sdM": 0.021,
+   "apexOffFitLineM": [
+    0.22,
+    0.24
+   ]
+  },
+  "dsmRidgeToConsensusRidgeM": 0.33,
+  "lidarFrameShiftRelativeToConsensusM": [
+   -0.67,
+   -0.16
+  ],
+  "lidarFrameShiftNote": "least squares over 3 DSM edges (outward offset minus 0.40 m cell dilation, +-0.2) and the main ridge; +-0.4 m",
+  "garageRidgeDsm": {
+   "point": [
+    7.1,
+    -1.67
+   ],
+   "angleDeg": 74.1,
+   "zM": 975.87
+  },
+  "valleyMainSouthSlopeToGarageWestDsm": {
+   "point": [
+    2.42,
+    -3.6
+   ],
+   "angleDeg": -155.0,
+   "zM": 974.77
+  },
+  "garageRidgeEnds": {
+   "southGable": [
+    4.09,
+    -12.24
+   ],
+   "northJunctionWithMainRidge": [
+    7.39,
+    -0.65
+   ],
+   "lengthM": 12.04,
+   "lengthFt": 39.5
+  },
+  "valleyEnds": {
+   "bottomAtGarageWestEave": [
+    1.33,
+    -4.11
+   ],
+   "topAtMainRidgeLine": [
+    8.29,
+    -0.86
+   ],
+   "lengthM": 7.68,
+   "lengthFt": 25.2
+  }
+ }
+}

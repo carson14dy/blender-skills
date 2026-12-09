@@ -1,0 +1,1182 @@
+{
+ "about": "Edge lines of the Rooftec office roof. local = metres, x true east, y true north from the state address point; grid = EPSG:6514 (NAD83(2011) / Montana, m). Draft/Inferred, no Measured.",
+ "gauge": {
+  "aRef": [
+   0.07186232619757124,
+   0.02758777837293781
+  ],
+  "sigmaA": 0.08660254037844387,
+  "epochs": 3,
+  "priorSigmaA": 0.15
+ },
+ "edges": {
+  "E_lo": {
+   "consensus": {
+    "pointLocal": [
+     7.126,
+     -2.166
+    ],
+    "directionLocal": [
+     -0.30604,
+     -0.95202
+    ],
+    "heightAboveGroundM": 5.38,
+    "sigmaOffsetM": 0.023,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": 0.066,
+     "city-2026": 0.07
+    }
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      6.394,
+      -2.134
+     ],
+     "directionLocal": [
+      -0.28786,
+      -0.95767
+     ],
+     "sigmaFitM": 0.01,
+     "rmsPx": 0.28,
+     "coverage": 0.94,
+     "reliable": true
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      7.49,
+      -2.102
+     ],
+     "directionLocal": [
+      -0.32642,
+      -0.94522
+     ],
+     "sigmaFitM": 0.013,
+     "rmsPx": 0.34,
+     "coverage": 0.83,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      7.478,
+      -1.831
+     ],
+     "directionLocal": [
+      -0.3043,
+      -0.95257
+     ],
+     "sigmaFitM": 0.011,
+     "rmsPx": 0.32,
+     "coverage": 0.97,
+     "reliable": true
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      6.377,
+      -2.276
+     ],
+     "directionLocal": [
+      -0.06684,
+      -0.99776
+     ],
+     "sigmaFitM": 0.069,
+     "rmsPx": 0.29,
+     "coverage": 1.0,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      2.976,
+      -4.752
+     ],
+     "directionLocal": [
+      -0.24088,
+      -0.97055
+     ],
+     "sigmaFitM": 0.036,
+     "rmsPx": 0.15,
+     "coverage": 1.0,
+     "reliable": true
+    }
+   }
+  },
+  "E_up": {
+   "consensus": {
+    "pointLocal": [
+     7.901,
+     2.028
+    ],
+    "directionLocal": [
+     -0.12657,
+     -0.99196
+    ],
+    "heightAboveGroundM": 5.32,
+    "sigmaOffsetM": 0.027,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.028,
+     "city-2026": -0.019
+    }
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      7.259,
+      2.037
+     ],
+     "directionLocal": [
+      -0.46488,
+      -0.88537
+     ],
+     "sigmaFitM": 0.113,
+     "rmsPx": 3.3,
+     "coverage": 0.87,
+     "reliable": false
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      8.267,
+      2.09
+     ],
+     "directionLocal": [
+      -0.11138,
+      -0.99378
+     ],
+     "sigmaFitM": 0.006,
+     "rmsPx": 0.18,
+     "coverage": 1.0,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      8.267,
+      2.351
+     ],
+     "directionLocal": [
+      -0.1408,
+      -0.99004
+     ],
+     "sigmaFitM": 0.098,
+     "rmsPx": 2.93,
+     "coverage": 0.96,
+     "reliable": false
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      7.142,
+      1.902
+     ],
+     "directionLocal": [
+      -0.01183,
+      -0.99993
+     ],
+     "sigmaFitM": 0.159,
+     "rmsPx": 0.72,
+     "coverage": 0.93,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      3.649,
+      -0.548
+     ],
+     "directionLocal": [
+      0.2622,
+      -0.96501
+     ],
+     "sigmaFitM": 0.251,
+     "rmsPx": 1.17,
+     "coverage": 1.0,
+     "reliable": true
+    }
+   }
+  },
+  "G_east": {
+   "consensus": {
+    "pointLocal": [
+     9.742,
+     -9.239
+    ],
+    "directionLocal": [
+     -0.22901,
+     -0.97342
+    ],
+    "heightAboveGroundM": 3.74,
+    "sigmaOffsetM": 0.04,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.05,
+     "city-2026": 0.085
+    },
+    "endsLocal": [
+     [
+      10.644,
+      -5.401
+     ],
+     [
+      8.773,
+      -13.355
+     ]
+    ],
+    "endsGrid6514": [
+     [
+      254414.3,
+      296628.355
+     ],
+     [
+      254411.972,
+      296620.523
+     ]
+    ],
+    "lengthM": 8.171
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      9.354,
+      -9.052
+     ],
+     "directionLocal": [
+      -0.27261,
+      -0.96213
+     ],
+     "sigmaFitM": 0.075,
+     "rmsPx": 2.44,
+     "coverage": 0.9,
+     "reliable": false
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      9.984,
+      -9.204
+     ],
+     "directionLocal": [
+      -0.23609,
+      -0.97173
+     ],
+     "sigmaFitM": 0.006,
+     "rmsPx": 0.19,
+     "coverage": 0.88,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      10.11,
+      -8.966
+     ],
+     "directionLocal": [
+      -0.29675,
+      -0.95496
+     ],
+     "sigmaFitM": 0.098,
+     "rmsPx": 3.19,
+     "coverage": 0.87,
+     "reliable": false
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      9.212,
+      -9.476
+     ],
+     "directionLocal": [
+      0.34026,
+      -0.94033
+     ],
+     "sigmaFitM": 0.409,
+     "rmsPx": 1.79,
+     "coverage": 0.46,
+     "reliable": false
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      6.294,
+      -12.061
+     ],
+     "directionLocal": [
+      -0.20621,
+      -0.97851
+     ],
+     "sigmaFitM": 0.061,
+     "rmsPx": 0.33,
+     "coverage": 0.81,
+     "reliable": true
+    }
+   }
+  },
+  "G_north": {
+   "consensus": {
+    "pointLocal": [
+     9.013,
+     -4.858
+    ],
+    "directionLocal": [
+     0.94865,
+     -0.31632
+    ],
+    "heightAboveGroundM": 4.71,
+    "sigmaOffsetM": 0.102,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.247,
+     "city-2026": 0.096
+    },
+    "endsLocal": [
+     [
+      6.527,
+      -4.029
+     ],
+     [
+      10.644,
+      -5.401
+     ]
+    ],
+    "endsGrid6514": [
+     [
+      254410.27,
+      296629.964
+     ],
+     [
+      254414.3,
+      296628.355
+     ]
+    ],
+    "lengthM": 4.34
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      8.49,
+      -4.544
+     ],
+     "directionLocal": [
+      0.98315,
+      -0.18278
+     ],
+     "sigmaFitM": 0.106,
+     "rmsPx": 3.08,
+     "coverage": 1.0,
+     "reliable": false
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      8.913,
+      -4.602
+     ],
+     "directionLocal": [
+      0.94538,
+      -0.32598
+     ],
+     "sigmaFitM": 0.007,
+     "rmsPx": 0.21,
+     "coverage": 0.9,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      9.126,
+      -3.885
+     ],
+     "directionLocal": [
+      0.81516,
+      -0.57924
+     ],
+     "sigmaFitM": 0.1,
+     "rmsPx": 2.88,
+     "coverage": 0.93,
+     "reliable": false
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      7.86,
+      -4.897
+     ],
+     "directionLocal": [
+      0.86291,
+      -0.50535
+     ],
+     "sigmaFitM": 0.04,
+     "rmsPx": 0.16,
+     "coverage": 0.77,
+     "reliable": true
+    }
+   }
+  },
+  "G_south": {
+   "consensus": {
+    "pointLocal": [
+     4.549,
+     -12.345
+    ],
+    "directionLocal": [
+     0.97255,
+     -0.2327
+    ],
+    "heightAboveGroundM": 4.2,
+    "sigmaOffsetM": 0.045,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": 0.046,
+     "city-2026": 0.009
+    },
+    "endsLocal": [
+     [
+      8.773,
+      -13.355
+     ],
+     [
+      -0.361,
+      -11.17
+     ]
+    ],
+    "endsGrid6514": [
+     [
+      254411.972,
+      296620.523
+     ],
+     [
+      254402.98,
+      296623.233
+     ]
+    ],
+    "lengthM": 9.392
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      4.046,
+      -12.228
+     ],
+     "directionLocal": [
+      0.96743,
+      -0.25312
+     ],
+     "sigmaFitM": 0.065,
+     "rmsPx": 2.2,
+     "coverage": 0.98,
+     "reliable": false
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      4.501,
+      -12.136
+     ],
+     "directionLocal": [
+      0.97617,
+      -0.21699
+     ],
+     "sigmaFitM": 0.055,
+     "rmsPx": 1.81,
+     "coverage": 0.79,
+     "reliable": false
+    },
+    "city-2026": {
+     "pointLocal": [
+      4.546,
+      -11.903
+     ],
+     "directionLocal": [
+      0.97437,
+      -0.22496
+     ],
+     "sigmaFitM": 0.091,
+     "rmsPx": 3.1,
+     "coverage": 0.98,
+     "reliable": false
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      3.48,
+      -12.324
+     ],
+     "directionLocal": [
+      0.96678,
+      -0.25561
+     ],
+     "sigmaFitM": 0.074,
+     "rmsPx": 0.44,
+     "coverage": 0.97,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      0.095,
+      -14.378
+     ],
+     "directionLocal": [
+      0.95001,
+      -0.31222
+     ],
+     "sigmaFitM": 0.166,
+     "rmsPx": 1.01,
+     "coverage": 1.0,
+     "reliable": true
+    }
+   }
+  },
+  "G_west": {
+   "consensus": {
+    "pointLocal": [
+     0.426,
+     -7.879
+    ],
+    "directionLocal": [
+     -0.23256,
+     -0.97258
+    ],
+    "heightAboveGroundM": 3.68,
+    "sigmaOffsetM": 0.036,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.043,
+     "city-2026": -0.123
+    },
+    "endsLocal": [
+     [
+      -0.361,
+      -11.17
+     ],
+     [
+      1.138,
+      -4.901
+     ]
+    ],
+    "endsGrid6514": [
+     [
+      254402.98,
+      296623.233
+     ],
+     [
+      254404.839,
+      296629.405
+     ]
+    ],
+    "lengthM": 6.446
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      0.064,
+      -7.687
+     ],
+     "directionLocal": [
+      -0.2244,
+      -0.9745
+     ],
+     "sigmaFitM": 0.003,
+     "rmsPx": 0.11,
+     "coverage": 1.0,
+     "reliable": true
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      0.69,
+      -7.837
+     ],
+     "directionLocal": [
+      -0.22692,
+      -0.97391
+     ],
+     "sigmaFitM": 0.008,
+     "rmsPx": 0.25,
+     "coverage": 0.91,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      0.609,
+      -7.553
+     ],
+     "directionLocal": [
+      -0.23233,
+      -0.97264
+     ],
+     "sigmaFitM": 0.011,
+     "rmsPx": 0.33,
+     "coverage": 0.8,
+     "reliable": true
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      0.321,
+      -8.189
+     ],
+     "directionLocal": [
+      -0.22721,
+      -0.97385
+     ],
+     "sigmaFitM": 0.019,
+     "rmsPx": 0.1,
+     "coverage": 1.0,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      -2.95,
+      -10.688
+     ],
+     "directionLocal": [
+      -0.2045,
+      -0.97887
+     ],
+     "sigmaFitM": 0.062,
+     "rmsPx": 0.32,
+     "coverage": 0.9,
+     "reliable": true
+    }
+   }
+  },
+  "N_eave": {
+   "consensus": {
+    "pointLocal": [
+     0.353,
+     6.347
+    ],
+    "directionLocal": [
+     0.97349,
+     -0.22873
+    ],
+    "heightAboveGroundM": 4.64,
+    "sigmaOffsetM": 0.02,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": 0.066,
+     "city-2026": 0.045
+    },
+    "endsLocal": [
+     [
+      -7.198,
+      8.121
+     ],
+     [
+      8.216,
+      4.5
+     ]
+    ],
+    "endsGrid6514": [
+     [
+      254397.27,
+      296642.888
+     ],
+     [
+      254412.449,
+      296638.38
+     ]
+    ],
+    "lengthM": 15.834
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      -0.224,
+      6.385
+     ],
+     "directionLocal": [
+      0.97333,
+      -0.22942
+     ],
+     "sigmaFitM": 0.01,
+     "rmsPx": 0.37,
+     "coverage": 0.84,
+     "reliable": true
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      0.802,
+      6.454
+     ],
+     "directionLocal": [
+      0.97342,
+      -0.22901
+     ],
+     "sigmaFitM": 0.005,
+     "rmsPx": 0.19,
+     "coverage": 0.98,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      0.856,
+      6.722
+     ],
+     "directionLocal": [
+      0.97372,
+      -0.22774
+     ],
+     "sigmaFitM": 0.005,
+     "rmsPx": 0.18,
+     "coverage": 0.89,
+     "reliable": true
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      -0.225,
+      6.229
+     ],
+     "directionLocal": [
+      0.97259,
+      -0.23254
+     ],
+     "sigmaFitM": 0.023,
+     "rmsPx": 0.15,
+     "coverage": 0.8,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      -3.695,
+      3.79
+     ],
+     "directionLocal": [
+      0.97854,
+      -0.20606
+     ],
+     "sigmaFitM": 0.088,
+     "rmsPx": 0.62,
+     "coverage": 0.89,
+     "reliable": true
+    }
+   }
+  },
+  "Ridge": {
+   "consensus": {
+    "pointLocal": [
+     1.462,
+     0.733
+    ],
+    "directionLocal": [
+     0.97371,
+     -0.22779
+    ],
+    "heightAboveGroundM": 5.77,
+    "sigmaOffsetM": 0.021,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.026,
+     "city-2026": -0.015
+    }
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      0.734,
+      0.726
+     ],
+     "directionLocal": [
+      0.97356,
+      -0.22843
+     ],
+     "sigmaFitM": 0.006,
+     "rmsPx": 0.21,
+     "coverage": 0.77,
+     "reliable": true
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      1.784,
+      0.912
+     ],
+     "directionLocal": [
+      0.9736,
+      -0.22825
+     ],
+     "sigmaFitM": 0.014,
+     "rmsPx": 0.47,
+     "coverage": 0.86,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      1.859,
+      1.276
+     ],
+     "directionLocal": [
+      0.9738,
+      -0.22739
+     ],
+     "sigmaFitM": 0.012,
+     "rmsPx": 0.42,
+     "coverage": 0.94,
+     "reliable": true
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      0.744,
+      0.642
+     ],
+     "directionLocal": [
+      0.97273,
+      -0.23195
+     ],
+     "sigmaFitM": 0.038,
+     "rmsPx": 0.24,
+     "coverage": 0.85,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      -2.812,
+      -2.156
+     ],
+     "directionLocal": [
+      0.98101,
+      -0.19398
+     ],
+     "sigmaFitM": 0.095,
+     "rmsPx": 0.63,
+     "coverage": 1.0,
+     "reliable": true
+    }
+   }
+  },
+  "S_main": {
+   "consensus": {
+    "pointLocal": [
+     -4.596,
+     -3.557
+    ],
+    "directionLocal": [
+     0.97363,
+     -0.22813
+    ],
+    "heightAboveGroundM": 3.57,
+    "sigmaOffsetM": 0.017,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.035,
+     "city-2026": -0.021
+    },
+    "endsLocal": [
+     [
+      1.138,
+      -4.901
+     ],
+     [
+      -9.779,
+      -2.343
+     ]
+    ],
+    "endsGrid6514": [
+     [
+      254404.839,
+      296629.405
+     ],
+     [
+      254394.088,
+      296632.591
+     ]
+    ],
+    "lengthM": 11.213
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      -4.988,
+      -3.308
+     ],
+     "directionLocal": [
+      0.97339,
+      -0.22915
+     ],
+     "sigmaFitM": 0.005,
+     "rmsPx": 0.18,
+     "coverage": 0.94,
+     "reliable": true
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      -4.034,
+      -3.532
+     ],
+     "directionLocal": [
+      0.97383,
+      -0.22727
+     ],
+     "sigmaFitM": 0.006,
+     "rmsPx": 0.19,
+     "coverage": 0.69,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      -3.986,
+      -3.289
+     ],
+     "directionLocal": [
+      0.97367,
+      -0.22797
+     ],
+     "sigmaFitM": 0.009,
+     "rmsPx": 0.3,
+     "coverage": 0.95,
+     "reliable": true
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      -5.012,
+      -3.571
+     ],
+     "directionLocal": [
+      0.97328,
+      -0.22963
+     ],
+     "sigmaFitM": 0.023,
+     "rmsPx": 0.14,
+     "coverage": 0.97,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      -8.408,
+      -5.696
+     ],
+     "directionLocal": [
+      0.96708,
+      -0.25448
+     ],
+     "sigmaFitM": 0.05,
+     "rmsPx": 0.31,
+     "coverage": 0.94,
+     "reliable": true
+    }
+   }
+  },
+  "W_lo": {
+   "consensus": {
+    "pointLocal": [
+     -9.195,
+     0.433
+    ],
+    "directionLocal": [
+     -0.20597,
+     -0.97856
+    ],
+    "heightAboveGroundM": 4.77,
+    "sigmaOffsetM": 0.022,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.055,
+     "city-2026": 0.007
+    }
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      -9.745,
+      0.508
+     ],
+     "directionLocal": [
+      -0.16946,
+      -0.98554
+     ],
+     "sigmaFitM": 0.02,
+     "rmsPx": 0.58,
+     "coverage": 0.83,
+     "reliable": true
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      -8.87,
+      0.583
+     ],
+     "directionLocal": [
+      -0.24386,
+      -0.96981
+     ],
+     "sigmaFitM": 0.012,
+     "rmsPx": 0.35,
+     "coverage": 0.87,
+     "reliable": true
+    },
+    "city-2026": {
+     "pointLocal": [
+      -8.818,
+      0.838
+     ],
+     "directionLocal": [
+      -0.22829,
+      -0.97359
+     ],
+     "sigmaFitM": 0.005,
+     "rmsPx": 0.16,
+     "coverage": 1.0,
+     "reliable": true
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      -9.885,
+      0.376
+     ],
+     "directionLocal": [
+      -0.01524,
+      -0.99988
+     ],
+     "sigmaFitM": 0.043,
+     "rmsPx": 0.2,
+     "coverage": 0.94,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      -12.677,
+      -2.25
+     ],
+     "directionLocal": [
+      -0.02654,
+      -0.99965
+     ],
+     "sigmaFitM": 0.084,
+     "rmsPx": 0.38,
+     "coverage": 0.81,
+     "reliable": true
+    }
+   }
+  },
+  "W_up": {
+   "consensus": {
+    "pointLocal": [
+     -7.904,
+     5.624
+    ],
+    "directionLocal": [
+     -0.27196,
+     -0.96231
+    ],
+    "heightAboveGroundM": 5.06,
+    "sigmaOffsetM": 0.033,
+    "epochs": [
+     "city-2020",
+     "city-2023-04-15",
+     "city-2026"
+    ],
+    "offsetByEpochM": {
+     "city-2020": 0.0,
+     "city-2023-04-15": -0.091,
+     "city-2026": 0.007
+    }
+   },
+   "perEpoch": {
+    "city-2020": {
+     "pointLocal": [
+      -8.515,
+      5.668
+     ],
+     "directionLocal": [
+      -0.29909,
+      -0.95423
+     ],
+     "sigmaFitM": 0.015,
+     "rmsPx": 0.43,
+     "coverage": 0.94,
+     "reliable": true
+    },
+    "city-2023-04-15": {
+     "pointLocal": [
+      -7.62,
+      5.754
+     ],
+     "directionLocal": [
+      -0.21524,
+      -0.97656
+     ],
+     "sigmaFitM": 0.066,
+     "rmsPx": 1.95,
+     "coverage": 0.88,
+     "reliable": false
+    },
+    "city-2026": {
+     "pointLocal": [
+      -7.539,
+      6.001
+     ],
+     "directionLocal": [
+      -0.25893,
+      -0.9659
+     ],
+     "sigmaFitM": 0.012,
+     "rmsPx": 0.36,
+     "coverage": 0.96,
+     "reliable": true
+    },
+    "wayback-2011-07-10": {
+     "pointLocal": [
+      -8.781,
+      5.576
+     ],
+     "directionLocal": [
+      -0.12281,
+      -0.99243
+     ],
+     "sigmaFitM": 0.293,
+     "rmsPx": 1.19,
+     "coverage": 0.67,
+     "reliable": true
+    },
+    "wayback-2018-08-13": {
+     "pointLocal": [
+      -12.42,
+      3.162
+     ],
+     "directionLocal": [
+      -0.51218,
+      -0.85888
+     ],
+     "sigmaFitM": 0.344,
+     "rmsPx": 1.6,
+     "coverage": 0.93,
+     "reliable": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "consensusAreaFt2": 2604.0,
+ "external": {
+  "OSM way via Overture": {
+   "areaFt2": 2801.0,
+   "iou": 0.848,
+   "bestShiftM": [
+    0.6,
+    -0.2
+   ],
+   "iouAfterShift": 0.901,
+   "centroidOffsetM": [
+    -0.94,
+    0.24
+   ]
+  },
+  "Microsoft ML footprint": {
+   "areaFt2": 2559.0,
+   "iou": 0.693,
+   "bestShiftM": [
+    2.2,
+    -0.2
+   ],
+   "iouAfterShift": 0.96,
+   "centroidOffsetM": [
+    -2.22,
+    0.15
+   ]
+  },
+  "FEMA USA Structures (ORNL)": {
+   "areaFt2": 2595.0,
+   "iou": 0.581,
+   "bestShiftM": [
+    2.6,
+    -1.3
+   ],
+   "iouAfterShift": 0.804,
+   "centroidOffsetM": [
+    -4.89,
+    1.57
+   ]
+  }
+ },
+ "dsm": {
+  "whole": {
+   "shiftM": [
+    -0.87,
+    -0.6
+   ],
+   "mismatchCells": 114.97,
+   "mismatchAtZero": 122.28,
+   "cells": 533
+  },
+  "garage": {
+   "shiftM": [
+    -1.74,
+    -1.2
+   ],
+   "mismatchCells": 62.37,
+   "mismatchAtZero": 75.49,
+   "cells": 205
+  },
+  "main block": {
+   "shiftM": [
+    0.87,
+    -0.6
+   ],
+   "mismatchCells": 79.69,
+   "mismatchAtZero": 92.11,
+   "cells": 380
+  }
+ }
+}

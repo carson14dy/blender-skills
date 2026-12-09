@@ -23,7 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INP = os.path.join(HERE, "..", "office", "inputs")
 # which fitted plane (by downslope azimuth) owns each outline edge; rakes list both planes they touch
 OWNER = {"N_eave": ["N"], "E_main": ["N", "S"], "G_north": ["GE"], "G_east": ["GE"], "G_south": ["GW", "GE"],
-         "G_west": ["GW"], "S_main": ["S"], "W_main": ["N", "S"]}
+         "G_west": ["GW"], "S_main": ["S"], "W_main": ["N", "S"], "E_up": ["N"], "E_lo": ["S", "GE"], "W_up": ["N"], "W_lo": ["S"],
+         "Ridge": ["N", "S"]}
 
 
 def classify(planes):
@@ -72,7 +73,9 @@ def run(fit_json):
         z = np.min(zs, axis=0)      # a gable roof is the lower envelope of its two planes (ridge = convex)
         g = gc[0] * lx + gc[1] * ly + gc[2]
         hh = z - g
-        res["edges"][nm] = {"meanM": float(np.mean(hh)), "minM": float(np.min(hh)), "maxM": float(np.max(hh)), "planes": own}
+        along = np.hypot(lx - lx[0], ly - ly[0])
+        slope = float(np.polyfit(along, hh, 1)[0])      # dh/ds along the fitted line direction (the order of the end points)
+        res["edges"][nm] = {"meanM": float(np.mean(hh)), "midM": float(hh[len(hh) // 2]), "minM": float(np.min(hh)), "maxM": float(np.max(hh)), "slopePerM": slope, "planes": own}
     return res
 
 
@@ -85,7 +88,7 @@ def main(argv=None):
     for k, v in r["planes"].items():
         print("plane %-2s pitch %.1f az %.0f cells %d rms %.3f" % (k, v["pitchDeg"], v["azDeg"], v["cells"], v["rms"]))
     for k, v in r["edges"].items():
-        print("%-8s h %.2f (%.2f..%.2f)" % (k, v["meanM"], v["minM"], v["maxM"]))
+        print("%-8s h mean %.2f mid %.2f (%.2f..%.2f) slope %+.2f/m" % (k, v["meanM"], v["midM"], v["minM"], v["maxM"], v["slopePerM"]))
     if a.out:
         json.dump(r, open(a.out, "w"), indent=1)
     return 0
