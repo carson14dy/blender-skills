@@ -252,6 +252,8 @@ class AerialTrace(unittest.TestCase):
 
     def test_committed_trace_is_the_l_and_its_numbers_are_sane(self):
         tr = load(os.path.join(SKILL, "references", "study", "office-trace.json"))
+        self.assertNotEqual(tr["planAreaFt2"], load(os.path.join(SKILL, "references", "study", "office-trace-v2-REJECTED-straight-east.json"))["planAreaFt2"])
+        self.assertNotIn("E", tr["edges"])                           # the rejected straight-east edge is not the default
         self.assertEqual(len(tr["outline"]), 8)                      # the set-back outline: an L with a jog in the east wall
         self.assertEqual(tr["coords"], "aerial-px")
         self.assertTrue(2400 < tr["planAreaFt2"] < 2700)
@@ -294,6 +296,10 @@ class OfficeStudy(unittest.TestCase):
             self.assertIn(self.res["sioux"][k]["label"], study.LABELS)
         self.assertEqual(self.res["sioux"]["truth"]["valueLabel"], "Measured")
         self.assertIsNone(self.res["officeTruth"]["valueLabel"])        # no truth yet: unlabelled, not a number
+
+    def test_markdown_labels_the_rejected_trace(self):
+        self.assertIn("REJECTED: trace v2", self.md)
+        self.assertIn("set-back trace v3 (current default)", self.md)
 
     def test_independent_2023_trace_is_compared_and_agrees_with_trace_v1(self):
         o = self.res["office"]

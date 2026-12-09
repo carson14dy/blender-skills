@@ -1044,7 +1044,11 @@ def study_markdown(res):
     d = o["desk"]
     L += ["## Rooftec office, 2238 42nd St, Missoula (awaiting field confirm)", "",
           "| Desk run | Label | Area sq ft | Squares | Printed range | Pitch /12 | Ridge | Valley | Eave | Rake |", "|---|---|---|---|---|---|---|---|---|---|"]
-    for k, name in (("footprint-raw", "state footprint, outline as drawn"), ("footprint", "state footprint, outline squared (shipped)"), ("trace", "outline traced on the 2026 aerial")):
+    for k, name in (("footprint-raw", "state footprint, outline as drawn"), ("footprint", "state footprint, outline squared (shipped)"),
+                    ("trace", "set-back trace v3 (current default)"), ("trace-alt-2023", "2023 leaf-off trace (alt-sources lane)"),
+                    ("trace-v1", "trace v1 (garage east eave from a weak 2026 fit)"), ("trace-v2-rejected", "REJECTED: trace v2, straight east wall")):
+        if k not in d:
+            continue
         r = d[k]
         L.append("| %s | Inferred | %s | %s | %s to %s (+-%s%%) | %s | %s | %s | %s | %s |" % (name, r["slopedAreaFt2"], r["squares"], r["range"][0], r["range"][1],
                                                                                          r["plusMinusPct"], r["predominantPitchIn12"], r["edges"]["ridge"], r["edges"]["valley"], r["edges"]["eave"], r["edges"]["rake"]))
