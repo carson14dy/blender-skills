@@ -186,3 +186,27 @@ total is within one sigma of the advisor's 25.1 ft and the desk's 27.3 ft). With
   p95 28.0 ft, 2% within 6 in; wings median 3.1 ft, p95 18.2 ft, 30% within 6 in (all of those are the hip, where the answer is 0 and
   the model has none; ridge 3 of 16, eave 5 of 16, valley and rake 0 of 16). Lidar path, one run: errors 1.3, 0, 1.9, 2.8 and 3.1 ft
   (ridge, hip, valley, eave, rake). There is no 6-inch result here, and no answer key to claim one.
+
+### Office on the roof-history consensus ring (supersedes the state-footprint office rows above)
+
+The advisor's checkpoint 2 found that the first office model was fitted on the state footprint: the north facet took in the deck (29.4
+squares), the garage east edge sat on the wrong line and the model file held 5.7 ft of small flashing edges. Rerun on the consensus ring
+(2,608 sq ft, perimeter 245.7 ft; the desk's regularised ring, 238 cells inside it), with cells more than 0.5 m off every desk plane (tree
+crowns at the east edge, the deck; 28 cells) left out of the fit. Files: `results/missoula-office-ring/` (spec.json, model.json, edges.json),
+`scripts/wings_office_ring.py`, tests `OfficeRing` (3: no canopy wing, deck not roof and garage east edge on the ring, two valleys no wall).
+
+| Line (ft) | Wings, ring +- 1 sigma | Measure lane 5234770 | Advisor |
+|---|---|---|---|
+| sloped area | 27.4 squares | 27.31 | 27.48 |
+| ridge | 90.1 +- 3.0 | 88.7 | 89.1 |
+| valley | 22.9 +- 4.1 (20.2 +- 3.3 west, 2.7 +- 1.0 east) | 22.8 (18.9 + 3.9) | 24.9 (20.8 + 4.1) |
+| hip | 0 | 0 | 0 |
+| eave | 147.9 +- 5.2 | 145.9 | 142.4 |
+| rake | 107.0 +- 4.9 | 110.8 | 108.9 |
+| wall flashing | 0 (model file: pieces under 1 m, 0.5 m step at most) | 0 | 0 |
+
+Two wings, roof_z rms 0.061 m (tolerance 0.20 m), six owner-fact checks match, G5 flags only the valley (sigma 4.1 ft, 2 pieces). The west valley
+is now 1.3 ft longer than the measure lane's and 0.6 ft shorter than the advisor's, so the earlier 7 ft gap was the outline, as found. Open:
+the garage pitch is tied to the main pitch (3.62/12) by the same-pitch rule; the advisor's clean cells give 4.06, so the garage pitch is Draft here
+too; the east valley is absent from 43% of the Monte-Carlo models. The plan area of the wings (2,626 sq ft) is 0.7% over the ring's because the
+roof outline is the ring buffered by the mitre tolerance.

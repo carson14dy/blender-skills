@@ -1,3 +1,5 @@
+> Superseded for the office numbers by the ring rerun in `../missoula-office-ring/` and README: this note used the state footprint.
+
 # Cross-check of the measure lane's office roof.json (bundle rj-904432, claude/missoula-measure 5234770)
 
 Their roof.json (`references/office-example/roof.json`, outline from the fused aerial trace) against the wing fit on the state footprint

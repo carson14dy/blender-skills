@@ -129,5 +129,6 @@ specs: `handoffs/roof-lines/README.md` and `handoffs/roof-lines/results/`.
 - Blender-Suite virtual homes, seeds 1 to 12, lidar and DSM: 60 of 60 lines within the limit on each path.
 - 12 benchmark houses plus the test house: wings used on 7 where G3 passes; 4 fail G3 (175156 by 0.001 m) and 2 have no lidar cached.
   Where wings differ from the city solid there is no independent truth; the difference is flagged, not asserted.
-- Missoula office 83288: ridge 92.5 +- 3.8, valley 29.2 +- 4.6, eave 137.5 +- 8.7, rake 131.8 +- 7.8, hip 0, against the desk's 90, 27,
-  125.6, 130.3. Two of six owner-fact checks differ (one valley at the garage, 4.3 ft of wall flashing) and are shown in `wings.checks`.
+- Missoula office 83288 on the roof-history consensus ring (the state footprint took in the deck; do not use it): ridge 90.1 +- 3.0, valley 22.9 +- 4.1
+  (20.2 west, 2.7 east), eave 147.9 +- 5.2, rake 107.0 +- 4.9, hip 0, wall flashing 0, 27.4 squares; measure lane 88.7 / 22.8 / 145.9 / 110.8, advisor
+  89.1 / 24.9 / 142.4 / 108.9. Six owner-fact checks match; tree-crown and deck cells are left out of the fit.

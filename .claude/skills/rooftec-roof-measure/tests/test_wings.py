@@ -281,5 +281,51 @@ class RoofAxesExport(unittest.TestCase):
         self.assertTrue(b["hip"] and not a["hip"])
 
 
+@unittest.skipUnless(HAVE, "needs shapely")
+class OfficeRing(unittest.TestCase):
+    """The Missoula office on the roof-history consensus outline: the deck is not roof, the garage east edge is where the ring puts it,
+    tree-crown cells are not a wing, two valleys and no wall flashing."""
+    _res = None
+
+    @classmethod
+    def fit(cls):
+        if cls._res is None:
+            d = json.load(open(os.path.join(HERE, "fixtures", "wings_office_ring.json")))
+            cls.ring = Polygon(d["ring"])
+            planes = [{"idx": np.array(p["idx"]), "abc": np.array(p["abc"])} for p in d["planes"]]
+            facts = {"garageAttached": True, "garageGableFacesStreet": True, "garageRoofLowerThanHouse": True,
+                     "garageTiesInWithValleys": True, "mainRidgeParallelToStreet": True}
+            cls.cells = np.array(d["cells"], float)
+            cls._res = W.fit_desk(cls.ring, cls.cells, {"planes": planes}, facts=facts, outline_sigma=0.25)
+        return cls._res
+
+    def test_two_wings_and_no_canopy_wing(self):
+        r = self.fit()
+        self.assertTrue(r.usable, r.reason)
+        self.assertEqual(len(r.wings), 2)                                   # no third wing on the tree crowns at the east edge
+        self.assertTrue(all(w["eave_height"] < 4.5 for w in r.wings))
+        kept, dropped = W.non_roof_cells(self.cells, [{"abc": np.array([0.0, 0.0, 4.0])}])
+        self.assertEqual(len(kept) + int(dropped.sum()), len(self.cells))
+
+    def test_deck_is_not_roof_and_garage_east_edge_on_the_ring(self):
+        r = self.fit()
+        roof = r.model.roof_outline()
+        self.assertLess(roof.difference(self.ring.buffer(0.15)).area, 1.5)    # no roof past the ring (north deck, garage east)
+        self.assertGreater(roof.intersection(self.ring).area / self.ring.area, 0.97)
+        garage = [w for w in r.model.wings if w.id == "W2"][0]
+        self.assertLess(abs(garage.roof_outline().bounds[2] - self.ring.bounds[2]), 0.4)   # garage east edge = the ring's
+
+    def test_two_valleys_no_wall_and_facts(self):
+        r = self.fit()
+        valleys = [t for t in r.edge_table("valley") if t["lengthM"] > 0.5]
+        self.assertEqual(len(valleys), 2)
+        self.assertLess(sum(t["lengthFt"] for t in valleys), 30.0)
+        self.assertGreater(sum(t["lengthFt"] for t in valleys), 16.0)
+        self.assertEqual(r.lines["headwall"]["lengthFt"], 0.0)
+        self.assertEqual(r.lines["step_flashing"]["lengthFt"], 0.0)
+        self.assertTrue(all(c["status"] == "matches" for c in r.checks), r.checks)
+        self.assertAlmostEqual(r.area_m2 * 10.7639 / 100.0, 27.4, delta=0.7)  # squares, against the desk's 27.3 and the advisor's 27.5
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2165,14 +2165,47 @@ def apply_to_roof_json(doc, res, spec_dir=None, solid_totals_key="edgeTotalsCity
     return True
 
 
+NON_ROOF_DZ_M = 0.5      # m: a cell this far above or below every desk plane is not roof (tree crown, deck, chimney)
+
+
+def non_roof_cells(cells, desk_planes, tol=None):
+    """Cells that are not on any desk plane (vertical distance over ``tol`` m from all of them): returns (kept cells, dropped mask)."""
+    tol = NON_ROOF_DZ_M if tol is None else tol
+    cells = np.asarray(cells, float)
+    if not desk_planes:
+        return cells, np.zeros(len(cells), bool)
+    dz = np.min([np.abs(cells[:, 2] - (p["abc"][0] * cells[:, 0] + p["abc"][1] * cells[:, 1] + p["abc"][2]))
+                 for p in desk_planes], axis=0)
+    drop = dz > tol
+    return cells[~drop], drop
+
+
+def remap_idx(desk_planes, dropped):
+    """The desk planes' cell indices after the dropped cells are removed."""
+    if not dropped.any():
+        return desk_planes
+    new = np.cumsum(~dropped) - 1
+    out = []
+    for p in desk_planes:
+        q = dict(p)
+        idx = np.asarray(p["idx"], int)
+        q["idx"] = new[idx[~dropped[idx]]]
+        out.append(q)
+    return out
+
+
 def fit_desk(outline, cells, desk_result, facts=None, cell_m=0.9144, outline_sigma=0.35, **kw):
     """Wing model of a Missoula desk estimate: ``cells`` are the raster cell centres inside the outline (Nx3, local m,
     z above ground: ``mt_pipeline``'s ``P``), ``desk_result`` is ``mt_desk.estimate(F, P)`` (its RANSAC planes are the
     proposals), ``outline`` the (regularised) footprint polygon, ``facts`` the owner facts (``--owner-facts``).
     The state footprint is the roof drip edge, good to about 0.35 m (1 ft) before field tapes. Returns a WingsResult."""
     cells = np.asarray(cells, float)
-    planes = planes_from_ransac(cells, desk_result["planes"], spacing=cell_m, outline=outline)
+    cells, dropped = non_roof_cells(cells, desk_result["planes"])
+    planes = planes_from_ransac(cells, remap_idx(desk_result["planes"], dropped), spacing=cell_m, outline=outline)
     kw.setdefault("mode", "dsm")
     res = fit_roof(cells, outline, planes=planes, cell_m=cell_m, facts=facts, outline_sigma=outline_sigma, **kw)
-    res.notes.append("Missoula desk: 3-ft surface cells (cell means), state footprint outline, mt_desk RANSAC planes as proposals")
+    res.notes.append("Missoula desk: 3-ft surface cells (cell means), footprint outline, mt_desk RANSAC planes as proposals")
+    if dropped.any():
+        res.notes.append("%d cell(s) more than %.1f m off every desk plane (a tree top, a deck, a chimney) were left out of the wing fit"
+                         % (int(dropped.sum()), NON_ROOF_DZ_M))
     return res
