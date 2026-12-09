@@ -28,7 +28,8 @@ sys.path.insert(0, HERE)
 import cmp_common as K  # noqa: E402
 
 NAMES = {"m1": "Sioux Falls test house (1601 S Discovery Ave)", "m2": "Rooftec Missoula office (2238 42nd St), desk estimate",
-         "m3": "Rooftec Missoula office, field-example variant (4/12 on every face, tapes +3 %)"}
+         "m3": "Rooftec Missoula office, field-example variant (4/12 on every face, tapes +3 %)",
+         "o1": "Rooftec Missoula office, pipeline model (the render bundle from the measure lane)"}
 
 
 def run(cmd):
@@ -54,7 +55,8 @@ def main(argv=None):
     ap.add_argument("--studio-flat")
     ap.add_argument("--vh")
     ap.add_argument("--cpu-ref")
-    ap.add_argument("--models", default="m1,m2,m3")
+    ap.add_argument("--models", default="m1,m2,m3,o1")
+    ap.add_argument("--office-aerial", default=os.path.join(K.SITE, "houses", "missoula-office", "aerial.jpg"))
     a = ap.parse_args(argv)
     R = a.results
     L = []
@@ -82,7 +84,7 @@ def main(argv=None):
         if not g:
             continue
         mm = g["measure_mesh"]
-        bad = [c["name"] for c in g["checks"] if not c["ok"]]
+        bad = [c["name"] + (" (warn)" if c.get("warn") else "") for c in g["checks"] if not c["ok"]]
         main_check = next((c for c in g["checks"] if c["name"].startswith("total_area")), {})
         rows.append([NAMES.get(m, m), f"{mm['roof_area_m2']:.2f}", f"{main_check.get('expected_m2', 0):.2f}", f"{main_check.get('error_pct', 0):+.3f} %",
                      len(mm["facets"]), tf(g["ok"]), ", ".join(bad) or "-"])
@@ -141,7 +143,8 @@ def main(argv=None):
         if r.returncode:
             w(f"(studio_flat.js failed: {r.stderr[-200:]})\n")
     pr = os.path.join(R, "compare", "parity_check.json")
-    rc, out = run([sys.executable, os.path.join(HERE, "parity_check.py"), R, sf, "--models", a.models, "--out", pr])
+    pm = ",".join(m for m in models if m != "o1")
+    rc, out = run([sys.executable, os.path.join(HERE, "parity_check.py"), R, sf, "--models", pm, "--out", pr])
     Q = jl(pr, {})
     rows = []
     for m in models:
@@ -158,8 +161,9 @@ def main(argv=None):
     w("## 6. outline_check: rendered roof outline vs the real aerial\n")
     rows = []
     bullets = []
-    jobs = [("m2", ["--aerial", os.path.join(K.SITE, "houses", "missoula-office", "aerial.jpg"), "--cam", "top_aerial"], "City of Missoula 2026 aerial, 0.102 m/px"),
-            ("m3", ["--aerial", os.path.join(K.SITE, "houses", "missoula-office", "aerial.jpg"), "--cam", "top_aerial"], "same aerial (the variant is not what the aerial shows)"),
+    jobs = [("o1", ["--aerial", a.office_aerial, "--cam", "top_aerial"], "City of Missoula 2026 aerial, 0.102 m/px (pipeline model)"),
+            ("m2", ["--aerial", a.office_aerial, "--cam", "top_aerial"], "City of Missoula 2026 aerial, 0.102 m/px (studio desk model)"),
+            ("m3", ["--aerial", a.office_aerial, "--cam", "top_aerial"], "same aerial (the variant is not what the aerial shows)"),
             ("m1", ["--naip", "--cam", "top_naip"], "NAIP 2025, 0.30 m/px"), ("m1", ["--naip", "--cam", "top_fine"], "NAIP 2025 resampled at 0.15 m/px")]
     for m, extra, what in jobs:
         if m not in models:
@@ -184,9 +188,34 @@ def main(argv=None):
       "edge lies outside the model). A uniform shift is roof lean / ortho or datum error, not a wrong outline. Pass: median after the shift <= 0.30 m "
       "and IoU >= 0.90; warn up to 1.0 m. Trees and cast shadows on the N and E sides of the office lift the p90 values. NAIP is not a survey (its horizontal "
       "accuracy is metres), so the Sioux Falls numbers say little about the model; the city solid + lidar fit (planIoU 0.987, p95 0.15 m in detail data) is the better evidence.\n")
+    # ---- owner settings, displacement, crops, walls
+    w("## 7. Beauty renders: the owner's settings, true displacement, close-ups, walls\n")
+    rows = []
+    for m in models:
+        sc_ = jl(os.path.join(R, "j1", m, "settings_check.json"))
+        if not sc_:
+            continue
+        dsp = sc_.get("displacement", {})
+        dchk = jl(os.path.join(R, "j2", m, "displacement", "displacement_check.json"), {})
+        worst = max((v["top_silhouette_max_px"] for v in dchk.get("views", {}).values()), default="-")
+        rows.append([NAMES.get(m, m), sc_["images"], tf(sc_["ok"]), sc_.get("gpu_memory_peak_mb_max"), dsp.get("displacement", "-")[:30], dsp.get("max_height_mm"),
+                     dsp.get("adaptive_pixel_size"), worst, tf(dchk.get("ok"))])
+    w(K.md_table(rows, ["model", "images", "settings check (128 samples, threshold 0.1, preview 128 + denoise, GPU only)", "GPU memory peak MB", "displacement", "max mm", "dicing px",
+                        "silhouette diff px (<= 1)", ""]) + "\n")
+    w("Every setting is read back from the scene at render time and written per image to `j1/<m>/owner_manifest_*.json`. J2 check passes are measurement "
+      "checks (flat colour, 1 sample, no denoiser, UNDISPLACED mesh) and are not subject to the owner list. Final-render denoising is what `render_demo.py` sets "
+      "(not on the owner's list). Not modelled in the displaced roof: ridge / hip cap shingles, drip-edge geometry, closed-cut valley detail, pipe boots (no positions).\n")
+    g6o = jl(os.path.join(R, "models", "o1", "g6.json"), {})
+    if g6o.get("wall_heights"):
+        w("Wall eave height above the lidar terrain, rendered model (north walkout vs south):\n")
+        w(K.md_table([[x["side"], x["wall"], x["eave_top_z"], x["terrain_z"], x["eave_height_above_terrain_m"]] for x in g6o["wall_heights"]], ["side", "wall", "eave z m", "terrain z m", "height above terrain m"]) + "\n")
+        for c in g6o["checks"]:
+            if c["name"].startswith("wall_height_"):
+                w(f"- {c['name']}: rendered {c.get('rendered_m')} m vs lidar {c.get('lidar_m')} +- {c.get('tol_m')} m: {tf(c['ok'])}")
+        w("")
     # ---- virtual homes
     if a.vh:
-        w("## 7. vh_check: virtual-home answer keys and the exact 3-ft DSM inputs\n")
+        w("## 8. vh_check: virtual-home answer keys and the exact 3-ft DSM inputs\n")
         vo = os.path.join(R, "compare", "vh")
         rc, out = run([sys.executable, os.path.join(HERE, "vh_check.py"), a.vh, "--out", vo])
         V = jl(os.path.join(vo, "vh_check.json"), {})

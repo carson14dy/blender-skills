@@ -133,8 +133,8 @@ def assign_materials(spec):
     for o in bpy.data.objects:
         if o.type != "MESH":
             continue
-        if o.name.startswith("Ground"):
-            o.hide_render = True
+        if o.name.startswith(("Ground", "Terrain")) or any(c.name == "Site" for c in o.users_collection):
+            o.hide_render = True                  # grade plane / lidar terrain / draped site: not part of the roof check
             continue
         me = o.data
         me.materials.clear()

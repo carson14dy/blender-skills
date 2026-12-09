@@ -28,9 +28,13 @@ import tempfile
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KIT = ("check_passes.py", "rg_common.py")
+KIT = ("check_passes.py", "rg_common.py", "owner_look.py", "render_demo_owner.py", "make_house_owner.py", "owner_check.py", "detail_crops.py",
+       "displacement_check.py")
+PIN_FILES = ("property-model-pipeline/scripts/gpu/gpu_job.sh", "property-model-pipeline/scripts/blender/render_demo.py",
+             "property-model-pipeline/propmodel/rigs_demo.py", "property-model-pipeline/scripts/blender/measure_mesh.py",
+             "virtual-homes/scripts/make_house.py", "virtual-homes/scripts/export_colmap.py", "virtual-homes/vhomes/blender_scene.py")
 # key -> (front_az degrees, beauty renders?, neutral label)
-MODELS = {"sf": (90.0, True), "mo-desk": (180.0, True), "mo-field": (180.0, False)}
+MODELS = {"sf": (90.0, True), "mo-desk": (180.0, False), "mo-field": (180.0, False)}   # the office beauty comes from the pipeline bundle
 TOKENS = [r"discovery", r"(?<![\d.])1601(?![\d.])", r"sioux", r"missoula", r"\b42nd\b", r"(?<![\d.])2238(?![\d.])", r"montana", r"south dakota",
           r"rooftec", r"43\.531\d", r"46\.829\d", r"-96\.82\d", r"-114\.03\d", r"/tmp/claude", r"/home/user", r"scratchpad"]
 
@@ -59,6 +63,9 @@ def main():
     ap.add_argument("--blender-suite", default=os.path.join(HERE, "..", "..", "..", "..", "..", "blender-suite"))
     ap.add_argument("--scratch", default=os.path.join(HERE, "..", "..", "..", "..", "handoffs", "gpu-render", "scratch"))
     ap.add_argument("--keep-ids", action="store_true", help="reuse the ids in SCRATCH/idmap.json")
+    ap.add_argument("--j4-dir", help="folder with Worker P's J4 scripts, copied to kit/j4/")
+    ap.add_argument("--j4-houses", type=int, default=24)
+    ap.add_argument("--j4-spec", help="one-line description of the J4 script version (commit) for chain.json")
     a = ap.parse_args()
     sys.path.insert(0, os.path.join(os.path.abspath(a.blender_suite), "property-model-pipeline"))
     from propmodel import rigs_demo as RD  # the defaults render_demo.py merges render_job.json over
@@ -69,14 +76,22 @@ def main():
     ids = idmap.get("models") or {f"m{i + 1}": "rj-" + secrets.token_hex(3) for i in range(len(MODELS))}
     keys = {k: f"m{i + 1}" for i, k in enumerate(MODELS)}
     rx = re.compile("|".join(TOKENS), re.I)
+    rx_kit = re.compile("|".join(t for t in TOKENS if not re.search(r"sioux|missoula|montana|south dakota|rooftec", t)), re.I)
     tmp = tempfile.mkdtemp(prefix="rb_")
     try:
         root = os.path.join(tmp, chain)
         os.makedirs(os.path.join(root, "kit"))
         for k in KIT:
             shutil.copy2(os.path.join(HERE, k), os.path.join(root, "kit", k))
+        if a.j4_dir:
+            shutil.copytree(a.j4_dir, os.path.join(root, "kit", "j4"), ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git"))
+        suite = os.path.abspath(a.blender_suite)
+        import subprocess
+        commit = subprocess.run(["git", "-C", suite, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        pins = {"blender_suite_commit": commit, "files": {f: hashlib.sha256(open(os.path.join(suite, f), "rb").read()).hexdigest() for f in PIN_FILES}}
         chain_json = {"schema": "render_chain/1", "chain_id": chain, "models_order": list(keys.values()), "models": {},
-                      "note": "Deterministic Cycles renders of measured models; J1 beauty may be denoised, J2 check passes never."}
+                      "note": "Deterministic Cycles renders of measured models; J1 beauty may be denoised, J2 check passes never.",
+                      "pins": pins, "j4": {"houses": a.j4_houses, "spec": a.j4_spec}, "source": {"commit": os.environ.get("SOURCE_COMMIT", "")}}
         for key, (faz, beauty) in MODELS.items():
             m = keys[key]
             src = os.path.join(a.models, key)
@@ -89,7 +104,7 @@ def main():
             house = [[min(bbw[0][i], bbr[0][i]) for i in range(3)], [max(bbw[1][i], bbr[1][i]) for i in range(3)]]
             job = {"schema": "render_job/1", "id": ids[m], "front_az": faz, "front_az_source": "house record (front side)",
                    "bbox": {"walls": bbw, "roof": bbr, "house": house}, "ground_z": fac["ground_z"],
-                   **{k: dict(v) for k, v in RD.DEFAULTS.items()},
+                   **{k: {**dict(v), "samples": 128} if k in ("stills", "turntable", "train") else dict(v) for k, v in RD.DEFAULTS.items()},
                    "note": "Rendered from the measured model. Cameras are derived from the bbox and front_az by "
                            "scripts/blender/render_demo.py; the blend is the source of truth for geometry. Constant neutral sun."}
             json.dump(job, open(os.path.join(md, "render_job.json"), "w"), indent=1)
@@ -124,7 +139,8 @@ def main():
             for f in sorted(fs):
                 p = os.path.join(dp, f)
                 data = open(p, "rb").read()
-                scan(os.path.relpath(p, root), data, rx)
+                # the vendored J4 code (Worker P's, unmodified) may carry public place names in its docstrings; addresses and coordinates stay refused
+                scan(os.path.relpath(p, root), data, rx_kit if os.path.relpath(p, root).startswith("kit/j4/") else rx)
                 sums.append(f"{hashlib.sha256(data).hexdigest()}  {os.path.relpath(p, root)}")
         open(os.path.join(root, "SHA256SUMS"), "w").write("\n".join(sorted(sums, key=lambda s: s.split()[-1])) + "\n")
         os.makedirs(a.out, exist_ok=True)

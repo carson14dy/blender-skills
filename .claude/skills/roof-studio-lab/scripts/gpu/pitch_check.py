@@ -40,7 +40,7 @@ def reported_pitches(model, field_json=None):
         for f in facets:
             near = main if abs(f["pitch_in12"] - main) <= abs(f["pitch_in12"] - gar) else gar
             out.append((f["id"], near, f"detail.json {'main' if near == main else 'garage'} {near}/12"))
-    elif key == "mo-desk":
+    elif key in ("mo-desk", "mo-pipeline"):
         doc = K.jload(os.path.join(K.SITE, "houses", "missoula-office", "roof.json"))
         pl = [(p["azimuthDeg"], p["pitchIn12"], p["id"]) for p in doc["planes"]]
         for f in facets:

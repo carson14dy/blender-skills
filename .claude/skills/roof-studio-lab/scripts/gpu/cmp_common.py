@@ -18,7 +18,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 SITE = os.path.join(REPO, "handoffs", "studio-lab", "site")
-KEYS = {"m1": "sf", "m2": "mo-desk", "m3": "mo-field"}      # build order of build_bundles.MODELS (neutral -> variant)
+KEYS = {"m1": "sf", "m2": "mo-desk", "m3": "mo-field", "o1": "mo-pipeline"}      # build order of build_bundles.MODELS (neutral -> variant)
 
 WALL, PROPS, BG = 100, 101, -1
 
