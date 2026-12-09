@@ -22,11 +22,11 @@ Tape at the shingle edge (the drip edge or the gutter lip), from the ladder at t
 - **T1, edge 4, the north eave.** Start at the north-east corner of the house block's roof and pull west. Desk length 32.4 ft.
 - **T2, edge 6, the garage wing's east eave.** Start at the south-east corner of the garage roof and pull north. Desk length 27.3 ft.
 
-The two desk edges are pieces of the state footprint outline, and the footprint is jagged. Where the real eave runs on past the piece, or ends sooner, tape it to the real corner and **also write the whole run**: "T1 full run" (corner to corner) and "T2 full run". The study uses the whole runs to check the outline it traced on the 2026 aerial (about 53 ft for the north eave, and about 21 ft for the garage's east eave). The north eave is the sharpest test: two aerial traces (2023 and 2026) put it near 53 ft, ending 3 to 5 m short of the garage's east edge; if it runs to about 65 ft the east wall is straight, as the owner says.
+The two desk edges are pieces of the state footprint outline, and the footprint is jagged. Where the real eave runs on past the piece, or ends sooner, tape it to the real corner and **also write the whole run**: "T1 full run" (corner to corner) and "T2 full run". The study uses the whole runs to check the outline it traced on the 2026 aerial (about 53 ft for the north eave, and about 21 ft for the garage's east eave). The north eave is the sharpest test: two aerial traces (2023 and 2026) put it near 53 ft, ending about 4.6 m short of the garage's east eave, which the owner has confirmed (the garage sticks out, with steps behind it). About 65 ft would mean the rake runs on to the garage's line, which is rejected.
 
 Optional, and the best single check of what the study found: **T3, the depth of the house block** at its west end, north wall to south wall, plus the overhang on each side. The desk outline says about 39 ft eave to eave; the aerial trace says about 36 ft (the deck is not roof; the footprint includes it).
 
-Optional: **T4, the east wall** at the shingle edge, from the north-east corner of the house block's roof to the garage's south-east corner in one straight pull. If the east wall is straight the trace says about 56 ft in a straight line (the two aerial traces show a step instead); a bend or a step in it is the answer to "is the east wall straight". Put it in `eastWallFt` in the input file.
+Optional: **T4, the garage's set-back**: how far the garage's east eave sticks out east past the house block's east rake, at the shingle edge, measured square to the rake. The 2023 leaf-off aerial says 4.65 ± 0.3 m (15 ft); the 2026 aerial alone says 3.4 m. Put it in `eastWallFt` in the input file (the key keeps its old name).
 
 ## 3. Count the vents and pipes
 

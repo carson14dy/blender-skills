@@ -3585,53 +3585,53 @@
     ]
    },
    "trace": {
-    "slopedAreaFt2": 3023.9,
-    "squares": 30.24,
-    "predominantPitchIn12": 3.83,
+    "slopedAreaFt2": 2698.4,
+    "squares": 26.98,
+    "predominantPitchIn12": 3.81,
     "range": [
-     2756.0,
-     3292.0
+     2425.0,
+     2972.0
     ],
-    "plusMinusPct": 8.9,
+    "plusMinusPct": 10.1,
     "edges": {
-     "ridge": 96.3,
-     "hip": 0.0,
-     "valley": 20.7,
-     "eave": 162.7,
-     "rake": 98.0
+     "ridge": 86.4,
+     "hip": 1.4,
+     "valley": 18.7,
+     "eave": 142.5,
+     "rake": 123.1
     },
-    "planAreaFt2": 2881.6,
+    "planAreaFt2": 2572.1,
     "planes": 5,
     "planeList": [
      {
       "id": 0,
-      "pitchIn12": 3.83,
-      "azimuthDeg": 13.4,
-      "areaFt2": 1311.6
+      "pitchIn12": 3.81,
+      "azimuthDeg": 13.5,
+      "areaFt2": 1100.1
      },
      {
       "id": 1,
-      "pitchIn12": 3.83,
-      "azimuthDeg": 193.3,
-      "areaFt2": 752.4
+      "pitchIn12": 3.81,
+      "azimuthDeg": 193.7,
+      "areaFt2": 754.2
      },
      {
       "id": 2,
-      "pitchIn12": 3.99,
-      "azimuthDeg": 101.2,
-      "areaFt2": 519.6
+      "pitchIn12": 4.04,
+      "azimuthDeg": 99.9,
+      "areaFt2": 425.9
      },
      {
       "id": 3,
-      "pitchIn12": 3.53,
-      "azimuthDeg": 283.3,
-      "areaFt2": 413.6
+      "pitchIn12": 3.52,
+      "azimuthDeg": 283.1,
+      "areaFt2": 407.8
      },
      {
       "id": 4,
-      "pitchIn12": 3.83,
-      "azimuthDeg": 193.3,
-      "areaFt2": 26.8
+      "pitchIn12": 3.52,
+      "azimuthDeg": 283.1,
+      "areaFt2": 10.4
      }
     ]
    },
@@ -3686,6 +3686,57 @@
      }
     ]
    },
+   "trace-v2-rejected": {
+    "slopedAreaFt2": 3023.9,
+    "squares": 30.24,
+    "predominantPitchIn12": 3.83,
+    "range": [
+     2756.0,
+     3292.0
+    ],
+    "plusMinusPct": 8.9,
+    "edges": {
+     "ridge": 96.3,
+     "hip": 0.0,
+     "valley": 20.7,
+     "eave": 162.7,
+     "rake": 98.0
+    },
+    "planAreaFt2": 2881.6,
+    "planes": 5,
+    "planeList": [
+     {
+      "id": 0,
+      "pitchIn12": 3.83,
+      "azimuthDeg": 13.4,
+      "areaFt2": 1311.6
+     },
+     {
+      "id": 1,
+      "pitchIn12": 3.83,
+      "azimuthDeg": 193.3,
+      "areaFt2": 752.4
+     },
+     {
+      "id": 2,
+      "pitchIn12": 3.99,
+      "azimuthDeg": 101.2,
+      "areaFt2": 519.6
+     },
+     {
+      "id": 3,
+      "pitchIn12": 3.53,
+      "azimuthDeg": 283.3,
+      "areaFt2": 413.6
+     },
+     {
+      "id": 4,
+      "pitchIn12": 3.83,
+      "azimuthDeg": 193.3,
+      "areaFt2": 26.8
+     }
+    ]
+   },
    "trace-alt-2023": {
     "slopedAreaFt2": 2658.7,
     "squares": 26.59,
@@ -3734,30 +3785,30 @@
   },
   "outline": {
    "footprintPlanFt2": 2718.0,
-   "tracePlanFt2": 2883.0,
-   "traceVsFootprintPct": 6.1,
-   "onlyInFootprintFt2": 352.0,
-   "onlyInTraceFt2": 518.0,
+   "tracePlanFt2": 2573.0,
+   "traceVsFootprintPct": -5.3,
+   "onlyInFootprintFt2": 397.0,
+   "onlyInTraceFt2": 252.0,
    "cellsOnlyInFootprint": {
-    "cells": 38,
-    "areaFt2": 342.0,
+    "cells": 44,
+    "areaFt2": 396.0,
     "low": 17,
     "roofHeight": 17,
-    "treeHeight": 4
+    "treeHeight": 10
    },
    "cellsOnlyInTrace": {
-    "cells": 57,
-    "areaFt2": 513.0,
-    "low": 1,
-    "roofHeight": 10,
-    "treeHeight": 46
+    "cells": 29,
+    "areaFt2": 261.0,
+    "low": 0,
+    "roofHeight": 9,
+    "treeHeight": 20
    },
    "cellsInBoth": {
-    "cells": 264,
-    "areaFt2": 2376.0,
+    "cells": 258,
+    "areaFt2": 2322.0,
     "low": 2,
     "roofHeight": 225,
-    "treeHeight": 37
+    "treeHeight": 31
    }
   },
   "outlineVsAlt2023": {
@@ -3768,16 +3819,22 @@
     "onlyInAltFt2": 214.0
    },
    "trace": {
-    "planAreaFt2": 2883.0,
-    "iou": 0.805,
-    "onlyInItFt2": 467.0,
-    "onlyInAltFt2": 117.0
+    "planAreaFt2": 2573.0,
+    "iou": 0.905,
+    "onlyInItFt2": 147.0,
+    "onlyInAltFt2": 107.0
    },
    "trace-v1": {
     "planAreaFt2": 2511.0,
     "iou": 0.882,
     "onlyInItFt2": 147.0,
     "onlyInAltFt2": 169.0
+   },
+   "trace-v2-rejected": {
+    "planAreaFt2": 2883.0,
+    "iou": 0.805,
+    "onlyInItFt2": 467.0,
+    "onlyInAltFt2": 117.0
    },
    "trace-alt-2023": {
     "planAreaFt2": 2533.0,
@@ -3786,16 +3843,48 @@
     "onlyInAltFt2": 0.0
    }
   },
+  "openOutlines": [
+   {
+    "name": "OSM way via Overture",
+    "planAreaFt2": 2800.0,
+    "iou": 0.832,
+    "iouAfterShift": 0.891,
+    "shiftM": [
+     0.0,
+     0.6
+    ]
+   },
+   {
+    "name": "Microsoft ML footprint",
+    "planAreaFt2": 2559.0,
+    "iou": 0.704,
+    "iouAfterShift": 0.954,
+    "shiftM": [
+     1.5,
+     0.7
+    ]
+   },
+   {
+    "name": "FEMA USA Structures (ORNL)",
+    "planAreaFt2": 2596.0,
+    "iou": 0.663,
+    "iouAfterShift": 0.797,
+    "shiftM": [
+     1.9,
+     -0.4
+    ]
+   }
+  ],
   "ownerChecks": [
    {
     "fact": "the footprint includes the attached garage",
     "result": "consistent",
-    "numbers": "the wing's 30 raster cells are at roof height (eave 3.5 m, ridge 4.3 m) and join the house block at the same eave height as the house (3.1 m): one roof, one footprint. What the wing is used for (a garage) cannot be seen from above."
+    "numbers": "the wing's 30 raster cells are at roof height (eave 3.5 m, ridge 4.3 m) and join the house block at the same eave height as the house (3.3 m): one roof, one footprint. What the wing is used for (a garage) cannot be seen from above."
    },
    {
     "fact": "the garage roof is slightly lower than the house roof",
     "result": "consistent",
-    "numbers": "highest 15% of cells: house 4.59 m, wing 4.25 m, so the wing ridge is 0.34 m (1.1 ft) lower; lowest 15%: house 3.11 m, wing 3.45 m (eaves level). One raster cell is 0.91 m, so a ridge reads about 0.1 to 0.2 m low on both."
+    "numbers": "highest 15% of cells: house 4.59 m, wing 4.25 m, so the wing ridge is 0.33 m (1.1 ft) lower; lowest 15%: house 3.25 m, wing 3.45 m (eaves level). One raster cell is 0.91 m. The 2019 report calls the state surface a highest-hit model, but whether a cell holds the highest point or a surface read at its centre is not stated; either way a ridge can read up to about 0.2 m off on both roofs, so only the difference is meaningful. The measure lane's plane fits give about 0.2 m, which also agrees with the owner's 0.7 ft."
    },
    {
     "fact": "the garage gable faces the street, so the garage ridge runs across the house ridge (perpendicular to the street)",
@@ -3810,7 +3899,7 @@
    {
     "fact": "the north wall is one flat two-story wall (a walkout)",
     "result": "consistent",
-    "numbers": "the ground north of the house is 2.4 m below the ground south of it (median of 82 and 47 raster cells), about one story. The north eave is one straight line in the aerial (the edge fit follows it along its whole length, no jog)."
+    "numbers": "the ground north of the house is 2.4 m below the ground south of it (median of 87 and 47 raster cells), about one story. The north eave is one straight line in the aerial (the edge fit follows it along its whole length, no jog)."
    },
    {
     "fact": "a large uncovered deck on the back (north)",
@@ -3818,14 +3907,14 @@
     "numbers": "between the roof's north edge and the footprint's north edge there are 3 raster cells at 0.2 to 0.7 m (a level floor, about the height of the house floor) and 16 at 1.2 to 1.9 m (a rail about 1 m above it): the 0.4 to 1.6 m strip is the deck and its rail, not a low roof. It is 2.1 m wide in the raster and the footprint takes it as building."
    },
    {
-    "fact": "the east wall is straight from the deck to the garage",
-    "result": "can't tell",
-    "numbers": "the raster cannot see the main block's east end (under a tree), so the fact itself is untested; the state footprint is inconsistent with it: it steps its east edge by about 3.3 m (main block 262 to 274 px, garage 305 to 314 px along the roof axis); a straight wall cannot do that. The raster puts the garage's east eave at 309.2 px (its east slope extended from the last roof-height cells), so the straight east wall is placed there. The main block's own east end is under a tree: the cells beyond about 283 px are 5 to 14 m high."
+    "fact": "the east side is straight from the deck to the garage, and the garage sticks out east past it (steps behind it)",
+    "result": "consistent",
+    "numbers": "the house block's east rake is one straight edge from the north corner to the garage (about 8.7 m in the 2023 trace, no jog), and the garage's east eave lies 4.3 m east of it (3.4 m in the 2026 image alone, where a tree hides the garage's east eave; 4.65 \u00b1 0.3 m in the City 2023 leaf-off aerial; 4.2 and 4.3 m in the Microsoft and OSM polygons). The raster cannot see this nook: its cells east of the house block are tree height (5 to 14 m). A flush east wall (the first trace of this study, now rejected) is contradicted by every aerial source except FEMA/ORNL."
    },
    {
     "fact": "concrete steps and the air conditioner are on the east side and are not roof",
     "result": "can't tell",
-    "numbers": "the raster cells east of the garage and house block are tree height (over 5 m) or ground; there is no low cell group (0.3 to 1.5 m) inside the footprint's east part to match steps or a condenser, so either they are outside it or the 3-ft cell hides them. The outline does not include a low object there."
+    "numbers": "the raster cells east of the garage and house block are tree height (over 5 m) or ground; there is no low cell group (0.3 to 1.5 m) inside the footprint's east part to match steps or a condenser, so either they are outside it or the 3-ft cell hides them. The owner says the steps go around and behind the garage into the nook east of the house block, where the raster shows only tree height."
    }
   ]
  },

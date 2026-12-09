@@ -6,12 +6,20 @@
    65.5
   ],
   [
-   291.5,
-   110.4
+   260.7,
+   103.0
   ],
   [
-   252.4,
-   273.8
+   235.9,
+   206.6
+  ],
+  [
+   276.4,
+   216.3
+  ],
+  [
+   262.1,
+   276.1
   ],
   [
    171.0,
@@ -32,11 +40,19 @@
    39.5
   ],
   [
-   309.2,
+   277.5,
    39.5
   ],
   [
-   309.2,
+   277.5,
+   146.0
+  ],
+  [
+   319.2,
+   146.0
+  ],
+  [
+   319.2,
    207.5
   ],
   [
@@ -99,16 +115,26 @@
    "seen": "weak",
    "kept": false
   },
-  "E": {
-   "offset": 309.2,
+  "ME": {
+   "offset": 277.5,
+   "samples": 80,
+   "inliers": 36,
+   "madPx": 0.5,
+   "slopeDeg": -0.39,
+   "seen": "obscured by a tree",
+   "kept": false
+  },
+  "WE": {
+   "offset": 319.2,
    "seen": "obscured by a tree",
    "kept": false,
    "samples": 0,
    "inliers": 0,
-   "note": "mean of three: the garage east slope extended to its eave in the raster (308.1), the aerial's weak fit of the wing's east edge (310.3), the footprint's wing east edge (305 to 314, mean 309.4); the main block's own east edge is under a tree and is taken on the same line (owner fact: the east wall runs straight from the deck to the garage)"
+   "placed": true,
+   "note": "garage east eave from the City 2023-04-15 leaf-off aerial (alt-sources lane trace GNE-GSE, 319.0 to 319.3 px along the roof axis, corners +-0.2 m); the Microsoft and OSM outlines agree (setback 4.2 and 4.3 m); the 2026 image hides it under a tree and the raster extrapolation (308 px) stops short by about 1 m"
   }
  },
- "planAreaFt2": 2883.0,
+ "planAreaFt2": 2573.0,
  "planAreaSigmaFt2": 145.0,
- "note": "Version 2 (2026-12-09, after the owner's walkout and deck facts). Outline of the Rooftec office roof traced on references/office-example/aerial.jpg (City of Missoula 2026 aerial, 0.102 m per pixel): north, west, south and the garage's west and south edges fitted on the image gradient along the roof's own axes (13.46 deg, from the DSM plane fits); one straight east edge from the deck to the garage, placed from the raster and the footprint because a tree hides it in the aerial. Version 1 (two separate east edges, the main block's at the visible tree edge) is office-trace-v1-two-east-edges.json. Made by scripts/roofmeasure/study.py trace_office."
+ "note": "Version 3 (2026-12-09), the set-back outline. North, west, south, the house block's east rake and the garage's west and south edges fitted on the 2026 aerial's gradient along the roof's own axes (13.46 deg); the garage's east eave, hidden by a tree in 2026, placed from the 2023 leaf-off aerial. The house block's east rake is set back about 4.6 m from the garage's east eave. Version 1 (garage east edge from a weak 2026 fit, set-back 3.35 m) and version 2 (straight east wall, REJECTED) are kept beside it. Made by scripts/roofmeasure/study.py trace_office."
 }

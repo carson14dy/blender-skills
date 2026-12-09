@@ -246,21 +246,25 @@ class AerialTrace(unittest.TestCase):
         with Image.open(os.path.join(SKILL, "references", "office-example", "aerial.jpg")) as im:
             g = np.asarray(im.convert("L"), float)
         tr = load(os.path.join(SKILL, "references", "study", "office-trace.json"))
-        t = study.trace_office(g, east_u=tr["edges"]["E"]["offset"])
+        t = study.trace_office(g, placed={"WE": (tr["edges"]["WE"]["offset"], 0.3, "")})
         for k, e in tr["edges"].items():
             self.assertAlmostEqual(t["edges"][k]["offset"], e["offset"], delta=0.6, msg=k)
 
     def test_committed_trace_is_the_l_and_its_numbers_are_sane(self):
         tr = load(os.path.join(SKILL, "references", "study", "office-trace.json"))
-        self.assertEqual(len(tr["outline"]), 6)                      # one straight east edge: an L with 6 corners
+        self.assertEqual(len(tr["outline"]), 8)                      # the set-back outline: an L with a jog in the east wall
         self.assertEqual(tr["coords"], "aerial-px")
-        self.assertTrue(2400 < tr["planAreaFt2"] < 3200)
-        self.assertNotIn("ME", tr["edges"])
+        self.assertTrue(2400 < tr["planAreaFt2"] < 2700)
+        self.assertTrue(tr["edges"]["WE"]["placed"])
         for k, e in tr["edges"].items():
-            if k != "E":                                             # E is placed from other evidence, not fitted
+            if not e.get("placed"):                                  # a placed edge comes from another source, not a fit
                 self.assertLess(abs(e["slopeDeg"]), 3.0, k)         # every fitted edge runs with the roof axis within 3 degrees
+        sb = (tr["edges"]["WE"]["offset"] - tr["edges"]["ME"]["offset"]) * 0.10214
+        self.assertTrue(4.0 < sb < 5.2)                              # set back about 4.6 m, the 2023 leaf-off aerial says 4.65 +- 0.3
         v1 = load(os.path.join(SKILL, "references", "study", "office-trace-v1-two-east-edges.json"))
         self.assertEqual(len(v1["outline"]), 8)
+        v2 = load(os.path.join(SKILL, "references", "study", "office-trace-v2-REJECTED-straight-east.json"))
+        self.assertEqual(len(v2["outline"]), 6)
 
 
 class OfficeStudy(unittest.TestCase):
@@ -296,9 +300,12 @@ class OfficeStudy(unittest.TestCase):
         self.assertIn("trace-alt-2023", o["desk"])
         v = o["outlineVsAlt2023"]
         self.assertEqual(v["trace-alt-2023"]["iou"], 1.0)
-        self.assertGreater(v["trace-v1"]["iou"], v["trace"]["iou"])          # the jog in the east wall matches the 2023 trace; the straight wall does not
-        self.assertAlmostEqual(v["trace-v1"]["planAreaFt2"] / v["trace-alt-2023"]["planAreaFt2"], 1.0, delta=0.03)
+        self.assertGreater(v["trace"]["iou"], v["trace-v2-rejected"]["iou"])  # the jog in the east wall matches the 2023 trace; the straight wall does not
+        self.assertGreater(v["trace-v1"]["iou"], v["trace-v2-rejected"]["iou"])
+        self.assertAlmostEqual(v["trace"]["planAreaFt2"] / v["trace-alt-2023"]["planAreaFt2"], 1.0, delta=0.04)
         self.assertAlmostEqual(o["desk"]["trace-alt-2023"]["squares"], 26.6, delta=1.0)
+        ms = [x for x in o["openOutlines"] if x["name"].startswith("Microsoft")][0]
+        self.assertGreater(ms["iouAfterShift"], 0.9)                                      # the open-data outline has the same jog
 
     def test_office_truth_row_is_unknown_not_zero(self):
         t = self.res["officeTruth"]
@@ -312,6 +319,8 @@ class OfficeStudy(unittest.TestCase):
         self.assertNotEqual(o["outline"]["tracePlanFt2"], o["outline"]["footprintPlanFt2"])
         self.assertAlmostEqual(o["desk"]["trace"]["slopedAreaFt2"] / o["outline"]["tracePlanFt2"], 1.05, delta=0.03)   # slope factor at 3.8/12
         self.assertEqual(len(o["ownerChecks"]), 8)
+        east = [c for c in o["ownerChecks"] if "sticks out" in c["fact"]]
+        self.assertEqual(east[0]["result"], "consistent")
         self.assertTrue(any("deck" in c["fact"] for c in o["ownerChecks"]))
         self.assertTrue(any("walkout" in c["fact"] for c in o["ownerChecks"]))
         for c in o["ownerChecks"]:
@@ -394,9 +403,9 @@ class FieldRerun(unittest.TestCase):
     def test_office_trace_lengths_come_from_the_committed_trace(self):
         tr = load(os.path.join(SKILL, "references", "study", "office-trace.json"))
         ft = study.office_trace_ft(tr, self.doc["aerial"]["mPerPx"], self.doc)
-        self.assertTrue(55 < ft["T1"] < 70)                          # the north eave now runs to the straight east wall
+        self.assertTrue(50 < ft["T1"] < 58)                          # the north eave, about 53 ft in both aerial traces
         self.assertTrue(30 < ft["T3"] < 40 and ft["T3footprint"] > ft["T3"])
-        self.assertTrue(ft["T4"] > 50)
+        self.assertTrue(10 < ft["T4"] < 18)                          # the garage set-back, about 14 to 15 ft
 
 
 class SixInchAndSigma(unittest.TestCase):

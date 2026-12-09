@@ -32,7 +32,7 @@
   "lengthFt": null
  },
  "eastWallFt": {
-  "name": "T4 (optional): east wall at the shingle edge, from the deck end to the garage's south corner, in one straight pull",
+  "name": "T4 (optional): how far the garage's east eave sticks out east past the house block's east rake (the set-back), at the shingle edge, measured square to the rake",
   "lengthFt": null
  },
  "counts": {

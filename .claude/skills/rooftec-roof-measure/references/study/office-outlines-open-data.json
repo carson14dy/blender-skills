@@ -1,0 +1,132 @@
+{
+ "about": "Outlines of the Rooftec office building from open datasets, lon/lat rings (EPSG 4326), copied from handoffs/alt-sources/office/inputs/footprints.json on origin/claude/alt-sources (commit 0fcb5c1, alt-sources lane). Not made by this lane. Licences are per outline; OSM is ODbL (OpenStreetMap contributors).",
+ "outlines": [
+  {
+   "name": "OSM way via Overture",
+   "source": "Overture Maps buildings release 2026-11-18.0 (OSM geometry, Microsoft ML height)",
+   "ring": [
+    [
+     -114.034985,
+     46.829415
+    ],
+    [
+     -114.034835,
+     46.829395
+    ],
+    [
+     -114.034853,
+     46.829331
+    ],
+    [
+     -114.034723,
+     46.829314
+    ],
+    [
+     -114.034702,
+     46.829389
+    ],
+    [
+     -114.034757,
+     46.829396
+    ],
+    [
+     -114.034735,
+     46.829477
+    ],
+    [
+     -114.03496,
+     46.829507
+    ],
+    [
+     -114.034985,
+     46.829415
+    ]
+   ],
+   "heightM": 4.78,
+   "date": "2020-08-22",
+   "license": "ODbL-1.0 (OpenStreetMap contributors; Microsoft ML Buildings)"
+  },
+  {
+   "name": "Microsoft ML footprint",
+   "source": "Microsoft Global ML Building Footprints, release 2026-02-03",
+   "ring": [
+    [
+     -114.0347566,
+     46.8294765
+    ],
+    [
+     -114.0349658,
+     46.8295046
+    ],
+    [
+     -114.0349922,
+     46.8294127
+    ],
+    [
+     -114.0348501,
+     46.8293936
+    ],
+    [
+     -114.0348674,
+     46.8293335
+    ],
+    [
+     -114.034746,
+     46.8293172
+    ],
+    [
+     -114.0347262,
+     46.8293861
+    ],
+    [
+     -114.0347805,
+     46.8293934
+    ],
+    [
+     -114.0347566,
+     46.8294765
+    ]
+   ],
+   "heightM": 4.78,
+   "date": "2026-02-03",
+   "license": "ODbL-1.0"
+  },
+  {
+   "name": "FEMA USA Structures (ORNL)",
+   "source": "FEMA / ORNL USA Structures, ORNL",
+   "ring": [
+    [
+     -114.0348631,
+     46.8293291
+    ],
+    [
+     -114.0348636,
+     46.8294102
+    ],
+    [
+     -114.0349818,
+     46.8294098
+    ],
+    [
+     -114.0349825,
+     46.8295052
+    ],
+    [
+     -114.034767,
+     46.8295059
+    ],
+    [
+     -114.0347658,
+     46.8293294
+    ],
+    [
+     -114.0348631,
+     46.8293291
+    ]
+   ],
+   "heightM": null,
+   "date": null,
+   "license": "public domain (US government work)"
+  }
+ ]
+}
