@@ -161,3 +161,57 @@ test('dumpster: the smallest single one that holds the tons, else that many of t
   const big = M.suggestDumpsters(11, d); assert.equal(big.count, 3); assert.equal(big.yd, 30); assert.equal(big.totalTons, 15);
   assert.equal(M.suggestDumpsters(null, d), null); assert.equal(M.suggestDumpsters(3, []), null);
 });
+
+// ---------------------------------------------------------------------------
+// step 3: code sheet and storm history
+
+const code = rd('code-sheet.json'), storm = rd('storm-history.json');
+const MSO = { city: 'Missoula', county: 'Missoula', countyFips: '30063', state: 'MT' };
+const SF = { city: 'Sioux Falls', county: 'Minnehaha', countyFips: '46099', state: 'SD' };
+
+test('code sheet: areas match by city, county and state, most specific first', () => {
+  assert.deepEqual(M.matchAreas(code.areas, MSO).map((a) => a.id), ['mt-missoula-city', 'mt-missoula-county', 'mt-state']);
+  assert.deepEqual(M.matchAreas(code.areas, { ...MSO, city: 'Frenchtown' }).map((a) => a.id), ['mt-missoula-county', 'mt-state']); // county and state, not the city
+  assert.deepEqual(M.matchAreas(code.areas, { ...MSO, city: 'MISSOULA' }).map((a) => a.id)[0], 'mt-missoula-city'); // case does not matter
+  assert.deepEqual(M.matchAreas(code.areas, SF).map((a) => a.id), ['sd-sioux-falls']);
+});
+test('code sheet: a place with no county does not match a county area; no place matches nothing; an area with no keys matches nothing', () => {
+  assert.deepEqual(M.matchAreas(code.areas, { state: 'MT' }).map((a) => a.id), ['mt-state']);
+  assert.deepEqual(M.matchAreas(code.areas, {}).map((a) => a.id), []);
+  assert.deepEqual(M.matchAreas(code.areas, null).map((a) => a.id), []);
+  assert.deepEqual(M.matchAreas([{ id: 'x', match: {} }, { id: 'y' }], MSO), []);
+  assert.deepEqual(M.matchAreas(code.areas, { ...MSO, countyFips: '30001' }).map((a) => a.id), ['mt-state']); // wrong county FIPS: only the state area
+  assert.deepEqual(M.matchAreas(null, MSO), []);
+});
+test('code sheet facts: status falls back to to confirm; a you-enter fact is unknown until typed, then Draft', () => {
+  assert.equal(M.factStatus({ status: 'confirmed' }), 'confirmed'); assert.equal(M.factStatus({ status: 'made up' }), 'to confirm'); assert.equal(M.factStatus({}), 'to confirm');
+  const f = { key: 'wind', unit: 'mph', status: 'you enter', value: 999 };
+  assert.deepEqual(M.factValue(f, {}), { value: null, text: null, entered: false, valueLabel: null }); // the file's value is ignored, and unknown is not 0
+  assert.deepEqual(M.factValue(f, { wind: 115 }), { value: 115, text: '115 mph', entered: true, valueLabel: 'Draft' });
+  assert.equal(M.factValue(f, { wind: 0 }).text, '0 mph'); // a typed zero is a typed zero
+  const c = M.factValue({ key: 'snow', unit: 'psf', status: 'confirmed', value: 30, valueLabel: 'Measured' }, {});
+  assert.deepEqual([c.text, c.valueLabel, c.entered], ['30 psf', 'Measured', false]);
+  assert.equal(M.factValue({ key: 'k', status: 'to confirm', value: null }, {}).text, null);
+  assert.equal(M.factValue({ key: 'k', status: 'confirmed', value: 'text', unit: 'psf' }, {}).text, 'text'); // a unit only follows a number
+});
+test('storm history: the county is found by FIPS, then by name and state; a missing county is null', () => {
+  assert.equal(M.stormCounty(storm, MSO).name, 'Missoula'); assert.equal(M.stormCounty(storm, SF).name, 'Minnehaha');
+  assert.equal(M.stormCounty(storm, { county: 'minnehaha', state: 'sd' }).fips, '46099');
+  assert.equal(M.stormCounty(storm, { countyFips: '99999', county: 'Nowhere', state: 'MT' }), null); assert.equal(M.stormCounty(storm, {}), null); assert.equal(M.stormCounty(null, MSO), null);
+});
+test('storm history: the per-year series covers every year in the range; a year with no entry is missing, not zero', () => {
+  const m = M.stormCounty(storm, MSO);
+  const s = M.stormSeries(m, storm.years);
+  assert.equal(s.length, 7); assert.equal(s[0].year, 2018); assert.equal(s.at(-1).year, 2024);
+  for (const k of ['hail', 'wind', 'winter']) assert.equal(s.reduce((a, y) => a + y[k], 0), m[k].count, `${k} per-year counts add up to the county total`);
+  const gap = M.stormSeries({ byYear: { 2020: { hail: 1, wind: 0, winter: 0 }, 2022: { hail: 0, wind: 2, winter: 0 } } }, [2020, 2022]);
+  assert.deepEqual(gap.map((y) => [y.year, y.missing]), [[2020, false], [2021, true], [2022, false]]);
+  assert.deepEqual(M.stormSeries({ byYear: { 2019: { hail: 1 }, 2021: { hail: 1 } } }, null).map((y) => y.year), [2019, 2020, 2021]); // no range given: the years present
+  assert.deepEqual(M.stormSeries(null, null), []); assert.deepEqual(M.stormSeries({}, [2024, 2020]), []);
+});
+test('storm history: recent events of all kinds, newest first, capped', () => {
+  const ev = M.stormEvents(M.stormCounty(storm, MSO), 3);
+  assert.equal(ev.length, 3); assert.deepEqual(ev.map((e) => e.date), ['2024-06-20', '2024-01-12', '2023-07-14']);
+  assert.match(ev[0].text, /52 kt wind \(60 mph\)/); assert.match(ev[2].text, /1 in hail/);
+  assert.deepEqual(M.stormEvents({}, 5), []); assert.match(M.stormEvents({ hail: { recent: [{ date: '2020-01-01' }] } })[0].text, /size not recorded/);
+});

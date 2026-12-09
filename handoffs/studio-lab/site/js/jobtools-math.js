@@ -286,3 +286,81 @@ export function suggestDumpsters(tons, dumpsters) {
   const big = list[list.length - 1], n = Math.ceil(tons / big.maxTons - 1e-9);
   return { count: n, yd: big.yd, maxTons: big.maxTons, totalTons: n * big.maxTons, valueLabel: big.valueLabel ?? 'Illustrative' };
 }
+
+// ---------------------------------------------------------------------------
+// step 3: code sheet and storm history
+
+export const FACT_STATUSES = ['confirmed', 'to confirm', 'you enter'];
+const eqi = (a, b) => a != null && b != null && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+
+/**
+ * The code-sheet areas that apply to a place, most specific first (city, then county, then state).
+ * An area's `match` keys must all agree with the place; a key the place lacks (no county known) means no match.
+ * An area with no match keys applies to nothing.
+ */
+export function matchAreas(areas, loc) {
+  const out = [];
+  for (const a of Array.isArray(areas) ? areas : []) {
+    const m = a?.match;
+    if (!isObj(m)) continue;
+    const keys = ['state', 'countyFips', 'county', 'city'].filter((k) => m[k] != null && m[k] !== '');
+    if (!keys.length) continue;
+    let ok = true;
+    for (const k of keys) {
+      const have = loc?.[k];
+      if (have == null || have === '' || !eqi(m[k], have)) { ok = false; break; }
+    }
+    if (!ok) continue;
+    out.push({ area: a, specificity: m.city ? 3 : (m.countyFips || m.county) ? 2 : 1 });
+  }
+  return out.sort((x, y) => y.specificity - x.specificity).map((x) => x.area);
+}
+
+/** The status of a fact, one of the three chips ('confirmed', 'to confirm', 'you enter'); anything else is 'to confirm'. */
+export const factStatus = (f) => (FACT_STATUSES.includes(f?.status) ? f.status : 'to confirm');
+
+/**
+ * What a fact shows: an owner-entered fact ('you enter') shows the typed value (or unknown), others show the file's value.
+ * entries = state.areas[areaId] = { [factKey]: number }.
+ */
+export function factValue(f, entries = {}) {
+  const st = factStatus(f);
+  if (st === 'you enter') {
+    const v = num(entries?.[f.key]);
+    return { value: v, text: v == null ? null : `${v}${f.unit ? ' ' + f.unit : ''}`, entered: v != null, valueLabel: v == null ? null : 'Draft' };
+  }
+  const v = f.value;
+  return { value: v ?? null, text: v == null || v === '' ? null : `${v}${f.unit && typeof v === 'number' ? ' ' + f.unit : ''}`, entered: false, valueLabel: isLabel(f.valueLabel) ? f.valueLabel : (st === 'confirmed' ? 'Measured' : 'Draft') };
+}
+
+/** The county record for a place: by FIPS, else by name and state. Null when the file has none (unknown, not zero). */
+export function stormCounty(storm, loc) {
+  const cs = Array.isArray(storm?.counties) ? storm.counties : [];
+  if (loc?.countyFips) { const c = cs.find((x) => String(x.fips) === String(loc.countyFips)); if (c) return c; }
+  if (loc?.county && loc?.state) return cs.find((x) => eqi(x.name, loc.county) && eqi(x.state, loc.state)) ?? null;
+  return null;
+}
+
+/** Per-year counts for the bar strip. A year with no entry is `missing` (the file has no number), not 0. */
+export function stormSeries(county, years) {
+  const [y0, y1] = Array.isArray(years) && years.length === 2 ? years : [null, null];
+  const by = isObj(county?.byYear) ? county.byYear : {};
+  const keys = Object.keys(by).map(Number).filter(Number.isFinite);
+  const lo = isNum(y0) ? y0 : (keys.length ? Math.min(...keys) : null), hi = isNum(y1) ? y1 : (keys.length ? Math.max(...keys) : null);
+  if (lo == null || hi == null || hi < lo) return [];
+  const out = [];
+  for (let y = lo; y <= hi; y++) {
+    const e = by[String(y)];
+    out.push(e ? { year: y, hail: num(e.hail, 0), wind: num(e.wind, 0), winter: num(e.winter, 0), missing: false } : { year: y, hail: 0, wind: 0, winter: 0, missing: true });
+  }
+  return out;
+}
+
+/** Recent events of all three kinds, newest first: [{ type, date, text }]. */
+export function stormEvents(county, limit = 6) {
+  const ev = [];
+  for (const e of county?.hail?.recent || []) ev.push({ type: 'hail', date: e.date, text: `${isNum(e.sizeIn) ? e.sizeIn + ' in hail' : 'hail, size not recorded'}${e.place ? ', ' + e.place : ''}` });
+  for (const e of county?.wind?.recent || []) ev.push({ type: 'wind', date: e.date, text: `${isNum(e.kt) ? e.kt + ' kt wind (' + Math.round(e.kt * 1.15078) + ' mph)' : isNum(e.mph) ? e.mph + ' mph wind' : 'wind, speed not recorded'}${e.place ? ', ' + e.place : ''}` });
+  for (const e of county?.winter?.recent || []) ev.push({ type: 'winter', date: e.date, text: `winter storm${e.place ? ', ' + e.place : ''}` });
+  return ev.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, limit);
+}

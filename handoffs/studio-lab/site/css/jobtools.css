@@ -45,3 +45,21 @@
   .jt-row { grid-template-columns: minmax(0, 1fr) auto; }
   .jt-row .jt-k { grid-column: 1 / -1; }
 }
+.jt-place { margin: 0; font-size: 13px; }
+.jt-facts { display: grid; gap: 8px; }
+.jt-fact { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel-2); display: grid; gap: 3px; }
+.jt-fact-h { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.jt-fact-h b { font: 600 13.5px/1.25 var(--font-ui); }
+.jt-fv, .jt-enter { font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.jt-fact .hint { margin: 0; }
+.jt-fsrc { overflow-wrap: anywhere; }
+.jt-strip { width: 100%; height: auto; display: block; }
+.jt-bar-hail { fill: var(--accent); background: var(--accent); }
+.jt-bar-wind { fill: var(--caution); background: var(--caution); }
+.jt-bar-winter { fill: var(--fg-dim); background: var(--fg-dim); }
+.jt-bar-missing { stroke: var(--fg-dim); stroke-width: 2; stroke-dasharray: 3 2; }
+.jt-strip-t { fill: var(--fg-dim); font: 500 8px var(--font-mono); }
+.jt-strip-axis { stroke: var(--line); stroke-width: 1; }
+.jt-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 6px; vertical-align: -1px; }
+.jt-legend { margin: 2px 0 0; }
+.jt-ev { margin: 0; font-size: 13px; padding: 2px 0; border-bottom: 1px solid var(--line); }
