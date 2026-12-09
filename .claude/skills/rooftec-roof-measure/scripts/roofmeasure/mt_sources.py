@@ -103,7 +103,7 @@ def footprints_near(http, lon, lat, radius_m, cache_dir):
     q = urllib.parse.urlencode({"geometry": "%.2f,%.2f,%.2f,%.2f" % (gx - radius_m, gy - radius_m, gx + radius_m, gy + radius_m),
                                 "geometryType": "esriGeometryEnvelope", "inSR": 6514, "spatialRel": "esriSpatialRelIntersects",
                                 "outFields": "OBJECTID,AVG_HEIGHT,MIN_LAG,area_sq_ft", "returnGeometry": "true", "outSR": 6514, "f": "json"})
-    raw = http.get_bytes(FOOTPRINT_LAYER + "/query?" + q, os.path.join(cache_dir, "footprints-%d.json" % radius_m))
+    raw = http.get_bytes(FOOTPRINT_LAYER + "/query?" + q, os.path.join(cache_dir, "footprints-%d-%d-%d.json" % (radius_m, round(gx), round(gy))))
     d = json.loads(raw.decode("utf-8"))
     if d.get("error"):
         raise LookupError_("footprint service error: %s" % d["error"].get("message"))
@@ -125,7 +125,7 @@ def datum_shift(http, lon, lat, radius_m, cache_dir):
     q = urllib.parse.urlencode({"geometry": "%.2f,%.2f,%.2f,%.2f" % (gx - radius_m, gy - radius_m, gx + radius_m, gy + radius_m),
                                 "geometryType": "esriGeometryEnvelope", "inSR": 6514, "spatialRel": "esriSpatialRelIntersects",
                                 "outFields": "OBJECTID", "returnGeometry": "true", "outSR": 3857, "f": "json"})
-    raw = http.get_bytes(FOOTPRINT_LAYER + "/query?" + q, os.path.join(cache_dir, "footprints-3857-%d.json" % radius_m))
+    raw = http.get_bytes(FOOTPRINT_LAYER + "/query?" + q, os.path.join(cache_dir, "footprints-3857-%d-%d-%d.json" % (radius_m, round(gx), round(gy))))
     d3 = json.loads(raw.decode("utf-8"))
     g6 = {f["id"]: f for f in footprints_near(http, lon, lat, radius_m, cache_dir)}
     dx, dy = [], []

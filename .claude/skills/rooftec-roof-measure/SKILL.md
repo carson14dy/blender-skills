@@ -1,9 +1,11 @@
 ---
 name: rooftec-roof-measure
-description: Measure a Sioux Falls roof for $0 from an address, a lat/lon or a city footprint id, and hand it to the Rooftec roof studio. Gives roof area in squares, pitch per plane, ridge, hip, valley, eave, rake and wall-flashing lengths, a lidar cross-check of every pitch, a roof.json with source and confidence on each value, a studio-ready roof.glb and a takeoff report. Use this whenever someone asks to measure a roof, get roof pitch or roof area from an address, make a Sioux Falls roof takeoff or squares estimate, load a real house into the roof studio (roof-visualizer or roof-blender), decode the city 3D building wireframe or multipatch, or check a roof against USGS 3DEP lidar, even if they do not name this skill.
+description: Measure a Sioux Falls roof (city 3D solid + USGS lidar) or a Missoula valley roof (desk estimate from the 2026 city aerial, the 2019 state 3-ft surface raster and the state footprint, then field-confirmed with a pitch gauge and two tapes) for $0 from an address, a lat/lon or a footprint id, and hand it to the Rooftec roof studio. Gives roof area in squares, pitch per plane, ridge, hip, valley, eave, rake and wall-flashing lengths, a roof.json with source and confidence on each value, a studio-ready roof.glb and a takeoff report. Use this whenever someone asks to measure a roof, get roof pitch or roof area from an address, make a Sioux Falls or Missoula roof takeoff or squares estimate, load a real house into the roof studio (roof-visualizer or roof-blender), decode the city 3D building wireframe or multipatch, check a roof against USGS 3DEP lidar, or confirm a desk estimate in the field, even if they do not name this skill.
 ---
 
 # Rooftec roof measure
+
+Two profiles. **Sioux Falls** (below, `roof.py measure`) and **Missoula** (the section "Missoula: desk estimate, then field-confirm", `roof.py desk`). The Sioux Falls text comes first because the output format is shared.
 
 Turn a Sioux Falls address into a measured roof in about 10 seconds, for $0, from two free public sources: the City of Sioux Falls 3D building solid (June 2023) and USGS 3DEP lidar (December 2020). The city solid gives the outline, the planes and the roof lines; lidar gives the pitch wherever its fit is precise.
 
@@ -33,6 +35,25 @@ Keep `--out` in a git-ignored folder, because the folder names and files can ide
 5. **Check the hand-off (1 minute).** Run `node scripts/studio_check.mjs --studio <path to roof-visualizer> --glb <roof.glb> --roof <roof.json>`. It runs the studio's own import code and passes when the studio finds the same plane count and the same area within 1%. It needs `npm install` in the studio folder once. On about 1 house in 6 it fails on the plane count alone, because the studio groups triangles into planes by its own rule. The area still agrees then; take the planes and lines from `roof.json`.
 
 Other subcommands: `find` shows which building a selector resolves to, `fetch` only downloads, `decode` prints the solid's faces as JSON, `lidar` adds the lidar check to a house measured earlier, and `compare` scores a roof against ground truth for the accuracy study. `python3 scripts/roof.py <command> --help` lists the options.
+
+## Missoula: desk estimate, then field-confirm
+
+Two tiers, named in the studio and in every report. Read `references/missoula.md` before changing anything: it has the endpoints, the method, the flags and what each number is worth.
+
+```bash
+pip install numpy pillow "shapely>=2.1"        # once; no laspy needed
+python3 scripts/roof.py desk --address "2238 42nd St, Missoula, MT" --out out/roofs
+```
+
+It writes `out/roofs/mt-<footprint id>/roof.json`, `roof.glb`, `takeoff.md`, `aerial.jpg` (the crop the studio draws on) and `overlay.jpg` (the fit on the 2026 aerial; **look at it**). About 25 small requests the first time, none after (`--offline`). Add `--trace trace.json` to use an outline you drew on the aerial instead of the state footprint, `--force-desk` outside the valley floor.
+
+1. **Desk estimate** (valley floor: Missoula, Lolo, Frenchtown, Bonner). The outline is the state lidar building footprint (a tree-covered notch is filled), pitch is fitted per plane to the 2019 3-ft surface raster, lines are where fitted planes meet. Label, quoted everywhere: "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve". Nothing is `verified`; the studio shows quantities without prices. A building whose county record shows a year built, or a new, addition or remodel permit, after 2019 gets the `survey-predates-building` site-check flag (a reroof permit does not).
+2. **Field-confirmed.** In the studio, List tab: one pitch-gauge reading on every main face and two tape lengths (the two edges are chosen for you and drawn on the plan). The studio replaces the raster pitches, rescales the outline, recomputes area and lines, and only then shows the priced list. `scripts/roofmeasure/mt_field.py` is the reference for that maths and `roof-studio-lab/scripts/test/measure.test.mjs` keeps the browser copy equal to it.
+3. **3DEP point-cloud towns** (Florence, Stevensville, Hamilton, Philipsburg, Seeley Lake, Polson, Kalispell, Superior, Butte, Helena, Ronan, St Ignatius): `desk` stops and says so (exit 4). The point-cloud fit for Montana towns is not built yet; `--force-desk` gives the raster estimate meanwhile.
+
+Put the result in the lab with `roof-studio-lab/scripts/add_missoula_house.py` (the office only may be committed; a customer house gets a hashed id and stays out of git).
+
+Tests: `python3 -m unittest discover -s tests` (122 tests, about 5 s; the Missoula ones need shapely and run offline from `tests/fixtures/mt/cache`).
 
 ## Decision rules
 
@@ -89,7 +110,8 @@ The outline matters more than the pitch. Lidar confirms the city roof outline on
 
 ## Reference files
 
-- `references/data-sources.md`: read when a request fails or you need an endpoint, field name, unit, datum or service limit.
+- `references/missoula.md`: read for anything Missoula: endpoints, frames, the desk method, tiers, flags, the trace file, towns, limits and findings.
+- `references/data-sources.md`: read when a Sioux Falls request fails or you need an endpoint, field name, unit, datum or service limit.
 - `references/accuracy.md`: read when judging whether a number is good enough, or when a flag needs explaining.
 - `references/roof-json.md`: read when another program must read or write `roof.json`.
 - `references/validation.md`: read for the measured results on real houses and how to re-run them.
@@ -98,4 +120,4 @@ The outline matters more than the pitch. Lidar confirms the city roof outline on
 - `references/implementation-plan.md`: read to choose the next piece of work; it re-sequences plan experiments 024 to 034.
 - `references/licenses.md`: read before adding a dependency or a data source.
 
-To test the skill offline, run `python3 -m unittest discover -s tests` from the skill folder (79 tests, under 3 seconds).
+To test the skill offline, run `python3 -m unittest discover -s tests` from the skill folder (122 tests, under 6 seconds; 79 Sioux Falls, the rest Missoula).

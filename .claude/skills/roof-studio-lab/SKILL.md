@@ -1,6 +1,6 @@
 ---
 name: roof-studio-lab
-description: Use, test, rebuild, merge and publish the Roof Studio Lab, a copy of the Roof Layer Studio artifact with a Lab tab that tries four free tools on a measured Sioux Falls house - <model-viewer> AR, the three.js WebGPU renderer, a 3D Tiles neighbourhood (3d-tiles-renderer, City of Sioux Falls 3D solids + USGS 3DEP ground) and Gaussian-splat surroundings (Spark, 3DEP lidar coloured with NAIP 2025). Use it whenever someone asks to run or check the Lab tools, add neighbourhood context or splats for another Sioux Falls house, merge a newer studio build into the lab, republish the lab as a claude.ai artifact, or run its CSP test harness, even if they do not name this skill.
+description: Use, test, rebuild, merge and publish the Roof Studio Lab, a copy of the Roof Layer Studio artifact with a Lab tab that tries four free tools on a measured Sioux Falls house - <model-viewer> AR, the three.js WebGPU renderer, a 3D Tiles neighbourhood (3d-tiles-renderer, City of Sioux Falls 3D solids + USGS 3DEP ground) and Gaussian-splat surroundings (Spark, 3DEP lidar coloured with NAIP 2025). Use it whenever someone asks to run or check the Lab tools, add neighbourhood context or splats for another Sioux Falls house, load a Missoula desk estimate or the field-confirm form in the studio, merge a newer studio build into the lab, republish the lab as a claude.ai artifact, or run its CSP test harness, even if they do not name this skill.
 ---
 
 # Roof Studio Lab
@@ -37,7 +37,12 @@ Read `references/testing.md` before trusting a number from it: the headless GPU 
 3. **Merge a newer studio build into the lab.** Run `merge_studio.sh BASE NEW LAB`, resolve the
    conflicts by hand, re-run the alignment, then the full test. The procedure and the known conflict
    spots are in `references/merge.md`.
-4. **Publish.** Follow `references/publish.md`: served file types only (binaries as base64 JSON via
+4. **Load a Missoula house (desk estimate, then field-confirm).** Measure it with the rooftec-roof-measure skill
+   (`roof.py desk`), then `python3 $S/add_missoula_house.py --run <mt-... folder> --site "$SCRATCH/lab" --id <id> --label "<label>"`.
+   The studio shows the tier label, keeps the List tab quantity-only until the form is filled, and rebuilds the roof from the
+   readings. Only `missoula-office` may be committed. How it works, the form rules and the tests are in
+   `references/measure.md`.
+5. **Publish.** Follow `references/publish.md`: served file types only (binaries as base64 JSON via
    `pack_json.py`), no `<html>` skeleton in `index.html`, pinned CDN versions, and the WebAssembly
    note for Spark.
 
@@ -55,10 +60,10 @@ Read `references/testing.md` before trusting a number from it: the headless GPU 
 
 ## Files
 
-- `scripts/align_house.py`, `build_tileset.py`, `build_splat.py`, `pack_json.py`: data builders.
+- `scripts/align_house.py`, `build_tileset.py`, `build_splat.py`, `pack_json.py`: data builders. `add_missoula_house.py` puts a Missoula desk-estimate run into a site copy.
 - `scripts/common.py`, `ept.py`, `naip.py`, `glb.py`, `gltf_read.py`: shared helpers. They import the
   rooftec-roof-measure skill's `scripts/roofmeasure` (found next to this skill, or set `ROOF_MEASURE_SCRIPTS`).
 - `scripts/sun/`: the sun and solar data builders and tests (`locate.py`, `horizon.py`, `clearsky_ref.py`, `weather.py`, `pvwatts.py`, `export_faces.js`, `gridconv.py`, `run_tests.sh`; read `references/sun.md`).
 - `scripts/merge_studio.sh`: the 3-way merge of a newer studio build.
 - `scripts/test/serve.py`, `skeleton-head.html`, `lib.js`, `run_all.js`: the CSP test harness.
-- `references/tools.md`, `data.md`, `merge.md`, `publish.md`, `testing.md`, `sun.md`: read the one that matches the task.
+- `references/tools.md`, `data.md`, `merge.md`, `publish.md`, `testing.md`, `sun.md`, `measure.md`: read the one that matches the task.

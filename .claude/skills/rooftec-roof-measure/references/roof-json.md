@@ -42,3 +42,15 @@ All lengths are metres in a local frame: x is east, y is north, z is up, and z =
 ## A provenance block
 
 `{ "source": "city-solid", "tier": "A", "capturedOn": "2023-06", "confidence": "estimate", "note": "..." }`. The confidence is `verified`, `estimate` or `assumed`. The meaning of each class is in `SKILL.md`.
+
+## Missoula desk estimates (`profile: "missoula-desk"`)
+
+Same format, same `validate_roof_json`. What changes:
+
+- `origin.epsg` is 6514 (Montana State Plane, metres) with `eastingM`, `northingM`, `elevationM` (NAVD88); `origin.frame` says the local x is **true** east and y true north (the state-plane axes are rotated by `gridConvergenceDeg`, about -3.3 at Missoula), so every `azimuthDeg` is a true-north azimuth.
+- `measurement`: `tier` ("desk-estimate"), `label` (the text to quote), `unlocksOrderList` (false), `sources`. `summary.tier` and `summary.tierLabel` repeat it.
+- Every plane has `pitchFit`: `cells`, `rmsM`, `pitchSeDeg`, `rating` (good, fair, poor), `nearestStepIn12`, `offsetFromStepIn12`, `tied`. Provenance: plane source `montana-lidar-dsm-3ft` (tier `M1`, captured 2019-05); ridge, hip and valley `dsm-plane-intersection`; eave and rake `state-footprint-outline`. Confidence is always `estimate`.
+- `fieldConfirm`: `faces` (the main faces that need a gauge reading: `planeId`, `label`, `azimuthDeg`, `areaFt2`, `rasterPitchIn12`) and `tapes` (two edges to tape: `edgeId`, `type`, `modelLengthFt`, end points). The studio form and `mt_field.recompute` read it.
+- `aerial`: the cropped city aerial `file`, `widthPx`, `heightPx`, `mPerPx`, `x0`, `y0` (local coordinates of its top-left corner: x = x0 + col * mPerPx, y = y0 - row * mPerPx).
+- `building`: `yearBuilt`, `stories`, `permits` (type, issued, status), `footprintAreaFt2`, `footprintAvgHeightFt`. `checks.fit` has the fitting counts, `checks.datumShiftMercM` the aerial shift.
+- `summary.areaRange` uses the desk tolerances (0.30 m outline, pitch error at least 1 degree).
