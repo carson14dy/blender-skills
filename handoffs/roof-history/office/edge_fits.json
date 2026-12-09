@@ -104,6 +104,20 @@
      "coverage": 1.0,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -6.0,
+    "bandOuterPx": -6.0,
+    "bandWidthCm": 0.0,
+    "bandOuterBeyondLineCm": -31.0,
+    "bandContrast": -2.0,
+    "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow",
+    "line": "plain roof edge or unresolved",
+    "inwardToDripEdgeM": [
+     0.0,
+     0.0
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "E_up": {
@@ -200,6 +214,20 @@
      "coverage": 1.0,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -5.5,
+    "bandOuterPx": -4.0,
+    "bandWidthCm": 8.0,
+    "bandOuterBeyondLineCm": -20.0,
+    "bandContrast": 0.0,
+    "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow",
+    "line": "plain roof edge or unresolved",
+    "inwardToDripEdgeM": [
+     0.0,
+     0.0
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "G_east": {
@@ -317,6 +345,20 @@
      "coverage": 0.81,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -3.5,
+    "bandOuterPx": -0.5,
+    "bandWidthCm": 15.0,
+    "bandOuterBeyondLineCm": -3.0,
+    "bandContrast": 21.0,
+    "reading": "outer lip of a lit band on the roof side: gutter (or fascia top); the line is the outer edge",
+    "line": "gutter outer lip (or fascia top)",
+    "inwardToDripEdgeM": [
+     0.11,
+     0.03
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "G_north": {
@@ -420,6 +462,20 @@
      "coverage": 0.77,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -6.0,
+    "bandOuterPx": -6.0,
+    "bandWidthCm": 0.0,
+    "bandOuterBeyondLineCm": -31.0,
+    "bandContrast": -3.0,
+    "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow",
+    "line": "plain roof edge or unresolved",
+    "inwardToDripEdgeM": [
+     0.0,
+     0.0
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "G_south": {
@@ -537,6 +593,20 @@
      "coverage": 1.0,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": 3.0,
+    "bandOuterPx": 6.5,
+    "bandWidthCm": 18.0,
+    "bandOuterBeyondLineCm": 33.0,
+    "bandContrast": 2.0,
+    "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow",
+    "line": "plain roof edge or unresolved",
+    "inwardToDripEdgeM": [
+     0.0,
+     0.0
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "G_west": {
@@ -654,6 +724,20 @@
      "coverage": 0.9,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -0.5,
+    "bandOuterPx": 5.0,
+    "bandWidthCm": 28.0,
+    "bandOuterBeyondLineCm": 26.0,
+    "bandContrast": 43.0,
+    "reading": "lit band outside the line: the line is the roof/gutter boundary; the outer lip is further out",
+    "line": "roof/gutter boundary, lip further out",
+    "inwardToDripEdgeM": [
+     0.0,
+     0.0
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "N_eave": {
@@ -771,6 +855,20 @@
      "coverage": 0.89,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -4.0,
+    "bandOuterPx": -0.5,
+    "bandWidthCm": 18.0,
+    "bandOuterBeyondLineCm": -3.0,
+    "bandContrast": 32.0,
+    "reading": "outer lip of a lit band on the roof side: gutter (or fascia top); the line is the outer edge",
+    "line": "gutter outer lip (or fascia top)",
+    "inwardToDripEdgeM": [
+     0.11,
+     0.03
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "Ridge": {
@@ -984,6 +1082,20 @@
      "coverage": 0.94,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -4.0,
+    "bandOuterPx": 0.0,
+    "bandWidthCm": 20.0,
+    "bandOuterBeyondLineCm": 0.0,
+    "bandContrast": 24.0,
+    "reading": "outer lip of a lit band on the roof side: gutter (or fascia top); the line is the outer edge",
+    "line": "gutter outer lip (or fascia top)",
+    "inwardToDripEdgeM": [
+     0.11,
+     0.03
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "W_lo": {
@@ -1080,6 +1192,20 @@
      "coverage": 0.81,
      "reliable": true
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -5.5,
+    "bandOuterPx": -5.5,
+    "bandWidthCm": 0.0,
+    "bandOuterBeyondLineCm": -28.0,
+    "bandContrast": -0.0,
+    "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow",
+    "line": "plain roof edge or unresolved",
+    "inwardToDripEdgeM": [
+     0.0,
+     0.0
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   },
   "W_up": {
@@ -1176,6 +1302,20 @@
      "coverage": 0.93,
      "reliable": false
     }
+   },
+   "edgeReading2023": {
+    "bandInnerPx": -6.0,
+    "bandOuterPx": -6.0,
+    "bandWidthCm": 0.0,
+    "bandOuterBeyondLineCm": -31.0,
+    "bandContrast": -0.0,
+    "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow",
+    "line": "plain roof edge or unresolved",
+    "inwardToDripEdgeM": [
+     0.0,
+     0.0
+    ],
+    "inwardNote": "ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip."
    }
   }
  }

@@ -80,3 +80,16 @@ def test_committed_outputs_match_a_rerun():
     assert abs(poly["planAreaM2"] - out["areaM2"]) < 0.05
     ans = json.load(open(os.path.join(OFFICE, "answers.json")))
     assert 3.5 < ans["a_east_eave"]["E_up"]["garageEastEaveBeyondWallM"] < 5.0
+
+
+def test_follow_up_files():
+    pen = json.load(open(os.path.join(OFFICE, "penetrations.json")))
+    byname = {i["name"]: i for i in pen["items"]}
+    ch = byname["east brick chimney structure (both caps, centre)"]
+    assert ch["sdBetweenEpochsM"] < 0.4 and 1.0 < ch["meanLocalM"][0] < 2.5
+    for k in ("pipe boot A (main south slope)", "pipe boot B (main south slope)", "pipe boot C (garage east plane)"):
+        assert byname[k]["sdBetweenEpochsM"] < 0.25
+    er = json.load(open(os.path.join(OFFICE, "edge_reading_2023.json")))
+    assert er["N_eave"]["reading"].startswith("outer lip") and er["S_main"]["reading"].startswith("outer lip")
+    ef = json.load(open(os.path.join(OFFICE, "edge_fits.json")))
+    assert ef["edges"]["N_eave"]["edgeReading2023"]["inwardToDripEdgeM"][0] == 0.11

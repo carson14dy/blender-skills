@@ -1,0 +1,246 @@
+{
+ "about": "Roof penetrations found as bright blobs on the 2023 and 2026 aerials (and the 2020 chimney and white box), lean-free plan positions of their tops in the local frame (x east, y north, m, state address point) using the epoch lean and registration of reconcile.json. Reading error 0.15 m; the common lean adds the last column. Exclude a disc of radius 0.6 m (chimney 0.8 m x 1.4 m footprint) from roof-plane fits.",
+ "items": [
+  {
+   "name": "chimney cap 1 (north, lit top)",
+   "plane": "N",
+   "epochs": {
+    "city-2023-04-15": {
+     "cropPx": [
+      404,
+      289
+     ],
+     "leanFreeLocalM": [
+      1.8,
+      3.75
+     ],
+     "topHeightAboveGroundM": 6.48
+    },
+    "city-2026": {
+     "cropPx": [
+      402,
+      291
+     ],
+     "leanFreeLocalM": [
+      1.68,
+      3.23
+     ],
+     "topHeightAboveGroundM": 6.59
+    }
+   },
+   "meanLocalM": [
+    1.74,
+    3.49
+   ],
+   "sdBetweenEpochsM": 0.37,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.57,
+   "valueLabel": "Inferred"
+  },
+  {
+   "name": "chimney cap 2 (south of cap 1)",
+   "plane": "N",
+   "epochs": {
+    "city-2023-04-15": {
+     "cropPx": [
+      400,
+      305
+     ],
+     "leanFreeLocalM": [
+      1.58,
+      2.93
+     ],
+     "topHeightAboveGroundM": 6.66
+    }
+   },
+   "meanLocalM": [
+    1.58,
+    2.93
+   ],
+   "sdBetweenEpochsM": null,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.58,
+   "valueLabel": "Inferred"
+  },
+  {
+   "name": "east brick chimney structure (both caps, centre)",
+   "plane": "N",
+   "epochs": {
+    "city-2023-04-15": {
+     "cropPx": [
+      397.5,
+      295.0
+     ],
+     "leanFreeLocalM": [
+      1.49,
+      3.45
+     ],
+     "topHeightAboveGroundM": 6.25
+    },
+    "city-2026": {
+     "cropPx": [
+      404.0,
+      289.5
+     ],
+     "leanFreeLocalM": [
+      1.8,
+      3.33
+     ],
+     "topHeightAboveGroundM": 6.26
+    },
+    "city-2020": {
+     "cropPx": [
+      380.0,
+      292.0
+     ],
+     "leanFreeLocalM": [
+      1.83,
+      3.85
+     ],
+     "topHeightAboveGroundM": 6.15
+    }
+   },
+   "meanLocalM": [
+    1.71,
+    3.54
+   ],
+   "sdBetweenEpochsM": 0.27,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.54,
+   "valueLabel": "Inferred"
+  },
+  {
+   "name": "west white box with round metal cap (2020 only)",
+   "plane": "N",
+   "epochs": {
+    "city-2020": {
+     "cropPx": [
+      299.0,
+      281.0
+     ],
+     "leanFreeLocalM": [
+      -2.3,
+      4.41
+     ],
+     "topHeightAboveGroundM": 6.17
+    }
+   },
+   "meanLocalM": [
+    -2.3,
+    4.41
+   ],
+   "sdBetweenEpochsM": null,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.53,
+   "valueLabel": "Inferred"
+  },
+  {
+   "name": "pipe boot A (main south slope)",
+   "plane": "S",
+   "epochs": {
+    "city-2023-04-15": {
+     "cropPx": [
+      293,
+      378
+     ],
+     "leanFreeLocalM": [
+      -3.77,
+      -0.76
+     ],
+     "topHeightAboveGroundM": 5.18
+    },
+    "city-2026": {
+     "cropPx": [
+      297,
+      367
+     ],
+     "leanFreeLocalM": [
+      -3.58,
+      -0.54
+     ],
+     "topHeightAboveGroundM": 5.3
+    }
+   },
+   "meanLocalM": [
+    -3.68,
+    -0.65
+   ],
+   "sdBetweenEpochsM": 0.15,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.45,
+   "valueLabel": "Inferred"
+  },
+  {
+   "name": "pipe boot B (main south slope)",
+   "plane": "S",
+   "epochs": {
+    "city-2023-04-15": {
+     "cropPx": [
+      329,
+      393
+     ],
+     "leanFreeLocalM": [
+      -1.92,
+      -1.52
+     ],
+     "topHeightAboveGroundM": 4.97
+    },
+    "city-2026": {
+     "cropPx": [
+      331,
+      387
+     ],
+     "leanFreeLocalM": [
+      -1.82,
+      -1.54
+     ],
+     "topHeightAboveGroundM": 4.98
+    }
+   },
+   "meanLocalM": [
+    -1.87,
+    -1.53
+   ],
+   "sdBetweenEpochsM": 0.07,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.43,
+   "valueLabel": "Inferred"
+  },
+  {
+   "name": "pipe boot C (garage east plane)",
+   "plane": "GE",
+   "epochs": {
+    "city-2023-04-15": {
+     "cropPx": [
+      469,
+      535
+     ],
+     "leanFreeLocalM": [
+      5.22,
+      -8.77
+     ],
+     "topHeightAboveGroundM": 5.05
+    },
+    "city-2026": {
+     "cropPx": [
+      473,
+      533
+     ],
+     "leanFreeLocalM": [
+      5.43,
+      -8.99
+     ],
+     "topHeightAboveGroundM": 4.97
+    }
+   },
+   "meanLocalM": [
+    5.33,
+    -8.88
+   ],
+   "sdBetweenEpochsM": 0.15,
+   "sdReadingM": 0.15,
+   "sdCommonLeanM": 0.43,
+   "valueLabel": "Inferred"
+  }
+ ]
+}

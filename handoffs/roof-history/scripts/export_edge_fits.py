@@ -52,6 +52,15 @@ def main(argv=None):
                 item["perEpoch"][e] = {"pointLocal": l["p"].round(3).tolist(), "directionLocal": l["u"].round(5).tolist(), "sigmaFitM": round(l["sig_fit_m"], 3),
                                        "rmsPx": round(l["rms_px"], 2), "coverage": round(l["coverage"], 2), "reliable": bool(rc.good(l, 1.2))}
         res["edges"][k] = item
+    er_path = os.path.join(base, "edge_reading_2023.json")
+    if os.path.exists(er_path):
+        er = json.load(open(er_path))
+        for k, r in er.items():
+            if k in res["edges"]:
+                lip = r["reading"].startswith("outer lip")
+                res["edges"][k]["edgeReading2023"] = dict(r, line="gutter outer lip (or fascia top)" if lip else ("roof/gutter boundary, lip further out" if r["reading"].startswith("lit band outside") else "plain roof edge or unresolved"),
+                                                          inwardToDripEdgeM=[0.11, 0.03] if lip else [0.0, 0.0],
+                                                          inwardNote="ASSUMED 4 to 5 in (0.11 +- 0.03 m) between a gutter's outer lip and the drip edge, per the coordinator; not measured here. 0 for lines that are not a gutter lip.")
     json.dump(res, open(a.out, "w"), indent=1)
     print("wrote %s (%d edges)" % (a.out, len(res["edges"])))
     return 0

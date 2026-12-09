@@ -1,0 +1,82 @@
+{
+ "N_eave": {
+  "bandInnerPx": -3.5,
+  "bandOuterPx": -0.5,
+  "bandWidthCm": 15.0,
+  "bandOuterBeyondLineCm": -3.0,
+  "bandContrast": 35.0,
+  "reading": "outer lip of a lit band on the roof side: gutter (or fascia top); the line is the outer edge"
+ },
+ "S_main": {
+  "bandInnerPx": -3.5,
+  "bandOuterPx": -0.5,
+  "bandWidthCm": 15.0,
+  "bandOuterBeyondLineCm": -3.0,
+  "bandContrast": 30.0,
+  "reading": "outer lip of a lit band on the roof side: gutter (or fascia top); the line is the outer edge"
+ },
+ "G_west": {
+  "bandInnerPx": -7.5,
+  "bandOuterPx": -5.5,
+  "bandWidthCm": 10.0,
+  "bandOuterBeyondLineCm": -28.0,
+  "bandContrast": 1.0,
+  "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow"
+ },
+ "G_east": {
+  "bandInnerPx": -6.0,
+  "bandOuterPx": -6.0,
+  "bandWidthCm": 0.0,
+  "bandOuterBeyondLineCm": -31.0,
+  "bandContrast": -8.0,
+  "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow"
+ },
+ "G_south": {
+  "bandInnerPx": -2.5,
+  "bandOuterPx": -1.0,
+  "bandWidthCm": 8.0,
+  "bandOuterBeyondLineCm": -5.0,
+  "bandContrast": 1.0,
+  "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow"
+ },
+ "G_north": {
+  "bandInnerPx": 3.5,
+  "bandOuterPx": 3.5,
+  "bandWidthCm": 0.0,
+  "bandOuterBeyondLineCm": 18.0,
+  "bandContrast": -4.0,
+  "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow"
+ },
+ "W_lo": {
+  "bandInnerPx": -4.5,
+  "bandOuterPx": -2.0,
+  "bandWidthCm": 13.0,
+  "bandOuterBeyondLineCm": -10.0,
+  "bandContrast": 2.0,
+  "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow"
+ },
+ "E_lo": {
+  "bandInnerPx": -6.5,
+  "bandOuterPx": -1.0,
+  "bandWidthCm": 28.0,
+  "bandOuterBeyondLineCm": -5.0,
+  "bandContrast": 17.0,
+  "reading": "outer lip of a lit band on the roof side: gutter (or fascia top); the line is the outer edge"
+ },
+ "W_up": {
+  "bandInnerPx": -4.5,
+  "bandOuterPx": -2.0,
+  "bandWidthCm": 13.0,
+  "bandOuterBeyondLineCm": -10.0,
+  "bandContrast": 2.0,
+  "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow"
+ },
+ "E_up": {
+  "bandInnerPx": -0.5,
+  "bandOuterPx": 14.0,
+  "bandWidthCm": 74.0,
+  "bandOuterBeyondLineCm": 71.0,
+  "bandContrast": 13.0,
+  "reading": "no clear lit band: plain roof edge (rake, drip edge or shingle edge), or shadow"
+ }
+}

@@ -20,9 +20,15 @@ So the 2019 lidar surface is valid for the **shape** of every roof part. What di
 before the 2022 re-roof, dark grey after (the 9 clear pre-roof epochs read luminance 182 to 223 and the haze-affected 2018 tile 162; the 7
 usable post-roof epochs 126 to 156, bracketed between 2021-08-29 and 2023-04-15 and consistent with the permit applied 2021-12-17, final
 2022-03-10); (2) the **deck** north of the house: planks visible 2018-08-13, not visible 2011-07-10, consistent with the deck permit
-applied 2015-07-31 (expired 2018-10-10); the 2019 lidar footprint (2,721 ft²) therefore includes the deck and rail; (3) a **white
-rooftop box with a round fan dome** (about 0.7 x 0.9 m, on the north slope west of the east chimney) seen in the 2020 image and gone in
-2023 and 2026 (taken off in the re-roof, not a shape change); (4) a solar permit applied 2026-08-13 (issued 2026-08-17) is **after every
+applied 2015-07-31 (expired 2018-10-10); the 2019 lidar footprint (2,721 ft²) therefore includes the deck and rail; (3) the **chimneys and vents**: the east brick chimney structure (two lit caps, 0.8 x 1.4 m, 2.5 x 4.5 ft, which fits a 2 x 2 ft and a 2 x 3 ft
+chimney end to end) is on the 2020, 2023 and 2026 images at the same place (lean-free plan position (1.7, 3.5) m, spread between epochs
+0.27 m); a **white box with a round metal cap** about 0.7 x 0.9 m stood on the north slope west of it at (−2.3, 4.4) m on the 2020 image and is
+**gone on 2023 and 2026** (removed in the re-roof, not a shape change). The three pipe boots (two on the main south slope at (−3.7, −0.7)
+and (−1.9, −1.5) m, one on the garage east plane at (5.3, −8.9) m) are on both 2023 and 2026 and agree between epochs to 0.07 to 0.15 m
+after lean correction. The owner's two chimneys and the street photo's brick chimney plus box chimney with a metal top match the **2020**
+roof (box present) and the 2023/2026 roof only if the two caps of the east structure are the two chimneys; the box is not on either later
+image, so a 3D listing mesh that shows it was built from pre-re-roof imagery. Unresolved from the air; one look on site settles it
+(`penetrations.json`); (4) a solar permit applied 2026-08-13 (issued 2026-08-17) is **after every
 image** here; the owner says there are no panels; nothing in the imagery shows any.
 
 ## 2. Epochs (oldest to newest)

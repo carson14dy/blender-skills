@@ -162,3 +162,66 @@ are within 2σ of the consensus once their own tolerance (±10%) is allowed. The
 `consensus.geojson` (EPSG:6514: outline, vertices with ±, edges with ±, consensus lines), `edge_fits.json` (every epoch's and the consensus
 line per edge for the precision lane), `traces/*.geojson`, `reconcile.json`, `answers.json`, `compare.json`, `scripts/` (tested), credits in
 `timeline.md`.
+
+## 7. Follow-ups (coordinator's questions, after the first report)
+
+**Blind or not.** The three City epochs were traced from rough edges read by eye and then fitted as whole-edge lines. I had read Worker H's
+first clicked 2023 polygon (area 2,533 ft², NW/NE/SW corner pixels) before tracing, but not its east set-back number (4.65 ± 0.3 m, 0fcb5c1)
+or its later vertex files; the set-back was measured here on every epoch before comparing. Comparison afterwards: H's lane-format 2023
+vertices and my uncorrected single-epoch 2023 vertices differ by 0.05 to 0.5 m (mean 0.2 m; largest SW −0.48 m, J7 +0.33 m, E3 +0.34 m);
+H's set-back (main NE corner to the garage east eave line) 4.65 m equals my own 4.66 m on the same corner, and my consensus value is
+4.4 ± 0.2 m (upper east edge) and 4.2 ± 0.2 m (lower), i.e. the same within 1σ. The owner has since confirmed the garage sticks out east, so
+only the size is open: **4.2 to 4.7 m (14 to 15 ft), ± 0.2 to 0.3 m**; it is measured with confidence on 2023 only (every other epoch has a
+tree on the east side), and Wayback 2011 and 2018 do not contradict it (§3a).
+
+**Is my line the gutter lip, the drip edge or the shingle edge?** From the mean intensity profile across each edge on 2023 and 2026
+(`edge_reading.py`, `edge_reading_2023.json`, `edge_reading_2026.json`; a plan view cannot tell a gutter from a fascia or a drip edge, so
+this is a reading of the picture, to be checked on site):
+
+| Edge | 2023 | 2026 | Reading |
+|---|---|---|---|
+| North eave | lit band 18 cm wide on the roof side, outer half-maximum 3 cm inside the line | 15 cm, 3 cm | line = **outer lip** of a gutter (or fascia top) |
+| Main south eave | 20 cm, 0 cm | 15 cm, 3 cm | **outer lip** |
+| Garage east eave | 15 cm, 3 cm | in tree shadow | **outer lip** |
+| Garage west eave | lit band 28 cm wide **outside** the line (outer edge 26 cm beyond it) | in shadow | line = the **roof/gutter boundary**; the outer lip is 26 cm further out (some of it may be wall face seen through lean) |
+| Garage south gable edge | no band (contrast 2) | none | plain roof edge, low contrast |
+| Both west rakes, both east rakes, garage north edge | no lit band | none (east lower rake in 2026: 28 cm band) | plain roof edge: rake board, drip edge or shingle edge, not separable |
+
+So the outline mixes definitions: lips on three eaves, the roof/gutter boundary on the fourth, plain roof edges on the rakes. The 0.10 m
+edge-definition ± covers a 0.11 m lip-to-drip-edge step but not the 0.26 m on the garage west eave. If the coordinator's 4 to 5 in
+(0.11 ± 0.03 m) between a gutter lip and the drip edge holds, converting the three lip edges (north 15.8 m, south 11.2 m, garage east 8.2 m,
+35.2 m together) to drip edge moves the plan area by −3.9 m² = **−42 ± 15 ft²** (−1.6%), about 0.4 square, and the perimeter by −1 to −2 ft;
+the consensus area 2,605 ± 35 ft² becomes about 2,563 ft² on a drip-edge definition. `edge_fits.json` carries `edgeReading2023` and
+`inwardToDripEdgeM` per line (0.11 ± 0.03 assumed for lip lines, 0 otherwise). The street photos show gutters on the south front, which agrees
+with the south band here; this lane sees a lit band on the north and garage east eaves too (a gutter or a lit fascia top), so those
+are not independent of the owner's description.
+
+**Garage ridge position.** The garage ridge shows as a lit/unlit boundary on 2026 (fit rms 0.36 px, direction −13.7°, parallel to the
+garage eaves). Lean-corrected with that epoch's b and a, it meets the garage south gable edge at (4.29, −12.28) m, **0.51 ± 0.05 of the
+gable span from the west corner** (span 9.39 m). The lidar planes give 0.49. The street-photo lane's 0.395 ± 0.05 is 1.6σ from this
+(not a CONFLICT); the desk model's 0.605 is 1.5σ the other way, and the desk figure was made on the state footprint polygon, which is turned
+and shifted at the garage. So the aerials and the lidar put the ridge near the middle of the gable, the photo a little west of it. The
+garage's two eave corners being level (street photo, owner) is consistent with the lean-free eave heights here (3.68 m west eave, 3.74 m east
+eave above ground from the lidar planes, within 0.4 m).
+
+**Is the north slope one plane? Yes, on every epoch.** The 2019 lidar fits one plane to 74 cells with rms 0.053 m (pitch 17.4°, azimuth
+13°); on the images no break, valley, dormer or jog shows on the north slope on 2020, 2023, 2026 (or the 2011 and 2018 Wayback tiles); the
+ridge is one straight line (fit rms 0.2 to 0.5 px on three epochs) and the north eave is straight. The only things on that slope are the
+chimney structure and, in 2020 only, the white box. The listing mesh's "vent cluster east of centre on the north slope" has no counterpart
+on any aerial: the pipe boots are on the south slope (two) and the garage east plane (one), which a view from the back would not show.
+
+**Chimneys and vents** (`penetrations.json`, lean-free plan positions of the tops in the local frame, ± 0.15 m reading, the common lean adds
+about ± 0.5 m; the precision lane should cut at least a 0.6 m radius disc round each out of its plane fits):
+
+| Object | x east, y north (m) | epochs | between-epoch sd |
+|---|---|---|---|
+| East brick chimney structure, centre (two caps, 0.8 x 1.4 m footprint) | (1.71, 3.54) | 2020, 2023, 2026 | 0.27 m |
+| cap 1 / cap 2 of that structure | (1.74, 3.49) / (1.58, 2.93) | 2023 (cap 1 also 2026) | |
+| white box with round metal cap | (−2.30, 4.41) | 2020 only | |
+| pipe boot A, main south slope | (−3.68, −0.65) | 2023, 2026 | 0.15 m |
+| pipe boot B, main south slope | (−1.87, −1.53) | 2023, 2026 | 0.07 m |
+| pipe boot C, garage east plane | (5.33, −8.88) | 2023, 2026 | 0.15 m |
+
+The east structure sits 2.8 m below the ridge on the north slope, 2.3 m east of the ridge's mid point; the box (2020) 1.7 m west of it. The
+agreement of every object between epochs to 0.07 to 0.27 m (uncorrected: up to 1.1 m for the chimney) is an independent check of the lean
+correction at roof height.
