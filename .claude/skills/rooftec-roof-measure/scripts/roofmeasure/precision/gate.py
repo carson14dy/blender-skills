@@ -43,7 +43,7 @@ def footprint_for(house, seed):
     return o.buffer(float(rng.normal(0, 0.25))).simplify(0.2)
 
 
-def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None, tape_sigma_m=None, blind=False):
+def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SIGMA_SYS_M, log=None, tape_sigma_m=None, blind=False, tape_placement=False):
     t0 = time.time()
     house = S.random_house(seed, kind)
     dsm = S.make_dsm(house, seed, stat=stat)
@@ -68,6 +68,16 @@ def run_house(seed, kind=None, stat="mean", sensor_kwargs=None, sigma_sys_m=F.SI
             r = B.measure_blind(dsm, ortho, footprint_for(house, seed), log=log)
             out["topology"] = r["topology"]
         else:
+            if tape_sigma_m and tape_placement:
+                # wing placement tapes on top of the two: the garage (wing) width and the main south eave piece west of the wing
+                tl = {l["id"]: l for l in WG.lines(house.wings)}
+                pd = WG.plan_dims(house.wings)
+                extra = []
+                if len(house.wings) > 1:
+                    extra.append(("W1.span", pd["W1.span"] + rng.normal(0, tape_sigma_m), tape_sigma_m))
+                if "eave:W0.A#0" in tl:
+                    extra.append(("eave:W0.A#0", tl["eave:W0.A#0"]["lengthM"] + rng.normal(0, tape_sigma_m), tape_sigma_m))
+                tapes = tuple(tapes) + tuple(extra)
             r = P.measure(ws0, th0, fixed, dsm, ortho, sigma_sys_m=sigma_sys_m, log=log, tapes=tapes)
     except Exception as ex:                       # a house the algorithm cannot handle is a failure, counted
         out["error"] = repr(ex)
