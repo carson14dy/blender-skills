@@ -59,23 +59,35 @@
         "rows": [
           [
             "Roof area",
-            "2,911 sq ft \u00b7 29.1 \u00b1 2.6 sq (Inferred, desk estimate)"
+            "2,736 sq ft \u00b7 27.37 \u00b1 2.6 sq (Inferred, desk estimate)"
           ],
           [
             "Pitch",
-            "3.8/12 \u00b1 0.3 predominant (Inferred, not gauged)"
+            "3.8/12 \u00b1 0.2 main (Inferred) \u00b7 3.9/12 \u00b1 0.5 garage (Draft), not gauged"
           ],
           [
             "Ridge cap / valley",
-            "92 ft / 27 ft (Inferred)"
+            "88 ft (Inferred) / 24 ft in 2 valleys (Draft)"
           ],
           [
             "Eaves / rakes",
-            "126 ft / 130 ft (Inferred)"
+            "144 ft / 109 ft (Inferred)"
+          ],
+          [
+            "Wall flashing",
+            "0 ft (none in the desk fit)"
           ],
           [
             "Tier",
             "Desk estimate: no priced list until field-confirmed"
+          ],
+          [
+            "Renders",
+            "pending the GPU run (0 of 3 stills, 0 of 2 crops, no turntable yet)"
+          ],
+          [
+            "House body",
+            "pending (the walls, openings and deck come from the house-body lane)"
           ]
         ]
       },
@@ -84,7 +96,9 @@
         "bearing": 200,
         "elevation": 30,
         "note": "from the south-east corner"
-      }
+      },
+      "report": "houses/missoula-office/report.html",
+      "media": "houses/missoula-office/media.json"
     }
   ]
 }

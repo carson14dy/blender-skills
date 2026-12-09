@@ -1,7 +1,7 @@
 // Number guard: the studio's roof numbers must not change when files are shrunk or branches are merged.
 //   LAB_URL=http://127.0.0.1:8765 node numbers.js        (serve.py must be running on the site to check)
-// Sioux Falls test house 23.9 sq; Missoula office 29.1 sq desk estimate, 31.1 sq for the field example
-// (4/12 on every face, both tapes 3 % longer than the model). Also prints line lengths and the pitch chip.
+// Sioux Falls test house 23.9 sq; Missoula office: the desk estimate is read from the site's own roof.json (27.37 sq, final roof ac5b9d9),
+// 29.15 sq for the field example (4/12 on every face, both tapes 3 % longer than the model). Also prints line lengths and the pitch chip.
 // Exit code 1 when a number is off.
 const { open } = require('./lib');
 const BASE = process.env.LAB_URL || 'http://127.0.0.1:8765';
@@ -20,12 +20,13 @@ const read = (page) => page.evaluate(() => {
   o = await open({ url: `${BASE}/?measured=missoula-office&tab=list` });
   const { page } = o; page.setDefaultTimeout(120000);
   await page.waitForSelector('#quotePane .sf-card');
-  out.desk = await read(page); chk('Missoula desk squares', out.desk.squares, 29.1);
+  const deskRef = await page.evaluate(async () => (await (await fetch('houses/missoula-office/roof.json')).json()).summary.squares);
+  out.desk = await read(page); chk('Missoula desk squares (roof.json)', out.desk.squares, deskRef);
   const spec = await page.evaluate(() => { const m = window.roofStudio.measure.state(); return { tapes: m.doc.fieldConfirm.tapes.map((t) => t.modelLengthFt), faces: m.doc.fieldConfirm.faces.map((f) => f.planeId) }; });
   for (const id of spec.faces) await page.fill(`#mfG${id}`, '4');
   for (let i = 0; i < 2; i++) { const ft = spec.tapes[i] * 1.03; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); }
   await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(1200);
-  out.fieldExample = await read(page); chk('Missoula field example squares', out.fieldExample.squares, 31.1);
+  out.fieldExample = await read(page); chk('Missoula field example squares', out.fieldExample.squares, 29.15);
   await o.browser.close();
   console.log(JSON.stringify(out, null, 1));
   process.exit(out.fails.length ? 1 : 0);

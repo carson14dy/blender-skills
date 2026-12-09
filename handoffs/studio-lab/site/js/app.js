@@ -947,7 +947,7 @@ async function loadMeasuredIndex() {
     card.innerHTML = `<button class="mc-thumb" type="button" hidden><img alt="" loading="lazy" decoding="async"></button>
       <div class="mc-head"><b></b><span class="hint"></span></div>
       <table class="takeoff mc-table"></table>
-      <div class="row"><button class="btn primary" type="button">Open project</button><a class="btn" target="_blank" rel="noopener">Report</a></div>`;
+      <div class="row"><button class="btn primary" type="button">Open project</button><a class="btn" data-link="report" target="_blank" rel="noopener">Report</a><a class="btn" data-link="renders" target="_blank" rel="noopener">Renders</a></div>`;
     card.querySelector('b').textContent = h.label;
     card.querySelector('.hint').textContent = h.subtitle || '';
     card.querySelector('.mc-table').innerHTML = (k.rows || []).map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
@@ -959,8 +959,9 @@ async function loadMeasuredIndex() {
       tb.onclick = () => openMeasuredHouse(h.id);
       img.onerror = () => { tb.hidden = true; };
     }
-    const a = card.querySelector('a');
+    const a = card.querySelector('a[data-link="report"]'), r = card.querySelector('a[data-link="renders"]');
     if (h.report) a.href = h.report; else a.remove();
+    if (h.report && h.media) r.href = `${h.report}#s-renders`; else r.remove(); // renders are shown in the project's report (media.json lists the slots)
     list.append(card);
   }
 }
@@ -981,7 +982,7 @@ async function openMeasuredHouse(id, { instant = false } = {}) {
   } else if (Number.isFinite(h.lat)) sunUI.setLocation({ lat: h.lat, lon: S.sun.lon, tz: S.sun.tz });
   $('pHouse').value = `m:${h.id}`;
   document.querySelectorAll('.measured-card').forEach((c) => c.classList.toggle('active', c.dataset.id === h.id));
-  await loadHouseModel(h.glb, { verified: detail.verified || h.verified || null, label: h.label });
+  await loadHouseModel(h.glb, { verified: detail.verified || h.verified || null, label: h.label, body: h.body || null });
   if (h.measure) await measureUI.open(h, detail.verified || h.verified || null); else measureUI.close();
   if (h.view && Number.isFinite(h.view.bearing)) { S.houseView = h.view; frameHouseView(h.view, instant); } else S.houseView = null;
   const nameBox = document.getElementById('sfJobName');
@@ -1039,16 +1040,26 @@ async function loadHouseModel(fileOrUrl, opts = {}) {
       gltf = await loader.loadAsync(url);
     }
     const root = gltf.scene;
+    // House body (walls, openings, deck) of a measured job: a separate glTF in the roof's own frame. It joins the roof for
+    // placement (so the walls stand on the ground) and is added back after the roof planes are found, so it is never roof.
+    let bodyScene = null;
+    if (opts.body) {
+      try { bodyScene = (await loader.parseAsync(await embeddedGltfToGlb(opts.body), '')).scene; bodyScene.name = 'HouseBody'; }
+      catch (e) { toast(`The house body could not be loaded (${e.message || e}); showing the roof alone.`); }
+    }
     const unit = Number($('pUnits').value) || 1;
     root.scale.setScalar(unit);
+    if (bodyScene) root.add(bodyScene);
     root.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(root);
     root.position.x -= (box.min.x + box.max.x) / 2;
     root.position.z -= (box.min.z + box.max.z) / 2;
     root.position.y -= box.min.y;
+    if (bodyScene) root.remove(bodyScene);
     root.updateMatrixWorld(true);
     root.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
     const { planes, roofTris } = extractRoofPlanes(root);
+    if (bodyScene) { bodyScene.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); root.add(bodyScene); root.updateMatrixWorld(true); }
     if (!planes.length) throw new Error('No roof planes were found. Name the roof mesh "Roof" or check the model units.');
     // keep ground from the demo house, drop the procedural building
     if (house) { scene.remove(house.group); }
@@ -1066,7 +1077,7 @@ async function loadHouseModel(fileOrUrl, opts = {}) {
       mesh.geometry = stripped;
       swaps.push({ mesh, original, stripped });
     }
-    S.glb = { swaps, fileName: typeof fileOrUrl === 'string' ? fileOrUrl.split('/').pop() : fileOrUrl.name, verified: opts.verified || null };
+    S.glb = { swaps, fileName: typeof fileOrUrl === 'string' ? fileOrUrl.split('/').pop() : fileOrUrl.name, verified: opts.verified || null, body: bodyScene ? opts.body : null };
     $('origRow').hidden = false; $('pOrig').checked = false;
     if (layers) { scene.remove(layers.root); disposeTree(layers.root); }
     makeLayers(planes, house.segs);
@@ -1404,7 +1415,7 @@ const stores = createStoreUI({
 // Missoula measurement tiers: the tier label, the field-confirm form and the price lock (measure.js owns S.measure).
 const measureUI = createMeasureUI({
   S, toast, selectTab, onChange: () => { renderTakeoff(); updateChips(); },
-  loadModel: (url, opts) => loadHouseModel(url, opts),
+  loadModel: (url, opts) => loadHouseModel(url, { body: S.measuredHouses.find((x) => x.id === S.measure?.id)?.body || null, ...opts }),
 });
 
 // Tap a roof plane: its area, pitch, facing and covering (read-only).

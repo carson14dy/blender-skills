@@ -1,0 +1,77 @@
+{
+ "label": "rendered from the measured model (Illustrative, 3D look only)",
+ "renderLabel": "Illustrative: the 3D look only, not a quantity. Every number comes from the measurements in this report, never from an image.",
+ "status": "pending",
+ "stills": [
+  {
+   "name": "hero_street",
+   "src": "houses/missoula-office/media/hero_street.jpg",
+   "caption": "Street view (rendered)",
+   "label": "Illustrative",
+   "status": "pending",
+   "bytes": 0
+  },
+  {
+   "name": "aerial_34",
+   "src": "houses/missoula-office/media/aerial_34.jpg",
+   "caption": "Aerial 3/4 view (rendered)",
+   "label": "Illustrative",
+   "status": "pending",
+   "bytes": 0
+  },
+  {
+   "name": "top_down",
+   "src": "houses/missoula-office/media/top_down.jpg",
+   "caption": "Top-down view (rendered)",
+   "label": "Illustrative",
+   "status": "pending",
+   "bytes": 0
+  }
+ ],
+ "crops": [
+  {
+   "name": "eave",
+   "src": "houses/missoula-office/media/eave.jpg",
+   "caption": "Eave detail (rendered crop)",
+   "label": "Illustrative",
+   "status": "pending",
+   "bytes": 0
+  },
+  {
+   "name": "valley",
+   "src": "houses/missoula-office/media/valley.jpg",
+   "caption": "Valley detail (rendered crop)",
+   "label": "Illustrative",
+   "status": "pending",
+   "bytes": 0
+  }
+ ],
+ "video": {
+  "name": "turntable",
+  "src": "houses/missoula-office/media/turntable_1080p.mp4",
+  "caption": "Turntable, 1080p, rendered from the measured model.",
+  "label": "Illustrative",
+  "status": "pending",
+  "bytes": 0
+ },
+ "counts": {
+  "stills": 3,
+  "stillsReady": 0,
+  "crops": 2,
+  "cropsReady": 0,
+  "videoReady": false,
+  "allReady": false
+ },
+ "budget": {
+  "stillPx": 1600,
+  "stillMaxBytes": 295000,
+  "cropPx": 1200,
+  "cropMaxBytes": 180000,
+  "houseImageMaxBytes": 1500000
+ },
+ "note": "Stills and video are made from the measured model; the report and roof.json are the source of truth for every number. The 4K 16-bit PNGs are not in the site.",
+ "body": {
+  "status": "pending",
+  "text": "The house body (walls, foundation line, openings, deck, steps, soffit and gutters) is built from this roof and the lidar ground by the house-body lane and has not been added to this project yet. The studio shows the roof alone until it is."
+ }
+}

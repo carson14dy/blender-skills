@@ -1,5 +1,5 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
-// node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, office, lab, wasm, phone, dark, webgpu, iframe (default: all)
 const fs = require('fs');
 const { open, errors } = require('./lib');
 // LAB_URL: where serve.py runs; LAB_TEST_OUT: results and screenshots (default ./lab-test-output);
@@ -580,12 +580,112 @@ async function measure() {
   if (res.failed) process.exitCode = 1;
 }
 
+
+// The Missoula office as a project: its card (summary read from roof.json, report and renders links), the report page with the render
+// slots, the house body next to the roof when the site has one, the desk-estimate banner and the price lock, and the Sioux Falls card unchanged.
+async function office() {
+  const MH = 'missoula-office';
+  const res = { checks: {}, steps: {} };
+  const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
+  const getJson = async (u) => (await fetch(`${BASE}/${u}`)).json();
+  const entry = (await getJson('houses/index.json')).houses.find((h) => h.id === MH);
+  const media = await getJson(entry.media);
+  const roofDoc = await getJson(entry.measure);
+  const hasBody = !!entry.body;
+  res.state = { body: hasBody, media: media.status, stills: media.stills.map((x) => x.status), crops: media.crops.map((x) => x.status), video: media.video.status };
+  const bodyOf = () => { const R = window.roofStudio; let body = null; R.lab.houseRoot().traverse((o) => { if (o.name === 'HouseBody') body = o; }); let n = 0; body?.traverse((o) => { if (o.isMesh) n += 1; }); return { has: !!body, meshes: n }; };
+  for (const [name, w, h, mobile, scheme] of [['desktop-light', 1280, 900, false, 'light'], ['phone-dark', 390, 844, true, 'dark']]) {
+    const o = await open({ url: `${BASE}/?measured=${MH}&tab=project`, width: w, height: h, scheme, mobile });
+    const { page } = o; page.setDefaultTimeout(120000);
+    await page.waitForSelector('#measuredList .measured-card');
+    await page.waitForFunction(() => window.roofStudio.measure.state() && window.roofStudio.state.measure.squares > 0, null, { timeout: 60000 });
+    const card = await page.evaluate((id) => {
+      const c = document.querySelector(`#measuredList .measured-card[data-id="${id}"]`);
+      return { text: c.innerText, rows: [...c.querySelectorAll('.mc-table tr')].map((r) => r.innerText.replace(/\s+/g, ' ')), report: c.querySelector('a[data-link="report"]')?.getAttribute('href'),
+        renders: c.querySelector('a[data-link="renders"]')?.getAttribute('href'), thumb: c.querySelector('.mc-thumb img')?.getAttribute('src'), thumbHidden: c.querySelector('.mc-thumb')?.hidden,
+        sub: c.querySelector('.hint')?.innerText, active: c.classList.contains('active') };
+    }, MH);
+    const sf = await page.evaluate(() => { const c = document.querySelector('#measuredList .measured-card[data-id="1601-s-discovery-ave"]'); return { report: !!c.querySelector('a[data-link="report"]'), renders: !!c.querySelector('a[data-link="renders"]') }; });
+    res.steps[name] = { card, sf };
+    ok(`${name}: the office card is the open project`, card.active, card.active);
+    ok(`${name}: card summary shows the final roof.json numbers, not the stale 29.1`, card.rows.some((r) => r.includes(roofDoc.summary.squares.toFixed(2))) && !card.rows.some((r) => /29\.1|2,911/.test(r)), card.rows);
+    ok(`${name}: card labels (Inferred, Draft, not gauged, wall flashing 0 ft, 2 valleys)`, card.rows.some((r) => /Inferred/.test(r) && /Draft/.test(r) && /not gauged/.test(r)) && card.rows.some((r) => /Wall flashing 0 ft/.test(r)) && card.rows.some((r) => /2 valleys/.test(r)), card.rows);
+    ok(`${name}: card says desk estimate and no priced list`, /Desk estimate from a 2019 survey/.test(card.sub) && card.rows.some((r) => /no priced list until field-confirmed/.test(r)), [card.sub, card.rows]);
+    ok(`${name}: card has the report and renders links`, card.report === entry.report && card.renders === `${entry.report}#s-renders`, [card.report, card.renders]);
+    ok(`${name}: Sioux Falls card keeps its report and has no renders link`, sf.report && !sf.renders, sf);
+    ok(`${name}: thumbnail is the aerial crop`, card.thumb === entry.thumb && !card.thumbHidden, [card.thumb, card.thumbHidden]);
+    ok(`${name}: no street address in the card rows or subtitle`, !/\b\d{2,5} (?:[NSEW]\.? )?[A-Z0-9][A-Za-z0-9.]*(?: [A-Z][A-Za-z0-9.]*)? (?:St|Ave|Rd|Dr|Ln|Blvd|Way|Ct|Hwy)\b/.test(`${card.rows.join(' ')} ${card.sub}`), card);
+    ok(`${name}: card has no owner name`, !/de\s?young|carson/i.test(card.text), card.text.slice(0, 200));
+    await page.evaluate(() => document.querySelector('#measuredList .measured-card.active').scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
+    await page.screenshot({ path: `${SH}/office-${name}-card.png` });
+    if (name === 'desktop-light') {
+      const s = await page.evaluate(() => { const R = window.roofStudio; return { bar: document.getElementById('measureBar').innerText, locked: R.measure.locked(), tier: R.measure.state().tier, squares: R.state.measure.squares, planes: R.state.measure.planes }; });
+      const b = await page.evaluate(bodyOf);
+      res.steps.studio = { ...s, body: b };
+      ok('desk-estimate banner, tier and price lock', /Desk estimate from a 2019 survey/.test(s.bar) && s.locked && s.tier === 'desk-estimate', s);
+      ok('the roof is the final one: 4 planes, squares equal roof.json', s.planes === 4 && Math.abs(s.squares - roofDoc.summary.squares) < 0.05, [s.planes, s.squares]);
+      ok('house body in the scene exactly when the project has one', b.has === hasBody && (!hasBody || b.meshes > 0), [b, hasBody]);
+      await page.click('.tab[data-tab="list"]'); await page.waitForSelector('#quotePane .sf-card');
+      const list = await page.evaluate(() => document.getElementById('quotePane').innerText);
+      ok('List shows quantities, says Prices are locked, shows no $', /Prices are locked/.test(list) && !/\$/.test(list), list.slice(0, 200));
+      if (hasBody) {
+        const sp = await page.evaluate(() => window.roofStudio.measure.state().doc.fieldConfirm);
+        for (const fc of sp.faces) await page.fill(`#mfG${fc.planeId}`, '4');
+        for (let i = 0; i < 2; i++) { const ft = sp.tapes[i].modelLengthFt; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); }
+        await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
+        const f = await page.evaluate(() => ({ planes: window.roofStudio.state.measure.planes }));
+        const fb = await page.evaluate(bodyOf);
+        ok('the body survives a field-confirm rebuild of the roof', fb.has && fb.meshes === b.meshes && f.planes === 4, [fb, f]);
+      }
+      await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+      await page.screenshot({ path: `${SH}/office-${name}-studio.png` });
+    }
+    res.steps[name].errors = errors(o.logs);
+    ok(`${name}: no page errors`, res.steps[name].errors.length === 0, res.steps[name].errors);
+    await o.browser.close();
+  }
+  { // the Sioux Falls project has no body and no tier
+    const o = await open({ url: `${BASE}/?measured=1601-s-discovery-ave` });
+    const s = await o.page.evaluate((fn) => ({ body: (0, eval)(`(${fn})`)().has, tier: window.roofStudio.measure.state()?.tier ?? null }), bodyOf.toString());
+    ok('Sioux Falls house: no body, no tier', !s.body && s.tier === null, s);
+    await o.browser.close();
+  }
+  { // the report page in a browser: slots, images, video, no console errors, no horizontal scroll on a phone
+    const { chromium } = require('playwright');
+    const browser = await chromium.launch({ args: ['--disable-features=WebGPU,Vulkan', '--use-angle=swiftshader'], proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } : undefined });
+    for (const [name, w, h, mobile, scheme] of [['desktop-light', 1280, 900, false, 'light'], ['phone-dark', 390, 844, true, 'dark']]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, isMobile: mobile, hasTouch: mobile });
+      const page = await ctx.newPage(); const logs = [];
+      page.on('pageerror', (e) => logs.push(e.message)); page.on('requestfailed', (r) => { if (!/fonts\.(googleapis|gstatic)/.test(r.url())) logs.push(`reqfail ${r.url()}`); });
+      page.on('response', (r) => { if (r.status() >= 400 && !/fonts\.(googleapis|gstatic)/.test(r.url())) logs.push(`${r.status()} ${r.url()}`); });
+      await page.goto(`${BASE}/${entry.report}`, { waitUntil: 'load' }); await page.waitForTimeout(600);
+      await page.evaluate(async () => { for (const i of document.querySelectorAll('section.renders img')) { i.scrollIntoView(); await new Promise((r) => (i.complete ? r() : i.addEventListener('load', r, { once: true })));} const v = document.querySelector('video'); if (v) { v.scrollIntoView(); if (!v.videoWidth) await new Promise((r) => { v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 8000); }); } window.scrollTo(0, 0); });
+      const r = await page.evaluate(() => ({ title: document.title, banner: document.querySelector('.warn')?.innerText || '', sections: [...document.querySelectorAll('section')].map((x) => x.id),
+        slots: [...document.querySelectorAll('[data-slot]')].map((x) => x.dataset.slot), imgs: [...document.querySelectorAll('section.renders img')].map((i) => ({ src: i.getAttribute('src'), w: i.naturalWidth })),
+        video: document.querySelector('video') ? { w: document.querySelector('video').videoWidth, src: document.querySelector('video').getAttribute('src') } : null, hscroll: document.documentElement.scrollWidth > window.innerWidth, text: document.body.innerText }));
+      res.steps[`report-${name}`] = { title: r.title, sections: r.sections, slots: r.slots, imgs: r.imgs, video: r.video, hscroll: r.hscroll, errors: logs };
+      ok(`report ${name}: banner, numbers and sections`, /Desk estimate from a 2019 survey/.test(r.banner) && /27\.4 sq/.test(r.text) && ['s-status', 's-lines', 's-planes', 's-numbers', 's-renders', 's-body', 's-sources'].every((i) => r.sections.includes(i)), [r.banner, r.sections]);
+      const pendingNames = [...media.stills, ...media.crops].filter((x) => x.status === 'pending').map((x) => x.name).concat(media.video.status === 'pending' ? ['turntable'] : []);
+      ok(`report ${name}: pending slots are shown as placeholders, ready renders load`, JSON.stringify([...r.slots].sort()) === JSON.stringify([...pendingNames].sort()) && r.imgs.every((i) => i.w > 0) && r.imgs.length === [...media.stills, ...media.crops].filter((x) => x.status === 'ready').length, [r.slots, pendingNames, r.imgs]);
+      ok(`report ${name}: turntable video present exactly when ready`, (media.video.status === 'ready') === !!r.video && (!r.video || r.video.w === 1920), r.video);
+      ok(`report ${name}: no price, no owner name, no horizontal scroll, no errors`, !/\$\s?\d/.test(r.text) && !/de\s?young|carson/i.test(r.text) && !r.hscroll && logs.length === 0, { hscroll: r.hscroll, logs });
+      await page.screenshot({ path: `${SH}/office-report-${name}.png`, fullPage: true });
+      await ctx.close();
+    }
+    await browser.close();
+  }
+  save('office', res);
+  console.log('office', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, state: res.state }));
+  if (res.failed) process.exitCode = 1;
+}
+
 (async () => {
   if (want('tabs')) await tabs();
   if (want('suppliers')) await suppliers();
   if (want('prices')) await prices();
   if (want('list')) await list();
   if (want('measure')) await measure();
+  if (want('office')) await office();
   if (want('lab')) await lab('', 'lab');
   if (want('wasm')) await lab('/wasm', 'lab-wasm');
   if (want('phone')) { await phone('light'); await phone('dark'); }
