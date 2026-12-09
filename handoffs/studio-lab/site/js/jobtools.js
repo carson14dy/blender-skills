@@ -9,6 +9,7 @@
 import { buildHouse, normalizeSafety, isNum } from './jobtools-math.js';
 import { el, chip } from './jobtools-ui.js';
 import { crewCard } from './jobtools-crew.js';
+import { calcCard } from './jobtools-calc.js';
 
 export const JOBTOOLS_VERSION = 1;
 const DATA = { safety: 'catalog/jobtools/safety.json', code: 'catalog/jobtools/code-sheet.json', storm: 'catalog/jobtools/storm-history.json' };
@@ -73,7 +74,7 @@ export function createJobTools(ctx) {
     if (!root) return;
     root.classList.add('jt');
     root.append(buildHead());
-    cards.push(crewCard(api));
+    cards.push(crewCard(api), calcCard(api));
     for (const c of cards) root.append(c.el);
     root.append(el('div', { class: 'jt-credits', id: 'jtCredits' }));
     // data files, optional

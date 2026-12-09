@@ -78,7 +78,7 @@ export function buildHouse({ faces = [], edgesM = null, areaM2 = null, entry = n
     areaFt2, squares: areaFt2 != null ? areaFt2 / 100 : null, areaPct, pitchPm, rangeNote,
     faces: out, mainPitch12, maxPitch12: out.length ? Math.max(...out.map((f) => f.pitch12 ?? 0)) : null,
     edges: edgesM ? { eaveFt: ftOf(edgesM.eaveM), rakeFt: ftOf(edgesM.rakeM), ridgeFt: ftOf(edgesM.ridgeM), hipFt: ftOf(edgesM.hipM), valleyFt: ftOf(edgesM.valleyM) } : null,
-    plan: planAreaFt2(out),
+    plan: planAreaFt2(out), footprintFt2: num(measure?.doc?.building?.footprintAreaFt2), footprintPct: num(measure?.doc?.summary?.areaRange?.outlinePct, areaPct),
     lat: num(entry?.lat ?? sun?.lat), lon: num(entry?.lon ?? sun?.lon), tz: sun?.tz ?? null,
     city: entry?.city ?? null, state: entry?.state ?? null, county: entry?.county ?? null, countyFips: entry?.countyFips ?? null,
     credits: [],
@@ -217,4 +217,72 @@ export function crewDays({ house, bands, extraLayers = 0, extraLayerFactor = 0.5
     valueLabel: weakest(house.valueLabel, [...mid.used].map((i) => bands[i].valueLabel)),
     hasPm: house.areaPct != null,
   };
+}
+
+// ---------------------------------------------------------------------------
+// step 2: calculators
+
+/** Roof surface per square foot of plan, and the slope in degrees, for a rise in 12. */
+export const pitchFactor = (rise) => (isNum(rise) && rise >= 0 ? Math.sqrt(1 + (rise / 12) ** 2) : null);
+export const pitchDegrees = (rise) => (isNum(rise) && rise >= 0 ? Math.atan(rise / 12) * 180 / Math.PI : null);
+/** Factor and angle for a rise, with the range when the rise has a +- (null pm: no range). */
+export function pitchCalc(rise, pm = null) {
+  if (!isNum(rise) || rise < 0) return null;
+  const p = isNum(pm) && pm > 0 ? pm : 0;
+  return { rise, factor: pitchFactor(rise), degrees: pitchDegrees(rise), hasPm: p > 0,
+    factorLow: pitchFactor(Math.max(0, rise - p)), factorHigh: pitchFactor(rise + p), degLow: pitchDegrees(Math.max(0, rise - p)), degHigh: pitchDegrees(rise + p) };
+}
+
+/**
+ * Attic floor area for the vent calculator. A typed value wins; else the state footprint if the house has one;
+ * else the roof plan area (it includes the eave overhang, so it reads high).
+ */
+export function atticArea(house, typed = null) {
+  if (isNum(typed) && typed > 0) return { ft2: typed, pct: null, source: 'typed', valueLabel: 'Draft', note: 'typed by you: no range' };
+  if (isNum(house?.footprintFt2)) return { ft2: house.footprintFt2, pct: house.footprintPct ?? house.areaPct, source: 'footprint', valueLabel: weakest(house.valueLabel, 'Inferred'), note: 'the state lidar building footprint; it can include some eave overhang, so type the attic floor if you know it' };
+  if (isNum(house?.plan)) return { ft2: house.plan, pct: house.areaPct, source: 'roof-plan', valueLabel: weakest(house.valueLabel, 'Inferred'), note: 'roof area seen from above, which includes the eave overhang: the attic floor is smaller, so this reads high' };
+  return null;
+}
+
+/**
+ * Net free ventilation area. required = attic floor / ratio (1/150, or 1/300 for a balanced attic); intakeShare goes low (soffit),
+ * the rest high (ridge). Units: the ridge piece covers nfaPerFt x lengthFt, the intake piece likewise.
+ * ridgeAvailFt: ridge and hip length on the roof (null = unknown, no check).
+ */
+export function ventilation({ atticFt2, pct = null, ratio = 150, balanced = false, balancedRatio = 300, intakeShare = 0.5, ridge, intake, ridgeAvailFt = null }) {
+  if (!isNum(atticFt2) || atticFt2 <= 0) return null;
+  const r = balanced ? balancedRatio : ratio;
+  const share = Math.min(0.8, Math.max(0.2, isNum(intakeShare) ? intakeShare : 0.5));
+  const calc = (a) => {
+    const nfaIn2 = a / r * 144, exhaust = nfaIn2 * (1 - share), inl = nfaIn2 * share;
+    const ridgePiece = ridge.nfaPerFt * ridge.lengthFt, intakePiece = intake.nfaPerFt * intake.lengthFt;
+    return { nfaFt2: a / r, nfaIn2, exhaustIn2: exhaust, intakeIn2: inl, ridgeFt: exhaust / ridge.nfaPerFt, ridgePieces: Math.ceil(exhaust / ridgePiece - 1e-9), intakeFt: inl / intake.nfaPerFt, intakePieces: Math.ceil(inl / intakePiece - 1e-9) };
+  };
+  const k = isNum(pct) ? pct / 100 : 0;
+  const mid = calc(atticFt2), lo = calc(atticFt2 * (1 - k)), hi = calc(atticFt2 * (1 + k));
+  return { ...mid, ratio: r, share, hasPm: k > 0, low: lo, high: hi,
+    ridgeShort: isNum(ridgeAvailFt) ? mid.ridgeFt > ridgeAvailFt + 1e-9 : null, ridgeAvailFt };
+}
+
+/** Tear-off weight in tons: squares x layers x (shingle + underlayment) lb per square / 2000. */
+export function tearOffWeight({ squares, pct = null, layers = 1, type = 'architectural', weights }) {
+  if (!isNum(squares) || squares <= 0) return null;
+  const w = weights?.[type];
+  if (!isNum(w)) return null;
+  const per = w + (isNum(weights?.underlayment) ? weights.underlayment : 0);
+  const n = Math.max(1, Math.round(layers || 1));
+  const tons = (sq) => sq * n * per / 2000;
+  const k = isNum(pct) ? pct / 100 : 0;
+  return { tons: tons(squares), low: tons(squares * (1 - k)), high: tons(squares * (1 + k)), lbPerSq: per, layers: n, hasPm: k > 0 };
+}
+
+/** Smallest single dumpster that holds the tons; over the biggest one, that many of the biggest. */
+export function suggestDumpsters(tons, dumpsters) {
+  if (!isNum(tons) || tons < 0 || !dumpsters?.length) return null;
+  const list = [...dumpsters].filter((d) => isNum(d.maxTons) && isNum(d.yd)).sort((a, b) => a.maxTons - b.maxTons);
+  if (!list.length) return null;
+  const fit = list.find((d) => d.maxTons >= tons - 1e-9);
+  if (fit) return { count: 1, yd: fit.yd, maxTons: fit.maxTons, totalTons: fit.maxTons, valueLabel: fit.valueLabel ?? 'Illustrative' };
+  const big = list[list.length - 1], n = Math.ceil(tons / big.maxTons - 1e-9);
+  return { count: n, yd: big.yd, maxTons: big.maxTons, totalTons: n * big.maxTons, valueLabel: big.valueLabel ?? 'Illustrative' };
 }

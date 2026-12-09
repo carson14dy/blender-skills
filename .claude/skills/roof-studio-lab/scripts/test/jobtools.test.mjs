@@ -111,3 +111,53 @@ test('crew-days: pitch +- can move a face into a slower band and widen the range
 test('crew-days: no roof, no number', () => {
   assert.equal(M.crewDays({ house: M.buildHouse({}), bands: M.effectiveCrewBands(safety.crew, {}) }), null);
 });
+
+// ---------------------------------------------------------------------------
+// step 2: calculators
+
+test('pitch factor: rise 6 gives 1.118 and 26.57 degrees; 0 gives 1; the +- gives a range; bad input gives null', () => {
+  const p = M.pitchCalc(6, 1);
+  close(p.factor, Math.sqrt(1.25)); close(p.degrees, 26.565051, 1e-5); close(p.factorLow, Math.sqrt(1 + (5 / 12) ** 2)); close(p.factorHigh, Math.sqrt(1 + (7 / 12) ** 2)); assert.equal(p.hasPm, true);
+  close(M.pitchCalc(0).factor, 1); assert.equal(M.pitchCalc(0, 1).factorLow, 1); // a +- never takes the rise below flat
+  assert.equal(M.pitchCalc(null), null); assert.equal(M.pitchCalc(-2), null); assert.equal(M.pitchCalc(5).hasPm, false);
+  close(M.pitchFactor(12), Math.SQRT2); close(M.pitchDegrees(12), 45);
+});
+const U = { ridge: { nfaPerFt: 18, lengthFt: 4 }, intake: { nfaPerFt: 9, lengthFt: 8 } };
+test('attic area: typed wins, then the state footprint, then the roof plan (flagged high); none gives null', () => {
+  const H = { ...mkHouse([face(6, 2000)]), footprintFt2: 1800, footprintPct: 7 };
+  assert.deepEqual([M.atticArea(H, 1500).source, M.atticArea(H, 1500).ft2, M.atticArea(H, 1500).pct, M.atticArea(H, 1500).valueLabel], ['typed', 1500, null, 'Draft']);
+  const f = M.atticArea(H, null); assert.equal(f.source, 'footprint'); assert.equal(f.ft2, 1800); assert.equal(f.pct, 7);
+  const P = M.atticArea({ ...H, footprintFt2: null }, null); assert.equal(P.source, 'roof-plan'); close(P.ft2, 2000 * Math.cos(Math.atan(0.5))); assert.match(P.note, /reads high/);
+  assert.equal(M.atticArea({ plan: null }, null), null); assert.equal(M.atticArea({ plan: null }, 0), null);
+});
+test('ventilation: 2000 sq ft at 1/150 = 13.33 sq ft = 1920 sq in, split 50/50, 4 ft ridge pieces and 8 ft intake strips', () => {
+  const v = M.ventilation({ atticFt2: 2000, ratio: 150, ridge: U.ridge, intake: U.intake, ridgeAvailFt: 60 });
+  close(v.nfaFt2, 2000 / 150); close(v.nfaIn2, 1920); close(v.exhaustIn2, 960); close(v.intakeIn2, 960);
+  close(v.ridgeFt, 960 / 18); assert.equal(v.ridgePieces, Math.ceil(960 / 72)); assert.equal(v.intakePieces, Math.ceil(960 / 72));
+  assert.equal(v.ridgeShort, false); assert.equal(v.hasPm, false);
+  const b = M.ventilation({ atticFt2: 2000, balanced: true, balancedRatio: 300, ridge: U.ridge, intake: U.intake });
+  close(b.nfaIn2, 960); assert.equal(b.ratio, 300); assert.equal(b.ridgeShort, null); // unknown ridge length: not checked, not zero
+  const s = M.ventilation({ atticFt2: 2000, intakeShare: 0.6, ridge: U.ridge, intake: U.intake, ridgeAvailFt: 40 });
+  close(s.intakeIn2, 1152); close(s.exhaustIn2, 768); assert.equal(s.ridgeShort, true); // 42.7 ft needed, 40 ft on the roof
+  assert.equal(M.ventilation({ atticFt2: null, ridge: U.ridge, intake: U.intake }), null);
+});
+test('ventilation: the area +- becomes a range of vents, never narrower than the middle value', () => {
+  const v = M.ventilation({ atticFt2: 2000, pct: 10, ridge: U.ridge, intake: U.intake });
+  assert.equal(v.hasPm, true); close(v.low.nfaIn2, 1920 * 0.9); close(v.high.nfaIn2, 1920 * 1.1);
+  assert.ok(v.low.ridgePieces <= v.ridgePieces && v.ridgePieces <= v.high.ridgePieces);
+});
+test('tear-off weight: squares x layers x (shingle + underlayment) / 2000, with the range', () => {
+  const w = { threeTab: 240, architectural: 320, underlayment: 20 };
+  const t = M.tearOffWeight({ squares: 30, pct: 10, layers: 2, type: 'architectural', weights: w });
+  close(t.tons, 30 * 2 * 340 / 2000); close(t.low, 27 * 2 * 340 / 2000); close(t.high, 33 * 2 * 340 / 2000); assert.equal(t.lbPerSq, 340); assert.equal(t.layers, 2);
+  close(M.tearOffWeight({ squares: 10, layers: 1, type: 'threeTab', weights: w }).tons, 10 * 260 / 2000);
+  assert.equal(M.tearOffWeight({ squares: null, weights: w }), null); assert.equal(M.tearOffWeight({ squares: 10, type: 'slate', weights: w }), null); // unknown type: unknown, not zero
+  assert.equal(M.tearOffWeight({ squares: 10, layers: 0, type: 'threeTab', weights: w }).layers, 1);
+});
+test('dumpster: the smallest single one that holds the tons, else that many of the biggest', () => {
+  const d = [{ yd: 30, maxTons: 5 }, { yd: 10, maxTons: 2 }, { yd: 20, maxTons: 4 }];
+  assert.deepEqual(M.suggestDumpsters(1.5, d), { count: 1, yd: 10, maxTons: 2, totalTons: 2, valueLabel: 'Illustrative' });
+  assert.equal(M.suggestDumpsters(2, d).yd, 10); assert.equal(M.suggestDumpsters(2.01, d).yd, 20); assert.equal(M.suggestDumpsters(5, d).yd, 30);
+  const big = M.suggestDumpsters(11, d); assert.equal(big.count, 3); assert.equal(big.yd, 30); assert.equal(big.totalTons, 15);
+  assert.equal(M.suggestDumpsters(null, d), null); assert.equal(M.suggestDumpsters(3, []), null);
+});
