@@ -63,7 +63,7 @@ def measure(wings0, theta0, fixed, dsm, ortho, sigma_sys_m=F.SIGMA_SYS_M, sigma_
         res = _run_passes(model, wings0, theta0, Lc, Rc, dsm, ortho, sigma_sys_m, sigma_dsm, schedule=[1.2, 0.6], diag=None, reject=reject_non_roof)
         if res is None:
             continue
-        cost = float(res.sol.cost) + 25.0 * (res.n_pred - res.n_obs)      # a candidate that loses edges does not win by having fewer residuals
+        cost = 2.0 * float(res.sol.cost) / max(len(res.sol.fun), 1) + 0.5 * (res.n_pred - res.n_obs)      # per residual, so a candidate that masks away cells or loses edges does not win by having fewer terms
         log("candidate", ci, "cost after 2 passes", round(cost, 1))
         if best is None or cost < best[0]:
             best = (cost, Lc, Rc)

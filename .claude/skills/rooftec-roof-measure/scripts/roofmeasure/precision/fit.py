@@ -27,6 +27,7 @@ KAPPA_SIGMA = 1.0 / 2000.0
 OVH0 = 0.35                # wall inset under the roof edge (m): the wall base shows when the roof edge is not the strongest edge
 OVH_SIGMA = 0.20
 PITCH_TIE_SIGMA = 0.08
+HYPS = (0, 1)              # edge hypotheses: 0 roof edge, 1 wall base
 EXCLUDE_CELLS = 1.0        # cells within this many cells of a line or edge are left out of the plane fits
 
 
@@ -190,7 +191,7 @@ def register_facets(wings, theta, ortho, Lhalf=0.45, Lstep=0.1, Rhalf=1.5, Rstep
                 grid.append((L, R, sse(L, R, 4), edge_contrast(es, ortho, L, R, img=img08, stride=3, near=0.1, far=0.9)))
     s = np.array([g[2] for g in grid])
     c = np.array([g[3] for g in grid])
-    z = (s - s.mean()) / (s.std() + 1e-9) - (c - c.mean()) / (c.std() + 1e-9)
+    z = (s - s.mean()) / (s.std() + 1e-9)          # shading alone: the eave contrast of a wide strip peaks at wrong places (a shadow edge) as often as at the roof edge
     order = np.argsort(z)
     picks = []
     for k in order[:400]:
@@ -212,7 +213,7 @@ def refine_joint(es, ortho, L, R, sse, img08, rounds=60):
     step = np.array([0.04, 0.04, 0.10, 0.10])
 
     def f(x):
-        return sse(x[:2], x[2:4], 1) - 0.8 * edge_contrast(es, ortho, x[:2], x[2:4], img=img08)
+        return sse(x[:2], x[2:4], 1) - 0.05 * edge_contrast(es, ortho, x[:2], x[2:4], img=img08)
 
     fx = f(x)
     for _ in range(rounds):
@@ -375,7 +376,7 @@ class Fit:
             o = rec["obs"]
             inw = np.array(to_world(theta, *ln["inward"])) if "inward" in ln else np.zeros(2)
             best = None
-            for hyp in (0, 1):
+            for hyp in HYPS:
                 if hyp == 0:      # the roof edge itself, lifted by its height and the lean
                     ia = image_xy(np.array([ax, ay, a[2]]), L, R, kappa, self.m.centre)
                     ib = image_xy(np.array([bx, by, b[2]]), L, R, kappa, self.m.centre)
