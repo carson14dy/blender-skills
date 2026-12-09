@@ -73,6 +73,18 @@ class TestRepoGuards(unittest.TestCase):
         mf = MF.load(os.path.join(ROOT, "office", "photos_manifest.json"))
         self.assertEqual(MF.check(mf), [])
 
+    def test_ingest_registers_a_walk_around_without_gps(self):
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as d:
+            for i in range(3):
+                Image.new("RGB", (64, 48), (i * 40, 90, 120)).save(os.path.join(d, "IMG %d.jpg" % i))
+            mf = {"photos": []}
+            self.assertEqual(MF.ingest(d, mf, "owner phone walk-around", "owner-supplied, own building", "owner phone"), 3)
+            self.assertEqual(MF.ingest(d, mf, "x", "y", "z"), 0)                         # second run adds nothing
+            self.assertTrue(all(p["committed"] is False and "lat" not in p and len(p["sha256"]) == 64 for p in mf["photos"]))
+            self.assertEqual(MF.check(mf), [])
+
     def test_manifest_check_catches_problems(self):
         bad = {"photos": [{"id": "x", "source": "s", "licence": "l", "status": "ok", "committed": True, "url": "https://example.test/a.jpg"},
                           {"id": "y", "source": "Google Street View", "licence": "l", "status": "ok", "committed": False, "url": "https://maps.example/sv"}]}

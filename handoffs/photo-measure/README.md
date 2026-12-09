@@ -78,6 +78,15 @@ What to expect (virtual photo of this layout, 2560 px wide, 90 deg field, door 5
 wide gives sigmas that say so. A 4-point door homography alone on a 31 ft wall is several times worse (the tests show it):
 use the door only for scale.
 
+## A walk-around of many photos (about 40, CPU only)
+
+`python3 pm_photo.py ingest photos/walk --origin "owner phone walk-around" --licence "owner-supplied, own building" --source "owner phone"`
+registers every image (size, EXIF date, sha256; GPS is not copied; `people_visible` stays null until someone looks, and
+`pm_photo.py check` refuses a photo with people that is not blurred). One picks file per photo in `office/picks/`, then
+`pm_photo.py measure-all` and `pm_photo.py report`; `office/photo-obs.csv` then holds one row per reading. Rows from photos
+that share a reference object share its size error (the same door in 10 photos is not 10 independent doors): fuse them
+with that in mind, or give the door's own measured size (`ref.width` / `ref.height` as `[metres, sigma]`) from one tape reading.
+
 ## Limits
 
 * Rectification holds only for points on the reference plane. The fascia and barge board stand off it (corrected for

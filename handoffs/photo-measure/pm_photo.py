@@ -7,6 +7,8 @@
   python3 pm_photo.py desk                           the desk-estimate comparables read from roof.json
   python3 pm_photo.py points                         named model points (ridge0.a, eave5.b ...) for photo<->model pairs
   python3 pm_photo.py measure PICKS.json             rectified measurements with Monte-Carlo sigma -> office/results/
+  python3 pm_photo.py ingest FOLDER --origin ... --licence ... --source ...   register a folder of photos in the manifest
+  python3 pm_photo.py measure-all                    every filled office/picks/*.json (walk-around of many photos)
   python3 pm_photo.py match PAIRS.json --image IMG   camera resection + model-edge overlay (kept in photos/)
   python3 pm_photo.py report                         office/photo-obs.csv + office/PHOTO_REPORT.md from all results
   python3 pm_photo.py check                          manifest, no tracked images, no private text
@@ -77,6 +79,29 @@ def _load_results():
         d = json.load(open(f))
         res += d.get("results", [])
     return res
+
+
+def cmd_ingest(a):
+    path = os.path.join(OFFICE, "photos_manifest.json")
+    mf = json.load(open(path))
+    n = MF.ingest(a.folder, mf, a.origin, a.licence, a.source, a.prefix)
+    json.dump(mf, open(path, "w"), indent=2)
+    print("added %d photos to the manifest (images stay in %s; people_visible is null until you look: set true and blur, or false)" % (n, a.folder))
+
+
+def cmd_measure_all(a):
+    """Every filled picks file in office/picks (a walk-around of 40 photos = 40 picks files), one results file each."""
+    import copy
+    done = 0
+    for f in sorted(glob.glob(os.path.join(OFFICE, "picks", "*.json"))):
+        spec = json.load(open(f))
+        if "_template" in spec or "TEMPLATE" in f:
+            continue
+        b = copy.copy(a)
+        b.picks, b.out = f, None
+        cmd_measure(b)
+        done += 1
+    print("measured %d picks files" % done)
 
 
 def cmd_measure(a):
@@ -188,6 +213,9 @@ def main():
     s = sp.add_parser("marks"); s.add_argument("picks"); s.add_argument("image"); s.add_argument("--out"); s.set_defaults(fn=cmd_marks)
     s = sp.add_parser("desk"); s.set_defaults(fn=cmd_desk)
     s = sp.add_parser("points"); s.set_defaults(fn=cmd_points)
+    s = sp.add_parser("ingest"); s.add_argument("folder"); s.add_argument("--origin", required=True); s.add_argument("--licence", required=True)
+    s.add_argument("--source", required=True); s.add_argument("--prefix", default="walk"); s.set_defaults(fn=cmd_ingest)
+    s = sp.add_parser("measure-all"); s.add_argument("--n", type=int, default=2000); s.add_argument("--seed", type=int, default=0); s.set_defaults(fn=cmd_measure_all)
     s = sp.add_parser("measure"); s.add_argument("picks"); s.add_argument("--n", type=int, default=2000); s.add_argument("--seed", type=int, default=0); s.add_argument("--out"); s.set_defaults(fn=cmd_measure)
     s = sp.add_parser("match"); s.add_argument("pairs"); s.add_argument("--image"); s.add_argument("--gltf"); s.add_argument("--overlay")
     s.add_argument("--refine-focal", action="store_true"); s.add_argument("--free-focal", action="store_true"); s.set_defaults(fn=cmd_match)

@@ -45,3 +45,27 @@ def sha256(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def ingest(folder, manifest, origin, licence, source, prefix="walk", status="owner-supplied, own building"):
+    """Register every image in ``folder`` (the git-ignored photos/ tree) in the manifest: id, size, EXIF capture date,
+    sha256. Skips ids already present. GPS is never copied. Returns the number added."""
+    from PIL import Image
+    have = {p["id"] for p in manifest.setdefault("photos", [])}
+    n = 0
+    for name in sorted(os.listdir(folder)):
+        if not name.lower().endswith(IMAGE_EXT):
+            continue
+        pid = "%s-%s" % (prefix, os.path.splitext(name)[0].lower().replace(" ", "-"))
+        if pid in have:
+            continue
+        path = os.path.join(folder, name)
+        with Image.open(path) as im:
+            ex = im.getexif()
+            date = (ex.get_ifd(0x8769).get(0x9003) or ex.get(0x0132) or "")[:10].replace(":", "-") or None
+            size = im.size
+        manifest["photos"].append({"id": pid, "origin": origin, "url": None, "source": source, "capture_date": date, "listing_date": None,
+                                   "licence": licence, "status": status, "committed": False, "stored_locally": "photos/%s (git-ignored)" % name,
+                                   "width": size[0], "height": size[1], "sha256": sha256(path), "people_visible": None, "measured": False})
+        n += 1
+    return n
