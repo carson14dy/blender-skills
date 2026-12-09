@@ -38,3 +38,43 @@ test('big packed files are gzipped (rerun shrink_site.py after adding a house or
   });
   assert.deepEqual(loose.map((f) => f.file), [], 'ungzipped model files over 200 KB');
 });
+
+// Render media budget (GPU/Blender stills for a house): 1600 px wide WebP (or JPEG) at about quality 80,
+// 150 to 300 KB each, 2 to 3 per house. A 4K q88 JPEG is 1 to 3 MB and does not fit.
+//   per image  <= 300 KB and <= 1600 px on the long side (no PNG over 100 KB)
+//   per house folder (houses/<id>/ images and renders) <= 1.5 MB
+const IMG_MAX = 300e3, IMG_PX = 1600, HOUSE_MAX = 1.5e6;
+function dims(file) {
+  const b = fs.readFileSync(file);
+  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const k = b.toString('latin1', 12, 16);
+    if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+  }
+  if (b[0] === 0x89 && b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i + 9 < b.length;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+test('render and photo media stay inside the budget (1600 px stills, 300 KB each, 1.5 MB per house)', () => {
+  const imgs = walk(SITE).filter((f) => /\.(jpe?g|png|webp)$/i.test(f.file));
+  const bad = [];
+  for (const f of imgs) {
+    const d = dims(path.join(SITE, f.file));
+    if (f.bytes > IMG_MAX) bad.push(`${f.file}: ${(f.bytes / 1e3).toFixed(0)} KB > 300 KB`);
+    else if (/\.png$/i.test(f.file) && f.bytes > 100e3) bad.push(`${f.file}: PNG over 100 KB, use WebP`);
+    if (d && Math.max(...d) > IMG_PX) bad.push(`${f.file}: ${d.join('x')} px > ${IMG_PX} px`);
+  }
+  const perHouse = {};
+  for (const f of imgs) { const m = /^houses\/([^/]+)\//.exec(f.file); if (m) perHouse[m[1]] = (perHouse[m[1]] || 0) + f.bytes; }
+  for (const [h, n] of Object.entries(perHouse)) if (n > HOUSE_MAX) bad.push(`houses/${h}: ${(n / 1e6).toFixed(2)} MB of images > 1.5 MB`);
+  console.log('image budget: ' + (Object.entries(perHouse).map(([h, n]) => `${h} ${(n / 1e3).toFixed(0)} KB`).join(', ') || 'no house images'));
+  assert.deepEqual(bad, []);
+});
