@@ -218,7 +218,9 @@ Three of five edges are outside its own range. Either the range is too tight or 
 
 **Gutter bias.** No lane measures or corrects it.
 
-- `git grep -i "gutter\|drip\|lip"` over the precision lane's `precision/` code: no match. alt-sources calls its trace "roof edge (drip line)"
+- The precision lane keeps to the edge nearest its first guess so that "a shadow or a gutter" does not win (`precision/edgefit.py` line 159) and
+  names the edge meaning as a systematic its scatter cannot show (`precision/outline.py` line 8). It does not measure the offset.
+  alt-sources calls its trace "roof edge (drip line)"
   without saying how the gutter was told apart from the shingle edge. The skill's own `accuracy.md` line 139 lists "whether the outline follows
   the shingles or the gutter" as not known.
 - The blend draws gutters on four eaves (main north and south, garage east and west), 0.12 to 0.14 m proud of the fascia.
