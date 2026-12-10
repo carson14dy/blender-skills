@@ -1,0 +1,55 @@
+{
+ "company": "nw-drywall",
+ "branches": [
+  {
+   "slug": "nw-drywall-roofing-helena",
+   "name": "Northwest Drywall & Roofing Supply \u2013 Helena",
+   "website": "https://nw-drywall.com",
+   "productCount": 25,
+   "kinds": {
+    "architectural": 1,
+    "asphaltShingle": 4,
+    "cedar": 2,
+    "compositeShingle": 3,
+    "felt": 1,
+    "iceWater": 1,
+    "lowSlopeMembrane": 2,
+    "metalRoofing": 3,
+    "roofInsulation": 1,
+    "roofVent": 4,
+    "soffitFascia": 1,
+    "stoneCoated": 1,
+    "synthetic": 1
+   },
+   "sources": [
+    "https://nw-drywall.com/roofing-products/"
+   ],
+   "pricingStatus": "private"
+  },
+  {
+   "slug": "nw-drywall-roofing-kalispell",
+   "name": "Northwest Drywall & Roofing Supply \u2013 Kalispell",
+   "website": "https://nw-drywall.com",
+   "productCount": 25,
+   "kinds": {
+    "architectural": 1,
+    "asphaltShingle": 4,
+    "cedar": 2,
+    "compositeShingle": 3,
+    "felt": 1,
+    "iceWater": 1,
+    "lowSlopeMembrane": 2,
+    "metalRoofing": 3,
+    "roofInsulation": 1,
+    "roofVent": 4,
+    "soffitFascia": 1,
+    "stoneCoated": 1,
+    "synthetic": 1
+   },
+   "sources": [
+    "https://nw-drywall.com/roofing-products/"
+   ],
+   "pricingStatus": "private"
+  }
+ ]
+}

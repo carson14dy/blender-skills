@@ -1,0 +1,595 @@
+{
+ "https://www.convoy-supply.com/our-products/roofing/steep-slope": {
+  "fetched_at": "2026-12-10T01:13:28Z",
+  "categories": {
+   "Asphalt Shingles": [
+    {
+     "logoTitle": "BP_Canada_Logo_RGB-80x200",
+     "site": "bpcan.com"
+    },
+    {
+     "logoTitle": "certainteed",
+     "site": "certainteed.com"
+    },
+    {
+     "logoTitle": "gaf",
+     "site": "gaf.ca"
+    },
+    {
+     "logoTitle": "malarkey-200x80",
+     "site": "malarkeyroofing.com"
+    },
+    {
+     "logoTitle": "pabco",
+     "site": "pabcoroofing.com"
+    }
+   ],
+   "Metal Roofing": [
+    {
+     "logoTitle": "certainteed",
+     "site": "certainteed.com"
+    },
+    {
+     "logoTitle": "decra",
+     "site": "decra.com"
+    },
+    {
+     "logoTitle": "EDCO-200x80",
+     "site": "edcoproducts.com"
+    },
+    {
+     "logoTitle": "nu-ray-metals",
+     "site": "nuraymetals.com"
+    },
+    {
+     "logoTitle": "vicwest",
+     "site": "vicwest.com"
+    },
+    {
+     "logoTitle": "westform-metals",
+     "site": "westform.com"
+    },
+    {
+     "logoTitle": "Westman Steel",
+     "site": "westmansteel.com"
+    }
+   ],
+   "Cedar Shakes & Shingles": [
+    {
+     "logoTitle": "watkins",
+     "site": "watkinsawmills.com"
+    }
+   ],
+   "Composite Roofing": [
+    {
+     "logoTitle": "boral",
+     "site": "boralroof.com"
+    },
+    {
+     "logoTitle": "certainteed",
+     "site": "certainteed.com"
+    },
+    {
+     "logoTitle": "davinci-roofscape",
+     "site": "davinciroofscapes.com"
+    },
+    {
+     "logoTitle": "Logo_EcoStar_MDX",
+     "site": "ecostarllc.com"
+    },
+    {
+     "logoTitle": "ludowici_roofing_logo",
+     "site": "ludowici.com"
+    }
+   ]
+  }
+ },
+ "https://www.convoy-supply.com/our-products/roofing-overview/accessories": {
+  "fetched_at": "2026-12-10T01:13:57Z",
+  "categories": {
+   "Flashings": [
+    {
+     "logoTitle": "FlashCo Logo",
+     "site": "flashco.com"
+    },
+    {
+     "logoTitle": "metal-era-2024",
+     "site": "metalera.com"
+    }
+   ],
+   "Skylights & Roof Hatches": [
+    {
+     "logoTitle": "acudor",
+     "site": "acudor.com"
+    },
+    {
+     "logoTitle": "bilco",
+     "site": "bilco.com"
+    },
+    {
+     "logoTitle": "columbia",
+     "site": "columbiaskylights.com"
+    },
+    {
+     "logoTitle": "crystalite",
+     "site": "crystaliteinc.com"
+    },
+    {
+     "logoTitle": "Dayliter Skylights Roofing Accessories - 200x80",
+     "site": "dayliter.com"
+    },
+    {
+     "logoTitle": "maxam",
+     "site": "maxammetal.com"
+    },
+    {
+     "logoTitle": "velux",
+     "site": "velux.ca"
+    },
+    {
+     "logoTitle": "babcock-davis-logo-2024",
+     "site": "babcockdavis.com"
+    }
+   ],
+   "Underlayment": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "atlantic",
+     "site": "atlanticcoatedpapers.com"
+    },
+    {
+     "logoTitle": "BP_Canada_Logo_RGB-80x200",
+     "site": "bpcan.com"
+    },
+    {
+     "logoTitle": "certainteed",
+     "site": "certainteed.com"
+    },
+    {
+     "logoTitle": "epilay-underlayment-logo",
+     "site": "epilay.com"
+    },
+    {
+     "logoTitle": "ftsynthetics",
+     "site": "ftsyn.com"
+    },
+    {
+     "logoTitle": "gaf",
+     "site": "gaf.ca"
+    },
+    {
+     "logoTitle": "HAL Industries",
+     "site": "halind.com"
+    },
+    {
+     "logoTitle": "interwrap",
+     "site": "interwrap.com"
+    },
+    {
+     "logoTitle": "malarkey-200x80",
+     "site": "malarkeyroofing.com"
+    },
+    {
+     "logoTitle": "Sentry Building Innovations - synthetic roofing underlayment",
+     "site": "roofnado.ca"
+    }
+   ],
+   "Drains": [
+    {
+     "logoTitle": "menzies",
+     "site": "menzies-metal.com"
+    },
+    {
+     "logoTitle": "Oatey Vents- 200x80",
+     "site": "oatey.com"
+    },
+    {
+     "logoTitle": "omg-roofing-products",
+     "site": "omgroofing.com"
+    },
+    {
+     "logoTitle": "Platinum-Canada",
+     "site": "platinumtechnologies.com"
+    },
+    {
+     "logoTitle": "thaler",
+     "site": "thalermetal.com"
+    }
+   ],
+   "Expansion Joints": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "Balco - Roofing Accessories Expansion Joints - 200x80",
+     "site": "balcousa.com"
+    }
+   ],
+   "Vapour Barrier": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "atlantic",
+     "site": "atlanticcoatedpapers.com"
+    },
+    {
+     "logoTitle": "cantech",
+     "site": "cantech.com"
+    },
+    {
+     "logoTitle": "carlisle",
+     "site": "carlislesyntec.com"
+    },
+    {
+     "logoTitle": "Elevate_logo-200x80",
+     "site": "holcimelevate.com"
+    },
+    {
+     "logoTitle": "fabrene",
+     "site": "fabrene.com"
+    },
+    {
+     "logoTitle": "layfield",
+     "site": "layfieldgroup.com"
+    },
+    {
+     "logoTitle": "Mercury Plastics Logo 2024",
+     "site": "mercplastics.com"
+    }
+   ],
+   "Pavers (Concrete & Composite)": [
+    {
+     "logoTitle": "abbotsford-concrete",
+     "site": "pavingstones.com"
+    },
+    {
+     "logoTitle": "brooklin-concrete",
+     "site": "brooklin.com"
+    },
+    {
+     "logoTitle": "hanover",
+     "site": "hanoverpavers.com"
+    },
+    {
+     "logoTitle": "mutual",
+     "site": "mutualmaterials.com"
+    },
+    {
+     "logoTitle": "northwest-rubber",
+     "site": "northwestrubber.com"
+    },
+    {
+     "logoTitle": "sofsurfaces_roofing_tile",
+     "site": "sofsurfaces.com"
+    },
+    {
+     "logoTitle": "tripleh",
+     "site": "triplehconcreteproducts.ca"
+    },
+    {
+     "logoTitle": "Westcon Pavers-200x80",
+     "site": "westconprecast.com"
+    }
+   ],
+   "Fasteners": [
+    {
+     "logoTitle": "omg-roofing-products",
+     "site": "omgroofing.com"
+    },
+    {
+     "logoTitle": "sfs-intec",
+     "site": "sfsintecusa.com"
+    },
+    {
+     "logoTitle": "trufast",
+     "site": "trufast.com"
+    }
+   ],
+   "Caulking & Adhesives": [
+    {
+     "logoTitle": "basf",
+     "site": "basf.com"
+    },
+    {
+     "logoTitle": "ChemLink Commercial Roofing Adhesives and Sealants ",
+     "site": "chemlink.com"
+    },
+    {
+     "logoTitle": "gaco-western",
+     "site": "gaco.com"
+    },
+    {
+     "logoTitle": "henkel",
+     "site": "henkel.com"
+    },
+    {
+     "logoTitle": "karnak",
+     "site": "karnakcorp.com"
+    },
+    {
+     "logoTitle": "ppg",
+     "site": "ppgpaints.com"
+    },
+    {
+     "logoTitle": "tremco",
+     "site": "tremcosealants.com"
+    }
+   ],
+   "Ventilation": [
+    {
+     "logoTitle": "airvent",
+     "site": "airvent.com"
+    },
+    {
+     "logoTitle": "Canada Go Green Solar Ventilation roofing accessories logo",
+     "site": "canadagogreen.com"
+    },
+    {
+     "logoTitle": "canplas",
+     "site": "canplas.com"
+    },
+    {
+     "logoTitle": "certainteed",
+     "site": "certainteed.com"
+    },
+    {
+     "logoTitle": "coravent",
+     "site": "cor-a-vent.com"
+    },
+    {
+     "logoTitle": "famco",
+     "site": "famcomfg.com"
+    },
+    {
+     "logoTitle": "gaf",
+     "site": "gaf.ca"
+    },
+    {
+     "logoTitle": "Grease Guard Roof Vents-200x80",
+     "site": "greaseguard.com"
+    },
+    {
+     "logoTitle": "lomanco",
+     "site": "lomanco.com"
+    },
+    {
+     "logoTitle": "master-flow",
+     "site": "gaf.ca"
+    },
+    {
+     "logoTitle": "menzies",
+     "site": "menzies-metal.com"
+    },
+    {
+     "logoTitle": "norwesco",
+     "site": "norwesco.com"
+    },
+    {
+     "logoTitle": "Oatey Vents- 200x80",
+     "site": "oatey.com"
+    },
+    {
+     "logoTitle": "ohagin",
+     "site": "ohagin.com"
+    },
+    {
+     "logoTitle": "ventilation maximum roofing logo 80x200",
+     "site": "ventilation-maximum.com"
+    }
+   ]
+  }
+ },
+ "https://www.convoy-supply.com/our-products/roofing-overview/low-slope": {
+  "fetched_at": "2026-12-10T01:13:59Z",
+  "categories": {
+   "SBS Modified": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.us"
+    },
+    {
+     "logoTitle": "polyglass-website",
+     "site": "polyglass.us"
+    },
+    {
+     "logoTitle": "tremco",
+     "site": "tremcoroofing.com"
+    }
+   ],
+   "Single-Ply": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "carlisle",
+     "site": "carlislesyntec.com"
+    },
+    {
+     "logoTitle": "Duro-Last Logo",
+     "site": "duro-last.com"
+    },
+    {
+     "logoTitle": "Elevate_logo-200x80",
+     "site": "holcimelevate.com"
+    },
+    {
+     "logoTitle": "GAF USA ONLY 80x200",
+     "site": "gaf.com"
+    },
+    {
+     "logoTitle": "versico",
+     "site": ""
+    }
+   ],
+   "Built Up Roofing": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "BP_Canada_Logo_RGB-80x200",
+     "site": "bpcan.com"
+    },
+    {
+     "logoTitle": "GAF USA ONLY 80x200",
+     "site": "gaf.com"
+    },
+    {
+     "logoTitle": "bitumar",
+     "site": "bitumar.com"
+    },
+    {
+     "logoTitle": "cgc",
+     "site": "usg.com"
+    },
+    {
+     "logoTitle": "georgia-pacific",
+     "site": "gp.com"
+    },
+    {
+     "logoTitle": "HAL Industries",
+     "site": "halind.com"
+    },
+    {
+     "logoTitle": "msl",
+     "site": "mslfibre.com"
+    },
+    {
+     "logoTitle": "united-asphalt",
+     "site": "unitedasphalt.com"
+    },
+    {
+     "logoTitle": "usg",
+     "site": "usg.com"
+    }
+   ],
+   "Green Roof Systems": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "carlisle",
+     "site": "carlislesyntec.com"
+    },
+    {
+     "logoTitle": "Elevate_logo-200x80",
+     "site": "holcimelevate.com"
+    },
+    {
+     "logoTitle": "nats",
+     "site": "natsnursery.com"
+    },
+    {
+     "logoTitle": "tremco",
+     "site": "tremcoroofing.com"
+    }
+   ]
+  }
+ },
+ "https://www.convoy-supply.com/our-products/our-suppliers": {
+  "fetched_at": "2026-12-10T01:14:01Z",
+  "categories": {}
+ },
+ "https://www.convoy-supply.com/our-products/waterproofing-coating": {
+  "fetched_at": "2026-12-10T01:14:02Z",
+  "categories": {
+   "null": [
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "Inland Coatings Roofing - Building Envelope",
+     "site": "inlandcoatings.com"
+    },
+    {
+     "logoTitle": "karnak",
+     "site": "karnakcorp.com"
+    },
+    {
+     "logoTitle": "tremco",
+     "site": "tremcosealants.com"
+    },
+    {
+     "logoTitle": "soprema-logo_original-colors-rgb-2024",
+     "site": "soprema.ca"
+    },
+    {
+     "logoTitle": "ccw",
+     "site": "carlisleccw.com"
+    },
+    {
+     "logoTitle": "dmx_plastics_logo_waterproofing,jpg",
+     "site": "dmxmembranes.com"
+    },
+    {
+     "logoTitle": "tremco",
+     "site": "tremcosealants.com"
+    }
+   ]
+  }
+ },
+ "https://www.convoy-supply.com/our-products/accessories-supplies": {
+  "fetched_at": "2026-12-10T01:14:04Z",
+  "categories": {
+   "Tools": [
+    {
+     "logoTitle": "Alumapole Logo - 200x80",
+     "site": "alumapole.com"
+    },
+    {
+     "logoTitle": "ase",
+     "site": "asequip.com"
+    },
+    {
+     "logoTitle": "black-decker",
+     "site": "blackanddecker.com"
+    },
+    {
+     "logoTitle": "bosch",
+     "site": "boschtools.com"
+    },
+    {
+     "logoTitle": "Lifetime_Tool_Roofing",
+     "site": "lifetimetool.com"
+    },
+    {
+     "logoTitle": "malco",
+     "site": "malcoproducts.com"
+    },
+    {
+     "logoTitle": "Metabo Power Tools - Construction Industry",
+     "site": "metabo-hpt.com"
+    },
+    {
+     "logoTitle": "primegrip",
+     "site": "primelinetools.com"
+    },
+    {
+     "logoTitle": "roof-masters",
+     "site": "roofmaster.com"
+    },
+    {
+     "logoTitle": "stanley tools",
+     "site": "stanleytools.ca"
+    },
+    {
+     "logoTitle": "Watson Gloves-200x80",
+     "site": "watsongloves.com"
+    }
+   ]
+  }
+ },
+ "https://www.convoy-supply.com/our-products/roofing-overview": {
+  "fetched_at": "2026-12-10T01:14:05Z",
+  "categories": {}
+ }
+}

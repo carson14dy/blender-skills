@@ -1,0 +1,83 @@
+{
+ "company": "macon",
+ "branches": [
+  {
+   "slug": "macon-supply-missoula",
+   "name": "MaCon Supply \u2013 Missoula",
+   "website": "https://www.maconsupply.net/missoula",
+   "productCount": 30,
+   "kinds": {
+    "asphaltShingle": 3,
+    "compositeShingle": 1,
+    "drain": 1,
+    "fastener": 2,
+    "flashing": 1,
+    "lowSlopeMembrane": 5,
+    "metalRoofing": 2,
+    "roofInsulation": 3,
+    "sealant": 6,
+    "skylight": 3,
+    "stoneCoated": 1,
+    "underlaymentOther": 1,
+    "unsorted": 1
+   },
+   "sources": [
+    "https://www.maconsupply.net/manufacturers",
+    "https://www.maconsupply.net/products"
+   ],
+   "pricingStatus": "private"
+  },
+  {
+   "slug": "macon-supply-helena",
+   "name": "MaCon Supply \u2013 Helena",
+   "website": "https://www.maconsupply.net/helena",
+   "productCount": 30,
+   "kinds": {
+    "asphaltShingle": 3,
+    "compositeShingle": 1,
+    "drain": 1,
+    "fastener": 2,
+    "flashing": 1,
+    "lowSlopeMembrane": 5,
+    "metalRoofing": 2,
+    "roofInsulation": 3,
+    "sealant": 6,
+    "skylight": 3,
+    "stoneCoated": 1,
+    "underlaymentOther": 1,
+    "unsorted": 1
+   },
+   "sources": [
+    "https://www.maconsupply.net/manufacturers",
+    "https://www.maconsupply.net/products"
+   ],
+   "pricingStatus": "private"
+  },
+  {
+   "slug": "macon-supply-kalispell",
+   "name": "MaCon Supply \u2013 Kalispell",
+   "website": "https://www.maconsupply.net/kalispell",
+   "productCount": 30,
+   "kinds": {
+    "asphaltShingle": 3,
+    "compositeShingle": 1,
+    "drain": 1,
+    "fastener": 2,
+    "flashing": 1,
+    "lowSlopeMembrane": 5,
+    "metalRoofing": 2,
+    "roofInsulation": 3,
+    "sealant": 6,
+    "skylight": 3,
+    "stoneCoated": 1,
+    "underlaymentOther": 1,
+    "unsorted": 1
+   },
+   "sources": [
+    "https://www.maconsupply.net/manufacturers",
+    "https://www.maconsupply.net/products"
+   ],
+   "pricingStatus": "private"
+  }
+ ]
+}

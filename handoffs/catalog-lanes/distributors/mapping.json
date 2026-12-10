@@ -1,0 +1,251 @@
+{
+ "studioTaxonomySource": "handoffs/studio-lab/site/js/materials-taxonomy.js (not edited)",
+ "existingKindsUsed": [
+  "architectural",
+  "cedar",
+  "dripEdge",
+  "felt",
+  "iceWater",
+  "ridgeVent",
+  "shingleCap",
+  "starter",
+  "stoneCoated",
+  "synthetic",
+  "threeTab",
+  "valley"
+ ],
+ "proposedKinds": {
+  "asphaltShingle": {
+   "proposedType": "architectural",
+   "typeIsNew": false,
+   "label": "Asphalt shingle (style not stated)",
+   "layer": "covering",
+   "why": "Site says \"asphalt shingles, architectural or 3-tab\" without splitting them; show under Architectural until a line is known.",
+   "products": 30
+  },
+  "metalRoofing": {
+   "proposedType": "metalRoofing",
+   "typeIsNew": true,
+   "label": "Metal roofing (profile not stated)",
+   "layer": "covering",
+   "why": "Distributor lists metal roofing by manufacturer only (steel panel, standing seam, stamped shingle all mixed).",
+   "products": 40
+  },
+  "compositeShingle": {
+   "proposedType": "compositeRoofing",
+   "typeIsNew": true,
+   "label": "Composite / synthetic shingle or shake",
+   "layer": "covering",
+   "why": "Brava, DaVinci, EcoStar, CertainTeed Symphony style polymer shake and slate; no studio type yet.",
+   "products": 31
+  },
+  "roofTile": {
+   "proposedType": "tileSlate",
+   "typeIsNew": false,
+   "label": "Clay / concrete roof tile",
+   "layer": "covering",
+   "why": "Fits the empty Tile and slate type.",
+   "products": 10
+  },
+  "slateRoof": {
+   "proposedType": "tileSlate",
+   "typeIsNew": false,
+   "label": "Natural slate",
+   "layer": "covering",
+   "why": "Fits the empty Tile and slate type.",
+   "products": 5
+  },
+  "lowSlopeMembrane": {
+   "proposedType": "lowSlope",
+   "typeIsNew": true,
+   "label": "Low-slope membrane (TPO/EPDM/PVC/mod-bit/BUR)",
+   "layer": "covering",
+   "why": "Commercial / flat-roof systems; not residential steep-slope but listed by every distributor.",
+   "products": 89
+  },
+  "stepFlashing": {
+   "proposedType": "flashing",
+   "typeIsNew": false,
+   "label": "Step / wall flashing",
+   "layer": "flashing",
+   "why": "Fits the empty Roof flashing type.",
+   "products": 77
+  },
+  "pipeFlashing": {
+   "proposedType": "flashing",
+   "typeIsNew": false,
+   "label": "Pipe flashing / boot",
+   "layer": "flashing",
+   "why": "Fits the empty Roof flashing type.",
+   "products": 137
+  },
+  "flashing": {
+   "proposedType": "flashing",
+   "typeIsNew": false,
+   "label": "Other roof flashing (chimney, dormer, kickout, trim coil)",
+   "layer": "flashing",
+   "why": "Fits the empty Roof flashing type.",
+   "products": 381
+  },
+  "roofVent": {
+   "proposedType": "roofVents",
+   "typeIsNew": false,
+   "label": "Roof vent (box, turbine, power, plumbing, soffit/eave)",
+   "layer": "roofVent",
+   "why": "Fits the empty Roof vents type; ridge vents stay in the existing ridgeVent kind.",
+   "products": 145
+  },
+  "roofingNail": {
+   "proposedType": "nails",
+   "typeIsNew": false,
+   "label": "Roofing nail / staple",
+   "layer": "fastener",
+   "why": "Fits the empty Roof nails type.",
+   "products": 76
+  },
+  "fastener": {
+   "proposedType": "nails",
+   "typeIsNew": false,
+   "label": "Other roofing fastener / plate",
+   "layer": "fastener",
+   "why": "Fits Roof nails (generic fasteners).",
+   "products": 106
+  },
+  "sealant": {
+   "proposedType": "sealants",
+   "typeIsNew": false,
+   "label": "Roof cement, sealant, caulk or coating",
+   "layer": "sealant",
+   "why": "Fits the empty Sealants and coatings type.",
+   "products": 53
+  },
+  "skylight": {
+   "proposedType": "skylights",
+   "typeIsNew": true,
+   "label": "Skylight / roof hatch",
+   "layer": "skylight",
+   "why": "No studio type for skylights.",
+   "products": 26
+  },
+  "gutter": {
+   "proposedType": "gutterSystems",
+   "typeIsNew": false,
+   "label": "Gutter / downspout system",
+   "layer": "gutter",
+   "why": "Fits the empty Gutters and downspouts type.",
+   "products": 18
+  },
+  "soffitFascia": {
+   "proposedType": "soffitFascia",
+   "typeIsNew": true,
+   "label": "Soffit, fascia and trim",
+   "layer": "soffit",
+   "why": "No studio type for soffit / fascia / roof-edge trim.",
+   "products": 9
+  },
+  "roofInsulation": {
+   "proposedType": "roofInsulation",
+   "typeIsNew": true,
+   "label": "Roof insulation / cover board",
+   "layer": "insulation",
+   "why": "No studio type for roof insulation.",
+   "products": 48
+  },
+  "slipSheet": {
+   "proposedType": "felt",
+   "typeIsNew": false,
+   "label": "Slip sheet / rosin paper",
+   "layer": "underlayment",
+   "why": "Goes with Felt and base sheet.",
+   "products": 3
+  },
+  "tileAccessory": {
+   "proposedType": "tileSlate",
+   "typeIsNew": false,
+   "label": "Tile / slate accessory",
+   "layer": "covering",
+   "why": "Accessories sold with the tile line.",
+   "products": 4
+  },
+  "underlaymentOther": {
+   "proposedType": "synthetic",
+   "typeIsNew": false,
+   "label": "Underlayment (type not stated)",
+   "layer": "underlayment",
+   "why": "Underlayment listed without felt/synthetic split.",
+   "products": 33
+  },
+  "drain": {
+   "proposedType": "lowSlope",
+   "typeIsNew": true,
+   "label": "Roof drain / scupper",
+   "layer": "other",
+   "why": "Low-slope accessories.",
+   "products": 12
+  },
+  "unsorted": {
+   "proposedType": "other",
+   "typeIsNew": false,
+   "label": "Roofing product (kind not stated)",
+   "layer": "other",
+   "why": "Line or product type not stated by the distributor.",
+   "products": 17
+  }
+ },
+ "proposedNewTypes": {
+  "metalRoofing": {
+   "project": "roof",
+   "label": "Metal roofing (profile not stated)"
+  },
+  "compositeRoofing": {
+   "project": "roof",
+   "label": "Composite shingles and shakes"
+  },
+  "lowSlope": {
+   "project": "roof",
+   "label": "Low-slope membranes and accessories"
+  },
+  "skylights": {
+   "project": "accessories",
+   "label": "Skylights and roof hatches"
+  },
+  "soffitFascia": {
+   "project": "accessories",
+   "label": "Soffit, fascia and roof-edge trim"
+  },
+  "roofInsulation": {
+   "project": "accessories",
+   "label": "Roof insulation"
+  }
+ },
+ "kindToExistingTypeNote": "Existing kinds keep their type: architectural/threeTab/panel/.. as in the taxonomy. Proposed kinds point at an existing (empty) studio type where one fits, otherwise a new type id.",
+ "skippedAsNotMaterials": {
+  "roof-brackets": 6,
+  "roofing-hand-tools": 15,
+  "shingle-remover-tear-off-tools": 10,
+  "safety-fall-protection": 19,
+  "knives-blades": 19,
+  "hammer-tacker-staple-gun": 4,
+  "safety-equipment-lines-flags-hard-hats": 1,
+  "shingle-nail-gun-cap-nail-gun": 4,
+  "roofing-tools-miscellaneous-items": 1,
+  "commercial:caulk-guns": 9,
+  "commercial:safety-glasses": 2,
+  "commercial:clothing": 12,
+  "commercial:roller-frame": 7,
+  "commercial:roller-naps": 10,
+  "commercial:hand-tools": 49,
+  "commercial:plastic-sheeting-covers-tarps": 69,
+  "commercial:gloves": 16,
+  "commercial:safety-rails-ladder-up-post": 21,
+  "commercial:roofing-concrete-pavers-accessories": 20,
+  "commercial:brushes": 26,
+  "commercial:roofing-mop-broom-handles": 3,
+  "commercial:low-slope-roofing-miscellaneous-products": 2,
+  "commercial:roofing-sbs-(mop)-rolls": 9,
+  "commercial:roofing-sbs-(mop)-cap-rolls": 7,
+  "commercial:roofing-concrete-pavers": 5,
+  "commercial:ladders-stairs": 28,
+  "commercial:roofing-mops": 4
+ }
+}

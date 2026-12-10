@@ -1,0 +1,83 @@
+{
+ "company": "abc",
+ "branches": [
+  {
+   "slug": "abc-supply-missoula",
+   "name": "ABC Supply Co. \u2013 Missoula",
+   "website": "https://www.abcsupply.com/locations/location/?id=1239",
+   "productCount": 179,
+   "kinds": {
+    "asphaltShingle": 7,
+    "cedar": 4,
+    "compositeShingle": 6,
+    "fastener": 6,
+    "flashing": 16,
+    "gutter": 18,
+    "iceWater": 20,
+    "metalRoofing": 21,
+    "roofInsulation": 12,
+    "roofTile": 6,
+    "roofVent": 11,
+    "sealant": 13,
+    "skylight": 10,
+    "slateRoof": 5,
+    "soffitFascia": 7,
+    "underlaymentOther": 17
+   },
+   "sources": [
+    "https://www.abcsupply.com/products/rain-gutters-guards-downspouts/aluminum-rain-gutters-guards-downspouts/",
+    "https://www.abcsupply.com/products/rain-gutters-guards-downspouts/copper-rain-gutters-guards-downspouts/",
+    "https://www.abcsupply.com/products/rain-gutters-guards-downspouts/steel-rain-gutters-guards-downspouts/",
+    "https://www.abcsupply.com/products/roofing-accessories/cements-coatings/",
+    "https://www.abcsupply.com/products/roofing-accessories/fasteners/",
+    "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield/",
+    "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories/",
+    "https://www.abcsupply.com/products/roofing-accessories/underlayment/",
+    "https://www.abcsupply.com/products/roofing-accessories/vents/",
+    "https://www.abcsupply.com/products/roofing-insulation/",
+    "https://www.abcsupply.com/products/siding/siding-trims-accessories/",
+    "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles/"
+   ],
+   "pricingStatus": "private"
+  },
+  {
+   "slug": "abc-supply-kalispell",
+   "name": "ABC Supply Co. \u2013 Kalispell",
+   "website": "https://www.abcsupply.com/locations/location/?id=1285",
+   "productCount": 179,
+   "kinds": {
+    "asphaltShingle": 7,
+    "cedar": 4,
+    "compositeShingle": 6,
+    "fastener": 6,
+    "flashing": 16,
+    "gutter": 18,
+    "iceWater": 20,
+    "metalRoofing": 21,
+    "roofInsulation": 12,
+    "roofTile": 6,
+    "roofVent": 11,
+    "sealant": 13,
+    "skylight": 10,
+    "slateRoof": 5,
+    "soffitFascia": 7,
+    "underlaymentOther": 17
+   },
+   "sources": [
+    "https://www.abcsupply.com/products/rain-gutters-guards-downspouts/aluminum-rain-gutters-guards-downspouts/",
+    "https://www.abcsupply.com/products/rain-gutters-guards-downspouts/copper-rain-gutters-guards-downspouts/",
+    "https://www.abcsupply.com/products/rain-gutters-guards-downspouts/steel-rain-gutters-guards-downspouts/",
+    "https://www.abcsupply.com/products/roofing-accessories/cements-coatings/",
+    "https://www.abcsupply.com/products/roofing-accessories/fasteners/",
+    "https://www.abcsupply.com/products/roofing-accessories/ice-water-shield/",
+    "https://www.abcsupply.com/products/roofing-accessories/metal-roofing-accessories/",
+    "https://www.abcsupply.com/products/roofing-accessories/underlayment/",
+    "https://www.abcsupply.com/products/roofing-accessories/vents/",
+    "https://www.abcsupply.com/products/roofing-insulation/",
+    "https://www.abcsupply.com/products/siding/siding-trims-accessories/",
+    "https://www.abcsupply.com/products/steep-slope-roofing/asphalt-shingles/"
+   ],
+   "pricingStatus": "private"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "company": "convoy",
+ "branches": [
+  {
+   "slug": "convoy-supply-helena",
+   "name": "Convoy Supply \u2013 Helena",
+   "website": "https://www.convoy-supply.com",
+   "productCount": 86,
+   "kinds": {
+    "asphaltShingle": 5,
+    "cedar": 1,
+    "compositeShingle": 5,
+    "drain": 5,
+    "fastener": 3,
+    "flashing": 2,
+    "lowSlopeMembrane": 18,
+    "metalRoofing": 7,
+    "roofVent": 14,
+    "sealant": 7,
+    "skylight": 8,
+    "underlaymentOther": 11
+   },
+   "sources": [
+    "https://www.convoy-supply.com/our-products/roofing-overview/accessories",
+    "https://www.convoy-supply.com/our-products/roofing-overview/low-slope",
+    "https://www.convoy-supply.com/our-products/roofing/steep-slope"
+   ],
+   "pricingStatus": "private"
+  }
+ ]
+}

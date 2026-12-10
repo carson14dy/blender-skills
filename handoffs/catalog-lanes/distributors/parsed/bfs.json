@@ -1,0 +1,56 @@
+{
+ "sections": {
+  "ASPHALT": "It's easy to see why asphalt shingles remain the most popular roofing choice for homeowners. They're easy to install, cost-effective and available in different colors to complement any exterior design. Builders FirstSource selects asphalt roofing products from time-tested, nationally trusted manufacturers.",
+  "METAL": "Metal roofs are a timeless roofing option that are also on trend. Whether you are looking for a classic galvanized look or a more modern red metal roof, we have the metal panels and shingles to get the job done.",
+  "VENTILATION": "Whether you need a gable vent, soffit vent or ridge vent, we have several roofing ventilation options to suit your job. Roofing ventilation can also add a decorative element to the fa\u00e7ade of any construction project.",
+  "UNDERLAYMENTS": "Builders FirstSource supplies a variety of roof underlayments to protect your build from the elements. Choose between our felt, ice and water, and synthetic underlayments.",
+  "FLASHING/TRIM": "We have an assortment of drip caps, drip edges, roof canals and roof flashing to help to direct the flow of water around openings. No matter the color of the roof, we have the coordinating flashing to complete the look."
+ },
+ "branches": {
+  "bfs-butte": {
+   "url": "https://www.bldr.com/location/butte-mt-lumber-yard/BUTEMTYD",
+   "fetched_at": "2026-12-10T01:15:53Z",
+   "offers": [
+    "Lumber and Building Materials",
+    "Trusses",
+    "Wall Panels and Components",
+    "Doors & Millwork",
+    "Windows",
+    "Design Center & Showroom",
+    "Business Center",
+    "Pro Retail Store",
+    "Customer Pick Up | Will Call"
+   ]
+  },
+  "bfs-east-helena": {
+   "url": "https://www.bldr.com/location/helena-mt-lumber-yard/HLNAMTYD",
+   "fetched_at": "2026-12-10T01:16:02Z",
+   "offers": [
+    "Lumber and Building Materials",
+    "Doors & Millwork",
+    "Windows",
+    "Design Center & Showroom",
+    "Business Center",
+    "Pro Retail Store",
+    "Customer Pick Up | Will Call",
+    "Walk-In Customers Welcome"
+   ]
+  },
+  "bfs-kalispell": {
+   "url": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+   "fetched_at": "2026-12-10T01:16:03Z",
+   "offers": [
+    "Lumber and Building Materials",
+    "Doors & Millwork",
+    "Windows",
+    "Design Center & Showroom",
+    "Business Center",
+    "Pro Retail Store",
+    "Customer Pick Up | Will Call",
+    "Mill Shop"
+   ]
+  }
+ },
+ "url": "https://www.bldr.com/products/roofing",
+ "fetched_at": "2026-12-10T01:15:52Z"
+}

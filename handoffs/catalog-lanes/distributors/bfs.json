@@ -1,0 +1,118 @@
+{
+ "company": "bfs",
+ "branches": [
+  {
+   "slug": "builders-firstsource-missoula",
+   "name": "Builders FirstSource \u2013 Missoula",
+   "website": "https://www.bldr.com/",
+   "productCount": 8,
+   "kinds": {
+    "asphaltShingle": 1,
+    "dripEdge": 1,
+    "felt": 1,
+    "flashing": 1,
+    "iceWater": 1,
+    "metalRoofing": 1,
+    "roofVent": 1,
+    "synthetic": 1
+   },
+   "sources": [
+    "https://www.bldr.com/products/roofing"
+   ],
+   "pricingStatus": "private"
+  },
+  {
+   "slug": "bfs-butte",
+   "name": "Builders FirstSource \u2013 Butte Lumber Yard",
+   "website": "https://www.bldr.com/location/butte-mt-lumber-yard/BUTEMTYD",
+   "productCount": 8,
+   "kinds": {
+    "asphaltShingle": 1,
+    "dripEdge": 1,
+    "felt": 1,
+    "flashing": 1,
+    "iceWater": 1,
+    "metalRoofing": 1,
+    "roofVent": 1,
+    "synthetic": 1
+   },
+   "sources": [
+    "https://www.bldr.com/products/roofing"
+   ],
+   "pricingStatus": "private"
+  },
+  {
+   "slug": "bfs-east-helena",
+   "name": "Builders FirstSource \u2013 Helena (East Helena) Lumber Yard",
+   "website": "https://www.bldr.com/location/helena-mt-lumber-yard/HLNAMTYD",
+   "productCount": 8,
+   "kinds": {
+    "asphaltShingle": 1,
+    "dripEdge": 1,
+    "felt": 1,
+    "flashing": 1,
+    "iceWater": 1,
+    "metalRoofing": 1,
+    "roofVent": 1,
+    "synthetic": 1
+   },
+   "sources": [
+    "https://www.bldr.com/products/roofing"
+   ],
+   "pricingStatus": "private"
+  },
+  {
+   "slug": "bfs-kalispell",
+   "name": "Builders FirstSource \u2013 Kalispell Lumber Yard",
+   "website": "https://www.bldr.com/location/kalispell-mt-lumber-yard/KALIMTYD",
+   "productCount": 8,
+   "kinds": {
+    "asphaltShingle": 1,
+    "dripEdge": 1,
+    "felt": 1,
+    "flashing": 1,
+    "iceWater": 1,
+    "metalRoofing": 1,
+    "roofVent": 1,
+    "synthetic": 1
+   },
+   "sources": [
+    "https://www.bldr.com/products/roofing"
+   ],
+   "pricingStatus": "private"
+  }
+ ],
+ "branchPageProductStatements": {
+  "bfs-butte": [
+   "Lumber and Building Materials",
+   "Trusses",
+   "Wall Panels and Components",
+   "Doors & Millwork",
+   "Windows",
+   "Design Center & Showroom",
+   "Business Center",
+   "Pro Retail Store",
+   "Customer Pick Up | Will Call"
+  ],
+  "bfs-east-helena": [
+   "Lumber and Building Materials",
+   "Doors & Millwork",
+   "Windows",
+   "Design Center & Showroom",
+   "Business Center",
+   "Pro Retail Store",
+   "Customer Pick Up | Will Call",
+   "Walk-In Customers Welcome"
+  ],
+  "bfs-kalispell": [
+   "Lumber and Building Materials",
+   "Doors & Millwork",
+   "Windows",
+   "Design Center & Showroom",
+   "Business Center",
+   "Pro Retail Store",
+   "Customer Pick Up | Will Call",
+   "Mill Shop"
+  ]
+ }
+}

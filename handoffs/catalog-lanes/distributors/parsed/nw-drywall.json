@@ -1,0 +1,212 @@
+{
+ "url": "https://nw-drywall.com/roofing-products/",
+ "fetched_at": "2026-12-10T01:16:11Z",
+ "sections": {
+  "Metal Roofing": [
+   {
+    "name": "Metal Sales",
+    "note": null,
+    "link": "http://www.metalsales.us.com/"
+   },
+   {
+    "name": "Tamko Metal Works",
+    "note": null,
+    "link": "https://www.tamko.com/ResidentialRoofing/SteelShingles/MetalWorksAstonWood"
+   },
+   {
+    "name": "CertainTeed Presidio",
+    "note": null,
+    "link": "http://www.certainteed.com/roofing/metal"
+   }
+  ],
+  "Specialty Roofing": [
+   {
+    "name": "Boral",
+    "note": null,
+    "link": "http://www.boralamerica.com/roofing"
+   },
+   {
+    "name": "DaVinci",
+    "note": null,
+    "link": "http://www.davinciroofscapes.com/"
+   },
+   {
+    "name": "Decra",
+    "note": null,
+    "link": "http://www.decra.com/"
+   },
+   {
+    "name": "Symphony",
+    "note": null,
+    "link": "http://www.certainteed.com/Products/309040"
+   }
+  ],
+  "Cedar Shakes and Shingles": [
+   {
+    "name": "Benjamin Obdyke",
+    "note": null,
+    "link": "http://www.benjaminobdyke.com/?gclid=CJzs556mnsUCFdBlfgodcBgAag"
+   },
+   {
+    "name": "S & W Forrest Products",
+    "note": null,
+    "link": "http://www.swforest.com/"
+   }
+  ],
+  "Asphalt Shingles": [
+   {
+    "name": "CertainTeed",
+    "note": "(Limited Availability)",
+    "link": "http://www.certainteed.com/roofing"
+   },
+   {
+    "name": "GAF",
+    "note": null,
+    "link": "https://www.gaf.com/"
+   },
+   {
+    "name": "Tamko",
+    "note": null,
+    "link": "http://www.tamko.com/"
+   },
+   {
+    "name": "Malarkey",
+    "note": null,
+    "link": "https://www.malarkeyroofing.com/"
+   },
+   {
+    "name": "Owens Corning",
+    "note": null,
+    "link": "https://www.owenscorning.com/en-us/roofing/duration-series-shingles"
+   }
+  ],
+  "Commercial, Low Slope Roofing": [
+   {
+    "name": "Flintastic",
+    "note": null,
+    "link": "http://www.certainteed.com/products/roofing/commercial/self-adhered/308479"
+   },
+   {
+    "name": "Genflex",
+    "note": null,
+    "link": "http://genflex.com/"
+   },
+   {
+    "name": "DensDeck",
+    "note": null,
+    "link": "http://www.buildgp.com/roofboard_densdeck"
+   }
+  ],
+  "Underlayments, Vents and Flashing": [
+   {
+    "name": "Interwrap",
+    "note": null,
+    "link": "http://www.interwrap.com/"
+   },
+   {
+    "name": "Gorilla Guard",
+    "note": null,
+    "link": "http://www.atlasroofing.com/roof-underlayment/gorilla-guard-everfelt-30"
+   },
+   {
+    "name": "Lion Guard (Carlisle)",
+    "note": null,
+    "link": "http://www.lionguard.info/content/ice-and-water-guard"
+   },
+   {
+    "name": "Air Vent",
+    "note": null,
+    "link": "http://www.airvent.com/"
+   },
+   {
+    "name": "Quarrix",
+    "note": null,
+    "link": "http://www.quarrix.com/"
+   },
+   {
+    "name": "Duraflo",
+    "note": null,
+    "link": "http://www.duraflo.com/"
+   },
+   {
+    "name": "Lomanco",
+    "note": null,
+    "link": "http://www.lomanco.com/"
+   },
+   {
+    "name": "Klauer",
+    "note": null,
+    "link": "http://www.klauer.com/soffits"
+   }
+  ],
+  "Roofing Tools": [
+   {
+    "name": "Max",
+    "note": null,
+    "link": "http://www.maxusacorp.com/product_detail.html?productcode=CN96722"
+   },
+   {
+    "name": "Bostich",
+    "note": null,
+    "link": "http://bostitch.com/default.asp?TYPE=CATEGORY&amp;CATEGORY=BOS_ROOFING_NAILER_STAPLER"
+   },
+   {
+    "name": "Hitachi",
+    "note": null,
+    "link": "http://www.hitachipowertools.com/index/main-navigation/tools.aspx?d=9,45"
+   },
+   {
+    "name": "Forsthoff",
+    "note": null,
+    "link": "http://forsthofftools.com/"
+   },
+   {
+    "name": "AJC",
+    "note": null,
+    "link": "http://www.ajctools.com/"
+   },
+   {
+    "name": "Stinger",
+    "note": null,
+    "link": "http://www.stingerworld.com/cap_nailers.asp"
+   },
+   {
+    "name": "Werner",
+    "note": null,
+    "link": "http://www.wernerco.com/us"
+   },
+   {
+    "name": "Malco",
+    "note": null,
+    "link": "http://malcoproducts.com/product/roofing-siding-gutter"
+   }
+  ],
+  "Roofing Jobsite": [
+   {
+    "name": "Rolling Magnets",
+    "note": "Rolling Magnets",
+    "link": null
+   },
+   {
+    "name": "Roof Tear Off Tools",
+    "note": "Roof Tear Off Tools",
+    "link": null
+   },
+   {
+    "name": "Fall Protection Kits",
+    "note": "Fall Protection Kits",
+    "link": null
+   },
+   {
+    "name": "Blue Tarps",
+    "note": "Blue Tarps",
+    "link": null
+   },
+   {
+    "name": "Tarp Straps",
+    "note": "Tarp Straps",
+    "link": null
+   }
+  ]
+ }
+}
