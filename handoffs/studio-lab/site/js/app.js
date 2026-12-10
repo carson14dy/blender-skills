@@ -315,7 +315,7 @@ function houseViewDir(bearing, elevation) {
   return new THREE.Vector3(-Math.sin(d) * Math.cos(e), Math.sin(e), Math.cos(d) * Math.cos(e));
 }
 
-function frameHouseView(view, instant = false) {
+function frameHouseView(view, instant = false, aspect = camera.aspect) {
   const box = new THREE.Box3();
   if (layers) box.expandByObject(layers.root);
   if (box.isEmpty()) { frameView(false, instant); return; }
@@ -326,7 +326,7 @@ function frameHouseView(view, instant = false) {
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   // fit the house in both directions; the bounding sphere overstates it, so pull in by `fit`
   const fit = view.fit ?? 1.25;
-  const dist = Math.max(r / tanV, r / (tanV * Math.max(0.2, camera.aspect))) * fit;
+  const dist = Math.max(r / tanV, r / (tanV * Math.max(0.2, aspect))) * fit;
   center.y = box.min.y + size.y * 0.42;
   tweenCamera(center, center.clone().addScaledVector(houseViewDir(view.bearing, view.elevation ?? 23), dist), instant ? 0 : 0.9);
 }
@@ -837,7 +837,7 @@ async function takeSnapshot(w, h) {
   try {
     blob = await snapshot({
     renderer, scene, camera, width: W, height: H,
-    overlay: ($('rLabels').checked || measureUI.creditText()) ? (ctx, w, h) => { if ($('rLabels').checked) drawCallouts(ctx, layers.labelItems(), camera, w, h); measureUI.drawCredit(ctx, w, h); } : null,
+    overlay: $('rLabels').checked ? (ctx, w, h) => drawCallouts(ctx, layers.labelItems(), camera, w, h) : null,   // no data-credit strip on a render: the credits live in the Field confirm panel and the report
     pathTracer: ptMode.enabled ? ptMode : null, samples: Number($('rSamples').value) || 128,
     onProgress: (p) => showProgress(p),
     });
@@ -1062,6 +1062,8 @@ async function loadHouseModel(fileOrUrl, opts = {}) {
     root.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
     const { planes, roofTris } = extractRoofPlanes(root);
     if (bodyScene) { bodyScene.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); root.add(bodyScene); root.updateMatrixWorld(true); }
+    // the roof model's plain `Walls` box would hide the body's siding, openings and trim, so the body replaces it
+    if (bodyScene) root.traverse((o) => { if (o.isMesh && o.name === 'Walls' && !bodyScene.getObjectById(o.id)) o.visible = false; });
     if (!planes.length) throw new Error('No roof planes were found. Name the roof mesh "Roof" or check the model units.');
     // keep ground from the demo house, drop the procedural building
     if (house) { scene.remove(house.group); }
@@ -1490,6 +1492,8 @@ window.roofStudio = {
   pvInclude: (index, on) => pvUI.setIncluded(index, on),
   sunProject: () => ({ site: sunUI.site(), sun: sunUI.save() }),
   three: { THREE, scene, camera, renderer, controls },
+  /** Frame the open house from its saved view at a given aspect ratio (scripts/render_drone.js makes the project thumbnail with it). */
+  frameHouse: (aspect, fit) => { if (S.houseView) frameHouseView(fit ? { ...S.houseView, fit } : S.houseView, true, aspect); },
   // Lab tab (js/lab.js): the hooks the four tool experiments need
   lab: {
     invalidate, frameHooks, toast, selectTab,

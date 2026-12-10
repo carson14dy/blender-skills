@@ -92,8 +92,9 @@ def main(argv=None):
             ["Ridge cap / valley", "%.0f ft / %.0f ft (Inferred)" % (ft(tot["ridge"]["lengthM"]) + ft(tot["hip"]["lengthM"]), ft(tot["valley"]["lengthM"]))],
             ["Eaves / rakes", "%.0f ft / %.0f ft (Inferred)" % (ft(tot["eave"]["lengthM"]), ft(tot["rake"]["lengthM"]))],
             ["Tier", "Desk estimate: no priced list until field-confirmed"]]},
-        "thumb": "houses/%s/aerial.jpg" % hid,
-        "view": {"bearing": 200, "elevation": 30, "note": "from the south-east corner"},
+        # the thumbnail is a studio render of the 3D model from this same camera (render_drone.js, house_project.py --drone), like the other projects
+        "thumb": "houses/%s/drone.jpg" % hid,
+        "view": {"bearing": 150, "elevation": 23, "note": "front-right (south-east) corner from the street, as the project thumbnail"},
     }
     idx["houses"] = [h for h in idx.get("houses", []) if h["id"] != hid] + [entry]
     with open(idx_path, "w", encoding="utf-8") as f:

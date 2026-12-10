@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Missoula house project in a Roof Studio Lab site folder. Rerunnable: run it again when the final renders or the house body land.
 
-    python3 house_project.py --site SITE [--run RUN] [--renders DIR] [--body body.glb] [--body-note TEXT]
+    python3 house_project.py --site SITE [--run RUN] [--renders DIR] [--body body.glb] [--body-note TEXT] [--drone RENDER]
 
 RUN is the folder `roof.py desk` wrote (default: the committed house example, .claude/skills/rooftec-roof-measure/references/office-example).
 Without --renders and --body the project ships with placeholders: the report page shows "Render pending" boxes and the card says what is missing.
@@ -9,6 +9,7 @@ Without --renders and --body the project ships with placeholders: the report pag
 What it writes under SITE (the Missoula house, 2238 42nd St):
   houses/missoula-house.gltf.json, houses/missoula-house/{roof,detail,aerial}.json|jpg, lab/data/sun-missoula-house.json
         by add_missoula_house.py (the roof model, the measurement the studio's tier label and field-confirm form read)
+  houses/missoula-house/drone.jpg   the project thumbnail, 800x600: a studio render of the model from the saved view (node render_drone.js; scripts/house_drone.jpg is the committed one)
   houses/index.json       the house entry with its summary rows READ FROM roof.json (never typed), `report`, `media`, `body`
   houses/missoula-house/report.html   the takeoff report: every number with its label and range, rules, flags, renders, body
   houses/missoula-house/media.json    the render slots (status ready/pending, bytes, caption, label)
@@ -143,6 +144,30 @@ def encode_jpeg(src, dst, max_px, max_bytes, q_start=84, q_min=52):
         q -= 3
 
 
+DRONE_PX = (800, 600)
+DRONE_MAX = 150_000
+DEFAULT_DRONE = os.path.join(HERE, "house_drone.jpg")   # the committed render: node render_drone.js ... then --drone (or copy it here)
+
+
+def build_drone(site, src):
+    """houses/<id>/drone.jpg: the project thumbnail, 800x600, a studio render of the model from the saved view (render_drone.js).
+    Without --drone the committed scripts/house_drone.jpg is used, so a regenerate keeps the thumbnail."""
+    from PIL import Image
+    dst = os.path.join(site, "houses", HID, "drone.jpg")
+    src = src or DEFAULT_DRONE
+    if not os.path.exists(src):
+        raise SystemExit("no thumbnail render: run render_drone.js and pass --drone (or put it at %s)" % DEFAULT_DRONE)
+    im = _open_image(src)
+    if im.size != DRONE_PX:
+        im = im.resize(DRONE_PX, Image.LANCZOS)
+    q = 88
+    while True:
+        im.save(dst, "JPEG", quality=q, optimize=True, progressive=True, subsampling="4:2:0")
+        if os.path.getsize(dst) <= DRONE_MAX or q <= 60:
+            return os.path.getsize(dst)
+        q -= 3
+
+
 def probe_video(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,nb_frames,r_frame_rate,codec_name:format=duration", "-of", "json", path], check=True, capture_output=True, text=True).stdout
     j = json.loads(out)
@@ -196,6 +221,8 @@ def build_media(site, renders, site_other_bytes):
     imgs = sum(s["bytes"] for s in stills + crops)
     aerial = os.path.join(site, "houses", HID, "aerial.jpg")
     imgs += os.path.getsize(aerial) if os.path.exists(aerial) else 0
+    drone = os.path.join(site, "houses", HID, "drone.jpg")
+    imgs += os.path.getsize(drone) if os.path.exists(drone) else 0
     if imgs > HOUSE_IMG_MAX:
         raise SystemExit("images for the house are %d bytes, over the %d budget" % (imgs, HOUSE_IMG_MAX))
     vsrc = os.path.join(renders, VIDEO) if renders else None
@@ -388,10 +415,12 @@ def main(argv=None):
     ap.add_argument("--renders", default=None, help="folder with the GPU renders (hero_street, aerial_34, top_down, eave*, valley*, turntable_1080p.mp4)")
     ap.add_argument("--body", default=None, help="body.glb from the house-body lane (same frame as roof.glb)")
     ap.add_argument("--body-note", default="")
+    ap.add_argument("--drone", default=None, help="the project thumbnail render from render_drone.js (png/jpg, 800x600); default scripts/house_drone.jpg")
     a = ap.parse_args(argv)
     site = a.site
     add_missoula_house.main(["--run", a.run, "--site", site, "--id", HID, "--label", LABEL, "--job-name", JOB_NAME, "--facing", "180", "--waste", "12"])
     normalise_roof_json(os.path.join(site, "houses", HID, "roof.json"))
+    drone_bytes = build_drone(site, a.drone)
     doc = json.load(open(os.path.join(site, "houses", HID, "roof.json"), encoding="utf-8"))
     # a rerun starts from the committed media/body state, then adds what was given
     prev_dir = os.path.join(site, "houses", HID)
@@ -410,6 +439,7 @@ def main(argv=None):
             e["summary"] = {"rows": summary_rows(doc, media, body)}
             e["report"] = "houses/%s/report.html" % HID
             e["media"] = "houses/%s/media.json" % HID
+            e["thumb"] = "houses/%s/drone.jpg" % HID
             if body["status"] == "ready":
                 e["body"] = body["src"]
             else:

@@ -28,6 +28,27 @@ test('the house is a project in houses/index.json with every file it names', () 
   assert.deepEqual(json('houses/index.json').houses.map((h) => h.id).filter((x) => x === HID), [HID], 'listed twice');
 });
 
+test('the thumbnail and the opening view match the other projects: an 800x600 studio render of the model, camera at 23 degrees', () => {
+  assert.equal(entry.thumb, `houses/${HID}/drone.jpg`);
+  const jpg = fs.readFileSync(path.join(SITE, entry.thumb));
+  assert.deepEqual([jpg[0], jpg[1]], [0xff, 0xd8], 'not a JPEG');
+  let w = 0, h = 0;                                   // SOFn marker holds the size
+  for (let i = 2; i < jpg.length - 9;) { if (jpg[i] !== 0xff) { i += 1; continue; } const m = jpg[i + 1]; if (m >= 0xc0 && m <= 0xc2) { h = jpg.readUInt16BE(i + 5); w = jpg.readUInt16BE(i + 7); break; } i += 2 + jpg.readUInt16BE(i + 2); }
+  assert.deepEqual([w, h], [800, 600]);
+  assert.ok(jpg.length < 150000, 'thumbnail too big');
+  const other = json('houses/index.json').houses.find((x) => x.id === '1601-s-discovery-ave');
+  assert.equal(entry.view.elevation, other.view.elevation, 'same elevation as the other projects');
+  assert.ok(Number.isFinite(entry.view.bearing) && entry.view.bearing !== 200);
+  assert.ok(exists(`houses/${HID}/aerial.jpg`), 'the plan diagram of the field-confirm form still needs the aerial');
+});
+
+test('no data-credit strip over the 3D view: the field-confirm panel and the report carry the credits', () => {
+  const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8'), css = fs.readFileSync(path.join(SITE, 'css/measure.css'), 'utf8'), js = fs.readFileSync(path.join(SITE, 'js/measure.js'), 'utf8');
+  assert.ok(!/measureCredit|measure-credit/.test(html + css + js));
+  assert.match(js, /mf-credit/);
+  assert.match(report, /Aerial: City of Missoula/);
+});
+
 test('the site roof.json is the final house roof (the skill example)', () => {
   // the site copy is the lane's example with the house wording applied (scripts/house_wording.json), nothing else
   const example = JSON.parse(WORDING.replace.reduce((t, [a, b]) => t.split(a).join(b), fs.readFileSync(EXAMPLE_ROOF, 'utf8')));

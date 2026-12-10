@@ -91,11 +91,11 @@
           ]
         ]
       },
-      "thumb": "houses/missoula-house/aerial.jpg",
+      "thumb": "houses/missoula-house/drone.jpg",
       "view": {
-        "bearing": 200,
-        "elevation": 30,
-        "note": "from the south-east corner"
+        "bearing": 150,
+        "elevation": 23,
+        "note": "front-right (south-east) corner from the street, as the project thumbnail"
       },
       "report": "houses/missoula-house/report.html",
       "media": "houses/missoula-house/media.json",

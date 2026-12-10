@@ -464,7 +464,7 @@ export function createMeasureUI(ctx) {
     try { doc = await (await fetch(h.measure, { cache: 'no-store' })).json(); } catch (_) { doc = null; }
     if (!doc || !doc.planes) { S.measure = null; render(); return false; }
     doc.aerial = doc.aerial ? { ...doc.aerial, dir: `${h.id}/` } : null;
-    S.measure = { id: h.id, label: h.label, doc, tier: TIER_DESK, field: { gauges: {}, tapes: [] }, result: null, glbToken: S.glb, verified: detailVerified || null, deskUrl: h.glb, entries: [], log: [], version: 0 };
+    S.measure = { id: h.id, label: h.label, doc, formOpen: false, tier: TIER_DESK, field: { gauges: {}, tapes: [] }, result: null, glbToken: S.glb, verified: detailVerified || null, deskUrl: h.glb, entries: [], log: [], version: 0 };
     render();
     return true;
   }
@@ -493,6 +493,7 @@ export function createMeasureUI(ctx) {
     if (blobUrl) URL.revokeObjectURL(blobUrl);
     blobUrl = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
     m.version += 1;
+    m.formOpen = true;   // readings come from the form, so it stays open
     m.tier = TIER_FIELD; m.field = { gauges: { ...gauges }, tapes: tapes.map((t) => ({ ...t })) }; m.result = res;
     const faceAz = Object.fromEntries(m.doc.planes.map((p) => [p.id, p.azimuthDeg]));
     m.entries.push({ v: m.version, at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), gauges: { ...gauges }, faceAzimuthDeg: faceAz, tapes: tapes.map((t) => ({ ...t })), source: 'owner' });
@@ -673,11 +674,10 @@ export function createMeasureUI(ctx) {
 
   // ----- banner, chip, credit line and form
   function render() {
-    const bar = $('measureBar'), chip = $('chipTier'), cr = $('measureCredit');
+    const bar = $('measureBar'), chip = $('chipTier');
     const m = active() ? S.measure : null;
     if (bar) bar.hidden = !m;
     if (chip) chip.hidden = !m;
-    if (cr) { cr.hidden = !m; cr.textContent = m ? creditText() : ''; }
     const pane = $('measurePane');
     if (pane) { pane.hidden = !m; if (!m) pane.innerHTML = ''; }
     if (!m) return;
@@ -689,13 +689,29 @@ export function createMeasureUI(ctx) {
         + `<button type="button" class="btn mb-go" id="mbGo">${isDesk ? 'Field confirm' : 'Edit readings'}</button></div>`
         + `<p class="mb-label">${esc(label)}</p>`
         + `<p class="mb-sub">${isDesk ? `${badge('Inferred')} The List tab shows quantities only. The priced order list unlocks when the field-confirm form is filled.` : `${badge('Measured')} Prices are unlocked.`} 3D view: ${badge('Illustrative')}</p>`;
-      $('mbGo').onclick = () => { ctx.selectTab('list'); $('measurePane')?.scrollIntoView?.({ block: 'start' }); };
+      $('mbGo').onclick = () => openForm();
     }
     if (chip) {
       chip.className = `chip ${isDesk ? 'tier-desk' : 'tier-field'}`;
       chip.innerHTML = `<span class="k">Tier</span><span class="v">${isDesk ? 'Desk estimate' : 'Field-confirmed'}</span>`;
     }
-    if (pane) renderForm(pane, m, isDesk);
+    if (pane) (m.formOpen ? renderForm : renderClosed)(pane, m, isDesk);
+  }
+
+  /** The form opens when the user asks (the banner's button or this one), never on its own: opening a project only moves the camera, like the others. */
+  function openForm() {
+    if (!active()) return;
+    S.measure.formOpen = true;
+    render();
+    ctx.selectTab('list');
+    $('measurePane')?.scrollIntoView?.({ block: 'start' });
+  }
+
+  function renderClosed(pane, m, isDesk) {
+    pane.innerHTML = `<section class="mf mf-closed sf" aria-labelledby="mfTitle"><h3 id="mfTitle">Field confirm</h3>`
+      + `<p class="hint">${isDesk ? 'A pitch gauge reading on each face and two tape lengths turn this desk estimate into a measured one and unlock the priced list. Open the form when you are on the roof.' : 'Field readings are applied.'}</p>`
+      + `<div class="row mf-btns"><button type="button" class="btn primary" id="mfOpen">Field confirm</button></div></section>`;
+    $('mfOpen').onclick = () => openForm();
   }
 
   const q = (m, id) => m.doc.quantities?.find((x) => x.id === id);
@@ -813,5 +829,5 @@ export function createMeasureUI(ctx) {
     ctx.toast(`Field-confirmed: ${fmtN(t.squares, 1)} ± ${fmtN(r.result.uncertainty.areaSquaresPm, 1)} squares${r.result.conflicts.length ? ` (${r.result.conflicts.length} conflict warning${r.result.conflicts.length > 1 ? 's' : ''})` : ''}. The priced list is unlocked.`);
   }
 
-  return { open, close, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, extraLines, unmeasured, priceLocked, setPrecision, quantityStatus, creditText, drawCredit, currentRules };
+  return { open, close, openForm, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, extraLines, unmeasured, priceLocked, setPrecision, quantityStatus, creditText, drawCredit, currentRules };
 }

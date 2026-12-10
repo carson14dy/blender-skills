@@ -402,15 +402,20 @@ async function measure() {
   const MH = 'missoula-house';
   const res = { steps: {}, checks: {} };
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
-  const open1 = async (scheme, width, height, mobile, house = MH, tab = 'list') => {
+  const open1 = async (scheme, width, height, mobile, house = MH, tab = 'list', form = true) => {
     const o = await open({ url: `${BASE}/?measured=${house}&tab=${tab}`, width, height, scheme, mobile });
     o.page.setDefaultTimeout(120000);
     o.reqs = []; o.page.on('request', (r) => o.reqs.push(r.url()));
     await o.page.waitForSelector('#quotePane .sf-card');
+    if (form && house === MH) await o.page.click('#mfOpen');   // the field-confirm form opens when asked, never on its own
     return o;
   };
   const LABEL = 'Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve';
-  const { browser, page, logs, reqs } = await open1('light', 1280, 900, false);
+  const { browser, page, logs, reqs } = await open1('light', 1280, 900, false, MH, 'list', false);
+  const closed = await page.evaluate(() => ({ open: !!document.getElementById('mfOpen'), plan: !!document.getElementById('mfPlan'), inputs: document.querySelectorAll('#measurePane input').length, pane: document.getElementById('measurePane').innerText.slice(0, 160) }));
+  ok('the field-confirm form is closed until asked (a Field confirm button, no plan diagram, no inputs)', closed.open && !closed.plan && closed.inputs === 0, closed);
+  await page.click('#mbGo'); await page.waitForSelector('#mfPlan');   // the banner's Field confirm button opens it too
+  ok('the banner button opens the form with the plan diagram', await page.evaluate(() => !!document.getElementById('mfPlan') && !document.getElementById('mfOpen')), null);
   const read = () => page.evaluate(() => ({
     bar: document.getElementById('measureBar').innerText, barHidden: document.getElementById('measureBar').hidden, chip: document.getElementById('chipTier').innerText,
     pane: document.getElementById('measurePane').innerText, list: document.getElementById('quotePane').innerText, locked: window.roofStudio.measure.locked(),
@@ -431,7 +436,7 @@ async function measure() {
   ok('desk squares equal the site roof.json', Math.abs(d.squares - refDoc.squares) < 0.05, [d.squares, refDoc.squares]);
   res.desk.labels = await page.evaluate(() => ({ legend: [...document.querySelectorAll('#measurePane .mf-legend .vl')].map((e) => e.innerText), cmp: document.getElementById('mfCmp').innerText,
     lineLabels: [...document.querySelectorAll('#sfListBody .sf-vlline')].map((e) => e.innerText), warnLines: [...document.querySelectorAll('#sfListBody .sf-warnline')].map((e) => e.innerText),
-    warnOpen: document.getElementById('mfWarn').open, warnCount: document.querySelectorAll('#mfWarn li').length, credit: document.getElementById('measureCredit').innerText, hasDismiss: !!document.querySelector('#mfWarn button, #mfWarn [data-dismiss]'),
+    warnOpen: document.getElementById('mfWarn').open, warnCount: document.querySelectorAll('#mfWarn li').length, credit: document.querySelector('#measurePane .mf-credit')?.innerText || '', hasDismiss: !!document.querySelector('#mfWarn button, #mfWarn [data-dismiss]'),
     pen: document.querySelector('.mf-pen')?.innerText || '', rules: document.getElementById('mfRules')?.innerText || '', owner: document.querySelector('.mf-owner summary')?.innerText || '' }));
   const L = res.desk.labels;
   ok('four value labels shown', ['DRAFT', 'INFERRED', 'MEASURED', 'ILLUSTRATIVE'].every((x) => L.legend.map((t) => t.toUpperCase()).includes(x)), L.legend);
@@ -439,7 +444,7 @@ async function measure() {
   ok('each List line says Inferred, a range, and measure on site', L.lineLabels.length >= 5 && L.lineLabels.every((t) => /Inferred ± [0-9.]+%, measure on site/.test(t)), L.lineLabels);
   ok('low-slope underlayment warning inline on the underlayment line', L.warnLines.some((t) => /low-slope underlayment/i.test(t) && /R905\.1\.1/.test(t)), L.warnLines);
   ok('warning summary is open, has several items and no dismiss control', L.warnOpen && L.warnCount >= 4 && !L.hasDismiss, [L.warnOpen, L.warnCount, L.hasDismiss]);
-  ok('data credits on the 3D view', /Aerial: City of Missoula 2026\. Lidar surface: Montana State Library 2019 \(3-ft\)\. Footprints: Montana State Library\./.test(L.credit), L.credit);
+  ok('data credits are in the Field confirm panel (not over the 3D view)', /Aerial: City of Missoula 2026\. Lidar surface: Montana State Library 2019 \(3-ft\)\. Footprints: Montana State Library\./.test(L.credit), L.credit);
   ok('penetrations counted as owner photo, confirm on site', /Chimney flashing kit: 2/.test(L.pen) && /Pipe boot: 3/.test(L.pen) && /Flue boot \/ storm collar: 1/.test(L.pen) && /confirm on site/.test(L.pen), L.pen);
   ok('owner photo check table', /Owner photo check \(\d+ of \d+ match\)/.test(L.owner), L.owner);
   // the rule is the definite one in the form when every pitch range is under 4 in 12, or "unknown until gauged" on the List's underlayment line when a range includes 4 in 12 (the house garage, 3.9 +- 0.5)
@@ -626,7 +631,8 @@ async function house() {
     ok(`${name}: card says desk estimate and no priced list`, /Desk estimate from a 2019 survey/.test(card.sub) && card.rows.some((r) => /no priced list until field-confirmed/.test(r)), [card.sub, card.rows]);
     ok(`${name}: card has the report and renders links`, card.report === entry.report && card.renders === `${entry.report}#s-renders`, [card.report, card.renders]);
     ok(`${name}: Sioux Falls card keeps its report and has no renders link`, sf.report && !sf.renders, sf);
-    ok(`${name}: thumbnail is the aerial crop`, card.thumb === entry.thumb && !card.thumbHidden, [card.thumb, card.thumbHidden]);
+    const thumbPx = await page.evaluate(() => { const i = document.querySelector('#measuredList .measured-card.active .mc-thumb img'); return i ? [i.naturalWidth, i.naturalHeight] : null; });
+    ok(`${name}: thumbnail is the drone render, 800x600, like the other projects`, card.thumb === entry.thumb && /\/drone\.jpg$/.test(card.thumb) && !card.thumbHidden && thumbPx && thumbPx[0] === 800 && thumbPx[1] === 600, [card.thumb, card.thumbHidden, thumbPx]);
     ok(`${name}: no street address in the card rows or subtitle`, !/\b\d{2,5} (?:[NSEW]\.? )?[A-Z0-9][A-Za-z0-9.]*(?: [A-Z][A-Za-z0-9.]*)? (?:St|Ave|Rd|Dr|Ln|Blvd|Way|Ct|Hwy)\b/.test(`${card.rows.join(' ')} ${card.sub}`), card);
     ok(`${name}: card has no owner name`, !/de\s?young|carson/i.test(card.text), card.text.slice(0, 200));
     await page.evaluate(() => document.querySelector('#measuredList .measured-card.active').scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
@@ -638,6 +644,30 @@ async function house() {
       ok('desk-estimate banner, tier and price lock', /Desk estimate from a 2019 survey/.test(s.bar) && s.locked && s.tier === 'desk-estimate', s);
       ok('the roof is the final one: 4 planes, squares equal roof.json', s.planes === 4 && Math.abs(s.squares - roofDoc.summary.squares) < 0.05, [s.planes, s.squares]);
       ok('house body in the scene exactly when the project has one', b.has === hasBody && (!hasBody || b.meshes > 0), [b, hasBody]);
+      // opening the project behaves like the other projects: the camera flies to the saved view; no credits strip over the 3D view, no measure form open
+      const camView = () => page.evaluate(async () => {
+        const R = window.roofStudio; await new Promise((r) => setTimeout(r, 1200)); R.settle();
+        const v = R.three.camera.position.clone().sub(R.three.controls.target);
+        const bearing = ((Math.atan2(-v.x, v.z) * 180 / Math.PI + R.sunState().trueFacing) % 360 + 360) % 360;
+        return { bearing, elevation: Math.asin(v.y / v.length()) * 180 / Math.PI };
+      });
+      const angDiff = (a, b2) => Math.abs((((a - b2) % 360) + 540) % 360 - 180);
+      const cv = await camView();
+      ok('opening flies to the saved view (bearing and elevation of index.json view)', angDiff(cv.bearing, entry.view.bearing) < 1.5 && Math.abs(cv.elevation - entry.view.elevation) < 1.5, [cv, entry.view]);
+      const quiet = await page.evaluate(() => ({ credit: !!document.querySelector('#measureCredit, .measure-credit'), aerial: [...document.images].some((i) => /aerial\.jpg/.test(i.currentSrc || i.src)),
+        plan: !!document.getElementById('mfPlan'), inputs: document.querySelectorAll('#measurePane input').length, start: document.getElementById('mfOpen') ? 'closed' : 'open', tab: document.querySelector('.tab[aria-selected="true"]')?.dataset.tab }));
+      ok('no credits strip over the 3D view, no aerial image, no plan diagram, no inputs on open', !quiet.credit && !quiet.aerial && !quiet.plan && quiet.inputs === 0 && quiet.start === 'closed', quiet);
+      // clicking the thumbnail flies back to that same view
+      await page.evaluate(() => { const R = window.roofStudio; R.three.camera.position.set(40, 9, -35); R.three.controls.update(); });
+      const away = await camView();
+      await page.click('#measuredList .measured-card.active .mc-thumb');
+      let back = await camView();
+      for (let i = 0; i < 12 && angDiff(back.bearing, entry.view.bearing) > 1.5; i++) back = await camView();   // the model reloads first (a few seconds in software GL), then the camera flies
+      ok('the thumbnail flies the camera to the saved view', angDiff(away.bearing, entry.view.bearing) > 20 && angDiff(back.bearing, entry.view.bearing) < 1.5 && Math.abs(back.elevation - entry.view.elevation) < 1.5, [away, back]);
+      // the form is still reachable: on the List tab and from the banner, only when the user opens it
+      await page.click('.tab[data-tab="list"]'); await page.click('#mfOpen');
+      ok('Field confirm button on the List tab opens the form', await page.evaluate(() => !!document.getElementById('mfPlan') && document.querySelectorAll('#measurePane input[data-plane]').length === 4), null);
+      res.steps.quiet = { cv, quiet, away, back };
       await page.click('.tab[data-tab="list"]'); await page.waitForSelector('#quotePane .sf-card');
       const list = await page.evaluate(() => document.getElementById('quotePane').innerText);
       ok('List shows quantities, says Prices are locked, shows no $', /Prices are locked/.test(list) && !/\$/.test(list), list.slice(0, 200));

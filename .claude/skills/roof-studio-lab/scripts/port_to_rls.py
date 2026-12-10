@@ -16,7 +16,7 @@ What is added to RLS:
   files        js/measure.js, css/measure.css, catalog/suppliers/missoula-products.json, houses/missoula-house*, and the report,
                media slots and body slot of the house project
   houses/index.json   RLS's own entries unchanged, the house entry appended (`region: "missoula"`)
-  index.html   the measure bar, tier chip, field-confirm pane and credit line; measure.css
+  index.html   the measure bar, tier chip and field-confirm pane (closed until asked); measure.css
   js           per-region store lists (Sioux Falls stays the default region), expandCatalog, the Missoula List and price lock,
                measure hooks in app.js, the house body, Renders link, project-file `measure` key
 Nothing here is committed to git except this script: the RLS files stay in the scratch folder.
@@ -96,8 +96,6 @@ def patch_html_css(P):
         P.log.append(("index.html", "page body only: leading <!doctype><html><head> skeleton and closing </body></html> removed (the host adds them)"))
     P.sub("index.html", '<link rel="stylesheet" href="css/suppliers.css">', '<link rel="stylesheet" href="css/suppliers.css">\n<link rel="stylesheet" href="css/measure.css">', why="measure.css")
     P.sub("index.html", '      <div class="chip hide-sm" id="chipMeasure">', '      <div class="chip" id="chipTier" hidden></div>\n      <div class="chip hide-sm" id="chipMeasure">', why="tier chip")
-    P.sub("index.html", '    <div class="loading" id="loading">Building the roof model…</div>\n',
-          '    <div class="loading" id="loading">Building the roof model…</div>\n    <p class="measure-credit" id="measureCredit" hidden></p>\n', why="data credit line")
     P.sub("index.html", '    <div class="tabs" role="tablist">', '    <div id="measureBar" class="measure-bar" hidden aria-live="polite"></div>\n    <div class="tabs" role="tablist">', why="desk-estimate banner")
     P.sub("index.html", '<div class="pane" data-pane="list" hidden><div id="quotePane" class="sf"></div></div>',
           '<div class="pane" data-pane="list" hidden><div id="measurePane" class="mf-wrap" hidden></div><div id="quotePane" class="sf"></div></div>', why="field-confirm pane")
@@ -403,8 +401,6 @@ def patch_app(P, lab):
           "// Rooftop solar designer (Materials > Solar): panels on the roof planes, dragged and grown in 3D.")
     P.sub(f, "  await stores.applyJob(p, { fresh });\n", "  await stores.applyJob(p, { fresh });\n  if (p.measure) await measureUI.load(p.measure);\n")
     P.sub(f, "  $('chipSquares').textContent = `${layers.measure.squares.toFixed(1)} sq`;\n", "  $('chipSquares').textContent = `${layers.measure.squares.toFixed(1)} sq`;\n  measureUI.render();\n")
-    P.sub(f, "    overlay: $('rLabels').checked ? (ctx, w, h) => drawCallouts(ctx, layers.labelItems(), camera, w, h) : null,",
-          "    overlay: ($('rLabels').checked || measureUI.creditText()) ? (ctx, w, h) => { if ($('rLabels').checked) drawCallouts(ctx, layers.labelItems(), camera, w, h); measureUI.drawCredit(ctx, w, h); } : null,")
     P.sub(f, "S.presetId = e.target.value; S.glb = null; buildHouse(); frameView(false);",
           "S.presetId = e.target.value; S.glb = null; measureUI.close(); stores.api.region('sioux-falls'); buildHouse(); frameView(false);")
     P.sub(f, "  loadHouse: (url) => loadHouseModel(url),\n", "  loadHouse: (url) => loadHouseModel(url),\n"
@@ -453,7 +449,13 @@ def patch_app(P, lab):
     root.updateMatrixWorld(true);
     root.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
     const { planes, roofTris } = extractRoofPlanes(root);
-    if (bodyScene) { bodyScene.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); root.add(bodyScene); root.updateMatrixWorld(true); }""")
+    if (bodyScene) { bodyScene.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); root.add(bodyScene); root.updateMatrixWorld(true); }
+    // the roof model's plain `Walls` box would hide the body's siding, openings and trim, so the body replaces it
+    if (bodyScene) root.traverse((o) => { if (o.isMesh && o.name === 'Walls' && !bodyScene.getObjectById(o.id)) o.visible = false; });""")
+    # the saved view can be framed at another aspect (render_drone.js makes the project thumbnail with it)
+    P.sub(f, "function frameHouseView(view, instant = false) {", "function frameHouseView(view, instant = false, aspect = camera.aspect) {")
+    P.sub(f, "const dist = Math.max(r / tanV, r / (tanV * Math.max(0.2, camera.aspect))) * fit;\n  center.y = box.min.y + size.y * 0.42;", "const dist = Math.max(r / tanV, r / (tanV * Math.max(0.2, aspect))) * fit;\n  center.y = box.min.y + size.y * 0.42;")
+    P.sub(f, "  three: { THREE, scene, camera, renderer, controls },\n", "  three: { THREE, scene, camera, renderer, controls },\n  /** Frame the open house from its saved view at a given aspect ratio (scripts/render_drone.js makes the project thumbnail with it). */\n  frameHouse: (aspect, fit) => { if (S.houseView) frameHouseView(fit ? { ...S.houseView, fit } : S.houseView, true, aspect); },\n")
     P.sub(f, "S.glb = { swaps, fileName: typeof fileOrUrl === 'string' ? fileOrUrl.split('/').pop() : fileOrUrl.name, verified: opts.verified || null };",
           "S.glb = { swaps, fileName: typeof fileOrUrl === 'string' ? fileOrUrl.split('/').pop() : fileOrUrl.name, verified: opts.verified || null, body: bodyScene ? opts.body : null };")
     # gzip-packed embedded models (the body, and any model that shrink_site.py packed): the native DecompressionStream, no wasm

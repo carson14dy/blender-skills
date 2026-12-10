@@ -13,7 +13,8 @@ A record in `houses/index.json` with `measure: "houses/<id>/roof.json"` (and the
 |---|---|
 | `houses/<id>.gltf.json` | the desk-estimate 3D model, embedded glTF, loaded exactly like the Sioux Falls house |
 | `houses/<id>/roof.json` | the measurement; `measure.js` reads `measurement`, `fieldConfirm`, `aerial`, `planes`, `edges` |
-| `houses/<id>/aerial.jpg` | the 2026 city aerial crop under the plan diagram (about 25 KB) |
+| `houses/<id>/aerial.jpg` | the 2026 city aerial crop under the plan diagram of the field-confirm form (about 25 KB). It is not the project thumbnail |
+| `houses/<id>/drone.jpg` | the project thumbnail, 800x600, like the other projects: a studio render of the model from the saved `view` (bearing 150, elevation 23: the front-right corner from the street) on a light neutral ground. `scripts/render_drone.js` makes it from the served studio, `house_project.py --drone` writes it (default `scripts/house_drone.jpg`) |
 | `houses/<id>/detail.json` | `verified` line totals for the takeoff, like Sioux Falls' detail.json |
 | `lab/data/sun-<id>.json` | lat, lon, America/Denver; the sun tab needs it or it falls back to the Sioux Falls longitude |
 
@@ -21,11 +22,12 @@ A house without `measure` (Sioux Falls, presets) has no tier: no banner, no chip
 
 ## Behaviour
 
-- **Desk estimate** (`S.measure.tier = 'desk-estimate'`): amber banner at the top of the panel and a chip on the 3D view, both with the label
+- **Desk estimate** (`S.measure.tier = 'desk-estimate'`): amber banner at the top of the panel and a chip over the 3D view, both with the label
   "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve". `ctx.priceLocked()` is true, so the List
   tab renders the crew layout (quantities, no prices) with a "Prices are locked" note, hides Open full list and Download CSV, copies a text list
   without prices, and the supplier cards' Basket estimate says "Locked".
-- **Field confirm form** (top of the List tab, `#measurePane`): the four value-label pills, the plan diagram (aerial, faces F1..Fn, taped edges T1 and T2),
+- **Opening the project** behaves like the other projects: the camera flies to the saved view, nothing else opens. There is no data-credit strip over the 3D view and no credit line burnt into snapshots, and the field-confirm form stays closed until the user asks: the banner's **Field confirm** button or the **Field confirm** button at the top of the List tab (`#mfOpen`) opens it (`measureUI.openForm()`). The credits ("Aerial: City of Missoula 2026 ...") live inside the form and in the report. Price lock, numbers and tier rules do not depend on the form being open.
+- **Field confirm form** (top of the List tab, `#measurePane`, once opened): the four value-label pills, the plan diagram (aerial, faces F1..Fn, taped edges T1 and T2),
   a desk-against-measured table (Inferred value with its range beside Measured, which reads "unknown" until entered), a gauge input per main face
   and two tape inputs in ft and in. The tapes are full wall runs, corner to corner on the outline, and are a check on the outline the desk estimate measured from the aerial traces and the 2019 lidar (`fieldConfirm.tapesAre: check`). Apply names every missing reading and does nothing else (nothing is filled in), refuses a gauge outside
   0.5 to 24, and otherwise **never blocks**: a gauge or tape that disagrees with the survey by more than 3 sigma is applied as typed and shown as
@@ -58,7 +60,7 @@ area and the plan diagram. `run_all.js measure` drives the page (see `testing.md
 
 
 ## The house as a project (2026-12-09)
-`scripts/house_project.py --site SITE [--renders DIR] [--body body.glb]` builds the whole Missoula house project and is safe to rerun. It calls `add_missoula_house.py`, then writes:
+`scripts/house_project.py --site SITE [--renders DIR] [--body body.glb] [--drone RENDER]` builds the whole Missoula house project and is safe to rerun. It calls `add_missoula_house.py`, then writes:
 - the `houses/index.json` entry with its **summary rows read from roof.json** (never typed: the first entry said 29.1 sq after the roof was 27.37), `report`, `media` and, when a body is given, `body`;
 - `houses/missoula-house/report.html`, the takeoff report (status banner, area and lines, planes, every number with its label and range, rules and flags, lidar dimensions, counted items, **Renders**, **House body**, credits), and `media.json`, the render slots;
 - with `--renders DIR`: `media/*.jpg` and `media/turntable_1080p.mp4`. Stills are scaled to 1600 px and compressed to at most 295 KB, crops (a name holding `eave` or `valley`) to 1600 px and 250 KB, the video is copied when it fits the site's room (at most 3 MB) and re-encoded H.264 (1080p first) when it does not. The 16-bit 4K PNGs never enter the site or git. Every render is labelled Illustrative;
@@ -66,3 +68,11 @@ area and the plan diagram. `run_all.js measure` drives the page (see `testing.md
 Without renders or a body the project ships with placeholders: dashed "Render pending" boxes in the report and "pending" on the card. `js/app.js` loads the body next to the roof (`loadHouseModel` opts.body), places the roof and body together so the walls stand on the ground, finds the roof planes on the roof alone, and re-attaches the body when a field confirm rebuilds the roof. The card gets a Renders link when the entry has `media`.
 Tests: `node --test scripts/test/house-project.test.mjs` (card numbers equal roof.json, labels, slots inside the image budget, report links, no owner name, no address other than 2238 42nd St) and `run_all.js house` (card, report page, banner and price lock, body and its survival of a field confirm, Sioux Falls unchanged, desktop and phone).
 Roof Layer Studio (the original artifact) has no `measure.js` or price lock: do not add the house to it as data only. See `handoffs/studio-lab/README.md`.
+
+### The project thumbnail (drone.jpg)
+
+`houses/missoula-house/drone.jpg` is rendered by the studio itself, so it matches what "Open project" shows: serve the built site (`test/serve.py SITE 8801`), then
+
+    node scripts/render_drone.js http://127.0.0.1:8801 missoula-house out.png 150 0.74
+
+(bearing overrides the saved view's to try angles; the last number is the framing, 0.74 fills the 4:3 frame). The script sets a clear summer afternoon, a light neutral ground and no haze, frames the saved view at 800x600 and writes the PNG; copy the keeper to `scripts/house_drone.jpg` (what `house_project.py` uses by default) or pass it with `--drone`. Look at it before committing. The saved view lives in `add_missoula_house.py` (`bearing`, `elevation` 23). A regenerate keeps the thumbnail because `house_project.py` always writes `drone.jpg` and sets `thumb` to it.
