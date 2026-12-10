@@ -17,7 +17,7 @@ Generated 2026-12-10. Stores: The Home Depot #4301 (`homedepot-4301`) and Menard
 | accessories | `flashing` | existing, kinds proposed | 224 (206) | 0 | 33 (28) |
 | accessories | `hipRidge` | existing | 24 (11) | 6 (6) | 0 |
 | accessories | `metalCap` | existing | 10 (10) | 4 (4) | 0 |
-| accessories | `nails` | existing, kinds proposed | 35 (35) | 0 | 0 |
+| accessories | `nails` | existing, kinds proposed | 34 (34) | 0 | 0 |
 | accessories | `other` | existing | 47 (47) | 0 | 5 (5) |
 | accessories | `ridgeVent` | existing | 42 (39) | 6 (6) | 0 |
 | accessories | `roofVents` | existing, kinds proposed | 409 (406) | 0 | 0 |
@@ -39,7 +39,7 @@ Generated 2026-12-10. Stores: The Home Depot #4301 (`homedepot-4301`) and Menard
 | skylights | `skylightParts` | proposed type | 144 (144) | 0 | 0 |
 | skylights | `skylightUnits` | proposed type | 80 (80) | 0 | 0 |
 | skylights | `solarTubes` | proposed type | 29 (29) | 0 | 0 |
-| tools | `roofTools` | proposed type | 263 (261) | 0 | 0 |
+| tools | `roofTools` | proposed type | 264 (262) | 0 | 0 |
 | trim | `fascia` | proposed type | 8 (7) | 0 | 0 |
 | trim | `soffit` | proposed type | 58 (27) | 0 | 0 |
 | underlayment | `felt` | existing | 5 (5) | 5 (5) | 0 |
@@ -65,7 +65,7 @@ Generated 2026-12-10. Stores: The Home Depot #4301 (`homedepot-4301`) and Menard
 | `shingleCap` | `hipRidge` | existing | 24 | 6 | 0 |
 | `metalCap` | `metalCap` | existing | 10 | 4 | 0 |
 | `roofScrew` | `nails` | proposed | 34 | 0 | 0 |
-| `roofingNail` | `nails` | proposed | 1 | 0 | 0 |
+| `roofingNail` | `nails` | proposed | 0 | 0 | 0 |
 | `nonRoofItem` | `other` | proposed | 47 | 0 | 0 |
 | `unidentified` | `other` | proposed | 0 | 0 | 5 |
 | `closure` | `ridgeVent` | existing | 21 | 1 | 0 |
@@ -111,7 +111,7 @@ Generated 2026-12-10. Stores: The Home Depot #4301 (`homedepot-4301`) and Menard
 | `ventedSkylight` | `skylightUnits` | proposed | 25 | 0 | 0 |
 | `solarTube` | `solarTubes` | proposed | 29 | 0 | 0 |
 | `gutterTool` | `roofTools` | proposed | 49 | 0 | 0 |
-| `roofTool` | `roofTools` | proposed | 214 | 0 | 0 |
+| `roofTool` | `roofTools` | proposed | 215 | 0 | 0 |
 | `fascia` | `fascia` | proposed | 8 | 0 | 0 |
 | `soffit` | `soffit` | proposed | 58 | 0 | 0 |
 | `baseSheet` | `felt` | existing | 2 | 1 | 0 |
@@ -126,12 +126,12 @@ Generated 2026-12-10. Stores: The Home Depot #4301 (`homedepot-4301`) and Menard
 - `tileSlate`: no product on either supplier list (0 HD products) (the taxonomy kinds `tile`, `slate` are proposed in mapping.json, but Home Depot #4301 lists no clay/concrete tile or slate roofing)
 - `flashing`: `chimneyFlashing`, `kickoutFlashing`, `pipeFlashing`, `rollFlashing`, `stepFlashing`, `wallFlashing` (224 HD products)
 - `roofVents`: `powerVent`, `soffitVent`, `staticVent`, `turbineVent` (409 HD products)
-- `nails`: `roofScrew`, `roofingNail` (35 HD products)
+- `nails`: `roofScrew` (34 HD products)
 - `sealants`: `gutterSealant`, `roofAdhesive`, `roofCement`, `roofCoating`, `roofFabric`, `roofSealant` (173 HD products)
 - `gutterSystems`: `downspout`, `gutter`, `gutterFitting`, `gutterHardware`, `splashBlock` (924 HD products)
 - `gutterGuards`: `gutterGuard` (173 HD products)
 
-**Proposed new kinds:** `rollMineral`, `rollSmooth`, `rollMembrane`, `plasticPanel`, `stepFlashing`, `pipeFlashing`, `chimneyFlashing`, `rollFlashing`, `wallFlashing`, `kickoutFlashing`, `staticVent`, `turbineVent`, `powerVent`, `soffitVent`, `roofingNail`, `roofScrew`, `roofCement`, `roofCoating`, `roofSealant`, `roofAdhesive`, `roofFabric`, `gutterSealant`, `gutter`, `downspout`, `gutterFitting`, `gutterHardware`, `splashBlock`, `gutterGuard`, `fixedSkylight`, `ventedSkylight`, `solarTube`, `skylightFlashing`, `skylightAccessory`, `soffit`, `fascia`, `roofTool`, `gutterTool`, `unidentified`, `nonRoofItem`.
+**Proposed new kinds:** `rollMineral`, `rollSmooth`, `rollMembrane`, `plasticPanel`, `stepFlashing`, `pipeFlashing`, `chimneyFlashing`, `rollFlashing`, `wallFlashing`, `kickoutFlashing`, `staticVent`, `turbineVent`, `powerVent`, `soffitVent`, `roofScrew`, `roofCement`, `roofCoating`, `roofSealant`, `roofAdhesive`, `roofFabric`, `gutterSealant`, `gutter`, `downspout`, `gutterFitting`, `gutterHardware`, `splashBlock`, `gutterGuard`, `fixedSkylight`, `ventedSkylight`, `solarTube`, `skylightFlashing`, `skylightAccessory`, `soffit`, `fascia`, `roofTool`, `gutterTool`, `unidentified`, `nonRoofItem`.
 
 **Proposed new types (no studio type fits):** `plasticPanels` (Plastic & polycarbonate panels), `skylightUnits` (Skylights), `solarTubes` (Solar tubes), `skylightParts` (Skylight flashing & parts), `soffit` (Soffit), `fascia` (Fascia), `roofTools` (Roofing & gutter tools). Proposed projects: `skylights`, `trim`, `tools`. Until accepted, the studio sorts unknown kinds into Roof accessories > Other.
 

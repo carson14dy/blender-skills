@@ -414,9 +414,7 @@
    "status": "proposed",
    "layer": null,
    "blurb": "Coil and hand-drive roofing nails.",
-   "counts": {
-    "homedepot-4301": 1
-   }
+   "counts": {}
   },
   "roofScrew": {
    "project": "accessories",
@@ -719,7 +717,7 @@
    "layer": null,
    "blurb": "Roof tools, safety equipment, jacks, brackets, snow guards.",
    "counts": {
-    "homedepot-4301": 214
+    "homedepot-4301": 215
    }
   },
   "gutterTool": {
@@ -836,8 +834,7 @@
    "turbineVent"
   ],
   "nails": [
-   "roofScrew",
-   "roofingNail"
+   "roofScrew"
   ],
   "sealants": [
    "gutterSealant",
@@ -13564,8 +13561,8 @@
    "tools default (category only; no subcategory)"
   ],
   "hd-700678225": [
-   "roofingNail",
-   "name: nail (category only; no subcategory)"
+   "roofTool",
+   "tools default (category only; no subcategory)"
   ],
   "hd-700678221": [
    "roofTool",

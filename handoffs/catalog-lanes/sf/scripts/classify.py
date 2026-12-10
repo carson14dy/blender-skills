@@ -80,7 +80,7 @@ def classify(name, category, sub, existing_kind=None):
         return 'staticVent', 'static vent default'
     if c == 'Roofing Tools':
         if has(n, r'\btape\b|seam tape|cover strip'): return 'flashingTape', 'name: tape'
-        if has(n, r'nail') and not has(n, r'nailer|nail gun|puller|remov|installer|pry|hopper|hammer|nail slot'): return 'roofingNail', 'name: nail'
+        if has(n, r'nail') and not has(n, r'nailer|nail gun|puller|remov|installer|pry|hopper|hammer|nail slot|pickup|roller|magnet'): return 'roofingNail', 'name: nail'
         if has(n, r'screw|fastener|washer') and not has(n, r'snow guard'): return 'roofScrew', 'name: screw/fastener'
         return 'roofTool', 'tools default'
     if c == 'Gutter Systems':
