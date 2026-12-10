@@ -39,8 +39,9 @@ Read `references/testing.md` before trusting a number from it: the headless GPU 
    spots are in `references/merge.md`.
 4. **Load a Missoula house (desk estimate, then field-confirm).** Measure it with the rooftec-roof-measure skill
    (`roof.py desk`), then `python3 $S/add_missoula_house.py --run <mt-... folder> --site "$SCRATCH/lab" --id <id> --label "<label>"`.
-   The studio shows the tier label and the Draft / Inferred / Measured / Illustrative labels with a range on every number, keeps the List
-   tab quantity-only until the form is filled, and rebuilds the roof from the readings. Only `missoula-house` may be committed; rebuild its whole project (summary rows, report, render slots, body) with `scripts/house_project.py`, which `references/measure.md` explains. How it works, the form rules and the tests are in
+   The report keeps the Draft / Inferred / Measured / Illustrative labels and a range on every number. The house ships like the other projects
+   (no tier banner or chip, List priced at once; an index entry can ask for the banner and the price lock with `banner`/`priceLock` true), and the
+   optional Field confirm form on the List tab rebuilds the roof from the readings. Only `missoula-house` may be committed; rebuild its whole project (summary rows, report, render slots, body) with `scripts/house_project.py`, which `references/measure.md` explains. How it works, the form rules and the tests are in
    `references/measure.md`.
 5. **Put the house into Roof Layer Studio (the original artifact).** `scripts/port_to_rls.py` ports the house project, the measurement tiers and the Missoula List into a scratch copy of the RLS files without removing anything RLS has; `rls_publish_plan.py` lists the additive publish. Read `references/port-rls.md`.
 6. **Publish.** Follow `references/publish.md`: served file types only (binaries as base64 JSON via

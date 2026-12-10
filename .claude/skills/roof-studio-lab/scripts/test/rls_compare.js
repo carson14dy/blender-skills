@@ -5,7 +5,7 @@
 //     LAB_URL   the Roof Studio Lab site
 // Part 1, RLS's own projects must not change: for every project in RLS's houses/index.json, the priced list (quote), the project file, the
 //   list text, the Materials suppliers, the solar designer's start and summary, and the roof the studio draws are equal in ORIG and PORT.
-// Part 2, the house in PORT must equal the Lab: the desk-estimate quote and tier, then the same field-confirm readings, then the quote again.
+// Part 2, the house in PORT must equal the Lab: the desk-estimate quote (priced at once, no lock), then the same field-confirm readings, then the quote again.
 // Part 3, the house project is complete in PORT: three projects listed, cards and links, banner, price lock, body slot, Missoula stores.
 // Exit code 1 when anything differs. Results: LAB_TEST_OUT/results/rls-compare.json, screenshots in shots/.
 const fs = require('fs');
@@ -123,7 +123,7 @@ async function house(url, name) {
   }
   ok('house desk: Missoula stores in the roof switch', same(port.desk.stores, ['Missoula', 'Helena', 'Kalispell']), port.desk.stores);
   ok('house priced list: the area lines carry Missoula Home Depot prices', /\$/.test(port.priced.listText) && /Home Depot Missoula/.test(port.priced.listText + JSON.stringify(port.priced.quote.stores)), port.priced.listText.slice(0, 300));
-  ok('house desk is locked and shows no $', port.desk.locked && port.desk.priceLocked && !/\$/.test(port.desk.listText), [port.desk.locked, port.desk.priceLocked]);
+  ok('house desk is priced at once: no lock, no tier banner, no chip', !port.desk.priceLocked && /\$/.test(port.desk.listText) && port.desk.bar === '' && port.desk.chip === '', [port.desk.priceLocked, port.desk.bar, port.desk.chip]);
   ok('house desk squares = roof.json 27.37', Math.abs(port.desk.squares - 27.365) < 0.02, port.desk.squares);
   res.notes.house = { deskSquares: port.desk.squares, fieldSquares: port.field.squares, fieldPriceLocked: port.field.priceLocked, fieldHasPrice: /\$/.test(port.field.listText), labFieldHasPrice: /\$/.test(lab.field.listText) };
   ok('house: no page errors', lab.errors.length === 0 && port.errors.length === 0, [lab.errors, port.errors]);
@@ -137,7 +137,7 @@ async function house(url, name) {
     });
     ok('RLS projects listed first, unchanged, then the house', same(r.cards.map((c) => c.id), [...rlsIds, 'missoula-house']), r.cards.map((c) => c.id));
     const withMedia = (await (await fetch(`${PORT}/houses/index.json`)).json()).houses.filter((h) => h.media).map((h) => h.id);
-    ok('every project keeps its report link; exactly the projects with render media have a Renders link', r.cards.every((c) => c.report) && same(r.cards.filter((c) => c.renders).map((c) => c.id), withMedia) && withMedia.includes('missoula-house'), r.cards.map((c) => [c.id, c.report, c.renders]));
+    ok('every project keeps its report link; exactly the projects with render media have a Renders link (the house has none: its renders are in its report)', r.cards.every((c) => c.report) && same(r.cards.filter((c) => c.renders).map((c) => c.id), withMedia) && !withMedia.includes('missoula-house'), r.cards.map((c) => [c.id, c.report, c.renders]));
     ok('still Roof Layer Studio', /Roof Layer Studio/.test(r.brand) && !/Lab/.test(r.brand), [r.brand]);
     const rep = await (await fetch(`${PORT}/${r.cards.find((c) => c.id === 'missoula-house').report}`)).text();
     ok('house report is served and says desk estimate', /Desk estimate from a 2019 survey/.test(rep) && /id="s-renders"/.test(rep), rep.length);

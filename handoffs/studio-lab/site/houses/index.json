@@ -59,38 +59,28 @@
         "rows": [
           [
             "Roof area",
-            "2,736 sq ft \u00b7 27.37 \u00b1 2.6 sq (Inferred, desk estimate)"
+            "2,736 \u00b1 257 ft\u00b2 \u00b7 27.4 \u00b1 2.6 sq"
           ],
           [
             "Pitch",
-            "3.8/12 \u00b1 0.2 main (Inferred) \u00b7 3.9/12 \u00b1 0.5 garage (Draft), not gauged"
+            "3.8/12 main \u00b7 3.9/12 garage"
           ],
           [
             "Ridge cap / valley",
-            "88 ft (Inferred) / 24 ft in 2 valleys (Draft)"
+            "88.5 ft / 23.7 ft"
           ],
           [
             "Eaves / rakes",
-            "144 ft / 109 ft (Inferred)"
+            "144.1 ft / 109.0 ft"
           ],
           [
-            "Wall flashing",
-            "0 ft (none in the desk fit)"
-          ],
-          [
-            "Tier",
-            "Desk estimate: no priced list until field-confirmed"
-          ],
-          [
-            "Renders",
-            "3 stills, 2 crops and a turntable ready"
-          ],
-          [
-            "House body",
-            "walls, openings, deck (Illustrative, 3D look only) \u00b7 body sha256 2d7d15bb"
+            "Squares",
+            "27.4 sq \u00b7 30.7 sq with 12 % waste"
           ]
         ]
       },
+      "banner": false,
+      "priceLock": false,
       "thumb": "houses/missoula-house/drone.jpg",
       "view": {
         "bearing": 150,
@@ -98,7 +88,6 @@
         "note": "front-right (south-east) corner from the street, as the project thumbnail"
       },
       "report": "houses/missoula-house/report.html",
-      "media": "houses/missoula-house/media.json",
       "body": "houses/missoula-house/body.gltf.json"
     }
   ]

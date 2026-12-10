@@ -42,6 +42,7 @@ HID = "missoula-house"
 LABEL = "2238 42nd St, Missoula"
 JOB_NAME = "2238 42nd St, Missoula, MT"
 FT = 0.3048
+WASTE_PCT = 12
 
 # Render budget, the same numbers as test/size.test.mjs: 1600 px, 300 KB per image, 1.5 MB of images per house.
 STILL_PX, STILL_MAX = 1600, 295_000
@@ -86,24 +87,17 @@ def summary_rows(doc, media, body):
     garage = [q for q in (qs.get("pitch-%d" % i) for i, w in enumerate(pw) if w == 1) if q]
     if not main:
         main = [q for k, q in qs.items() if k.startswith("pitch-")]
-    pitch = "%.1f/12 ± %.1f main (%s)" % (main[0]["value"], max(q["plusMinus"] for q in main), main[0]["valueLabel"])
+    pitch = "%.1f/12 main" % main[0]["value"]
     if garage:
-        pitch += " · %.1f/12 ± %.1f garage (%s)" % (garage[0]["value"], max(q["plusMinus"] for q in garage), garage[0]["valueLabel"])
-    pitch += ", not gauged"
-    vq, rq, eq = qs.get("line-valley"), qs.get("line-ridgehip"), qs.get("line-eave")
-    wall = ft(tot["step_flashing"]["lengthM"]) + ft(tot["headwall"]["lengthM"])
-    pc = media["counts"]
-    renders = ("%d stills, %d crops and a turntable ready" % (pc["stillsReady"], pc["cropsReady"]) if pc["allReady"]
-               else "pending the GPU run (%d of %d stills, %d of %d crops%s)" % (pc["stillsReady"], pc["stills"], pc["cropsReady"], pc["crops"], ", turntable ready" if pc["videoReady"] else ", no turntable yet"))
+        pitch += " · %.1f/12 garage" % garage[0]["value"]
+    ft1 = lambda m: "%.1f ft" % ft(m)  # noqa: E731
     return [
-        ["Roof area", "%s sq ft · %.2f ± %.1f sq (Inferred, desk estimate)" % ("{:,.0f}".format(s["slopedAreaFt2"]), s["squares"], s["areaRange"]["plusMinusFt2"] / 100.0)],
+        # the same style as the other projects' cards (ranges and labels live in the report, which this card links)
+        ["Roof area", "%s ± %s ft² · %.1f ± %.1f sq" % ("{:,.0f}".format(s["slopedAreaFt2"]), "{:,.0f}".format(s["areaRange"]["plusMinusFt2"]), s["squares"], s["areaRange"]["plusMinusFt2"] / 100.0)],
         ["Pitch", pitch],
-        ["Ridge cap / valley", "%.0f ft (%s) / %.0f ft in %d valleys (%s)" % (ft(tot["ridge"]["lengthM"]) + ft(tot["hip"]["lengthM"]), rq["valueLabel"] if rq else "Inferred", ft(tot["valley"]["lengthM"]), tot["valley"]["count"], vq["valueLabel"] if vq else "Draft")],
-        ["Eaves / rakes", "%.0f ft / %.0f ft (%s)" % (ft(tot["eave"]["lengthM"]), ft(tot["rake"]["lengthM"]), eq["valueLabel"] if eq else "Inferred")],
-        ["Wall flashing", "%.0f ft (none in the desk fit)" % wall],
-        ["Tier", "Desk estimate: no priced list until field-confirmed"],
-        ["Renders", renders],
-        ["House body", body["card"]],
+        ["Ridge cap / valley", "%s / %s" % (ft1(tot["ridge"]["lengthM"] + tot["hip"]["lengthM"]), ft1(tot["valley"]["lengthM"]))],
+        ["Eaves / rakes", "%s / %s" % (ft1(tot["eave"]["lengthM"]), ft1(tot["rake"]["lengthM"]))],
+        ["Squares", "%.1f sq · %.1f sq with %d %% waste" % (s["squares"], s["squares"] * (1 + WASTE_PCT / 100.0), WASTE_PCT)],
     ]
 
 
@@ -376,8 +370,8 @@ def build_report(doc, media, body):
     h += '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     h += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">'
     h += "<style>%s</style></head><body><main>" % CSS
-    h += "<header><h1>Roof takeoff report: %s</h1><p>House at 2238 42nd St. Desk estimate from public data, generated %s by %s.</p><span class=\"badge\">Desk estimate: not priced</span></header>" % (esc(doc["address"]), esc(doc["quantities"][0].get("computedOn", "")), esc(doc["generator"]))
-    h += '<section class="part status" id="s-status"><h2>Status</h2><p class="warn"><b>%s.</b> %s</p><p class="note">No order list and no prices come from this tier. A price shows only after a pitch-gauge reading on every main face and two tape lengths are entered in the studio (the field-confirm form on the List tab) and each quantity meets its tolerance. Nothing here is Measured.</p></section>' % (esc(doc["measurement"]["label"]), esc(s["siteCheck"]))
+    h += "<header><h1>Roof takeoff report: %s</h1><p>House at 2238 42nd St. Desk estimate from public data, generated %s by %s.</p><span class=\"badge\">Desk estimate</span></header>" % (esc(doc["address"]), esc(doc["quantities"][0].get("computedOn", "")), esc(doc["generator"]))
+    h += '<section class="part status" id="s-status"><h2>Status</h2><p class="warn"><b>%s.</b> %s</p><p class="note">The List tab of the studio prices these quantities as they stand, from the Missoula store prices. They are a desk estimate, so read a price as a ballpark until the roof is measured: every range and label below says how far each number can be off. A pitch-gauge reading on every main face and two tape lengths (the optional field-confirm form on the List tab) tighten the numbers. Nothing here is Measured.</p></section>' % (esc(doc["measurement"]["label"]), esc(s["siteCheck"]))
     h += '<div class="kpis">%s</div>' % kp
     h += '<section class="part lines" id="s-lines"><h2>Roof area and lines</h2>%s<p class="note">Roof area %s sq ft sloped (%s to %s sq ft likely range, ±%s%%), plan area %s sq ft. No waste added. The traced outline is the roof drip edge, so the overhang is already in every area and length.</p></section>' % (
         table(["Line", "Feet", "Pieces"], lines, num_cols=(1, 2)), "{:,.0f}".format(s["slopedAreaFt2"]), "{:,.0f}".format(ar["lowFt2"]), "{:,.0f}".format(ar["highFt2"]), ar["plusMinusPct"], "{:,.0f}".format(s["planAreaFt2"]))
@@ -418,7 +412,7 @@ def main(argv=None):
     ap.add_argument("--drone", default=None, help="the project thumbnail render from render_drone.js (png/jpg, 800x600); default scripts/house_drone.jpg")
     a = ap.parse_args(argv)
     site = a.site
-    add_missoula_house.main(["--run", a.run, "--site", site, "--id", HID, "--label", LABEL, "--job-name", JOB_NAME, "--facing", "180", "--waste", "12"])
+    add_missoula_house.main(["--run", a.run, "--site", site, "--id", HID, "--label", LABEL, "--job-name", JOB_NAME, "--facing", "180", "--waste", str(WASTE_PCT)])
     normalise_roof_json(os.path.join(site, "houses", HID, "roof.json"))
     drone_bytes = build_drone(site, a.drone)
     doc = json.load(open(os.path.join(site, "houses", HID, "roof.json"), encoding="utf-8"))
@@ -438,7 +432,9 @@ def main(argv=None):
         if e["id"] == HID:
             e["summary"] = {"rows": summary_rows(doc, media, body)}
             e["report"] = "houses/%s/report.html" % HID
-            e["media"] = "houses/%s/media.json" % HID
+            e.pop("media", None)   # no Renders button on the card (the other projects show none); the report page carries the renders
+            e["banner"] = False    # no tier banner and no TIER chip, like the other projects
+            e["priceLock"] = False  # the List is priced from the first view; the field-confirm form only refines the numbers
             e["thumb"] = "houses/%s/drone.jpg" % HID
             if body["status"] == "ready":
                 e["body"] = body["src"]

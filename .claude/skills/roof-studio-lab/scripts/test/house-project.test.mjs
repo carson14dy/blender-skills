@@ -21,9 +21,13 @@ const report = read(`houses/${HID}/report.html`);
 
 test('the house is a project in houses/index.json with every file it names', () => {
   assert.ok(entry, 'no missoula-house entry');
-  for (const k of ['glb', 'detail', 'measure', 'thumb', 'report', 'media']) assert.ok(entry[k] && exists(entry[k]), `${k}: ${entry[k]} missing`);
+  for (const k of ['glb', 'detail', 'measure', 'thumb', 'report']) assert.ok(entry[k] && exists(entry[k]), `${k}: ${entry[k]} missing`);
   if (entry.body) assert.ok(exists(entry.body), `body ${entry.body} missing`);
   assert.equal(entry.tier, 'desk-estimate');
+  assert.equal(entry.banner, false, 'no tier banner and chip, like the other projects');
+  assert.equal(entry.priceLock, false, 'priced from the first view, like the other projects');
+  assert.equal(entry.media, undefined, 'no Renders button on the card (the report carries the renders)');
+  assert.ok(exists(`houses/${HID}/media.json`));
   assert.equal(entry.lon < -113 && entry.lon > -115 && entry.lat > 46 && entry.lat < 47.5, true);
   assert.deepEqual(json('houses/index.json').houses.map((h) => h.id).filter((x) => x === HID), [HID], 'listed twice');
 });
@@ -73,13 +77,13 @@ test('labels: a desk estimate, nothing Measured, so nothing prices', () => {
 test('the card summary is read from roof.json, not typed (no stale 29.1)', () => {
   const rows = Object.fromEntries(entry.summary.rows);
   const s = roof.summary, tot = s.edgeTotals, ft = (m) => m / 0.3048;
-  assert.ok(rows['Roof area'].includes(s.squares.toFixed(2)), rows['Roof area']);
-  assert.ok(Math.abs(Number(/([\d,]+) sq ft/.exec(rows['Roof area'])[1].replace(/,/g, '')) - s.slopedAreaFt2) <= 1, rows['Roof area']);
-  assert.ok(/3\.8\/12/.test(rows.Pitch) && /3\.9\/12/.test(rows.Pitch) && /Inferred/.test(rows.Pitch) && /Draft/.test(rows.Pitch) && /not gauged/.test(rows.Pitch), rows.Pitch);
-  assert.ok(rows['Ridge cap / valley'].includes(String(Math.round(ft(tot.ridge.lengthM) + ft(tot.hip.lengthM)))) && /2 valleys/.test(rows['Ridge cap / valley']), rows['Ridge cap / valley']);
-  assert.ok(rows['Eaves / rakes'].startsWith(`${Math.round(ft(tot.eave.lengthM))} ft / ${Math.round(ft(tot.rake.lengthM))} ft`), rows['Eaves / rakes']);
-  assert.ok(/^0 ft/.test(rows['Wall flashing']), rows['Wall flashing']);
-  assert.ok(/no priced list until field-confirmed/.test(rows.Tier));
+  assert.deepEqual(Object.keys(rows), ['Roof area', 'Pitch', 'Ridge cap / valley', 'Eaves / rakes', 'Squares'], 'the other projects\' card rows, no Tier / Renders / House body');
+  assert.ok(rows['Roof area'].includes(s.squares.toFixed(1)) && /± [\d,]+ ft² ·/.test(rows['Roof area']), rows['Roof area']);
+  assert.ok(Math.abs(Number(/^([\d,]+) ±/.exec(rows['Roof area'])[1].replace(/,/g, '')) - s.slopedAreaFt2) <= 1, rows['Roof area']);
+  assert.match(rows.Pitch, /^3\.8\/12 main · 3\.9\/12 garage$/);
+  assert.equal(rows['Ridge cap / valley'], `${(ft(tot.ridge.lengthM) + ft(tot.hip.lengthM)).toFixed(1)} ft / ${ft(tot.valley.lengthM).toFixed(1)} ft`);
+  assert.equal(rows['Eaves / rakes'], `${ft(tot.eave.lengthM).toFixed(1)} ft / ${ft(tot.rake.lengthM).toFixed(1)} ft`);
+  assert.equal(rows.Squares, `${s.squares.toFixed(1)} sq · ${(s.squares * 1.12).toFixed(1)} sq with 12 % waste`);
   assert.ok(!/29\.1|2,911/.test(JSON.stringify(entry)), 'stale 29.1 sq numbers');
 });
 
@@ -112,6 +116,9 @@ test('the report page: banner, numbers, slots, no price, only local links that e
   assert.match(report, /id="s-renders"/);
   assert.match(report, /id="s-body"/);
   assert.ok(!/\$\s?\d/.test(report), 'a price in the report');
+  assert.ok(!/not priced|no prices come|No order list|unlock|locked/i.test(report), 'the report still says prices are locked');
+  assert.match(report, /prices these quantities as they stand/);
+  assert.match(report, /± ?[\d.]+/, 'the report keeps its ranges');
   assert.ok(!/class="lab Measured"/.test(report), 'a Measured label in a desk report');
   for (const s of [...media.stills, ...media.crops]) {
     if (s.status === 'ready') assert.ok(report.includes(`src="media/${path.basename(s.src)}"`), `${s.name} not shown`); else assert.ok(report.includes(`data-slot="${s.name}"`), `${s.name} has no placeholder`);

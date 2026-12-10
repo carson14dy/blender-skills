@@ -91,8 +91,9 @@ def main(argv=None):
             ["Pitch", "%.1f/12 \u00b1 %.1f predominant (Inferred, not gauged)" % (pred, pitch_pm)],
             ["Ridge cap / valley", "%.0f ft / %.0f ft (Inferred)" % (ft(tot["ridge"]["lengthM"]) + ft(tot["hip"]["lengthM"]), ft(tot["valley"]["lengthM"]))],
             ["Eaves / rakes", "%.0f ft / %.0f ft (Inferred)" % (ft(tot["eave"]["lengthM"]), ft(tot["rake"]["lengthM"]))],
-            ["Tier", "Desk estimate: no priced list until field-confirmed"]]},
+            ]},
         # the thumbnail is a studio render of the 3D model from this same camera (render_drone.js, house_project.py --drone), like the other projects
+        "banner": False, "priceLock": False,   # no tier banner or chip, priced from the first view, like the other projects
         "thumb": "houses/%s/drone.jpg" % hid,
         "view": {"bearing": 150, "elevation": 23, "note": "front-right (south-east) corner from the street, as the project thumbnail"},
     }

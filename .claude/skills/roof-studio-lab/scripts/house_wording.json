@@ -1,5 +1,5 @@
 {
-  "about": "Wording the studio uses for the Missoula house (2238 42nd St). The roof measurement lane still says \"office\" in a few strings of its roof.json; house_project.py rewrites them with this list when it builds the site, and the test applies the same list to the lane's example before comparing. legacyIds: house ids this project had before; a build drops their entries from houses/index.json (the studio's alias map keeps old links working).",
+  "about": "Wording the studio uses for the Missoula house (2238 42nd St). The roof measurement lane still says \"office\" in a few strings of its roof.json; house_project.py rewrites them with this list when it builds the site, and the test applies the same list to the lane's example before comparing. The last three also drop the price lock from the lane's text: the studio prices the house from its first view (index.json priceLock false). legacyIds: house ids this project had before; a build drops their entries from houses/index.json (the studio's alias map keeps old links working).",
   "replace": [
     [
       "Rooftec Missoula office",
@@ -12,6 +12,18 @@
     [
       "(the office:",
       "(the house:"
+    ],
+    [
+      "No order list until the field-confirm form is filled.",
+      "Prices are a ballpark until the roof is measured; the optional field-confirm form tightens them."
+    ],
+    [
+      "Pitch-gauge reading on every main face and two tape lengths unlock the order list.",
+      "A pitch-gauge reading on every main face and two tape lengths tighten the numbers."
+    ],
+    [
+      "(only Measured values may price)",
+      "(a Measured value is one read on site, not inferred)"
     ]
   ],
   "legacyIds": [

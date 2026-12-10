@@ -402,8 +402,15 @@ async function measure() {
   const MH = 'missoula-house';
   const res = { steps: {}, checks: {} };
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
-  const open1 = async (scheme, width, height, mobile, house = MH, tab = 'list', form = true) => {
-    const o = await open({ url: `${BASE}/?measured=${house}&tab=${tab}`, width, height, scheme, mobile });
+  // The house ships with no tier banner, no chip and no price lock (houses/index.json banner:false, priceLock:false), like the other projects. The lock, the banner and
+  // the per-line labels are still in measure.js for a project that asks for them (priceLock/banner true), and this part tests that mode: the index entry is served with both on.
+  const lockedIndex = (page) => page.route('**/houses/index.json', async (route) => {
+    const j = await (await fetch(`${BASE}/houses/index.json`)).json();
+    for (const h of j.houses) if (h.id === MH) { h.banner = true; h.priceLock = true; }
+    await route.fulfill({ json: j });
+  });
+  const open1 = async (scheme, width, height, mobile, house = MH, tab = 'list', form = true, shipped = false) => {
+    const o = await open({ url: `${BASE}/?measured=${house}&tab=${tab}`, width, height, scheme, mobile, before: house === MH && !shipped ? lockedIndex : null });
     o.page.setDefaultTimeout(120000);
     o.reqs = []; o.page.on('request', (r) => o.reqs.push(r.url()));
     await o.page.waitForSelector('#quotePane .sf-card');
@@ -474,7 +481,8 @@ async function measure() {
   res.steps.missing = await page.evaluate(() => document.getElementById('mfMsg').innerText);
   ok('missing readings are named', /gauge reading on F1/.test(res.steps.missing) && /T1 tape/.test(res.steps.missing), res.steps.missing);
   const spec = await page.evaluate(() => { const m = window.roofStudio.measure.state(); return { tapes: m.doc.fieldConfirm.tapes.map((t) => t.modelLengthFt), faces: m.doc.fieldConfirm.faces.map((f) => ({ id: f.planeId, raster: f.rasterPitchIn12 })) }; });
-  const fillTapes = async (k) => { for (let i = 0; i < 2; i++) { const ft = spec.tapes[i] * k; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); } };
+  const fillTapesOn = async (pg, sp, k) => { for (let i = 0; i < 2; i++) { const ft = sp.tapes[i] * k; await pg.fill(`#mfT${i}ft`, String(Math.floor(ft))); await pg.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); } };
+  const fillTapes = (k) => fillTapesOn(page, spec, k);
   for (const f of spec.faces) await page.fill(`#mfG${f.id}`, String(Math.round(f.raster * 4) / 4));
   await fillTapes(3.0); await page.click('#mfApply'); await page.waitForTimeout(300);
   res.steps.wrongTape = await page.evaluate(() => ({ msg: document.getElementById('mfMsg').innerText, locked: window.roofStudio.measure.locked() }));
@@ -572,6 +580,34 @@ async function measure() {
   res.siouxFalls.errors = errors(sf.logs);
   await sf.page.screenshot({ path: `${SH}/measure-siouxfalls.png` });
   await sf.browser.close();
+  // 8b. the house as shipped: no banner, no chip, no lock; the List is priced from the first view; the form is an optional tool that refines the numbers
+  {
+    const sh = await open1('light', 1280, 900, false, MH, 'list', false, true);
+    const p = sh.page;
+    const st = () => p.evaluate(() => ({ barHidden: document.getElementById('measureBar').hidden, chipHidden: document.getElementById('chipTier').hidden, locked: window.roofStudio.measure.priceLocked(),
+      list: document.getElementById('quotePane').innerText, buttons: [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText), vl: document.querySelectorAll('#sfListBody .sf-vlline').length, squares: window.roofStudio.state.measure.squares,
+      totals: (() => { const q = window.roofStudio.quote(); return q.stores.map((x) => q.totals[x.id].text); })(), formStub: !!document.getElementById('mfOpen') }));
+    const a0 = await st();
+    ok('as shipped: no tier banner and no TIER chip', a0.barHidden && a0.chipHidden, [a0.barHidden, a0.chipHidden]);
+    ok('as shipped: the List is priced at once, nothing locked or left out (no "Not Measured yet" lines)', !a0.locked && /\$/.test(a0.list) && !/Prices are locked|Quantities \(desk estimate\)|Not Measured yet/.test(a0.list) && a0.totals.every((t) => /\$/.test(t)), { locked: a0.locked, totals: a0.totals, head: a0.list.slice(0, 200) });
+    ok('as shipped: full list and CSV are there and no per-line tier label', a0.buttons.some((t) => /Download CSV/.test(t)) && a0.buttons.some((t) => /Open full list/.test(t)) && a0.vl === 0, [a0.buttons, a0.vl]);
+    ok('as shipped: the Field confirm tool is on the List tab, closed', a0.formStub, a0.formStub);
+    res.steps.shipped = { desk: a0 };
+    await p.click('#mfOpen'); await p.waitForSelector('#mfPlan');
+    for (const f of spec.faces) await p.fill(`#mfG${f.id}`, '4');
+    await fillTapesOn(p, spec, 1.015);
+    await p.click('#mfApply'); await p.waitForFunction(() => window.roofStudio.measure.state().tier === 'field-confirmed', null, { timeout: 60000 }); await p.waitForTimeout(1500);
+    const a1 = await st();
+    ok('as shipped: field readings refine the numbers and nothing locks', a1.squares > a0.squares * 1.02 && !a1.locked && /\$/.test(a1.list) && a1.barHidden && a1.chipHidden, { before: a0.squares, after: a1.squares, locked: a1.locked });
+    await p.click('#mfClear'); await p.waitForFunction(() => window.roofStudio.measure.state().tier === 'desk-estimate', null, { timeout: 60000 });
+    await p.waitForFunction(async () => { const d = (await (await fetch('houses/missoula-house/roof.json')).json()).summary.squares; return Math.abs(window.roofStudio.state.measure.squares - d) < 0.05; }, null, { timeout: 60000 });
+    const a2 = await st();
+    ok('as shipped: back to the desk numbers, still priced', Math.abs(a2.squares - a0.squares) < 0.05 && !a2.locked && /\$/.test(a2.list), { desk: a0.squares, back: a2.squares });
+    res.steps.shipped.field = { squares: a1.squares }; res.steps.shipped.errors = errors(sh.logs);
+    ok('as shipped: no page errors', res.steps.shipped.errors.length === 0, res.steps.shipped.errors);
+    await p.screenshot({ path: `${SH}/measure-shipped-list.png` });
+    await sh.browser.close();
+  }
   // 9. screenshots: desktop dark and phone light and dark, desk and field
   for (const [scheme, w, h, mobile, name] of [['dark', 1280, 900, false, 'desktop-dark'], ['light', 390, 844, true, 'phone-light'], ['dark', 390, 844, true, 'phone-dark']]) {
     const o = await open1(scheme, w, h, mobile);
@@ -607,7 +643,7 @@ async function house() {
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
   const getJson = async (u) => (await fetch(`${BASE}/${u}`)).json();
   const entry = (await getJson('houses/index.json')).houses.find((h) => h.id === MH);
-  const media = await getJson(entry.media);
+  const media = await getJson(`houses/${MH}/media.json`);   // the card has no Renders button, so the index entry no longer names it
   const roofDoc = await getJson(entry.measure);
   const hasBody = !!entry.body;
   res.state = { body: hasBody, media: media.status, stills: media.stills.map((x) => x.status), crops: media.crops.map((x) => x.status), video: media.video.status };
@@ -626,10 +662,13 @@ async function house() {
     const sf = await page.evaluate(() => { const c = document.querySelector('#measuredList .measured-card[data-id="1601-s-discovery-ave"]'); return { report: !!c.querySelector('a[data-link="report"]'), renders: !!c.querySelector('a[data-link="renders"]') }; });
     res.steps[name] = { card, sf };
     ok(`${name}: the house card is the open project`, card.active, card.active);
-    ok(`${name}: card summary shows the final roof.json numbers, not the stale 29.1`, card.rows.some((r) => r.includes(roofDoc.summary.squares.toFixed(2))) && !card.rows.some((r) => /29\.1|2,911/.test(r)), card.rows);
-    ok(`${name}: card labels (Inferred, Draft, not gauged, wall flashing 0 ft, 2 valleys)`, card.rows.some((r) => /Inferred/.test(r) && /Draft/.test(r) && /not gauged/.test(r)) && card.rows.some((r) => /Wall flashing 0 ft/.test(r)) && card.rows.some((r) => /2 valleys/.test(r)), card.rows);
-    ok(`${name}: card says desk estimate and no priced list`, /Desk estimate from a 2019 survey/.test(card.sub) && card.rows.some((r) => /no priced list until field-confirmed/.test(r)), [card.sub, card.rows]);
-    ok(`${name}: card has the report and renders links`, card.report === entry.report && card.renders === `${entry.report}#s-renders`, [card.report, card.renders]);
+    ok(`${name}: card summary shows the final roof.json numbers, not the stale 29.1`, card.rows.some((r) => r.includes(roofDoc.summary.squares.toFixed(1))) && !card.rows.some((r) => /29\.1|2,911/.test(r)), card.rows);
+    ok(`${name}: card rows in the other projects' style (area with ±, pitch, ridge cap / valley, eaves / rakes, squares) and no tier, renders or body rows`, JSON.stringify(card.rows.map((r) => r.split(' ')[0] + ' ' + (r.split(' ')[1] || '')))
+      && card.rows.length === 5 && /^Roof area [0-9,]+ ± [0-9,]+ ft² · 2\d\.\d ± \d\.\d sq$/.test(card.rows[0]) && /^Pitch \d\.\d\/12 main · \d\.\d\/12 garage$/.test(card.rows[1])
+      && /^Ridge cap \/ valley [0-9.]+ ft \/ [0-9.]+ ft$/.test(card.rows[2]) && /^Eaves \/ rakes [0-9.]+ ft \/ [0-9.]+ ft$/.test(card.rows[3]) && /^Squares 2\d\.\d sq · \d\d\.\d sq with 12 % waste$/.test(card.rows[4])
+      && !card.rows.some((r) => /^(Tier|Renders|House body|Wall flashing)/.test(r)), card.rows);
+    ok(`${name}: card subtitle says desk estimate`, /Desk estimate from a 2019 survey/.test(card.sub), card.sub);
+    ok(`${name}: card has the Report button and, like the other projects, no Renders button`, card.report === entry.report && card.renders == null && !('media' in entry), [card.report, card.renders, entry.media]);
     ok(`${name}: Sioux Falls card keeps its report and has no renders link`, sf.report && !sf.renders, sf);
     const thumbPx = await page.evaluate(() => { const i = document.querySelector('#measuredList .measured-card.active .mc-thumb img'); return i ? [i.naturalWidth, i.naturalHeight] : null; });
     ok(`${name}: thumbnail is the drone render, 800x600, like the other projects`, card.thumb === entry.thumb && /\/drone\.jpg$/.test(card.thumb) && !card.thumbHidden && thumbPx && thumbPx[0] === 800 && thumbPx[1] === 600, [card.thumb, card.thumbHidden, thumbPx]);
@@ -638,10 +677,10 @@ async function house() {
     await page.evaluate(() => document.querySelector('#measuredList .measured-card.active').scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
     await page.screenshot({ path: `${SH}/house-${name}-card.png` });
     if (name === 'desktop-light') {
-      const s = await page.evaluate(() => { const R = window.roofStudio; return { bar: document.getElementById('measureBar').innerText, locked: R.measure.locked(), tier: R.measure.state().tier, squares: R.state.measure.squares, planes: R.state.measure.planes }; });
+      const s = await page.evaluate(() => { const R = window.roofStudio; return { barHidden: document.getElementById('measureBar').hidden, chipHidden: document.getElementById('chipTier').hidden, locked: R.measure.locked(), priceLocked: R.measure.priceLocked(), tier: R.measure.state().tier, squares: R.state.measure.squares, planes: R.state.measure.planes }; });
       const b = await page.evaluate(bodyOf);
       res.steps.studio = { ...s, body: b };
-      ok('desk-estimate banner, tier and price lock', /Desk estimate from a 2019 survey/.test(s.bar) && s.locked && s.tier === 'desk-estimate', s);
+      ok('no tier banner, no TIER chip and no price lock (like the other projects); the numbers are still the desk estimate', s.barHidden && s.chipHidden && !s.priceLocked && s.tier === 'desk-estimate', s);
       ok('the roof is the final one: 4 planes, squares equal roof.json', s.planes === 4 && Math.abs(s.squares - roofDoc.summary.squares) < 0.05, [s.planes, s.squares]);
       ok('house body in the scene exactly when the project has one', b.has === hasBody && (!hasBody || b.meshes > 0), [b, hasBody]);
       // opening the project behaves like the other projects: the camera flies to the saved view; no credits strip over the 3D view, no measure form open
@@ -671,12 +710,12 @@ async function house() {
       res.steps.quiet = { cv, quiet, away, back };
       await page.click('.tab[data-tab="list"]'); await page.waitForSelector('#quotePane .sf-card');
       const list = await page.evaluate(() => document.getElementById('quotePane').innerText);
-      ok('List shows quantities, says Prices are locked, shows no $', /Prices are locked/.test(list) && !/\$/.test(list), list.slice(0, 200));
+      ok('the List is priced at once: Home Depot Missoula prices, no lock note', /\$/.test(list) && /Home Depot Missoula/.test(list) && !/Prices are locked|quantities, no prices/.test(list.replace('one store, quantities only, no prices', '')), list.slice(0, 200));
       if (hasBody) {
         const sp = await page.evaluate(() => window.roofStudio.measure.state().doc.fieldConfirm);
         for (const fc of sp.faces) await page.fill(`#mfG${fc.planeId}`, '4');
         for (let i = 0; i < 2; i++) { const ft = sp.tapes[i].modelLengthFt; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); }
-        await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
+        await page.click('#mfApply'); await page.waitForFunction(() => window.roofStudio.measure.state().tier === 'field-confirmed', null, { timeout: 60000 }); await page.waitForTimeout(800);
         const f = await page.evaluate(() => ({ planes: window.roofStudio.state.measure.planes }));
         const fb = await page.evaluate(bodyOf);
         ok('the body survives a field-confirm rebuild of the roof', fb.has && fb.meshes === b.meshes && f.planes === 4, [fb, f]);
@@ -894,7 +933,7 @@ async function rlsmobile() {
     const key = `${house}-${scheme}`;
     res.steps[key] = { ...m, drawer, errors: errors(o.logs).filter((l) => !/WebAssembly/.test(l)) };
     ok(`${key}: 6 tabs, none clipped, no horizontal scroll, drawer works, no errors`, m.tabs.length === 6 && m.tabs.every((t) => !t.clipped) && !m.hscroll && drawer.hidden && drawer.shown && res.steps[key].errors.length === 0, res.steps[key]);
-    if (house === 'missoula-house') ok(`${key}: desk-estimate banner shown on the phone`, /DESK ESTIMATE/i.test(m.bar || ''), m.bar);
+    if (house === 'missoula-house') ok(`${key}: no tier banner on the phone, like the other projects`, m.bar === null, m.bar);
     await o.browser.close();
   }
   save('rlsmobile', res); console.log('rlsmobile', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length }));

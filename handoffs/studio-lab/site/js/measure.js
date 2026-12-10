@@ -457,14 +457,14 @@ export function createMeasureUI(ctx) {
   }
   const desk = () => active() && S.measure.tier !== TIER_FIELD;
   /** Prices stay locked until at least one quantity has met its tolerance (see TOLERANCE); lines that have not are left out of the total one by one. */
-  const priceLocked = () => active() && Object.keys(unmeasured()).length === Object.keys(SLOT_Q).length;
+  const priceLocked = () => active() && S.measure.lock && Object.keys(unmeasured()).length === Object.keys(SLOT_Q).length;
 
   async function open(h, detailVerified) {
     let doc = null;
     try { doc = await (await fetch(h.measure, { cache: 'no-store' })).json(); } catch (_) { doc = null; }
     if (!doc || !doc.planes) { S.measure = null; render(); return false; }
     doc.aerial = doc.aerial ? { ...doc.aerial, dir: `${h.id}/` } : null;
-    S.measure = { id: h.id, label: h.label, doc, formOpen: false, tier: TIER_DESK, field: { gauges: {}, tapes: [] }, result: null, glbToken: S.glb, verified: detailVerified || null, deskUrl: h.glb, entries: [], log: [], version: 0 };
+    S.measure = { id: h.id, label: h.label, doc, formOpen: false, banner: h.banner !== false, lock: h.priceLock !== false, tier: TIER_DESK, field: { gauges: {}, tapes: [] }, result: null, glbToken: S.glb, verified: detailVerified || null, deskUrl: h.glb, entries: [], log: [], version: 0 };
     render();
     return true;
   }
@@ -584,7 +584,7 @@ export function createMeasureUI(ctx) {
   }
   /** Slots of the List whose quantities have not met the tolerance, with the shortfall: those lines are shown, not priced. */
   function unmeasured() {
-    if (!active()) return {};
+    if (!active() || !S.measure.lock) return {};   // a project with `priceLock: false` in houses/index.json prices every line from its quantities, like the other projects
     const out = {};
     for (const [slot, qs] of Object.entries(SLOT_Q)) {
       const bad = qs.map(quantityStatus).filter((st) => !st.measured);
@@ -595,7 +595,7 @@ export function createMeasureUI(ctx) {
   const SLOT_Q = { covering: ['slopedArea'], underlayment: ['slopedArea'], iceWater: ['slopedArea'], ridgeCap: ['line-ridgehip'], starter: ['line-eave', 'line-rake'], dripEdge: ['line-eave', 'line-rake'], valley: ['line-valley'], ridgeVent: ['line-ridge'] };
 
   function lineLabel(slot) {
-    if (!active()) return null;
+    if (!active() || !S.measure.lock) return null;   // the List shows no per-line tier label when nothing is locked; the report keeps every range
     const m = S.measure, qs = SLOT_Q[slot];
     if (!qs) return null;
     const stat0 = qs.map(quantityStatus);
@@ -676,8 +676,8 @@ export function createMeasureUI(ctx) {
   function render() {
     const bar = $('measureBar'), chip = $('chipTier');
     const m = active() ? S.measure : null;
-    if (bar) bar.hidden = !m;
-    if (chip) chip.hidden = !m;
+    if (bar) bar.hidden = !(m && m.banner);   // `banner: false` in houses/index.json: no tier banner and no TIER chip, like the other projects
+    if (chip) chip.hidden = !(m && m.banner);
     const pane = $('measurePane');
     if (pane) { pane.hidden = !m; if (!m) pane.innerHTML = ''; }
     if (!m) return;
@@ -709,7 +709,7 @@ export function createMeasureUI(ctx) {
 
   function renderClosed(pane, m, isDesk) {
     pane.innerHTML = `<section class="mf mf-closed sf" aria-labelledby="mfTitle"><h3 id="mfTitle">Field confirm</h3>`
-      + `<p class="hint">${isDesk ? 'A pitch gauge reading on each face and two tape lengths turn this desk estimate into a measured one and unlock the priced list. Open the form when you are on the roof.' : 'Field readings are applied.'}</p>`
+      + `<p class="hint">${isDesk ? (m.lock ? 'A pitch gauge reading on each face and two tape lengths turn this desk estimate into a measured one and unlock the priced list. Open the form when you are on the roof.' : 'Optional. A pitch gauge reading on each face and two tape lengths tighten the area, pitch and line lengths of this desk estimate. Open the form when you are on the roof.') : 'Field readings are applied.'}</p>`
       + `<div class="row mf-btns"><button type="button" class="btn primary" id="mfOpen">Field confirm</button></div></section>`;
     $('mfOpen').onclick = () => openForm();
   }
@@ -813,7 +813,7 @@ export function createMeasureUI(ctx) {
     const missingTapes = tapes.map((t, i) => (t.lengthFt === null || !(t.lengthFt > 0) ? `T${i + 1}` : null)).filter(Boolean);
     if (missingFaces.length || missingTapes.length) {
       msg.className = 'mf-msg bad';
-      msg.textContent = `Still unknown: ${[...missingFaces.map((f) => `a gauge reading on ${f}`), ...missingTapes.map((t) => `the ${t} tape length`)].join(', ')}. The List stays quantity-only until every reading is in; nothing is filled in for you.`;
+      msg.textContent = `Still unknown: ${[...missingFaces.map((f) => `a gauge reading on ${f}`), ...missingTapes.map((t) => `the ${t} tape length`)].join(', ')}. ${S.measure.lock ? 'The List stays quantity-only until every reading is in; nothing is filled in for you.' : 'Nothing is filled in for you.'}`;
       return;
     }
     const bad = fc.faces.filter((f) => Number(gauges[f.planeId]) < 0.5 || Number(gauges[f.planeId]) > 24);
@@ -826,7 +826,7 @@ export function createMeasureUI(ctx) {
       return;
     }
     const t = r.result.totals;
-    ctx.toast(`Field-confirmed: ${fmtN(t.squares, 1)} ± ${fmtN(r.result.uncertainty.areaSquaresPm, 1)} squares${r.result.conflicts.length ? ` (${r.result.conflicts.length} conflict warning${r.result.conflicts.length > 1 ? 's' : ''})` : ''}. The priced list is unlocked.`);
+    ctx.toast(`Field-confirmed: ${fmtN(t.squares, 1)} ± ${fmtN(r.result.uncertainty.areaSquaresPm, 1)} squares${r.result.conflicts.length ? ` (${r.result.conflicts.length} conflict warning${r.result.conflicts.length > 1 ? 's' : ''})` : ''}.${S.measure.lock ? ' The priced list is unlocked.' : ' The List uses the new numbers.'}`);
   }
 
   return { open, close, openForm, render, locked, active, apply, revert, save, load, recompute, state: () => S.measure, lineLabel, lineWarnings, lowSlope, extraLines, unmeasured, priceLocked, setPrecision, quantityStatus, creditText, drawCredit, currentRules };
