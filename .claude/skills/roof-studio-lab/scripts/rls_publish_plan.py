@@ -50,7 +50,8 @@ def main(argv=None):
     ri = json.load(open(r["houses/index.json"], encoding="utf-8"))["houses"]
     oi = json.load(open(o["houses/index.json"], encoding="utf-8"))["houses"]
     oids = {h["id"] for h in oi}
-    if [h for h in ri if h["id"] in oids] != [h for h in oi if h["id"] in {x["id"] for x in ri}]:
+    # RLS's own entries must stay exactly as they are; the house entry is ours (when RLS_DIR already holds an earlier port it may change)
+    if [h for h in ri if h["id"] in oids and h["id"] != "missoula-house"] != [h for h in oi if h["id"] in {x["id"] for x in ri} and h["id"] != "missoula-house"]:
         problems.append("an RLS project entry in houses/index.json changed")
     gone = [h["id"] for h in ri if h["id"] not in oids]
     if any(g not in legacy for g in gone):

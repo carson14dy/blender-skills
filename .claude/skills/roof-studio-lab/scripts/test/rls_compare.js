@@ -76,6 +76,7 @@ async function house(url, name) {
   });
   const out = { desk: await snap() };
   const spec = await page.evaluate(() => { const d = window.roofStudio.measure.state().doc.fieldConfirm; return { faces: d.faces.map((f) => f.planeId), tapes: d.tapes.map((t) => t.modelLengthFt) }; });
+  await page.click('#mfOpen');   // the form opens when asked
   for (const id of spec.faces) await page.fill(`#mfG${id}`, '4');
   for (let i = 0; i < 2; i++) { const ft = spec.tapes[i] * 1.03; await page.fill(`#mfT${i}ft`, String(Math.floor(ft))); await page.fill(`#mfT${i}in`, String(Math.round((ft - Math.floor(ft)) * 12 * 4) / 4)); }
   await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(1500);

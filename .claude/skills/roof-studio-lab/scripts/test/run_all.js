@@ -648,7 +648,8 @@ async function house() {
       const camView = () => page.evaluate(async () => {
         const R = window.roofStudio; await new Promise((r) => setTimeout(r, 1200)); R.settle();
         const v = R.three.camera.position.clone().sub(R.three.controls.target);
-        const bearing = ((Math.atan2(-v.x, v.z) * 180 / Math.PI + R.sunState().trueFacing) % 360 + 360) % 360;
+        const tf = R.sunState ? R.sunState().trueFacing : Number(document.getElementById('pFacing').value);   // the Roof Layer Studio port has no sun state: Front faces, and the model's turn is 0 for this house
+        const bearing = ((Math.atan2(-v.x, v.z) * 180 / Math.PI + tf) % 360 + 360) % 360;
         return { bearing, elevation: Math.asin(v.y / v.length()) * 180 / Math.PI };
       });
       const angDiff = (a, b2) => Math.abs((((a - b2) % 360) + 540) % 360 - 180);
