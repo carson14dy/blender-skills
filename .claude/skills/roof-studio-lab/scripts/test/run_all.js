@@ -540,7 +540,9 @@ async function measure() {
   ok('7 in 12 leaves the steep-charge tier unknown and raises conflicts, without blocking', /Steep-charge tier: unknown/.test(res.field.steep.rules) && res.field.steep.conflicts >= 4 && !(await page.evaluate(() => window.roofStudio.measure.locked())), res.field.steep);
   // 6. back to the desk estimate (the injected precision result goes first: it belongs to the test, not to the roof)
   await page.evaluate(() => window.roofStudio.measure.setPrecision(null)); await page.waitForTimeout(300);
-  await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
+  await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 });
+  // the tier flips at once, the desk model (and the house body) reload a moment later: wait for the roof, not for a fixed time
+  await page.waitForFunction(async () => { const d = (await (await fetch('houses/missoula-office/roof.json')).json()).summary.squares; return Math.abs(window.roofStudio.state.measure.squares - d) < 0.05; }, null, { timeout: 60000 }); await page.waitForTimeout(500);
   const b = await read();
   // the value to come back to is the desk squares in the site's own roof.json (not a number typed here), on screen, with its label and range
   const deskSq = await page.evaluate(async () => (await (await fetch('houses/missoula-office/roof.json')).json()).summary.squares);
