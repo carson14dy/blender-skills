@@ -94,10 +94,10 @@ def summary_rows(doc, media, body):
     return [
         # the same style as the other projects' cards (ranges and labels live in the report, which this card links)
         ["Roof area", "%s ± %s ft² · %.1f ± %.1f sq" % ("{:,.0f}".format(s["slopedAreaFt2"]), "{:,.0f}".format(s["areaRange"]["plusMinusFt2"]), s["squares"], s["areaRange"]["plusMinusFt2"] / 100.0)],
+        ["Squares", "%.1f sq · %.1f sq with %d %% waste" % (s["squares"], s["squares"] * (1 + WASTE_PCT / 100.0), WASTE_PCT)],
         ["Pitch", pitch],
         ["Ridge cap / valley", "%s / %s" % (ft1(tot["ridge"]["lengthM"] + tot["hip"]["lengthM"]), ft1(tot["valley"]["lengthM"]))],
         ["Eaves / rakes", "%s / %s" % (ft1(tot["eave"]["lengthM"]), ft1(tot["rake"]["lengthM"]))],
-        ["Squares", "%.1f sq · %.1f sq with %d %% waste" % (s["squares"], s["squares"] * (1 + WASTE_PCT / 100.0), WASTE_PCT)],
     ]
 
 
@@ -346,6 +346,10 @@ def build_report(doc, media, body):
     s, qs, tot = doc["summary"], doc["quantities"], doc["summary"]["edgeTotals"]
     ar = s["areaRange"]
     ft = lambda m: m / FT  # noqa: E731
+    label = doc["measurement"]["label"]
+    accuracy = label.split(": ", 1)[-1]
+    accuracy = accuracy[0].upper() + accuracy[1:] + " (2019 survey)"      # the ranges stay; the report no longer names a "desk-estimate tier"
+    site_check = s["siteCheck"].replace(label + ".", "").replace(label, "").strip()
     kpis = [("Roof area", "%.1f sq" % s["squares"], "%s sq ft sloped, ± %.1f sq (%s)" % ("{:,.0f}".format(s["slopedAreaFt2"]), ar["plusMinusFt2"] / 100.0, s["valueLabel"])),
             ("Predominant pitch", "%.1f/12" % s["predominantPitchIn12"], "not gauged; garage 3.9 ± 0.5 (Draft)"),
             ("Valleys", "%d" % tot["valley"]["count"], "%.0f ft (Draft)" % ft(tot["valley"]["lengthM"])),
@@ -370,8 +374,8 @@ def build_report(doc, media, body):
     h += '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     h += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">'
     h += "<style>%s</style></head><body><main>" % CSS
-    h += "<header><h1>Roof takeoff report: %s</h1><p>House at 2238 42nd St. Desk estimate from public data, generated %s by %s.</p><span class=\"badge\">Desk estimate</span></header>" % (esc(doc["address"]), esc(doc["quantities"][0].get("computedOn", "")), esc(doc["generator"]))
-    h += '<section class="part status" id="s-status"><h2>Status</h2><p class="warn"><b>%s.</b> %s</p><p class="note">The List tab of the studio prices these quantities as they stand, from the Missoula store prices. They are a desk estimate, so read a price as a ballpark until the roof is measured: every range and label below says how far each number can be off. A pitch-gauge reading on every main face and two tape lengths (the optional field-confirm form on the List tab) tighten the numbers. Nothing here is Measured.</p></section>' % (esc(doc["measurement"]["label"]), esc(s["siteCheck"]))
+    h += "<header><h1>Roof takeoff report: %s</h1><p>House at 2238 42nd St. Estimated from public data, generated %s by %s.</p><span class=\"badge\">Ranges shown</span></header>" % (esc(doc["address"]), esc(doc["quantities"][0].get("computedOn", "")), esc(doc["generator"]))
+    h += '<section class="part status" id="s-status"><h2>Status</h2><p class="warn"><b>%s.</b> %s</p><p class="note">The List tab of the studio prices these quantities as they stand, from the Missoula store prices. They are estimated from public data, so read a price as a ballpark until the roof is measured: every range and label below says how far each number can be off. A pitch-gauge reading on every main face and two tape lengths (the optional field-confirm form on the List tab) tighten the numbers. Nothing here is Measured.</p></section>' % (esc(accuracy), esc(site_check))
     h += '<div class="kpis">%s</div>' % kp
     h += '<section class="part lines" id="s-lines"><h2>Roof area and lines</h2>%s<p class="note">Roof area %s sq ft sloped (%s to %s sq ft likely range, ±%s%%), plan area %s sq ft. No waste added. The traced outline is the roof drip edge, so the overhang is already in every area and length.</p></section>' % (
         table(["Line", "Feet", "Pieces"], lines, num_cols=(1, 2)), "{:,.0f}".format(s["slopedAreaFt2"]), "{:,.0f}".format(ar["lowFt2"]), "{:,.0f}".format(ar["highFt2"]), ar["plusMinusPct"], "{:,.0f}".format(s["planAreaFt2"]))
@@ -384,7 +388,7 @@ def build_report(doc, media, body):
         h += '<section class="part counted" id="s-counted"><h2>Counted items and flashing (never priced)</h2>%s</section>' % table(["Item", "Count", "Label", "Note"], pen, num_cols=(1,))
     h += renders_section(media)
     h += body_html
-    h += '<section class="part sources" id="s-sources"><h2>Sources and credits</h2><p class="note">%s</p><p class="note">Desk estimate from public data. Not a survey.</p></section>' % esc(doc["credits"])
+    h += '<section class="part sources" id="s-sources"><h2>Sources and credits</h2><p class="note">%s</p><p class="note">Estimated from public data. Not a survey.</p></section>' % esc(doc["credits"])
     h += "</main></body></html>\n"
     return h
 

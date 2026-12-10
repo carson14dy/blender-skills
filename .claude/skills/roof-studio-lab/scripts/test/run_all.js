@@ -664,8 +664,8 @@ async function house() {
     ok(`${name}: the house card is the open project`, card.active, card.active);
     ok(`${name}: card summary shows the final roof.json numbers, not the stale 29.1`, card.rows.some((r) => r.includes(roofDoc.summary.squares.toFixed(1))) && !card.rows.some((r) => /29\.1|2,911/.test(r)), card.rows);
     ok(`${name}: card rows in the other projects' style (area with ±, pitch, ridge cap / valley, eaves / rakes, squares) and no tier, renders or body rows`, JSON.stringify(card.rows.map((r) => r.split(' ')[0] + ' ' + (r.split(' ')[1] || '')))
-      && card.rows.length === 5 && /^Roof area [0-9,]+ ± [0-9,]+ ft² · 2\d\.\d ± \d\.\d sq$/.test(card.rows[0]) && /^Pitch \d\.\d\/12 main · \d\.\d\/12 garage$/.test(card.rows[1])
-      && /^Ridge cap \/ valley [0-9.]+ ft \/ [0-9.]+ ft$/.test(card.rows[2]) && /^Eaves \/ rakes [0-9.]+ ft \/ [0-9.]+ ft$/.test(card.rows[3]) && /^Squares 2\d\.\d sq · \d\d\.\d sq with 12 % waste$/.test(card.rows[4])
+      && card.rows.length === 5 && /^Roof area [0-9,]+ ± [0-9,]+ ft² · 2\d\.\d ± \d\.\d sq$/.test(card.rows[0]) && /^Squares 2\d\.\d sq · \d\d\.\d sq with 12 % waste$/.test(card.rows[1]) && /^Pitch \d\.\d\/12 main · \d\.\d\/12 garage$/.test(card.rows[2])
+      && /^Ridge cap \/ valley [0-9.]+ ft \/ [0-9.]+ ft$/.test(card.rows[3]) && /^Eaves \/ rakes [0-9.]+ ft \/ [0-9.]+ ft$/.test(card.rows[4])
       && !card.rows.some((r) => /^(Tier|Renders|House body|Wall flashing)/.test(r)), card.rows);
     ok(`${name}: card subtitle says desk estimate`, /Desk estimate from a 2019 survey/.test(card.sub), card.sub);
     ok(`${name}: card has the Report button and, like the other projects, no Renders button`, card.report === entry.report && card.renders == null && !('media' in entry), [card.report, card.renders, entry.media]);
@@ -747,7 +747,7 @@ async function house() {
         slots: [...document.querySelectorAll('[data-slot]')].map((x) => x.dataset.slot), imgs: [...document.querySelectorAll('section.renders img')].map((i) => ({ src: i.getAttribute('src'), w: i.naturalWidth })),
         video: document.querySelector('video') ? { w: document.querySelector('video').videoWidth, src: document.querySelector('video').getAttribute('src') } : null, hscroll: document.documentElement.scrollWidth > window.innerWidth, text: document.body.innerText }));
       res.steps[`report-${name}`] = { title: r.title, sections: r.sections, slots: r.slots, imgs: r.imgs, video: r.video, hscroll: r.hscroll, errors: logs };
-      ok(`report ${name}: banner, numbers and sections`, /Desk estimate from a 2019 survey/.test(r.banner) && /27\.4 sq/.test(r.text) && ['s-status', 's-lines', 's-planes', 's-numbers', 's-renders', 's-body', 's-sources'].every((i) => r.sections.includes(i)), [r.banner, r.sections]);
+      ok(`report ${name}: status keeps the ranges, no price lock, no desk-estimate tier`, /Area within about 5 to 10%, pitch within about one step in twelve/.test(r.banner) && !/lock|desk.estimate|not priced/i.test(r.banner) && /27\.4 sq/.test(r.text) && ['s-status', 's-lines', 's-planes', 's-numbers', 's-renders', 's-body', 's-sources'].every((i) => r.sections.includes(i)), [r.banner, r.sections]);
       const pendingNames = [...media.stills, ...media.crops].filter((x) => x.status === 'pending').map((x) => x.name).concat(media.video.status === 'pending' ? ['turntable'] : []);
       ok(`report ${name}: pending slots are shown as placeholders, ready renders load`, JSON.stringify([...r.slots].sort()) === JSON.stringify([...pendingNames].sort()) && r.imgs.every((i) => i.w > 0) && r.imgs.length === [...media.stills, ...media.crops].filter((x) => x.status === 'ready').length, [r.slots, pendingNames, r.imgs]);
       ok(`report ${name}: turntable video present exactly when ready`, (media.video.status === 'ready') === !!r.video && (!r.video || r.video.w === 1920), r.video);

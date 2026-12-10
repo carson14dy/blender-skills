@@ -140,7 +140,7 @@ async function house(url, name) {
     ok('every project keeps its report link; exactly the projects with render media have a Renders link (the house has none: its renders are in its report)', r.cards.every((c) => c.report) && same(r.cards.filter((c) => c.renders).map((c) => c.id), withMedia) && !withMedia.includes('missoula-house'), r.cards.map((c) => [c.id, c.report, c.renders]));
     ok('still Roof Layer Studio', /Roof Layer Studio/.test(r.brand) && !/Lab/.test(r.brand), [r.brand]);
     const rep = await (await fetch(`${PORT}/${r.cards.find((c) => c.id === 'missoula-house').report}`)).text();
-    ok('house report is served and says desk estimate', /Desk estimate from a 2019 survey/.test(rep) && /id="s-renders"/.test(rep), rep.length);
+    ok('house report is served and keeps its ranges', /Area within about 5 to 10%/.test(rep) && /id="s-renders"/.test(rep), rep.length);
     await page.screenshot({ path: `${DIR}/shots/rls-compare-port-project.png` });
     ok('project tab: no page errors', errors(o.logs).filter((l) => !/WebAssembly/.test(l)).length === 0, errors(o.logs));
     await o.browser.close();

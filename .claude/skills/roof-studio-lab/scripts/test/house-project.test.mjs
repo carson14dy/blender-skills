@@ -77,7 +77,7 @@ test('labels: a desk estimate, nothing Measured, so nothing prices', () => {
 test('the card summary is read from roof.json, not typed (no stale 29.1)', () => {
   const rows = Object.fromEntries(entry.summary.rows);
   const s = roof.summary, tot = s.edgeTotals, ft = (m) => m / 0.3048;
-  assert.deepEqual(Object.keys(rows), ['Roof area', 'Pitch', 'Ridge cap / valley', 'Eaves / rakes', 'Squares'], 'the other projects\' card rows, no Tier / Renders / House body');
+  assert.deepEqual(Object.keys(rows), ['Roof area', 'Squares', 'Pitch', 'Ridge cap / valley', 'Eaves / rakes'], 'the other projects\' card rows, no Tier / Renders / House body');
   assert.ok(rows['Roof area'].includes(s.squares.toFixed(1)) && /± [\d,]+ ft² ·/.test(rows['Roof area']), rows['Roof area']);
   assert.ok(Math.abs(Number(/^([\d,]+) ±/.exec(rows['Roof area'])[1].replace(/,/g, '')) - s.slopedAreaFt2) <= 1, rows['Roof area']);
   assert.match(rows.Pitch, /^3\.8\/12 main · 3\.9\/12 garage$/);
@@ -111,7 +111,8 @@ test('render slots: stills, crops and the turntable are listed, ready ones exist
 });
 
 test('the report page: banner, numbers, slots, no price, only local links that exist', () => {
-  assert.match(report, /Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve/);
+  assert.match(report, /Area within about 5 to 10%, pitch within about one step in twelve \(2019 survey\)/);
+  assert.ok(!/desk.estimate|locked|not priced/i.test(/<section class="part status"[\s\S]*?<\/section>/.exec(report)[0]), 'the report status still names a desk-estimate tier or a lock');
   assert.match(report, /27\.4 sq/);
   assert.match(report, /id="s-renders"/);
   assert.match(report, /id="s-body"/);

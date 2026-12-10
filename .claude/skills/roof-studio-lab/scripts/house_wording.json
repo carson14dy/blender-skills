@@ -24,6 +24,10 @@
     [
       "(only Measured values may price)",
       "(a Measured value is one read on site, not inferred)"
+    ],
+    [
+      "Desk estimate: confirm a pitch gauge reading on every main face and two tape lengths before pricing.",
+      "Confirm a pitch gauge reading on every main face and two tape lengths to tighten the numbers."
     ]
   ],
   "legacyIds": [
