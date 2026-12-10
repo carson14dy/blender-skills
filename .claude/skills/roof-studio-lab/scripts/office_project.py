@@ -12,10 +12,10 @@ What it writes under SITE (only the Rooftec office, 2238 42nd St; the one Missou
   houses/index.json       the office entry with its summary rows READ FROM roof.json (never typed), `report`, `media`, `body`
   houses/missoula-office/report.html   the takeoff report: every number with its label and range, rules, flags, renders, body
   houses/missoula-office/media.json    the render slots (status ready/pending, bytes, caption, label)
-  houses/missoula-office/media/*.jpg|mp4   renders, when --renders is given (1600 px JPEG, 300 KB each; crops 1200 px; video re-encoded to fit)
+  houses/missoula-office/media/*.jpg|mp4   renders, when --renders is given (1600 px JPEG, 300 KB each; crops 1600 px; video re-encoded to fit)
   houses/missoula-office/body.gltf.json    the house body as gzip-packed embedded glTF, when --body is given
 
---renders DIR looks for hero_street, aerial_34, top_down (png/jpg/jpeg/webp/tif), eave*, valley* (crops) and turntable_1080p.mp4.
+--renders DIR looks for hero_street, aerial_34, top_down (png/jpg/jpeg/webp/tif), a crop whose name holds eave and one that holds valley (crop_eave.jpg) and turntable_1080p.mp4.
 The 16-bit 4K PNGs never go into the site: they are scaled and compressed to the page budget (test/size.test.mjs) and the originals stay out of git.
 The renders are labelled Illustrative: the 3D look only, never a quantity. Nothing here is Measured, so nothing prices.
 """
@@ -44,7 +44,7 @@ FT = 0.3048
 
 # Render budget, the same numbers as test/size.test.mjs: 1600 px, 300 KB per image, 1.5 MB of images per house.
 STILL_PX, STILL_MAX = 1600, 295_000
-CROP_PX, CROP_MAX = 1200, 180_000
+CROP_PX, CROP_MAX = 1600, 250_000
 HOUSE_IMG_MAX = 1_450_000
 SITE_MAX = 14_900_000   # the guard is 15 MB decimal; keep a little under it
 RENDER_LABEL = "Illustrative: the 3D look only, not a quantity. Every number comes from the measurements in this report, never from an image."
@@ -146,7 +146,7 @@ def fit_video(src, dst, max_bytes):
         shutil.copy(src, dst)
         return n, "copied"
     for width in (1920, 1600, 1280):
-        for crf in (26, 28, 30, 32, 34, 36):
+        for crf in (20, 22, 24, 26, 28, 30, 32, 34, 36):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", "scale=%d:-2:flags=lanczos" % width, "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", dst], check=True)
             if os.path.getsize(dst) <= max_bytes:
                 return os.path.getsize(dst), "re-encoded %d px, crf %d" % (width, crf)
@@ -159,7 +159,7 @@ def find_image(folder, stem, prefix=False):
     names = sorted(os.listdir(folder))
     for n in names:
         base, ext = os.path.splitext(n)
-        if ext.lower() in IMG_EXT and ((base.lower().startswith(stem)) if prefix else (base.lower() == stem)):
+        if ext.lower() in IMG_EXT and ((stem in base.lower()) if prefix else (base.lower() == stem)):   # crops: any name that holds eave / valley (crop_eave.jpg)
             return os.path.join(folder, n)
     return None
 
@@ -258,7 +258,7 @@ th { font:600 12px/1.2 var(--font-ui); letter-spacing:.05em; text-transform:uppe
 td.n, th.n { text-align:right; font-family:var(--font-mono); font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
 figure { margin:0; display:grid; gap:6px; }
-figure img { width:100%; border-radius:8px; border:1px solid var(--line); display:block; background:var(--panel-2); }
+figure img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); display:block; background:var(--panel-2); }
 figcaption { color:var(--fg-dim); font-size:13px; }
 .slot { display:grid; place-items:center; text-align:center; aspect-ratio:16/9; border:2px dashed var(--line); border-radius:8px; background:var(--panel-2); color:var(--fg-dim); font:600 13px/1.4 var(--font-ui); padding:12px; }
 video { width:100%; border-radius:8px; border:1px solid var(--line); background:#000; }
