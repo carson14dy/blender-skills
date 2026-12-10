@@ -489,6 +489,7 @@ async function measure() {
   ok('tapes 3x too long are ignored with a warning and stay locked', /far from the model/.test(res.steps.wrongTape.msg) && res.steps.wrongTape.locked, res.steps.wrongTape);
   // warnings never block: tapes 30% over are applied as typed and raised as a conflict, then taken back
   await fillTapes(1.3); await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
+  await page.waitForSelector('.mf-conflict', { timeout: 60000 });   // the form is redrawn once the rebuilt roof is in (slow under load)
   res.steps.conflict = await page.evaluate(() => ({ inline: [...document.querySelectorAll('.mf-conflict')].map((e) => e.innerText), summary: [...document.querySelectorAll('#mfWarn .mf-w-conflict')].map((e) => e.innerText), locked: window.roofStudio.measure.locked() }));
   ok('a tape 30% off is applied (never blocks) and shown as a CONFLICT inline and in the summary', !res.steps.conflict.locked && res.steps.conflict.inline.length >= 2 && res.steps.conflict.summary.length >= 2, res.steps.conflict);
   await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 });
