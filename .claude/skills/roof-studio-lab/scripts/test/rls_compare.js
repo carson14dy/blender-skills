@@ -71,7 +71,7 @@ async function house(url, name) {
   const snap = () => page.evaluate(() => {
     const R = window.roofStudio, m = R.state.measure, ms = R.measure.state();
     return { tier: ms.tier, locked: R.measure.locked(), priceLocked: R.measure.priceLocked(), squares: m.squares, eaveM: m.eaveM, rakeM: m.rakeM, ridgeM: m.ridgeM, valleyM: m.valleyM, planes: m.planes,
-      quote: R.quote(), listText: document.getElementById('quotePane').innerText, bar: document.getElementById('measureBar').innerText, chip: document.getElementById('chipTier').innerText,
+      quote: R.quote(), listText: document.getElementById('quotePane').innerText, bar: document.getElementById('measureBar').hidden ? '' : document.getElementById('measureBar').innerText, chip: document.getElementById('chipTier').hidden ? '' : document.getElementById('chipTier').innerText,   // hidden elements still hold text
       projectMeasure: R.project().measure ?? null, stores: [...document.querySelectorAll('.sf-roofsw button')].map((b) => b.innerText) };
   });
   const out = { desk: await snap() };
