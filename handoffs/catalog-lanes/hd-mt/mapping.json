@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-10T01:47:33Z",
+ "generated": "2026-12-10T02:55:29Z",
  "note": "kind -> studio type. existing:true kinds are already in handoffs/studio-lab/site/js/materials-taxonomy.js; existing:false are PROPOSED here (the taxonomy file is not edited).",
  "kinds": {
   "architectural": {
@@ -245,6 +245,30 @@
   },
   "soffitVent": {
    "type": "roofVents",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "coilNails": {
+   "type": "nails",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "handNails": {
+   "type": "nails",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "capNails": {
+   "type": "nails",
    "project": "accessories",
    "layer": null,
    "existing": false,
