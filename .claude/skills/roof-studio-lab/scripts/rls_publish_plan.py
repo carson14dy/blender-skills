@@ -3,6 +3,8 @@
 
     python3 rls_publish_plan.py --rls RLS_DIR --out OUT_DIR [--md PLAN.md]
 
+RLS_DIR is what is published now (the original RLS files, or those after an earlier port). Files under an old house id (house_wording.json legacyIds) that
+OUT no longer has are "superseded by the rename": listed, never counted as removed.
 Checks the rules the owner set: nothing is removed (every RLS file is still in OUT), houses/index.json keeps every RLS project entry exactly,
 and the only files that change are listed. Prints the plan; with --md it also writes a markdown copy (hashes and sizes only: the RLS files stay out of git).
 Exit code 1 when a rule is broken.
@@ -35,7 +37,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     r, o = walk(a.rls), walk(a.out)
     problems = []
-    removed = sorted(set(r) - set(o))
+    legacy = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "house_wording.json"), encoding="utf-8")).get("legacyIds", [])
+    is_old = lambda k: any(("houses/%s" % i) in k or ("sun-%s" % i) in k for i in legacy)   # noqa: E731
+    removed = sorted(k for k in set(r) - set(o) if not is_old(k))
+    superseded = sorted(k for k in set(r) - set(o) if is_old(k))
     if removed:
         problems.append("files removed: %s" % removed)
     add = sorted(set(o) - set(r))
@@ -44,9 +49,12 @@ def main(argv=None):
         (same if sha(r[k]) == sha(o[k]) else replace).append(k)
     ri = json.load(open(r["houses/index.json"], encoding="utf-8"))["houses"]
     oi = json.load(open(o["houses/index.json"], encoding="utf-8"))["houses"]
-    kept = [h for h in oi if h["id"] in {x["id"] for x in ri}]
-    if kept != ri:
+    oids = {h["id"] for h in oi}
+    if [h for h in ri if h["id"] in oids] != [h for h in oi if h["id"] in {x["id"] for x in ri}]:
         problems.append("an RLS project entry in houses/index.json changed")
+    gone = [h["id"] for h in ri if h["id"] not in oids]
+    if any(g not in legacy for g in gone):
+        problems.append("a project entry is gone from houses/index.json: %s" % [g for g in gone if g not in legacy])
     lines = ["# Roof Layer Studio: additive publish plan (house project)", "",
              "Publish into https://claude.ai/artifact/VYuREoj6UhHXQ5G5Mst7Du with `files` for the paths below only. Files not listed stay as they are. Hashes are sha256 of the OUTPUT file.", "",
              "Projects in houses/index.json after: %s (RLS's %d entries unchanged, %d added)." % (", ".join(h["id"] if h["id"] in ("1601-s-discovery-ave", "missoula-house") else "(RLS project, id not printed: it is a house address)" for h in oi), len(ri), len(oi) - len(ri)), "",
@@ -64,6 +72,10 @@ def main(argv=None):
         lines += ["- `%s`" % k for k in orphans]
     same = [k for k in same if k not in orphans]
     replace = [k for k in replace if k not in orphans]
+    if superseded:
+        lines += ["", "## Superseded by the rename (%d files under the old house id; still published, nothing in the studio links to them)" % len(superseded),
+                  "Not removed by this plan. Delete them (path set to null when publishing) to free %.1f MB, or keep them so an old direct link to the old report page still opens." % (sum(os.path.getsize(r[k]) for k in superseded) / 1e6)]
+        lines += ["- `%s`" % k for k in superseded]
     lines += ["", "## Unchanged (%d files): do not publish" % len(same), "",
               "Add + replace = %d files, %.2f MB. Nothing is removed." % (len(add) + len(replace), sum(os.path.getsize(o[k]) for k in add + replace) / 1e6)]
     if problems:

@@ -478,7 +478,9 @@ async function measure() {
   await fillTapes(1.3); await page.click('#mfApply'); await page.waitForFunction(() => !window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(800);
   res.steps.conflict = await page.evaluate(() => ({ inline: [...document.querySelectorAll('.mf-conflict')].map((e) => e.innerText), summary: [...document.querySelectorAll('#mfWarn .mf-w-conflict')].map((e) => e.innerText), locked: window.roofStudio.measure.locked() }));
   ok('a tape 30% off is applied (never blocks) and shown as a CONFLICT inline and in the summary', !res.steps.conflict.locked && res.steps.conflict.inline.length >= 2 && res.steps.conflict.summary.length >= 2, res.steps.conflict);
-  await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 }); await page.waitForTimeout(600);
+  await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 });
+  // the tier flips at once; the desk model (and the house body) reload a moment later: wait for the roof before the next step
+  await page.waitForFunction(async () => { const d = (await (await fetch('houses/missoula-house/roof.json')).json()).summary.squares; return Math.abs(window.roofStudio.state.measure.squares - d) < 0.05; }, null, { timeout: 60000 }); await page.waitForTimeout(600);
   // 3. a good set of readings: 4/12 on every face, the two tapes 1.5% longer than the model (a 52 ft traced eave is good to 0.9%, so 3% would be a CONFLICT)
   for (const f of spec.faces) await page.fill(`#mfG${f.id}`, '4');
   await fillTapes(1.015);
