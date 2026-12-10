@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Put a Missoula desk estimate into the lab site, so the studio opens it as a measured job with the tier label.
 
-    python3 add_missoula_house.py --run out/roofs/mt-83288 --site SITE --id missoula-office \
-        --label "Rooftec office, 2238 42nd St, Missoula" [--facing 180] [--waste 12]
+    python3 add_missoula_house.py --run out/roofs/mt-83288 --site SITE --id missoula-house \
+        --label "2238 42nd St, Missoula" [--facing 180] [--waste 12]
 
 Reads the folder `roof.py desk` wrote (roof.json, roof.glb, aerial.jpg, takeoff.md) and writes, under SITE:
   houses/<id>.gltf.json         the 3D model as embedded glTF (the host serves no .glb)
@@ -12,7 +12,7 @@ Reads the folder `roof.py desk` wrote (roof.json, roof.glb, aerial.jpg, takeoff.
   lab/data/sun-<id>.json        site and time zone for the sun tab
   houses/index.json             one entry added or replaced (the studio lists measured jobs from it)
 
-Only the Rooftec office may be committed. For a customer house keep SITE and the run folder out of git.
+Only the Missoula house may be committed. For a customer house keep SITE and the run folder out of git.
 """
 import argparse
 import base64
@@ -42,7 +42,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", required=True, help="folder written by roof.py desk (mt-<id>)")
     ap.add_argument("--site", required=True, help="the lab site folder (a scratch copy of handoffs/studio-lab/site)")
-    ap.add_argument("--id", required=True, help="house id, e.g. missoula-office (no street address for a customer house)")
+    ap.add_argument("--id", required=True, help="house id, e.g. missoula-house (no street address for a customer house)")
     ap.add_argument("--label", required=True)
     ap.add_argument("--job-name", default=None)
     ap.add_argument("--facing", type=float, default=180.0, help="compass bearing the front of the house faces (default 180, south)")

@@ -6,6 +6,7 @@
 const LS_KEY = 'rls.dir';
 import { createSatMap, MAP_CREDIT } from './supplier-map.js';
 import { supplierPriceInfo, badgeNode, pricePanel, estimateNode } from './supplier-prices.js';
+import { resolveCentre } from './legacy-names.js';
 
 export const MODEL_LABEL = { distributor: 'Distributor', bigBox: 'Big box', lumberYard: 'Lumber yard', none: 'No delivery expected' };
 const CLASS_LABEL = { total: 'Total', semi: 'Semi' };
@@ -62,15 +63,16 @@ export function createDirectory(ctx) {
   let prices = null; // catalog/suppliers/missoula-prices.json (null when it did not load)
   const estState = { squares: null, waste: null, iceSqft: null, mode: null }; // shared by every basket estimate; null = start from the studio's roof and the List tab
   let failed = false;
-  const st = { mode: 'radius', radius: 30, centre: 'office', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: true, mapStyle: 'sat', mapTall: false };
+  const st = { mode: 'radius', radius: 30, centre: 'home', city: 'all', classes: 'all', types: [], sort: 'best', custom: null, cfg: defaultSettings(), openCard: null, map: true, mapStyle: 'sat', mapTall: false };
   try { Object.assign(st, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (_) { /* storage blocked */ }
+  st.centre = resolveCentre(st.centre);   // a centre saved under its old name
   st.cfg = { ...defaultSettings(), ...(st.cfg || {}) };
   const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ mode: st.mode, radius: st.radius, centre: st.centre, city: st.city, classes: st.classes, types: st.types, sort: st.sort, custom: st.custom, cfg: st.cfg, map: st.map, mapStyle: st.mapStyle, mapTall: st.mapTall })); } catch (_) { /* ignore */ } };
   const node = el('div', { class: 'dir', id: 'supDir' });
 
   // ---- data helpers -----------------------------------------------------------------------------------------------
   const centres = () => {
-    const base = data.centres.filter((c) => c.kind === 'office' || c.id === 'missoula');
+    const base = data.centres.filter((c) => c.kind === 'home' || c.id === 'missoula');
     const job = ctx.jobLocation?.();
     const out = [...base];
     if (job && Number.isFinite(job.lat) && Number.isFinite(job.lon)) out.push({ id: 'job', name: `Job: ${job.label}`, kind: 'job', lat: job.lat, lon: job.lon });
@@ -144,7 +146,7 @@ export function createDirectory(ctx) {
       put(wrap, field('Radius', seg([[30, '30 mi'], [50, '50 mi'], [100, '100 mi']], () => st.radius, (v) => { st.radius = v; }, 'Radius in miles (straight line)')));
     }
     const csel = el('select', { id: 'dirCentre', 'aria-label': 'Centre point', onchange: (e) => { st.centre = e.target.value; save(); render(); } });
-    for (const c of centres()) csel.append(new Option(c.kind === 'office' ? 'Office' : c.id === 'missoula' ? 'Missoula city centre' : c.name, c.id));
+    for (const c of centres()) csel.append(new Option(c.kind === 'home' ? 'Home' : c.id === 'missoula' ? 'Missoula city centre' : c.name, c.id));
     csel.value = centre().id;
     put(wrap, field('Distances from', csel), pointBox());
     const active = (st.classes === 'total' ? 1 : 0) + st.types.length + (st.sort !== 'best' ? 1 : 0);
@@ -175,7 +177,7 @@ export function createDirectory(ctx) {
       if (!(lat > 44 && lat < 49.5 && lon < -103 && lon > -118)) { ctx.toast('Enter a Montana point such as 46.87, -113.99'); return; }
       st.custom = { lat, lon }; st.centre = 'custom'; save(); render();
     } }, 'Use this point');
-    const clear = el('button', { type: 'button', class: 'btn', hidden: !st.custom, onclick: () => { st.custom = null; if (st.centre === 'custom') st.centre = 'office'; save(); render(); } }, 'Clear');
+    const clear = el('button', { type: 'button', class: 'btn', hidden: !st.custom, onclick: () => { st.custom = null; if (st.centre === 'custom') st.centre = 'home'; save(); render(); } }, 'Clear');
     put(det, el('div', { class: 'sf-line' }, inp, go, clear), msg);
     det.open = !!st.custom && st.centre === 'custom';
     return det;
@@ -263,7 +265,7 @@ export function createDirectory(ctx) {
       el('div', { class: 'dir-top' }, logo(s),
         el('div', { class: 'dir-id' }, el('b', { class: 'dir-name' }, s.name), el('small', {}, `${s.type} · ${place}`)),
         badge(s)),
-      el('p', { class: 'dir-dist' }, el('b', {}, `${approx}${road.toFixed(0)} mi by road, ${Math.round(min)} min`), el('span', { class: 'dir-dim' }, ` · ${straight.toFixed(1)} mi straight${est ? ' (estimated road)' : ''} from ${c.kind === 'office' ? 'the office' : c.id === 'missoula' ? 'Missoula city centre' : c.name}`)),
+      el('p', { class: 'dir-dist' }, el('b', {}, `${approx}${road.toFixed(0)} mi by road, ${Math.round(min)} min`), el('span', { class: 'dir-dim' }, ` · ${straight.toFixed(1)} mi straight${est ? ' (estimated road)' : ''} from ${c.kind === 'home' ? 'home' : c.id === 'missoula' ? 'Missoula city centre' : c.name}`)),
       el('p', { class: 'dir-addr' }, `${s.addr}, ${s.city}, ${s.st}${s.zip ? ' ' + s.zip : ''}`),
       el('p', { class: 'dir-contact' },
         s.phone ? el('a', { href: `tel:${s.phone.replace(/[^\d+]/g, '')}` }, s.phone) : null,
@@ -317,7 +319,7 @@ export function createDirectory(ctx) {
     if (!listEl) return;
     const v = view();
     listEl.innerHTML = '';
-    const sentence = st.mode === 'radius' ? `${v.list.length} within ${st.radius} miles (straight line) of ${v.centre.kind === 'office' ? 'the office' : v.centre.id === 'missoula' ? 'Missoula city centre' : v.centre.name}`
+    const sentence = st.mode === 'radius' ? `${v.list.length} within ${st.radius} miles (straight line) of ${v.centre.kind === 'home' ? 'home' : v.centre.id === 'missoula' ? 'Missoula city centre' : v.centre.name}`
       : st.city === 'all' ? `${v.list.length} suppliers` : `${v.list.length} inside ${st.city} city limits${data.suppliers.find((s) => s.cdp === st.city && !s.place) ? ' (unincorporated)' : ''}`;
     headEl.textContent = `${sentence}${st.classes === 'total' ? ', total distributors only' : ''}`;
     if (mapEl) { mapEl.innerHTML = ''; if (st.map) drawMap(v); }
@@ -379,7 +381,7 @@ export function createDirectory(ctx) {
     } catch (_) { failed = true; }
     try { const pr = await fetch('catalog/suppliers/missoula-prices.json'); if (pr.ok) prices = await pr.json(); } catch (_) { prices = null; }
     try { const u = await fetch('catalog/suppliers/unverified.json'); if (u.ok) unver = (await u.json()).suppliers; } catch (_) { unver = []; }
-    if (data && !centres().some((c) => c.id === st.centre)) st.centre = data.defaultCentre || 'office';
+    if (data && !centres().some((c) => c.id === st.centre)) st.centre = data.defaultCentre || 'home';
     render();
   }
   return { node, load, render, state: st, prices: () => prices, estimateState: estState, satStats: () => satCtl?.stats?.() || null, satReady: () => satCtl?.ready, view: () => (data ? view() : null), get data() { return data; } };

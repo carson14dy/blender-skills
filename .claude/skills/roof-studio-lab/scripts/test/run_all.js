@@ -1,6 +1,6 @@
 // End-to-end check of the Roof Studio Lab page in headless Chromium (SwiftShader, no real GPU).
-// node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, office, lab, wasm, phone, dark, webgpu, iframe (default: all)
-// RLS=1 node run_all.js    the Roof Layer Studio port (scripts/port_to_rls.py): parts tabs, measure, office, sioux, solar, second, rlsmobile (default: those).
+// node run_all.js [part]   parts: tabs, suppliers, prices, list, measure, house, lab, wasm, phone, dark, webgpu, iframe (default: all)
+// RLS=1 node run_all.js    the Roof Layer Studio port (scripts/port_to_rls.py): parts tabs, measure, house, sioux, solar, second, rlsmobile (default: those).
 //                          RLS-only parts: sioux (the Sioux Falls two-store list), solar (the rooftop designer), second (RLS's other project, found in houses/index.json), rlsmobile.
 const fs = require('fs');
 const { open, errors } = require('./lib');
@@ -16,7 +16,7 @@ const HOUSE = process.env.LAB_HOUSE || '1601-s-discovery-ave';
 fs.mkdirSync(OUT, { recursive: true });
 const save = (n, o) => fs.writeFileSync(`${OUT}/${n}.json`, JSON.stringify(o, null, 1));
 const RLS = !!process.env.RLS;
-const RLS_PARTS = ['tabs', 'measure', 'office', 'sioux', 'solar', 'second', 'rlsmobile'];
+const RLS_PARTS = ['tabs', 'measure', 'house', 'sioux', 'solar', 'second', 'rlsmobile'];
 const only = process.argv[2];
 const want = (p) => (only ? only.split(',').includes(p) : RLS ? RLS_PARTS.includes(p) : !RLS_ONLY.has(p));
 const RLS_ONLY = new Set(['sioux', 'solar', 'second', 'rlsmobile']);
@@ -149,7 +149,7 @@ async function suppliers() {
   await page.click('#supDir .sf-seg button:has-text("50 mi")'); res.steps.radius50 = await view(page);
   await page.click('#supDir .sf-seg button:has-text("100 mi")'); res.steps.radius100 = await view(page); await shot(page, 'desktop-radius100');
   await page.selectOption('#dirCentre', 'missoula'); res.steps.cityCentre100 = await view(page);
-  await page.selectOption('#dirCentre', 'office');
+  await page.selectOption('#dirCentre', 'home');
   await page.click('#supDir .dir-filters summary'); // filters and sort sit in a closed details
   await page.click('#supDir .sf-seg button:has-text("Total only")'); res.steps.totalOnly100 = await view(page); await shot(page, 'desktop-total-only');
   res.ownerOverrides = await page.evaluate(() => ({ notes: [...document.querySelectorAll('#supDir .dir-own')].map((e) => e.innerText), lowConfidence: [...document.querySelectorAll('#supDir .dir-low')].map((e) => e.innerText.slice(0, 60)) }));
@@ -184,7 +184,7 @@ async function suppliers() {
   await page.click('#supDir .dir-point summary'); await page.fill('#dirPoint', '46.80, -114.10'); await page.click('#supDir .dir-point button:has-text("Use this point")');
   res.steps.typedPoint = await view(page);
   res.typedEstimated = await page.evaluate(() => document.querySelector('#supDir .dir-dist')?.innerText);
-  await page.selectOption('#dirCentre', 'office');
+  await page.selectOption('#dirCentre', 'home');
   // a card: delivery placeholder is labelled, phone link, logo
   res.card = await page.evaluate(() => { const c = document.querySelector('#supDir .dir-card'); return { del: c.querySelector('.dir-del')?.innerText, tel: c.querySelector('a[href^="tel:"]')?.getAttribute('href'), logo: !!c.querySelector('.dir-logo img'), imgOk: c.querySelector('.dir-logo img')?.complete && c.querySelector('.dir-logo img').naturalWidth > 0 }; });
   res.brokenLogos = await page.evaluate(() => [...document.querySelectorAll('#supDir .dir-logo img')].filter((i) => i.complete && i.naturalWidth === 0).length);
@@ -399,7 +399,7 @@ async function list() {
 // (refusals, then a good set of readings that recomputes the roof, rebuilds the 3D model and unlocks the priced list), the
 // project file, and the Sioux Falls test house still working. Screenshots: desktop and phone, light and dark, desk and field.
 async function measure() {
-  const MH = 'missoula-office';
+  const MH = 'missoula-house';
   const res = { steps: {}, checks: {} };
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
   const open1 = async (scheme, width, height, mobile, house = MH, tab = 'list') => {
@@ -425,7 +425,7 @@ async function measure() {
   ok('desk list has quantities and no price', /Inferred/.test(d.list) && !/\$/.test(d.list) && /Prices are locked/.test(d.list), d.list.slice(0, 300));
   ok('desk form has 4 faces and 2 tapes', d.faces === 4 && d.tapes === 4 && d.planes === 4, { f: d.faces, t: d.tapes, p: d.planes });
   // the expected desk value is the one in the site's own roof.json, not a number typed here
-  const refDoc = await page.evaluate(async () => { const j = await (await fetch('houses/missoula-office/roof.json')).json(); return { squares: j.summary.squares, pm: j.quantities.find((q) => q.id === 'slopedArea').plusMinus }; });
+  const refDoc = await page.evaluate(async () => { const j = await (await fetch('houses/missoula-house/roof.json')).json(); return { squares: j.summary.squares, pm: j.quantities.find((q) => q.id === 'slopedArea').plusMinus }; });
   const refTxt = `${refDoc.squares.toFixed(1)} ± ${refDoc.pm.toFixed(1)}`;
   const refRe = new RegExp(refTxt.replace(/\./g, '\\.'));
   ok('desk squares equal the site roof.json', Math.abs(d.squares - refDoc.squares) < 0.05, [d.squares, refDoc.squares]);
@@ -442,12 +442,12 @@ async function measure() {
   ok('data credits on the 3D view', /Aerial: City of Missoula 2026\. Lidar surface: Montana State Library 2019 \(3-ft\)\. Footprints: Montana State Library\./.test(L.credit), L.credit);
   ok('penetrations counted as owner photo, confirm on site', /Chimney flashing kit: 2/.test(L.pen) && /Pipe boot: 3/.test(L.pen) && /Flue boot \/ storm collar: 1/.test(L.pen) && /confirm on site/.test(L.pen), L.pen);
   ok('owner photo check table', /Owner photo check \(\d+ of \d+ match\)/.test(L.owner), L.owner);
-  // the rule is the definite one in the form when every pitch range is under 4 in 12, or "unknown until gauged" on the List's underlayment line when a range includes 4 in 12 (the office garage, 3.9 +- 0.5)
+  // the rule is the definite one in the form when every pitch range is under 4 in 12, or "unknown until gauged" on the List's underlayment line when a range includes 4 in 12 (the house garage, 3.9 +- 0.5)
   ok('low-slope rule shown on the desk estimate (listed, or unknown with both options on the underlayment line)', /Low-slope underlayment/.test(L.rules) || L.warnLines.some((t) => /includes 4 in 12/.test(t) && /unknown/i.test(t)), [L.rules, L.warnLines]);
   const collapsed = await page.evaluate(() => { const d = document.getElementById('mfWarn'); d.open = false; const closed = !d.open; d.open = true; return closed && !!document.getElementById('mfWarn') && d.querySelectorAll('li').length > 0; });
   ok('collapsing the warnings is not acknowledging them', collapsed, collapsed);
   res.desk.csvButtons = await page.evaluate(() => [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText));
-  ok('no office CSV or full list while locked', !res.desk.csvButtons.some((t) => /Download CSV|Open full list/.test(t)), res.desk.csvButtons);
+  ok('no house CSV or full list while locked', !res.desk.csvButtons.some((t) => /Download CSV|Open full list/.test(t)), res.desk.csvButtons);
   res.desk.copyText = await page.evaluate(async () => { let t = ''; navigator.clipboard.writeText = async (x) => { t = x; }; [...document.querySelectorAll('#sfLBtns button')].find((b) => /Copy as text/.test(b.innerText)).click(); await new Promise((r) => setTimeout(r, 200)); return t; });
   ok('copied list has no price', res.desk.copyText.length > 50 && !/\$/.test(res.desk.copyText), res.desk.copyText.slice(0, 200));
   await page.screenshot({ path: `${SH}/measure-desktop-light-desk.png` });
@@ -511,7 +511,7 @@ async function measure() {
   ok('validation log written', /Validation log: \d+ field confirmation/.test(res.field.labels.log), res.field.labels.log);
   res.field.totals = await page.evaluate(() => { const q = window.roofStudio.quote(); return Object.fromEntries(q.stores.map((s) => [s.id, q.totals[s.id].text])); });
   res.field.buttons = await page.evaluate(() => [...document.querySelectorAll('#sfLBtns button')].map((b) => b.innerText));
-  ok('office CSV is back', res.field.buttons.some((t) => /Download CSV/.test(t)), res.field.buttons);
+  ok('house CSV is back', res.field.buttons.some((t) => /Download CSV/.test(t)), res.field.buttons);
   await page.screenshot({ path: `${SH}/measure-desktop-light-field.png` });
   await page.evaluate(() => document.getElementById('measurePane').scrollIntoView({ block: 'start' })); await page.waitForTimeout(200);
   await page.screenshot({ path: `${SH}/measure-desktop-light-field-form.png` });
@@ -542,10 +542,10 @@ async function measure() {
   await page.evaluate(() => window.roofStudio.measure.setPrecision(null)); await page.waitForTimeout(300);
   await page.click('#mfClear'); await page.waitForFunction(() => window.roofStudio.measure.locked(), null, { timeout: 60000 });
   // the tier flips at once, the desk model (and the house body) reload a moment later: wait for the roof, not for a fixed time
-  await page.waitForFunction(async () => { const d = (await (await fetch('houses/missoula-office/roof.json')).json()).summary.squares; return Math.abs(window.roofStudio.state.measure.squares - d) < 0.05; }, null, { timeout: 60000 }); await page.waitForTimeout(500);
+  await page.waitForFunction(async () => { const d = (await (await fetch('houses/missoula-house/roof.json')).json()).summary.squares; return Math.abs(window.roofStudio.state.measure.squares - d) < 0.05; }, null, { timeout: 60000 }); await page.waitForTimeout(500);
   const b = await read();
   // the value to come back to is the desk squares in the site's own roof.json (not a number typed here), on screen, with its label and range
-  const deskSq = await page.evaluate(async () => (await (await fetch('houses/missoula-office/roof.json')).json()).summary.squares);
+  const deskSq = await page.evaluate(async () => (await (await fetch('houses/missoula-house/roof.json')).json()).summary.squares);
   const deskCmp = await page.evaluate(() => document.getElementById('mfCmp')?.innerText || '');
   ok('back to the desk estimate', b.locked && Math.abs(b.squares - before.squares) < 0.05 && Math.abs(b.squares - deskSq) < 0.05 && !/\$/.test(b.list)
     && /Measured\s+unknown/i.test(deskCmp) && /inferred/i.test(b.chip + ' ' + deskCmp), [b.squares, before.squares, deskSq, deskCmp.slice(0, 120)]);
@@ -592,10 +592,10 @@ async function measure() {
 }
 
 
-// The Missoula office as a project: its card (summary read from roof.json, report and renders links), the report page with the render
+// The Missoula house as a project: its card (summary read from roof.json, report and renders links), the report page with the render
 // slots, the house body next to the roof when the site has one, the desk-estimate banner and the price lock, and the Sioux Falls card unchanged.
-async function office() {
-  const MH = 'missoula-office';
+async function house() {
+  const MH = 'missoula-house';
   const res = { checks: {}, steps: {} };
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
   const getJson = async (u) => (await fetch(`${BASE}/${u}`)).json();
@@ -618,7 +618,7 @@ async function office() {
     }, MH);
     const sf = await page.evaluate(() => { const c = document.querySelector('#measuredList .measured-card[data-id="1601-s-discovery-ave"]'); return { report: !!c.querySelector('a[data-link="report"]'), renders: !!c.querySelector('a[data-link="renders"]') }; });
     res.steps[name] = { card, sf };
-    ok(`${name}: the office card is the open project`, card.active, card.active);
+    ok(`${name}: the house card is the open project`, card.active, card.active);
     ok(`${name}: card summary shows the final roof.json numbers, not the stale 29.1`, card.rows.some((r) => r.includes(roofDoc.summary.squares.toFixed(2))) && !card.rows.some((r) => /29\.1|2,911/.test(r)), card.rows);
     ok(`${name}: card labels (Inferred, Draft, not gauged, wall flashing 0 ft, 2 valleys)`, card.rows.some((r) => /Inferred/.test(r) && /Draft/.test(r) && /not gauged/.test(r)) && card.rows.some((r) => /Wall flashing 0 ft/.test(r)) && card.rows.some((r) => /2 valleys/.test(r)), card.rows);
     ok(`${name}: card says desk estimate and no priced list`, /Desk estimate from a 2019 survey/.test(card.sub) && card.rows.some((r) => /no priced list until field-confirmed/.test(r)), [card.sub, card.rows]);
@@ -628,7 +628,7 @@ async function office() {
     ok(`${name}: no street address in the card rows or subtitle`, !/\b\d{2,5} (?:[NSEW]\.? )?[A-Z0-9][A-Za-z0-9.]*(?: [A-Z][A-Za-z0-9.]*)? (?:St|Ave|Rd|Dr|Ln|Blvd|Way|Ct|Hwy)\b/.test(`${card.rows.join(' ')} ${card.sub}`), card);
     ok(`${name}: card has no owner name`, !/de\s?young|carson/i.test(card.text), card.text.slice(0, 200));
     await page.evaluate(() => document.querySelector('#measuredList .measured-card.active').scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
-    await page.screenshot({ path: `${SH}/office-${name}-card.png` });
+    await page.screenshot({ path: `${SH}/house-${name}-card.png` });
     if (name === 'desktop-light') {
       const s = await page.evaluate(() => { const R = window.roofStudio; return { bar: document.getElementById('measureBar').innerText, locked: R.measure.locked(), tier: R.measure.state().tier, squares: R.state.measure.squares, planes: R.state.measure.planes }; });
       const b = await page.evaluate(bodyOf);
@@ -649,7 +649,7 @@ async function office() {
         ok('the body survives a field-confirm rebuild of the roof', fb.has && fb.meshes === b.meshes && f.planes === 4, [fb, f]);
       }
       await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
-      await page.screenshot({ path: `${SH}/office-${name}-studio.png` });
+      await page.screenshot({ path: `${SH}/house-${name}-studio.png` });
     }
     res.steps[name].errors = errors(o.logs);
     ok(`${name}: no page errors`, res.steps[name].errors.length === 0, res.steps[name].errors);
@@ -680,13 +680,48 @@ async function office() {
       ok(`report ${name}: pending slots are shown as placeholders, ready renders load`, JSON.stringify([...r.slots].sort()) === JSON.stringify([...pendingNames].sort()) && r.imgs.every((i) => i.w > 0) && r.imgs.length === [...media.stills, ...media.crops].filter((x) => x.status === 'ready').length, [r.slots, pendingNames, r.imgs]);
       ok(`report ${name}: turntable video present exactly when ready`, (media.video.status === 'ready') === !!r.video && (!r.video || r.video.w === 1920), r.video);
       ok(`report ${name}: no price, no owner name, no horizontal scroll, no errors`, !/\$\s?\d/.test(r.text) && !/de\s?young|carson/i.test(r.text) && !r.hscroll && logs.length === 0, { hscroll: r.hscroll, logs });
-      await page.screenshot({ path: `${SH}/office-report-${name}.png`, fullPage: true });
+      await page.screenshot({ path: `${SH}/house-report-${name}.png`, fullPage: true });
       await ctx.close();
     }
     await browser.close();
   }
-  save('office', res);
-  console.log('office', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, state: res.state }));
+  { // the old names keep working: a link with the old house id, a project saved under the old id and model file, a saved directory centre
+    const OLD = 'missoula-office';   // the alias map (js/legacy-names.js) is the only place the site keeps this word
+    const o = await open({ url: `${BASE}/?measured=${OLD}&tab=list` });
+    const { page } = o; page.setDefaultTimeout(120000);
+    await page.waitForSelector('#quotePane .sf-card');
+    const a = await page.evaluate((id) => ({ active: document.querySelector('.measured-card.active')?.dataset.id, tier: window.roofStudio.measure.state()?.tier, id: window.roofStudio.measure.state()?.id, squares: window.roofStudio.state.measure.squares, pHouse: document.getElementById('pHouse').value, ids: [...document.querySelectorAll('.measured-card')].map((c) => c.dataset.id) }), MH);
+    res.steps.oldLink = a;
+    ok('?measured=<old id> opens the house', a.active === MH && a.id === MH && a.tier === 'desk-estimate' && a.pHouse === `m:${MH}` && a.ids.every((x) => x !== OLD), a);
+    // a project file saved before the rename: old house id in `measure`, old model file name in `house`
+    const saved = await page.evaluate(() => JSON.stringify(window.roofStudio.project()));
+    const old = JSON.parse(saved.split('missoula-house').join('missoula-office'));
+    ok('the saved project really carries the old words (test input)', old.measure?.id === OLD && old.house?.fileName === `${OLD}.gltf.json`, [old.measure?.id, old.house?.fileName]);
+    await page.evaluate(async (p) => { await window.roofStudio.loadProject(p); }, old);
+    await page.waitForTimeout(1500);
+    const b = await page.evaluate(() => ({ tier: window.roofStudio.measure.state()?.tier, id: window.roofStudio.measure.state()?.id, toast: document.getElementById('toast')?.innerText || '', notice: document.getElementById('quotePane').innerText.includes('Load it again') }));
+    res.steps.oldProject = b;
+    ok('a project saved under the old id and model file opens the house, with no "load it again" notice', b.id === MH && b.tier === 'desk-estimate' && !b.notice, b);
+    // the CSV view name used before the rename
+    const csv = await page.evaluate(async () => { const m = await import('./js/quote.js'); return [m.csvFileName('Job', '2026-12-10', 'office'), m.csvFileName('Job', '2026-12-10', 'priced')]; });
+    ok('the old CSV view name gives the priced file name', csv[0] === csv[1], csv);
+    res.steps.oldLink.errors = errors(o.logs).filter((l) => !/WebAssembly/.test(l));
+    ok('no page errors with the old names', res.steps.oldLink.errors.length === 0, res.steps.oldLink.errors);
+    await o.browser.close();
+    if (!RLS) {
+      const d = await open({ url: `${BASE}/?measured=${MH}&tab=materials` });
+      await d.page.evaluate(() => localStorage.setItem('rls.dir', JSON.stringify({ centre: 'office', mode: 'radius', radius: 30 })));
+      await d.page.reload({ waitUntil: 'load' }); await d.page.waitForFunction(() => window.roofStudio && document.getElementById('loading')?.hidden, null, { timeout: 120000 });
+      await d.page.waitForSelector('#supDir .dir-card');
+      const c = await d.page.evaluate(() => ({ value: document.querySelector('#supDir select')?.value, options: [...document.querySelectorAll('#supDir select option')].map((x) => `${x.value}=${x.textContent}`).filter((t) => /^(home|missoula)=/.test(t)), text: document.getElementById('supDir').innerText }));
+      res.steps.oldCentre = { value: c.value, options: c.options };
+      ok('a saved directory centre under the old name selects Home', c.options.some((t) => t === 'home=Home') && !/office/i.test(c.text) && /Home/.test(c.text), c.options);
+      await d.page.evaluate(() => localStorage.removeItem('rls.dir'));
+      await d.browser.close();
+    }
+  }
+  save('house', res);
+  console.log('house', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, state: res.state }));
   if (res.failed) process.exitCode = 1;
 }
 
@@ -711,7 +746,7 @@ async function sioux() {
   ok('RLS wording: Internal estimate, Prices captured Nov 15 (Menards)', /Internal estimate from store snapshots\. Not a quote\./.test(r.header) && /Prices captured Nov 15, 2026 \(Menards\)/.test(r.age), [r.header, r.age]);
   ok('both stores priced with a total', Object.values(r.totals).every((t) => /\$[0-9]/.test(t)), r.totals);
   ok('roof switch is Menards / Home Depot, no tier, no lock', r.roofsw.join() === 'Menards,Home Depot' && !r.locked && r.barHidden, [r.roofsw, r.locked, r.barHidden]);
-  ok('office buttons present (full list, CSV)', r.buttons.some((t) => /Open full list/.test(t)) && r.buttons.some((t) => /Download CSV/.test(t)), r.buttons);
+  ok('house buttons present (full list, CSV)', r.buttons.some((t) => /Open full list/.test(t)) && r.buttons.some((t) => /Download CSV/.test(t)), r.buttons);
   // the other store on the roof, then back
   const before = await page.evaluate(() => window.roofStudio.state.product);
   await page.click('.sf-roofsw button:has-text("Home Depot")'); await page.waitForTimeout(2500);
@@ -741,7 +776,7 @@ async function sioux() {
   if (res.failed) process.exitCode = 1;
 }
 
-/** The rooftop solar designer (Materials > Solar): starts on RLS's own house and on the Missoula office, panels sit on the roof, summary gives a size. */
+/** The rooftop solar designer (Materials > Solar): starts on RLS's own house and on the Missoula house, panels sit on the roof, summary gives a size. */
 async function solar() {
   const res = { checks: {}, steps: {} };
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
@@ -757,24 +792,24 @@ async function solar() {
   const sf = await page.evaluate(`(${designer.toString()})(window.roofStudio)`);
   res.steps.sioux = sf;
   ok('Sioux Falls house: panels placed, size above 0 kW, meshes in the scene', sf.arrays >= 1 && sf.kw > 0 && sf.panelMeshes > 0, sf);
-  await page.click('.tab[data-tab="project"]'); await page.selectOption('#pHouse', 'm:missoula-office'); await page.waitForTimeout(4500);
+  await page.click('.tab[data-tab="project"]'); await page.selectOption('#pHouse', 'm:missoula-house'); await page.waitForTimeout(4500);
   const mt = await page.evaluate(`(${designer.toString()})(window.roofStudio)`);
-  res.steps.office = mt;
-  ok('Missoula office: the designer runs on its roof planes', mt.arrays >= 1 && mt.kw > 0 && mt.panelMeshes > 0, mt);
-  await page.screenshot({ path: `${SH}/rls-solar-office.png` });
+  res.steps.house = mt;
+  ok('Missoula house: the designer runs on its roof planes', mt.arrays >= 1 && mt.kw > 0 && mt.panelMeshes > 0, mt);
+  await page.screenshot({ path: `${SH}/rls-solar-house.png` });
   res.errors = errors(o.logs).filter((l) => !/WebAssembly/.test(l));
   ok('no page errors', res.errors.length === 0, res.errors);
   await o.browser.close();
-  save('solar', res); console.log('solar', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, sioux: sf, office: mt }));
+  save('solar', res); console.log('solar', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length, sioux: sf, house: mt }));
   if (res.failed) process.exitCode = 1;
 }
 
-/** RLS's other project (its id is read from houses/index.json: the entry that is neither 1601 S Discovery nor the office): opens, the roof the studio finds equals its report, report page, renders and turntable load. */
+/** RLS's other project (its id is read from houses/index.json: the entry that is neither 1601 S Discovery nor the house): opens, the roof the studio finds equals its report, report page, renders and turntable load. */
 async function second() {
   const res = { checks: {}, steps: {} };
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
   const idx = await (await fetch(`${BASE}/houses/index.json`)).json();
-  const other = idx.houses.find((h) => !['1601-s-discovery-ave', 'missoula-office'].includes(h.id));
+  const other = idx.houses.find((h) => !['1601-s-discovery-ave', 'missoula-house'].includes(h.id));
   ok('RLS has its other project in houses/index.json', !!other, idx.houses.map((h) => h.id));
   if (!other) { save('second', res); console.log('second', JSON.stringify(res.failed)); process.exitCode = 1; return; }
   const detail = await (await fetch(`${BASE}/${other.detail}`)).json();
@@ -807,12 +842,12 @@ async function second() {
   if (res.failed) process.exitCode = 1;
 }
 
-/** Phone width: 6 tabs unclipped, no horizontal scroll, the drawer, on the office (tier banner) and on the Sioux Falls house, light and dark. */
+/** Phone width: 6 tabs unclipped, no horizontal scroll, the drawer, on the house (tier banner) and on the Sioux Falls house, light and dark. */
 async function rlsmobile() {
   const res = { checks: {}, steps: {} };
   const ok = (name, cond, detail) => { res.checks[name] = !!cond; if (!cond) res.failed = [...(res.failed || []), `${name}: ${JSON.stringify(detail)}`]; };
-  const otherId = (await (await fetch(`${BASE}/houses/index.json`)).json()).houses.find((h) => !['1601-s-discovery-ave', 'missoula-office'].includes(h.id))?.id;
-  for (const [house, scheme] of [['missoula-office', 'light'], ['missoula-office', 'dark'], ['1601-s-discovery-ave', 'light'], [otherId, 'dark']].filter(([h]) => h)) {
+  const otherId = (await (await fetch(`${BASE}/houses/index.json`)).json()).houses.find((h) => !['1601-s-discovery-ave', 'missoula-house'].includes(h.id))?.id;
+  for (const [house, scheme] of [['missoula-house', 'light'], ['missoula-house', 'dark'], ['1601-s-discovery-ave', 'light'], [otherId, 'dark']].filter(([h]) => h)) {
     const o = await open({ url: `${BASE}/?measured=${house}&tab=list`, width: 390, height: 844, mobile: true, scheme });
     const { page } = o; page.setDefaultTimeout(120000);
     await page.waitForSelector('#quotePane .sf-card'); await page.waitForTimeout(1500);
@@ -826,7 +861,7 @@ async function rlsmobile() {
     const key = `${house}-${scheme}`;
     res.steps[key] = { ...m, drawer, errors: errors(o.logs).filter((l) => !/WebAssembly/.test(l)) };
     ok(`${key}: 6 tabs, none clipped, no horizontal scroll, drawer works, no errors`, m.tabs.length === 6 && m.tabs.every((t) => !t.clipped) && !m.hscroll && drawer.hidden && drawer.shown && res.steps[key].errors.length === 0, res.steps[key]);
-    if (house === 'missoula-office') ok(`${key}: desk-estimate banner shown on the phone`, /DESK ESTIMATE/i.test(m.bar || ''), m.bar);
+    if (house === 'missoula-house') ok(`${key}: desk-estimate banner shown on the phone`, /DESK ESTIMATE/i.test(m.bar || ''), m.bar);
     await o.browser.close();
   }
   save('rlsmobile', res); console.log('rlsmobile', JSON.stringify({ failed: res.failed || [], checks: Object.keys(res.checks).length }));
@@ -839,7 +874,7 @@ async function rlsmobile() {
   if (want('prices')) await prices();
   if (want('list')) await list();
   if (want('measure')) await measure();
-  if (want('office')) await office();
+  if (want('house') || (only && only.split(',').includes('office'))) await house();   // 'office' is the old part name
   if (want('sioux')) await sioux();
   if (want('solar')) await solar();
   if (want('second')) await second();

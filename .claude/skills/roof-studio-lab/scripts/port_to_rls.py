@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Port the Missoula office project and its measurement tiers into a copy of the Roof Layer Studio artifact files.
+"""Port the Missoula house project and its measurement tiers into a copy of the Roof Layer Studio artifact files.
 
     python3 port_to_rls.py --rls RLS_DIR --lab SITE --out OUT_DIR
 
@@ -13,9 +13,9 @@ replaces and the script stops when that text is not found, so a changed RLS cann
 removed: the 1601 S Discovery and the other RLS projects, the solar designer, the Sioux Falls catalog and its prices stay as they are.
 
 What is added to RLS:
-  files        js/measure.js, css/measure.css, catalog/suppliers/missoula-products.json, houses/missoula-office*, and the report,
-               media slots and body slot of the office project
-  houses/index.json   RLS's own entries unchanged, the office entry appended (`region: "missoula"`)
+  files        js/measure.js, css/measure.css, catalog/suppliers/missoula-products.json, houses/missoula-house*, and the report,
+               media slots and body slot of the house project
+  houses/index.json   RLS's own entries unchanged, the house entry appended (`region: "missoula"`)
   index.html   the measure bar, tier chip, field-confirm pane and credit line; measure.css
   js           per-region store lists (Sioux Falls stays the default region), expandCatalog, the Missoula List and price lock,
                measure hooks in app.js, the house body, Renders link, project-file `measure` key
@@ -62,22 +62,23 @@ class Patcher:
 
 def copy_lab_files(out, lab):
     """New files from the Lab site: they exist in no RLS file."""
-    pairs = [("js/measure.js", "js/measure.js"), ("css/measure.css", "css/measure.css"),
+    pairs = [("js/measure.js", "js/measure.js"), ("js/legacy-names.js", "js/legacy-names.js"), ("css/measure.css", "css/measure.css"),
              ("catalog/suppliers/missoula-products.json", "catalog/suppliers/missoula-products.json"),
-             ("houses/missoula-office.gltf.json", "houses/missoula-office.gltf.json")]
+             ("houses/missoula-house.gltf.json", "houses/missoula-house.gltf.json")]
     for src, dst in pairs:
         os.makedirs(os.path.dirname(os.path.join(out, dst)), exist_ok=True)
         shutil.copy(os.path.join(lab, src), os.path.join(out, dst))
-    shutil.copytree(os.path.join(lab, "houses", "missoula-office"), os.path.join(out, "houses", "missoula-office"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(lab, "houses", "missoula-house"), os.path.join(out, "houses", "missoula-house"), dirs_exist_ok=True)
 
 
 def merge_index(out, lab):
-    """RLS's houses/index.json kept entry by entry (byte-identical dicts); the office entry appended."""
+    """RLS's houses/index.json kept entry by entry (byte-identical dicts); the house entry appended."""
     ri = json.load(open(os.path.join(out, "houses", "index.json"), encoding="utf-8"))
     li = json.load(open(os.path.join(lab, "houses", "index.json"), encoding="utf-8"))
-    office = next(h for h in li["houses"] if h["id"] == "missoula-office")
-    office = dict(office, region="missoula")
-    ri["houses"] = [h for h in ri["houses"] if h["id"] != "missoula-office"] + [office]
+    house = next(h for h in li["houses"] if h["id"] == "missoula-house")
+    house = dict(house, region="missoula")
+    legacy = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "house_wording.json"), encoding="utf-8")).get("legacyIds", []))
+    ri["houses"] = [h for h in ri["houses"] if h["id"] != "missoula-house" and h["id"] not in legacy] + [house]   # an RLS that already holds the house under its old id: that entry is replaced
     with open(os.path.join(out, "houses", "index.json"), "w", encoding="utf-8") as f:
         json.dump(ri, f, indent=2, ensure_ascii=False)
     return [h["id"] for h in ri["houses"]]
@@ -254,7 +255,7 @@ PATCH_STEPS.append(patch_taxonomy)
 
 
 # ---------------------------------------------------------------------------
-# js: project-file.js. The office project keeps its field-confirm readings under `measure`; bulk tiers and fetch dates join the
+# js: project-file.js. The house project keeps its field-confirm readings under `measure`; bulk tiers and fetch dates join the
 # price snapshot; a project saved for either region opens (store ids are validated against every region, not the active one).
 
 def patch_project_file(P, lab):
@@ -299,6 +300,8 @@ def patch_supplier_ui(P, lab):
     P.sub(f, "return buildQuote({ q, job: job(), catalog, today, priceOverride: job().snapshot?.items || null, roofName: S.product?.name, stores: [job().shownStore] });",
           "return buildQuote({ q, job: job(), catalog, today, priceOverride: job().snapshot?.items || null, roofName: S.product?.name, stores: regionOf() === 'missoula' ? [job().shownStore] : STORE_IDS.slice() });",
           why="Missoula: one store at a time; Sioux Falls: both stores side by side as in RLS")
+    P.sub(f, "ctx.glbName() !== p.house.fileName", "ctx.glbName() !== resolveFileName(p.house.fileName)", why="a project saved under the old model file name")
+    P.sub(f, "import { buildProject,", "import { resolveFileName } from './legacy-names.js';\nimport { buildProject,")
     # --- imports and constants
     P.sub(f, "fmtMoney, fmtDate, LINE_LABELS, SLOTS, STORE_IDS, NOT_INCLUDED } from './quote.js';", "fmtMoney, fmtDate, LINE_LABELS, SLOTS, STORE_IDS, REGIONS, NOT_INCLUDED, setActiveRegion, regionOf } from './quote.js';")
     P.sub(f, "layerOptionFor, SUGGESTED } from './supplier-products.js';", "layerOptionFor, SUGGESTED, brandMatch, BRAND_FOLLOW_KINDS, storeProductId } from './supplier-products.js';")
@@ -377,7 +380,8 @@ def patch_app(P, lab):
     f = "js/app.js"
     la = read(os.path.join(lab, "js", "app.js"))
     # imports
-    P.sub(f, "import { createSolar } from './solar.js';", "import { createSolar } from './solar.js';\nimport { createMeasureUI } from './measure.js';\nimport { mergeCatalogs } from './supplier-products.js';")
+    P.sub(f, "import { createSolar } from './solar.js';", "import { createSolar } from './solar.js';\nimport { createMeasureUI } from './measure.js';\nimport { mergeCatalogs } from './supplier-products.js';\nimport { resolveHouseId } from './legacy-names.js';")
+    P.sub(f, "async function openMeasuredHouse(id, { instant = false } = {}) {\n  const h = S.measuredHouses.find((x) => x.id === id);", "async function openMeasuredHouse(id, { instant = false } = {}) {\n  id = resolveHouseId(id);   // ?measured=<old id> and saved projects keep working\n  const h = S.measuredHouses.find((x) => x.id === id);", why="old house id still opens the house")
     # a page whose security policy has no 'wasm-unsafe-eval' refuses the meshopt decoder's WebAssembly: keep that refusal quiet (the lab does the same)
     P.sub(f, "\nconst S = {", "\n// The meshopt decoder compiles WebAssembly as soon as it is imported; the artifact's policy refuses that. Only meshopt-compressed models need it.\nMeshoptDecoder.ready?.catch?.(() => {});\n\nconst S = {", why="quiet meshopt refusal")
     # the catalog: RLS's Sioux Falls file and the Missoula file as one object (stores of both regions; a job uses its region's stores)

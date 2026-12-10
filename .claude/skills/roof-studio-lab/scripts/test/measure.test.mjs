@@ -136,7 +136,7 @@ test('planar faces: re-measuring the built GLB gives the typed pitch on every fa
     }
     assert.ok(Math.abs(area - plan / Math.cos(Math.atan(typed / 12))) / area < 0.001, 'area equals plan / cos(pitch) within 0.1%');
     assert.ok(rel(area, r.totals.areaM2) < 0.001, `glb ${area} vs recompute ${r.totals.areaM2}`);
-    assert.equal(json.scenes[0].extras.approxCorners, 0, 'every corner is an exact plane intersection on the office');
+    assert.equal(json.scenes[0].extras.approxCorners, 0, 'every corner is an exact plane intersection on the house');
   }
 });
 

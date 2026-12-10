@@ -16,6 +16,7 @@ os.makedirs(OUT, exist_ok=True)
 sup = json.load(open(os.path.join(ROOT, 'suppliers.json')))
 unv = json.load(open(os.path.join(ROOT, 'unverified.json')))
 cent = {c['id']: c for c in sup['centres']}
+cent['office'] = dict(cent['office'], name='Home')   # the data lane's "office" centre is the house: the exports call it Home
 
 
 def point(s, extra):
@@ -23,7 +24,7 @@ def point(s, extra):
     props = {'name': s['name'], 'brand': s['brand'], 'type': s['type'], 'address': f"{s['address']}, {s['city']}, {s['state']}",
              'city': s['city'], 'place': s['place'] or '', 'in_city_limits': s['inCityLimits'], 'phone': s['phone'] or '',
              'website': s['website'] or '', 'open_confidence': s['openConfidence'],
-             'office_road_mi': d['office']['roadMi'], 'office_drive_min': d['office']['driveMin'], 'office_straight_mi': d['office']['straightMi'],
+             'home_road_mi': d['office']['roadMi'], 'home_drive_min': d['office']['driveMin'], 'home_straight_mi': d['office']['straightMi'],   # data lane key 'office', exported as 'home'
              'centre_road_mi': d['missoula']['roadMi'], 'delivery_model': s['delivery']['model'], 'checked': s['checkedOn']}
     props.update(extra)
     return {'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [s['lon'], s['lat']]}, 'properties': props}
@@ -80,7 +81,7 @@ layers = [
     layer('suppliers-semi', 'Semi suppliers (some roofing items)', only('semi'), {'fillColor': '#9aa3af', 'strokeColor': '#ffffff', 'strokeWidth': 1.5, 'circleRadius': 6, 'fillOpacity': 1}, labels=True),
     layer('suppliers-total', 'Total suppliers (whole re-roof)', only('total'), {'fillColor': '#1d6ad8', 'strokeColor': '#ffffff', 'strokeWidth': 2, 'circleRadius': 8, 'fillOpacity': 1}, labels=True),
     layer('suppliers-unverified', 'Not verified', files['unverified.geojson'], {'fillColor': '#f0a23a', 'strokeColor': '#ffffff', 'strokeWidth': 1, 'circleRadius': 4, 'fillOpacity': 0.8}),
-    layer('centres', 'Office and city centre', files['centres.geojson'], {'fillColor': '#f0a23a', 'strokeColor': '#111827', 'strokeWidth': 2, 'circleRadius': 7, 'fillOpacity': 1}, labels=True),
+    layer('centres', 'Home and city centre', files['centres.geojson'], {'fillColor': '#f0a23a', 'strokeColor': '#111827', 'strokeWidth': 2, 'circleRadius': 7, 'fillOpacity': 1}, labels=True),
 ]
 layers[3]['visible'] = False
 project = {
@@ -102,8 +103,8 @@ GeoLibre (https://geolibre.app, MIT, github.com/opengeos/GeoLibre) brings its ow
 cannot fetch outside tiles. Files here, built by `scripts/export_geolibre.py`:
 
 - `missoula-suppliers.geolibre.json`: a GeoLibre project (schema `.geolibre.json`, version 0.2.0 of `@geolibre/core` 3.13.0):
-  radius rings (30, 50, 100 mi from the office and from Missoula city centre), total and semi suppliers, the not-verified stores
-  (hidden at first), and the office and city centre. **Not tested inside the GeoLibre app** (it cannot be opened from the build
+  radius rings (30, 50, 100 mi from home and from Missoula city centre), total and semi suppliers, the not-verified stores
+  (hidden at first), and home and the city centre. **Not tested inside the GeoLibre app** (it cannot be opened from the build
   environment). If the app refuses it, use the GeoJSON files below.
 - `suppliers.geojson`, `unverified.geojson`, `radius-rings.geojson`, `centres.geojson`: plain GeoJSON with every attribute
   (class, basis, confidence, owner override, missing items, distances, delivery model). Any GIS opens them.

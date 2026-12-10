@@ -43,13 +43,13 @@
       }
     },
     {
-      "id": "missoula-office",
-      "label": "Rooftec office, 2238 42nd St, Missoula",
-      "jobName": "Rooftec Missoula office, 2238 42nd St, Missoula, MT",
+      "id": "missoula-house",
+      "label": "2238 42nd St, Missoula",
+      "jobName": "2238 42nd St, Missoula, MT",
       "subtitle": "Desk estimate from a 2019 survey: area within about 5 to 10%, pitch within about one step in twelve",
-      "glb": "houses/missoula-office.gltf.json",
-      "detail": "houses/missoula-office/detail.json",
-      "measure": "houses/missoula-office/roof.json",
+      "glb": "houses/missoula-house.gltf.json",
+      "detail": "houses/missoula-house/detail.json",
+      "measure": "houses/missoula-house/roof.json",
       "tier": "desk-estimate",
       "lat": 46.8294329,
       "lon": -114.0348359,
@@ -91,15 +91,15 @@
           ]
         ]
       },
-      "thumb": "houses/missoula-office/aerial.jpg",
+      "thumb": "houses/missoula-house/aerial.jpg",
       "view": {
         "bearing": 200,
         "elevation": 30,
         "note": "from the south-east corner"
       },
-      "report": "houses/missoula-office/report.html",
-      "media": "houses/missoula-office/media.json",
-      "body": "houses/missoula-office/body.gltf.json"
+      "report": "houses/missoula-house/report.html",
+      "media": "houses/missoula-house/media.json",
+      "body": "houses/missoula-house/body.gltf.json"
     }
   ]
 }

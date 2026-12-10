@@ -1,5 +1,5 @@
-// The Missoula office project (node --test office-project.test.mjs): the card, the report, the render and body slots and the
-// public-repo rules, read straight from the site folder. SITE_DIR overrides the folder. Run scripts/office_project.py to rebuild.
+// The Missoula house project (node --test house-project.test.mjs): the card, the report, the render and body slots and the
+// public-repo rules, read straight from the site folder. SITE_DIR overrides the folder. Run scripts/house_project.py to rebuild.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SITE = process.env.SITE_DIR || path.resolve(here, '../../../../../handoffs/studio-lab/site');
-const OFFICE_EXAMPLE = path.resolve(here, '../../../rooftec-roof-measure/references/office-example/roof.json');
-const HID = 'missoula-office';
+const EXAMPLE_ROOF = path.resolve(here, '../../../rooftec-roof-measure/references/office-example/roof.json');   // the roof lane's example (its folder keeps the old name)
+const WORDING = JSON.parse(fs.readFileSync(path.resolve(here, '..', 'house_wording.json'), 'utf8'));
+const HID = 'missoula-house';
 const read = (p) => fs.readFileSync(path.join(SITE, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const exists = (p) => fs.existsSync(path.join(SITE, p));
@@ -18,8 +19,8 @@ const roof = json(`houses/${HID}/roof.json`);
 const media = json(`houses/${HID}/media.json`);
 const report = read(`houses/${HID}/report.html`);
 
-test('the office is a project in houses/index.json with every file it names', () => {
-  assert.ok(entry, 'no missoula-office entry');
+test('the house is a project in houses/index.json with every file it names', () => {
+  assert.ok(entry, 'no missoula-house entry');
   for (const k of ['glb', 'detail', 'measure', 'thumb', 'report', 'media']) assert.ok(entry[k] && exists(entry[k]), `${k}: ${entry[k]} missing`);
   if (entry.body) assert.ok(exists(entry.body), `body ${entry.body} missing`);
   assert.equal(entry.tier, 'desk-estimate');
@@ -27,8 +28,10 @@ test('the office is a project in houses/index.json with every file it names', ()
   assert.deepEqual(json('houses/index.json').houses.map((h) => h.id).filter((x) => x === HID), [HID], 'listed twice');
 });
 
-test('the site roof.json is the final office roof (the skill example)', () => {
-  assert.deepEqual(roof, JSON.parse(fs.readFileSync(OFFICE_EXAMPLE, 'utf8')));
+test('the site roof.json is the final house roof (the skill example)', () => {
+  // the site copy is the lane's example with the house wording applied (scripts/house_wording.json), nothing else
+  const example = JSON.parse(WORDING.replace.reduce((t, [a, b]) => t.split(a).join(b), fs.readFileSync(EXAMPLE_ROOF, 'utf8')));
+  assert.deepEqual(roof, example);
   assert.equal(roof.summary.squares, 27.37);
   assert.equal(roof.summary.edgeTotals.valley.count, 2);
   assert.equal(roof.summary.edgeTotals.step_flashing.lengthM + roof.summary.edgeTotals.headwall.lengthM, 0);
@@ -119,16 +122,40 @@ test('the body slot says what it is: pending, or a real body with its hash', () 
   }
 });
 
-test('public-repo rules: only 2238 42nd St (and the Sioux Falls test house) as a house address, no owner name, no secrets', () => {
+test('rules that stand: no owner name, no secrets in the house files; the street address appears only in the label and job name of the card', () => {
   const files = [`houses/${HID}/report.html`, `houses/${HID}/media.json`, `houses/${HID}/detail.json`, `houses/${HID}/roof.json`, 'houses/index.json', `lab/data/sun-${HID}.json`];
-  const addr = /\b\d{2,5} (?:[NSEW]\.? )?[A-Z0-9][A-Za-z0-9.]*(?: [A-Z][A-Za-z0-9.]*)? (?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Blvd|Way|Ct|Court|Hwy)\b/g;
-  const allowed = (a) => /^2238 42nd St$/.test(a) || /^1601 S Discovery Ave$/.test(a);
   for (const f of files) {
     const t = read(f);
-    for (const a of t.match(addr) || []) assert.ok(allowed(a), `${f} shows the address "${a}"`);
     assert.ok(!/de\s?young|carson/i.test(t), `${f} shows an owner name`);
     assert.ok(!/(api[_-]?key|secret|token|password)\s*["':=]\s*["'][A-Za-z0-9_\-]{12,}/i.test(t), `${f} looks like it holds a secret`);
   }
-  // the project card shows the address only in the label and job name, the rule the Sioux Falls card already follows
   for (const [k, v] of Object.entries(entry)) if (!['label', 'jobName'].includes(k)) assert.ok(!/2238/.test(JSON.stringify(v)), `${k} shows the street address`);
+});
+
+test('the house is not called an office anywhere in the site; the old words live only in js/legacy-names.js', () => {
+  const hits = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { walk(p); continue; } if (/\.(jpe?g|png|webp|mp4|woff2?)$/i.test(e.name)) continue; const rel = path.relative(SITE, p); fs.readFileSync(p, 'utf8').split('\n').forEach((l, i) => { if (/office/i.test(l)) hits.push(`${rel}:${i + 1}`); }); } };
+  walk(SITE);
+  assert.deepEqual(hits.filter((h) => !h.startsWith('js/legacy-names.js:')), [], 'the word office in the site');
+  assert.equal(hits.length, 3, `the alias map holds the old words on 3 lines: ${hits}`);
+  assert.ok(!exists('houses/missoula-office') && !exists('houses/missoula-office.gltf.json') && !exists('lab/data/sun-missoula-office.json'), 'old paths are still in the site');
+});
+
+test('old names keep working through the alias map', async () => {
+  const A = await import(path.join(SITE, 'js', 'legacy-names.js'));
+  assert.equal(A.resolveHouseId('missoula-office'), HID);
+  assert.equal(A.resolveHouseId(HID), HID);
+  assert.equal(A.resolveHouseId('1601-s-discovery-ave'), '1601-s-discovery-ave');
+  assert.equal(A.resolveCentre('office'), 'home');
+  assert.equal(A.resolveCentre('missoula'), 'missoula');
+  assert.equal(A.resolveView('office'), 'priced');
+  assert.equal(A.resolveFileName('missoula-office.gltf.json'), `${HID}.gltf.json`);
+  assert.equal(A.resolveFileName(null), null);
+  const Q = await import(path.join(SITE, 'js', 'quote.js'));
+  assert.equal(Q.csvFileName('Job', '2026-12-10', 'office'), Q.csvFileName('Job', '2026-12-10', 'priced'));
+  assert.equal(Q.csvFileName('Job', '2026-12-10', 'crew'), 'materials-crew-job-2026-12-10.csv');
+  const sup = JSON.parse(read('catalog/suppliers/missoula.json'));
+  assert.equal(sup.defaultCentre, 'home');
+  assert.ok(sup.centres.some((c) => c.id === 'home' && c.kind === 'home' && c.name === 'Home') && !sup.centres.some((c) => /office/i.test(JSON.stringify(c))));
+  assert.ok(sup.suppliers.every((s) => s.d.home && !s.d.office));
 });

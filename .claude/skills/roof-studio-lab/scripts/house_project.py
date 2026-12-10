@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Build the Missoula office project in a Roof Studio Lab site folder. Rerunnable: run it again when the final renders or the house body land.
+"""Build the Missoula house project in a Roof Studio Lab site folder. Rerunnable: run it again when the final renders or the house body land.
 
-    python3 office_project.py --site SITE [--run RUN] [--renders DIR] [--body body.glb] [--body-note TEXT]
+    python3 house_project.py --site SITE [--run RUN] [--renders DIR] [--body body.glb] [--body-note TEXT]
 
-RUN is the folder `roof.py desk` wrote (default: the committed office example, .claude/skills/rooftec-roof-measure/references/office-example).
+RUN is the folder `roof.py desk` wrote (default: the committed house example, .claude/skills/rooftec-roof-measure/references/office-example).
 Without --renders and --body the project ships with placeholders: the report page shows "Render pending" boxes and the card says what is missing.
 
-What it writes under SITE (only the Rooftec office, 2238 42nd St; the one Missoula address the rules allow):
-  houses/missoula-office.gltf.json, houses/missoula-office/{roof,detail,aerial}.json|jpg, lab/data/sun-missoula-office.json
+What it writes under SITE (the Missoula house, 2238 42nd St):
+  houses/missoula-house.gltf.json, houses/missoula-house/{roof,detail,aerial}.json|jpg, lab/data/sun-missoula-house.json
         by add_missoula_house.py (the roof model, the measurement the studio's tier label and field-confirm form read)
-  houses/index.json       the office entry with its summary rows READ FROM roof.json (never typed), `report`, `media`, `body`
-  houses/missoula-office/report.html   the takeoff report: every number with its label and range, rules, flags, renders, body
-  houses/missoula-office/media.json    the render slots (status ready/pending, bytes, caption, label)
-  houses/missoula-office/media/*.jpg|mp4   renders, when --renders is given (1600 px JPEG, 300 KB each; crops 1600 px; video re-encoded to fit)
-  houses/missoula-office/body.gltf.json    the house body as gzip-packed embedded glTF, when --body is given
+  houses/index.json       the house entry with its summary rows READ FROM roof.json (never typed), `report`, `media`, `body`
+  houses/missoula-house/report.html   the takeoff report: every number with its label and range, rules, flags, renders, body
+  houses/missoula-house/media.json    the render slots (status ready/pending, bytes, caption, label)
+  houses/missoula-house/media/*.jpg|mp4   renders, when --renders is given (1600 px JPEG, 300 KB each; crops 1600 px; video re-encoded to fit)
+  houses/missoula-house/body.gltf.json    the house body as gzip-packed embedded glTF, when --body is given
 
 --renders DIR looks for hero_street, aerial_34, top_down (png/jpg/jpeg/webp/tif), a crop whose name holds eave and one that holds valley (crop_eave.jpg) and turntable_1080p.mp4.
 The 16-bit 4K PNGs never go into the site: they are scaled and compressed to the page budget (test/size.test.mjs) and the originals stay out of git.
@@ -37,9 +37,9 @@ import shrink_site  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 DEFAULT_RUN = os.path.join(REPO, ".claude", "skills", "rooftec-roof-measure", "references", "office-example")
-HID = "missoula-office"
-LABEL = "Rooftec office, 2238 42nd St, Missoula"
-JOB_NAME = "Rooftec Missoula office, 2238 42nd St, Missoula, MT"
+HID = "missoula-house"
+LABEL = "2238 42nd St, Missoula"
+JOB_NAME = "2238 42nd St, Missoula, MT"
 FT = 0.3048
 
 # Render budget, the same numbers as test/size.test.mjs: 1600 px, 300 KB per image, 1.5 MB of images per house.
@@ -52,6 +52,17 @@ STILLS = [("hero_street", "Street view (rendered)"), ("aerial_34", "Aerial 3/4 v
 CROPS = [("eave", "Eave detail (rendered crop)"), ("valley", "Valley detail (rendered crop)")]
 VIDEO = "turntable_1080p.mp4"
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff")
+
+
+def normalise_roof_json(path):
+    """The roof lane's roof.json says "office" in a few strings; the studio calls the place a house (house_wording.json). Stops if any is left."""
+    t = open(path, encoding="utf-8").read()
+    for old, new in json.load(open(os.path.join(HERE, "house_wording.json"), encoding="utf-8"))["replace"]:
+        t = t.replace(old, new)
+    left = re.findall(r".{0,40}office.{0,40}", t, re.I)
+    if left:
+        raise SystemExit("roof.json still says office: %s (add the wording to scripts/house_wording.json)" % left[:3])
+    open(path, "w", encoding="utf-8").write(t)
 
 
 def esc(t):
@@ -334,11 +345,11 @@ def build_report(doc, media, body):
     labels = "".join("<li><b>%s</b>: %s</li>" % (esc(k), esc(v)) for k, v in doc["valueLabels"].items())
     body_html = '<section class="part body" id="s-body"><h2>House body</h2><p class="note" data-body="%s">%s</p></section>' % (esc(body["status"]), esc(body["text"]))
     h = "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-    h += "<title>Roof takeoff report: Rooftec Missoula office</title>"
+    h += "<title>Roof takeoff report: %s</title>" % esc(doc["address"])
     h += '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     h += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">'
     h += "<style>%s</style></head><body><main>" % CSS
-    h += "<header><h1>Roof takeoff report: %s</h1><p>Rooftec Missoula office. Desk estimate from public data, generated %s by %s.</p><span class=\"badge\">Desk estimate: not priced</span></header>" % (esc(doc["address"]), esc(doc["quantities"][0].get("computedOn", "")), esc(doc["generator"]))
+    h += "<header><h1>Roof takeoff report: %s</h1><p>House at 2238 42nd St. Desk estimate from public data, generated %s by %s.</p><span class=\"badge\">Desk estimate: not priced</span></header>" % (esc(doc["address"]), esc(doc["quantities"][0].get("computedOn", "")), esc(doc["generator"]))
     h += '<section class="part status" id="s-status"><h2>Status</h2><p class="warn"><b>%s.</b> %s</p><p class="note">No order list and no prices come from this tier. A price shows only after a pitch-gauge reading on every main face and two tape lengths are entered in the studio (the field-confirm form on the List tab) and each quantity meets its tolerance. Nothing here is Measured.</p></section>' % (esc(doc["measurement"]["label"]), esc(s["siteCheck"]))
     h += '<div class="kpis">%s</div>' % kp
     h += '<section class="part lines" id="s-lines"><h2>Roof area and lines</h2>%s<p class="note">Roof area %s sq ft sloped (%s to %s sq ft likely range, ±%s%%), plan area %s sq ft. No waste added. The traced outline is the roof drip edge, so the overhang is already in every area and length.</p></section>' % (
@@ -380,6 +391,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     site = a.site
     add_missoula_house.main(["--run", a.run, "--site", site, "--id", HID, "--label", LABEL, "--job-name", JOB_NAME, "--facing", "180", "--waste", "12"])
+    normalise_roof_json(os.path.join(site, "houses", HID, "roof.json"))
     doc = json.load(open(os.path.join(site, "houses", HID, "roof.json"), encoding="utf-8"))
     # a rerun starts from the committed media/body state, then adds what was given
     prev_dir = os.path.join(site, "houses", HID)
@@ -391,6 +403,8 @@ def main(argv=None):
     open(os.path.join(prev_dir, "report.html"), "w", encoding="utf-8").write(build_report(doc, media, body))
     idx_path = os.path.join(site, "houses", "index.json")
     idx = json.load(open(idx_path, encoding="utf-8"))
+    legacy = set(json.load(open(os.path.join(HERE, "house_wording.json"), encoding="utf-8")).get("legacyIds", []))
+    idx["houses"] = [e for e in idx["houses"] if e["id"] not in legacy]
     for e in idx["houses"]:
         if e["id"] == HID:
             e["summary"] = {"rows": summary_rows(doc, media, body)}
@@ -402,7 +416,7 @@ def main(argv=None):
                 e.pop("body", None)
     json.dump(idx, open(idx_path, "w", encoding="utf-8"), indent=2)
     total = site_bytes(site, "\0")
-    print("office project in %s: report.html, media.json (%s), body %s, site %.2f MB" % (site, media["status"], body["status"], total / 1e6))
+    print("house project in %s: report.html, media.json (%s), body %s, site %.2f MB" % (site, media["status"], body["status"], total / 1e6))
     for n in notes:
         print("  " + n)
     if total > SITE_MAX + 100_000:

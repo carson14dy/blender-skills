@@ -1,12 +1,12 @@
-// Differential test for the port of the Missoula office into Roof Layer Studio (scripts/port_to_rls.py).
+// Differential test for the port of the Missoula house into Roof Layer Studio (scripts/port_to_rls.py).
 //   node rls_compare.js ORIG_URL PORT_URL LAB_URL
 //     ORIG_URL  the published Roof Layer Studio files, served as they are (serve.py FOLDER PORT)
 //     PORT_URL  the same files after port_to_rls.py
 //     LAB_URL   the Roof Studio Lab site
 // Part 1, RLS's own projects must not change: for every project in RLS's houses/index.json, the priced list (quote), the project file, the
 //   list text, the Materials suppliers, the solar designer's start and summary, and the roof the studio draws are equal in ORIG and PORT.
-// Part 2, the office in PORT must equal the Lab: the desk-estimate quote and tier, then the same field-confirm readings, then the quote again.
-// Part 3, the office project is complete in PORT: three projects listed, cards and links, banner, price lock, body slot, Missoula stores.
+// Part 2, the house in PORT must equal the Lab: the desk-estimate quote and tier, then the same field-confirm readings, then the quote again.
+// Part 3, the house project is complete in PORT: three projects listed, cards and links, banner, price lock, body slot, Missoula stores.
 // Exit code 1 when anything differs. Results: LAB_TEST_OUT/results/rls-compare.json, screenshots in shots/.
 const fs = require('fs');
 const path = require('path');
@@ -64,8 +64,8 @@ async function rlsHouse(url, house) {
   return r;
 }
 
-async function office(url, name) {
-  const o = await load(url, 'measured=missoula-office&tab=list');
+async function house(url, name) {
+  const o = await load(url, 'measured=missoula-house&tab=list');
   const { page } = o;
   await page.waitForSelector('#quotePane .sf-card');
   const snap = () => page.evaluate(() => {
@@ -110,36 +110,36 @@ async function office(url, name) {
     ok(`${house}: Materials suppliers are the Sioux Falls ones`, same(a.materials.map((t) => t.replace(/ · \d+ products/, '')), b.materials.map((t) => t.replace(/ · \d+ products/, ''))), [a.materials, b.materials]);
     ok(`${house}: no page errors`, a.errors.length === 0 && b.errors.length === 0, [a.errors, b.errors]);
   }
-  // ---- part 2: the office equals the Lab
-  const [lab, port] = [await office(LAB, 'lab'), await office(PORT, 'port')];
+  // ---- part 2: the house equals the Lab
+  const [lab, port] = [await house(LAB, 'lab'), await house(PORT, 'port')];
   for (const k of ['desk', 'field', 'priced', 'helena', 'kalispell']) {
     const [x, y] = [lab[k], port[k]];
-    ok(`office ${k}: tier, lock and numbers equal the Lab`, same({ ...x, quote: 0, listText: 0, bar: 0, chip: 0, projectMeasure: 0, stores: 0 }, { ...y, quote: 0, listText: 0, bar: 0, chip: 0, projectMeasure: 0, stores: 0 }), firstDiff(x, y));
-    ok(`office ${k}: quote (lines, prices, totals, notes) equals the Lab`, same(x.quote, y.quote), firstDiff(x.quote, y.quote));
-    ok(`office ${k}: list text equals the Lab`, x.listText === y.listText, firstDiff(x.listText, y.listText));
-    ok(`office ${k}: banner and chip equal the Lab`, x.bar === y.bar && x.chip === y.chip, [x.bar.slice(0, 100), y.bar.slice(0, 100)]);
-    ok(`office ${k}: saved readings equal the Lab`, same(x.projectMeasure && { ...x.projectMeasure, entries: 0, validationLog: 0 }, y.projectMeasure && { ...y.projectMeasure, entries: 0, validationLog: 0 }), firstDiff(x.projectMeasure, y.projectMeasure));
+    ok(`house ${k}: tier, lock and numbers equal the Lab`, same({ ...x, quote: 0, listText: 0, bar: 0, chip: 0, projectMeasure: 0, stores: 0 }, { ...y, quote: 0, listText: 0, bar: 0, chip: 0, projectMeasure: 0, stores: 0 }), firstDiff(x, y));
+    ok(`house ${k}: quote (lines, prices, totals, notes) equals the Lab`, same(x.quote, y.quote), firstDiff(x.quote, y.quote));
+    ok(`house ${k}: list text equals the Lab`, x.listText === y.listText, firstDiff(x.listText, y.listText));
+    ok(`house ${k}: banner and chip equal the Lab`, x.bar === y.bar && x.chip === y.chip, [x.bar.slice(0, 100), y.bar.slice(0, 100)]);
+    ok(`house ${k}: saved readings equal the Lab`, same(x.projectMeasure && { ...x.projectMeasure, entries: 0, validationLog: 0 }, y.projectMeasure && { ...y.projectMeasure, entries: 0, validationLog: 0 }), firstDiff(x.projectMeasure, y.projectMeasure));
   }
-  ok('office desk: Missoula stores in the roof switch', same(port.desk.stores, ['Missoula', 'Helena', 'Kalispell']), port.desk.stores);
-  ok('office priced list: the area lines carry Missoula Home Depot prices', /\$/.test(port.priced.listText) && /Home Depot Missoula/.test(port.priced.listText + JSON.stringify(port.priced.quote.stores)), port.priced.listText.slice(0, 300));
-  ok('office desk is locked and shows no $', port.desk.locked && port.desk.priceLocked && !/\$/.test(port.desk.listText), [port.desk.locked, port.desk.priceLocked]);
-  ok('office desk squares = roof.json 27.37', Math.abs(port.desk.squares - 27.365) < 0.02, port.desk.squares);
-  res.notes.office = { deskSquares: port.desk.squares, fieldSquares: port.field.squares, fieldPriceLocked: port.field.priceLocked, fieldHasPrice: /\$/.test(port.field.listText), labFieldHasPrice: /\$/.test(lab.field.listText) };
-  ok('office: no page errors', lab.errors.length === 0 && port.errors.length === 0, [lab.errors, port.errors]);
+  ok('house desk: Missoula stores in the roof switch', same(port.desk.stores, ['Missoula', 'Helena', 'Kalispell']), port.desk.stores);
+  ok('house priced list: the area lines carry Missoula Home Depot prices', /\$/.test(port.priced.listText) && /Home Depot Missoula/.test(port.priced.listText + JSON.stringify(port.priced.quote.stores)), port.priced.listText.slice(0, 300));
+  ok('house desk is locked and shows no $', port.desk.locked && port.desk.priceLocked && !/\$/.test(port.desk.listText), [port.desk.locked, port.desk.priceLocked]);
+  ok('house desk squares = roof.json 27.37', Math.abs(port.desk.squares - 27.365) < 0.02, port.desk.squares);
+  res.notes.house = { deskSquares: port.desk.squares, fieldSquares: port.field.squares, fieldPriceLocked: port.field.priceLocked, fieldHasPrice: /\$/.test(port.field.listText), labFieldHasPrice: /\$/.test(lab.field.listText) };
+  ok('house: no page errors', lab.errors.length === 0 && port.errors.length === 0, [lab.errors, port.errors]);
   // ---- part 3: the project in the ported studio
   {
-    const o = await load(PORT, 'measured=missoula-office&tab=project');
+    const o = await load(PORT, 'measured=missoula-house&tab=project');
     const { page } = o;
     const r = await page.evaluate(() => {
       const cards = [...document.querySelectorAll('#measuredList .measured-card')].map((c) => ({ id: c.dataset.id, report: c.querySelector('a[data-link="report"]')?.getAttribute('href') || null, renders: c.querySelector('a[data-link="renders"]')?.getAttribute('href') || null, text: c.innerText }));
       return { cards, options: [...document.querySelectorAll('#pHouse optgroup option')].map((x) => x.textContent), title: document.title, brand: document.querySelector('.brand')?.innerText };
     });
-    ok('RLS projects listed first, unchanged, then the office', same(r.cards.map((c) => c.id), [...rlsIds, 'missoula-office']), r.cards.map((c) => c.id));
+    ok('RLS projects listed first, unchanged, then the house', same(r.cards.map((c) => c.id), [...rlsIds, 'missoula-house']), r.cards.map((c) => c.id));
     const withMedia = (await (await fetch(`${PORT}/houses/index.json`)).json()).houses.filter((h) => h.media).map((h) => h.id);
-    ok('every project keeps its report link; exactly the projects with render media have a Renders link', r.cards.every((c) => c.report) && same(r.cards.filter((c) => c.renders).map((c) => c.id), withMedia) && withMedia.includes('missoula-office'), r.cards.map((c) => [c.id, c.report, c.renders]));
+    ok('every project keeps its report link; exactly the projects with render media have a Renders link', r.cards.every((c) => c.report) && same(r.cards.filter((c) => c.renders).map((c) => c.id), withMedia) && withMedia.includes('missoula-house'), r.cards.map((c) => [c.id, c.report, c.renders]));
     ok('still Roof Layer Studio', /Roof Layer Studio/.test(r.brand) && !/Lab/.test(r.brand), [r.brand]);
-    const rep = await (await fetch(`${PORT}/${r.cards.find((c) => c.id === 'missoula-office').report}`)).text();
-    ok('office report is served and says desk estimate', /Desk estimate from a 2019 survey/.test(rep) && /id="s-renders"/.test(rep), rep.length);
+    const rep = await (await fetch(`${PORT}/${r.cards.find((c) => c.id === 'missoula-house').report}`)).text();
+    ok('house report is served and says desk estimate', /Desk estimate from a 2019 survey/.test(rep) && /id="s-renders"/.test(rep), rep.length);
     await page.screenshot({ path: `${DIR}/shots/rls-compare-port-project.png` });
     ok('project tab: no page errors', errors(o.logs).filter((l) => !/WebAssembly/.test(l)).length === 0, errors(o.logs));
     await o.browser.close();

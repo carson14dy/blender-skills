@@ -47,15 +47,23 @@ def main(argv=None):
     kept = [h for h in oi if h["id"] in {x["id"] for x in ri}]
     if kept != ri:
         problems.append("an RLS project entry in houses/index.json changed")
-    lines = ["# Roof Layer Studio: additive publish plan (office project)", "",
+    lines = ["# Roof Layer Studio: additive publish plan (house project)", "",
              "Publish into https://claude.ai/artifact/VYuREoj6UhHXQ5G5Mst7Du with `files` for the paths below only. Files not listed stay as they are. Hashes are sha256 of the OUTPUT file.", "",
-             "Projects in houses/index.json after: %s (RLS's %d entries unchanged, %d added)." % (", ".join(h["id"] if h["id"] in ("1601-s-discovery-ave", "missoula-office") else "(RLS project, id not printed: it is a house address)" for h in oi), len(ri), len(oi) - len(ri)), "",
+             "Projects in houses/index.json after: %s (RLS's %d entries unchanged, %d added)." % (", ".join(h["id"] if h["id"] in ("1601-s-discovery-ave", "missoula-house") else "(RLS project, id not printed: it is a house address)" for h in oi), len(ri), len(oi) - len(ri)), "",
              "## Add (%d files, new paths)" % len(add)]
     for k in add:
         lines.append("- `%s`  %d bytes  %s" % (k, os.path.getsize(o[k]), sha(o[k])[:16]))
     lines += ["", "## Replace (%d files, same path, new content)" % len(replace)]
     for k in replace:
         lines.append("- `%s`  was %d bytes %s, now %d bytes %s" % (k, os.path.getsize(r[k]), sha(r[k])[:16], os.path.getsize(o[k]), sha(o[k])[:16]))
+    legacy = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "house_wording.json"), encoding="utf-8")).get("legacyIds", [])
+    orphans = [k for k in sorted(o) if any(("houses/%s" % i) in k or ("sun-%s" % i) in k for i in legacy)]
+    if orphans:
+        lines += ["", "## Left behind by the rename (%d files under the old house id, still in the artifact; nothing in the studio links to them)" % len(orphans),
+                  "Not removed by this plan. Delete them (set the path to null when publishing) to free %.1f MB, or keep them so an old direct link to the old report page still opens." % (sum(os.path.getsize(o[k]) for k in orphans) / 1e6)]
+        lines += ["- `%s`" % k for k in orphans]
+    same = [k for k in same if k not in orphans]
+    replace = [k for k in replace if k not in orphans]
     lines += ["", "## Unchanged (%d files): do not publish" % len(same), "",
               "Add + replace = %d files, %.2f MB. Nothing is removed." % (len(add) + len(replace), sum(os.path.getsize(o[k]) for k in add + replace) / 1e6)]
     if problems:

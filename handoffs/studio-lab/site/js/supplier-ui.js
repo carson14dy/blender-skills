@@ -7,6 +7,7 @@
 
 import { buildQuote, quoteCSV, crewView, csvFileName, fmtMoney, fmtDate, LINE_LABELS, SLOTS, STORE_IDS, NOT_INCLUDED } from './quote.js';
 import { PROJECTS, SUPPLIERS, STUDIO_TYPES, DEFAULT_TYPE_FOR_SLOT, SORTS, typeOf, findType, findProject, slotOf, productsFor, countsFor, unitPrice, colourFamily, defaultFilters, activeCount, applyFilters, facets, sortProducts } from './materials-taxonomy.js';
+import { resolveFileName } from './legacy-names.js';
 import { buildProject, parseProject, jobFromProject, compareSnapshot, snapshotNotice, projectFileName, sameProject } from './project-file.js';
 import { createDirectory } from './supplier-directory.js';
 import { findProduct, brandMatch, BRAND_FOLLOW_KINDS, suggestedSelections, storeProductId, storeName, defaultColor, colorEntry, shortName, specFor, toStudioProduct, layerOptionFor } from './supplier-products.js';
@@ -966,9 +967,9 @@ export function createStoreUI(ctx) {
       el('div', { id: 'sfLHead', class: 'sf-lhead' }),
       el('div', { id: 'sfLCtl', class: 'sf-lctl' },
         el('div', { class: 'sf-line' }, el('span', { class: 'sf-k' }, 'On the roof'), roofSwitch()),
-        el('div', { class: 'row sf-office' }, el('label', { for: 'sfWaste' }, 'Waste %'), waste, el('span', { class: 'hint', id: 'sfWasteSrc' }),
+        el('div', { class: 'row sf-priced' }, el('label', { for: 'sfWaste' }, 'Waste %'), waste, el('span', { class: 'hint', id: 'sfWasteSrc' }),
           el('button', { type: 'button', class: 'sf-linkbtn', id: 'sfWasteReset', onclick: () => ctx.setWaste(null) }, 'Use suggested')),
-        el('div', { class: 'row sf-office' }, el('input', { type: 'checkbox', id: 'sfValley', onchange: (e) => { job().valleyMetal = e.target.checked; job().dirty = true; refresh(); } }),
+        el('div', { class: 'row sf-priced' }, el('input', { type: 'checkbox', id: 'sfValley', onchange: (e) => { job().valleyMetal = e.target.checked; job().dirty = true; refresh(); } }),
           el('label', { for: 'sfValley', class: 'sf-cl' }, 'Valley metal'), el('span', { class: 'hint' }, 'off: closed valley over ice & water')),
         crewLocked ? null : el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn', id: 'sfCrew', 'aria-pressed': String(list.crew), onclick: () => setCrewView(!list.crew) }, 'Crew view'),
           el('span', { class: 'hint' }, 'one store, quantities only, no prices'))),
@@ -990,13 +991,13 @@ export function createStoreUI(ctx) {
     $('sfWasteSrc').textContent = job().waste.source === 'typed' ? 'typed by you' : 'suggested from the hips and valleys';
     $('sfWasteReset').hidden = job().waste.source !== 'typed';
     $('sfValley').checked = !!job().valleyMetal;
-    document.querySelectorAll('#sfLCtl .sf-office').forEach((r) => { r.hidden = crewNow(); });
+    document.querySelectorAll('#sfLCtl .sf-priced').forEach((r) => { r.hidden = crewNow(); });
     const crewBtn = $('sfCrew');
     if (crewBtn) crewBtn.closest('.row').hidden = priceLocked();
     $('sfCrew')?.setAttribute('aria-pressed', String(crewNow()));
     const body = $('sfListBody');
     body.innerHTML = '';
-    if (crewNow()) renderCrew(body, quote); else renderOffice(body, quote);
+    if (crewNow()) renderCrew(body, quote); else renderPriced(body, quote);
     renderButtons();
   }
 
@@ -1021,7 +1022,7 @@ export function createStoreUI(ctx) {
     if (list.change) h.append(el('div', { class: 'sf-note' }, el('p', {}, 'Now priced from the current store data:'), el('ul', {}, list.change.map((t) => el('li', {}, t)))));
   }
 
-  function renderOffice(body, quote) {
+  function renderPriced(body, quote) {
     for (const l of quote.lines) body.append(lineCard(l, quote, true));
     const extras = ctx.extraLines?.() || [];
     if (extras.length) {       // counted items and flashing lines from roof.json: quantities and their basis, never in the total
@@ -1178,7 +1179,7 @@ export function createStoreUI(ctx) {
     const b = $('sfLBtns');
     b.innerHTML = '';
     const btn = (text, fn, primary) => el('button', { type: 'button', class: `btn${primary ? ' primary' : ''}`, onclick: fn }, text);
-    if (!crewNow()) b.append(btn('Open full list', openFull, true), btn('Download CSV', () => downloadCSV('office')));
+    if (!crewNow()) b.append(btn('Open full list', openFull, true), btn('Download CSV', () => downloadCSV('priced')));
     b.append(btn('Download crew CSV', () => downloadCSV('crew')), btn('Copy as text', copyText));
   }
 
@@ -1190,11 +1191,11 @@ export function createStoreUI(ctx) {
 
   function downloadCSV(view) {
     const quote = currentQuote();
-    const text = quoteCSV(quote, view === 'crew' ? { view: 'crew', store: job().shownStore } : { view: 'office' });
+    const text = quoteCSV(quote, view === 'crew' ? { view: 'crew', store: job().shownStore } : { view: 'priced' });
     ctx.saveFile(csvFileName(job().name, today, view), new Blob([text], { type: 'text/csv' }));
   }
 
-  /** The list as plain text: office (prices and totals) or crew (no prices). */
+  /** The list as plain text: priced (prices and totals) or crew (no prices). */
   function listText(quote, crew = crewNow()) {
     const out = [`${job().name}: ${crew ? `crew list, ${storeName(job().shownStore)}` : 'materials list'}`];
     if (crew) {
@@ -1412,7 +1413,7 @@ export function createStoreUI(ctx) {
     S.job = next;
     list.notices = []; list.change = null; list.measured = null; list.savedHouse = null;
     list.loaded = fresh ? null : { savedOn: p.priceSnapshot?.savedOn, sources: p.priceSnapshot?.sources, cmp };
-    if (!fresh && p.house?.source === 'glb' && ctx.glbName() !== p.house.fileName) {
+    if (!fresh && p.house?.source === 'glb' && ctx.glbName() !== resolveFileName(p.house.fileName)) {
       list.measured = { ...p.measured };
       list.savedHouse = { ...p.house };
       list.notices.push(`This job used the house model ${p.house.fileName || '(no name)'}. Load it again on the Project tab.`);

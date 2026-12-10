@@ -5,7 +5,7 @@
  "stills": [
   {
    "name": "hero_street",
-   "src": "houses/missoula-office/media/hero_street.jpg",
+   "src": "houses/missoula-house/media/hero_street.jpg",
    "caption": "Street view (rendered)",
    "label": "Illustrative",
    "status": "ready",
@@ -16,7 +16,7 @@
   },
   {
    "name": "aerial_34",
-   "src": "houses/missoula-office/media/aerial_34.jpg",
+   "src": "houses/missoula-house/media/aerial_34.jpg",
    "caption": "Aerial 3/4 view (rendered)",
    "label": "Illustrative",
    "status": "ready",
@@ -27,7 +27,7 @@
   },
   {
    "name": "top_down",
-   "src": "houses/missoula-office/media/top_down.jpg",
+   "src": "houses/missoula-house/media/top_down.jpg",
    "caption": "Top-down view (rendered)",
    "label": "Illustrative",
    "status": "ready",
@@ -40,7 +40,7 @@
  "crops": [
   {
    "name": "eave",
-   "src": "houses/missoula-office/media/eave.jpg",
+   "src": "houses/missoula-house/media/eave.jpg",
    "caption": "Eave detail (rendered crop)",
    "label": "Illustrative",
    "status": "ready",
@@ -51,7 +51,7 @@
   },
   {
    "name": "valley",
-   "src": "houses/missoula-office/media/valley.jpg",
+   "src": "houses/missoula-house/media/valley.jpg",
    "caption": "Valley detail (rendered crop)",
    "label": "Illustrative",
    "status": "ready",
@@ -63,7 +63,7 @@
  ],
  "video": {
   "name": "turntable",
-  "src": "houses/missoula-office/media/turntable_1080p.mp4",
+  "src": "houses/missoula-house/media/turntable_1080p.mp4",
   "caption": "Turntable, 1080p, rendered from the measured model.",
   "label": "Illustrative",
   "status": "ready",
@@ -94,7 +94,7 @@
  "note": "Stills and video are made from the measured model; the report and roof.json are the source of truth for every number. The 4K 16-bit PNGs are not in the site.",
  "body": {
   "status": "ready",
-  "src": "houses/missoula-office/body.gltf.json",
+  "src": "houses/missoula-house/body.gltf.json",
   "glbBytes": 509520,
   "packedBytes": 195759,
   "sha256": "2d7d15bb64b5ca1157a5d6b2f4459b123dc4c7e7c5a70955df91de75e3c99b32",

@@ -24,6 +24,7 @@ import { pitchLabel, slugify, rgbToHex, clamp } from './util.js';
 import { LabelOverlay, drawCallouts, labelReserve, SCREEN_INSETS } from './labels.js';
 import { createStoreUI } from './supplier-ui.js';
 import { createMeasureUI } from './measure.js';
+import { resolveHouseId } from './legacy-names.js';
 import { expandCatalog } from './supplier-products.js';
 import { createTap } from './tap.js';
 
@@ -968,6 +969,7 @@ async function loadMeasuredIndex() {
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 async function openMeasuredHouse(id, { instant = false } = {}) {
+  id = resolveHouseId(id);   // ?measured=<old id> and saved projects keep working
   const h = S.measuredHouses.find((x) => x.id === id);
   if (!h) return;
   let detail = {};

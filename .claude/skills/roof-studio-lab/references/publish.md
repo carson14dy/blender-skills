@@ -58,5 +58,5 @@ The bytes after unzipping are identical, so measured numbers do not change. SPZ 
 re-encodes the satellite map tiles (opt in: saves about 13 %, softens them). Sioux Falls house 5.4 -> 1.5 MB, ground tile
 1.2 -> 0.6 MB. `test/size.test.mjs` is the guard (15 MB).
 
-## The Missoula office project
-Publish additively: the Lab artifact keeps the files you leave out. The project's files are `houses/index.json`, `houses/missoula-office.gltf.json`, `houses/missoula-office/` (`roof.json`, `detail.json`, `aerial.jpg`, `report.html`, `media.json`, `media/*`, `body.gltf.json` when present), `lab/data/sun-missoula-office.json` and `js/app.js` (the body and Renders-link hooks). The site must stay under 15 MB (`test/size.test.mjs`): the whole project with all renders and the turntable is about 3 MB.
+## The Missoula house project
+Publish additively: the Lab artifact keeps the files you leave out. The project's files are `houses/index.json`, `houses/missoula-house.gltf.json`, `houses/missoula-house/` (`roof.json`, `detail.json`, `aerial.jpg`, `report.html`, `media.json`, `media/*`, `body.gltf.json` when present), `lab/data/sun-missoula-house.json` and `js/app.js` (the body and Renders-link hooks). The site must stay under 15 MB (`test/size.test.mjs`): the whole project with all renders and the turntable is about 3 MB.

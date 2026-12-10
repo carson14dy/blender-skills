@@ -192,7 +192,7 @@ export function createSatMap(host, opts) {
     centreMarker?.remove();
     const e = document.createElement('div');
     e.className = `dir-centre ${centre.kind}`;
-    e.innerHTML = `<span></span><b>${esc(centre.kind === 'office' ? 'Office' : centre.kind === 'city-centre' || centre.id === 'missoula' ? 'City centre' : 'Job')}</b>`;
+    e.innerHTML = `<span></span><b>${esc(centre.kind === 'home' ? 'Home' : centre.kind === 'city-centre' || centre.id === 'missoula' ? 'City centre' : 'Job')}</b>`;
     centreMarker = new ml.Marker({ element: e, anchor: 'center' }).setLngLat([centre.lon, centre.lat]).addTo(map);
     if (!fit) return;
     let bounds;

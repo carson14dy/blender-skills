@@ -6,6 +6,8 @@
 //
 // `recompute` is a line-for-line port of roofmeasure/mt_field.py (the Python reference); test/measure.test.mjs checks
 // the two agree on tests/fixtures/mt/field-cases.json. No DOM in the maths, so it also runs under node.
+import { resolveHouseId } from './legacy-names.js';
+
 
 export const FT_M = 0.3048;
 export const SQFT_M2 = FT_M * FT_M;
@@ -521,7 +523,7 @@ export function createMeasureUI(ctx) {
   }
 
   async function load(p) {
-    if (!p || !active() || S.measure.id !== p.id) return false;
+    if (!p || !active() || S.measure.id !== resolveHouseId(p.id)) return false;   // a project saved under the old house id still applies
     const m = S.measure;
     m.entries = p.entries || []; m.log = p.validationLog || []; m.version = p.version || m.entries.length;
     if (p.tier !== TIER_FIELD) return true;

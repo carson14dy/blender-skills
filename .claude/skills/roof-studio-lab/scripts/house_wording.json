@@ -1,0 +1,20 @@
+{
+  "about": "Wording the studio uses for the Missoula house (2238 42nd St). The roof measurement lane still says \"office\" in a few strings of its roof.json; house_project.py rewrites them with this list when it builds the site, and the test applies the same list to the lane's example before comparing. legacyIds: house ids this project had before; a build drops their entries from houses/index.json (the studio's alias map keeps old links working).",
+  "replace": [
+    [
+      "Rooftec Missoula office",
+      "Missoula house"
+    ],
+    [
+      "handoffs/roof-history/office/",
+      "handoffs/roof-history/house/"
+    ],
+    [
+      "(the office:",
+      "(the house:"
+    ]
+  ],
+  "legacyIds": [
+    "missoula-office"
+  ]
+}

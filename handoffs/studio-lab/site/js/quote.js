@@ -7,6 +7,7 @@
 // `toQuantities()` below builds it from metric measurements, so layers.js can stay a thin wrapper.
 
 import { slugify } from './util.js';
+import { resolveView } from './legacy-names.js';
 
 export const LINEAR_ALLOWANCE = 0.05;
 export const LAP_ALLOWANCE = 0.10;
@@ -436,7 +437,7 @@ export function crewView(quote, storeId = quote.shownStore) {
   };
 }
 
-const OFFICE_COLS = ['Line', 'Measured', 'Allowance', 'Store', 'Product', 'Color', 'Quantity', 'Unit', 'Unit price', 'Price source', 'Line total', 'Status', 'Note'];
+const PRICED_COLS = ['Line', 'Measured', 'Allowance', 'Store', 'Product', 'Color', 'Quantity', 'Unit', 'Unit price', 'Price source', 'Line total', 'Status', 'Note'];
 const CREW_COLS = ['Line', 'Product', 'Color', 'Quantity', 'Unit', 'Measured'];
 
 function csvField(v) {
@@ -445,8 +446,9 @@ function csvField(v) {
 }
 const csvQty = (c) => (c.qty == null || c.status === 'notChosen' ? '' : c.unit?.startsWith('squares') ? c.qty.toFixed(2) : String(c.qty));
 
-/** RFC 4180 CSV, CRLF line ends, UTF-8 BOM. view 'office' (both stores, or `store`) or 'crew' (one store, no prices). */
-export function quoteCSV(quote, { view = 'office', store } = {}) {
+/** RFC 4180 CSV, CRLF line ends, UTF-8 BOM. view 'priced' (both stores, or `store`) or 'crew' (one store, no prices). */
+export function quoteCSV(quote, { view = 'priced', store } = {}) {
+  view = resolveView(view);
   const rows = [];
   if (view === 'crew') {
     const crew = crewView(quote, store || quote.shownStore);
@@ -454,8 +456,8 @@ export function quoteCSV(quote, { view = 'office', store } = {}) {
     for (const l of crew.lines) rows.push([l.label, l.product ?? l.why ?? '', l.color ?? '', l.qty ?? '', l.unit ?? '', l.why && l.product ? `${l.measured}; ${l.why}` : l.measured]);
   } else {
     const stores = quote.stores.filter((s) => !store || s.id === store);
-    const pad = (r) => r.concat(Array(OFFICE_COLS.length - r.length).fill(''));
-    rows.push(OFFICE_COLS);
+    const pad = (r) => r.concat(Array(PRICED_COLS.length - r.length).fill(''));
+    rows.push(PRICED_COLS);
     for (const l of quote.lines) {
       for (const s of stores) {
         const c = l.cells[s.id];
@@ -483,6 +485,7 @@ export function quoteCSV(quote, { view = 'office', store } = {}) {
 }
 
 /** materials-<job-slug>-<YYYY-MM-DD>.csv, or materials-crew-… for the crew file. */
-export function csvFileName(jobName, today, view = 'office') {
+export function csvFileName(jobName, today, view = 'priced') {
+  view = resolveView(view);
   return `materials-${view === 'crew' ? 'crew-' : ''}${slugify(jobName || 'roof')}-${today}.csv`;
 }

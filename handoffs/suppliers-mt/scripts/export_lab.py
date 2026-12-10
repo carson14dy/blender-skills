@@ -4,6 +4,11 @@ Run: python3 -I scripts/export_lab.py SITE_DIR      (SITE_DIR = handoffs/studio-
 Reads suppliers.json + logos-web/. Writes SITE_DIR/catalog/suppliers/{missoula.json,index.json,logos/*}."""
 import json, os, re, shutil, statistics, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+# The studio calls the job's own distance centre (the house at 2238 42nd St) "home". suppliers.json (this lane's data) still keys it "office":
+# the rename is made here, at the export, so every regenerate of the site files keeps it.
+SRC_HOME = 'office'
+HOME = 'home'
+key = lambda c: HOME if c == SRC_HOME else c
 site = sys.argv[1]
 out = os.path.join(site, 'catalog', 'suppliers')
 os.makedirs(os.path.join(out, 'logos'), exist_ok=True)
@@ -18,7 +23,7 @@ for s in d['suppliers']:
         inv[k] = [str(v['status']).lower(), items]
     svc = ' '.join(s['inventory'].get('service', {}).get('confirmed', []) or [])
     pub = s['delivery']['published']
-    centres = {c: s['distance'][c] for c in ('office', 'missoula')}
+    centres = {key(c): s['distance'][c] for c in (SRC_HOME, 'missoula')}
     for c in centres.values():
         if c['roadMi']:
             mins.append(c['driveMin'] / c['roadMi'])
@@ -35,8 +40,8 @@ for s in d['suppliers']:
         'open': s['openConfidence'], 'sells': f"{s['class']}, {s['basis']}", 'checked': s['checkedOn'],
         'phone': s['phone'], 'web': s['website'], 'hours': s['hours'],
         'dm': s['delivery']['model'], 'dp': pub, 'rt': bool(ROOFTOP.search(svc)), 'inv': inv})
-cent = [c for c in d['centres'] if c['id'] in ('office', 'missoula')]
-doc = {'region': 'missoula', 'generated': d['generated'], 'defaultCentre': 'office', 'centres': cent,
+cent = [dict(c, id=HOME, kind=HOME, name='Home') if c['id'] == SRC_HOME else c for c in d['centres'] if c['id'] in (SRC_HOME, 'missoula')]
+doc = {'region': 'missoula', 'generated': d['generated'], 'defaultCentre': HOME, 'centres': cent,
        'roadToStraight': d['roadToStraight']['median'], 'minPerMi': round(statistics.median(mins), 2),
        'note': d['note'], 'suppliers': rec}
 json.dump(doc, open(os.path.join(out, 'missoula.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
@@ -51,7 +56,7 @@ urec = []
 for s in u['suppliers']:
     urec.append({'id': s['slug'], 'name': s['name'], 'type': s['type'], 'city': s['city'], 'st': s['state'], 'addr': s['address'],
                  'lat': s['lat'], 'lon': s['lon'], 'place': s['place'], 'cdp': s['cdp'],
-                 'd': {c: [v['straightMi'], v['roadMi'], v['driveMin']] for c, v in {k: s['distance'][k] for k in ('office', 'missoula')}.items()},
+                 'd': {key(c): [v['straightMi'], v['roadMi'], v['driveMin']] for c, v in {k: s['distance'][k] for k in (SRC_HOME, 'missoula')}.items()},
                  'phone': s['phone'], 'web': s['website']})
 json.dump({'suppliers': urec}, open(os.path.join(out, 'unverified.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(len(rec), 'suppliers,', os.path.getsize(os.path.join(out, 'missoula.json')) // 1024, 'KB')
