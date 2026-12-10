@@ -1,31 +1,40 @@
 {
  "label": "rendered from the measured model (Illustrative, 3D look only)",
  "renderLabel": "Illustrative: the 3D look only, not a quantity. Every number comes from the measurements in this report, never from an image.",
- "status": "pending",
+ "status": "ready",
  "stills": [
   {
    "name": "hero_street",
    "src": "houses/missoula-office/media/hero_street.jpg",
    "caption": "Street view (rendered)",
    "label": "Illustrative",
-   "status": "pending",
-   "bytes": 0
+   "status": "ready",
+   "bytes": 74696,
+   "quality": 84,
+   "width": 1600,
+   "height": 900
   },
   {
    "name": "aerial_34",
    "src": "houses/missoula-office/media/aerial_34.jpg",
    "caption": "Aerial 3/4 view (rendered)",
    "label": "Illustrative",
-   "status": "pending",
-   "bytes": 0
+   "status": "ready",
+   "bytes": 108829,
+   "quality": 84,
+   "width": 1600,
+   "height": 900
   },
   {
    "name": "top_down",
    "src": "houses/missoula-office/media/top_down.jpg",
    "caption": "Top-down view (rendered)",
    "label": "Illustrative",
-   "status": "pending",
-   "bytes": 0
+   "status": "ready",
+   "bytes": 112556,
+   "quality": 84,
+   "width": 1600,
+   "height": 900
   }
  ],
  "crops": [
@@ -34,16 +43,22 @@
    "src": "houses/missoula-office/media/eave.jpg",
    "caption": "Eave detail (rendered crop)",
    "label": "Illustrative",
-   "status": "pending",
-   "bytes": 0
+   "status": "ready",
+   "bytes": 46823,
+   "quality": 84,
+   "width": 1600,
+   "height": 900
   },
   {
    "name": "valley",
    "src": "houses/missoula-office/media/valley.jpg",
    "caption": "Valley detail (rendered crop)",
    "label": "Illustrative",
-   "status": "pending",
-   "bytes": 0
+   "status": "ready",
+   "bytes": 30946,
+   "quality": 84,
+   "width": 1600,
+   "height": 900
   }
  ],
  "video": {
@@ -51,31 +66,38 @@
   "src": "houses/missoula-office/media/turntable_1080p.mp4",
   "caption": "Turntable, 1080p, rendered from the measured model.",
   "label": "Illustrative",
-  "status": "pending",
-  "bytes": 0
+  "status": "ready",
+  "bytes": 2556321,
+  "encode": "re-encoded 1920 px, crf 24",
+  "width": 1920,
+  "height": 1080,
+  "frames": 240,
+  "fps": "24/1",
+  "codec": "h264",
+  "seconds": 10.0
  },
  "counts": {
   "stills": 3,
-  "stillsReady": 0,
+  "stillsReady": 3,
   "crops": 2,
-  "cropsReady": 0,
-  "videoReady": false,
-  "allReady": false
+  "cropsReady": 2,
+  "videoReady": true,
+  "allReady": true
  },
  "budget": {
   "stillPx": 1600,
   "stillMaxBytes": 295000,
-  "cropPx": 1200,
-  "cropMaxBytes": 180000,
+  "cropPx": 1600,
+  "cropMaxBytes": 250000,
   "houseImageMaxBytes": 1500000
  },
  "note": "Stills and video are made from the measured model; the report and roof.json are the source of truth for every number. The 4K 16-bit PNGs are not in the site.",
  "body": {
   "status": "ready",
   "src": "houses/missoula-office/body.gltf.json",
-  "glbBytes": 550024,
-  "packedBytes": 206460,
-  "sha256": "a044aabac666ed134fb800f084fa846dbfb0ccac308c337c31d36c7082840059",
-  "text": "House body packed from body.glb (sha256 a044aabac666ed134fb800f084fa846dbfb0ccac308c337c31d36c7082840059). Walls, foundation line, openings, deck, steps, soffit and gutters stand under and around the measured roof; the openings are typical for the building's era and are Illustrative (the 3D look only). Nothing in the body is Measured, so nothing in it prices. Built on the final roof by the render lead (branch claude/render-missoula); passed the body lane's 9 checks."
+  "glbBytes": 509520,
+  "packedBytes": 195759,
+  "sha256": "2d7d15bb64b5ca1157a5d6b2f4459b123dc4c7e7c5a70955df91de75e3c99b32",
+  "text": "House body packed from body.glb (sha256 2d7d15bb64b5ca1157a5d6b2f4459b123dc4c7e7c5a70955df91de75e3c99b32). Walls, foundation line, openings, deck, steps, soffit and gutters stand under and around the measured roof; the openings are typical for the building's era and are Illustrative (the 3D look only). Nothing in the body is Measured, so nothing in it prices. v4.2 body (water table fix) built on the final roof by the render lead, branch claude/render-missoula."
  }
 }
