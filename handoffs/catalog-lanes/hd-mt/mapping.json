@@ -1,0 +1,546 @@
+{
+ "version": 1,
+ "generated": "2026-12-10T01:47:33Z",
+ "note": "kind -> studio type. existing:true kinds are already in handoffs/studio-lab/site/js/materials-taxonomy.js; existing:false are PROPOSED here (the taxonomy file is not edited).",
+ "kinds": {
+  "architectural": {
+   "type": "architectural",
+   "project": "roof",
+   "layer": "covering",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "threeTab": {
+   "type": "threeTab",
+   "project": "roof",
+   "layer": "covering",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "panel": {
+   "type": "ribbed",
+   "project": "roof",
+   "layer": "covering",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "corrugated": {
+   "type": "corrugated",
+   "project": "roof",
+   "layer": "covering",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "standingSeam": {
+   "type": "standingSeam",
+   "project": "roof",
+   "layer": "covering",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "shingleCap": {
+   "type": "hipRidge",
+   "project": "accessories",
+   "layer": "ridgeCap",
+   "existing": true,
+   "proposed": false,
+   "coverage": "lf"
+  },
+  "metalCap": {
+   "type": "metalCap",
+   "project": "accessories",
+   "layer": "ridgeCap",
+   "existing": true,
+   "proposed": false,
+   "coverage": "lf"
+  },
+  "starter": {
+   "type": "starter",
+   "project": "accessories",
+   "layer": "starter",
+   "existing": true,
+   "proposed": false,
+   "coverage": "lf"
+  },
+  "dripEdge": {
+   "type": "dripEdge",
+   "project": "accessories",
+   "layer": "dripEdge",
+   "existing": true,
+   "proposed": false,
+   "coverage": "lf"
+  },
+  "rakeTrim": {
+   "type": "dripEdge",
+   "project": "accessories",
+   "layer": "dripEdge",
+   "existing": true,
+   "proposed": false,
+   "coverage": "lf"
+  },
+  "valley": {
+   "type": "valley",
+   "project": "accessories",
+   "layer": "valley",
+   "existing": true,
+   "proposed": false,
+   "coverage": "lf"
+  },
+  "ridgeVent": {
+   "type": "ridgeVent",
+   "project": "accessories",
+   "layer": "ridgeVent",
+   "existing": true,
+   "proposed": false,
+   "coverage": "lf"
+  },
+  "closure": {
+   "type": "ridgeVent",
+   "project": "accessories",
+   "layer": null,
+   "existing": true,
+   "proposed": false,
+   "coverage": null
+  },
+  "synthetic": {
+   "type": "synthetic",
+   "project": "underlayment",
+   "layer": "underlayment",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "felt": {
+   "type": "felt",
+   "project": "underlayment",
+   "layer": "underlayment",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "iceWater": {
+   "type": "iceWater",
+   "project": "underlayment",
+   "layer": "iceWater",
+   "existing": true,
+   "proposed": false,
+   "coverage": "sqft"
+  },
+  "flashingTape": {
+   "type": "flashingTape",
+   "project": "underlayment",
+   "layer": null,
+   "existing": true,
+   "proposed": false,
+   "coverage": null
+  },
+  "rollRoofing": {
+   "type": "rollRoofing",
+   "project": "roof",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "sqft"
+  },
+  "modBitRoll": {
+   "type": "rollRoofing",
+   "project": "roof",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "sqft"
+  },
+  "singlePly": {
+   "type": "rollRoofing",
+   "project": "roof",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "sqft"
+  },
+  "stepFlashing": {
+   "type": "flashing",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "pipeBoot": {
+   "type": "flashing",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "wallFlashing": {
+   "type": "flashing",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  },
+  "rollFlashing": {
+   "type": "flashing",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  },
+  "metalTrim": {
+   "type": "flashing",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  },
+  "flashingMisc": {
+   "type": "flashing",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "boxVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "turbineVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "poweredVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "gableVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "soffitVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "roofScrews": {
+   "type": "nails",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "roofCement": {
+   "type": "sealants",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "roofSealant": {
+   "type": "sealants",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "roofCoating": {
+   "type": "sealants",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "roofAdhesive": {
+   "type": "sealants",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "roofFabric": {
+   "type": "sealants",
+   "project": "accessories",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "plasticPanel": {
+   "type": "corrugated",
+   "project": "roof",
+   "layer": "covering",
+   "existing": false,
+   "proposed": true,
+   "coverage": "sqft"
+  },
+  "gutter": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  },
+  "downspout": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  },
+  "gutterFitting": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "gutterHardware": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "splashBlock": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "gutterSealant": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "gutterTool": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "gutterGuard": {
+   "type": "gutterGuards",
+   "project": "gutters",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  },
+  "roofTool": {
+   "type": "roofTools",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "roofSafety": {
+   "type": "roofTools",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "skylight": {
+   "type": "skylights",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "solarTube": {
+   "type": "skylights",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "skylightFlashing": {
+   "type": "skylights",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "skylightAccessory": {
+   "type": "skylights",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": null
+  },
+  "soffitPanel": {
+   "type": "soffit",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "sqft"
+  },
+  "soffitTrim": {
+   "type": "soffit",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  },
+  "fasciaBoard": {
+   "type": "fascia",
+   "project": "exterior",
+   "layer": null,
+   "existing": false,
+   "proposed": true,
+   "coverage": "lf"
+  }
+ },
+ "types": {
+  "architectural": {
+   "existingType": true
+  },
+  "threeTab": {
+   "existingType": true
+  },
+  "ribbed": {
+   "existingType": true
+  },
+  "corrugated": {
+   "existingType": true
+  },
+  "standingSeam": {
+   "existingType": true
+  },
+  "hipRidge": {
+   "existingType": true
+  },
+  "metalCap": {
+   "existingType": true
+  },
+  "starter": {
+   "existingType": true
+  },
+  "dripEdge": {
+   "existingType": true
+  },
+  "valley": {
+   "existingType": true
+  },
+  "ridgeVent": {
+   "existingType": true
+  },
+  "synthetic": {
+   "existingType": true
+  },
+  "felt": {
+   "existingType": true
+  },
+  "iceWater": {
+   "existingType": true
+  },
+  "flashingTape": {
+   "existingType": true
+  },
+  "rollRoofing": {
+   "existingType": true
+  },
+  "flashing": {
+   "existingType": true
+  },
+  "roofVents": {
+   "existingType": true
+  },
+  "nails": {
+   "existingType": true
+  },
+  "sealants": {
+   "existingType": true
+  },
+  "gutterSystems": {
+   "existingType": true
+  },
+  "gutterGuards": {
+   "existingType": true
+  },
+  "roofTools": {
+   "existingType": false,
+   "label": "Roofing tools",
+   "project": "exterior",
+   "blurb": "Hoists, bending tools, safety gear, roofing tape and fastening tools."
+  },
+  "skylights": {
+   "existingType": false,
+   "label": "Skylights",
+   "project": "exterior",
+   "blurb": "Fixed and vented skylights, solar tubes, flashing kits and shades."
+  },
+  "soffit": {
+   "existingType": false,
+   "label": "Soffit",
+   "project": "exterior",
+   "blurb": "Vented and solid soffit panels and soffit trim."
+  },
+  "fascia": {
+   "existingType": false,
+   "label": "Fascia",
+   "project": "exterior",
+   "blurb": "Fascia board and trim."
+  }
+ },
+ "projects": {
+  "exterior": {
+   "label": "Roof exterior",
+   "blurb": "Skylights, soffit, fascia and roofing tools."
+  }
+ },
+ "excludedRules": "products dropped as not roofing material are listed with a reason in excluded.json"
+}
