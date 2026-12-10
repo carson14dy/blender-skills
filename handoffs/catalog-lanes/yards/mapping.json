@@ -1,0 +1,384 @@
+{
+ "note": "Maps every kind used in products.json to a studio material type. materials-taxonomy.js is NOT edited by this lane; 'proposed' kinds and types are for the coordinator.",
+ "kinds": {
+  "architectural": {
+   "type": "architectural",
+   "project": "roof",
+   "status": "existing",
+   "count": 10
+  },
+  "baseSheet": {
+   "type": "felt",
+   "project": "underlayment",
+   "status": "existing",
+   "count": 1
+  },
+  "boxVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 1
+  },
+  "cedar": {
+   "type": "cedar",
+   "project": "roof",
+   "status": "existing",
+   "count": 2
+  },
+  "closure": {
+   "type": "ridgeVent",
+   "project": "accessories",
+   "status": "existing",
+   "count": 6
+  },
+  "coilNail": {
+   "type": "nails",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 2
+  },
+  "compositeShake": {
+   "type": "tileSlate",
+   "project": "roof",
+   "status": "proposed",
+   "count": 3,
+   "note": "Polymer shake (DaVinci)."
+  },
+  "compositeSlate": {
+   "type": "tileSlate",
+   "project": "roof",
+   "status": "proposed",
+   "count": 2,
+   "note": "Polymer slate (DaVinci)."
+  },
+  "corrugated": {
+   "type": "corrugated",
+   "project": "roof",
+   "status": "existing",
+   "count": 18
+  },
+  "downspout": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "status": "proposed",
+   "count": 1
+  },
+  "dripEdge": {
+   "type": "dripEdge",
+   "project": "accessories",
+   "status": "existing",
+   "count": 1
+  },
+  "fascia": {
+   "type": "soffitFascia",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 3
+  },
+  "fastenerUnspecified": {
+   "type": "nails",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 1
+  },
+  "flashingRoll": {
+   "type": "flashing",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 13
+  },
+  "flashingTape": {
+   "type": "flashingTape",
+   "project": "underlayment",
+   "status": "existing",
+   "count": 3
+  },
+  "flashingUnspecified": {
+   "type": "flashing",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 2
+  },
+  "gableVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 1
+  },
+  "gutter": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "status": "proposed",
+   "count": 3
+  },
+  "gutterAccessory": {
+   "type": "gutterSystems",
+   "project": "gutters",
+   "status": "proposed",
+   "count": 4
+  },
+  "gutterGuard": {
+   "type": "gutterGuards",
+   "project": "gutters",
+   "status": "proposed",
+   "count": 1
+  },
+  "iceWater": {
+   "type": "iceWater",
+   "project": "underlayment",
+   "status": "existing",
+   "count": 5
+  },
+  "metalCap": {
+   "type": "metalCap",
+   "project": "accessories",
+   "status": "existing",
+   "count": 2
+  },
+  "metalTrim": {
+   "type": "flashing",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 19,
+   "note": "Metal-roof trim not covered by an existing kind (eave, gable, sidewall, endwall, J, transition)."
+  },
+  "metalUnspecified": {
+   "type": "unspecified",
+   "project": "roof",
+   "status": "proposed",
+   "count": 11
+  },
+  "panel": {
+   "type": "ribbed",
+   "project": "roof",
+   "status": "existing",
+   "count": 35
+  },
+  "pipeBoot": {
+   "type": "flashing",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 4
+  },
+  "proRib": {
+   "type": "ribbed",
+   "project": "roof",
+   "status": "existing",
+   "count": 6
+  },
+  "proSnap": {
+   "type": "standingSeam",
+   "project": "roof",
+   "status": "existing",
+   "count": 8
+  },
+  "ridgeVent": {
+   "type": "ridgeVent",
+   "project": "accessories",
+   "status": "existing",
+   "count": 2
+  },
+  "rollRoofing": {
+   "type": "rollRoofing",
+   "project": "roof",
+   "status": "proposed",
+   "count": 1
+  },
+  "roofCement": {
+   "type": "sealants",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 2
+  },
+  "roofCoating": {
+   "type": "sealants",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 1
+  },
+  "roofDeIce": {
+   "type": "roofDeIce",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 1
+  },
+  "roofScrew": {
+   "type": "nails",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 27
+  },
+  "roofSealant": {
+   "type": "sealants",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 5
+  },
+  "shingleCap": {
+   "type": "hipRidge",
+   "project": "accessories",
+   "status": "existing",
+   "count": 3
+  },
+  "shingleUnspecified": {
+   "type": "unspecified",
+   "project": "roof",
+   "status": "proposed",
+   "count": 11
+  },
+  "snowGuard": {
+   "type": "snowGuards",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 2
+  },
+  "soffit": {
+   "type": "soffitFascia",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 24
+  },
+  "soffitVent": {
+   "type": "roofVents",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 3
+  },
+  "standingSeam": {
+   "type": "standingSeam",
+   "project": "roof",
+   "status": "existing",
+   "count": 24
+  },
+  "starter": {
+   "type": "starter",
+   "project": "accessories",
+   "status": "existing",
+   "count": 2
+  },
+  "stoneCoated": {
+   "type": "stoneCoated",
+   "project": "roof",
+   "status": "existing",
+   "count": 4
+  },
+  "synthetic": {
+   "type": "synthetic",
+   "project": "underlayment",
+   "status": "existing",
+   "count": 5
+  },
+  "threeTab": {
+   "type": "threeTab",
+   "project": "roof",
+   "status": "existing",
+   "count": 2
+  },
+  "underlaymentUnspecified": {
+   "type": "unspecifiedUnderlayment",
+   "project": "underlayment",
+   "status": "proposed",
+   "count": 3
+  },
+  "valley": {
+   "type": "valley",
+   "project": "accessories",
+   "status": "existing",
+   "count": 1
+  },
+  "ventCap": {
+   "type": "roofVents",
+   "project": "accessories",
+   "status": "proposed",
+   "count": 1,
+   "note": "Roof caps for bath fans, hoods and dryers."
+  }
+ },
+ "proposedKinds": [
+  "boxVent",
+  "coilNail",
+  "compositeShake",
+  "compositeSlate",
+  "downspout",
+  "fascia",
+  "fastenerUnspecified",
+  "flashingRoll",
+  "flashingUnspecified",
+  "gableVent",
+  "gutter",
+  "gutterAccessory",
+  "gutterGuard",
+  "metalTrim",
+  "metalUnspecified",
+  "pipeBoot",
+  "rollRoofing",
+  "roofCement",
+  "roofCoating",
+  "roofDeIce",
+  "roofScrew",
+  "roofSealant",
+  "shingleUnspecified",
+  "snowGuard",
+  "soffit",
+  "soffitVent",
+  "underlaymentUnspecified",
+  "ventCap"
+ ],
+ "proposedTypes": {
+  "soffitFascia": {
+   "label": "Soffit & fascia",
+   "project": "accessories",
+   "blurb": "Roof-edge soffit panels and fascia/trim boards."
+  },
+  "snowGuards": {
+   "label": "Snow guards",
+   "project": "accessories",
+   "blurb": "Snow retention for metal roofs (S-5 and CorGard style)."
+  },
+  "roofDeIce": {
+   "label": "Roof de-icing cable",
+   "project": "accessories",
+   "blurb": "Heat cable for ice dams and gutters."
+  },
+  "unspecified": {
+   "label": "Roof coverings, line not published",
+   "project": "roof",
+   "blurb": "Category-only listings (a brand or 'metal' / 'composite' with no line or profile). typeOf() already sends unknown kinds to Roof accessories > Other; this type would group them properly."
+  },
+  "unspecifiedUnderlayment": {
+   "label": "Underlayment, kind not published",
+   "project": "underlayment",
+   "blurb": "Underlayment named without saying felt, synthetic or ice & water."
+  }
+ },
+ "typesWithKindsTodayThatGainProducts": [
+  "architectural",
+  "cedar",
+  "corrugated",
+  "dripEdge",
+  "felt",
+  "flashingTape",
+  "gutterApron",
+  "hipRidge",
+  "iceWater",
+  "metalCap",
+  "ribbed",
+  "ridgeVent",
+  "standingSeam",
+  "starter",
+  "stoneCoated",
+  "synthetic",
+  "threeTab",
+  "valley"
+ ],
+ "typesWithEmptyKindsToday": [
+  "rollRoofing",
+  "tileSlate",
+  "flashing",
+  "roofVents",
+  "nails",
+  "sealants",
+  "gutterSystems",
+  "gutterGuards"
+ ]
+}

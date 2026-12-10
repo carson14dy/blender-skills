@@ -1,0 +1,14 @@
+183 urls
+/home/user/blender-skills/handoffs/catalog-lanes/yards/scripts/capture_wbc_pages.py:45: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  r = {"url": u, "status": st, "fetched_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}
+0 https://www.westernbuildingcenter.com/browse/building-materials/amerimax-1-5-zinc-coated-galvanized-gutter-screws-25ct/ 200
+20 https://www.westernbuildingcenter.com/browse/building-materials/henry-1-gal-wet-patch-roof-cement/ 200
+40 https://www.westernbuildingcenter.com/browse/building-materials/typar-flex-flashing-9x75/ 200
+60 https://www.westernbuildingcenter.com/browse/roofing/commodity-metal-roofing-accessories-metal-roof-closures-mastic/ 200
+80 https://www.westernbuildingcenter.com/browse/roofing/epic-steel-3-tuf-rib-panel-24-gauge-stock-colors/ 200
+100 https://www.westernbuildingcenter.com/browse/roofing/fabral-grandrib-3-29-ga-galvalume/ 200
+120 https://www.westernbuildingcenter.com/browse/roofing/gaf-feltbuster/ 200
+140 https://www.westernbuildingcenter.com/browse/roofing/landmark-life-birchwood-shingle/ 200
+160 https://www.westernbuildingcenter.com/browse/roofing/taylor-metal-products-weathered-copper-armortech-coating-26/ 200
+180 https://www.westernbuildingcenter.com/browse/siding/woodtone-realsoffit-prefinished-tandg-soffit-porch-ceiling/ 200
+done 183
