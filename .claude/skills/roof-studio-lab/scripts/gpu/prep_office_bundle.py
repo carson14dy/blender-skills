@@ -42,6 +42,12 @@ import make_check_spec as MS  # noqa: E402
 import rg_common as C  # noqa: E402
 
 
+FULL_KIT = ("trim_gate.py", "trim_common.py", "render_rtx6000.py", "owner_look.py", "render_demo_owner.py", "detail_crops.py", "check_passes.py", "rg_common.py",
+            "displacement_check.py", "owner_check.py", "test_rtx6000/run_tests.py", "test_rtx6000/make_scenes.py")
+PIN_COMMIT = "ac02c0b0daa8698e44712b9004dada4b8224325b"          # Blender-Suite main: the box clones it and runs these unmodified
+PIN_FILES = ("property-model-pipeline/scripts/blender/render_demo.py", "property-model-pipeline/propmodel/rigs_demo.py")
+
+
 def newell_area(poly):
     P = np.asarray(poly, float)
     c = np.zeros(3)
@@ -63,6 +69,13 @@ def main():
     ap.add_argument("--body-dir", default="", help="house-body lane out/ dir (body.blend + body.json): appended with its append_body.py and the pipeline Walls/Details hidden")
     ap.add_argument("--overlay", action="store_true", help="ship the kit/ overlay (check_passes, rg_common, displacement_check) even without a body")
     ap.add_argument("--body-script", default="", help="the lane's append_body.py (unmodified)")
+    ap.add_argument("--body-commit", default="", help="the house-body lane commit whose scripts built body.* (recorded in the manifest)")
+    ap.add_argument("--require-trim-gate", action="store_true", help="refuse the bundle unless trim_gate.py passes (caps, fascia, gutters on their edges; water table <= 3 steps per wall)")
+    ap.add_argument("--body-note", default="", help="how body.* was built, for the manifest (e.g. the v4.2 wrapper)")
+    ap.add_argument("--require-body-fit", action="store_true", help="refuse the bundle unless body_fit_check.py passes (0 pokes above the shingles, walls under the overhang)")
+    ap.add_argument("--full-kit", action="store_true", help="v4: ship every kit script and the Blender-Suite pins (self-contained bundle)")
+    ap.add_argument("--label", default="rendered from the measured model; openings and trim illustrative", help="caption burnt into the office stills and crops")
+    ap.add_argument("--ground", choices=("conform", "cut"), default="conform", help="conform (v4): the body's bare earth is merged into the terrain mesh; cut (v3): terrain hole + the body's patch cells")
     a = ap.parse_args()
     suite = os.path.abspath(a.blender_suite)
     tmp = tempfile.mkdtemp(prefix="ob_")
@@ -218,22 +231,64 @@ def main():
             ter_name = terr[0].name if terr else None
             ab = os.path.abspath(a.body_script)
             mb = os.path.join(md, "model_site.blend")
+            conform = a.ground == "conform" and ter_name
             cmd = [sys.executable, ab, "--model", mb, "--body", os.path.join(os.path.abspath(a.body_dir), "body.blend"), "--out", mb,
-                   "--shift-xy", repr(-sx), repr(-sy), "--keep-patch"]          # no --terrain: body_apply.py makes the (gap-free) cut
+                   "--shift-xy", repr(-sx), repr(-sy)] + (["--terrain", ter_name] if ter_name and not conform else [])
             r = subprocess.run(cmd, capture_output=True, text=True)
             sys.stdout.write(r.stdout[-600:])
             if r.returncode != 0:
                 print("prep_office_bundle: append_body failed:", r.stderr[-800:], file=sys.stderr)
                 return 5
-            r = subprocess.run([sys.executable, os.path.join(HERE, "body_apply.py"), mb] + (["--terrain", ter_name, "--body-json", os.path.join(os.path.abspath(a.body_dir), "body.json"),
-                                                                                            "--shift-xy", repr(-sx), repr(-sy)] if ter_name else []), capture_output=True, text=True)
+            if conform:          # v4: the body's bare earth goes INTO the terrain (one welded surface; no hole, no loose patch cells)
+                gr = os.path.join(tmp, "ground_conform.json")
+                r = subprocess.run([sys.executable, os.path.join(HERE, "ground_conform.py"), mb, os.path.join(os.path.abspath(a.body_dir), "body.json"),
+                                    "--terrain", ter_name, "--shift-xy", repr(-sx), repr(-sy), "--report", gr], capture_output=True, text=True)
+                sys.stdout.write(r.stdout[-700:])
+                if r.returncode != 0:
+                    print("prep_office_bundle: ground_conform failed:", r.stderr[-800:], file=sys.stderr)
+                    return 5
+                ground_rep = json.load(open(gr))
+            r = subprocess.run([sys.executable, os.path.join(HERE, "body_apply.py"), mb], capture_output=True, text=True)
             sys.stdout.write(r.stdout[-300:])
             if r.returncode != 0:
                 print("prep_office_bundle: body_apply failed:", r.stderr[-800:], file=sys.stderr)
                 return 5
-            bj = json.load(open(os.path.join(os.path.abspath(a.body_dir), "body.json")))
+            tf_p = os.path.join(tmp, "trim_fix.json")              # v4.2: no eave trim on a raised (roof-to-wall) edge
+            r = subprocess.run([sys.executable, os.path.join(HERE, "trim_fix.py"), mb, os.path.join(md, "facets.json"), tf_p], capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-300:])
+            if r.returncode != 0:
+                print("prep_office_bundle: trim_fix failed:", r.stderr[-800:], file=sys.stderr)
+                return 5
+            trim_fix = json.load(open(tf_p))
+            fit_p = os.path.join(tmp, "body_fit.json")             # v4: the body must sit under the roof: 0 cm above the shingles, under the overhang
+            r = subprocess.run([sys.executable, os.path.join(HERE, "body_fit_check.py"), mb, fit_p], capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-400:])
+            fit = json.load(open(fit_p)) if os.path.exists(fit_p) else {"ok": False, "error": r.stderr[-300:]}
+            if a.require_body_fit and not fit.get("ok"):
+                print("prep_office_bundle: body fit FAILED (pokes / overhang / wall tops):", json.dumps(fit)[:800], file=sys.stderr)
+                return 6
+            gate_p = os.path.join(tmp, "trim_gate.json")           # v4.2: the trim gate on the scene the beauty renders see
+            r = subprocess.run([sys.executable, os.path.join(HERE, "trim_gate.py"), mb, os.path.join(md, "facets.json"), gate_p], capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-600:])
+            trim_gate = json.load(open(gate_p)) if os.path.exists(gate_p) else {"ok": False, "error": r.stderr[-300:]}
+            if a.require_trim_gate and not trim_gate.get("ok"):
+                print("prep_office_bundle: trim gate FAILED:", json.dumps(trim_gate.get("fails") or trim_gate)[:900], file=sys.stderr)
+                return 7
+            bdir = os.path.abspath(a.body_dir)
+            bj = json.load(open(os.path.join(bdir, "body.json")))
             body_info = {"elements": len(bj.get("elements", [])), "checks": [(c["id"], c["status"]) for c in bj.get("checks", [])],
+                         "fit": fit, "trim_fix": trim_fix, "trim_gate": {k: trim_gate.get(k) for k in ("ok", "fails", "water_table", "raised_eave_edges", "limits")},
+                         "provenance": {
+                             "scripts": "house-body lane, unmodified: " + (a.body_commit or "?") + (a.body_note or " (prep_inputs.py --roof <input roof.json> && build_body.py --check)"),
+                             "stem_levels": json.load(open(os.path.join(bdir, "stem_levels.json"))) if os.path.exists(os.path.join(bdir, "stem_levels.json")) else None,
+                             "input_roof_json_sha256": hashlib.sha256(open(a.roof_json, "rb").read()).hexdigest(),
+                             "body_glb_sha256": hashlib.sha256(open(os.path.join(bdir, "body.glb"), "rb").read()).hexdigest() if os.path.exists(os.path.join(bdir, "body.glb")) else None,
+                             "body_blend_sha256": hashlib.sha256(open(os.path.join(bdir, "body.blend"), "rb").read()).hexdigest()},
+                         "walls_and_trim_source": "HouseBody only (single source): the bundle's Walls and Details collections are hidden from render "
+                                                  "(body_apply.py); the beauty renders also hide the pipeline ridge caps and rebuild them from the measured ridges",
                          "labels": sorted({e.get("label", "") for e in bj.get("elements", [])}), "shift_xy_applied": [-sx, -sy]}
+            if conform:
+                body_info["ground"] = ground_rep
             g6["body"] = body_info
         for c in g6["checks"]:
             c.pop("source", None)
@@ -242,15 +297,27 @@ def main():
         g6["roof_area_newell_m2"] = total_newell
         g6["measure_mesh_m2"] = mm["roof_area_m2"]
         json.dump(g6, open(os.path.join(md, "g6.json"), "w"), indent=1)
-        json.dump({"schema": "render_chain/1", "chain_id": chain_id, "models_order": ["o1"],
-                   "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None}},
-                   "source": {"commit": a.source_commit, "bundle": mid, "bundle_sha256": hashlib.sha256(open(a.bundle, "rb").read()).hexdigest()},
-                   "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}, open(os.path.join(root, "chain.json"), "w"), indent=1)
+        chain = {"schema": "render_chain/1", "chain_id": chain_id, "models_order": ["o1"],
+                 "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None, "label": a.label,
+                                   "body_provenance": (body_info or {}).get("provenance"), "walls_and_trim_source": (body_info or {}).get("walls_and_trim_source"),
+                                   "body_fit_ok": ((body_info or {}).get("fit") or {}).get("ok"),
+                                   "trim_gate_ok": ((body_info or {}).get("trim_gate") or {}).get("ok")}},
+                 "source": {"commit": a.source_commit, "bundle": mid, "bundle_sha256": hashlib.sha256(open(a.bundle, "rb").read()).hexdigest()},
+                 "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}
+        if a.full_kit:
+            chain["pins"] = {"blender_suite_commit": PIN_COMMIT, "files": {rel: hashlib.sha256(open(os.path.join(suite, rel), "rb").read()).hexdigest() for rel in PIN_FILES}}
+            chain["kit"] = "full (v4: render_chain_office_v4.sh)"
+        json.dump(chain, open(os.path.join(root, "chain.json"), "w"), indent=1)
         for dp, _, fs in os.walk(root):               # Blender's .blend1 backups from the repeated saves
             for f in fs:
                 if f.endswith(".blend1"):
                     os.remove(os.path.join(dp, f))
-        if a.overlay:                                # scripts fixed after the main bundle (roof objects by collection, body colours, displacement report)
+        if a.full_kit:                               # v4: a self-contained bundle (no main bundle on the box): every script the runner calls
+            kd = os.path.join(root, "kit")
+            os.makedirs(os.path.join(kd, "test_rtx6000"), exist_ok=True)
+            for f in FULL_KIT:
+                shutil.copy(os.path.join(HERE, f), os.path.join(kd, f))
+        elif a.body_dir or a.overlay:                # scripts fixed after the main bundle (roof objects by collection, body colours, displacement report)
             kd = os.path.join(root, "kit")
             os.makedirs(kd, exist_ok=True)
             for f in ("check_passes.py", "rg_common.py", "displacement_check.py", "render_demo_owner.py"):

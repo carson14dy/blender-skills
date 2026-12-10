@@ -1,0 +1,126 @@
+{
+ "wrapper": "body_build_v42.py",
+ "replaced": "body_plan.stem_line -> stem_line_levels (at most 3 level runs per wall)",
+ "step_cost_m2": 0.6,
+ "merge_m": 0.1,
+ "walls": [
+  {
+   "wall": "wall_W",
+   "levels": 3,
+   "steps": 2,
+   "runs_m": [
+    2.6,
+    3.65,
+    3.8
+   ],
+   "level_z": [
+    -0.912,
+    -0.253,
+    0.24
+   ],
+   "exposed_concrete_mean_m": 0.689,
+   "bounds_conflict": false
+  },
+  {
+   "wall": "wall_S",
+   "levels": 1,
+   "steps": 0,
+   "runs_m": [
+    11.07
+   ],
+   "level_z": [
+    0.337
+   ],
+   "exposed_concrete_mean_m": 0.316,
+   "bounds_conflict": false
+  },
+  {
+   "wall": "wall_W_garage",
+   "levels": 1,
+   "steps": 0,
+   "runs_m": [
+    6.56
+   ],
+   "level_z": [
+    0.337
+   ],
+   "exposed_concrete_mean_m": 0.228,
+   "bounds_conflict": false
+  },
+  {
+   "wall": "wall_S_garage",
+   "levels": 1,
+   "steps": 0,
+   "runs_m": [
+    8.78
+   ],
+   "level_z": [
+    0.337
+   ],
+   "exposed_concrete_mean_m": 0.296,
+   "bounds_conflict": false
+  },
+  {
+   "wall": "wall_E_garage",
+   "levels": 1,
+   "steps": 0,
+   "runs_m": [
+    7.72
+   ],
+   "level_z": [
+    0.337
+   ],
+   "exposed_concrete_mean_m": 0.376,
+   "bounds_conflict": false
+  },
+  {
+   "wall": "wall_N_garage",
+   "levels": 2,
+   "steps": 1,
+   "runs_m": [
+    1.85,
+    2.49
+   ],
+   "level_z": [
+    -0.088,
+    -0.327
+   ],
+   "exposed_concrete_mean_m": 0.489,
+   "bounds_conflict": false
+  },
+  {
+   "wall": "wall_E",
+   "levels": 3,
+   "steps": 2,
+   "runs_m": [
+    4.65,
+    2.05,
+    2.19
+   ],
+   "level_z": [
+    -0.427,
+    -0.794,
+    -1.198
+   ],
+   "exposed_concrete_mean_m": 0.556,
+   "bounds_conflict": false
+  },
+  {
+   "wall": "wall_N",
+   "levels": 3,
+   "steps": 2,
+   "runs_m": [
+    2.35,
+    10.95,
+    2.06
+   ],
+   "level_z": [
+    -1.617,
+    -1.747,
+    -1.624
+   ],
+   "exposed_concrete_mean_m": 0.493,
+   "bounds_conflict": false
+  }
+ ]
+}

@@ -27,11 +27,12 @@ def main(argv):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     OL.apply_owner_settings(bpy, sc)
-    if os.environ.get("RTX6000_ALLOW_CPU") == "1" and os.environ.get("CROP_SAMPLES"):        # CPU rehearsal only (the box never sets RTX6000_ALLOW_CPU)
-        sc.cycles.device, sc.cycles.samples, sc.cycles.adaptive_threshold = "CPU", int(os.environ["CROP_SAMPLES"]), 0.0
-        sc.cycles.use_denoising = False
-        sc.render.resolution_x, sc.render.resolution_y = int(os.environ.get("CROP_W", "1600")), int(os.environ.get("CROP_H", "900"))
+    if os.environ.get("RTX6000_ALLOW_CPU") == "1" and os.environ.get("CROPS_REHEARSAL_SAMPLES"):   # CPU rehearsal only (never on the box)
+        sc.cycles.samples = int(os.environ["CROPS_REHEARSAL_SAMPLES"])
+        sc.render.resolution_percentage = int(os.environ.get("CROPS_REHEARSAL_PCT", "100"))
     info = OL.apply_roof_displacement(bpy, sc, HERE, dicing_px=1.0)
+    if os.environ.get("OWNER_RIDGE_CAPS", "1") == "1":
+        info["ridge_caps"] = OL.build_ridge_caps(bpy, sc)
     w = bpy.data.worlds.new("w")
     sc.world = w
     w.use_nodes = True
@@ -73,9 +74,9 @@ def main(argv):
         sc.collection.objects.link(cam)
         cam.data.lens = 35
         if name == "valley":
-            # the first valley crop looked along the valley from 1.3 m beside it at a grazing angle, where the courses of a steep plane are foreshortened
-            # to long diagonal bands and the tab slots read as floating dashes. Look at the valley from above, along the mean of the two planes' normals
-            # (both planes seen at <= ~30 degrees off face-on), image up = up the valley. The pattern itself was verified per plane (UV frame check).
+            # lane E (v4, accepted by the coordinator): look at the valley from above along the mean of its two planes' normals (both planes seen at
+            # <= ~30 deg off face-on), image up = up the valley. The v3 crop looked along one plane's eave at a grazing angle (courses read as bands).
+            from mathutils import Matrix
             nrm = Vector((0, 0, 0))
             normals = {f["id"]: Vector(f["normal"]) for f in fac["facets"]}
             for fid_ in e["facets"]:
@@ -84,10 +85,8 @@ def main(argv):
             up_dir = (d - nrm * d.dot(nrm)).normalized()
             if up_dir.z < 0:
                 up_dir = -up_dir
-            back = nrm
-            right = up_dir.cross(back).normalized()
-            from mathutils import Matrix
-            cam.matrix_world = Matrix(((right.x, up_dir.x, back.x, 0), (right.y, up_dir.y, back.y, 0), (right.z, up_dir.z, back.z, 0), (0, 0, 0, 1)))
+            right = up_dir.cross(nrm).normalized()
+            cam.matrix_world = Matrix(((right.x, up_dir.x, nrm.x, 0), (right.y, up_dir.y, nrm.y, 0), (right.z, up_dir.z, nrm.z, 0), (0, 0, 0, 1)))
             cam.location = t + nrm * 1.7
         else:
             cam.location = t + perp * 1.3 + Vector((0, 0, 0.9))
@@ -95,6 +94,7 @@ def main(argv):
         sc.camera = cam
         sc.render.filepath = os.path.join(out, f"crop_{name}.png")
         vram.reset()
+        man["label"] = OL.apply_label(sc, os.environ.get("OWNER_LABEL", ""))
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         rb = OL.readback(bpy, sc)
