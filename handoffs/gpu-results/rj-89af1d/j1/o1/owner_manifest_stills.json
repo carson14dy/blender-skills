@@ -1,0 +1,528 @@
+{
+ "schema": "owner_manifest/2",
+ "profile": "rtx6000/1",
+ "render_demo_sha256": "f85c805dc9b2507d56997867df16b5250b52a7cdc33d1a5778fa0bc92f8a51a6",
+ "required": {
+  "profile": "rtx6000/1",
+  "tier": "beauty",
+  "samples_min": 1024,
+  "adaptive_threshold": 0.01,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "preview_samples": 128
+ },
+ "displacement": {
+  "displacement": "true (material.displacement_method=DISPLACEMENT)",
+  "max_height_mm": 6.0,
+  "midlevel": 0.0,
+  "edge_guard_cm": 1.0,
+  "subdivision": "SIMPLE, adaptive",
+  "adaptive_pixel_size": 1.0,
+  "scene_dicing_rate": 1.0,
+  "feature_set": "n/a in Blender 5.3 (adaptive subdivision is a modifier option)",
+  "shingle": {
+   "strip_in": [
+    39.375,
+    13.25
+   ],
+   "exposure_in": 5.625,
+   "tab_in": 13.125,
+   "starter_course": true,
+   "stagger": "random per course"
+  },
+  "not_modelled": "ridge/hip cap shingles, drip edge geometry, closed-cut valley detail, pipe boots (no positions given)",
+  "facets": [
+   {
+    "facet": 0,
+    "area_m2": 91.26769256591797,
+    "pitch_in12": 3.7974511690863606,
+    "plane_group": [
+     0
+    ],
+    "course_vs_eave_deg": [
+     0.0
+    ]
+   },
+   {
+    "facet": 1,
+    "area_m2": 77.7176513671875,
+    "pitch_in12": 3.796802671563065,
+    "plane_group": [
+     1
+    ],
+    "course_vs_eave_deg": [
+     0.0
+    ]
+   },
+   {
+    "facet": 2,
+    "area_m2": 44.41023254394531,
+    "pitch_in12": 3.9002542274515446,
+    "plane_group": [
+     2
+    ],
+    "course_vs_eave_deg": [
+     0.022,
+     0.069
+    ]
+   },
+   {
+    "facet": 3,
+    "area_m2": 40.838829040527344,
+    "pitch_in12": 3.899968938471452,
+    "plane_group": [
+     3
+    ],
+    "course_vs_eave_deg": [
+     0.0
+    ]
+   }
+  ],
+  "original_roof_meshes_hidden_from_render": [
+   "F1 3.8-12",
+   "F2 3.8-12",
+   "F3 3.9-12",
+   "F4 3.9-12"
+  ],
+  "uv_check": {
+   "0": {
+    "faces": 1,
+    "max_scale_err": 2.5327651198558954e-08,
+    "max_shear": 2.0374673214641752e-08,
+    "max_eave_angle_deg": 0.010319961548634737,
+    "ok": true
+   },
+   "1": {
+    "faces": 1,
+    "max_scale_err": 6.879634528722534e-08,
+    "max_shear": 4.417816253177619e-09,
+    "max_eave_angle_deg": 0.0,
+    "ok": true
+   },
+   "2": {
+    "faces": 1,
+    "max_scale_err": 1.2997815046489336e-07,
+    "max_shear": 6.633928902560778e-08,
+    "max_eave_angle_deg": 0.06753281241419928,
+    "ok": true
+   },
+   "3": {
+    "faces": 1,
+    "max_scale_err": 6.160265775267959e-08,
+    "max_shear": 1.2606424297258995e-08,
+    "max_eave_angle_deg": 0.0,
+    "ok": true
+   }
+  },
+  "uv_check_ok": true,
+  "rebuild": {
+   "plane_groups": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "t_junctions_fixed": 0,
+   "interior_quads": 0,
+   "guard": "on the dissolved plane outline only",
+   "courses": "u along each plane's level eave (frame from the plane normal), v up the slope"
+  }
+ },
+ "images": [
+  {
+   "image": "hero_street.png",
+   "seconds": 6.44,
+   "gpu_memory_peak_mb": 6487.0,
+   "tier": "beauty",
+   "blender": "5.3.0",
+   "engine": "CYCLES",
+   "device": "GPU",
+   "compute_device_type": "OPTIX",
+   "devices": [
+    {
+     "type": "CUDA",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": false
+    },
+    {
+     "type": "CPU",
+     "name": "AMD EPYC 9335 32-Core Processor",
+     "use": false
+    },
+    {
+     "type": "OPTIX",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": true
+    }
+   ],
+   "gpu_devices_active": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+   ],
+   "cpu_devices_active": [],
+   "use_persistent_data": true,
+   "use_auto_tile": false,
+   "resolution": [
+    3840,
+    2160
+   ],
+   "resolution_percentage": 100,
+   "use_adaptive_sampling": true,
+   "adaptive_threshold": 0.01,
+   "samples": 1024,
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+   "denoising_use_gpu": true,
+   "denoising_prefilter": "ACCURATE",
+   "compositor_device": "GPU",
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "file_format": "PNG",
+   "color_depth": "16",
+   "color_mode": "RGBA",
+   "exr_codec": null,
+   "preview_samples": 128,
+   "use_preview_denoising": true,
+   "filepath": "/workspace/rl/work/rj-89af1d/render/stills/hero_street.part.png",
+   "profile": "rtx6000/1",
+   "dicing_rate": 1.0,
+   "final_denoise": {
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_use_gpu": true
+   }
+  },
+  {
+   "image": "aerial_34.png",
+   "seconds": 5.37,
+   "gpu_memory_peak_mb": 6123.0,
+   "tier": "beauty",
+   "blender": "5.3.0",
+   "engine": "CYCLES",
+   "device": "GPU",
+   "compute_device_type": "OPTIX",
+   "devices": [
+    {
+     "type": "CUDA",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": false
+    },
+    {
+     "type": "CPU",
+     "name": "AMD EPYC 9335 32-Core Processor",
+     "use": false
+    },
+    {
+     "type": "OPTIX",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": true
+    }
+   ],
+   "gpu_devices_active": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+   ],
+   "cpu_devices_active": [],
+   "use_persistent_data": true,
+   "use_auto_tile": false,
+   "resolution": [
+    3840,
+    2160
+   ],
+   "resolution_percentage": 100,
+   "use_adaptive_sampling": true,
+   "adaptive_threshold": 0.01,
+   "samples": 1024,
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+   "denoising_use_gpu": true,
+   "denoising_prefilter": "ACCURATE",
+   "compositor_device": "GPU",
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "file_format": "PNG",
+   "color_depth": "16",
+   "color_mode": "RGBA",
+   "exr_codec": null,
+   "preview_samples": 128,
+   "use_preview_denoising": true,
+   "filepath": "/workspace/rl/work/rj-89af1d/render/stills/aerial_34.part.png",
+   "profile": "rtx6000/1",
+   "dicing_rate": 1.0,
+   "final_denoise": {
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_use_gpu": true
+   }
+  },
+  {
+   "image": "top_down.png",
+   "seconds": 5.84,
+   "gpu_memory_peak_mb": 6157.0,
+   "tier": "beauty",
+   "blender": "5.3.0",
+   "engine": "CYCLES",
+   "device": "GPU",
+   "compute_device_type": "OPTIX",
+   "devices": [
+    {
+     "type": "CUDA",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": false
+    },
+    {
+     "type": "CPU",
+     "name": "AMD EPYC 9335 32-Core Processor",
+     "use": false
+    },
+    {
+     "type": "OPTIX",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "use": true
+    }
+   ],
+   "gpu_devices_active": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+   ],
+   "cpu_devices_active": [],
+   "use_persistent_data": true,
+   "use_auto_tile": false,
+   "resolution": [
+    3840,
+    2160
+   ],
+   "resolution_percentage": 100,
+   "use_adaptive_sampling": true,
+   "adaptive_threshold": 0.01,
+   "samples": 1024,
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+   "denoising_use_gpu": true,
+   "denoising_prefilter": "ACCURATE",
+   "compositor_device": "GPU",
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "file_format": "PNG",
+   "color_depth": "16",
+   "color_mode": "RGBA",
+   "exr_codec": null,
+   "preview_samples": 128,
+   "use_preview_denoising": true,
+   "filepath": "/workspace/rl/work/rj-89af1d/render/stills/top_down.part.png",
+   "profile": "rtx6000/1",
+   "dicing_rate": 1.0,
+   "final_denoise": {
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_use_gpu": true
+   }
+  }
+ ],
+ "argv": [
+  "/workspace/rl/in/rj-89af1d/bundle/models/o1/model_site.blend",
+  "/workspace/rl/work/rj-89af1d/render",
+  "--job",
+  "/workspace/rl/in/rj-89af1d/bundle/models/o1/render_job.json",
+  "--device",
+  "gpu",
+  "--only",
+  "stills"
+ ],
+ "note": {
+  "profile": "render_rtx6000.py rtx6000/1, beauty tier, unedited",
+  "check_passes": "J2 flat-colour passes and the J4 synthetic sensor are measurement checks, not beauty renders: the profile does not apply"
+ },
+ "site_edge_fix": {
+  "applied": false,
+  "reason": "no grade plane"
+ },
+ "_tile_box": [
+  [
+   -30.0,
+   -30.0,
+   -3.0850000381469727
+  ],
+  [
+   30.0,
+   30.0,
+   0.5325000286102295
+  ]
+ ],
+ "terrain_smooth": [
+  {
+   "terrain": "Terrain (LiDAR ground)",
+   "vertices": 55002,
+   "kept_exact": 3569,
+   "keep_m": 0.6,
+   "falloff_m": 1.5,
+   "iterations": 40,
+   "max_dz_m": 0.192,
+   "mean_dz_m": 0.0146
+  }
+ ],
+ "terrain_skirt": [
+  {
+   "terrain": "Terrain (LiDAR ground)",
+   "tile_xy": [
+    -30.0,
+    30.0,
+    -30.0,
+    30.0
+   ],
+   "edge_verts": 964,
+   "far_z": -0.692,
+   "skirt_faces": 9680,
+   "flipped": 9600,
+   "reach_m": 1600.0
+  }
+ ],
+ "ridge_caps": {
+  "ridge_caps": [
+   {
+    "edge": "ridge",
+    "length_m": 16.06,
+    "facets": [
+     0,
+     1
+    ],
+    "ends": [
+     "gable",
+     "gable"
+    ]
+   },
+   {
+    "edge": "ridge",
+    "length_m": 10.91,
+    "facets": [
+     2,
+     3
+    ],
+    "ends": [
+     "junction (clipped by plane [1])",
+     "gable"
+    ]
+   }
+  ],
+  "width_m": 0.3,
+  "lift_m": 0.009,
+  "pipeline_caps_hidden": [
+   "ridge cap 0",
+   "ridge cap 17",
+   "ridge cap 19"
+  ]
+ },
+ "clear_bbox": {
+  "objects_kept": 103,
+  "objects_dropped_as_ground_cover": 0
+ },
+ "walls_bbox_source": "HouseBody wall_* objects (29)",
+ "ground_fn": "terrain, xy clamped to the tile (-30.0..30.0, -30.0..30.0)",
+ "hero_framing": {
+  "hero": "reframed",
+  "fill_width": 0.8,
+  "target_fill": 0.8,
+  "distance_m": 27.78,
+  "camera": [
+   9.43,
+   -28.28,
+   1.96
+  ],
+  "look_at": [
+   0.85,
+   -1.86,
+   2.04
+  ],
+  "was_camera": [
+   11.98,
+   -37.96,
+   2.07
+  ],
+  "camera_inside_lidar_tile": true
+ },
+ "turntable_framing": {
+  "turntable": "reframed",
+  "frames": 240,
+  "radius_m": 56.82,
+  "elev_deg": 22.0,
+  "fill": 0.78,
+  "centre": [
+   0.85,
+   -1.86,
+   2.04
+  ]
+ },
+ "static": {
+  "blender": "5.3.0",
+  "engine": "CYCLES",
+  "device": "GPU",
+  "compute_device_type": "OPTIX",
+  "devices": [
+   {
+    "type": "CUDA",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "use": false
+   },
+   {
+    "type": "CPU",
+    "name": "AMD EPYC 9335 32-Core Processor",
+    "use": false
+   },
+   {
+    "type": "OPTIX",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "use": true
+   }
+  ],
+  "gpu_devices_active": [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ],
+  "cpu_devices_active": [],
+  "use_persistent_data": true,
+  "use_auto_tile": false,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "resolution_percentage": 100,
+  "use_adaptive_sampling": true,
+  "adaptive_threshold": 0.01,
+  "samples": 1024,
+  "use_denoising": true,
+  "denoiser": "OPENIMAGEDENOISE",
+  "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+  "denoising_use_gpu": true,
+  "denoising_prefilter": "ACCURATE",
+  "compositor_device": "GPU",
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "file_format": "PNG",
+  "color_depth": "16",
+  "color_mode": "RGBA",
+  "exr_codec": null,
+  "preview_samples": 128,
+  "use_preview_denoising": true,
+  "filepath": "//render_",
+  "profile": "rtx6000/1",
+  "dicing_rate": 1.0,
+  "final_denoise": {
+   "use_denoising": true,
+   "denoiser": "OPENIMAGEDENOISE",
+   "denoising_use_gpu": true
+  }
+ },
+ "label": {
+  "label": "rendered from the measured model; openings and trim illustrative",
+  "stamp_font_size": 39
+ }
+}

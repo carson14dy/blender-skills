@@ -1,0 +1,13 @@
+00:00.283  blend            | Read blend: "/workspace/rl/in/rj-89af1d/bundle/models/o1/model_site.blend"
+00:00.415  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+render_rtx6000: compute_device_type = OPTIX
+render_rtx6000: OptiX GPUs enabled: NVIDIA RTX PRO 6000 Blackwell Server Edition
+render_rtx6000: CPU devices disabled: AMD EPYC 9335 32-Core Processor
+render_rtx6000: samples 1024 (heavy=False given)
+owner_look: rtx6000/1 applied: {"tier": "beauty", "optix": {"compute_device_type": "OPTIX", "gpus": ["NVIDIA RTX PRO 6000 Blackwell Server Edition"], "cpus_disabled": ["AMD EPYC 9335 32-Core Processor"]}, "samples_reason": "heavy=False given"}
+owner_look: shingle UV frame per plane (courses parallel to the eave, 1 UV = 1 m, no shear): PASS {"0": {"eave_deg": 0.0103, "scale": 0.0, "shear": 0.0}, "1": {"eave_deg": 0.0, "scale": 1e-07, "shear": 0.0}, "2": {"eave_deg": 0.0675, "scale": 1e-07, "shear": 1e-07}, "3": {"eave_deg": 0.0, "scale": 1e-07, "shear": 0.0}}
+/workspace/rl/in/rj-89af1d/bundle/kit/detail_crops.py:38: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:12.470  render           | Saved: '/workspace/rl/out/rj-89af1d/j1/o1/crops/crop_eave.png'
+00:22.424  render           | Saved: '/workspace/rl/out/rj-89af1d/j1/o1/crops/crop_valley.png'
+detail_crops: wrote eave, valley

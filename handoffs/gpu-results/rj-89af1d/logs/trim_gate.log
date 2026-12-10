@@ -1,0 +1,2 @@
+00:00.291  blend            | Read blend: "/workspace/rl/in/rj-89af1d/bundle/models/o1/model_site.blend"
+trim_gate: PASS {"elements": 30, "fails": 0, "water_table_steps": {"wall_W": 2, "wall_N": 2, "wall_S": 0, "wall_W_garage": 0, "wall_S_garage": 0, "wall_E_garage": 0, "wall_N_garage": 1, "wall_E": 2}}

@@ -1,0 +1,84 @@
+{
+ "profile": "rtx6000/1",
+ "blender": {
+  "version": "5.3.0",
+  "tuple": [
+   5,
+   3,
+   0
+  ],
+  "ok": true,
+  "build_hash": "02f0899d78e3"
+ },
+ "blend": "caustics.blend",
+ "info": {
+  "profile": "rtx6000/1",
+  "tier": "beauty",
+  "optix": {
+   "compute_device_type": "OPTIX",
+   "gpus": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+   ],
+   "cpus_disabled": [
+    "AMD EPYC 9335 32-Core Processor"
+   ]
+  },
+  "post": false,
+  "heavy": true,
+  "samples_reason": "shadow caustics flagged (casters ['Sphere'], receivers ['Plane'], lights ['Sun'])"
+ },
+ "settings": {
+  "blender": "5.3.0",
+  "engine": "CYCLES",
+  "device": "GPU",
+  "compute_device_type": "OPTIX",
+  "devices": [
+   {
+    "type": "CUDA",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "use": false
+   },
+   {
+    "type": "CPU",
+    "name": "AMD EPYC 9335 32-Core Processor",
+    "use": false
+   },
+   {
+    "type": "OPTIX",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "use": true
+   }
+  ],
+  "gpu_devices_active": [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ],
+  "cpu_devices_active": [],
+  "use_persistent_data": true,
+  "use_auto_tile": false,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "resolution_percentage": 100,
+  "use_adaptive_sampling": true,
+  "adaptive_threshold": 0.01,
+  "samples": 2048,
+  "use_denoising": true,
+  "denoiser": "OPENIMAGEDENOISE",
+  "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+  "denoising_use_gpu": true,
+  "denoising_prefilter": "ACCURATE",
+  "compositor_device": "GPU",
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "file_format": "PNG",
+  "color_depth": "16",
+  "color_mode": "RGBA",
+  "exr_codec": null,
+  "preview_samples": 128,
+  "use_preview_denoising": true,
+  "filepath": "//renders/output_####"
+ },
+ "frames": [],
+ "rehearsal_cpu": false
+}

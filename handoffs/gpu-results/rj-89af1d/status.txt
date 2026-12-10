@@ -1,0 +1,78 @@
+2026-12-10T01:07:16Z +0s job start id=rj-89af1d v4 dry_run=0 device=gpu tt_force=1 cap=4500s pid=181
+2026-12-10T01:07:16Z +0s bundle start
+2026-12-10T01:07:17Z +1s bundle ok https://raw.githubusercontent.com/carson14dy/blender-skills/639dbdef105b8d793c111e2a0b0ce18b044e3355/handoffs/gpu-render/bundles/rj-89af1d.zip; pinned Blender-Suite scripts: all match
+2026-12-10T01:07:17Z +1s gpu_smoke start (Blender 5.3.0 CLI + test_rtx6000 --gpu)
+2026-12-10T01:07:47Z +31s gpu_smoke progress 7 files 29 KB
+2026-12-10T01:08:03Z +47s gpu_smoke ok: 12 checks PASS; Blender 5.3.0; NVIDIA RTX PRO 6000 Blackwell Server Edition
+2026-12-10T01:08:03Z +47s env start
+2026-12-10T01:08:17Z +61s env progress 8 files 100 KB
+2026-12-10T01:08:29Z +73s env ok (bpy 5.3.0)
+2026-12-10T01:08:29Z +73s trim_gate start (caps, fascia, gutters on their roof edges; no floating ends; water table <= 3 steps per wall)
+2026-12-10T01:08:30Z +74s trim_gate PASS (trim_gate: PASS {"elements": 30, "fails": 0, "water_table_steps": {"wall_W": 2, "wall_N": 2, "wall_S": 0, "wall_W_garage": 0, "wall_S_garage": 0, "wall_E_garage)
+2026-12-10T01:08:30Z +74s j1_o1 start (rtx6000/1 beauty tier, OptiX only, displaced roof, label: rendered from the measured model; openings and trim illustrative)
+2026-12-10T01:08:47Z +91s j1_o1 progress 16 files 58625 KB
+2026-12-10T01:08:55Z +99s j1_o1 ok; settings check PASS (PASS {"images": 3, "gpu_memory_peak_mb_max": 6487.0, "seconds_mean": 5.88})
+2026-12-10T01:08:55Z +99s j1_o1 stills: 5.88 s per 4K still
+2026-12-10T01:08:55Z +99s crops_o1 start
+2026-12-10T01:09:17Z +121s crops_o1 progress 33 files 219841 KB
+2026-12-10T01:09:18Z +122s crops_o1 ok (eave + valley, settings check PASS)
+2026-12-10T01:09:18Z +122s j2_o1 start (UNDISPLACED mesh, flat emission, 1 sample, no denoiser: exempt from the profile)
+2026-12-10T01:09:30Z +134s j2_o1 ok check_passes: done 9 cameras in 10.58s on GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition
+2026-12-10T01:09:37Z +141s j2_o1 displacement silhouette check PASS (displacement_check: PASS {"elev_N": 0, "elev_S": 0, "elev_E": 0, "elev_W": 0, "elev_R103": 1, "elev_R283": 1, "elev_R010": 1, "elev_R190": 1})
+2026-12-10T01:09:37Z +141s tt_o1 estimate 240 x 5.88s x 1.1 = 26 min; 3759s left before the 4500s cap (reserve 600s); disk 382 GB free, ~19 GB needed
+2026-12-10T01:09:37Z +141s tt_o1 start 240 frames 3840x2160 (rtx6000/1 beauty, no label on the video frames)
+2026-12-10T01:09:47Z +151s tt_o1 progress 102 files 269250 KB
+2026-12-10T01:10:17Z +181s tt_o1 progress 107 files 454954 KB
+2026-12-10T01:10:47Z +211s tt_o1 progress 113 files 638555 KB
+2026-12-10T01:11:17Z +241s tt_o1 progress 118 files 822354 KB
+2026-12-10T01:11:47Z +271s tt_o1 progress 123 files 1007268 KB
+2026-12-10T01:12:17Z +301s tt_o1 progress 128 files 1192904 KB
+2026-12-10T01:12:47Z +331s tt_o1 progress 133 files 1379190 KB
+2026-12-10T01:13:17Z +361s tt_o1 progress 138 files 1565733 KB
+2026-12-10T01:13:47Z +391s tt_o1 progress 143 files 1753680 KB
+2026-12-10T01:14:17Z +421s tt_o1 progress 148 files 1943036 KB
+2026-12-10T01:14:47Z +451s tt_o1 progress 153 files 2133492 KB
+2026-12-10T01:15:17Z +481s tt_o1 progress 158 files 2324540 KB
+2026-12-10T01:15:47Z +511s tt_o1 progress 163 files 2515368 KB
+2026-12-10T01:16:17Z +541s tt_o1 progress 168 files 2705462 KB
+2026-12-10T01:16:47Z +571s tt_o1 progress 173 files 2894842 KB
+2026-12-10T01:17:17Z +601s tt_o1 progress 178 files 3083997 KB
+2026-12-10T01:17:47Z +631s tt_o1 progress 183 files 3272716 KB
+2026-12-10T01:18:17Z +661s tt_o1 progress 188 files 3460587 KB
+2026-12-10T01:18:47Z +691s tt_o1 progress 193 files 3628405 KB
+2026-12-10T01:19:17Z +721s tt_o1 progress 197 files 3796092 KB
+2026-12-10T01:19:47Z +751s tt_o1 progress 202 files 3981941 KB
+2026-12-10T01:20:17Z +781s tt_o1 progress 207 files 4167985 KB
+2026-12-10T01:20:47Z +811s tt_o1 progress 212 files 4322731 KB
+2026-12-10T01:21:17Z +841s tt_o1 progress 216 files 4503793 KB
+2026-12-10T01:21:47Z +871s tt_o1 progress 221 files 4690738 KB
+2026-12-10T01:22:17Z +901s tt_o1 progress 225 files 4839510 KB
+2026-12-10T01:22:47Z +931s tt_o1 progress 230 files 5023571 KB
+2026-12-10T01:23:17Z +961s tt_o1 progress 235 files 5200157 KB
+2026-12-10T01:23:48Z +992s tt_o1 progress 239 files 5353088 KB
+2026-12-10T01:24:18Z +1022s tt_o1 progress 244 files 5534681 KB
+2026-12-10T01:24:48Z +1052s tt_o1 progress 249 files 5706359 KB
+2026-12-10T01:25:18Z +1082s tt_o1 progress 253 files 5861332 KB
+2026-12-10T01:25:48Z +1112s tt_o1 progress 258 files 6044969 KB
+2026-12-10T01:26:18Z +1142s tt_o1 progress 263 files 6230388 KB
+2026-12-10T01:26:48Z +1172s tt_o1 progress 267 files 6380109 KB
+2026-12-10T01:27:18Z +1202s tt_o1 progress 272 files 6569106 KB
+2026-12-10T01:27:48Z +1232s tt_o1 progress 277 files 6759154 KB
+2026-12-10T01:28:18Z +1262s tt_o1 progress 282 files 6949181 KB
+2026-12-10T01:28:48Z +1292s tt_o1 progress 287 files 7139004 KB
+2026-12-10T01:29:18Z +1322s tt_o1 progress 292 files 7327787 KB
+2026-12-10T01:29:48Z +1352s tt_o1 progress 297 files 7516159 KB
+2026-12-10T01:30:18Z +1382s tt_o1 progress 302 files 7701634 KB
+2026-12-10T01:30:48Z +1412s tt_o1 progress 307 files 7863478 KB
+2026-12-10T01:31:18Z +1442s tt_o1 progress 311 files 8044444 KB
+2026-12-10T01:31:48Z +1472s tt_o1 progress 316 files 8231901 KB
+2026-12-10T01:32:18Z +1502s tt_o1 progress 321 files 8419136 KB
+2026-12-10T01:32:48Z +1532s tt_o1 progress 326 files 8606710 KB
+2026-12-10T01:33:18Z +1562s tt_o1 progress 331 files 8794449 KB
+2026-12-10T01:33:48Z +1592s tt_o1 progress 336 files 8981831 KB
+2026-12-10T01:34:18Z +1622s tt_o1 progress 341 files 9168539 KB
+2026-12-10T01:34:24Z +1628s tt_o1 ok 240 frames; settings check PASS
+2026-12-10T01:34:24Z +1628s encode start
+2026-12-10T01:34:48Z +1652s encode progress 347 files 9237158 KB
+2026-12-10T01:34:52Z +1656s encode ok turntable_2160p 3840,2160,240 turntable_1080p 1920,1080,240 
+2026-12-10T01:34:52Z +1656s results start
