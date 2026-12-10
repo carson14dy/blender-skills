@@ -31,7 +31,7 @@ def kind_fields(kind):
     project, typ, label, status, slot, _ = KINDS[kind]
     return dict(project=project, type=typ, layer=slot)
 
-def hd_record(b, v2, rf, today, have_refresh=True):
+def hd_record(b, v2, rf, today, have_refresh=True, pdp=None):
     """b: baseline materials.json record; v2: studio-catalog record or None; rf: refreshed listing record or None."""
     kind, rule = classify(b['name'], b['category'], b['subcategory'])
     kf = kind_fields(kind)
@@ -58,12 +58,19 @@ def hd_record(b, v2, rf, today, have_refresh=True):
         stock = {'inStock': bool(b['in_stock_sioux_falls']), 'qty': b['qty_sioux_falls']}
         if b['price'] is None: note = 'No online price at store #4301 in the %s capture: ask the store.' % BASE_DATE
         r['status'] = 'baseline-only'
+    elif pdp is not None and not pdp.get('noData') and not pdp.get('gone') and (pdp.get('price') is not None or pdp.get('avail')):
+        price = {'shelf': pdp.get('price'), 'per': pdp.get('per') or b['price_per'] or None, 'asOf': today}
+        avail = pdp.get('avail') or b['availability'].split(' (')[0]
+        stock = {'inStock': bool(b['in_stock_sioux_falls']), 'qty': b['qty_sioux_falls']}
+        note = 'Not in the %s listing refresh; price read from the product page for store #4301 on %s (stock is from %s).' % (today, today, BASE_DATE)
+        if pdp.get('price') is None: note = 'No online price on the product page for store #4301 on %s: ask the store.' % today
+        r['status'] = 'product-page-checked'
     else:
-        price = {'shelf': None, 'per': b['price_per'] or None, 'asOf': today}
+        price = {'shelf': b['price'], 'per': b['price_per'] or None, 'asOf': BASE_DATE}
         avail = b['availability'].split(' (')[0]
-        stock = {'inStock': False, 'qty': None}
-        note = 'Not found in the %s refresh of store #4301 listings, so no current price%s.' % (
-            today, '' if b['price'] is None else '; the %s price was $%.2f' % (BASE_DATE, b['price']))
+        stock = {'inStock': bool(b['in_stock_sioux_falls']), 'qty': b['qty_sioux_falls']}
+        note = ('Not in the %s listing refresh (the product page still answered for sampled items like it, so this is a listing gap, not proof of delisting); '
+                'the %s price is kept.' % (today, BASE_DATE)) if b['price'] is not None else 'No online price at store #4301 in the %s capture and not in the %s listing refresh: ask the store.' % (BASE_DATE, today)
         r['status'] = 'not-seen-in-refresh'
     r['price'] = price
     if note: r['priceNote'] = note
@@ -135,9 +142,10 @@ def main():
     v2hd = {p['itemId']: p for p in v2doc['products'] if p['store'] == HD}
     rf_doc = json.load(open(a.refresh)) if a.refresh else None
     rf = rf_doc['items'] if rf_doc else {}
+    pdp_by = {x['id']: x for x in json.load(open(a.pdp))['results']} if a.pdp else {}
     products = []
     for b in base:
-        products.append(hd_record(b, v2hd.get(b['id']), rf.get(b['id']) if rf_doc else None, today, bool(rf_doc)))
+        products.append(hd_record(b, v2hd.get(b['id']), rf.get(b['id']) if rf_doc else None, today, bool(rf_doc), pdp_by.get(b['id'])))
     # items the refresh lists that the Nov 16 capture did not have: kept, flagged
     base_ids = {b['id'] for b in base}
     new_ids = [i for i in rf if i not in base_ids]
@@ -257,7 +265,9 @@ def recheck(pdp, sample, rf, today):
         counts[kind] += 1; bycat[s['category']][kind] += 1
         if kind != 'match': mism.append(dict(id=s['id'], category=s['category'], listing=lp, productPage=pp, baseline=s['baseline_price'], per=r.get('per'), avail=r.get('avail')))
     comparable = counts['match'] + counts['mismatch']
-    return dict(stopped=pdp.get('stopped'), sampleSize=len(sample), sampled=len(sample), reached=len(res), counts=dict(counts),
+    disagree = [m for m in mism if m['listing'] != 'NOT LISTED' and m['listing'] is not None and m['productPage'] is not None]
+    empty = [m for m in mism if m['listing'] != 'NOT LISTED' and m['productPage'] is None and not m.get('avail')]
+    return dict(stopped=pdp.get('stopped'), sampleSize=len(sample), sampled=len(sample), reached=len(res), counts=dict(counts), notListedCount=sum(m['listing']=='NOT LISTED' for m in mism), notListedEqualNov16=sum(m['listing']=='NOT LISTED' and m['productPage']==m['baseline'] for m in mism), numericDisagreements=len(disagree), productPageWithoutPricing=len(empty),
                 comparable=comparable, matchRate=round(counts['match'] / comparable, 4) if comparable else None,
                 byCategory={k: dict(v) for k, v in sorted(bycat.items())}, mismatches=mism)
 

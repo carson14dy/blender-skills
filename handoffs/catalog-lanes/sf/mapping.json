@@ -25,7 +25,7 @@
    "layer": "covering",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 75,
+    "homedepot-4301": 77,
     "menards-3064": 10,
     "menards-ref-councilbluffs": 10
    }
@@ -51,7 +51,7 @@
    "layer": "covering",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 45
+    "homedepot-4301": 56
    }
   },
   "proRib": {
@@ -74,7 +74,7 @@
    "layer": "covering",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 68
+    "homedepot-4301": 101
    }
   },
   "standingSeam": {
@@ -203,7 +203,7 @@
    "layer": "ridgeCap",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 23,
+    "homedepot-4301": 24,
     "menards-3064": 6
    }
   },
@@ -215,7 +215,7 @@
    "layer": "ridgeCap",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 7,
+    "homedepot-4301": 10,
     "menards-3064": 4
    }
   },
@@ -263,7 +263,7 @@
    "layer": "valley",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 28,
+    "homedepot-4301": 29,
     "menards-3064": 9,
     "menards-ref-councilbluffs": 5
    }
@@ -288,7 +288,7 @@
    "layer": "ridgeVent",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 14,
+    "homedepot-4301": 21,
     "menards-3064": 1
    }
   },
@@ -312,7 +312,7 @@
    "layer": null,
    "blurb": "Pipe boots, vent pipe and service-mast flashing.",
    "counts": {
-    "homedepot-4301": 96,
+    "homedepot-4301": 103,
     "menards-ref-councilbluffs": 12
    }
   },
@@ -336,7 +336,7 @@
    "layer": null,
    "blurb": "Flat roll and sheet flashing (not valley).",
    "counts": {
-    "homedepot-4301": 48,
+    "homedepot-4301": 80,
     "menards-ref-councilbluffs": 12
    }
   },
@@ -348,7 +348,7 @@
    "layer": null,
    "blurb": "Apron, endwall/sidewall, Z-bar, window cap and ledger flashing.",
    "counts": {
-    "homedepot-4301": 18
+    "homedepot-4301": 19
    }
   },
   "kickoutFlashing": {
@@ -371,7 +371,7 @@
    "layer": null,
    "blurb": "Box, slant-back, louver and round static roof vents.",
    "counts": {
-    "homedepot-4301": 121
+    "homedepot-4301": 156
    }
   },
   "turbineVent": {
@@ -393,7 +393,7 @@
    "layer": null,
    "blurb": "Powered and solar attic and exhaust fans.",
    "counts": {
-    "homedepot-4301": 113
+    "homedepot-4301": 116
    }
   },
   "soffitVent": {
@@ -414,7 +414,9 @@
    "status": "proposed",
    "layer": null,
    "blurb": "Coil and hand-drive roofing nails.",
-   "counts": {}
+   "counts": {
+    "homedepot-4301": 1
+   }
   },
   "roofScrew": {
    "project": "accessories",
@@ -424,7 +426,7 @@
    "layer": null,
    "blurb": "Metal-roof screws with washers, wood fasteners, snow-guard fasteners.",
    "counts": {
-    "homedepot-4301": 28
+    "homedepot-4301": 34
    }
   },
   "roofCement": {
@@ -457,7 +459,7 @@
    "layer": null,
    "blurb": "Roof sealers, lap sealant, caulk.",
    "counts": {
-    "homedepot-4301": 16
+    "homedepot-4301": 20
    }
   },
   "roofAdhesive": {
@@ -479,7 +481,7 @@
    "layer": null,
    "blurb": "Glass or polyester repair fabric used with cement and coatings.",
    "counts": {
-    "homedepot-4301": 9
+    "homedepot-4301": 10
    }
   },
   "gutterSealant": {
@@ -501,7 +503,7 @@
    "layer": "underlayment",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 27,
+    "homedepot-4301": 29,
     "menards-3064": 7,
     "menards-ref-councilbluffs": 2
    }
@@ -538,7 +540,7 @@
    "layer": "iceWater",
    "blurb": "",
    "counts": {
-    "homedepot-4301": 16,
+    "homedepot-4301": 18,
     "menards-3064": 6,
     "menards-ref-councilbluffs": 1
    }
@@ -551,7 +553,7 @@
    "layer": null,
    "blurb": "",
    "counts": {
-    "homedepot-4301": 74
+    "homedepot-4301": 100
    }
   },
   "gutterApron": {
@@ -574,7 +576,7 @@
    "layer": null,
    "blurb": "Gutter runs, K-style and half-round, and gutter combo kits.",
    "counts": {
-    "homedepot-4301": 70
+    "homedepot-4301": 239
    }
   },
   "downspout": {
@@ -640,7 +642,7 @@
    "layer": null,
    "blurb": "Fixed deck- and curb-mount skylights.",
    "counts": {
-    "homedepot-4301": 46
+    "homedepot-4301": 55
    }
   },
   "ventedSkylight": {
@@ -695,7 +697,7 @@
    "layer": null,
    "blurb": "Vented and solid soffit panels and soffit channels.",
    "counts": {
-    "homedepot-4301": 53
+    "homedepot-4301": 58
    }
   },
   "fascia": {
@@ -717,7 +719,7 @@
    "layer": null,
    "blurb": "Roof tools, safety equipment, jacks, brackets, snow guards.",
    "counts": {
-    "homedepot-4301": 145
+    "homedepot-4301": 214
    }
   },
   "gutterTool": {
@@ -750,7 +752,7 @@
    "layer": null,
    "blurb": "Listed under a roofing category but not roofing material (flagged for review).",
    "counts": {
-    "homedepot-4301": 45
+    "homedepot-4301": 47
    }
   }
  },
@@ -834,7 +836,8 @@
    "turbineVent"
   ],
   "nails": [
-   "roofScrew"
+   "roofScrew",
+   "roofingNail"
   ],
   "sealants": [
    "gutterSealant",
@@ -11908,6 +11911,1734 @@
    "soffit",
    "category: soffit"
   ],
+  "hd-700544629": [
+   "soffit",
+   "category: soffit (category only; no subcategory)"
+  ],
+  "hd-700563013": [
+   "soffit",
+   "category: soffit (category only; no subcategory)"
+  ],
+  "hd-700544647": [
+   "soffit",
+   "category: soffit (category only; no subcategory)"
+  ],
+  "hd-312185030": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-306352385": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-202844252": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-313122651": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-309029174": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-322418970": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-307461543": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-339055187": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-339055268": [
+   "fixedSkylight",
+   "sub: fixed (category only; no subcategory)"
+  ],
+  "hd-346440319": [
+   "architectural",
+   "shingle default (category only; no subcategory)"
+  ],
+  "hd-204382443": [
+   "architectural",
+   "shingle default (category only; no subcategory)"
+  ],
+  "hd-204381611": [
+   "shingleCap",
+   "name: ridge cap (category only; no subcategory)"
+  ],
+  "hd-202800770": [
+   "iceWater",
+   "name: ice & water (category only; no subcategory)"
+  ],
+  "hd-204423144": [
+   "iceWater",
+   "name: self-adhered (category only; no subcategory)"
+  ],
+  "hd-202646556": [
+   "synthetic",
+   "name: synthetic (category only; no subcategory)"
+  ],
+  "hd-321859311": [
+   "synthetic",
+   "underlayment default (category only; no subcategory)"
+  ],
+  "hd-203576445": [
+   "valley",
+   "name: valley (category only; no subcategory)"
+  ],
+  "hd-203310754": [
+   "pipeFlashing",
+   "sub/name: pipe (category only; no subcategory)"
+  ],
+  "hd-204718306": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-336070744": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-335478041": [
+   "pipeFlashing",
+   "sub/name: pipe (category only; no subcategory)"
+  ],
+  "hd-337015195": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-337760253": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-318457427": [
+   "pipeFlashing",
+   "sub/name: pipe (category only; no subcategory)"
+  ],
+  "hd-318457446": [
+   "pipeFlashing",
+   "sub/name: pipe (category only; no subcategory)"
+  ],
+  "hd-337759413": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-318457587": [
+   "pipeFlashing",
+   "sub/name: pipe (category only; no subcategory)"
+  ],
+  "hd-700754388": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700754378": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700754373": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700754256": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753982": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753978": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753971": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753965": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753960": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753958": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753222": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753220": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700753025": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700748052": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700747308": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700747272": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700747254": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700747229": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731163": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731050": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731049": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731045": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731043": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731038": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731033": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-700731029": [
+   "rollFlashing",
+   "flashing default (roll) (category only; no subcategory)"
+  ],
+  "hd-318457590": [
+   "pipeFlashing",
+   "sub/name: pipe (category only; no subcategory)"
+  ],
+  "hd-318457580": [
+   "pipeFlashing",
+   "sub/name: pipe (category only; no subcategory)"
+  ],
+  "hd-342229283": [
+   "metalCap",
+   "name: ridge cap (category only; no subcategory)"
+  ],
+  "hd-341601033": [
+   "closure",
+   "name: closure (category only; no subcategory)"
+  ],
+  "hd-202093157": [
+   "closure",
+   "name: closure (category only; no subcategory)"
+  ],
+  "hd-202093155": [
+   "closure",
+   "name: closure (category only; no subcategory)"
+  ],
+  "hd-319527788": [
+   "metalCap",
+   "name: ridge cap (category only; no subcategory)"
+  ],
+  "hd-314709085": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-327487830": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-341683626": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-338996652": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-100043405": [
+   "wallFlashing",
+   "name: endwall/sidewall (category only; no subcategory)"
+  ],
+  "hd-334244170": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-306169458": [
+   "metalCap",
+   "name: ridge cap (category only; no subcategory)"
+  ],
+  "hd-334244171": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-334244177": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-334244175": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-343004750": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-334244172": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-338996675": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-343088433": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-334244173": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-336084500": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700233701": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700754285": [
+   "closure",
+   "name: closure (category only; no subcategory)"
+  ],
+  "hd-700754171": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700754095": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700753791": [
+   "closure",
+   "name: closure (category only; no subcategory)"
+  ],
+  "hd-700753462": [
+   "closure",
+   "name: closure (category only; no subcategory)"
+  ],
+  "hd-700753366": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700753365": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700753139": [
+   "closure",
+   "name: closure (category only; no subcategory)"
+  ],
+  "hd-700753125": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700753046": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700744892": [
+   "rollFlashing",
+   "name: flashing sheet (category only; no subcategory)"
+  ],
+  "hd-700744865": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700734262": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700734256": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700734251": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700734228": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700734217": [
+   "panel",
+   "metal panel default (category only; no subcategory)"
+  ],
+  "hd-700676956": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676852": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676844": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676840": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676833": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676832": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676829": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676828": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676824": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676823": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676816": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676807": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700676708": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700561400": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700561383": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700561373": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-700561335": [
+   "corrugated",
+   "name: corrugated (category only; no subcategory)"
+  ],
+  "hd-338539745": [
+   "rollFlashing",
+   "name: flashing sheet (category only; no subcategory)"
+  ],
+  "hd-338539717": [
+   "rollFlashing",
+   "name: flashing sheet (category only; no subcategory)"
+  ],
+  "hd-206851179": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-307409492": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-333413443": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-205091245": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-205669602": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-307409489": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-206305090": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-343091541": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-203672946": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-205668294": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-333413444": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-205328956": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700001514": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-313089564": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-206306891": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-203204021": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-334833977": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-334527993": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-206320555": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-206341618": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-339640580": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-206320508": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-340989018": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-338176073": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-340988881": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700300850": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-338366557": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754359": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753936": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753899": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753876": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753875": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700747628": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681852": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681851": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681850": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681849": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681848": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681839": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681837": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681835": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681830": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681829": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681826": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681825": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681822": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681820": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681807": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681801": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681799": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681796": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681795": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681790": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681783": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681782": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681781": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681780": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681779": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681777": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681776": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681775": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700681774": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700563008": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700562559": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-341321598": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754376": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753930": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753917": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753816": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753812": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753620": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753228": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753173": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700728580": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754404": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754398": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754396": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754390": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754062": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754051": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754044": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754043": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754042": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754040": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753661": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753658": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753657": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753656": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753654": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753259": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753113": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753033": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700746132": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700738053": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700738051": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700738048": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700738039": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700738037": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700729947": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561724": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561705": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754279": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754275": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754067": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754065": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754064": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754049": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753679": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753459": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753307": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700746607": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700746427": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700746423": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700746420": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700745599": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679315": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679307": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679297": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679292": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679291": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679290": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679273": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679268": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679267": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679262": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679254": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679253": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679252": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679248": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679239": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679235": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679228": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679217": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679211": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700679208": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561862": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561842": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561831": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561659": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561419": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754405": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754403": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754402": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754397": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754395": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754392": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754080": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754077": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754071": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754069": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700754066": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700753309": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700749224": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700740440": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700740437": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700740433": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700740432": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700740429": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700735220": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700563067": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700563003": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700562949": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700562946": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700562943": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700562189": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561758": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700561756": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700433148": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-700432855": [
+   "gutter",
+   "gutter default (category only; no subcategory)"
+  ],
+  "hd-100319548": [
+   "roofSealant",
+   "sub: sealant (category only; no subcategory)"
+  ],
+  "hd-315389182": [
+   "roofFabric",
+   "sub/name: fabric (category only; no subcategory)"
+  ],
+  "hd-100319544": [
+   "roofSealant",
+   "sub: sealant (category only; no subcategory)"
+  ],
+  "hd-202368848": [
+   "roofSealant",
+   "sub: sealant (category only; no subcategory)"
+  ],
+  "hd-329917654": [
+   "roofSealant",
+   "sub: sealant (category only; no subcategory)"
+  ],
+  "hd-205544459": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-202321443": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-327450520": [
+   "powerVent",
+   "sub/name: powered fan (category only; no subcategory)"
+  ],
+  "hd-321181206": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-205694968": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-337959772": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-337959813": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-306730054": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-336868445": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-304804797": [
+   "powerVent",
+   "sub/name: powered fan (category only; no subcategory)"
+  ],
+  "hd-308306162": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700544667": [
+   "soffit",
+   "name: soffit panel (category only; no subcategory)"
+  ],
+  "hd-307595678": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-306713070": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-304804949": [
+   "powerVent",
+   "sub/name: powered fan (category only; no subcategory)"
+  ],
+  "hd-700754340": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753803": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753735": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753574": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753414": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753412": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753411": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753242": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753152": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700753143": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700745722": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700728967": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700728792": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700728763": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700728745": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700728735": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700728323": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700725986": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700723386": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700722619": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-700544615": [
+   "soffit",
+   "name: soffit panel (category only; no subcategory)"
+  ],
+  "hd-700433055": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-320281340": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-318559680": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-318559513": [
+   "staticVent",
+   "static vent default (category only; no subcategory)"
+  ],
+  "hd-331283515": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-206272834": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-205071458": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-206272648": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-202077032": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700561704": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-342274520": [
+   "roofScrew",
+   "name: screw/fastener (category only; no subcategory)"
+  ],
+  "hd-342274516": [
+   "roofScrew",
+   "name: screw/fastener (category only; no subcategory)"
+  ],
+  "hd-343487640": [
+   "roofScrew",
+   "name: screw/fastener (category only; no subcategory)"
+  ],
+  "hd-700561603": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-206272853": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-343487632": [
+   "roofScrew",
+   "name: screw/fastener (category only; no subcategory)"
+  ],
+  "hd-335605501": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700754418": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754416": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754413": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754125": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754122": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754118": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754115": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754114": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754087": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700754033": [
+   "roofScrew",
+   "name: screw/fastener (category only; no subcategory)"
+  ],
+  "hd-700753909": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700753688": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700753619": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700753326": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700753324": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700753323": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700753322": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700753252": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700753024": [
+   "roofScrew",
+   "name: screw/fastener (category only; no subcategory)"
+  ],
+  "hd-700745988": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700745932": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700745924": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700745921": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700734153": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734139": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734137": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734126": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734124": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734117": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734113": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734103": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734098": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700734088": [
+   "flashingTape",
+   "name: tape (category only; no subcategory)"
+  ],
+  "hd-700723611": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723596": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723590": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723521": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723519": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723518": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723510": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723509": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723507": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723506": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723503": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723502": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723374": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723370": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700723369": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722916": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722550": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722519": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722501": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722497": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722489": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722485": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722481": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722480": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722470": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722465": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722464": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722452": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722451": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722431": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722423": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700722415": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678245": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678242": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678241": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678228": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678226": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678225": [
+   "roofingNail",
+   "name: nail (category only; no subcategory)"
+  ],
+  "hd-700678221": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678219": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678218": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678216": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678212": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678204": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678203": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678196": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678195": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678194": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678192": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678190": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678189": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700678188": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700561772": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700561699": [
+   "nonRoofItem",
+   "off-topic name (category only; no subcategory)"
+  ],
+  "hd-700561696": [
+   "roofTool",
+   "tools default (category only; no subcategory)"
+  ],
+  "hd-700561647": [
+   "nonRoofItem",
+   "off-topic name (category only; no subcategory)"
+  ],
   "mn-1444424429039": [
    "shingleCap",
    "studio-catalog v2 kind kept"
@@ -12743,6 +14474,9 @@
   "hd-700172692",
   "hd-700176537",
   "hd-340944566",
+  "hd-342229283",
+  "hd-700561699",
+  "hd-700561647",
   "mnref-row20",
   "mnref-row21",
   "mnref-row22",

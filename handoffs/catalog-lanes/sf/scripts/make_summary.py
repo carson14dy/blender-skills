@@ -15,7 +15,7 @@ st = collections.Counter(p['status'] for p in hd)
 w('- **Home Depot #4301: %d products converted and mapped** (all %d from the Nov 15-16 capture%s). Every one has a studio kind, type and project in `mapping.json`.' % (
     len(hd), len(hd) - st.get('new-since-nov16', 0), (' plus %d new since Nov 16' % st['new-since-nov16']) if st.get('new-since-nov16') else ''))
 if ch:
-    w('- **Prices refreshed %s** with the same public method as the original capture (store #4301 chosen with the site\'s own "Shop This Store" button, public category listing pages at shopper pace). %d of %d baseline products were found again; %d were not listed (their price is `null` with a note, never a stale number).' % (
+    w('- **Prices refreshed %s** with the same public method as the original capture (store #4301 chosen with the site\'s own "Shop This Store" button, public category listing pages at shopper pace). %d of %d baseline products were found again; %d were not in the listing refresh; they keep their Nov 16 price dated Nov 16 (or the product-page price where the sample checked it), with a note.' % (
         ch['refreshed'], ch['inBoth'], ch['baselineProducts'], len(ch['notSeenInRefresh'])))
 if rc and rc.get('matchRate') is not None:
     w('- **Second-path re-check: %d of %d comparable sampled products match (%.1f%%)** (sample %d = %.1f%% of 2,763, seeded, stratified; second path = each product\'s own page).' % (
@@ -71,6 +71,7 @@ if rc:
     c = rc['counts']
     w('- Reached: %d of %d. Match: %d. Mismatch: %d. Not in listing refresh: %d. Product page gave no data: %d. Not reached: %d.' % (rc['reached'], rc['sampleSize'], c.get('match', 0), c.get('mismatch', 0), c.get('not in listing refresh', 0), c.get('no data from product page', 0), c.get('not reached', 0)))
     w('- **Match rate: %.1f%% (%d of %d comparable).**%s' % ((rc['matchRate'] or 0) * 100, c.get('match', 0), rc['comparable'], (' The check stopped early: ' + rc['stopped']) if rc.get('stopped') else ''))
+    w('- Of the %d mismatches, **%d are two different numeric prices** and %d are product pages that carried no pricing block at all (blank availability) while the listing showed a price. Separately, the %d products missing from the listing all answered on their product pages; %d of them equal their Nov 16 price.' % (c.get('mismatch', 0), rc['numericDisagreements'], rc['productPageWithoutPricing'], rc['notListedCount'], rc['notListedEqualNov16']))
     if rc['mismatches']:
         w('\nFirst mismatches (listing vs product page vs Nov 16):\n\n| Item | Category | Listing | Product page | Nov 16 |\n|---|---|---|---|---|')
         for m in rc['mismatches'][:15]: w('| %s | %s | %s | %s | %s |' % (m['id'], m['category'][:28], m['listing'], m['productPage'], m['baseline']))

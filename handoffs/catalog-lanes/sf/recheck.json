@@ -1,0 +1,303 @@
+{
+ "stopped": null,
+ "sampleSize": 287,
+ "sampled": 287,
+ "reached": 287,
+ "counts": {
+  "not in listing refresh": 16,
+  "match": 254,
+  "mismatch": 10,
+  "no data from product page": 7
+ },
+ "notListedCount": 16,
+ "notListedEqualNov16": 15,
+ "numericDisagreements": 0,
+ "productPageWithoutPricing": 10,
+ "comparable": 264,
+ "matchRate": 0.9621,
+ "byCategory": {
+  "Commercial Roofing (coatings, sealants, cement)": {
+   "match": 16,
+   "mismatch": 1
+  },
+  "Fascia": {
+   "match": 5
+  },
+  "Gutter Systems": {
+   "match": 81,
+   "not in listing refresh": 3,
+   "mismatch": 8,
+   "no data": 7
+  },
+  "Roll Roofing": {
+   "match": 4,
+   "not in listing refresh": 1
+  },
+  "Roof Flashing": {
+   "not in listing refresh": 3,
+   "match": 20
+  },
+  "Roof Panels & Metal Roofing": {
+   "match": 21,
+   "not in listing refresh": 2
+  },
+  "Roof Shingles": {
+   "match": 12,
+   "mismatch": 1
+  },
+  "Roof Underlayments": {
+   "not in listing refresh": 3,
+   "match": 4
+  },
+  "Roof Vents": {
+   "match": 38,
+   "not in listing refresh": 3
+  },
+  "Roofing Tools": {
+   "match": 23,
+   "not in listing refresh": 1
+  },
+  "Skylights": {
+   "match": 25
+  },
+  "Soffit": {
+   "match": 5
+  }
+ },
+ "mismatches": [
+  {
+   "id": "317155905",
+   "category": "Roof Flashing",
+   "listing": "NOT LISTED",
+   "productPage": 39.88,
+   "baseline": 39.88,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "302374653",
+   "category": "Gutter Systems",
+   "listing": "NOT LISTED",
+   "productPage": 9.98,
+   "baseline": 9.98,
+   "per": "each",
+   "avail": "Shared"
+  },
+  {
+   "id": "700336995",
+   "category": "Gutter Systems",
+   "listing": "NOT LISTED",
+   "productPage": 214.99,
+   "baseline": 214.99,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "205673223",
+   "category": "Gutter Systems",
+   "listing": 15.16,
+   "productPage": null,
+   "baseline": 15.16,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "205630194",
+   "category": "Gutter Systems",
+   "listing": 31.74,
+   "productPage": null,
+   "baseline": 31.74,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "336084669",
+   "category": "Roofing Tools",
+   "listing": "NOT LISTED",
+   "productPage": 22.5,
+   "baseline": 22.5,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "202800772",
+   "category": "Roof Underlayments",
+   "listing": "NOT LISTED",
+   "productPage": 618,
+   "baseline": 618,
+   "per": "roll",
+   "avail": "Online"
+  },
+  {
+   "id": "305352874",
+   "category": "Roof Vents",
+   "listing": "NOT LISTED",
+   "productPage": 73.26,
+   "baseline": 73.26,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "329993893",
+   "category": "Roof Panels & Metal Roofing",
+   "listing": "NOT LISTED",
+   "productPage": 113.74,
+   "baseline": 56.87,
+   "per": "set",
+   "avail": "Online"
+  },
+  {
+   "id": "100088226",
+   "category": "Roll Roofing",
+   "listing": "NOT LISTED",
+   "productPage": 119,
+   "baseline": 119,
+   "per": "roll",
+   "avail": "Shared"
+  },
+  {
+   "id": "205668296",
+   "category": "Gutter Systems",
+   "listing": "NOT LISTED",
+   "productPage": 16.98,
+   "baseline": 16.98,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "317928350",
+   "category": "Roof Vents",
+   "listing": "NOT LISTED",
+   "productPage": 2689,
+   "baseline": 2689,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "205672108",
+   "category": "Gutter Systems",
+   "listing": 3.88,
+   "productPage": null,
+   "baseline": 3.88,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "342806428",
+   "category": "Roof Shingles",
+   "listing": 417.91,
+   "productPage": null,
+   "baseline": 412.91,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "337961753",
+   "category": "Roof Vents",
+   "listing": "NOT LISTED",
+   "productPage": 799,
+   "baseline": 799,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "338102807",
+   "category": "Commercial Roofing (coatings, sealants, cement)",
+   "listing": 107.36,
+   "productPage": null,
+   "baseline": 107.36,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "206046684",
+   "category": "Gutter Systems",
+   "listing": 14.76,
+   "productPage": null,
+   "baseline": 14.76,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "205672478",
+   "category": "Gutter Systems",
+   "listing": 365.43,
+   "productPage": null,
+   "baseline": 365.43,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "206043976",
+   "category": "Gutter Systems",
+   "listing": 12.24,
+   "productPage": null,
+   "baseline": 12.24,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "334101425",
+   "category": "Roof Flashing",
+   "listing": "NOT LISTED",
+   "productPage": 47.73,
+   "baseline": 47.73,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "204716787",
+   "category": "Roof Flashing",
+   "listing": "NOT LISTED",
+   "productPage": 93.16,
+   "baseline": 93.16,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "206046603",
+   "category": "Gutter Systems",
+   "listing": 21.9,
+   "productPage": null,
+   "baseline": 21.9,
+   "per": "",
+   "avail": ""
+  },
+  {
+   "id": "314709063",
+   "category": "Roof Panels & Metal Roofing",
+   "listing": "NOT LISTED",
+   "productPage": 53.85,
+   "baseline": 53.85,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "344179032",
+   "category": "Roof Underlayments",
+   "listing": "NOT LISTED",
+   "productPage": 30.99,
+   "baseline": 30.99,
+   "per": "each",
+   "avail": "Online"
+  },
+  {
+   "id": "343644994",
+   "category": "Roof Underlayments",
+   "listing": "NOT LISTED",
+   "productPage": 237.31,
+   "baseline": 237.31,
+   "per": "roll",
+   "avail": "Online"
+  },
+  {
+   "id": "205673359",
+   "category": "Gutter Systems",
+   "listing": 9.33,
+   "productPage": null,
+   "baseline": 9.33,
+   "per": "",
+   "avail": ""
+  }
+ ]
+}
