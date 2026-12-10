@@ -1,34 +1,35 @@
-# House body for the office render (rebuilt on rj-8c232c's roof.json)
+# House body for the office render, v4.2 (on rj-8c232c's roof.json)
 
-**Approval.** The coordinator approved option (b): the body lane's own scripts, unmodified, rebuilt on the measure lane's final roof.json. The body lane can review it here; the studio-project session can wire in `body.glb`.
+**Who should read this.** The body lane can review it here; the studio-project session can wire in `body.glb`.
+
+**What changed since v4.1.** The water table (the line where the foundation concrete meets the siding) is level, with at most 2 real foundation steps per wall. v4.1 (`a044aaba`) climbed sloped walls in 0.15 m steps, which read as a sawtooth: defect C of the rented run rj-ab9b88.
 
 ## Provenance
 
 | What | Value |
 |---|---|
-| Scripts | `claude/house-body` @ `1ed1daa` (`handoffs/house-body/`), unmodified |
-| Command | `python3 prep_inputs.py --lane <rooftec-roof-measure @ cc78a3d> --roof <roof.json>` then `python3 build_body.py --out out --check` |
-| Input roof.json | `claude/missoula-measure` @ `cc78a3d`, `handoffs/studio-lab/site/houses/missoula-office/roof.json`, sha256 `4cabbd05cc5f35acb9f171ec1d348a3250fd757335e6d7e24359bd9cee450ab5` (the roof of bundle rj-8c232c) |
-| Outline and chimneys | the lane's defaults: `inputs/outline_consensus.json`, `inputs/chimneys.json` |
-| `body.glb` | sha256 `a044aabac666ed134fb800f084fa846dbfb0ccac308c337c31d36c7082840059` |
-| `body.blend` | sha256 `384e1be047c6720a8b532474fe58bdc2d7ebb6d44bec1354578fac09895c1da6` |
-| `body.json` | sha256 `731c407aa4ff59c3d1166eb261ac062da03ac990daf1de90ff32389624580031` |
+| Scripts | `claude/house-body` @ `1ed1daa` (`handoffs/house-body/`). No file is edited. |
+| Wrapper | `.claude/skills/roof-studio-lab/scripts/gpu/body_build_v42.py` imports the lane's modules unchanged and replaces one function, `body_plan.stem_line`, with `stem_line_levels` |
+| `stem_line_levels` | Same inputs and bounds (grade + 0.40 m where the rim joist / wall-top caps allow, never buried < 0.12 m). Piecewise level with at most 3 runs per wall. A run is used only if it saves ≥ 0.6 m² of exposed concrete; runs within 10 cm are merged. |
+| Command | `python3 prep_inputs.py --lane <rooftec-roof-measure @ cc78a3d> --roof <roof.json>` then `python3 body_build_v42.py <house-body dir> --max-levels 3 -- --out out --check` |
+| Input roof.json | `claude/missoula-measure` @ `cc78a3d`, `handoffs/studio-lab/site/houses/missoula-office/roof.json`, sha256 `4cabbd05cc5f35acb9f171ec1d348a3250fd757335e6d7e24359bd9cee450ab5` |
+| `body.glb` | sha256 `2d7d15bb64b5ca1157a5d6b2f4459b123dc4c7e7c5a70955df91de75e3c99b32` |
+| `body.blend` | sha256 `044fe7fb5bff6bdc53cf5a6dc8242feba8438920807b843ccc87f89517d8b451` |
+| `body.json` | sha256 `9fd0c75d15f417c6ea8f162e7c077d1579a273cbc4fa8ad26da5884cf29107a7` |
+| Steps per wall | `stem_levels.json` (below) |
 
-**The lane's own 9 checks (in `body.json`):** all PASS (C5 is INFO).
-- C1 worst wall-to-soffit gap 13.8 mm.
-- C2 nothing through the roof: worst -9.6 mm.
-- C3 wall heights vs lidar per side (N 5.16/5.21, E 4.91/4.99, S 3.21/3.25, W 3.16/3.33).
-- C6 no address or path text.
+| Wall | Steps | Levels (z, m) |
+|---|---|---|
+| W | 2 | 0.24 / -0.25 / -0.91 |
+| E | 2 | -0.43 / -0.79 / -1.20 |
+| N | 2 | -1.62 / -1.75 / -1.62 |
+| N garage | 1 | |
+| S, W garage, S garage, E garage | 0 | |
 
-## Fit on the bundle roof
-`body_fit_check.py`, recorded in the zip's `g6.json` (`body.fit`) and in `chain.json`.
+**The lane's own 9 checks (in `body.json`):** all PASS (C5 is INFO). C2 nothing through the roof: worst -9.6 mm.
 
-| Check | Result |
-|---|---|
-| Trim, barge, gutters, downspouts above the shingles | **0 vertices** (plane + 6 mm, any roof within 0.5 m below). Chimney stacks are excluded by design. |
-| Walls under the overhang | every wall is 0.24-0.31 m inside the drip edge |
-| Wall tops | 0.20 m under the roof (the design value) |
-
-**Single source for walls and trim.** HouseBody is the only source. The bundle's `Walls` and `Details` collections are hidden from render (`body_apply.py`). The beauty renders also rebuild the ridge caps from the measured ridges, because rj-8c232c's caps were left on the old garage ridge.
-
-**The gutter at the house/garage inner corner.** It sits 2-15 cm outside the drip edge. It is on the measure lane's flagged `raised-eave-edge` (the 6 ft level free edge where the garage meets the house's east gable line). It is not a poke. Whether that edge carries a gutter is a site question.
+## Applied in the bundle (not in these files)
+- `trim_fix.py` removes the gutter on the garage plane's raised eave (the roof-to-wall edge at the house's east gable): it was the floating white stub, defect B. The fascia and soffit on that edge stay: they close the edge.
+- `body_fit_check.py`: 0 trim, barge, gutter or downspout vertices above the shingles; walls 0.24-0.31 m under the overhang; wall tops 0.20 m under the roof.
+- `trim_gate.py`: PASS.
+- Walls and trim come only from this body. The bundle's Walls and Details are hidden.

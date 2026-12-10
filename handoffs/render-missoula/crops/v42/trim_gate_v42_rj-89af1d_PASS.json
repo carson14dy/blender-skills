@@ -1,0 +1,812 @@
+{
+ "ok": true,
+ "fails": [],
+ "elements": [
+  {
+   "object": "Ridge caps (render)",
+   "length_m": 16.06,
+   "from": [
+    -8.49,
+    2.9,
+    4.52
+   ],
+   "to": [
+    7.13,
+    -0.82,
+    4.52
+   ],
+   "parent": "ridge",
+   "parent_length_m": 16.06,
+   "min_plan_offset_m": 0.0,
+   "max_plan_offset_m": 0.146,
+   "inner_face_signed_m": -0.146,
+   "outer_face_signed_m": 0.146,
+   "overrun_start_m": -0.0,
+   "overrun_end_m": 0.0,
+   "chain_length_m": 16.061
+  },
+  {
+   "object": "Ridge caps (render)",
+   "length_m": 10.96,
+   "from": [
+    4.15,
+    -12.26,
+    4.28
+   ],
+   "to": [
+    6.29,
+    -1.51,
+    4.23
+   ],
+   "parent": "ridge",
+   "parent_length_m": 10.91,
+   "min_plan_offset_m": 0.0,
+   "max_plan_offset_m": 0.145,
+   "inner_face_signed_m": -0.145,
+   "outer_face_signed_m": 0.145,
+   "overrun_start_m": 0.053,
+   "overrun_end_m": 0.0,
+   "chain_length_m": 10.907
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 5.44,
+   "from": [
+    -7.31,
+    8.1,
+    2.75
+   ],
+   "to": [
+    -8.45,
+    3.04,
+    4.4
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.65,
+   "min_plan_offset_m": 0.001,
+   "max_plan_offset_m": 0.043,
+   "inner_face_signed_m": -0.031,
+   "outer_face_signed_m": 0.043,
+   "overrun_start_m": -0.075,
+   "overrun_end_m": -0.175,
+   "chain_length_m": 5.385
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 5.7,
+   "from": [
+    -8.49,
+    2.85,
+    4.43
+   ],
+   "to": [
+    -9.68,
+    -2.45,
+    2.71
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.66,
+   "min_plan_offset_m": 0.001,
+   "max_plan_offset_m": 0.077,
+   "inner_face_signed_m": -0.077,
+   "outer_face_signed_m": -0.001,
+   "overrun_start_m": -0.069,
+   "overrun_end_m": 0.05,
+   "chain_length_m": 5.398
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 11.07,
+   "from": [
+    -9.69,
+    -2.4,
+    2.72
+   ],
+   "to": [
+    1.11,
+    -4.83,
+    2.76
+   ],
+   "parent": "eave",
+   "parent_length_m": 11.16,
+   "min_plan_offset_m": 0.018,
+   "max_plan_offset_m": 0.077,
+   "inner_face_signed_m": -0.077,
+   "outer_face_signed_m": 0.05,
+   "overrun_start_m": -0.045,
+   "overrun_end_m": -0.049,
+   "chain_length_m": 11.159
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 6.32,
+   "from": [
+    1.07,
+    -5.09,
+    2.73
+   ],
+   "to": [
+    -0.32,
+    -11.25,
+    2.71
+   ],
+   "parent": "eave",
+   "parent_length_m": 6.45,
+   "min_plan_offset_m": 0.014,
+   "max_plan_offset_m": 0.059,
+   "inner_face_signed_m": -0.059,
+   "outer_face_signed_m": 0.046,
+   "overrun_start_m": -0.198,
+   "overrun_end_m": 0.069,
+   "chain_length_m": 6.45
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 4.74,
+   "from": [
+    -0.36,
+    -11.23,
+    2.7
+   ],
+   "to": [
+    4.04,
+    -12.22,
+    4.17
+   ],
+   "parent": "rake",
+   "parent_length_m": 4.86,
+   "min_plan_offset_m": 0.002,
+   "max_plan_offset_m": 0.069,
+   "inner_face_signed_m": -0.03,
+   "outer_face_signed_m": 0.069,
+   "overrun_start_m": -0.027,
+   "overrun_end_m": -0.148,
+   "chain_length_m": 4.625
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 5.0,
+   "from": [
+    4.23,
+    -12.26,
+    4.18
+   ],
+   "to": [
+    8.86,
+    -13.3,
+    2.64
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.0,
+   "min_plan_offset_m": 0.001,
+   "max_plan_offset_m": 0.07,
+   "inner_face_signed_m": -0.07,
+   "outer_face_signed_m": -0.001,
+   "overrun_start_m": -0.099,
+   "overrun_end_m": 0.045,
+   "chain_length_m": 4.751
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 8.33,
+   "from": [
+    8.82,
+    -13.31,
+    2.65
+   ],
+   "to": [
+    10.65,
+    -5.18,
+    2.54
+   ],
+   "parent": "eave",
+   "parent_length_m": 8.35,
+   "min_plan_offset_m": 0.013,
+   "max_plan_offset_m": 0.067,
+   "inner_face_signed_m": -0.067,
+   "outer_face_signed_m": 0.045,
+   "overrun_start_m": -0.038,
+   "overrun_end_m": 0.017,
+   "chain_length_m": 8.351
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 4.68,
+   "from": [
+    10.68,
+    -5.21,
+    2.53
+   ],
+   "to": [
+    6.34,
+    -4.23,
+    3.98
+   ],
+   "parent": "rake",
+   "parent_length_m": 4.69,
+   "min_plan_offset_m": 0.015,
+   "max_plan_offset_m": 0.05,
+   "inner_face_signed_m": -0.05,
+   "outer_face_signed_m": 0.017,
+   "overrun_start_m": -0.035,
+   "overrun_end_m": -0.037,
+   "chain_length_m": 4.465
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 1.86,
+   "from": [
+    6.36,
+    -4.22,
+    3.97
+   ],
+   "to": [
+    6.77,
+    -2.4,
+    3.95
+   ],
+   "parent": "eave RAISED",
+   "parent_length_m": 1.9,
+   "min_plan_offset_m": 0.005,
+   "max_plan_offset_m": 0.037,
+   "inner_face_signed_m": -0.037,
+   "outer_face_signed_m": 0.01,
+   "overrun_start_m": 0.018,
+   "overrun_end_m": -0.061,
+   "chain_length_m": 1.903
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 1.35,
+   "from": [
+    6.81,
+    -2.2,
+    3.99
+   ],
+   "to": [
+    7.09,
+    -0.95,
+    4.41
+   ],
+   "parent": "rake",
+   "parent_length_m": 1.63,
+   "min_plan_offset_m": 0.01,
+   "max_plan_offset_m": 0.022,
+   "inner_face_signed_m": -0.022,
+   "outer_face_signed_m": 0.02,
+   "overrun_start_m": -0.172,
+   "overrun_end_m": -0.154,
+   "chain_length_m": 1.558
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 5.74,
+   "from": [
+    7.14,
+    -0.76,
+    4.42
+   ],
+   "to": [
+    8.34,
+    4.58,
+    2.69
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.71,
+   "min_plan_offset_m": 0.008,
+   "max_plan_offset_m": 0.078,
+   "inner_face_signed_m": -0.078,
+   "outer_face_signed_m": 0.008,
+   "overrun_start_m": -0.092,
+   "overrun_end_m": 0.065,
+   "chain_length_m": 5.448
+  },
+  {
+   "object": "fascia_soffit.trim",
+   "length_m": 16.07,
+   "from": [
+    8.34,
+    4.54,
+    2.7
+   ],
+   "to": [
+    -7.33,
+    8.06,
+    2.76
+   ],
+   "parent": "eave",
+   "parent_length_m": 16.07,
+   "min_plan_offset_m": 0.033,
+   "max_plan_offset_m": 0.108,
+   "inner_face_signed_m": -0.108,
+   "outer_face_signed_m": 0.065,
+   "overrun_start_m": -0.045,
+   "overrun_end_m": 0.043,
+   "chain_length_m": 16.07
+  },
+  {
+   "object": "gutters",
+   "length_m": 10.67,
+   "from": [
+    -9.7,
+    -2.48,
+    2.77
+   ],
+   "to": [
+    0.7,
+    -4.82,
+    2.77
+   ],
+   "parent": "eave",
+   "parent_length_m": 11.16,
+   "min_plan_offset_m": 0.042,
+   "max_plan_offset_m": 0.17,
+   "inner_face_signed_m": -0.042,
+   "outer_face_signed_m": 0.17,
+   "overrun_start_m": -0.045,
+   "overrun_end_m": -0.448,
+   "chain_length_m": 11.159
+  },
+  {
+   "object": "gutters",
+   "length_m": 6.16,
+   "from": [
+    0.96,
+    -5.22,
+    2.75
+   ],
+   "to": [
+    -0.39,
+    -11.24,
+    2.75
+   ],
+   "parent": "eave",
+   "parent_length_m": 6.45,
+   "min_plan_offset_m": 0.027,
+   "max_plan_offset_m": 0.165,
+   "inner_face_signed_m": -0.027,
+   "outer_face_signed_m": 0.165,
+   "overrun_start_m": -0.355,
+   "overrun_end_m": 0.07,
+   "chain_length_m": 6.45
+  },
+  {
+   "object": "gutters",
+   "length_m": 8.33,
+   "from": [
+    8.89,
+    -13.32,
+    2.62
+   ],
+   "to": [
+    10.72,
+    -5.2,
+    2.62
+   ],
+   "parent": "eave",
+   "parent_length_m": 8.35,
+   "min_plan_offset_m": 0.035,
+   "max_plan_offset_m": 0.165,
+   "inner_face_signed_m": -0.035,
+   "outer_face_signed_m": 0.165,
+   "overrun_start_m": -0.038,
+   "overrun_end_m": 0.018,
+   "chain_length_m": 8.351
+  },
+  {
+   "object": "gutters",
+   "length_m": 16.07,
+   "from": [
+    8.36,
+    4.61,
+    2.76
+   ],
+   "to": [
+    -7.32,
+    8.14,
+    2.76
+   ],
+   "parent": "eave",
+   "parent_length_m": 16.07,
+   "min_plan_offset_m": 0.044,
+   "max_plan_offset_m": 0.185,
+   "inner_face_signed_m": -0.076,
+   "outer_face_signed_m": 0.185,
+   "overrun_start_m": -0.045,
+   "overrun_end_m": 0.044,
+   "chain_length_m": 16.07
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 5.39,
+   "from": [
+    -7.16,
+    8.05,
+    2.71
+   ],
+   "to": [
+    -8.29,
+    3.03,
+    4.29
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.65,
+   "min_plan_offset_m": 0.011,
+   "max_plan_offset_m": 0.304,
+   "inner_face_signed_m": -0.304,
+   "outer_face_signed_m": 0.011,
+   "overrun_start_m": -0.073,
+   "overrun_end_m": -0.175,
+   "chain_length_m": 5.385
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 5.64,
+   "from": [
+    -8.34,
+    2.79,
+    4.33
+   ],
+   "to": [
+    -9.53,
+    -2.47,
+    2.67
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.66,
+   "min_plan_offset_m": 0.033,
+   "max_plan_offset_m": 0.35,
+   "inner_face_signed_m": -0.35,
+   "outer_face_signed_m": -0.033,
+   "overrun_start_m": -0.067,
+   "overrun_end_m": 0.05,
+   "chain_length_m": 5.398
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 11.07,
+   "from": [
+    -9.65,
+    -2.26,
+    2.64
+   ],
+   "to": [
+    1.14,
+    -4.68,
+    2.64
+   ],
+   "parent": "eave",
+   "parent_length_m": 11.16,
+   "min_plan_offset_m": 0.02,
+   "max_plan_offset_m": 0.35,
+   "inner_face_signed_m": -0.35,
+   "outer_face_signed_m": 0.02,
+   "overrun_start_m": -0.042,
+   "overrun_end_m": -0.049,
+   "chain_length_m": 11.159
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 6.56,
+   "from": [
+    1.27,
+    -4.88,
+    2.62
+   ],
+   "to": [
+    -0.17,
+    -11.29,
+    2.62
+   ],
+   "parent": "eave",
+   "parent_length_m": 6.45,
+   "min_plan_offset_m": 0.019,
+   "max_plan_offset_m": 0.332,
+   "inner_face_signed_m": -0.332,
+   "outer_face_signed_m": 0.019,
+   "overrun_start_m": 0.048,
+   "overrun_end_m": 0.069,
+   "chain_length_m": 6.45
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 4.68,
+   "from": [
+    -0.31,
+    -11.08,
+    2.66
+   ],
+   "to": [
+    4.05,
+    -12.06,
+    4.06
+   ],
+   "parent": "rake",
+   "parent_length_m": 4.86,
+   "min_plan_offset_m": 0.03,
+   "max_plan_offset_m": 0.303,
+   "inner_face_signed_m": -0.303,
+   "outer_face_signed_m": 0.037,
+   "overrun_start_m": -0.023,
+   "overrun_end_m": -0.149,
+   "chain_length_m": 4.625
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 4.94,
+   "from": [
+    4.29,
+    -12.12,
+    4.08
+   ],
+   "to": [
+    8.88,
+    -13.15,
+    2.6
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.0,
+   "min_plan_offset_m": 0.033,
+   "max_plan_offset_m": 0.343,
+   "inner_face_signed_m": -0.343,
+   "outer_face_signed_m": -0.033,
+   "overrun_start_m": -0.096,
+   "overrun_end_m": 0.045,
+   "chain_length_m": 4.751
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 8.33,
+   "from": [
+    8.67,
+    -13.27,
+    2.5
+   ],
+   "to": [
+    10.5,
+    -5.15,
+    2.5
+   ],
+   "parent": "eave",
+   "parent_length_m": 8.35,
+   "min_plan_offset_m": 0.015,
+   "max_plan_offset_m": 0.34,
+   "inner_face_signed_m": -0.34,
+   "outer_face_signed_m": 0.015,
+   "overrun_start_m": -0.035,
+   "overrun_end_m": 0.017,
+   "chain_length_m": 8.351
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 4.62,
+   "from": [
+    10.64,
+    -5.35,
+    2.49
+   ],
+   "to": [
+    6.34,
+    -4.38,
+    3.88
+   ],
+   "parent": "rake",
+   "parent_length_m": 4.69,
+   "min_plan_offset_m": 0.015,
+   "max_plan_offset_m": 0.323,
+   "inner_face_signed_m": -0.323,
+   "outer_face_signed_m": -0.015,
+   "overrun_start_m": -0.033,
+   "overrun_end_m": -0.038,
+   "chain_length_m": 4.465
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 2.09,
+   "from": [
+    6.67,
+    -2.14,
+    3.86
+   ],
+   "to": [
+    6.21,
+    -4.18,
+    3.86
+   ],
+   "parent": "eave RAISED",
+   "parent_length_m": 1.9,
+   "min_plan_offset_m": 0.007,
+   "max_plan_offset_m": 0.285,
+   "inner_face_signed_m": -0.007,
+   "outer_face_signed_m": 0.285,
+   "overrun_start_m": 0.021,
+   "overrun_end_m": 0.172,
+   "chain_length_m": 1.903
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 1.29,
+   "from": [
+    6.67,
+    -2.15,
+    3.93
+   ],
+   "to": [
+    6.94,
+    -0.94,
+    4.3
+   ],
+   "parent": "rake",
+   "parent_length_m": 1.63,
+   "min_plan_offset_m": 0.012,
+   "max_plan_offset_m": 0.295,
+   "inner_face_signed_m": -0.295,
+   "outer_face_signed_m": -0.012,
+   "overrun_start_m": -0.169,
+   "overrun_end_m": -0.154,
+   "chain_length_m": 1.558
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 5.69,
+   "from": [
+    6.99,
+    -0.7,
+    4.32
+   ],
+   "to": [
+    8.19,
+    4.6,
+    2.65
+   ],
+   "parent": "rake",
+   "parent_length_m": 5.71,
+   "min_plan_offset_m": 0.024,
+   "max_plan_offset_m": 0.35,
+   "inner_face_signed_m": -0.35,
+   "outer_face_signed_m": -0.024,
+   "overrun_start_m": -0.089,
+   "overrun_end_m": 0.065,
+   "chain_length_m": 5.448
+  },
+  {
+   "object": "fascia_soffit.soffit",
+   "length_m": 16.07,
+   "from": [
+    8.31,
+    4.39,
+    2.63
+   ],
+   "to": [
+    -7.37,
+    7.91,
+    2.63
+   ],
+   "parent": "eave",
+   "parent_length_m": 16.07,
+   "min_plan_offset_m": 0.035,
+   "max_plan_offset_m": 0.381,
+   "inner_face_signed_m": -0.381,
+   "outer_face_signed_m": 0.035,
+   "overrun_start_m": -0.043,
+   "overrun_end_m": 0.043,
+   "chain_length_m": 16.07
+  }
+ ],
+ "water_table": [
+  {
+   "wall": "wall_W",
+   "ledge_runs": 3,
+   "levels_z": [
+    0.235,
+    -0.258,
+    -0.917
+   ],
+   "sloped_runs": 0,
+   "steps": 2
+  },
+  {
+   "wall": "wall_N",
+   "ledge_runs": 4,
+   "levels_z": [
+    -1.629,
+    -1.752,
+    -1.622
+   ],
+   "sloped_runs": 0,
+   "steps": 2
+  },
+  {
+   "wall": "wall_S",
+   "ledge_runs": 3,
+   "levels_z": [
+    0.332
+   ],
+   "sloped_runs": 0,
+   "steps": 0
+  },
+  {
+   "wall": "wall_W_garage",
+   "ledge_runs": 1,
+   "levels_z": [
+    0.332
+   ],
+   "sloped_runs": 0,
+   "steps": 0
+  },
+  {
+   "wall": "wall_S_garage",
+   "ledge_runs": 2,
+   "levels_z": [
+    0.332
+   ],
+   "sloped_runs": 0,
+   "steps": 0
+  },
+  {
+   "wall": "wall_E_garage",
+   "ledge_runs": 1,
+   "levels_z": [
+    0.332
+   ],
+   "sloped_runs": 0,
+   "steps": 0
+  },
+  {
+   "wall": "wall_N_garage",
+   "ledge_runs": 2,
+   "levels_z": [
+    -0.332,
+    -0.093
+   ],
+   "sloped_runs": 0,
+   "steps": 1
+  },
+  {
+   "wall": "wall_E",
+   "ledge_runs": 3,
+   "levels_z": [
+    -1.203,
+    -0.799,
+    -0.432
+   ],
+   "sloped_runs": 0,
+   "steps": 2
+  }
+ ],
+ "raised_eave_edges": 1,
+ "limits": {
+  "offset_m": 0.02,
+  "fascia_out_max_m": 0.1,
+  "gutter_out_max_m": 0.25,
+  "past_end_m": 0.32480000000000003,
+  "float_m": 0.01,
+  "max_steps_per_wall": 3
+ },
+ "ridge_caps": [
+  {
+   "edge": "ridge",
+   "length_m": 16.06,
+   "facets": [
+    0,
+    1
+   ],
+   "ends": [
+    "gable",
+    "gable"
+   ]
+  },
+  {
+   "edge": "ridge",
+   "length_m": 10.91,
+   "facets": [
+    2,
+    3
+   ],
+   "ends": [
+    "junction (clipped by plane [1])",
+    "gable"
+   ]
+  }
+ ]
+}

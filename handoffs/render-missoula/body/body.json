@@ -973,7 +973,7 @@
     "siding",
     "trim"
    ],
-   "triangles": 116,
+   "triangles": 76,
    "bbox_min": [
     -9.324,
     -2.232,
@@ -1040,7 +1040,7 @@
     "siding",
     "trim"
    ],
-   "triangles": 140,
+   "triangles": 136,
    "bbox_min": [
     -9.324,
     -4.615,
@@ -1240,7 +1240,7 @@
     "siding",
     "trim"
    ],
-   "triangles": 29,
+   "triangles": 17,
    "bbox_min": [
     8.408,
     -12.947,
@@ -1306,7 +1306,7 @@
     "siding",
     "trim"
    ],
-   "triangles": 42,
+   "triangles": 38,
    "bbox_min": [
     5.967,
     -5.609,
@@ -1373,7 +1373,7 @@
     "siding",
     "trim"
    ],
-   "triangles": 66,
+   "triangles": 42,
    "bbox_min": [
     5.816,
     -4.451,
@@ -1439,7 +1439,7 @@
     "siding",
     "trim"
    ],
-   "triangles": 200,
+   "triangles": 184,
    "bbox_min": [
     -7.142,
     4.127,
@@ -1482,7 +1482,7 @@
    "bbox_min": [
     -9.354,
     -12.977,
-    -1.52
+    -1.218
    ],
    "bbox_max": [
     10.326,
@@ -2807,11 +2807,11 @@
    "materials": [
     "concrete"
    ],
-   "triangles": 912,
+   "triangles": 312,
    "bbox_min": [
     -9.354,
     -12.976,
-    -1.98
+    -1.777
    ],
    "bbox_max": [
     10.326,
@@ -3086,8 +3086,8 @@
    "id": "C2",
    "status": "PASS",
    "title": "nothing pokes through the roof",
-   "detail": "3255 vertices under the roof plan tested against roof planes (triangulated); highest excess -9.6 mm; 0 above +5 mm",
-   "vertices": 3255,
+   "detail": "2965 vertices under the roof plan tested against roof planes (triangulated); highest excess -9.6 mm; 0 above +5 mm",
+   "vertices": 2965,
    "max_excess_mm": -9.591202166361334
   },
   {

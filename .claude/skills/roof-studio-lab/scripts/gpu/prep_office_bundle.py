@@ -42,7 +42,7 @@ import make_check_spec as MS  # noqa: E402
 import rg_common as C  # noqa: E402
 
 
-FULL_KIT = ("render_rtx6000.py", "owner_look.py", "render_demo_owner.py", "detail_crops.py", "check_passes.py", "rg_common.py",
+FULL_KIT = ("trim_gate.py", "trim_common.py", "render_rtx6000.py", "owner_look.py", "render_demo_owner.py", "detail_crops.py", "check_passes.py", "rg_common.py",
             "displacement_check.py", "owner_check.py", "test_rtx6000/run_tests.py", "test_rtx6000/make_scenes.py")
 PIN_COMMIT = "ac02c0b0daa8698e44712b9004dada4b8224325b"          # Blender-Suite main: the box clones it and runs these unmodified
 PIN_FILES = ("property-model-pipeline/scripts/blender/render_demo.py", "property-model-pipeline/propmodel/rigs_demo.py")
@@ -70,6 +70,8 @@ def main():
     ap.add_argument("--overlay", action="store_true", help="ship the kit/ overlay (check_passes, rg_common, displacement_check) even without a body")
     ap.add_argument("--body-script", default="", help="the lane's append_body.py (unmodified)")
     ap.add_argument("--body-commit", default="", help="the house-body lane commit whose scripts built body.* (recorded in the manifest)")
+    ap.add_argument("--require-trim-gate", action="store_true", help="refuse the bundle unless trim_gate.py passes (caps, fascia, gutters on their edges; water table <= 3 steps per wall)")
+    ap.add_argument("--body-note", default="", help="how body.* was built, for the manifest (e.g. the v4.2 wrapper)")
     ap.add_argument("--require-body-fit", action="store_true", help="refuse the bundle unless body_fit_check.py passes (0 pokes above the shingles, walls under the overhang)")
     ap.add_argument("--full-kit", action="store_true", help="v4: ship every kit script and the Blender-Suite pins (self-contained bundle)")
     ap.add_argument("--label", default="rendered from the measured model; openings and trim illustrative", help="caption burnt into the office stills and crops")
@@ -251,6 +253,13 @@ def main():
             if r.returncode != 0:
                 print("prep_office_bundle: body_apply failed:", r.stderr[-800:], file=sys.stderr)
                 return 5
+            tf_p = os.path.join(tmp, "trim_fix.json")              # v4.2: no eave trim on a raised (roof-to-wall) edge
+            r = subprocess.run([sys.executable, os.path.join(HERE, "trim_fix.py"), mb, os.path.join(md, "facets.json"), tf_p], capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-300:])
+            if r.returncode != 0:
+                print("prep_office_bundle: trim_fix failed:", r.stderr[-800:], file=sys.stderr)
+                return 5
+            trim_fix = json.load(open(tf_p))
             fit_p = os.path.join(tmp, "body_fit.json")             # v4: the body must sit under the roof: 0 cm above the shingles, under the overhang
             r = subprocess.run([sys.executable, os.path.join(HERE, "body_fit_check.py"), mb, fit_p], capture_output=True, text=True)
             sys.stdout.write(r.stdout[-400:])
@@ -258,11 +267,20 @@ def main():
             if a.require_body_fit and not fit.get("ok"):
                 print("prep_office_bundle: body fit FAILED (pokes / overhang / wall tops):", json.dumps(fit)[:800], file=sys.stderr)
                 return 6
+            gate_p = os.path.join(tmp, "trim_gate.json")           # v4.2: the trim gate on the scene the beauty renders see
+            r = subprocess.run([sys.executable, os.path.join(HERE, "trim_gate.py"), mb, os.path.join(md, "facets.json"), gate_p], capture_output=True, text=True)
+            sys.stdout.write(r.stdout[-600:])
+            trim_gate = json.load(open(gate_p)) if os.path.exists(gate_p) else {"ok": False, "error": r.stderr[-300:]}
+            if a.require_trim_gate and not trim_gate.get("ok"):
+                print("prep_office_bundle: trim gate FAILED:", json.dumps(trim_gate.get("fails") or trim_gate)[:900], file=sys.stderr)
+                return 7
             bdir = os.path.abspath(a.body_dir)
             bj = json.load(open(os.path.join(bdir, "body.json")))
             body_info = {"elements": len(bj.get("elements", [])), "checks": [(c["id"], c["status"]) for c in bj.get("checks", [])],
-                         "fit": fit, "provenance": {
-                             "scripts": "house-body lane, unmodified: " + (a.body_commit or "?") + " (prep_inputs.py --roof <input roof.json> && build_body.py --check)",
+                         "fit": fit, "trim_fix": trim_fix, "trim_gate": {k: trim_gate.get(k) for k in ("ok", "fails", "water_table", "raised_eave_edges", "limits")},
+                         "provenance": {
+                             "scripts": "house-body lane, unmodified: " + (a.body_commit or "?") + (a.body_note or " (prep_inputs.py --roof <input roof.json> && build_body.py --check)"),
+                             "stem_levels": json.load(open(os.path.join(bdir, "stem_levels.json"))) if os.path.exists(os.path.join(bdir, "stem_levels.json")) else None,
                              "input_roof_json_sha256": hashlib.sha256(open(a.roof_json, "rb").read()).hexdigest(),
                              "body_glb_sha256": hashlib.sha256(open(os.path.join(bdir, "body.glb"), "rb").read()).hexdigest() if os.path.exists(os.path.join(bdir, "body.glb")) else None,
                              "body_blend_sha256": hashlib.sha256(open(os.path.join(bdir, "body.blend"), "rb").read()).hexdigest()},
@@ -282,7 +300,8 @@ def main():
         chain = {"schema": "render_chain/1", "chain_id": chain_id, "models_order": ["o1"],
                  "models": {"o1": {"id": mid, "beauty": True, "check": True, "g6_ok": bool(g6["ok"]), "body": body_info is not None, "label": a.label,
                                    "body_provenance": (body_info or {}).get("provenance"), "walls_and_trim_source": (body_info or {}).get("walls_and_trim_source"),
-                                   "body_fit_ok": ((body_info or {}).get("fit") or {}).get("ok")}},
+                                   "body_fit_ok": ((body_info or {}).get("fit") or {}).get("ok"),
+                                   "trim_gate_ok": ((body_info or {}).get("trim_gate") or {}).get("ok")}},
                  "source": {"commit": a.source_commit, "bundle": mid, "bundle_sha256": hashlib.sha256(open(a.bundle, "rb").read()).hexdigest()},
                  "note": "office bundle: the pipeline model (render_bundle.py output) plus the J2 inputs"}
         if a.full_kit:

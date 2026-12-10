@@ -1,4 +1,69 @@
-# Office (Missoula) v4.1 GPU package: render lane
+# Office (Missoula) v4.2 GPU package: render lane
+
+**Status:** READY v4.2. Nothing has been rented from here.
+
+**Why v4.2.** The rented v4.1 run (rj-ab9b88: 41.2 min, 67.24 credits, every gate PASS) showed three trim defects in review (handoffs/gpu-results/rj-ab9b88/README.md on `claude/gpu-results`). v4.2 fixes them and adds a CPU gate that catches them. Everything else is unchanged.
+
+| Item | Where | sha256 |
+|---|---|---|
+| Bundle **rj-89af1d** | `handoffs/gpu-render/bundles/rj-89af1d.zip` | `b7b9153dec17bee3d3e9906143509b0cf76a6a60f17dd82d0d70b4bdb7c55533` |
+| Runner (adds the `trim_gate` stage) | `handoffs/gpu-render/bundles/render_chain_office_v4.sh` | see `GPU_JOB_V4.md` |
+| Review crops, v4.1 vs v4.2, same cameras | `crops/v42/` | |
+| House body v4.2 | `body/` (`BODY.md`) | `body.glb` `2d7d15bb...9b32` |
+
+## The three defects
+
+| | Defect | Cause | Fix |
+|---|---|---|---|
+| **A** | Garage ridge cap overruns and stops in mid-air with a vertical end face | The garage ridge's north end lies ON the main roof's south plane; the cap was built with square ends at both ridge ends, so its 2 cm crown stood proud there | `owner_look.build_ridge_caps`: a ridge end that lies on another roof plane is a junction. The cap is built 0.6 m past it and clipped by that plane (4 mm above it, inside the shingle relief), so it dies into the main roof. Gable ends stay square. |
+| **B** | A "rake trim stub" floats past the garage/main junction | The garage plane has a 1.9 m level edge, 1.3 m above its eave, exactly in line (13° bearing) with the house's east rake: the measure lane's `raised-eave-edge`, a roof-to-wall junction. The body lane hung an eave gutter on it: the pure-white stub with a free end. | `trim_fix.py` (bundle time): gutters (and their downspouts) on a raised eave are removed. The fascia and soffit on that edge stay as its closure. Removing them too was tried: it opened a 0.2 x 0.3 m dark slot under the edge (rejected). |
+| **C** | Sawtooth water table on the sloped side walls | The body lane's `stem_line` rounds the foundation top to 0.15 m steps of the grade | `body_build_v42.py` runs the lane's build unmodified with `stem_line` replaced: at most 3 level runs per wall, chosen to expose the least concrete; same bounds. Result: west, north and east walls 2 steps; north garage 1; the rest level. |
+
+**Trim gate** (`trim_gate.py`): run at bundle time (`--require-trim-gate`) and in the runner before any beauty render. A FAIL stops the job.
+
+| Check | Rule |
+|---|---|
+| T1 | Every ridge cap, fascia and gutter lies within 2 cm of its parent roof-edge line (touching or straddling it), and stands no further out than a fascia (10 cm) or gutter (25 cm). A board no edge claims fails. A gutter on a raised eave fails. |
+| T2 | Nothing runs past its edge's end points by more than overhang + 2 cm. |
+| T3 | No element end stands more than 1 cm above a roof plane that is not its own. |
+| T4 | Water table at most 3 steps per wall. |
+
+Gate results:
+- On **v4.1 it FAILS on exactly A, B and C**: cap end 1.5 cm proud; gutter on the raised eave; water table 12 / 6 / 8 steps on the W / N / E walls.
+- On **v4.2 it PASSES** (`crops/v42/trim_gate_*.json`).
+
+## Unchanged, verified on the final scene (rj-89af1d)
+
+| Check | Result |
+|---|---|
+| G6 | 254.234 vs 254.23 m² (+0.00 %); pitch 3.797 / 3.797 / 3.900 / 3.900 |
+| Course vs eave per plane | 0.010 / 0.000 / 0.068 / 0.000° (limit 0.1°) |
+| Hero framing | 80 % of the frame width, the same camera (27.8 m) |
+| Displacement | 0 columns over 1 px |
+| J2 | clean |
+| Body fit | 0 pokes, walls under the overhang |
+| Body checks | 9/9 PASS |
+| `test_v4_fixes.py` | 15/15 |
+
+**Rehearsal.** A fresh full CPU rehearsal of this exact zip and runner passed:
+- smoke 12/12, env, then trim_gate PASS before any render;
+- stills, crops, J2, the displacement check;
+- 240 frames, both encodes;
+- both PUTs.
+
+## Crops (`crops/v42/`, CPU 24 spp, v4.1 = rj-ab9b88 as rented, v4.2 = rj-89af1d, identical cameras)
+
+| File | Shows |
+|---|---|
+| `1_junction_aerial34_before_after.png` | The garage/main junction in aerial_34 |
+| `2_junction_close_before_after.png`, `2_junction_close_v42.png` | A close camera on the junction: the gutter stub gone, the fascia closing the raised edge |
+| `2b_garage_ridge_cap_end_zoom_before_after.png` | The cap end, 3x |
+| `3_east_wall_at_grade_before_after.png`, `3_east_wall_at_grade_v42.png` | East wall at grade |
+| `4_west_wall_at_grade_before_after.png`, `4_west_wall_at_grade_v42.png` | West wall at grade |
+
+---
+
+# (previous) Office (Missoula) v4.1 GPU package
 
 **Status:** READY for the coordinator's review. Nothing has been rented; nothing has run on a GPU yet.
 

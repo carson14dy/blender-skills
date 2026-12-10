@@ -10,6 +10,7 @@
 #   bundle     download, sha256, SHA256SUMS, Blender-Suite pins
 #   gpu_smoke  Blender 5.3.0 CLI + kit/test_rtx6000/run_tests.py --gpu (OptiX, no CPU device, 4K 16-bit RGBA): any FAIL = FAIL.marker
 #   env        uv venv + bpy==5.3.0 numpy pillow shapely scipy
+#   trim_gate  CPU: ridge caps, fascia, gutters on their roof edges, no floating ends, water table <= 3 steps per wall: FAIL stops the job
 #   j1_o1      3 stills 3840x2160 / 1024 spp (hero_street, aerial_34, top_down), labelled; owner_check (render_rtx6000.verify per image)
 #   crops_o1   eave + valley detail crops, same profile, labelled; owner_check
 #   j2_o1      J2 flat-ID check passes (exempt from the profile: 1 sample, flat colours, undisplaced) + displacement silhouette check
@@ -237,6 +238,15 @@ else
 fi
 { printf 'gpu=%s\n' "$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | head -1)"; printf 'cores=%s\n' "$(nproc)"; printf 'disk_free_gb=%s\n' "$(df -BG --output=avail "$RL_ROOT" | tail -1 | tr -dc 0-9)"; } > "$OUT/box.txt"
 [ "$DRY" = 1 ] && { status job "dry run: stages planned in $OUT/plan.txt"; plan j1 "render_demo_owner.py stills -> crops -> J2 -> displacement -> turntable -> encode -> results"; build_results; : > "$OUT/uploads.tsv"; for n in office_checks.zip office_media.zip; do put_file "$n" "$OUT/results/$n"; done; { kv status done; kv dry_run 1; } > "$OUT/DONE.marker"; exit 0; }
+
+# ------------------------------------------------------------------------------ trim gate (CPU, before any beauty render: a failure stops the job)
+CURRENT=trim_gate; status trim_gate "start (caps, fascia, gutters on their roof edges; no floating ends; water table <= 3 steps per wall)"
+if [ -f "$KIT/trim_gate.py" ]; then
+  "$PY" "$KIT/trim_gate.py" "$MD/model_site.blend" "$MD/facets.json" "$OUT/models/o1/trim_gate.json" > "$SLOG/trim_gate.log" 2>&1
+  rc=$?
+  [ "$rc" -eq 0 ] || fail trim_gate "the trim gate failed (rc $rc): $(grep -E 'trim_gate:|FAIL' "$SLOG/trim_gate.log" | head -3 | tr '\n' ' ' | cut -c1-240)"
+  status trim_gate "PASS ($(grep -h 'trim_gate:' "$SLOG/trim_gate.log" | cut -c1-160))"
+else status trim_gate "skipped (no kit/trim_gate.py: a v4.1 bundle)"; fi
 
 # ------------------------------------------------------------------------------ J1 stills (labelled)
 RD_OUT="$RL_ROOT/work/$ID/render"; mkdir -p "$RD_OUT"

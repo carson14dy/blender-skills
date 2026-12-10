@@ -654,11 +654,40 @@ CAP_LIFT = 0.009          # cap surface above the plane (the displaced field shi
 CAP_CROWN = 0.012
 
 
+CAP_JUNCTION_EXT = 0.6    # a cap whose ridge ends ON another roof plane is built this far past the end, then clipped by that plane
+CAP_CLIP_ABOVE = 0.004    # ... at 4 mm above the plane (inside the 0-6 mm shingle relief): the cap dives under the other roof's shingles
+
+
+def _ridge_junction_planes(res, bm0, e, end, tol=0.03):
+    """The roof planes (other than the ridge's own two) that the ridge end point lies ON: a garage ridge that runs into the main roof.
+    Returns [(normal, point_on_plane, facet id)]."""
+    from mathutils import Vector
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    p = Vector(end)
+    out = []
+    bm0.faces.ensure_lookup_table()
+    for f in res["facets"]:
+        if f["id"] in e["facets"]:
+            continue
+        n = Vector(f["normal"]).normalized()
+        c = Vector(f["centre"])
+        if abs((p - c).dot(n)) > tol:
+            continue
+        poly = unary_union([Polygon([(v.co.x, v.co.y) for v in bm0.faces[i].verts]).buffer(0) for i in f["faces"]])
+        if poly.buffer(0.15).contains(Point(p.x, p.y)):
+            out.append((n, c, f["id"]))
+    return out
+
+
 def build_ridge_caps(bpy, sc, base_rgb=None):
     """Beauty renders only (v4): ridge cap shingles rebuilt from the MEASURED ridge edges (the roof planes' shared convex horizontal
-    edges, rg_common.roof_facets), 12 in wide, sitting on both planes, flush with the ridge ends. The pipeline's own 'ridge cap *'
-    Details are hidden from render: in rj-8c232c they were left at the pre-checkpoint-2 garage ridge (0.2 m west of it, overrunning
-    the south gable by ~0.25 m). Returns an info dict."""
+    edges, rg_common.roof_facets), 12 in wide, sitting on both planes. The pipeline's own 'ridge cap *' Details are hidden from render:
+    in rj-8c232c they were left at the pre-checkpoint-2 garage ridge (0.2 m west of it, overrunning the south gable by ~0.25 m).
+    v4.2 (render fault A of rj-ab9b88): a ridge END that lies on another roof plane (the garage ridge running into the main roof) is
+    not a gable: the cap is built CAP_JUNCTION_EXT past it and clipped by that plane (CAP_CLIP_ABOVE over it), so it dies into the main
+    roof instead of stopping with a square end standing proud of it. A free (gable) end stays a closed square end, flush with the ridge
+    end. Returns an info dict."""
     import bmesh
     from mathutils import Vector
     import rg_common as C
@@ -667,37 +696,62 @@ def build_ridge_caps(bpy, sc, base_rgb=None):
         return {"ridge_caps": "no roof"}
     bm0, _, _ = C.merged_bmesh(objs)
     res = C.roof_facets(bm0)
-    bm0.free()
     F = {f["id"]: f for f in res["facets"]}
     bm = bmesh.new()
     rows = []
     for e in res["edges"]:
         if e["kind"] != "ridge" or len(e["facets"]) != 2 or e["length_m"] < 0.2:   # ridges only: the hip test (facet centres) is unreliable on concave L planes
             continue
-        a, b = Vector(e["a"]), Vector(e["b"])
+        a0, b0 = Vector(e["a"]), Vector(e["b"])
+        d = (b0 - a0).normalized()
+        clip_on = os.environ.get("OWNER_CAP_CLIP", "1") == "1"           # 0 = the v4.1 caps (square ends at every ridge end), for A/B only
+        ja = _ridge_junction_planes(res, bm0, e, a0) if clip_on else []
+        jb = _ridge_junction_planes(res, bm0, e, b0) if clip_on else []
+        a = a0 - d * CAP_JUNCTION_EXT if ja else a0
+        b = b0 + d * CAP_JUNCTION_EXT if jb else b0
+        piece = bmesh.new()
         up = Vector((0, 0, 1))
         top_a, top_b = a + up * (CAP_LIFT + CAP_CROWN), b + up * (CAP_LIFT + CAP_CROWN)
         wings = []
         for fid in e["facets"]:
             n = Vector(F[fid]["normal"]).normalized()
-            s, _a = plane_frame(n)
-            # the downslope direction of this plane, perpendicular to the ridge inside the plane
-            d = (b - a).normalized()
-            w = s - d * s.dot(d)
+            s_, _a = plane_frame(n)
+            w = s_ - d * s_.dot(d)                      # the downslope direction of this plane, perpendicular to the ridge
             w = w.normalized()
             wings.append(((a + w * CAP_HALF_W + n * CAP_LIFT), (b + w * CAP_HALF_W + n * CAP_LIFT), (a + w * CAP_HALF_W), (b + w * CAP_HALF_W)))
-        V = lambda p: bm.verts.new(p)   # noqa: E731
+        V = lambda p: piece.verts.new(p)   # noqa: E731
         ta, tb = V(top_a), V(top_b)
         ends = []
         for wa, wb, ga, gb in wings:
             va, vb, xa, xb = V(wa), V(wb), V(ga), V(gb)
-            bm.faces.new((ta, tb, vb, va))       # the cap surface on this side
-            bm.faces.new((va, vb, xb, xa))       # its butt edge down to the plane
+            piece.faces.new((ta, tb, vb, va))       # the cap surface on this side
+            piece.faces.new((va, vb, xb, xa))       # its butt edge down to the plane
             ends.append((va, vb, xa, xb))
         (va0, vb0, xa0, xb0), (va1, vb1, xa1, xb1) = ends
-        bm.faces.new((ta, va0, xa0, xa1, va1))   # the two ends (a gable end shows a closed cap)
-        bm.faces.new((tb, vb1, xb1, xb0, vb0))
-        rows.append({"edge": e["kind"], "length_m": round(e["length_m"], 2), "facets": e["facets"]})
+        if not ja:
+            piece.faces.new((ta, va0, xa0, xa1, va1))   # a gable end shows a closed cap
+        if not jb:
+            piece.faces.new((tb, vb1, xb1, xb0, vb0))
+        clipped = []
+        for (n, c, fid) in ja + jb:
+            mid = (a0 + b0) / 2 + up * (CAP_LIFT + CAP_CROWN)
+            if (mid - c).dot(n) <= CAP_CLIP_ABOVE:       # this plane is not under the cap's own run: clipping would cut it all away
+                continue
+            geom = list(piece.verts) + list(piece.edges) + list(piece.faces)
+            bmesh.ops.bisect_plane(piece, geom=geom, dist=1e-6, plane_co=c + n * CAP_CLIP_ABOVE, plane_no=n, clear_inner=True)
+            clipped.append(fid)
+        if clipped:                                      # close the cut (it lies on the other roof's plane)
+            cut = [ed for ed in piece.edges if ed.is_boundary]
+            if cut:
+                bmesh.ops.holes_fill(piece, edges=cut, sides=0)
+        me_ = bpy.data.meshes.new("cap piece")
+        piece.to_mesh(me_)
+        piece.free()
+        bm.from_mesh(me_)
+        bpy.data.meshes.remove(me_)
+        rows.append({"edge": e["kind"], "length_m": round(e["length_m"], 2), "facets": e["facets"],
+                     "ends": ["junction (clipped by plane %s)" % [x[2] for x in ja] if ja else "gable", "junction (clipped by plane %s)" % [x[2] for x in jb] if jb else "gable"]})
+    bm0.free()
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     # end caps: close each ridge end with the triangle fan (top, wing0, wing1) so the cap reads as a solid strip at a gable
