@@ -1,0 +1,22 @@
+00:00.337  blend            | Read blend: "/workspace/rl/in/rj-ab9b88/bundle/models/o1/model_site.blend"
+00:00.476  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+/workspace/rl/in/rj-ab9b88/bundle/kit/displacement_check.py:29: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:01.290  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_N.png'
+00:01.504  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_S.png'
+00:01.686  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_E.png'
+00:01.863  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_W.png'
+00:02.043  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_R103.png'
+00:02.214  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_R283.png'
+00:02.381  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_R010.png'
+00:02.534  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/plain_elev_R190.png'
+owner_look: shingle UV frame per plane (courses parallel to the eave, 1 UV = 1 m, no shear): PASS {"0": {"eave_deg": 0.0103, "scale": 0.0, "shear": 0.0}, "1": {"eave_deg": 0.0, "scale": 1e-07, "shear": 0.0}, "2": {"eave_deg": 0.0675, "scale": 1e-07, "shear": 1e-07}, "3": {"eave_deg": 0.0, "scale": 1e-07, "shear": 0.0}}
+00:03.479  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_N.png'
+00:04.332  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_S.png'
+00:05.158  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_E.png'
+00:05.977  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_W.png'
+00:06.834  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_R103.png'
+00:07.667  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_R283.png'
+00:08.487  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_R010.png'
+00:09.332  render           | Saved: '/workspace/rl/out/rj-ab9b88/j2/o1/displacement/displaced_elev_R190.png'
+displacement_check: PASS {"elev_N": 0, "elev_S": 0, "elev_E": 0, "elev_W": 0, "elev_R103": 1, "elev_R283": 1, "elev_R010": 1, "elev_R190": 1}

@@ -1,0 +1,122 @@
+{
+ "schema": "render_demo.plan/1",
+ "written": "2026-12-09T23:28:40",
+ "job_id": "rj-8c232c",
+ "front_az": 180.0,
+ "source": "blend (Walls + Roof facets bbox, terrain ray-cast)",
+ "ground_model": {
+  "kind": "terrain ray-cast",
+  "z_fallback": -2.5735483169555664
+ },
+ "target": [
+  0.4850001335144043,
+  -2.5985002517700195,
+  0.9982256889343262
+ ],
+ "house_bbox": [
+  [
+   -9.720999717712402,
+   -13.338000297546387,
+   -2.5735483169555664
+  ],
+  [
+   10.690999984741211,
+   8.140999794006348,
+   4.569999694824219
+  ]
+ ],
+ "walls_bbox": [
+  [
+   -9.324460983276367,
+   -12.94675350189209,
+   -2.5735483169555664
+  ],
+  [
+   10.29628849029541,
+   7.712831974029541,
+   4.346081256866455
+  ]
+ ],
+ "radii": {
+  "ground": [
+   33.75612642941115,
+   45.57077067970505
+  ],
+  "turntable": 63.68484479034651,
+  "orbit": {
+   "28.0": 41.98336309062247,
+   "55.0": 48.54720798581186
+  },
+  "nadir_altitude": 23.544390705292436,
+  "clear": 17.09936111874694
+ },
+ "sun": {
+  "az": 215.0,
+  "el": 45.0,
+  "energy": 3.5,
+  "to_sun": [
+   -0.4055797876726389,
+   -0.5792279653395692,
+   0.7071067811865475
+  ]
+ },
+ "counts": {
+  "stills": 3,
+  "turntable": 240,
+  "train": 180,
+  "holdout": 20
+ },
+ "sets": [
+  "stills"
+ ],
+ "device": "gpu",
+ "max_size": null,
+ "sizes": {
+  "stills": [
+   3840,
+   2160
+  ],
+  "turntable": [
+   3840,
+   2160
+  ],
+  "train": [
+   1440,
+   960
+  ]
+ },
+ "samples": {
+  "stills": 1024,
+  "turntable": 1024,
+  "train": 1024
+ },
+ "fps": 24,
+ "encode": [
+  "ffmpeg",
+  "-y",
+  "-loglevel",
+  "error",
+  "-framerate",
+  "24",
+  "-i",
+  "/workspace/rl/work/rj-ab9b88/render/turntable/frames/tt_%04d.png",
+  "-c:v",
+  "libx264",
+  "-preset",
+  "slow",
+  "-crf",
+  "18",
+  "-pix_fmt",
+  "yuv420p",
+  "-movflags",
+  "+faststart",
+  "/workspace/rl/work/rj-ab9b88/render/turntable_2160p.mp4"
+ ],
+ "notes": [],
+ "outputs": {
+  "stills": "stills/<name>.png + .jpg",
+  "turntable": "turntable/frames/tt_NNNN.png",
+  "train": "train/colmap (COLMAP text, images/<rig>/)",
+  "holdout": "train/colmap/images/holdout/ + train/colmap/holdout.txt"
+ }
+}

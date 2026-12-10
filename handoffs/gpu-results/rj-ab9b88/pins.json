@@ -1,0 +1,16 @@
+{
+ "blender_suite_commit_expected": "ac02c0b0daa8698e44712b9004dada4b8224325b",
+ "files": {
+  "property-model-pipeline/scripts/blender/render_demo.py": {
+   "want": "f85c805dc9b2507d56997867df16b5250b52a7cdc33d1a5778fa0bc92f8a51a6",
+   "got": "f85c805dc9b2507d56997867df16b5250b52a7cdc33d1a5778fa0bc92f8a51a6",
+   "ok": true
+  },
+  "property-model-pipeline/propmodel/rigs_demo.py": {
+   "want": "b9f4b1f0275d6d273da065c4c883fdafc2e88a18745669885e84524408af3b66",
+   "got": "b9f4b1f0275d6d273da065c4c883fdafc2e88a18745669885e84524408af3b66",
+   "ok": true
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,140 @@
+{
+ "device": "GPU OPTIX: NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "views": {
+  "elev_N": {
+   "top_silhouette_max_px": 0,
+   "pixels_differing": 0,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 1953
+  },
+  "elev_S": {
+   "top_silhouette_max_px": 0,
+   "pixels_differing": 0,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 1953
+  },
+  "elev_E": {
+   "top_silhouette_max_px": 0,
+   "pixels_differing": 0,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 2039
+  },
+  "elev_W": {
+   "top_silhouette_max_px": 0,
+   "pixels_differing": 0,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 2039
+  },
+  "elev_R103": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 1,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 2370
+  },
+  "elev_R283": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 1,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 2370
+  },
+  "elev_R010": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 8,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 2237
+  },
+  "elev_R190": {
+   "top_silhouette_max_px": 1,
+   "pixels_differing": 6,
+   "ok": true,
+   "columns_over_1px": 0,
+   "columns": 2237
+  }
+ },
+ "ok": true,
+ "displacement": {
+  "displacement": "true (material.displacement_method=DISPLACEMENT)",
+  "max_height_mm": 6.0,
+  "midlevel": 0.0,
+  "edge_guard_cm": 1.0,
+  "subdivision": "SIMPLE, adaptive",
+  "adaptive_pixel_size": 1.0,
+  "scene_dicing_rate": 1.0,
+  "feature_set": "n/a in Blender 5.3 (adaptive subdivision is a modifier option)",
+  "shingle": {
+   "strip_in": [
+    39.375,
+    13.25
+   ],
+   "exposure_in": 5.625,
+   "tab_in": 13.125,
+   "starter_course": true,
+   "stagger": "random per course"
+  },
+  "not_modelled": "ridge/hip cap shingles, drip edge geometry, closed-cut valley detail, pipe boots (no positions given)",
+  "original_roof_meshes_hidden_from_render": [
+   "F1 3.8-12",
+   "F2 3.8-12",
+   "F3 3.9-12",
+   "F4 3.9-12"
+  ],
+  "uv_check": {
+   "0": {
+    "faces": 1,
+    "max_scale_err": 2.5327651198558954e-08,
+    "max_shear": 2.0374673214641752e-08,
+    "max_eave_angle_deg": 0.010319961548634737,
+    "ok": true
+   },
+   "1": {
+    "faces": 1,
+    "max_scale_err": 6.879634528722534e-08,
+    "max_shear": 4.417816253177619e-09,
+    "max_eave_angle_deg": 0.0,
+    "ok": true
+   },
+   "2": {
+    "faces": 1,
+    "max_scale_err": 1.2997815046489336e-07,
+    "max_shear": 6.633928902560778e-08,
+    "max_eave_angle_deg": 0.06753281241419928,
+    "ok": true
+   },
+   "3": {
+    "faces": 1,
+    "max_scale_err": 6.160265775267959e-08,
+    "max_shear": 1.2606424297258995e-08,
+    "max_eave_angle_deg": 0.0,
+    "ok": true
+   }
+  },
+  "uv_check_ok": true,
+  "rebuild": {
+   "plane_groups": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "t_junctions_fixed": 0,
+   "interior_quads": 0,
+   "guard": "on the dissolved plane outline only",
+   "courses": "u along each plane's level eave (frame from the plane normal), v up the slope"
+  }
+ }
+}

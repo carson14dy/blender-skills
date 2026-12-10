@@ -1,0 +1,431 @@
+{
+ "variant": "o1",
+ "ok": true,
+ "tolerance_pct": {
+  "area": 0.5,
+  "pitch": 0.5
+ },
+ "checks": [
+  {
+   "name": "total_area_newell_vs_roof_json",
+   "ok": true,
+   "warn": false,
+   "expected_m2": 254.23,
+   "measured_m2": 254.2344007671033,
+   "error_pct": 0.001731018016483391,
+   "note": "exact Newell polygon area; measure_mesh.py gives 254.234 m2 (0.00 %)"
+  },
+  {
+   "name": "plane_0_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.7974511690863606,
+   "expected_in12": 3.8,
+   "error_pct": 0.06707449772734794,
+   "azimuth_measured": 13.385549033059931,
+   "azimuth_expected": 13.4
+  },
+  {
+   "name": "plane_0_area",
+   "ok": true,
+   "warn": true,
+   "measured_m2": 91.26768788337598,
+   "expected_m2": 91.27,
+   "error_pct": 0.0025332711997498093
+  },
+  {
+   "name": "plane_1_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.796802671563065,
+   "expected_in12": 3.8,
+   "error_pct": 0.08414022202459617,
+   "azimuth_measured": 193.40812779009818,
+   "azimuth_expected": 193.4
+  },
+  {
+   "name": "plane_1_area",
+   "ok": true,
+   "warn": true,
+   "measured_m2": 77.71765333547059,
+   "expected_m2": 77.71,
+   "error_pct": 0.009848585086337657
+  },
+  {
+   "name": "plane_2_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.9002542274515446,
+   "expected_in12": 3.9,
+   "error_pct": 0.006518652603709905,
+   "azimuth_measured": 100.42138630741653,
+   "azimuth_expected": 100.4
+  },
+  {
+   "name": "plane_2_area",
+   "ok": true,
+   "warn": true,
+   "measured_m2": 44.41023659948739,
+   "expected_m2": 44.41,
+   "error_pct": 0.0005327617369828272
+  },
+  {
+   "name": "plane_3_pitch",
+   "ok": true,
+   "warn": false,
+   "measured_in12": 3.899968938471452,
+   "expected_in12": 3.9,
+   "error_pct": 0.0007964494499468344,
+   "azimuth_measured": 282.08768057166697,
+   "azimuth_expected": 282.1
+  },
+  {
+   "name": "plane_3_area",
+   "ok": true,
+   "warn": true,
+   "measured_m2": 40.83882294876935,
+   "expected_m2": 40.84,
+   "error_pct": 0.0028821038948469127
+  },
+  {
+   "name": "roofjson_vertices_vs_mesh",
+   "ok": true,
+   "warn": true,
+   "worst_m": 4.787735365990332e-07,
+   "shift_xy": [
+    -1.2159347390072739e-08,
+    2.2888183792701966e-08
+   ],
+   "note": "reference vertex minus the frame shift vs the nearest mesh vertex (the pipeline model and reference are separate fits)"
+  },
+  {
+   "name": "wall_height_north",
+   "ok": true,
+   "warn": true,
+   "rendered_m": 4.66,
+   "lidar_m": 4.9,
+   "tol_m": 0.6
+  },
+  {
+   "name": "wall_height_south",
+   "ok": true,
+   "warn": true,
+   "rendered_m": 2.85,
+   "lidar_m": 2.75,
+   "tol_m": 0.6
+  }
+ ],
+ "source_bundle": "rj-8c232c",
+ "wall_heights": [
+  {
+   "wall": "Wall M outer",
+   "side": "west",
+   "azimuth": 283.1,
+   "base_z": -2.12,
+   "eave_top_z": -1.03,
+   "top_z_max": 4.55,
+   "terrain_z": -1.26,
+   "eave_height_above_terrain_m": 0.23
+  },
+  {
+   "wall": "Wall M outer.001",
+   "side": "west",
+   "azimuth": 283.1,
+   "base_z": -1.03,
+   "eave_top_z": -0.42,
+   "top_z_max": 4.55,
+   "terrain_z": -0.44,
+   "eave_height_above_terrain_m": 0.03
+  },
+  {
+   "wall": "Wall M outer.002",
+   "side": "south",
+   "azimuth": 193.2,
+   "base_z": -0.42,
+   "eave_top_z": 2.97,
+   "top_z_max": 2.99,
+   "terrain_z": 0.12,
+   "eave_height_above_terrain_m": 2.85
+  },
+  {
+   "wall": "Wall M outer.003",
+   "side": "west",
+   "azimuth": 283.3,
+   "base_z": -0.27,
+   "eave_top_z": 2.94,
+   "top_z_max": 2.99,
+   "terrain_z": 0.1,
+   "eave_height_above_terrain_m": 2.84
+  },
+  {
+   "wall": "Wall M outer.004",
+   "side": "south",
+   "azimuth": 193.5,
+   "base_z": -0.23,
+   "eave_top_z": 2.94,
+   "top_z_max": 4.31,
+   "terrain_z": null,
+   "eave_height_above_terrain_m": null
+  },
+  {
+   "wall": "Wall M outer.005",
+   "side": "south",
+   "azimuth": 193.1,
+   "base_z": -0.23,
+   "eave_top_z": 2.89,
+   "top_z_max": 4.31,
+   "terrain_z": 0.07,
+   "eave_height_above_terrain_m": 2.82
+  },
+  {
+   "wall": "Wall M outer.006",
+   "side": "east",
+   "azimuth": 103.2,
+   "base_z": -0.73,
+   "eave_top_z": -0.23,
+   "top_z_max": 2.89,
+   "terrain_z": -0.02,
+   "eave_height_above_terrain_m": -0.21
+  },
+  {
+   "wall": "Wall M outer.007",
+   "side": "north",
+   "azimuth": 13.1,
+   "base_z": -0.78,
+   "eave_top_z": 2.77,
+   "top_z_max": 4.22,
+   "terrain_z": -0.47,
+   "eave_height_above_terrain_m": 3.24
+  },
+  {
+   "wall": "Wall M outer.008",
+   "side": "east",
+   "azimuth": 104.5,
+   "base_z": -0.96,
+   "eave_top_z": 4.17,
+   "top_z_max": 4.22,
+   "terrain_z": -0.63,
+   "eave_height_above_terrain_m": 4.8
+  },
+  {
+   "wall": "Wall M outer.009",
+   "side": "east",
+   "azimuth": 105.0,
+   "base_z": -1.05,
+   "eave_top_z": 4.17,
+   "top_z_max": 4.55,
+   "terrain_z": -0.7,
+   "eave_height_above_terrain_m": 4.87
+  },
+  {
+   "wall": "Wall M outer.010",
+   "side": "east",
+   "azimuth": 103.2,
+   "base_z": -2.34,
+   "eave_top_z": -1.05,
+   "top_z_max": 4.55,
+   "terrain_z": -1.15,
+   "eave_height_above_terrain_m": 0.1
+  },
+  {
+   "wall": "Wall M outer.011",
+   "side": "north",
+   "azimuth": 13.2,
+   "base_z": -2.34,
+   "eave_top_z": 2.95,
+   "top_z_max": 2.97,
+   "terrain_z": -1.71,
+   "eave_height_above_terrain_m": 4.66
+  }
+ ],
+ "body": {
+  "elements": 40,
+  "checks": [
+   [
+    "C1",
+    "PASS"
+   ],
+   [
+    "C2",
+    "PASS"
+   ],
+   [
+    "C3",
+    "PASS"
+   ],
+   [
+    "C4",
+    "PASS"
+   ],
+   [
+    "C5",
+    "INFO"
+   ],
+   [
+    "C6",
+    "PASS"
+   ],
+   [
+    "C7",
+    "PASS"
+   ],
+   [
+    "C8",
+    "PASS"
+   ],
+   [
+    "C9",
+    "PASS"
+   ]
+  ],
+  "fit": {
+   "pokes_above_shingles": {},
+   "pokes_ok": true,
+   "shingle_top_m": 0.006,
+   "walls": [
+    {
+     "wall": "wall_W.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.305,
+      "median": 0.306
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.199,
+      "max": 0.201
+     }
+    },
+    {
+     "wall": "wall_S.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.257,
+      "median": 0.302
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.2,
+      "max": 1.451
+     }
+    },
+    {
+     "wall": "wall_W_garage.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.24,
+      "median": 0.358
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.2,
+      "max": 0.265
+     }
+    },
+    {
+     "wall": "wall_S_garage.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.24,
+      "median": 0.303
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.197,
+      "max": 0.201
+     }
+    },
+    {
+     "wall": "wall_E_garage.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.263,
+      "median": 0.29
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.2,
+      "max": 0.265
+     }
+    },
+    {
+     "wall": "wall_N_garage.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.29,
+      "median": 0.377
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.2,
+      "max": 0.203
+     }
+    },
+    {
+     "wall": "wall_E.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.286,
+      "median": 0.296
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.199,
+      "max": 0.265
+     }
+    },
+    {
+     "wall": "wall_N.siding",
+     "inset_from_roof_edge_m": {
+      "min": 0.242,
+      "median": 0.299
+     },
+     "roof_above_wall_top_m": {
+      "min": 0.2,
+      "max": 1.445
+     }
+    }
+   ],
+   "overhang_ok": true,
+   "wall_tops_ok": true,
+   "excluded": "chimney stacks (they stand through the roof by design), the hidden ground_patch",
+   "ok": true
+  },
+  "provenance": {
+   "scripts": "house-body lane, unmodified: 1ed1daa (prep_inputs.py --roof <input roof.json> && build_body.py --check)",
+   "input_roof_json_sha256": "4cabbd05cc5f35acb9f171ec1d348a3250fd757335e6d7e24359bd9cee450ab5",
+   "body_glb_sha256": "a044aabac666ed134fb800f084fa846dbfb0ccac308c337c31d36c7082840059",
+   "body_blend_sha256": "384e1be047c6720a8b532474fe58bdc2d7ebb6d44bec1354578fac09895c1da6"
+  },
+  "walls_and_trim_source": "HouseBody only (single source): the bundle's Walls and Details collections are hidden from render (body_apply.py); the beauty renders also hide the pipeline ridge caps and rebuild them from the measured ridges",
+  "labels": [
+   "Illustrative",
+   "Inferred"
+  ],
+  "shift_xy_applied": [
+   1.2159347390072739e-08,
+   -2.2888183792701966e-08
+  ],
+  "ground": {
+   "terrain_vertices_changed": 8389,
+   "max_abs_change_m": 1.051,
+   "inside_polygon": 6393,
+   "band_m": 1.2,
+   "draped_moved_max_m": {
+    "rock bed (draped)": 0.685
+   },
+   "wall_bottom_above_ground_worst_m": [
+    [
+     "wall_E_garage.concrete",
+     -0.184
+    ],
+    [
+     "wall_S.concrete",
+     -0.187
+    ],
+    [
+     "wall_S.concrete",
+     -0.187
+    ],
+    [
+     "wall_S_garage.concrete",
+     -0.2
+    ],
+    [
+     "wall_S_garage.concrete",
+     -0.2
+    ]
+   ],
+   "floating_wall_bottoms": [],
+   "ground_patch": "hidden from render and viewport (kept in the file)"
+  }
+ },
+ "roof_area_newell_m2": 254.2344007671033,
+ "measure_mesh_m2": 254.23440551757812
+}
