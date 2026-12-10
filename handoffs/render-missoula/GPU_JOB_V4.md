@@ -15,10 +15,10 @@ No photo and no address goes to the box.
 
 | What | File | sha256 |
 |---|---|---|
-| runner | `handoffs/gpu-render/bundles/render_chain_office_v4.sh` | `@RUNNER_SHA@` |
+| runner | `handoffs/gpu-render/bundles/render_chain_office_v4.sh` | `6ebfc22b055e4903971fb4b79ed7924ea443c482fbe25e5dd794503d66b554a1` |
 | bundle | `handoffs/gpu-render/bundles/rj-89af1d.zip` | `b7b9153dec17bee3d3e9906143509b0cf76a6a60f17dd82d0d70b4bdb7c55533` |
 
-Raw URL base (commit `@COMMIT@`): `https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/`
+Raw URL base (commit `639dbdef105b8d793c111e2a0b0ce18b044e3355`): `https://raw.githubusercontent.com/carson14dy/blender-skills/639dbdef105b8d793c111e2a0b0ce18b044e3355/handoffs/gpu-render/bundles/`
 
 ## What runs, in order, and box minutes
 
@@ -53,9 +53,9 @@ cat > put.json <<'EOF'
 EOF
 if [ ! -d code/.git ]; then git clone -q https://github.com/carson14dy/Blender-Suite code; fi &&
 git -C code fetch -q origin ac02c0b0daa8698e44712b9004dada4b8224325b && git -C code checkout -q ac02c0b0daa8698e44712b9004dada4b8224325b && git -C code log --oneline -1 &&
-curl -fsSL -o render_chain_office_v4.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/render_chain_office_v4.sh' && echo '@RUNNER_SHA@  render_chain_office_v4.sh' | sha256sum -c - &&
+curl -fsSL -o render_chain_office_v4.sh 'https://raw.githubusercontent.com/carson14dy/blender-skills/639dbdef105b8d793c111e2a0b0ce18b044e3355/handoffs/gpu-render/bundles/render_chain_office_v4.sh' && echo '6ebfc22b055e4903971fb4b79ed7924ea443c482fbe25e5dd794503d66b554a1  render_chain_office_v4.sh' | sha256sum -c - &&
 TT_FORCE=1 PUT_JSON=/workspace/rl/put.json \
-BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/@COMMIT@/handoffs/gpu-render/bundles/rj-89af1d.zip' BUNDLE_SHA256=b7b9153dec17bee3d3e9906143509b0cf76a6a60f17dd82d0d70b4bdb7c55533 \
+BUNDLE_URL='https://raw.githubusercontent.com/carson14dy/blender-skills/639dbdef105b8d793c111e2a0b0ce18b044e3355/handoffs/gpu-render/bundles/rj-89af1d.zip' BUNDLE_SHA256=b7b9153dec17bee3d3e9906143509b0cf76a6a60f17dd82d0d70b4bdb7c55533 \
   nohup bash render_chain_office_v4.sh rj-89af1d > logs/rj-89af1d.log 2>&1 < /dev/null &
 sleep 8; tail -5 /workspace/rl/logs/rj-89af1d.status
 ```
